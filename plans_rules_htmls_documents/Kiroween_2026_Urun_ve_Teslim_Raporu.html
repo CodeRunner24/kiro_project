@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Kiroween 2026 Frankenstein projesi için Türkçe ürün, Kiro geliştirme ve teslim raporu.">
+<title>Kiroween 2026 · Ürün ve Teslim Raporu</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f8f7f2;
+    --white: #fffefa;
+    --ink: #20332e;
+    --muted: #4f625a;
+    --teal: #18594b;
+    --wash: #e8f1e9;
+    --rule: #d9e2d7;
+    --rust: #943e24;
+    --peach: #fff1e6;
+    --heading: "Instrument Serif", Georgia, serif;
+    --sans: Inter, "Segoe UI", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5.25rem; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.62 var(--sans); }
+  a { color: var(--teal); text-decoration-thickness: .08em; text-underline-offset: .19em; }
+  a:hover { color: var(--rust); }
+  :focus-visible { outline: 3px solid var(--rust); outline-offset: 4px; }
+  button, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  input[type="checkbox"] { accent-color: var(--teal); }
+  p, ul, ol { margin: 0 0 .85rem; }
+  li + li { margin-top: .26rem; }
+  ul, ol { padding-inline-start: 1.3rem; }
+  h1, h2 { font-family: var(--heading); font-weight: 500; line-height: 1.04; letter-spacing: -.04em; }
+  h1 { margin: .45rem 0 1.1rem; font-size: clamp(3.65rem, 7vw, 6.3rem); }
+  h2 { margin: 0 0 .65rem; font-size: clamp(2.2rem, 4.2vw, 3.55rem); }
+  h3 { margin: 1.55rem 0 .55rem; font-size: 1.14rem; line-height: 1.3; letter-spacing: -.018em; }
+  h4 { margin: 0 0 .35rem; line-height: 1.35; }
+  code, pre { font-family: "IBM Plex Mono", Consolas, monospace; }
+  code { font-size: .87em; overflow-wrap: anywhere; }
+  pre { background: #f0f5ed; border: 1px solid var(--rule); border-radius: 10px; padding: 1rem; margin: 0; overflow: auto; line-height: 1.6; }
+  pre code { overflow-wrap: normal; }
+  .wrap { width: min(100% - 3.75rem, 82.5rem); margin-inline: auto; }
+  .skip { position: fixed; left: 1rem; top: -8rem; z-index: 4; padding: .5rem .8rem; background: var(--white); }
+  .skip:focus { top: .6rem; }
+  .topbar { position: sticky; top: 0; z-index: 3; background: var(--paper); border-bottom: 1px solid var(--rule); }
+  .topbar-inner { min-height: 3.7rem; display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
+  .brand { display: inline-flex; align-items: center; gap: .65rem; color: var(--ink); text-decoration: none; font-weight: 750; letter-spacing: -.025em; }
+  .brand-mark { display: grid; place-items: center; width: 1.65rem; aspect-ratio: 1; border: 1.5px solid var(--teal); border-radius: 6px; color: var(--teal); background: var(--wash); }
+  .brand-mark::before { content: ""; width: .68rem; height: .68rem; border: 2px solid currentColor; border-inline-end: 0; border-block-end: 0; }
+  .top-actions { display: flex; gap: .6rem; align-items: center; }
+  .quiet-button, .jump, .mode { border: 1px solid #aebeb1; border-radius: 8px; background: var(--white); padding: .34rem .72rem; font-size: .88rem; }
+  .quiet-button:hover, .mode:hover { border-color: var(--teal); background: var(--wash); }
+  .jump { display: none; text-decoration: none; }
+  .hero { padding-block: clamp(2rem, 6vw, 5rem) 2.3rem; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .98fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .eyebrow { color: var(--teal); text-transform: uppercase; font-size: .73rem; letter-spacing: .12em; font-weight: 780; }
+  .hero h1 em { color: var(--teal); font-weight: inherit; }
+  .intro { color: var(--muted); font-size: clamp(1rem, 2vw, 1.18rem); max-width: 42ch; }
+  .hero-decision { margin: 1.4rem 0 0; max-width: 49ch; border-inline-start: 3px solid #80a589; padding-inline-start: .85rem; }
+  .schematic { margin: 0; padding: clamp(.85rem, 2vw, 1.3rem); border: 1px solid #c6d5c8; border-radius: 16px; background: var(--white); box-shadow: 0 16px 38px -29px #2d4c3c6b; }
+  .schematic-title { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; flex-wrap: wrap; margin-bottom: .55rem; }
+  .schematic-title strong { font-size: .98rem; }
+  .schematic-title span { color: var(--muted); font-size: .75rem; }
+  canvas { display: block; width: 100%; height: auto; background: #f6f9f2; border: 1px solid var(--rule); border-radius: 8px; }
+  .mode-row { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: .75rem .5rem; }
+  .mode[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .route-status { margin: 0; color: var(--muted); font-size: .88rem; min-height: 3em; }
+  .route-status.is-blocked { color: var(--rust); }
+  .facts { margin: 2.4rem 0 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .9rem; }
+  .facts div { border-block-start: 1px solid #bfcec0; padding: .7rem .2rem .1rem; }
+  .facts dt { color: var(--muted); font-size: .8rem; }
+  .facts dd { margin: .2rem 0 0; font-size: clamp(1rem, 1.6vw, 1.22rem); font-weight: 720; }
+  .layout { display: grid; grid-template-columns: 11.1rem minmax(0, 1fr); gap: clamp(1.5rem, 3.5vw, 3rem); padding-block: .5rem 4rem; align-items: start; }
+  .toc { position: sticky; top: 5.1rem; padding: .8rem .75rem .9rem 0; }
+  .toc p { margin-bottom: .42rem; }
+  .toc ol { padding: 0; margin: 0; list-style: none; }
+  .toc li + li { margin: 0; }
+  .toc a { display: block; padding: .34rem .12rem .34rem .55rem; text-decoration: none; color: var(--muted); border-inline-start: 1px solid var(--rule); font-size: .86rem; line-height: 1.38; }
+  .toc a:hover, .toc a:focus-visible { color: var(--teal); background: var(--wash); }
+  main { min-width: 0; }
+  .section { padding: clamp(1.05rem, 3.3vw, 2.45rem); margin-bottom: 1.15rem; background: var(--white); border: 1px solid var(--rule); border-radius: 16px; }
+  .section > p { max-width: 85ch; }
+  .lede { font-size: 1.04rem; color: var(--muted); margin-bottom: 1.05rem; }
+  .section > :last-child, .tile > :last-child, .callout > :last-child { margin-bottom: 0; }
+  .pair, .trio { display: grid; gap: .8rem; margin-block: .85rem; }
+  .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tile { padding: .95rem; border: 1px solid var(--rule); border-radius: 10px; background: #fcfdf8; }
+  .tile h3 { margin-top: 0; }
+  .tile p, .tile li { font-size: .94rem; }
+  .callout { border-inline-start: 3px solid var(--teal); border-radius: 0 9px 9px 0; padding: .85rem .95rem; background: var(--wash); margin: 1rem 0; }
+  .callout.warm { background: var(--peach); border-color: var(--rust); }
+  .callout h3 { margin: 0 0 .35rem; }
+  .table-wrap { overflow-x: auto; margin: .75rem 0 1rem; border: 1px solid var(--rule); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; line-height: 1.48; }
+  caption { text-align: left; padding: .72rem .8rem; font-weight: 710; background: #f1f5ee; }
+  th, td { text-align: left; vertical-align: top; padding: .72rem .79rem; border-bottom: 1px solid var(--rule); }
+  thead th { background: #eaf2e8; color: #264f41; font-size: .86rem; }
+  tbody tr:nth-child(even) { background: #f9fbf6; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  td p { margin-bottom: .35rem; }
+  .table-wide { min-width: 43rem; }
+  .time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .fine { color: var(--muted); font-size: .85rem; }
+  .fine a { margin-inline-end: .35rem; }
+  .trail { display: flex; flex-wrap: wrap; gap: .42rem; list-style: none; padding: 0; margin: .8rem 0 1rem; }
+  .trail li { margin: 0; border: 1px solid var(--rule); background: #f2f7ee; border-radius: 7px; padding: .35rem .57rem; font-size: .87rem; }
+  .trail li + li::before { content: "→"; color: var(--teal); margin-inline-end: .5rem; }
+  .rubric-score { min-width: 4.5rem; }
+  .rubric-score select { min-width: 3.25rem; border: 1px solid #aebeb1; border-radius: 6px; padding: .2rem .28rem; background: var(--white); }
+  .status-row { display: flex; justify-content: space-between; align-items: center; gap: .8rem; flex-wrap: wrap; }
+  .status-row output { font-weight: 700; }
+  .checklist { list-style: none; padding: 0; margin: .9rem 0 0; }
+  .checklist li { margin: 0; border-top: 1px solid var(--rule); }
+  .checklist label { display: grid; grid-template-columns: 1.05rem minmax(0, 1fr); gap: .65rem; align-items: start; padding: .65rem 0; cursor: pointer; }
+  .checklist input { margin: .27rem 0 0; width: 1rem; height: 1rem; }
+  .meter { display: block; width: 100%; height: .65rem; accent-color: var(--teal); margin: .55rem 0 .25rem; }
+  .sources li { margin-bottom: .6rem; }
+  footer { border-top: 1px solid var(--rule); padding-block: 1rem 1.5rem; color: var(--muted); font-size: .85rem; }
+  footer p { margin: 0; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; gap: .7rem; }
+    .toc { position: static; padding: .3rem 0 .6rem; }
+    .toc ol { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .toc a { border: 1px solid var(--rule); border-radius: 7px; padding: .28rem .55rem; }
+    .jump { display: inline-block; }
+    .hero-grid { gap: 1.25rem; }
+  }
+  @media (max-width: 640px) {
+    .wrap { width: calc(100% - 1.65rem); }
+    .hero-grid, .pair, .trio { grid-template-columns: 1fr; }
+    .hero { padding-top: 1.65rem; }
+    h1 { font-size: clamp(3.15rem, 12vw, 4.6rem); }
+    .facts { gap: .45rem; }
+    .facts dt { font-size: .74rem; }
+    .facts dd { font-size: .91rem; overflow-wrap: anywhere; }
+    .route-status { min-height: 0; }
+    .top-actions { gap: .35rem; }
+    .quiet-button, .jump { padding: .3rem .5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media print {
+    @page { margin: 13mm; }
+    html { scroll-padding-top: 0; }
+    body { font-size: 9.5pt; background: #fff; }
+    .wrap { width: 100%; }
+    .topbar { position: static; background: white; }
+    .top-actions, .toc, .mode-row, .skip { display: none; }
+    .hero { padding: 1rem 0; }
+    .hero-grid { gap: 1rem; grid-template-columns: 1fr 1fr; }
+    h1 { font-size: 35pt; }
+    h2 { font-size: 23pt; }
+    h2, h3 { break-after: avoid; }
+    .layout { display: block; padding: 0; }
+    .section { padding: .85rem 0; margin: 0; border: 0; border-top: 1px solid #bbb; border-radius: 0; }
+    .table-wrap { overflow: visible; }
+    .table-wide { min-width: 0; }
+    th, td { padding: .35rem; }
+    tr, .tile, .callout, figure { break-inside: avoid; }
+    .schematic { box-shadow: none; }
+  }
+</style>
+</head>
+<body id="bas">
+<a class="skip" href="#urun">İçeriğe geç</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#bas"><span class="brand-mark" aria-hidden="true"></span>Kiroween 2026</a>
+    <div class="top-actions">
+      <a class="jump" href="#icerik">İçindekiler</a>
+      <button class="quiet-button" id="print" type="button">Yazdır</button>
+    </div>
+  </div>
+</header>
+<div class="wrap hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">Erdem Atak · Ürün ve teslim raporu · 11 Kasım 2026</div>
+      <h1>Kâğıttan<br><em>oynanabilir</em><br>seviyeye</h1>
+      <p class="intro">El çizimi bir haritayı, tasarımcının düzenleyip hemen yürüyebileceği bir Unreal Engine seviyesine dönüştür.</p>
+      <p class="hero-decision"><strong>Ürünün merkezine tek bir anı koy.</strong> Tasarımcı kâğıttaki bir kapıyı değiştirir, araç yalnızca ilgili parçaları günceller ve çıkışın hâlâ erişilebilir olup olmadığını gösterir.</p>
+    </div>
+    <figure class="schematic">
+      <figcaption class="schematic-title"><strong>Kroki üzerinde bir kapıyı dene</strong><span>Temsili ürün akışı</span></figcaption>
+      <canvas id="plan" width="1080" height="480" aria-label="Üç odalı plan. Giriş solda, çıkış sağda. İkinci koridor üzerindeki kapı düğmelerle değiştirilebilir." role="img">Üç odalı planın çıkışa bağlanan ikinci koridorunda açılıp kapanabilen bir kapı var.</canvas>
+      <div class="mode-row" role="group" aria-label="Kapının durumu">
+        <button class="mode" type="button" id="open-door" aria-pressed="true">Kapı açık</button>
+        <button class="mode" type="button" id="close-door" aria-pressed="false">Kapı kapalı</button>
+      </div>
+      <p class="route-status" id="route-status" aria-live="polite">Çıkış erişilebilir. Rota girişten ikinci koridoru geçerek çıkışa ulaşıyor.</p>
+    </figure>
+  </div>
+  <dl class="facts">
+    <div><dt>Önerilen yarışma rotası</dt><dd>Frankenstein</dd></div>
+    <div><dt>Önerilen iç teslim</dt><dd>3 Aralık · 21.00 TSİ</dd></div>
+    <div><dt>Resmî son teslim</dt><dd>5 Aralık · 01.00 TSİ</dd></div>
+  </dl>
+</div>
+
+<div class="wrap layout">
+<nav class="toc" id="icerik" aria-label="Raporun içindekileri">
+  <p class="eyebrow">İçindekiler</p>
+  <ol>
+    <li><a href="#urun">Ürün ve kapsam</a></li>
+    <li><a href="#teknik">Teknik tasarım</a></li>
+    <li><a href="#kiro">Kiro çalışma düzeni</a></li>
+    <li><a href="#juri">Jüri ve ölçüm</a></li>
+    <li><a href="#takvim">Geliştirme takvimi</a></li>
+    <li><a href="#demo">Demo ve başvuru metni</a></li>
+    <li><a href="#teslim">Teslim ve ödüller</a></li>
+    <li><a href="#kaynaklar">Kaynaklar</a></li>
+  </ol>
+</nav>
+<main>
+<section class="section" id="urun">
+  <h2>Ürün ve kapsam</h2>
+  <p class="lede">Öncelikli kullanıcı, game jam veya bağımsız oyun prototipi için tek katlı bir sahneyi hızla denemek isteyen Unreal seviye tasarımcısı.</p>
+  <p>Bugün bu kullanıcı önce akışı kâğıtta kuruyor, sonra odaları ve geçitleri editörde yeniden inşa ediyor. Kapı yerini değiştirince bloklama, çarpışma ve oynanış kontrolüne dönüyor. Ürün, <strong>kroki → ilk oynanabilir blockout → bir revizyon → yeniden playtest</strong> döngüsünü kısaltmayı hedefliyor. Türkiye saatiyle yaklaşık üç haftalık takvimi tek geliştirici varsayımıyla planladım. Kodun mevcut durumu ve performans ölçümleri bu raporda doğrulanmış kabul edilmiyor.</p>
+
+  <div class="pair">
+    <article class="tile">
+      <h3>İlk sürümde çalışacak akış</h3>
+      <ol>
+        <li>Bir örnek planı aç veya desteklenen PNG/JPEG çizimini yükle. Önce yüksek kontrastlı, üstten görünüşlü ve tek katlı planları destekle.</li>
+        <li>Oda, koridor ve kapıları kroki üzerinde işaretli göster. Kullanıcı belirsiz eşleşmeyi tek seçimle düzeltebilsin.</li>
+        <li>Giriş ve çıkış işaretlerine ek olarak kapı durumu ve oda adı gibi iki not türü kullan. İlk sözlük için <code>START</code>, <code>EXIT</code>, <code>LOCKED</code> ve oda adı yeterli.</li>
+        <li>Unreal sahnesini basit zemin ve duvar parçalarıyla oluştur. Yürü, bir kapıyı düzelt ve yeniden yürü.</li>
+        <li>Değişen parçaları ve varsa geçişi engelleyen kapıyı göster. Onaylanan planı kaydet ve aynı sahneyi tekrar aç.</li>
+      </ol>
+    </article>
+    <article class="tile">
+      <h3>İlk sürümün sınırı</h3>
+      <ul>
+        <li>Bir platform seç. Önerim Windows 11 ve tek sabit Unreal sürümü. Önce yayımlanabilir test paketini ve temiz makine açılışını doğrula.</li>
+        <li>Oda sayısı için başlangıç aralığı 3–8. Geometriyi ızgaraya oturan odalar, düz koridorlar ve iki durumlu kapılarla sınırla.</li>
+        <li>Çok kat, serbest arazi, NPC, envanter, anahtar toplama, çok oyunculu akış, tema editörü ve varlık üretimi sonraki sürümlere ait.</li>
+        <li>Hazır örnek akışı anahtarsız çalışsın. Yüklenen yeni çizimin canlı yorumlanması için varsa sağlayıcı erişimini ayrı ve görünür göster.</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="callout">
+    <h3>Demoda iki farklı kullanıcı işi görünmeli</h3>
+    <p>İlk üretim tasarımcıyı boş editörden kurtarır. Yerel güncelleme ise tasarım kararlarını hızla denemesini sağlar. Bir odanın adı okunmazsa onu elle düzeltmek, bir çıkış kapanırsa engeli sahnede bulmak ürün deneyiminin parçası. İkinci kullanıcı işini korumak, sahneye daha çok dekor eklemekten daha yüksek öncelik.</p>
+  </div>
+
+  <h3>Kategori kararı</h3>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Kategori karşılaştırması">
+    <table>
+      <thead><tr><th scope="col">Kategori</th><th scope="col">Devpost’un aradığı</th><th scope="col">Bu projede karşılığı</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Frankenstein</th><td>Beklenmedik teknolojileri çalışan bir üründe birleştirme.</td><td><strong>Seç.</strong> El çizimi ve yazılı tasarım niyeti, düzenlenebilir sahneye ve test edilebilir rota kontrolüne dönüşüyor.</td></tr>
+        <tr><th scope="row">Resurrection</th><td>Eskimiş bir teknolojiyi güncel bir iş için canlandırma.</td><td>Kâğıt kroki hâlâ kullanılan bir yöntem. Bu kategori, gerçekten eski bir dosya biçimi veya editör iş akışını canlandıran ayrı bir ürün fikri gerektirir.</td></tr>
+        <tr><th scope="row">Skeleton Crew</th><td>Ortak bir iskeletten iki ayrı uygulama ve iki ayrı repo klasörü.</td><td>Ayrı çalışan ikinci uygulama eklemek, ana ürünün test ve teslim süresini azaltır.</td></tr>
+        <tr><th scope="row">Costume Contest</th><td>Ürün işlevini güçlendiren, akılda kalan temalı arayüz.</td><td>Perili bir rota örneğini sunuma al. Turuncu kapı işareti, rota çizgisi ve açık hata dili tasarımcıya doğrudan yardım etsin.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Yakın örnekler farklı ihtiyaçları karşılıyor. Dungeon Alchemist çizilen odaları masaüstü rol yapma haritaları için dolduruyor. TrenchBroom, brush tabanlı oyun motorları için seviye düzenliyor. Buradaki ayrım iddiasını üç iş üzerinden göster: <strong>krokiyi içe aktarma, Unreal’da ilk test ve kroki revizyonundan sonra korunmuş sahne</strong>. Karşılaştırmayı bu araçların tüm özelliklerine ilişkin bir iddiaya genişletme.</p>
+  <p class="fine"><a href="#d1">Devpost kuralları</a> <a href="#pazar">Yakın araçlar</a></p>
+</section>
+
+<section class="section" id="teknik">
+  <h2>Teknik tasarım</h2>
+  <p class="lede">Görsel ve dil modelleri tasarım niyetini okur. Sürüm kontrollü seviye grafiği, Unreal’da neyin üretileceğini ve neyin güncelleneceğini belirler.</p>
+  <ol class="trail" aria-label="Sistem akışı">
+    <li>Kroki ve not</li><li>Geometri ve etiket önerileri</li><li>Onaylı seviye grafiği</li><li>Unreal blockout</li><li>Rota ve çarpışma kontrolü</li>
+  </ol>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Teknik bileşenler">
+    <table class="table-wide">
+      <thead><tr><th scope="col">Bileşen</th><th scope="col">İlk uygulama</th><th scope="col">Başarısızlık durumunda davranış</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Krokiyi çözümleme</th><td>Önce sabit eşikli veya basit kontur tabanlı bir yöntemle odaları ve geçitleri aday olarak çıkar. Bir görsel/dil modeli, el yazısı ve oda ilişkileri için izinli değerlerden bir öneri döndürsün. Görseldeki konum her öneriye iliştirilsin.</td><td>Açık kontur veya düşük güvenli oda/kapı arayüzde işaretlenir. Kullanıcı seçim yapana kadar grafik önceki geçerli sürümü gösterir.</td></tr>
+        <tr><th scope="row">Seviye grafiği</th><td><code>schemaVersion</code>, sabit oda/kapı kimlikleri, ızgara koordinatı, birim ölçeği, kapının bağladığı iki oda ve <code>open|locked</code> durumu. Giriş ve çıkış birer doğrulanmış oda referansı.</td><td>Eksik uç, çakışan kimlik, yetersiz kapı açıklığı veya geçersiz şema uygulanmadan yakalanır. Kapalı rota geçerli bir tasarım durumu olarak uyarı üretir.</td></tr>
+        <tr><th scope="row">Yerel sahne güncellemesi</th><td>İçe aktarmada görsel konumu ve komşulukla önceki ID’yi eşleştir. Grafik farkı, değişen kapı ve bağımlı duvar parçalarını işaretlesin. <code>sourceId</code> ile ilgili Unreal actor’larını bul ve tek işlemde güncelle.</td><td>Eşleştirme belirsizse kullanıcı bağlar. Güncelleme yarıda kesilirse son geçerli sahneyi koru. Üretilen actor ile tasarımcının eklediği dekoru ayrı sahiplikte tut.</td></tr>
+        <tr><th scope="row">Oynanabilirlik</th><td>Açık geçitler üzerinden girişten çıkışa BFS yap. Ardından Unreal’da kapsül geçişi ve spawn boşluğu gibi geometri kontrolleri çalıştır. Playtest aynı sahnede fiziksel sonucu gösterir.</td><td>Grafik ve geometri farklı sonuç verirse kapı veya duvar konumunu göster. Alternatif açık rota bulunursa onu çiz. Yanlış veya eksik sonuçları zaman ölçümünde başarılı sayma.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>İlk teknik sıralama.</strong> Elle yazılmış bir grafikle Unreal içe aktarımını, yerel güncellemeyi ve playtest’i çalıştır. Ardından aynı veri sözleşmesine kroki ayrıştırıcıyı bağla. Kutu tabanlı geometri yeterliyse editör ve paketlenmiş build aynı üretim kodunu kullansın. PCG’yi sahne dekoru veya spline tabanlı parça üretimi somut fayda gösterdiğinde ekle. Editör paneli seçersen Unreal’ın Editor Utility Widget’ı yalnız editör içinde çalışır. Kurulumu erken sınamadan video ve jüri erişimini bu araca bağlama.</p>
+  <div class="pair">
+    <article class="tile">
+      <h3>İlk test paketi</h3>
+      <p>Açık tek rota, kilitli kapı, alternatif rota, yanlış/eksik etiket, aynı girdiyi tekrar içe aktarma ve manuel dekorlu bir revizyon. En az bir rota mantıksal olarak açıkken fiziksel olarak dar olmalı. Örneklerin beklenen grafiğini ve çarpışma durumunu veri olarak sakla.</p>
+    </article>
+    <article class="tile">
+      <h3>Dağıtım kararı</h3>
+      <p>Küçük Windows test build’i ve kurulum adımları aynı sürüm etiketiyle yayımlansın. Örnek seçme, düzenleme ve yürüme ilk açılışta çalışsın. Paketlenmiş içe aktarma gecikirse aynı sözleşmeyi kullanan editör aracı ile test build’inin kapsamını README’de açık yaz ve jüri erişimini erken dene.</p>
+    </article>
+  </div>
+  <p class="fine"><a href="#ue">Unreal Engine belgeleri</a></p>
+</section>
+
+<section class="section" id="kiro">
+  <h2>Kiro çalışma düzeni</h2>
+  <p class="lede">Eklerdeki Kiro vaka çalışması, ajan verimini bağlam, açık gereksinimler ve erken doğrulamayla ilişkilendiriyor. Bu proje için karşılığı, kod üretilmeden önce çizim ve sahne arasındaki sözleşmeyi yazmak.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Kiro vaka çalışmasından projeye aktarılan uygulamalar">
+    <table class="table-wide">
+      <thead><tr><th scope="col">Kiro eklerindeki bulgu</th><th scope="col">Projede uygulanacak karar</th><th scope="col">Jüriye gösterilecek iz</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Ajana kalıcı bağlam ver</th><td>Steering’e proje haritasını, Unreal sürümünü, koordinat ve ölçek kurallarını, lisans kaynaklarını ve test komutunu yaz. Oturuma özgü kararı gerektiğinde repo belgesine taşı.</td><td>Bir ajan yeni oturumda şemayı ve test komutunu aynı repodan bulur.</td></tr>
+        <tr><th scope="row">Başlangıçta çalışma biçimine yatırım yap</th><td>İlk 48 saatte küçük spec, sabit örnek veri ve bir test koşusu hazırla. Takvimin kısa olduğu yerde uygulama maliyeti için ölçülebilir ilk eşik belirle.</td><td>İlk manuel prototip süresi, ilk spec ve sonraki benzer işlerin yeniden çalışma süresi.</td></tr>
+        <tr><th scope="row">Ajanlara sınırı belli görevler ver</th><td>Şema sabitlendikten sonra kroki çözümleme, Unreal içe aktarımı ve test verileri ayrı görev olabilir. Aynı actor üretim dosyasını birden çok görev birlikte değiştirmesin.</td><td>Görev bağımlılıkları ve incelenmiş, ayrı commit’ler. İnsan kararı şema, tasarım ve birleştirmede görünür.</td></tr>
+        <tr><th scope="row">Niyeti koddan önce yaz</th><td><code>requirements.md</code> ile davranışı, <code>design.md</code> ile grafik farkı ve hataları, <code>tasks.md</code> ile uygulanabilir sırayı bağla. Örneğin gereksinim kimliğini testte ve commit açıklamasında kullan.</td><td>Bir kullanıcı gereksinimi, uygulama değişikliği ve test çıktısı birbirini işaret eder.</td></tr>
+        <tr><th scope="row">Testi erken çalıştır</th><td>Şema ve örnekler değiştiğinde hızlı hook çalışsın. Entegrasyon ve Windows açılış testleri birleştirme ve sürüm öncesinde koşsun.</td><td>Bir örnek kusur, başarısız test, düzeltme ve geçen koşu. Aynı komut README’de.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Kiro’nun keşiften yayına akışını küçük ölçekte uygula. Önce tek bir özellik ve örnek seviye ile başla. Ardından yapılandırılmış gereksinimi deneyip ilk oynanabilir çıktıyı al. İşe yarayan steering ve test kurallarını ikinci özelliğe taşı. Son haftada sürüm alma ve hata düzeltme rutinini bu kurallarla sürdür. Bu bir <em>greenfield</em> proje. Geliştirme sırasında oluşan kodu güncel spec ve testlerle korumak, Kiro sayfasındaki mevcut kod tabanına bağlam ekleme yaklaşımını da küçük ölçekte kullanır.</p>
+
+  <h3>Amazon vaka sayıları neyi ölçüyor?</h3>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Amazon vaka çalışması sayıları">
+    <table class="table-wide">
+      <thead><tr><th scope="col">Vaka</th><th scope="col">Kiro’nun aktardığı</th><th scope="col">Nasıl yorumladım?</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Amazon Bedrock</th><td>6 mühendis, 76 gün. Kişi başına haftalık commit 2’den 40’a, bildirilen bireysel kazanım 20 kata kadar.</td><td>40 ÷ 2 = 20, commit sıklığının oranı. İlk 30 kişilik ve 12–18 aylık kapsam tahmini ayrı bir kıyas. Projede tamamlanan, testten geçen iş ve insan süresi tutulmalı.</td></tr>
+        <tr><th scope="row">Amazon Prime Video</th><td>6 mühendisle 10 günlük sprint, 556’ya karşı 96 commit. Metinde yaklaşık 6 kat ve 90 haftalık tahminin 24 haftaya inmesi birlikte geçiyor.</td><td>556 ÷ 96 ≈ 5,79 ve 90 ÷ 24 = 3,75. Bunlar farklı karşılaştırmalar. Odaklanma, otomasyon ve erişilebilir alan bilgisinin etkisini bu verilerden ayrı ayrı çıkarmak mümkün değil.</td></tr>
+        <tr><th scope="row">Amazon Stores</th><td>Birden çok ekibin pilotunda 4,5 kat medyan ve üst uçta 10 katı aşan sonuçlar.</td><td>Satıcı tarafından raporlanan ekip sonuçları. Küçük bir solo hackathon projesi için çarpan tahmini olarak kullanma. İlk ve ikinci özellikte test ve inceleme yükünü izle.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="fine">Eklerdeki ilk haftalarda yavaşlama ve bazı ekiplerde elle yazılan kod oranının %1–2’ye düşmesi de ekip anlatımlarına dayanıyor. Bu yarışmada ölçülecek birim, <strong>kabul testini geçen özellik</strong>. Kiro sayfasındaki oturumlar arası bellek ve spec–kod uyumu iddiasını repo dosyaları, gereksinim kimlikleri ve tekrar çalıştırılabilir testlerle somutlaştır. <a href="#k1">Kiro vaka çalışması ve iki ek</a></p>
+
+  <h3>Yarışma için Kiro kullanımının kanıtı</h3>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Kiro özellikleri ve kanıt planı">
+    <table class="table-wide">
+      <thead><tr><th scope="col">Özellik</th><th scope="col">Bu projedeki görev</th><th scope="col">Eklenecek kanıt</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Specs ve steering</th><td>Kiro IDE’de gereksinim, tasarım ve görev dosyalarını oluştur. Sahne sahipliği ve ID eşleştirme kurallarını steering’e koy. İlk serbest istem ve spec’li küçük görev arasındaki farkı kaydet.</td><td>Üç spec dosyası, kısa steering, bir gereksinimden teste ve commit’e iz.</td></tr>
+        <tr><th scope="row">Agent hooks</th><td>Grafik şeması veya fixture değişince yerel doğrulama ve hızlı regresyon komutu çalışsın. Tam Unreal build’ini ayrı bir sürüm adımında çalıştır.</td><td><code>.kiro/hooks/</code> ve gerçek bir hata örneği. Hook hangi değişikliği yakaladı ve nasıl düzelttin?</td></tr>
+        <tr><th scope="row">Property-based testing</th><td>IDE’nin correctness akışından yararlan veya aynı özellikleri CI’da bir PBT kütüphanesiyle test et. Aynı girdiyi tekrar uygulamak actor eklememeli. Bir kapı değişince etkilenmeyen actor kimlikleri ve manuel düzenlemeler korunmalı.</td><td>Rastgele oluşturulan küçük grafikler, yeniden çalıştırılabilir başarısız örnek ve düzeltme. Çarpışma/playtest için ayrıca entegrasyon testi.</td></tr>
+        <tr><th scope="row">IDE, CLI, Web ve Crew</th><td>IDE’de spec ve sahne değişikliği. CLI’da test ve paketleme komutları. Web veya Crew’u, aynı repo bağlamıyla bağımsız inceleme veya test verisi üretimi gerçekten zaman kazandırırsa dene. Mobil, isteğe bağlı takip yüzeyi.</td><td>Kullandığın yüzey, görev, girdi, çıkan değişiklik ve insan incelemesi. Her yüzeyi kullanmak için yapay iş ekleme.</td></tr>
+        <tr><th scope="row">Custom agent</th><td>Bir inceleme ajanına seviye sözleşmesi, regresyon ve kayıtlı test komutunu ver. Geometri ve kullanıcı dekorunun korunması için PR incelemesi üretmesini iste.</td><td>Ajanın bulduğu somut sorun ve onaylanan düzeltme. Örnek olarak oda adı değişince yanlış ID eşleşmesi.</td></tr>
+        <tr><th scope="row">MCP ve Powers</th><td>İhtiyaç oluşursa salt okunur sahne doğrulama raporunu MCP’den ajana okut. Power’ı, test veya yayın işinde tekrar kullanılabilir bir entegrasyon sağlıyorsa değerlendir. Elle çalıştırılan komutun yeterli olduğu yerde basit tut.</td><td>Bir önce/sonra örneği. Ajan hangi veriye erişti, hangi adım kısaldı ve sonuç nasıl denetlendi?</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pair">
+    <article class="tile">
+      <h3>İlk kabul ölçütü</h3>
+      <p><strong>R-03 · Kapı revizyonu.</strong> Kullanıcı daha önce içe aktardığı planda bir kapıyı kapatıp yeniden içe aktardığında araç yeni rota durumunu göstermeli. Etkilenmeyen oda actor’ları ve kullanıcı dekoru korunmalı. Aynı değişiklik ikinci kez uygulanınca actor sayısı artmamalı.</p>
+      <p class="fine">Bunu normal örnek, otomatik test ve demo sahnesi olarak tek veri sözleşmesine bağla.</p>
+    </article>
+    <article class="tile">
+      <h3>Geliştirme deneyi</h3>
+      <p>Benzer büyüklükte iki küçük göreve aynı model, araç ve bitiş ölçütünü uygula. Birinde serbest istem, diğerinde kısa spec ve steering kullan. İnsan çalışma süresini, yeniden istem sayısını, ilk geçen test süresini ve sonradan bulunan hatayı kaydet.</p>
+      <p class="fine">Görev farkını ve tek geliştiriciyle ölçtüğünü yaz. Ham logu sakla. Ürün performansı deneyini ayrıca yap.</p>
+    </article>
+  </div>
+
+  <pre aria-label="Önerilen repo düzeni"><code>.kiro/
+  specs/sketch-to-level/   requirements.md · design.md · tasks.md
+  steering/              ürün, veri sözleşmesi ve test kuralları
+  hooks/                 şema ve örnek doğrulaması
+examples/                kroki, beklenen grafik ve rota sonuçları
+tests/                   grafik, yerel güncelleme, Unreal smoke testi
+docs/                    Kiro kullanım yazısı ve ölçüm yöntemi
+LICENSE
+README.md</code></pre>
+  <p class="fine" style="margin-top:.75rem"><a href="#k2">Kiro Specs, Steering, Hooks ve Correctness belgeleri</a> <a href="#k3">Kiro yüzeyleri ve genişletmeler</a></p>
+</section>
+
+<section class="section" id="juri">
+  <h2>Jüri ve ölçüm</h2>
+  <p class="lede">İlk aşama, kategoriye uygunluk ve Kiro’nun makul kullanımı için geçer/kalır. İkinci aşamada beş kriterin her biri 10 puan ve %20 ağırlık taşıyor.</p>
+  <p>Temayı, ürünü ve gerçek Kiro kullanımını ilk 30 saniye ile README’nin ilk ekranında görünür yap. Jüri uygulamayı ayrıca kurmadan video ve açıklamadan değerlendirme yapabilir. Birincil kullanıcı işi ile kanıtı bu iki yerde eşleştir.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Jüri kriterleri ve kanıt tablosu">
+    <table class="table-wide" id="rubric">
+      <thead><tr><th scope="col">Resmî kriter</th><th scope="col">Ürün kararı</th><th scope="col">Kanıt ve bitiş ölçütü</th><th scope="col">Öz puan</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Potansiyel etki</th><td>Seviye tasarımcısının ilk blockout ve bir düzeltme döngüsüne odaklan.</td><td>Manuel Unreal ile süre ve başarı kıyası. Küçük pilotta 5 katılımcı hedefle. Örnek hedef 5 kişiden 4’ünün yardım almadan ilk playtest’e ulaşması.</td><td class="rubric-score" data-score="impact"></td></tr>
+        <tr><th scope="row">Teknik uygulama</th><td>Kiro ile gereksinim, test ve kodu aynı kullanıcı işine bağla. Geometriyi doğrulanmış grafikten üret.</td><td>Spec, steering, hook, test ve commit izi. Yerel güncellemenin koruduğu actor ve manuel değişiklik sayısını göster.</td><td class="rubric-score" data-score="technology"></td></tr>
+        <tr><th scope="row">Tasarım</th><td>Tek düzenleme yüzeyinde kroki, algılanan nesne, 3B sonuç ve hata konumu.</td><td>Temiz kurulumda yükle → düzelt → oyna → yeniden kaydet. Klavye erişimi, okunur renkler ve simgeyle desteklenen durum metni.</td><td class="rubric-score" data-score="design"></td></tr>
+        <tr><th scope="row">Yenilik ve fikir</th><td>Eskiz ve yazılı niyeti düzenlenebilir Unreal sahnesine bağla. Değişiklikten sonra doğrulamayı yinele.</td><td>Aynı planın iki sürümünü, sadece etkilenen sahne parçalarının değiştiği örneği ve alternatif rotayı göster.</td><td class="rubric-score" data-score="innovation"></td></tr>
+        <tr><th scope="row">Sunum</th><td>İlk saniyelerde problem ve sonuç. Tek, takip edilebilir ekran kaydı.</td><td>Yaklaşık 2 dakika 40 saniyede gerçek cihazda uçtan uca akış ve bir hata düzeltmesi. İngilizce anlatım veya eksiksiz İngilizce çeviri.</td><td class="rubric-score" data-score="presentation"></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="status-row">
+    <output id="score-result" aria-live="polite">Öz değerlendirme henüz girilmedi</output>
+    <span class="fine">Kendi hazırlık puanın · 0–10 / kriter</span>
+  </div>
+  <p class="fine" style="margin-top:.45rem">0 kanıt yok, 5 test edilebilir bir örnek, 8 tekrarlanabilir kanıt ve 10 güçlü dış doğrulama için önerilen öz değerlendirme çıpaları. Resmî eşitlikte jüri bağlı projeleri 20 puan/kriter üzerinden baştan değerlendirir ve gerektiğinde tavanı tur başına 10 puan artırır. <a href="#d1">Devpost değerlendirme kuralları</a></p>
+
+  <h3>Ürünü nasıl ölçeceksin?</h3>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Önerilen proje ölçümleri">
+    <table class="table-wide">
+      <thead><tr><th scope="col">Ölçüm</th><th scope="col">Protokol</th><th scope="col">Raporlama</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">İlk oynanabilir seviyeye süre</th><td>Benzer zorlukta iki planla manuel Unreal blockout ve araçlı akışı karşılaştır. Aynı başlangıç materyali ve aynı çıkış ölçütü. Kurulum ve elle düzeltme sürelerini ayrıca tut.</td><td>Kişi bazında ham saniyeler, medyan, başarı sayısı. Küçük örneklemde doğrulama niteliğinde raporla. Başarısız işleri paydada göster.</td></tr>
+        <tr><th scope="row">Kapı revizyonuna süre ve yan etki</th><td>Kapıyı taşı veya kilitle. Tam yeniden üretim ve yerel güncelleme aynı senaryoda. Çalışma süresiyle birlikte eklenen, silinen ve korunan actor’ları say.</td><td>Grafik farkı ve süre. Aynı sahne düzenlemesinin korunduğunu ekran kaydı ve test çıktısıyla göster.</td></tr>
+        <tr><th scope="row">Algılama ve rota güvenilirliği</th><td>Başlangıç hedefi 10 önceden etiketli kroki. Oda ve kapı eşleşmesi, yanlış pozitif uyarı, kullanıcı düzeltmesi ve başarılı import kaydı. Grafik doğrulaması ve fiziksel test için ayrı beklenen sonuçlar.</td><td>Örneğin en az 8/10 desteklenen çizim için elle düzenleme öncesi doğru temel topoloji hedefi. Kaç örnek kullanıldığını ve hata türlerini yayımla.</td></tr>
+        <tr><th scope="row">Teslim kullanılabilirliği</th><td>Geliştirme hesabı, API anahtarı veya önceden kurulmuş repo olmadan jüri akışını farklı bir Windows oturumunda dene.</td><td>İndirme boyutu, açılış süresi, tamamlanan adımlar, test build sürümü ve bilinen sınırlamalar.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Elle ve araçla yapılan denemelerde sıra etkisini azaltmak için katılımcılar arasında sırayı değiştir. İlk sürüm ölçütleri ürün hedefi. Sonuç oluştuğunda hedefleri gerçek ham ölçümle güncelle.</p>
+</section>
+
+<section class="section" id="takvim">
+  <h2>Geliştirme takvimi</h2>
+  <p class="lede">Önce elle hazırlanmış veriden çalışan bir sahne çıkar. Kroki algılaması ve temalı sunum, bu çalışır zincirin üzerine gelsin.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Geliştirme ve teslim takvimi">
+    <table class="table-wide">
+      <thead><tr><th scope="col">Tarih · TSİ</th><th scope="col">Bitirilecek iş</th><th scope="col">Bir sonraki aşamaya geçme koşulu</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="time">11–13 Kasım</th><td>Yeni repo ve ilk Kiro spec’i. Unreal sürümünü sabitle. Üç odalı bir kroki, beklenen grafik, açılabilen bir Windows deneme build’i.</td><td>Elle yazılmış grafikten sahne oluşur. Girişten çıkışa yürünebilir. Aynı kodla temiz build denenir.</td></tr>
+        <tr><th scope="row" class="time">14–18 Kasım</th><td>Dar kapsamlı kroki algılama, yazı etiketleri, elle düzeltme ve üstten görünüş. Bir normal, bir hatalı örnek.</td><td>Örnek PNG, geçerli grafiğe dönüşür. Belirsiz bir kapı kullanıcı seçimiyle düzeltilebilir.</td></tr>
+        <tr><th scope="row" class="time">19–23 Kasım</th><td>Kapı revizyonu, yerel actor güncellemesi, rota ve çarpışma denetimi. Hook ve ilk PBT.</td><td>Kapıyı kapat ve aç. Etkilenmeyen odalar ve tasarımcının eklediği dekor korunur, çıkış durumu doğru değişir, paketlenmiş demo yeniden açılır.</td></tr>
+        <tr><th scope="row" class="time">24–28 Kasım</th><td>Küçük kullanıcı pilotu, manuel kıyas, desteklenen çizim testleri ve arayüz düzeni.</td><td>Ham ölçümler kaydedilir. Yeni kullanıcı bir örneği açıp oynayabilir ve hatayı yardım almadan bulabilir.</td></tr>
+        <tr><th scope="row" class="time">29 Kasım–2 Aralık</th><td>Sürüm adayı, İngilizce README, Kiro yazısı, açık kaynak lisansı, Devpost formu ve 2 dakika 40 saniyelik video. Çalışan ürün tamamlanırsa blog ve sosyal gönderi.</td><td>Repo, build ve YouTube URL’leri oturum açılmamış tarayıcıda denenir. Bir kişi baştan sona kurulum yapar.</td></tr>
+        <tr><th scope="row" class="time">3 Aralık · 21.00</th><td>Önerilen iç son tarih. Sürümü etiketle, formdaki İngilizce malzemeyi ve öğrenci bilgilerini kontrol et, teslimi tamamla.</td><td>Devpost kaydı gönderilmiş durumda ve üç temel bağlantı çalışıyor. 28 saatlik tampon kalır.</td></tr>
+        <tr><th scope="row" class="time">5 Aralık · 01.00</th><td><strong>Resmî son tarih.</strong> 4 Aralık Cuma 14.00 PST.</td><td>Geç başvuru kabul edilmiyor. Jüri erişimini değerlendirme sonuna kadar açık tut.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <article class="tile">
+      <h3>Gecikmede kapsamı nereden kesmeli?</h3>
+      <p>Önce ek tema ve oda dekorunu, sonra sınırsız not yorumlamayı çıkar. Paketlenebilir sahne ve kapı revizyonunu koru. İlk etiket denemeleri güvenilir değilse sabit not sözlüğü ve açık onay ekranıyla devam et. Yeni çizimle çalışan yolu ve örnek veriyle çalışan yolu açıklamada doğru adlandır.</p>
+    </article>
+    <article class="tile">
+      <h3>İlk çalışma oturumu</h3>
+      <ol>
+        <li>Özgün bir üç oda krokisi çiz. Aynı planın ikinci kopyasında yalnızca bir kapıyı değiştir.</li>
+        <li>Beklenen oda/kapı grafiğini elle yaz. Bir açık ve bir engellenmiş rota sonucunu kaydet.</li>
+        <li>Kiro spec’ine bu iki örneği ve kabul ölçütünü bağla. İlk görevi Unreal’a içe aktarıp yürümekle bitir.</li>
+      </ol>
+    </article>
+  </div>
+  <h3>Kiro kredisi ve destek</h3>
+  <p>Başvurundaki <strong>4.000 Kiro kredisi</strong> için onay bilgisi var. Kodun hesaba uygulandığını Kiro kullanım ekranında doğrula. Devpost kaynakları yeni istekler için <strong>1 Aralık 23.00 TSİ</strong>, kod kullanımı için <strong>4 Aralık PT</strong> tarihini veriyor. Hesaba eklenen kredilerin sona ermesi 31 Aralık 23.59 PT, Türkiye’de <strong>1 Ocak 2027 10.59</strong>. Kaynak sayfasına göre tek seferlik tahsis, Kiro hesabı, kullanıcı veya AWS hesap kimliği ve kimlik doğrulaması gerektiriyor. Kiro geliştirme kredisi ile ürünün canlı model hizmeti ve dağıtım maliyetini ayrı izle.</p>
+  <p>İlk hafta krediyi küçük spec ve entegrasyon işlerine harca. Test, paketleme ve hata düzeltmesine kalan bakiyeden pay ayır. 11 Kasım Build Session 21.00 TSİ idi. Kiro Discord’daki <code>#kiroween-hackathon</code> kanalı ve iki haftada bir pazartesi 20.30 TSİ office hours, ürünün platformu veya teslimiyle ilgili somut sorular için kullanılabilir. Takım aramak istersen Devpost Participants sekmesi isteğe bağlı.</p>
+  <p class="fine"><a href="#d2">Devpost Resources ve etkinlikler</a> <a href="#d1">Resmî takvim</a></p>
+</section>
+
+<section class="section" id="demo">
+  <h2>Demo ve başvuru metni</h2>
+  <p class="lede">Aynı krokinin iki sürümünü kullan. İzleyen kişi dönüşümü, tek bir değişikliğin etkisini ve oynanabilirlik kontrolünü bir bakışta takip edebilmeli.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Demo videosu zaman çizelgesi">
+    <table>
+      <thead><tr><th scope="col">Süre (dk:sn)</th><th scope="col">Ekran</th><th scope="col">Anlatılacak değer</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="time">0:00–0:15</th><td>El çizimi ve aynı planın Unreal sahnesi.</td><td>Kullanıcı kim ve ilk oynanabilir sahneye giderken nerede vakit kaybediyor?</td></tr>
+        <tr><th scope="row" class="time">0:15–0:45</th><td>PNG yükle, oda/kapı işaretlerini aç, bir belirsiz etiketi düzelt.</td><td>Geometri ve yazılı niyet nereden geliyor, kullanıcı neyi kontrol ediyor?</td></tr>
+        <tr><th scope="row" class="time">0:45–1:10</th><td>Unreal’da seviyeyi üret ve çıkışa yürü.</td><td>Ortaya çıkan şey, düzenlenebilen ve yürünebilen bir sahne.</td></tr>
+        <tr><th scope="row" class="time">1:10–1:55</th><td>Kapıyı değiştir, yeniden içe aktar, etkilenen parçayı ve kapanan rotayı göster. Kapıyı düzeltip yeniden yürü.</td><td>Frankenstein birleşimi ve yerel güncelleme aynı senaryoda kanıtlanıyor.</td></tr>
+        <tr><th scope="row" class="time">1:55–2:25</th><td>Bir Kiro gereksinimi, bir hook koşusu ve ilgili test. Varsa pilotun tek gerçek ölçümü.</td><td>Geliştirme yöntemi bir hatayı nasıl önledi? Ölçüm hangi koşullarda yapıldı?</td></tr>
+        <tr><th scope="row" class="time">2:25–2:40</th><td>Temiz kapanış, çalışan build ve GitHub bağlantısına işaret.</td><td>Jüri aynı örneği nasıl deneyebilir?</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <article class="tile">
+      <h3>Devpost açıklamasında dört kısa parça</h3>
+      <ol>
+        <li>Kullanıcı ve sorun. Küçük Unreal projelerinde seviye akışının kâğıttan yeniden kurulması.</li>
+        <li>Ürün. Kroki, yazılı not, düzenlenebilir sahne, rota kontrolü ve değişiklik kapsamı.</li>
+        <li>Kanıt. Denenen örnek, ölçülen sonuç ve ilk sürümün desteklediği çizim tipi.</li>
+        <li>Deneme yolu. Bir test build’i, örnek dosya ve üç kısa adım.</li>
+      </ol>
+    </article>
+    <article class="tile">
+      <h3>Kiro kullanım yazısında üç iz</h3>
+      <ol>
+        <li>Bir spec gereksinimi ve steering ile ajana verdiğin kalıcı bağlam.</li>
+        <li>Hook veya PBT’nin yakaladığı gerçek hata, commit ve yeniden çalışma.</li>
+        <li>İki çalışma biçimi arasındaki gözlem, ölçüm koşulu ve hangi Kiro yüzeyinin hangi işte kullanıldığı.</li>
+      </ol>
+    </article>
+  </div>
+  <p>Temayı bir perili evin bloke edilen geçidiyle işlevsel kıl. Rota çizgisi ve kapı durumu renk, metin ve işaretle okunabilsin. Video herkese açık YouTube yayını olmalı ve hedef cihazda gerçek uygulamayı göstermeli. Üç dakikanın altında kal, yalnız kullanım hakkı olan görsel, ses ve markaları kullan. Bu rapor Türkçe. Yarışma malzemelerini İngilizce hazırla veya eksiksiz İngilizce çevirilerini ekle.</p>
+  <p class="fine"><a href="#d1">Video, erişim ve dil kuralları</a></p>
+</section>
+
+<section class="section" id="teslim">
+  <h2>Teslim ve ödüller</h2>
+  <p class="lede">Önce geçerli bir başvuru, sonra bonuslar. Aynı kanıtları ürün, öğrenci ve demo başlıkları için yeniden kullan.</p>
+  <div class="callout warm">
+    <h3>Yarışma penceresi ve erişim</h3>
+    <p>Yeni çalışma penceresi <strong>30 Ekim 19.00–5 Aralık 01.00 TSİ</strong>. Bu pencere öncesinde başlamış projeler uygunluk dışı. Standart kütüphane ve başlangıç şablonları kullanılabilir. Birleştirilen diğer önceden var olan işi açıkla ve gerekli kullanım haklarını kontrol et. Yarışma çevrimiçi, AWS sponsor ve Devpost yönetici. Takım üst sınırı üç. Katılımcılar ikamet yerinde reşit olmalı ve coğrafi uygunluk kurallarını karşılamalı. Takımla girilirse tek bir temsilci belirlenir.</p>
+    <p>Ürün jüri için <strong>30 Ocak 2027 00.00 TSİ</strong> değerlendirme bitişine kadar ücretsiz erişilebilir olmalı. Değerlendirme 17 Aralık 00.00 TSİ’de başlıyor. Sonuç duyurusu yaklaşık 3 Şubat 2027 20.00 TSİ. Giriş gerekiyorsa jüri bilgilerini yalnızca özel form alanına yaz.</p>
+  </div>
+
+  <div class="status-row">
+    <h3 style="margin:0">Devpost teslim kontrolü</h3>
+    <output id="check-count" aria-live="polite">0 / 8 tamamlandı</output>
+  </div>
+  <progress id="check-progress" class="meter" max="8" value="0" aria-label="Teslim kontrol listesi ilerlemesi"></progress>
+  <p class="fine">Tarayıcı yerel saklamayı destekliyorsa işaretler aynı tarayıcıda kalır.</p>
+  <ul class="checklist" id="checklist">
+    <li><label><input type="checkbox" data-check="fresh"><span><strong>Yeni proje ve tek kategori.</strong> Yarışma süresinde inşa edilen çalışan uygulama, Frankenstein ve uygun bonuslar seçili.</span></label></li>
+    <li><label><input type="checkbox" data-check="github"><span><strong>Herkese açık GitHub repo.</strong> Açık kaynak lisansı About bölümünde görünür. Kod, gerekli varlıklar, örnekler ve kurulum/test adımları mevcut. Devpost GitHub bağlantısı istiyor.</span></label></li>
+    <li><label><input type="checkbox" data-check="kiro"><span><strong>Repo kökünde <code>.kiro/</code>.</strong> Kiro kullanımının gerçek izleri sürümde var. Dizin ve alt klasörler <code>.gitignore</code> ile dışlanmıyor. Kiro kullanım yazısı forma ekli.</span></label></li>
+    <li><label><input type="checkbox" data-check="build"><span><strong>Çalışan uygulama veya test build’i URL’si.</strong> Temiz ortamda denendi. Erişim ve varsa jüri hesabı özel alanda, süre sonuna kadar geçerli.</span></label></li>
+    <li><label><input type="checkbox" data-check="english"><span><strong>İngilizce malzemeler.</strong> Ürün açıklaması, Kiro yazısı, video/çeviri ve test talimatları değerlendirilebilir. Örnek veriyle canlı özelliğin kapsamı doğru yazıldı.</span></label></li>
+    <li><label><input type="checkbox" data-check="youtube"><span><strong>Herkese açık YouTube videosu.</strong> Üç dakikanın altında, hedef cihazda gerçek çalışma görüntüsü ve kullanım hakkı olan içerik.</span></label></li>
+    <li><label><input type="checkbox" data-check="bonus"><span><strong>Seçilen bonusların bilgileri.</strong> Öğrenci belgeleri/alanları hazır. Uygunsa blog, sosyal gönderi ve diğer bonusların bağlantıları ekli.</span></label></li>
+    <li><label><input type="checkbox" data-check="sent"><span><strong>Devpost gönderimi tamamlandı.</strong> Taslağı aç, son sürümün linklerini doğrula ve resmî tarihten önce gönderim durumunu kontrol et.</span></label></li>
+  </ul>
+
+  <h3>Ödül hedefleri</h3>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Kiroween ödülleri ve başvuru önerisi">
+    <table class="table-wide">
+      <thead><tr><th scope="col">Ödül</th><th scope="col">Tutar ve koşul</th><th scope="col">Bu proje için öncelik</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Genel 1–3</th><td>30.000 / 20.000 / 10.000 ABD doları. Tüm uygun kategoriler arasında.</td><td>Beş kriteri de güçlü tut. Doğrulanmış gerçek kullanım ve temiz sunum ortak kaldıraç.</td></tr>
+        <tr><th scope="row">Kategori</th><td>Dört kategoride ayrı ayrı 5.000 ABD doları. Tek genel ödül veya tek kategori ödülü, ayrıca uygun bonuslar.</td><td>En doğal hedef Best Frankenstein. Kroki, not, yerel sahne güncellemesi ve rota kontrolü birlikte demoda.</td></tr>
+        <tr><th scope="row">Best Student Project</th><td>Her kategoride bir kazanan. 1.500 ABD doları ve bir yıl Kiro Pro Max. Tüm takım üyeleri öğrenci olmalı.</td><td>Hacettepe’deki yüksek lisans öğrenciliğin için seç. LinkedIn, okul e-postası, yıl, derece ve okul adını ekle. Gerektiğinde güncel kayıt belgesi sun.</td></tr>
+        <tr><th scope="row">Best Demo</th><td>1.000 ABD doları. Ek başvuru yok. Genel puanda ilk %10 içinden Sunum puanı en yüksek uygun proje.</td><td>Ürünün aynı akışını güçlendirir. Bir çekimde çalışan kapı revizyonuna ve ses kalitesine zaman ayır.</td></tr>
+        <tr><th scope="row">Bonus Blog</th><td>En yüksek puanlı 100 uygun başvuruya 2.000 kredi. Yarışma süresinde üçüncü taraf platformda açık gönderi, Kiroween 2026 ibaresi ve formda URL.</td><td>Kiro kullanım yazısındaki gerçek test vakasını bloga genişlet. Ana teslim hazır olduğunda tamamla.</td></tr>
+        <tr><th scope="row">Social Blitz</th><td>5 kazanana üç ay Kiro Pro+. Yarışma süresinde açık gönderi, ilk ifade <code>#KiroweenHackathon26</code>, kişisel Kiro içgörüsü ve formda URL.</td><td>Gerçek bir geliştirme gözlemini ve kısa kapı revizyonu klibini paylaş. Hesap ve proje bilgileri tutarlı olsun.</td></tr>
+        <tr><th scope="row">Best Kiro Crew App</th><td>1.000 ABD doları. Yeni bir Crew app, aynı GitHub hesabında ayrı açık repo ve işlev yazısı. Resmî değerlendirme, Crew app bağlantısı olan uygun ilk 50 başvuru arasından.</td><td>Ana teslim kapandıysa ve tekrarlanabilir bir sahne kalite aracı oluştuysa değerlendir. Crew ile geliştirme yapmanın ötesinde çalışan bir Crew uygulaması gerekir.</td></tr>
+        <tr><th scope="row">Best Startup Project</th><td>10.000 ABD doları. Uygun startup profili, kuruculuk teyidi, LinkedIn ve startup sitesi.</td><td>Yalnız gerçek ve uygun bir kurucu profili varsa seç.</td></tr>
+        <tr><th scope="row">Ghost of Kiroween Past</th><td>2.000 ABD doları. Devpost 2025 kaydını doğrular. 2026 projesi yeni olmalı.</td><td>2025 kaydı varsa seç.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="fine">Paylaşılan Devpost ekranında 12.252 katılımcı ve 100.000 ABD doları nakit ödül havuzu, ayrıca kredi ve abonelikler görülüyor. Katılımcı sayısı bir ekran anı. First Online Hackathon, X Hackathons, Hackathon Winner ve Generalist, Devpost profil başarımları olarak listeleniyor. <a href="#d1">Ödül kuralları</a> <a href="#d3">Devpost etkinlik sayfası</a></p>
+</section>
+
+<section class="section" id="kaynaklar">
+  <h2>Kaynaklar</h2>
+  <p class="lede">Resmî şartlar Devpost’a, ekip sonuçları Kiro’nun yayımladığı vaka anlatımına dayanıyor. Ürün kapsamı, takvim ve ölçüm eşikleri bu proje için öneri.</p>
+  <ul class="sources">
+    <li id="d1"><strong>Devpost · Official Rules.</strong> Uygunluk, tarih, teslim ve dil, jüri ağırlıkları, eşitlik ve ödüller. <a href="https://kiroween.devpost.com/rules">Resmî kurallar</a></li>
+    <li id="d2"><strong>Devpost · Resources.</strong> Kredi başvurusu, kod kullanımı, Kiro Discord ve Build Session. <a href="https://kiroween.devpost.com/resources">Kaynaklar ve etkinlikler</a></li>
+    <li id="d3"><strong>Devpost · Kiroween 2026.</strong> Kullanıcının paylaştığı yarışma ekranı ve resmî özet. <a href="https://kiroween.devpost.com/">Etkinlik sayfası</a></li>
+    <li id="k1"><strong>Kiro · Frontier engineering teams.</strong> İki ekte aynı vaka anlatımı bulunuyor. Ekler <em>Yapıştırılan metin(20261111-185530).txt</em> ve <em>Yapıştırılan metin (2)(20261111-185709).txt</em>. <a href="https://kiro.dev/topics/frontier-teams/">Kiro vaka sayfası</a></li>
+    <li id="k2"><strong>Kiro · Geliştirme belgeleri.</strong> <a href="https://kiro.dev/docs/specs/">Specs</a> · <a href="https://kiro.dev/docs/steering/">Steering</a> · <a href="https://kiro.dev/docs/hooks/">Hooks</a> · <a href="https://kiro.dev/docs/specs/correctness/">Correctness</a></li>
+    <li id="k3"><strong>Kiro · Ürün yüzeyleri ve genişletmeler.</strong> <a href="https://kiro.dev/docs/">Genel belgeler</a> · <a href="https://kiro.dev/docs/crew/apps/">Crew Apps</a></li>
+    <li id="ue"><strong>Epic Games · Unreal Engine.</strong> <a href="https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-overview?lang=en-US">PCG Framework</a> · <a href="https://dev.epicgames.com/documentation/unreal-engine/editor-utility-widgets-in-unreal-engine?lang=en-US">Editor Utility Widgets</a> · <a href="https://dev.epicgames.com/documentation/unreal-engine/traces-in-unreal-engine---overview?lang=en-US">Traces</a></li>
+    <li id="pazar"><strong>Yakın araçlar.</strong> <a href="https://www.dungeonalchemist.com/faqs">Dungeon Alchemist</a> · <a href="https://trenchbroom.github.io/manual/latest/index.html">TrenchBroom</a></li>
+  </ul>
+</section>
+</main>
+</div>
+<footer><div class="wrap"><p>Kiroween 2026 · Erdem Atak · 11 Kasım 2026</p></div></footer>
+<script>
+  const openButton = document.querySelector('#open-door');
+  const closedButton = document.querySelector('#close-door');
+  const routeStatus = document.querySelector('#route-status');
+  const plan = document.querySelector('#plan');
+  const ctx = plan.getContext('2d');
+
+  function drawPlan(open) {
+    if (!ctx) return;
+    ctx.setTransform(2, 0, 0, 2, 0, 0);
+    ctx.clearRect(0, 0, 540, 240);
+    ctx.fillStyle = '#f5f8ef';
+    ctx.fillRect(0, 0, 540, 240);
+    ctx.strokeStyle = '#dde9dc';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = 10; x < 540; x += 15) {
+      ctx.moveTo(x + .5, 0);
+      ctx.lineTo(x + .5, 240);
+    }
+    for (let y = 10; y < 240; y += 15) {
+      ctx.moveTo(0, y + .5);
+      ctx.lineTo(540, y + .5);
+    }
+    ctx.stroke();
+
+    ctx.fillStyle = '#e3eee2';
+    ctx.fillRect(36, 78, 126, 101);
+    ctx.fillRect(162, 111, 57, 34);
+    ctx.fillRect(219, 54, 112, 143);
+    ctx.fillRect(331, 111, 59, 34);
+    ctx.fillRect(390, 78, 116, 101);
+    const outline = [
+      [36, 78], [162, 78], [162, 111], [219, 111], [219, 54], [331, 54],
+      [331, 111], [390, 111], [390, 78], [506, 78], [506, 179], [390, 179],
+      [390, 145], [331, 145], [331, 197], [219, 197], [219, 145],
+      [162, 145], [162, 179], [36, 179]
+    ];
+    ctx.strokeStyle = '#2c574b';
+    ctx.lineWidth = 3;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    for (const [x, y] of outline) ctx.lineTo(x, y);
+    ctx.closePath();
+    ctx.stroke();
+
+    const routeColor = open ? '#26705c' : '#943e24';
+    ctx.strokeStyle = routeColor;
+    ctx.lineWidth = 3;
+    ctx.setLineDash([7, 5]);
+    ctx.beginPath();
+    ctx.moveTo(90, 128);
+    ctx.lineTo(open ? 456 : 350, 128);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.strokeStyle = open ? '#26705c' : '#943e24';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(368, 111);
+    ctx.lineTo(open ? 387 : 368, open ? 119 : 145);
+    ctx.stroke();
+
+    for (const [x, color] of [[90, '#26705c'], [456, open ? '#26705c' : '#7a8a80']]) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(x, 128, 6, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+    ctx.font = '600 15px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#24493d';
+    ctx.fillText('Giriş', 90, 158);
+    ctx.fillText('Orta oda', 275, 82);
+    ctx.fillText('Çıkış', 456, 158);
+    ctx.fillStyle = routeColor;
+    ctx.fillText(open ? 'Açık geçit' : 'Kapalı geçit', 360, 173);
+  }
+
+  function setDoor(open) {
+    openButton.setAttribute('aria-pressed', String(open));
+    closedButton.setAttribute('aria-pressed', String(!open));
+    routeStatus.classList.toggle('is-blocked', !open);
+    routeStatus.textContent = open
+      ? 'Çıkış erişilebilir. Rota girişten ikinci koridoru geçerek çıkışa ulaşıyor.'
+      : 'Çıkışa rota yok. Yalnızca ikinci koridorun kapısı değişti. Üç odanın geometrisi aynı.';
+    drawPlan(open);
+  }
+
+  openButton.addEventListener('click', () => setDoor(true));
+  closedButton.addEventListener('click', () => setDoor(false));
+  document.querySelector('#print').addEventListener('click', () => window.print());
+  setDoor(true);
+
+  const storageKey = 'kiroween-2026-urun-ve-teslim-v1';
+
+  function loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey));
+      return saved && typeof saved === 'object' ? saved : {};
+    } catch {
+      return {};
+    }
+  }
+
+  const previous = loadState();
+  const checks = [...document.querySelectorAll('[data-check]')];
+  const scores = [...document.querySelectorAll('[data-score]')].map(cell => {
+    const select = document.createElement('select');
+    const criterion = cell.parentElement.querySelector('th').textContent;
+    select.setAttribute('aria-label', criterion + ' öz değerlendirme puanı');
+    select.dataset.criterion = cell.dataset.score;
+    select.add(new Option('—', ''));
+    for (let n = 0; n <= 10; n++) select.add(new Option(n, n));
+    const saved = previous.scores?.[cell.dataset.score];
+    if (saved !== undefined && Number.isInteger(saved) && saved >= 0 && saved <= 10) {
+      select.value = String(saved);
+    }
+    cell.append(select);
+    return select;
+  });
+
+  for (const check of checks) {
+    check.checked = previous.checks?.[check.dataset.check] === true;
+  }
+
+  function updateStatus() {
+    const scoreResult = document.querySelector('#score-result');
+    const entered = scores.filter(score => score.value !== '');
+    const total = entered.reduce((sum, score) => sum + Number(score.value), 0);
+    if (entered.length === 0) {
+      scoreResult.textContent = 'Öz değerlendirme henüz girilmedi';
+    } else if (entered.length === scores.length) {
+      scoreResult.textContent = total + ' / 50 toplam öz değerlendirme';
+    } else {
+      const availablePoints = entered.length * 10;
+      scoreResult.textContent = total + ' / ' + availablePoints + ' · ' + entered.length + ' / 5 kriter puanlandı';
+    }
+    const done = checks.filter(check => check.checked).length;
+    document.querySelector('#check-count').textContent = done + ' / ' + checks.length + ' tamamlandı';
+    document.querySelector('#check-progress').value = done;
+  }
+
+  function saveState() {
+    updateStatus();
+    const state = {
+      scores: Object.fromEntries(
+        scores.filter(score => score.value !== '').map(score => [score.dataset.criterion, Number(score.value)])
+      ),
+      checks: Object.fromEntries(checks.map(check => [check.dataset.check, check.checked]))
+    };
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(state));
+    } catch {
+      // Scoring and checklist remain usable during this session.
+    }
+  }
+
+  for (const control of [...scores, ...checks]) control.addEventListener('change', saveState);
+  updateStatus();
+</script>
+</body>
+</html>
