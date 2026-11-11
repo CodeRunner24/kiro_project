@@ -1,0 +1,40 @@
+param(
+    [ValidateSet('Build','Setup','Test','Play','Capture','Drawings')][string]$Action = 'Play',
+    [string]$EngineRoot = 'D:\epic\UE_5.8'
+)
+$projectDir = Split-Path -Parent $PSScriptRoot
+$projectFile = Join-Path $projectDir 'SketchWorld.uproject'
+$validationDir = Join-Path $projectDir 'Validation'
+New-Item -ItemType Directory -Path $validationDir -Force | Out-Null
+$timer = [Diagnostics.Stopwatch]::StartNew()
+$drawingsDir = [IO.Path]::GetFullPath((Join-Path $projectDir '..\..\experiments\sketch_revision\artifacts\unreal'))
+Write-Host "Action: $Action | Project: $projectFile"
+switch ($Action) {
+    'Build' { & "$EngineRoot\Engine\Build\BatchFiles\Build.bat" SketchWorldEditor Win64 Development $projectFile -WaitMutex -NoHotReloadFromIDE }
+    'Setup' { & "$EngineRoot\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" $projectFile -run=pythonscript "-script=$PSScriptRoot\setup_demo.py" -unattended -nop4 -NullRHI -nosound "-abslog=$validationDir\setup.log" }
+    'Test' { & "$EngineRoot\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" $projectFile -unattended -nop4 -NullRHI -nosound '-ExecCmds=Automation RunTests SketchWorld.MVP' '-TestExit=Automation Test Queue Empty' "-ReportExportPath=$validationDir\Automation" "-abslog=$validationDir\tests.log" }
+    'Play' { & "$EngineRoot\Engine\Binaries\Win64\UnrealEditor.exe" $projectFile /Game/SketchWorld/Maps/Demo -game -windowed -ResX=1280 -ResY=960 }
+    'Capture' { & "$EngineRoot\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" $projectFile /Game/SketchWorld/Maps/Demo -game -windowed -ResX=1280 -ResY=960 -unattended -nosound -SketchWalkProbe "-SketchCaptureDir=$validationDir" "-abslog=$validationDir\capture.log" }
+    'Drawings' {
+        New-Item -ItemType Directory -Path $drawingsDir -Force | Out-Null
+        & "$EngineRoot\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" $projectFile /Game/SketchWorld/Maps/Demo -game -windowed -ResX=1280 -ResY=960 -unattended -nosound '-SketchBaseline=drawing_a.json' '-SketchRevision=drawing_b.json' "-SketchCaptureDir=$drawingsDir" "-abslog=$drawingsDir\capture.log"
+    }
+}
+$code = $LASTEXITCODE
+if ($Action -eq 'Test' -and $code -eq 0) {
+    $reportPath = Join-Path $validationDir 'Automation\index.json'
+    if (-not (Test-Path -LiteralPath $reportPath)) { $code = 1 }
+    else {
+        $report = Get-Content -LiteralPath $reportPath -Raw | ConvertFrom-Json
+        if ($report.failed -gt 0 -or $report.notRun -gt 0 -or $report.inProcess -gt 0 -or $report.tests.Count -lt 1) { $code = 1 }
+    }
+}
+if ($Action -eq 'Drawings' -and $code -eq 0) {
+    $captureText = Get-Content -LiteralPath (Join-Path $drawingsDir 'capture.log') -Raw
+    if ($captureText -notmatch 'SketchWorld Scene r1' -or $captureText -notmatch 'SketchWorld Scene r2') { $code = 1 }
+    foreach ($name in @('baseline_unreal.png','revision_unreal.png')) {
+        if (-not (Test-Path -LiteralPath (Join-Path $drawingsDir $name))) { $code = 1 }
+    }
+}
+Write-Host "Completed: $Action | elapsed $([math]::Round($timer.Elapsed.TotalSeconds,2)) seconds | exit $code"
+exit $code

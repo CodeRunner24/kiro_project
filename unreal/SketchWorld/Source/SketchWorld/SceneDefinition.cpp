@@ -1,0 +1,89 @@
+#include "SceneDefinition.h"
+#include "Dom/JsonObject.h"
+#include "Serialization/JsonReader.h"
+#include "Serialization/JsonSerializer.h"
+
+namespace
+{
+bool ReadVector(const TSharedPtr<FJsonObject>& Obj, const TCHAR* Key, int32 Count, FVector& Out)
+{
+    const TArray<TSharedPtr<FJsonValue>>* Values = nullptr;
+    if (!Obj->TryGetArrayField(Key, Values) || Values->Num() != Count) return false;
+    Out = FVector::ZeroVector;
+    for (int32 I=0; I<Count; ++I)
+    {
+        double V;
+        if (!(*Values)[I]->TryGetNumber(V) || !FMath::IsFinite(V)) return false;
+        Out[I] = V;
+    }
+    return true;
+}
+}
+
+FVector FSketchSceneParser::ImageToWorldM(FVector2D P, FVector2D Image, FVector2D World)
+{
+    return FVector(P.X / Image.X * World.X, P.Y / Image.Y * World.Y, 0);
+}
+
+bool FSketchSceneParser::Parse(const FString& Json, FSketchSceneDefinition& Out, FString& Error)
+{
+    FSketchSceneDefinition S;
+    TSharedPtr<FJsonObject> Root;
+    if (!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json), Root) || !Root.IsValid())
+    { Error=TEXT("Invalid JSON object"); return false; }
+    double Version, Revision, Base;
+    FString Units;
+    if (!Root->TryGetNumberField(TEXT("schema_version"), Version) || Version!=1 ||
+        !Root->TryGetStringField(TEXT("units"), Units) || Units!=TEXT("meters") ||
+        !Root->TryGetNumberField(TEXT("scene_revision"), Revision) || !FMath::IsFinite(Revision) || Revision<1 || Revision>1000000 || Revision!=FMath::FloorToDouble(Revision) ||
+        !Root->TryGetNumberField(TEXT("base_revision"), Base) || !FMath::IsFinite(Base) || Base<0 || Base>1000000 || Base!=FMath::FloorToDouble(Base))
+    { Error=TEXT("Require schema_version=1, units=meters, bounded integer revision/base_revision"); return false; }
+    S.Revision=static_cast<int32>(Revision); S.BaseRevision=static_cast<int32>(Base);
+    FVector World;
+    if (!ReadVector(Root,TEXT("world_size_m"),2,World) || World.X<10 || World.Y<10 || World.X>1000 || World.Y>1000)
+    { Error=TEXT("MVP world_size_m must be 10..1000 meters per axis"); return false; }
+    S.WorldSizeM=FVector2D(World.X,World.Y);
+    Root->TryGetStringField(TEXT("original_prompt"),S.OriginalPrompt);
+    Root->TryGetStringField(TEXT("description"),S.Description);
+    const TArray<TSharedPtr<FJsonValue>>* Entities=nullptr;
+    if (!Root->TryGetArrayField(TEXT("entities"),Entities) || Entities->Num()>100)
+    { Error=TEXT("Require entities array with at most 100 entities"); return false; }
+    const TSet<FString> Types={TEXT("terrain"),TEXT("river"),TEXT("house"),TEXT("bridge")};
+    const TSet<FString> Materials={TEXT("grass"),TEXT("water"),TEXT("brick"),TEXT("wood"),TEXT("mud"),TEXT("stone")};
+    TSet<FString> Ids;
+    int32 Terrains=0, Rivers=0;
+    for (const auto& Value:*Entities)
+    {
+        const TSharedPtr<FJsonObject>* ObjPtr=nullptr;
+        if (!Value->TryGetObject(ObjPtr)) { Error=TEXT("Entity must be object"); return false; }
+        const auto& Obj=*ObjPtr;
+        FSketchEntityDefinition E;
+        if (!Obj->TryGetStringField(TEXT("id"),E.Id) || E.Id.IsEmpty() || E.Id.Len()>64 || Ids.Contains(E.Id) ||
+            !Obj->TryGetStringField(TEXT("type"),E.Type) || !Types.Contains(E.Type) ||
+            !Obj->TryGetStringField(TEXT("material_type"),E.Material) || !Materials.Contains(E.Material) ||
+            !ReadVector(Obj,TEXT("center_m"),3,E.CenterM) || !ReadVector(Obj,TEXT("size_m"),3,E.SizeM))
+        { Error=TEXT("Invalid/duplicate entity ID, type, material key, or numeric geometry"); return false; }
+        if (E.SizeM.GetMin()<=0 || E.SizeM.GetMax()>1000 || FMath::Abs(E.CenterM.Z)>100 ||
+            E.CenterM.X-E.SizeM.X/2 < -0.001 || E.CenterM.Y-E.SizeM.Y/2 < -0.001 ||
+            E.CenterM.X+E.SizeM.X/2 > World.X+0.001 || E.CenterM.Y+E.SizeM.Y/2 > World.Y+0.001)
+        { Error=TEXT("Entity dimensions invalid or footprint outside declared world"); return false; }
+        // The model cannot introduce filesystem paths or engine object references.
+        if (Obj->HasField(TEXT("asset_path")) || Obj->HasField(TEXT("material_path")))
+        { Error=TEXT("Asset paths are forbidden; use catalog material_type keys"); return false; }
+        Obj->TryGetStringField(TEXT("description"),E.Description);
+        Obj->TryGetStringField(TEXT("drawing_color"),E.DrawingColor);
+        Ids.Add(E.Id);
+        Terrains+=E.Type==TEXT("terrain"); Rivers+=E.Type==TEXT("river");
+        S.Entities.Add(E);
+    }
+    if (Terrains!=1 || Rivers!=1) { Error=TEXT("MVP requires one terrain and one straight river"); return false; }
+    const auto& Terrain=*S.Entities.FindByPredicate([](const auto& E){return E.Type==TEXT("terrain");});
+    const auto& River=*S.Entities.FindByPredicate([](const auto& E){return E.Type==TEXT("river");});
+    if (!FMath::IsNearlyEqual(Terrain.SizeM.X,World.X) || !FMath::IsNearlyEqual(Terrain.SizeM.Y,World.Y) ||
+        !FMath::IsNearlyEqual(Terrain.CenterM.X,World.X/2) || !FMath::IsNearlyEqual(Terrain.CenterM.Y,World.Y/2) ||
+        !FMath::IsNearlyZero(Terrain.CenterM.Z) || !FMath::IsNearlyZero(River.CenterM.Z) ||
+        !FMath::IsNearlyEqual(River.SizeM.Y,World.Y) || !FMath::IsNearlyEqual(River.CenterM.Y,World.Y/2) ||
+        River.CenterM.X-River.SizeM.X/2<=0 || River.CenterM.X+River.SizeM.X/2>=World.X)
+    { Error=TEXT("MVP terrain must match bounds at z=0; river must cross full Y extent at z=0 with two land banks"); return false; }
+    Out=MoveTemp(S); Error.Reset(); return true;
+}

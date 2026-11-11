@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+experiments/ollama_sketch/artifacts/ollama_server.*.log
+experiments/sketch_revision/artifacts/ollama_server.*.log
+unreal/SketchWorld/Binaries/
+unreal/SketchWorld/Intermediate/
+unreal/SketchWorld/Saved/
+unreal/SketchWorld/DerivedDataCache/
+unreal/SketchWorld/.vs/
+*.sln
+unreal/SketchWorld/Validation/*.log
+unreal/SketchWorld/Validation/Automation/
+experiments/sketch_revision/artifacts/unreal/*.log

@@ -1,0 +1,90 @@
+{
+  "scope": "Two synthetic palette drawings; local Gemma reads dimension notes; deterministic geometry; real Unreal import.",
+  "model": "gemma4:12b",
+  "dimension_note_readings": [
+    [
+      50,
+      30
+    ],
+    [
+      50,
+      30
+    ]
+  ],
+  "paper_world_size_m": [
+    50,
+    30
+  ],
+  "user_world_size_m": [
+    100.0,
+    60.0
+  ],
+  "revision_diff": {
+    "added": [],
+    "removed": [],
+    "changed_source_entities": [
+      "river_1"
+    ],
+    "dependent_geometry_updates": [
+      "river_1",
+      "terrain_1"
+    ],
+    "preserved_entities": [
+      "bridge_1",
+      "house_1"
+    ],
+    "tests_to_rerun": [
+      "bridge_1 crossing"
+    ],
+    "identity_method": "one supported instance per entity type in this controlled fixture; not general ID matching"
+  },
+  "geometry_relations": [
+    {
+      "revision": 1,
+      "bridge_spans_river": true,
+      "bank_gap_each_side_m": 0
+    },
+    {
+      "revision": 2,
+      "bridge_spans_river": false,
+      "bank_gap_each_side_m": 2.5
+    }
+  ],
+  "model_bridge_predictions": [
+    true,
+    true
+  ],
+  "engine_tests": [
+    {
+      "name": "SketchWorld.MVP.BoundsScaleAndValidation",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "name": "SketchWorld.MVP.ImportRevisionAndPreservation",
+      "state": "Success",
+      "warnings": 1,
+      "errors": 0
+    },
+    {
+      "name": "SketchWorld.MVP.TwoDrawingsAndMeters",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "python_scale_tests": 4,
+  "model_calls": 2,
+  "engine_revision_counts": {
+    "created": 0,
+    "updated": 2,
+    "unchanged": 2
+  },
+  "not_tested": [
+    "human paper photos",
+    "multiple same-type entity matching",
+    "RL",
+    "visual polish"
+  ]
+}

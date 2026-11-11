@@ -1,0 +1,62 @@
+[
+  {
+    "type": "forest",
+    "predicted_delta_px": [
+      58.880000000000024,
+      34.56
+    ],
+    "expected_delta_px": [
+      60,
+      70
+    ],
+    "error_px": 35.457693100369625
+  },
+  {
+    "type": "river",
+    "predicted_delta_px": [
+      62.464,
+      18.43199999999996
+    ],
+    "expected_delta_px": [
+      60,
+      70
+    ],
+    "error_px": 51.62683333306435
+  },
+  {
+    "type": "house",
+    "predicted_delta_px": [
+      58.36800000000005,
+      111.74399999999997
+    ],
+    "expected_delta_px": [
+      60,
+      70
+    ],
+    "error_px": 41.775889697288285
+  },
+  {
+    "type": "bridge",
+    "predicted_delta_px": [
+      62.464,
+      38.400000000000034
+    ],
+    "expected_delta_px": [
+      60,
+      70
+    ],
+    "error_px": 31.695919232607814
+  },
+  {
+    "type": "road",
+    "predicted_delta_px": [
+      36.35200000000003,
+      -11.135999999999996
+    ],
+    "expected_delta_px": [
+      60,
+      70
+    ],
+    "error_px": 84.51200151457779
+  }
+]

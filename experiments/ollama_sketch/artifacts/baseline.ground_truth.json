@@ -1,0 +1,58 @@
+{
+  "case": "baseline",
+  "width": 1024,
+  "height": 768,
+  "objects": [
+    {
+      "type": "forest",
+      "bbox_px": [
+        110,
+        120,
+        330,
+        310
+      ]
+    },
+    {
+      "type": "river",
+      "bbox_px": [
+        435,
+        40,
+        560,
+        650
+      ]
+    },
+    {
+      "type": "house",
+      "bbox_px": [
+        720,
+        130,
+        840,
+        250
+      ]
+    },
+    {
+      "type": "bridge",
+      "bbox_px": [
+        400,
+        430,
+        600,
+        490
+      ]
+    },
+    {
+      "type": "road",
+      "bbox_px": [
+        600,
+        260,
+        794,
+        474
+      ]
+    }
+  ],
+  "bridge_spans_river": true,
+  "translation_px": [
+    0,
+    0
+  ],
+  "scope": "Synthetic controlled diagram, not a hand-drawn or photographed sketch. One entity per type."
+}

@@ -1,0 +1,16 @@
+{
+  "world_size_m": [
+    50,
+    30
+  ],
+  "map_frame_px": [
+    80,
+    120,
+    1080,
+    720
+  ],
+  "river_width_m": 6,
+  "bridge_length_m": 9,
+  "bridge_spans_river": true,
+  "scope": "Code-drawn synthetic sketch with handwriting font; not a human paper photograph."
+}

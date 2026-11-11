@@ -1,0 +1,51 @@
+{
+  "objects": [
+    {
+      "type": "forest",
+      "bbox": [
+        166,
+        241,
+        381,
+        481
+      ]
+    },
+    {
+      "type": "river",
+      "bbox": [
+        489,
+        81,
+        604,
+        918
+      ]
+    },
+    {
+      "type": "house",
+      "bbox": [
+        758,
+        250,
+        881,
+        443
+      ]
+    },
+    {
+      "type": "bridge",
+      "bbox": [
+        451,
+        573,
+        648,
+        643
+      ]
+    },
+    {
+      "type": "road",
+      "bbox": [
+        648,
+        398,
+        836,
+        643
+      ]
+    }
+  ],
+  "bridge_spans_river": true,
+  "description": "A top-down sketch showing a forest, a river with a bridge crossing it, and a house connected by a road."
+}

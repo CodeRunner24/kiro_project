@@ -1,0 +1,19 @@
+{
+  "added": [],
+  "removed": [],
+  "changed_source_entities": [
+    "river_1"
+  ],
+  "dependent_geometry_updates": [
+    "river_1",
+    "terrain_1"
+  ],
+  "preserved_entities": [
+    "bridge_1",
+    "house_1"
+  ],
+  "tests_to_rerun": [
+    "bridge_1 crossing"
+  ],
+  "identity_method": "one supported instance per entity type in this controlled fixture; not general ID matching"
+}

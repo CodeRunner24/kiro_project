@@ -1,0 +1,126 @@
+#if WITH_DEV_AUTOMATION_TESTS && WITH_EDITOR
+#include "Misc/AutomationTest.h"
+#include "Tests/AutomationEditorCommon.h"
+#include "SketchWorldBuilder.h"
+#include "SketchEntity.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/World.h"
+#include "Materials/MaterialInterface.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSketchRevisionTest,"SketchWorld.MVP.ImportRevisionAndPreservation",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FSketchRevisionTest::RunTest(const FString&)
+{
+    UWorld* W=FAutomationEditorCommonUtils::CreateNewMap();
+    auto* Builder=W->SpawnActor<ASketchWorldBuilder>();
+    auto A=Builder->LoadScene(TEXT("baseline.json"));
+    TestTrue(TEXT("Baseline loaded"),A.bSuccess); if (!A.bSuccess) { AddError(A.Error); return false; }
+    TestEqual(TEXT("Exactly four source entities"),Builder->GetEntityCount(),4);
+    TestEqual(TEXT("Four actors created"),A.Created,4);
+    auto* Bridge=Builder->FindEntity(TEXT("bridge_1")); auto* House=Builder->FindEntity(TEXT("house_1"));
+    auto* Terrain=Builder->FindEntity(TEXT("terrain_1"));
+    if (!Bridge || !House || !Terrain) { AddError(TEXT("Missing expected actors")); return false; }
+    auto* Manual=W->SpawnActor<AActor>(); Manual->Tags.Add(TEXT("ManualDecor"));
+    auto* Override=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/SketchWorld/Materials/M_Mud.M_Mud"));
+    House->GetRoof()->SetMaterial(0,Override);
+    TestEqual(TEXT("Bridge baseline span in meters"),Bridge->GetBody()->GetRelativeScale3D().X,18.0);
+    auto B=Builder->LoadScene(TEXT("bridge_revision.json"));
+    TestTrue(TEXT("Revision loaded"),B.bSuccess); TestEqual(TEXT("Only bridge updated"),B.Updated,1);
+    TestEqual(TEXT("Three entities unchanged"),B.Unchanged,3); TestEqual(TEXT("No new actor"),B.Created,0);
+    TestTrue(TEXT("Bridge identity preserved"),Builder->FindEntity(TEXT("bridge_1"))==Bridge);
+    TestTrue(TEXT("House identity preserved"),Builder->FindEntity(TEXT("house_1"))==House);
+    TestTrue(TEXT("Terrain identity preserved"),Builder->FindEntity(TEXT("terrain_1"))==Terrain);
+    TestTrue(TEXT("Unrelated roof manual material preserved"),House->GetRoof()->GetMaterial(0)==Override);
+    TestTrue(TEXT("Separate manual actor preserved"),IsValid(Manual));
+    TestEqual(TEXT("Bridge updated span"),Bridge->GetBody()->GetRelativeScale3D().X,24.0);
+    auto Repeat=Builder->LoadScene(TEXT("bridge_revision.json"));
+    TestTrue(TEXT("Identical repeat accepted"),Repeat.bSuccess); TestEqual(TEXT("Repeat is no-op"),Repeat.Unchanged,4);
+    TestEqual(TEXT("Entity count stable"),Builder->GetEntityCount(),4);
+    auto Stale=Builder->LoadScene(TEXT("baseline.json"));
+    TestFalse(TEXT("Stale revision rejected"),Stale.bSuccess); TestEqual(TEXT("Revision remains two"),Builder->GetSceneRevision(),2);
+    FString Bad; FFileHelper::LoadFileToString(Bad,*(FPaths::ProjectContentDir()/TEXT("Scenes/baseline.json")));
+    Bad.ReplaceInline(TEXT("\"wood\""),TEXT("\"/Game/InventedMaterial\""));
+    auto Rejected=Builder->ApplyJson(Bad); TestFalse(TEXT("Unknown material/path rejected"),Rejected.bSuccess);
+    TestEqual(TEXT("Rejected scene did not change bridge"),Bridge->GetBody()->GetRelativeScale3D().X,24.0);
+    // Physical geometry queries, distinct from a character walk or RL trial.
+    FHitResult Hit;
+    TestTrue(TEXT("Land has collision"),W->LineTraceSingleByChannel(Hit,FVector(1000,1000,1000),FVector(1000,1000,-2000),ECC_Visibility));
+    TestFalse(TEXT("River has an actual gap without hidden floor"),W->LineTraceSingleByChannel(Hit,FVector(5000,1000,1000),FVector(5000,1000,-2000),ECC_Visibility));
+    TestTrue(TEXT("Bridge spans collision gap"),W->LineTraceSingleByChannel(Hit,FVector(5000,3750,1000),FVector(5000,3750,-2000),ECC_Visibility));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSketchScaleTest,"SketchWorld.MVP.BoundsScaleAndValidation",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FSketchScaleTest::RunTest(const FString&)
+{
+    FString Argument;
+    FParse::Value(TEXT("-SketchBaseline=drawing_a.json"),TEXT("SketchBaseline="),Argument,false);
+    TestEqual(TEXT("Command-line scene filename retains extension"),Argument,FString(TEXT("drawing_a.json")));
+    TestTrue(TEXT("1024x768 image center maps to 50x37.5 meters"),FSketchSceneParser::ImageToWorldM(FVector2D(512,384),FVector2D(1024,768),FVector2D(100,75)).Equals(FVector(50,37.5,0)));
+    FString Json; FFileHelper::LoadFileToString(Json,*(FPaths::ProjectContentDir()/TEXT("Scenes/baseline.json")));
+    FSketchSceneDefinition S; FString Error;
+    TestTrue(TEXT("Fixture valid"),FSketchSceneParser::Parse(Json,S,Error));
+    TestTrue(TEXT("Explicit world size"),S.WorldSizeM.Equals(FVector2D(100,75)));
+    FString Bounds=Json; Bounds.ReplaceInline(TEXT("100.0"),TEXT("20.0"));
+    TestFalse(TEXT("Out-of-bounds entities rejected"),FSketchSceneParser::Parse(Bounds,S,Error));
+    FString Path=Json; Path.ReplaceInline(TEXT("\"drawing_color\": \"brown\""),TEXT("\"material_path\": \"/Game/NotAllowed\""));
+    TestFalse(TEXT("Explicit model asset path rejected"),FSketchSceneParser::Parse(Path,S,Error));
+    UWorld* W=FAutomationEditorCommonUtils::CreateNewMap();
+    auto* Builder=W->SpawnActor<ASketchWorldBuilder>();
+    auto Typed=Builder->LoadScene(TEXT("drawing_user_a.json"));
+    TestTrue(TEXT("Explicit user 100x60 meter choice imports"),Typed.bSuccess);
+    if (!Typed.bSuccess) { AddError(Typed.Error); return false; }
+    auto* River=Builder->FindEntity(TEXT("river_1"));
+    auto* Bridge=Builder->FindEntity(TEXT("bridge_1"));
+    auto* Terrain=Builder->FindEntity(TEXT("terrain_1"));
+    if (!River || !Bridge || !Terrain) { AddError(TEXT("Missing user-scale actor")); return false; }
+    TestTrue(TEXT("User scale center maps to 5000x3000 centimeters"),Bridge->GetBody()->GetRelativeLocation().Equals(FVector(5000,3000,-20),0.01));
+    TestEqual(TEXT("100m width scales bridge span to 18m"),Bridge->GetBody()->GetRelativeScale3D().X,18.0);
+    TestEqual(TEXT("User world length 60m"),Terrain->GetBody()->GetRelativeScale3D().Y,60.0);
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSketchDrawingTest,"SketchWorld.MVP.TwoDrawingsAndMeters",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FSketchDrawingTest::RunTest(const FString&)
+{
+    UWorld* W=FAutomationEditorCommonUtils::CreateNewMap();
+    auto* Builder=W->SpawnActor<ASketchWorldBuilder>();
+    auto First=Builder->LoadScene(TEXT("drawing_a.json"));
+    TestTrue(TEXT("Image A imported"),First.bSuccess);
+    if (!First.bSuccess) { AddError(First.Error); return false; }
+    auto* Bridge=Builder->FindEntity(TEXT("bridge_1"));
+    auto* House=Builder->FindEntity(TEXT("house_1"));
+    auto* River=Builder->FindEntity(TEXT("river_1"));
+    auto* Terrain=Builder->FindEntity(TEXT("terrain_1"));
+    if (!Bridge || !House || !River || !Terrain) { AddError(TEXT("Missing image-derived entity")); return false; }
+    TestTrue(TEXT("Paper scale becomes 2500,1500 Unreal cm at map center"),
+        Bridge->GetBody()->GetRelativeLocation().Equals(FVector(2500,1500,-20),0.01));
+    TestEqual(TEXT("9m bridge remains 9m"),Bridge->GetBody()->GetRelativeScale3D().X,9.0);
+    TestEqual(TEXT("River initially 6m"),River->GetBody()->GetRelativeScale3D().X,6.0);
+    TestEqual(TEXT("Terrain is 30m long"),Terrain->GetBody()->GetRelativeScale3D().Y,30.0);
+    auto* ManualMaterial=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/SketchWorld/Materials/M_Mud.M_Mud"));
+    House->GetRoof()->SetMaterial(0,ManualMaterial);
+    FHitResult Hit;
+    TestTrue(TEXT("Before revision x=20m y=5m is land"),W->LineTraceSingleByChannel(Hit,FVector(2000,500,1000),FVector(2000,500,-2000),ECC_Visibility));
+    auto Second=Builder->LoadScene(TEXT("drawing_b.json"));
+    TestTrue(TEXT("Image B imported"),Second.bSuccess);
+    TestEqual(TEXT("River and dependent terrain updated"),Second.Updated,2);
+    TestEqual(TEXT("House and bridge unchanged"),Second.Unchanged,2);
+    TestEqual(TEXT("No duplicate actor"),Second.Created,0);
+    TestEqual(TEXT("Count remains four"),Builder->GetEntityCount(),4);
+    TestTrue(TEXT("River actor identity preserved"),Builder->FindEntity(TEXT("river_1"))==River);
+    TestTrue(TEXT("Bridge actor identity preserved"),Builder->FindEntity(TEXT("bridge_1"))==Bridge);
+    TestTrue(TEXT("House actor identity preserved"),Builder->FindEntity(TEXT("house_1"))==House);
+    TestTrue(TEXT("Manual roof material preserved"),House->GetRoof()->GetMaterial(0)==ManualMaterial);
+    TestEqual(TEXT("Image-derived river is now 14m"),River->GetBody()->GetRelativeScale3D().X,14.0);
+    TestFalse(TEXT("Previously dry x=20m y=5m becomes river gap"),W->LineTraceSingleByChannel(Hit,FVector(2000,500,1000),FVector(2000,500,-2000),ECC_Visibility));
+    TestFalse(TEXT("New bank to bridge entry has physical gap"),W->LineTraceSingleByChannel(Hit,FVector(1900,1500,1000),FVector(1900,1500,-2000),ECC_Visibility));
+    TestTrue(TEXT("Existing bridge deck still has collision"),W->LineTraceSingleByChannel(Hit,FVector(2500,1500,1000),FVector(2500,1500,-2000),ECC_Visibility));
+    auto Repeat=Builder->LoadScene(TEXT("drawing_b.json"));
+    TestTrue(TEXT("Repeat revision accepted"),Repeat.bSuccess);
+    TestEqual(TEXT("Repeated image B unchanged"),Repeat.Unchanged,4);
+    TestTrue(TEXT("50x30 pixel mapping"),FSketchSceneParser::ImageToWorldM(FVector2D(500,300),FVector2D(1000,600),FVector2D(50,30)).Equals(FVector(25,15,0)));
+    return true;
+}
+#endif

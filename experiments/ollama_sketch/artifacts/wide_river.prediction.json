@@ -1,0 +1,42 @@
+{
+  "objects": [
+    {
+      "type": "forest",
+      "bbox": [
+        108,
+        194,
+        324,
+        441
+      ]
+    },
+    {
+      "type": "river",
+      "bbox": [
+        328,
+        48,
+        638,
+        803
+      ]
+    },
+    {
+      "type": "house",
+      "bbox": [
+        701,
+        101,
+        926,
+        313
+      ]
+    },
+    {
+      "type": "bridge",
+      "bbox": [
+        391,
+        533,
+        926,
+        601
+      ]
+    }
+  ],
+  "bridge_spans_river": true,
+  "description": "A top-down sketch showing a river with a bridge connecting a house to the opposite bank, and a forest nearby."
+}

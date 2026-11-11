@@ -1,0 +1,86 @@
+{
+  "schema_version": 0,
+  "units": "meters",
+  "meters_per_pixel": 0.1,
+  "origin": "top_left",
+  "x_axis": "right",
+  "y_axis": "down",
+  "z_axis": "up",
+  "scale_source": "chosen test scale, not inferred from image",
+  "entities": [
+    {
+      "id": "forest_1",
+      "type": "forest",
+      "bbox_px": [
+        110.592,
+        148.992,
+        331.776,
+        338.688
+      ],
+      "bbox_world_xy_m": [
+        11.059,
+        14.899,
+        33.178,
+        33.869
+      ],
+      "height_m": null,
+      "geometry_status": "bounding_box_only_requires_geometry_and_user_validation"
+    },
+    {
+      "id": "river_1",
+      "type": "river",
+      "bbox_px": [
+        335.872,
+        36.864,
+        653.312,
+        616.704
+      ],
+      "bbox_world_xy_m": [
+        33.587,
+        3.686,
+        65.331,
+        61.67
+      ],
+      "height_m": null,
+      "geometry_status": "bounding_box_only_requires_geometry_and_user_validation"
+    },
+    {
+      "id": "house_1",
+      "type": "house",
+      "bbox_px": [
+        717.824,
+        77.568,
+        948.224,
+        240.384
+      ],
+      "bbox_world_xy_m": [
+        71.782,
+        7.757,
+        94.822,
+        24.038
+      ],
+      "height_m": null,
+      "geometry_status": "bounding_box_only_requires_geometry_and_user_validation"
+    },
+    {
+      "id": "bridge_1",
+      "type": "bridge",
+      "bbox_px": [
+        400.384,
+        409.344,
+        948.224,
+        461.568
+      ],
+      "bbox_world_xy_m": [
+        40.038,
+        40.934,
+        94.822,
+        46.157
+      ],
+      "height_m": null,
+      "geometry_status": "bounding_box_only_requires_geometry_and_user_validation"
+    }
+  ],
+  "identity_source": "single-instance fixture type, not a general identity-matching algorithm",
+  "ready_for_unreal": false
+}
