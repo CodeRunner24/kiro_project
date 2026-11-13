@@ -1,0 +1,72 @@
+{
+  "prompt": "Find ONLY the thin red route in this top-down sketch. Return JSON only:\n{\"points\":[[x,y],...],\"description\":\"brief description\",\"uncertain\":false}.\nTrace the red line in its actual connected order from one endpoint to the other,\nincluding every turn, even if it doubles back toward the left. Do not follow the\nriver, bridge or map border. Use 2-20 points. Each x and y is normalized 0..1000\nrelative to the full supplied image (origin top-left, x right, y down).\nDo not produce bounding boxes or infer a straight shortcut.",
+  "results": [
+    {
+      "case": "bridge",
+      "wall_s": 26.698248399989097,
+      "load_s": 25.186713,
+      "points": [
+        [
+          215.0,
+          339.75
+        ],
+        [
+          405.0,
+          384.75
+        ],
+        [
+          594.0,
+          384.75
+        ],
+        [
+          734.0,
+          483.75
+        ]
+      ],
+      "mean_error_px": 16.24098111920523,
+      "p95_error_px": 28.280935869438466,
+      "max_error_px": 47.67140128001274,
+      "mean_error_m": 1.6240981119205231,
+      "endpoint_error_px": 38.6306533266492
+    },
+    {
+      "case": "backtracking",
+      "wall_s": 1.0309247999975923,
+      "load_s": 0.0088871,
+      "points": [
+        [
+          176.0,
+          193.5
+        ],
+        [
+          651.0,
+          193.5
+        ],
+        [
+          651.0,
+          258.0
+        ],
+        [
+          384.0,
+          258.0
+        ],
+        [
+          384.0,
+          533.25
+        ],
+        [
+          791.0,
+          533.25
+        ]
+      ],
+      "mean_error_px": 35.314207431402,
+      "p95_error_px": 84.0000194972384,
+      "max_error_px": 84.00147750273868,
+      "mean_error_m": 3.5314207431402,
+      "endpoint_error_px": 35.9157825879225
+    }
+  ],
+  "ps_after": {
+    "models": []
+  }
+}

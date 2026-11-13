@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "evaluation_episodes": 70,
+  "recorded_states": 9615,
+  "checked_evaluation_physics_frames": 38180,
+  "policy_hash": "matched",
+  "changed_policy_tensors": 13,
+  "png_files": 5,
+  "browser_render_verified": false,
+  "html_checks": "embedded images, controls and source links present"
+}

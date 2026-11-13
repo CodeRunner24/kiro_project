@@ -1,0 +1,73 @@
+{
+  "positive_cases": [
+    {
+      "case": "straight",
+      "mean_error_px": 0.5448722993311854,
+      "p95_error_px": 0.72651840363977,
+      "max_error_px": 1.4862904604140095,
+      "mean_error_m": 0.05448722993311854,
+      "endpoint_error_px": 1.4142135623730951,
+      "extraction_s": 0.14276600000448525,
+      "points": 11,
+      "auto_frame": true
+    },
+    {
+      "case": "bridge",
+      "mean_error_px": 0.2720534932722482,
+      "p95_error_px": 0.7402969515284312,
+      "max_error_px": 1.8027756377319946,
+      "mean_error_m": 0.02720534932722482,
+      "endpoint_error_px": 1.6084946000525449,
+      "extraction_s": 0.16345079999882728,
+      "points": 4,
+      "auto_frame": true
+    },
+    {
+      "case": "backtracking",
+      "mean_error_px": 0.07115670122720617,
+      "p95_error_px": 0.7151834401122604,
+      "max_error_px": 2.0,
+      "mean_error_m": 0.007115670122720618,
+      "endpoint_error_px": 2.0,
+      "extraction_s": 0.13857490000373218,
+      "points": 9,
+      "auto_frame": true
+    },
+    {
+      "case": "smooth_curve",
+      "mean_error_px": 0.6312480219684569,
+      "p95_error_px": 1.358373286252033,
+      "max_error_px": 1.7837855800731082,
+      "mean_error_m": 0.06312480219684569,
+      "endpoint_error_px": 1.3005992865996086,
+      "extraction_s": 0.14051760001166258,
+      "points": 19,
+      "auto_frame": true
+    },
+    {
+      "case": "perspective_shadow",
+      "mean_error_px": 0.9155396163962636,
+      "p95_error_px": 1.000007010967805,
+      "max_error_px": 1.8027756377319946,
+      "mean_error_m": 0.09155396163962636,
+      "endpoint_error_px": 1.4013878188659974,
+      "extraction_s": 0.2717469000053825,
+      "points": 4,
+      "auto_frame": true
+    }
+  ],
+  "rejected_cases": [
+    {
+      "case": "branched",
+      "status": "rejected",
+      "reason": "Kırmızı çizgi dallanıyor, kesişiyor veya kapalı bir halka. Tek, açık bir rota kullan; başlangıcı sonra yönünü çevirerek seçebilirsin."
+    },
+    {
+      "case": "two_lines",
+      "status": "rejected",
+      "reason": "Birden fazla ayrı kırmızı çizgi/nesne bulundu. Harita alanını daralt veya yalnız rotayı kırmızı çiz."
+    }
+  ],
+  "real_phone_photos_tested": false,
+  "provenance": "Programmatically drawn red pen strokes; perspective/shadow/noise fixture is synthetic, not a real camera capture."
+}

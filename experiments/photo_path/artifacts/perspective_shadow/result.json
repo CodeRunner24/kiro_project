@@ -1,0 +1,100 @@
+{
+  "extraction": {
+    "points_px": [
+      [
+        222.0,
+        310.0
+      ],
+      [
+        379.0,
+        374.0
+      ],
+      [
+        619.0,
+        374.0
+      ],
+      [
+        718.0,
+        437.0
+      ]
+    ],
+    "image_size_px": [
+      1000,
+      750
+    ],
+    "world_size_m": [
+      100,
+      75
+    ],
+    "corners_px": [
+      [
+        212.0,
+        151.0
+      ],
+      [
+        1187.0,
+        214.0
+      ],
+      [
+        1248.0,
+        977.0
+      ],
+      [
+        143.0,
+        907.0
+      ]
+    ],
+    "homography": [
+      [
+        1.0416619146188018,
+        0.095072317604097,
+        -235.18824585740467
+      ],
+      [
+        -0.07388731307807393,
+        1.1434941309701914,
+        -157.00350340394726
+      ],
+      [
+        -1.331123043830749e-05,
+        0.00017959339181298345,
+        1.0
+      ]
+    ],
+    "method": "red_hsv_zhang_suen_ordered_graph",
+    "llm_used": false,
+    "extracted_points_sha256": "d3ce07cabd2f5310e6c82445970199fc6711991a7c0462384277fdf493f349c6",
+    "skeleton_pixels": 534,
+    "elapsed_s": 0.2717469000053825,
+    "direction_note": "A: soldaki u\u00e7 otomatik se\u00e7ildi. Gerekirse Y\u00f6n\u00fc \u00e7evir; y\u00f6n foto\u011fraftan tahmin edilmedi."
+  },
+  "ground_truth": [
+    [
+      222,
+      311
+    ],
+    [
+      380,
+      375
+    ],
+    [
+      619,
+      375
+    ],
+    [
+      719,
+      438.5
+    ]
+  ],
+  "metrics": {
+    "case": "perspective_shadow",
+    "mean_error_px": 0.9155396163962636,
+    "p95_error_px": 1.000007010967805,
+    "max_error_px": 1.8027756377319946,
+    "mean_error_m": 0.09155396163962636,
+    "endpoint_error_px": 1.4013878188659974,
+    "extraction_s": 0.2717469000053825,
+    "points": 4,
+    "auto_frame": true
+  }
+}

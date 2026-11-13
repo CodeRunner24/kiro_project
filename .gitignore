@@ -11,3 +11,11 @@ unreal/SketchWorld/.vs/
 unreal/SketchWorld/Validation/*.log
 unreal/SketchWorld/Validation/Automation/
 experiments/sketch_revision/artifacts/unreal/*.log
+experiments/rl_path/artifacts/engine*.log
+experiments/rl_obstacle/artifacts/engine*.log
+experiments/rl_sensor/artifacts/engine*.log
+apps/route_lab/runs/
+apps/route_lab/uploads/
+apps/route_lab/validation/*.log
+experiments/photo_path/artifacts/engine*.log
+experiments/photo_path/artifacts/before_app/

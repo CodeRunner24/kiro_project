@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "existing_experiment_core_files_checked": 156,
+  "changed_files": [],
+  "photo_route_length_m": 52.69,
+  "photo_route_length_independently_checked": true,
+  "photo_integration": "passed",
+  "legacy_ui": "passed"
+}

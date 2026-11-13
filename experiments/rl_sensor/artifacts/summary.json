@@ -1,0 +1,272 @@
+{
+  "groups": [
+    {
+      "case": "control_off_route",
+      "controller": "old_ppo",
+      "trials": 10,
+      "success": 10,
+      "falls": 0,
+      "timeouts": 0,
+      "mean_deviation_m": 0.4590617079507811,
+      "mean_simulation_s": 10.573333333333334
+    },
+    {
+      "case": "control_off_route",
+      "controller": "sensor_ppo",
+      "trials": 10,
+      "success": 10,
+      "falls": 0,
+      "timeouts": 0,
+      "mean_deviation_m": 0.5715813163870048,
+      "mean_simulation_s": 10.813333333333333
+    },
+    {
+      "case": "control_off_route",
+      "controller": "sensor_ppo_blinded",
+      "trials": 10,
+      "success": 10,
+      "falls": 0,
+      "timeouts": 0,
+      "mean_deviation_m": 0.5715813163870048,
+      "mean_simulation_s": 10.813333333333333
+    },
+    {
+      "case": "control_off_route",
+      "controller": "reactive_sensor",
+      "trials": 10,
+      "success": 10,
+      "falls": 0,
+      "timeouts": 0,
+      "mean_deviation_m": 0.02853962367610899,
+      "mean_simulation_s": 10.453333333333333
+    },
+    {
+      "case": "unseen_position",
+      "controller": "old_ppo",
+      "trials": 10,
+      "success": 0,
+      "falls": 0,
+      "timeouts": 10,
+      "mean_deviation_m": 0.8529660103989567,
+      "mean_simulation_s": 40.0
+    },
+    {
+      "case": "unseen_position",
+      "controller": "sensor_ppo",
+      "trials": 10,
+      "success": 10,
+      "falls": 0,
+      "timeouts": 0,
+      "mean_deviation_m": 0.6812793814329446,
+      "mean_simulation_s": 11.413333333333334
+    },
+    {
+      "case": "unseen_position",
+      "controller": "sensor_ppo_blinded",
+      "trials": 10,
+      "success": 0,
+      "falls": 0,
+      "timeouts": 10,
+      "mean_deviation_m": 1.0505717390870084,
+      "mean_simulation_s": 40.0
+    },
+    {
+      "case": "unseen_position",
+      "controller": "reactive_sensor",
+      "trials": 10,
+      "success": 10,
+      "falls": 0,
+      "timeouts": 0,
+      "mean_deviation_m": 0.8177467127548139,
+      "mean_simulation_s": 12.72
+    },
+    {
+      "case": "unseen_width",
+      "controller": "old_ppo",
+      "trials": 10,
+      "success": 0,
+      "falls": 0,
+      "timeouts": 10,
+      "mean_deviation_m": 1.3375137959173589,
+      "mean_simulation_s": 40.0
+    },
+    {
+      "case": "unseen_width",
+      "controller": "sensor_ppo",
+      "trials": 10,
+      "success": 0,
+      "falls": 0,
+      "timeouts": 10,
+      "mean_deviation_m": 2.244461593955618,
+      "mean_simulation_s": 40.0
+    },
+    {
+      "case": "unseen_width",
+      "controller": "sensor_ppo_blinded",
+      "trials": 10,
+      "success": 0,
+      "falls": 0,
+      "timeouts": 10,
+      "mean_deviation_m": 1.4803937298453207,
+      "mean_simulation_s": 40.0
+    },
+    {
+      "case": "unseen_width",
+      "controller": "reactive_sensor",
+      "trials": 10,
+      "success": 10,
+      "falls": 0,
+      "timeouts": 0,
+      "mean_deviation_m": 1.7010099637056324,
+      "mean_simulation_s": 15.759999999999996
+    },
+    {
+      "case": "unseen_position_width_depth",
+      "controller": "old_ppo",
+      "trials": 10,
+      "success": 0,
+      "falls": 0,
+      "timeouts": 10,
+      "mean_deviation_m": 0.9162379809077992,
+      "mean_simulation_s": 40.0
+    },
+    {
+      "case": "unseen_position_width_depth",
+      "controller": "sensor_ppo",
+      "trials": 10,
+      "success": 0,
+      "falls": 0,
+      "timeouts": 10,
+      "mean_deviation_m": 2.0436526110584396,
+      "mean_simulation_s": 40.0
+    },
+    {
+      "case": "unseen_position_width_depth",
+      "controller": "sensor_ppo_blinded",
+      "trials": 10,
+      "success": 0,
+      "falls": 0,
+      "timeouts": 10,
+      "mean_deviation_m": 1.1357198838730524,
+      "mean_simulation_s": 40.0
+    },
+    {
+      "case": "unseen_position_width_depth",
+      "controller": "reactive_sensor",
+      "trials": 10,
+      "success": 10,
+      "falls": 0,
+      "timeouts": 0,
+      "mean_deviation_m": 1.8040287156694177,
+      "mean_simulation_s": 15.506666666666666
+    },
+    {
+      "case": "unseen_upper_offset",
+      "controller": "old_ppo",
+      "trials": 10,
+      "success": 0,
+      "falls": 0,
+      "timeouts": 10,
+      "mean_deviation_m": 1.4279084103908184,
+      "mean_simulation_s": 40.0
+    },
+    {
+      "case": "unseen_upper_offset",
+      "controller": "sensor_ppo",
+      "trials": 10,
+      "success": 10,
+      "falls": 0,
+      "timeouts": 0,
+      "mean_deviation_m": 0.6205636198262068,
+      "mean_simulation_s": 10.96
+    },
+    {
+      "case": "unseen_upper_offset",
+      "controller": "sensor_ppo_blinded",
+      "trials": 10,
+      "success": 10,
+      "falls": 0,
+      "timeouts": 0,
+      "mean_deviation_m": 0.7126968933431662,
+      "mean_simulation_s": 12.306666666666668
+    },
+    {
+      "case": "unseen_upper_offset",
+      "controller": "reactive_sensor",
+      "trials": 10,
+      "success": 10,
+      "falls": 0,
+      "timeouts": 0,
+      "mean_deviation_m": 0.6471109766906429,
+      "mean_simulation_s": 12.226666666666665
+    },
+    {
+      "case": "unseen_lower_offset",
+      "controller": "old_ppo",
+      "trials": 10,
+      "success": 0,
+      "falls": 0,
+      "timeouts": 10,
+      "mean_deviation_m": 1.3375137953581206,
+      "mean_simulation_s": 40.0
+    },
+    {
+      "case": "unseen_lower_offset",
+      "controller": "sensor_ppo",
+      "trials": 10,
+      "success": 0,
+      "falls": 0,
+      "timeouts": 10,
+      "mean_deviation_m": 2.3951408858083916,
+      "mean_simulation_s": 40.0
+    },
+    {
+      "case": "unseen_lower_offset",
+      "controller": "sensor_ppo_blinded",
+      "trials": 10,
+      "success": 0,
+      "falls": 0,
+      "timeouts": 10,
+      "mean_deviation_m": 1.4803938764400828,
+      "mean_simulation_s": 40.0
+    },
+    {
+      "case": "unseen_lower_offset",
+      "controller": "reactive_sensor",
+      "trials": 10,
+      "success": 10,
+      "falls": 0,
+      "timeouts": 0,
+      "mean_deviation_m": 1.9351022805627907,
+      "mean_simulation_s": 16.186666666666664
+    }
+  ],
+  "training_steps": 131072,
+  "training_s": 308.5335735000117,
+  "training_steps_per_wall_s": 424.8224869440182,
+  "evaluation_s": 120.9363255000062,
+  "engine_startup_s": 8.014115399986622,
+  "elapsed_before_report_s": 439.90818600000057,
+  "old_policy_sha256": "f7a71b45666bd1fee4fde8840543e449ed43734886aa0b2f3b006178732d3d16",
+  "new_policy_sha256": "16ff9d95b07fd58327645e2c789d9257b87e468e994a968da0dd641edc2faa86",
+  "split_sha256": "95172801e362e08a35850e78f5f7852194af8f718dfbd588a01e0f11904da87c",
+  "training_seed": 19,
+  "initialization": "old 15-input policy expanded to 31; new wall-input weights initially zero",
+  "first_heldout_execution": "after final policy checkpoint saved; no tuning after heldout evaluation",
+  "engine_command": [
+    "D:\\epic\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor-Cmd.exe",
+    "C:\\Users\\atak6\\Downloads\\kiro_project\\unreal\\SketchWorld\\SketchWorld.uproject",
+    "/Game/SketchWorld/Maps/Demo",
+    "-game",
+    "-NullRHI",
+    "-unattended",
+    "-nosound",
+    "-nop4",
+    "-nosplash",
+    "-NoVSync",
+    "-benchmark",
+    "-fps=30",
+    "-SketchRLPort=11145",
+    "-abslog=C:\\Users\\atak6\\Downloads\\kiro_project\\experiments\\rl_sensor\\artifacts\\engine.log"
+  ]
+}

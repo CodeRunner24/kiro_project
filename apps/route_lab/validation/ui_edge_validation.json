@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "stale_async_preview_ignored": true,
+  "export_import_round_trip": true,
+  "malformed_import_does_not_destroy_valid_route": true,
+  "javascript_errors": []
+}

@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "trials": 90,
+  "paired_starts": true,
+  "checkpoint_unchanged": true,
+  "frame_and_measured_simulation_time": "passed",
+  "successful_trials_touch_actual_bridge": true,
+  "original_ordered_waypoints_independently_checked": true,
+  "observed_states": 13982,
+  "minimum_capsule_center_distance_to_obstacle_body_m": 0.3400839999999974,
+  "browser_render_verified": false,
+  "rendered_unreal_video": false
+}

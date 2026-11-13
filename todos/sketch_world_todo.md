@@ -34,6 +34,21 @@ Tekrar komutları ve kapsam: `unreal/SketchWorld/README.md`. Kanıtlar: `unreal/
 
 Ayrıntılı sonuç: `experiments/sketch_revision/RESULTS.md`. Çalıştırma: `experiments/sketch_revision/README.md`.
 
+## Image generation ile serbest çizim görünümü — iki test
+
+- [x] Yerleşik image_gen aracıyla kalem dokulu bir kroki ve nehir genişletilmiş revizyonu üretildi; her biri yerel Gemma'ya bir kez verildi.
+- [x] İki girdide 50 × 30 metre notu ve dört nesne türü okundu. İkinci girdide köprü bağlantısı yanlış yorumlandı; kutularda konum hataları gözlendi.
+- [x] Eski sabit RGB çıkarımı iki görselde de başarısız oldu. Basit renk tonu köprü adayı da güvenilmez bulundu ve reddedildi; otomatik Unreal üretimine gönderilmedi.
+- [x] Üretim/model yükleme/istek süreleri ve ham yanıtlar kaydedildi; model test sonunda VRAM'den çıkarıldı.
+- [ ] Daha dayanıklı segmentasyon ve kullanıcıya sınır düzeltme/onay yüzeyi ekle. Bu AI görselleri gerçek insan çizimi/fotoğrafı değerlendirmesinin yerine geçmez.
+
+Rapor: `experiments/imagegen_probe/RESULTS.html`. İki görselin üretim ve düzenleme promptları `artifacts/generation.json` içinde.
+
+- [x] `true_bridge_spans_river = model_true AND birinci_uç_kara_teması AND ikinci_uç_kara_teması` kuralı eklendi. Tek büyük terrain kutusu yerine nehir kutusundan türetilen karşı kıyı kutuları ve köprü uç bantları kullanılıyor.
+- [x] A örneği true, B örneği false verdi; tek taraflı temas/dikey köprü/eksik veri dahil 8 birim testi geçti. Ham model JSON'u korunuyor; sonuçlar ayrı `checked.json` dosyalarında.
+- [x] Rapor çevrimdışı, görselleri gömülü HTML'e taşındı; kıyı ve uç kutuları açılıp kapatılabiliyor.
+- [ ] Bu kutu yaklaşımını kıyı poligonu/maske kontrolüyle güçlendir. Özellikle kıvrımlı nehirde global bbox yanlış ret üretebilir; bu alan fiziksel geçiş kanıtı değildir.
+
 ## 1. Hedef
 
 Kuşbakışı çizimden düzenlenebilir bir Unreal dünyası üretmek; çizim revizyonlarını kullanıcının elle yaptığı işleri koruyarak uygulamak ve dünyayı eğitilmiş bir RL karakteriyle gerçekten sınamak.
@@ -87,8 +102,8 @@ Değer, ilk sahne üretiminden sonra çizerek geliştirmeye devam edebilmek ve o
 
 - [ ] Kurulu Unreal sürümünü ve uygun eklenti sürümlerini doğrula; sürümleri sabitle.
 - [ ] Third Person karakteriyle küçük bir elle kurulmuş arazi–köprü parkurunda yürü.
-- [ ] Schola veya Learning Agents için en küçük gözlem→aksiyon→reset döngüsünü çalıştır. Önce tek entegrasyon yolu seç; ikisini birden ürünleştirme.
-- [ ] Kısa eğitim koşusunda politika ağırlığının güncellendiğini, kaydedilip yeniden yüklenebildiğini doğrula. Bu koşuyu öğrenilmiş başarı kanıtı sayma.
+- [x] İlk gözlem→aksiyon→reset döngüsü özel, yalnız yerel TCP bağlantısıyla çalıştırıldı; Schola/Learning Agents bu pilotta kullanılmadı. Gymnasium + Stable Baselines3 PPO, gerçek Unreal CharacterMovement'i kontrol ediyor.
+- [x] Kısa PPO eğitimi yapıldı; checkpoint kaydedilip yeniden yüklenerek ayrı değerlendirmede kullanıldı. Sonuçlar yalnız kontrollü pilot kapsamındadır; genel öğrenilmiş başarı iddiası değildir.
 - [ ] Görsel model, Unreal ve RL için VRAM/CPU/RAM ve simülasyon adım hızını ölç; gerekiyorsa işleri sırayla çalıştır.
 - [ ] Hedef teslimde örnek açma, yürüme ve politika çıkarımını küçük test build/araç üzerinde erken dene.
 
@@ -201,3 +216,67 @@ Her aşama için girdi, beklenen davranış, gerçek çıktı ve tekrar komutu b
 **Son revizyon:** Saklı test parkurları, tekrar koşulları, ayrı dekor/özellik override testleri ve aşama bitiş ölçütleri eklendi. **Son kapı: APPROVED — bu bir yürütme sırası onayıdır; henüz kurulmamış sistemin başarı veya süre garantisi değildir.**
 
 Kaynaklar: [yarışma kuralları](https://kiroween.devpost.com/rules), [Ollama chat API](https://docs.ollama.com/api/chat), [Learning Agents](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/PluginIndex/LearningAgents), [Schola](https://gpuopen.com/amd-schola/). Oda–kapı raporundaki kapsam bu plana aktarılmadı.
+
+## Kırmızı rota / gerçek Unreal RL pilotu — 12 Kasım 2026
+
+- [x] Kontrollü kırmızı çizgi renk segmentasyonuyla çıkarıldı; açık 100 × 75 metre ölçeğiyle sıralı rota noktalarına dönüştürüldü. Dallanma/kopuk çizgi reddi dahil 5 test geçti. Gerçek kullanıcı çizimi henüz sınanmadı.
+- [x] Yerel TCP üzerinden Gymnasium → gerçek Unreal CharacterMovement → gözlem → reset döngüsü kuruldu. Aksiyon başına tam 4 fizik karesi kontrol ediliyor; betik kontrolcüsü RL diye sunulmuyor.
+- [x] PPO politikası 65.536 aksiyonda 143,186 saniyede eğitildi (457,7 aksiyon/s). Checkpoint yeniden yüklenerek ayrı denemelerde kullanıldı.
+- [x] Eğitilmiş politika: normal köprü 10/10, dar köprü 10/10, yeni rota 10/10; kopuk köprü 0/10 ve 10 fiziksel düşme. Tek eğitim tohumu ve sınırlı sahne ailesi; genel başarı/geçilmezlik iddiası yok.
+- [x] Rastgele ve eğitimsiz politika 0/10; basit rota kontrolcüsü 10/10. Basit kontrolcü çizgiyi daha doğru izledi: ortalama 0,031 m, PPO 0,462 m. Bu görevde RL üstünlüğü gösterilmedi.
+- [x] 70 değerlendirme bölümü / 9.615 durum kaydı, eğitim eğrisi, gerçekleşen yollar ve HTML tekrar oynatımı kaydedildi. Beş PNG incelendi; bağlı tarayıcı bulunmadığından gerçek tarayıcı görünümü doğrulanmadı.
+- [x] Dengeli/güvenli/hızlı ödül profilleri yapılandırıldı; yalnız dengeli profil eğitildi. Profil değişimi yeni eğitim gerektiriyor.
+- [ ] Kullanıcının rota çizmesi/düzeltmesi ve ödül profili seçmesi için gerçek arayüz ekle; çizgi onayını eğitimden ayır.
+- [ ] Dönüş/zıplama, yerel engel algısı, farklı dünyalar, çoklu eğitim tohumları, başarısızlık teşhisi ve eğitim iptali desteğini genişlet.
+- [ ] Farklı zorluklarda basit kontrolcü ile RL'yi karşılaştır; RL'nin ek değerini ölç. Paketlenmiş uygulama ve canlı 3D izleme henüz doğrulanmadı.
+
+Rapor: [Kırmızı rota RL HTML](../experiments/rl_path/RESULTS.html). Tekrar: [RL pilot README](../experiments/rl_path/README.md).
+
+## Rota üzerinde engel deneyi — 12 Kasım 2026
+
+- [x] Aynı PPO checkpoint'i değiştirilmeden; aynı kırmızı rota ve eşleştirilmiş başlangıçlarla üç sahnede 90 deneme çalıştırıldı.
+- [x] Engel rota dışında: PPO 10/10, basit rota kontrolcüsü 10/10. Rota üzerindeki 2 m geniş engel: PPO 10/10, basit kontrolcü 0/10. Engel 4 m genişletilince ikisi de 0/10.
+- [x] Engel geometrisini bilen, elle yazılmış detour kontrolü her iki engelde 10/10 tamamladı; özgün sıralı kontrol noktaları değiştirilmedi. Bu kontrol adil bir RL rakibi değil, fiziksel geçiş olanağının doğrulamasıdır.
+- [x] Küçük engelde PPO'nun X hareketinin durup Y hareketinin devam ettiği, yan yüz boyunca kayarak geçtiği kaydedildi. Genel engel algısı/kaçınma öğrenildiği iddia edilmedi; politika engelli sahnede eğitilmedi.
+- [x] 13.982 durum kaydı, gerçek engel ışın kimliği/mesafesi, gerçek köprü zemin kimliği ve ölçülen simülasyon zamanı doğrulandı. Model hash'i değişmedi. Deney açılış/kapanış dahil 36,095 s, derleme ayrıca 7,99 s sürdü.
+- [x] Üç Unreal otomasyon testi ve beş rota testi geçti. [HTML rapor](../experiments/rl_obstacle/RESULTS.html) ve üç PNG hazırlandı.
+- [ ] Sonraki deneyde yatay engel sensörlerini politika gözlemine ekle; değişken engellerle eğitim ve eğitimde görülmeyen konum/genişliklerde test yap. Aynı bilgiye erişen gerçek bir kaçınma kontrolcüsüyle karşılaştır; dondurulmuş politikanın bu ölçümlerini koru.
+
+## Yatay sensör + değişken engel eğitimi — 12 Kasım 2026
+
+- [x] Gerçek Unreal karakterine 16 yönde 6 m menzilli yatay ışın sensörü eklendi; politika girdisi 15 → 31 oldu. Eski politika dosyası korundu; yeni bağlantılar başlangıçta sıfırdı ve başlangıç aksiyonları eski modelle tam eşleşti.
+- [x] Değişken konum/genişlik/derinlik/Y kayması içeren engellerle 131.072 ek PPO aksiyonu, 308,534 s içinde eğitildi. 1.342 eğitim bölümü tamamlandı; tek eğitim tohumu 19.
+- [x] Eğitim öncesinde kilitlenen beş yeni engel durumu ve rota dışı kontrol üzerinde toplam 240 deneme çalıştırıldı (120,936 s). Eğitim sonrasında saklı sonuca göre ek eğitim/model seçimi yapılmadı.
+- [x] Kontrol hariç: eski PPO 0/50, yeni sensörlü PPO 20/50, aynı yeni model kör sensörlerle 10/50, aynı sensör bilgisine erişen basit kontrolcü 50/50. Yeni konum ve üst Y kayması geçildi; genişlik, birleşik boyut/konum ve alt Y kayması başarısız. Genel RL üstünlüğü iddia edilmiyor.
+- [x] 240 denemede eşleştirilmiş başlangıçlar, özgün sıralı rota hedefleri, gerçek köprü zemin teması, fizik kareleri ve ölçülen zaman doğrulandı. Motor sensörleri bağımsız ışın/kutu kesişimiyle karşılaştırıldı; en büyük fark yaklaşık 0,00000461 m.
+- [x] Dört sensör testi, beş rota testi ve üç mevcut Unreal otomasyon testi geçti. [HTML rapor](../experiments/rl_sensor/RESULTS.html), sensör taraması, eğitim/test dağılımı ve gerçekleşen yolların PNG'leri kaydedildi.
+- [ ] Genel engelden kaçınma başarısı için daha çeşitli eğitim ve geçici rota sapması davranışını incele. Bu koşunun testleri artık görülmüş olduğundan sonraki iterasyonda yeni, önceden kilitlenen bir saklı küme oluştur; bu sonuçları karşılaştırma olarak koru.
+
+Kullanıcının kendi rotasını çizmesi, istenen yolun sıralı hedefler olarak verilmesiyle uyumlu. Bu turda fikir sorusuna yanıt verildi; yeni çizim arayüzü eklenmedi.
+
+## Kullanıcının çizdiği rotayı arayüze bağlama — 12 Kasım 2026
+
+- [x] Ayrı `apps/route_lab/` yerel uygulaması eklendi. Kalemin sıralı noktaları doğrudan metreye çevriliyor; geri dönüş ve döngüler için görüntü modelinin koordinat tahminine ihtiyaç yok.
+- [x] Çiz → önizle → onayla → gerçek Unreal testi → hareketi oynat akışı bağlandı. Başlangıç tam kullanıcı noktasına konuyor; önizlemedeki kontrol noktaları aynı sırayla kullanılıyor.
+- [x] Mevcut PPO, sensörlü kontrolcü ve ikisini karşılaştırma seçenekleri eklendi. Eğitim veya model dosyasına yazma yapılmıyor.
+- [x] İptal, aynı anda tek test, sayfa yenilenince teste/sonuca dönme, canlı terminal, süre/ilerleme, JSON içe/dışa aktarımı ve HTML/PNG sonuçları eklendi. Her koşu ayrı kimlikle saklanıyor.
+- [x] Gerçek Chromium fare girdisiyle ileri ve ters iki çizim sınandı. İleri rotada iki oyuncu başarılı; ters rotada PPO süre aşımı, kontrolcü başarılı. Başarısızlık kullanıcıya açıkça gösteriliyor.
+- [x] Masaüstü/mobil görüntü, oynatım, iptal, bozuk dosya ve geciken önizleme sınandı; JavaScript hatası yok. Sekiz uygulama, dört sensör, beş rota ve üç Unreal otomasyon testi geçti.
+- [x] Önceden var olan 168 deney/kaynak/veri/model dosyası hash ile karşılaştırıldı; değişiklik yok. İlk HTML belgeleri de değiştirilmedi.
+- [ ] Genel dünya boyutu/sahne seçimi ve canlı 3D viewport desteğini daha sonra genişlet. Bu arayüz mevcut 100 × 75 m sahnede çalışır; önceki ölçek deneyleri kendi akışlarında korunur.
+
+Kullanım: [Rota Atölyesi](../apps/route_lab/README.md). Görsel doğrulama: [HTML rapor](../apps/route_lab/VALIDATION.html).
+
+## Kâğıt fotoğrafından kırmızı rota — 13 Kasım 2026
+
+- [x] Rota Atölyesi'ne gerçek JPG/PNG/WebP dosya yükleme bağlandı; EXIF yönü düzeltiliyor. Harita çerçevesi otomatik bulunuyor veya dört köşe kullanıcı tarafından seçiliyor. Rastgele kâğıt/rota bbox'ı dünya sınırı sayılmıyor.
+- [x] Hizalama → kırmızı maske → çizgi iskeleti → sıralı koordinatlar → mevcut önizleme/Unreal testi zinciri eklendi. Kesin koordinatlar CV ile çıkarılıyor; LLM çıktısı diye sunulmuyor. Yön tahmin edilmiyor; soldaki uç A seçilip kullanıcıya ters çevirme sunuluyor.
+- [x] Beş kontrollü çizim sınandı: düz, kırık, sola geri dönen, yumuşak eğri ve perspektif/gölge/gürültü örneği. Ortalama hatalar 0,545 / 0,272 / 0,071 / 0,631 / 0,916 piksel; son koşuda çıkarım 0,14–0,28 s. İki ayrı kırmızı çizgi ve dallanma reddedildi; kapalı halka da birim testinde reddediliyor.
+- [x] Gemma4:12b ayrıca iki hizalanmış örnekte denendi. Yolun genel şeklini buldu; ortalama hatalar 16,24 / 35,31 piksel oldu. Model çağrıları 26,70 s (25,19 s yükleme dahil) ve 1,03 s sürdü; sonunda model bellekten boşaltıldı.
+- [x] Gerçek Chromium fotoğraf yüklemesiyle çıkarılan dört nokta yeniden çizilmeden gerçek Unreal'a gönderildi. PPO ve kontrolcü köprüyü tamamladı; ilk nokta [222,310] piksel → [22,2;31,0] metre. Rota uzunluğu bağımsız olarak 52,69 m doğrulandı.
+- [x] Fotoğraf kaynak hash'i ve nokta hash'i rota JSON'una bağlandı; her çıkarım ayrı ve değişmez klasörde tutuluyor. Yeni kırpma eski testin fotoğrafını değiştirmiyor. Dosya yükleme/yön çevirme/mobil görünüm/yenileme/manuel köşe ve belirsizlik durumları sınandı.
+- [x] Doğrulamada görülen rota uzunluğu değişken çakışması ve Windows durum dosyası paylaşım hatası düzeltildi; regresyon testleri eklendi. Fotoğraf akışı ve eski çizim arayüzü yeniden geçti. 14 uygulama ve mevcut 9 Python testi geçti; önceki 156 deney/kaynak/model dosyası hash ile değişmeden doğrulandı.
+- [ ] Gerçek insan çizimleri ve telefon kamera fotoğraflarıyla ayrı bir veri kümesinde ölç. Bu testte üretilen gölge/perspektif örneği gerçek kamera görüntüsü değildir.
+- [ ] Fotoğraf dünya nesneleri/ölçü OCR akışını mevcut rota arayüzüne ayrıca bağla. Şu an fotoğraftan yalnız rota çıkarılıyor ve mevcut 100 × 75 m test dünyasına eşleniyor; telefon için LAN/uzak sunucu erişimi açılmadı.
+
+[Fotoğraf rotası HTML raporu](../experiments/photo_path/RESULTS.html).

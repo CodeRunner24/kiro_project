@@ -1,0 +1,133 @@
+{
+  "world_size_m": [
+    50,
+    30
+  ],
+  "dimension_text": "WORLD: 50 m x 30 m",
+  "description": "A hand-drawn map of a green landscape with a blue river flowing through it, featuring a wooden bridge and a small orange house.",
+  "objects": [
+    {
+      "type": "terrain",
+      "drawing_color": "green",
+      "material_type": "grass",
+      "description": "Green grassy area surrounding the river.",
+      "bbox": [
+        28,
+        81,
+        971,
+        948
+      ]
+    },
+    {
+      "type": "river",
+      "drawing_color": "blue",
+      "material_type": "water",
+      "description": "A blue river flowing vertically through the center of the map.",
+      "bbox": [
+        246,
+        81,
+        723,
+        958
+      ]
+    },
+    {
+      "type": "bridge",
+      "drawing_color": "tan",
+      "material_type": "wood",
+      "description": "A wooden bridge crossing the river horizontally.",
+      "bbox": [
+        294,
+        485,
+        665,
+        614
+      ]
+    },
+    {
+      "type": "house",
+      "drawing_color": "orange",
+      "material_type": "brick",
+      "description": "A small orange house located in the upper right quadrant.",
+      "bbox": [
+        724,
+        103,
+        883,
+        431
+      ]
+    }
+  ],
+  "bridge_spans_river": true,
+  "map_bbox": [
+    28,
+    81,
+    971,
+    948
+  ],
+  "true_bridge_spans_river": false,
+  "bridge_contact_check": {
+    "model_bridge_spans_river": true,
+    "true_bridge_spans_river": false,
+    "geometry_bridge_spans_river": false,
+    "first_end_touches_land": false,
+    "second_end_touches_land": false,
+    "status": "computed_from_estimated_boxes",
+    "method": "opposite bank boxes + inner 10% bridge endpoint bands + positive-area overlap",
+    "scope": "Single axis-aligned bridge/river/terrain boxes. Bank boxes are derived estimates; not segmented land or physical proof.",
+    "axis": "x",
+    "terrain_bbox": [
+      28,
+      81,
+      971,
+      948
+    ],
+    "river_bbox": [
+      246,
+      81,
+      723,
+      958
+    ],
+    "bridge_bbox": [
+      294,
+      485,
+      665,
+      614
+    ],
+    "bank_names": [
+      "left",
+      "right"
+    ],
+    "bank_boxes": [
+      [
+        28,
+        81,
+        246,
+        948
+      ],
+      [
+        723,
+        81,
+        971,
+        948
+      ]
+    ],
+    "endpoint_boxes": [
+      [
+        294,
+        485,
+        331.1,
+        614
+      ],
+      [
+        627.9,
+        485,
+        665,
+        614
+      ]
+    ],
+    "contact_area_normalized_units_squared": [
+      0,
+      0
+    ],
+    "reason": "At least one endpoint has no positive-area land overlap",
+    "calculation_seconds": 3.0399998649954796e-05
+  }
+}

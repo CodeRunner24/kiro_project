@@ -1,0 +1,125 @@
+{
+  "case": "sketch_a",
+  "expected_dimensions_m": [
+    50,
+    30
+  ],
+  "model_dimensions_m": [
+    50,
+    30
+  ],
+  "dimensions_correct": true,
+  "expected_visible_types": [
+    "terrain",
+    "river",
+    "house",
+    "bridge"
+  ],
+  "model_types": [
+    "terrain",
+    "river",
+    "bridge",
+    "house"
+  ],
+  "model_bridge_spans_river": true,
+  "visually_reviewed_expected_bridge_spans_river": true,
+  "model_bridge_relation_correct": true,
+  "model_map_bbox": [
+    28,
+    81,
+    971,
+    948
+  ],
+  "request_wall_seconds": 25.876526300009573,
+  "reported_model_load_seconds": 22.6383723,
+  "wall_excluding_reported_load_seconds": 3.2381540000095725,
+  "diagnostics_seconds": 0.17877079999016132,
+  "legacy_palette": {
+    "status": "rejected",
+    "reason": "No supported map palette pixels"
+  },
+  "color_diagnostic": {
+    "status": "rejected_implausible_candidate",
+    "map_frame_px": [
+      30,
+      133,
+      1586,
+      941
+    ],
+    "rejected_bridge_bbox_px": [
+      30,
+      416,
+      1586,
+      698
+    ],
+    "reason": "Brown mask includes almost full map width; no trusted bridge geometry produced."
+  },
+  "true_bridge_spans_river": true,
+  "bridge_contact_check": {
+    "model_bridge_spans_river": true,
+    "true_bridge_spans_river": true,
+    "geometry_bridge_spans_river": true,
+    "first_end_touches_land": true,
+    "second_end_touches_land": true,
+    "status": "computed_from_estimated_boxes",
+    "method": "opposite bank boxes + inner 10% bridge endpoint bands + positive-area overlap",
+    "scope": "Single axis-aligned bridge/river/terrain boxes. Bank boxes are derived estimates; not segmented land or physical proof.",
+    "axis": "x",
+    "terrain_bbox": [
+      28,
+      81,
+      971,
+      948
+    ],
+    "river_bbox": [
+      428,
+      88,
+      554,
+      958
+    ],
+    "bridge_bbox": [
+      291,
+      525,
+      668,
+      633
+    ],
+    "bank_names": [
+      "left",
+      "right"
+    ],
+    "bank_boxes": [
+      [
+        28,
+        81,
+        428,
+        948
+      ],
+      [
+        554,
+        81,
+        971,
+        948
+      ]
+    ],
+    "endpoint_boxes": [
+      [
+        291,
+        525,
+        328.7,
+        633
+      ],
+      [
+        630.3,
+        525,
+        668,
+        633
+      ]
+    ],
+    "contact_area_normalized_units_squared": [
+      4071.5999999999985,
+      4071.600000000005
+    ],
+    "reason": "Both opposite endpoints overlap land",
+    "calculation_seconds": 2.5699991965666413e-05
+  }
+}

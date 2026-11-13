@@ -1,0 +1,184 @@
+#include "SketchRLComponent.h"
+#include "SketchWorldBuilder.h"
+#include "SketchEntity.h"
+#include "GameFramework/Character.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "EngineUtils.h"
+#include "Sockets.h"
+#include "SocketSubsystem.h"
+#include "IPAddress.h"
+#include "Serialization/JsonReader.h"
+#include "Serialization/JsonSerializer.h"
+#include "Misc/CommandLine.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
+
+USketchRLComponent::USketchRLComponent()
+{
+    PrimaryComponentTick.bCanEverTick=true;
+    PrimaryComponentTick.TickGroup=TG_PostPhysics;
+}
+void USketchRLComponent::BeginPlay()
+{
+    Super::BeginPlay();
+    FParse::Value(FCommandLine::Get(),TEXT("SketchRLPort="),Port);
+    SetComponentTickEnabled(Port>0 && Port<=65535);
+    if (Port>0) UE_LOG(LogTemp,Display,TEXT("SketchRL enabled: loopback:%d, 4 physics frames per action"),Port);
+}
+void USketchRLComponent::EndPlay(const EEndPlayReason::Type Reason)
+{
+    if (Socket) { Socket->Close(); ISocketSubsystem::Get(PLATFORM_SOCKETSUBSYSTEM)->DestroySocket(Socket); Socket=nullptr; }
+    Super::EndPlay(Reason);
+}
+void USketchRLComponent::Fail(const TCHAR* Message)
+{
+    UE_LOG(LogTemp,Error,TEXT("SketchRL: %s"),Message);
+    SetComponentTickEnabled(false);
+    FPlatformMisc::RequestExit(false);
+}
+void USketchRLComponent::TickComponent(float Dt,ELevelTick Type,FActorComponentTickFunction* Fn)
+{
+    Super::TickComponent(Dt,Type,Fn); ++Frame; SimulationTime+=Dt;
+    if (--Remaining<=0 && !Exchange()) return;
+    if (auto* C=Cast<ACharacter>(GetOwner()))
+        C->AddMovementInput(FVector(Action.X,Action.Y,0),1.0f);
+}
+bool USketchRLComponent::Exchange()
+{
+    auto* C=Cast<ACharacter>(GetOwner());
+    if (!C) { Fail(TEXT("Owner must be a Character")); return false; }
+    if (!Socket)
+    {
+        auto* SS=ISocketSubsystem::Get(PLATFORM_SOCKETSUBSYSTEM);
+        Socket=SS->CreateSocket(NAME_Stream,TEXT("SketchRL loopback"),false);
+        auto Addr=SS->CreateInternetAddr(); bool Valid=false;
+        Addr->SetIp(TEXT("127.0.0.1"),Valid); Addr->SetPort(Port);
+        if (!Socket || !Valid || !Socket->Connect(*Addr)) { Fail(TEXT("Cannot connect to local trainer")); return false; }
+        Socket->SetNoDelay(true);
+        Socket->SetNonBlocking(true);
+    }
+    const FVector P=C->GetActorLocation()/100.0,V=C->GetVelocity()/100.0;
+    FString Supports;
+    FCollisionQueryParams Query; Query.AddIgnoredActor(C);
+    for (int32 I=0;I<8;++I)
+    {
+        const float A=I*PI/4;
+        const FVector Q=C->GetActorLocation()+FVector(FMath::Cos(A)*200,FMath::Sin(A)*200,0);
+        FHitResult Hit;
+        const bool Ground=GetWorld()->LineTraceSingleByChannel(Hit,FVector(Q.X,Q.Y,100),FVector(Q.X,Q.Y,-150),ECC_Visibility,Query);
+        Supports+=(I?TEXT(","):TEXT(""))+FString(Ground?TEXT("1"):TEXT("0"));
+    }
+    // World-axis radial wall distances. Zero angle is +X; increasing angle
+    // rotates toward +Y. Old policies continue to use their original fields.
+    FString Walls;
+    for (int32 I=0;I<16;++I)
+    {
+        const double A=I*PI/8;
+        FHitResult Hit;
+        const bool Blocked=GetWorld()->LineTraceSingleByChannel(Hit,C->GetActorLocation(),
+            C->GetActorLocation()+FVector(FMath::Cos(A)*600,FMath::Sin(A)*600,0),ECC_Visibility,Query);
+        Walls+=(I?TEXT(","):TEXT(""))+FString::Printf(TEXT("%.6f"),Blocked?Hit.Distance/100.:6.);
+    }
+    // Diagnostics only: none of these fields changes the 15-value PPO input.
+    const auto* Floor=Cast<ASketchEntity>(C->GetCharacterMovement()->CurrentFloor.HitResult.GetActor());
+    FHitResult ForwardHit;
+    const bool bForwardHit=GetWorld()->LineTraceSingleByChannel(ForwardHit,C->GetActorLocation(),
+        C->GetActorLocation()+FVector(300,0,0),ECC_Visibility,Query);
+    const auto* Obstacle=bForwardHit?Cast<ASketchEntity>(ForwardHit.GetActor()):nullptr;
+    const FString State=FString::Printf(TEXT("{\"position\":[%.6f,%.6f,%.6f],\"velocity\":[%.6f,%.6f,%.6f],\"grounded\":%s,\"supports\":[%s],\"frame\":%lld,\"simulation_time_s\":%.8f,\"scene\":\"%s\",\"floor_source_id\":\"%s\",\"forward_obstacle_id\":\"%s\",\"forward_obstacle_distance_m\":%.6f,\"wall_distances_m\":[%s]}\n"),
+        P.X,P.Y,P.Z,V.X,V.Y,V.Z,C->GetCharacterMovement()->IsMovingOnGround()?TEXT("true"):TEXT("false"),*Supports,Frame,
+        SimulationTime,*Scene,Floor?*Floor->SourceId:TEXT(""),Obstacle?*Obstacle->SourceId:TEXT(""),bForwardHit?ForwardHit.Distance/100.:3.,*Walls);
+    FTCHARToUTF8 Encoded(*State); int32 Sent=0;
+    while (Sent<Encoded.Length())
+    {
+        int32 Count=0;
+        if (!Socket->Wait(ESocketWaitConditions::WaitForWrite,FTimespan::FromSeconds(60)) ||
+            !Socket->Send(reinterpret_cast<const uint8*>(Encoded.Get())+Sent,Encoded.Length()-Sent,Count) || Count<=0)
+        { Fail(TEXT("Trainer send failed")); return false; }
+        Sent+=Count;
+    }
+    // A bounded newline protocol; only one request is allowed in flight.
+    TArray<uint8> Bytes;
+    for (;;)
+    {
+        uint8 B=0; int32 Read=0;
+        if (!Socket->Wait(ESocketWaitConditions::WaitForRead,FTimespan::FromSeconds(60)) || !Socket->Recv(&B,1,Read) || Read!=1)
+        { Fail(TEXT("Trainer disconnected or timed out")); return false; }
+        if (B=='\n') break;
+        Bytes.Add(B);
+        if (Bytes.Num()>16384) { Fail(TEXT("Oversized trainer command")); return false; }
+    }
+    Bytes.Add(0);
+    TSharedPtr<FJsonObject> Cmd;
+    if (!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(UTF8_TO_TCHAR(Bytes.GetData())),Cmd) || !Cmd.IsValid())
+    { Fail(TEXT("Invalid trainer JSON")); return false; }
+    const FString Op=Cmd->GetStringField(TEXT("op"));
+    if (Op==TEXT("close")) { SetComponentTickEnabled(false); FPlatformMisc::RequestExit(false); return false; }
+    if (Op==TEXT("reset"))
+    {
+        FString Requested;
+        if (!Cmd->TryGetStringField(TEXT("scene"),Requested) ||
+            !(Requested==TEXT("baseline.json") || Requested==TEXT("rl_broken.json") || Requested==TEXT("rl_narrow.json") ||
+              Requested==TEXT("rl_obstacle_off.json") || Requested==TEXT("rl_obstacle_on.json") || Requested==TEXT("rl_obstacle_wide.json") || Requested==TEXT("rl_sensor.json")))
+        { Fail(TEXT("Scene outside RL fixture whitelist")); return false; }
+        for (TActorIterator<ASketchWorldBuilder> It(GetWorld());It;++It)
+            if (Requested!=Scene)
+            {
+                It->ResetToBaseline();
+                if (Requested!=TEXT("baseline.json") && !It->LoadScene(Requested).bSuccess)
+                { Fail(TEXT("RL fixture load failed")); return false; }
+            }
+        Scene=Requested;
+        const TSharedPtr<FJsonObject>* ObstacleSpec=nullptr;
+        if (Cmd->TryGetObjectField(TEXT("obstacle"),ObstacleSpec))
+        {
+            double Ox,Oy,Width,Depth;
+            if (Scene!=TEXT("rl_sensor.json") ||
+                !(*ObstacleSpec)->TryGetNumberField(TEXT("x"),Ox) || !FMath::IsFinite(Ox) || Ox<25 || Ox>40 ||
+                !(*ObstacleSpec)->TryGetNumberField(TEXT("y"),Oy) || !FMath::IsFinite(Oy) || Oy<25 || Oy>45 ||
+                !(*ObstacleSpec)->TryGetNumberField(TEXT("width"),Width) || !FMath::IsFinite(Width) || Width<0.8 || Width>6 ||
+                !(*ObstacleSpec)->TryGetNumberField(TEXT("depth"),Depth) || !FMath::IsFinite(Depth) || Depth<0.6 || Depth>1.8)
+            { Fail(TEXT("Invalid bounded sensor-training obstacle")); return false; }
+            FString Template;
+            TSharedPtr<FJsonObject> Root;
+            if (!FFileHelper::LoadFileToString(Template,*(FPaths::ProjectContentDir()/TEXT("Scenes/rl_sensor.json"))) ||
+                !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Template),Root) || !Root.IsValid())
+            { Fail(TEXT("Cannot read sensor-training fixture")); return false; }
+            bool Found=false;
+            for (auto& Entry:Root->GetArrayField(TEXT("entities")))
+            {
+                const auto Entity=Entry->AsObject();
+                if (Entity->GetStringField(TEXT("id"))!=TEXT("obstacle_1")) continue;
+                Entity->SetArrayField(TEXT("center_m"),{MakeShared<FJsonValueNumber>(Ox),MakeShared<FJsonValueNumber>(Oy),MakeShared<FJsonValueNumber>(0.)});
+                Entity->SetArrayField(TEXT("size_m"),{MakeShared<FJsonValueNumber>(Depth),MakeShared<FJsonValueNumber>(Width),MakeShared<FJsonValueNumber>(2.)});
+                Found=true;
+            }
+            if (!Found) { Fail(TEXT("Training obstacle missing from fixture")); return false; }
+            for (TActorIterator<ASketchWorldBuilder> It(GetWorld());It;++It)
+            {
+                Root->SetNumberField(TEXT("base_revision"),It->GetSceneRevision());
+                Root->SetNumberField(TEXT("scene_revision"),It->GetSceneRevision()+1);
+                FString Json;
+                FJsonSerializer::Serialize(Root.ToSharedRef(),TJsonWriterFactory<>::Create(&Json));
+                if (!It->ApplyJson(Json).bSuccess) { Fail(TEXT("Dynamic obstacle revision rejected")); return false; }
+            }
+        }
+        const double X=Cmd->GetNumberField(TEXT("x")),Y=Cmd->GetNumberField(TEXT("y"));
+        if (!FMath::IsFinite(X) || !FMath::IsFinite(Y) || X<1 || X>99 || Y<1 || Y>74)
+        { Fail(TEXT("Invalid reset position")); return false; }
+        C->GetCharacterMovement()->StopMovementImmediately();
+        C->SetActorLocation(FVector(X*100,Y*100,100),false,nullptr,ETeleportType::TeleportPhysics);
+        C->GetCharacterMovement()->SetMovementMode(MOVE_Falling);
+        Action=FVector2D::ZeroVector; Remaining=12;
+    }
+    else if (Op==TEXT("action"))
+    {
+        const double X=Cmd->GetNumberField(TEXT("x")),Y=Cmd->GetNumberField(TEXT("y"));
+        if (!FMath::IsFinite(X) || !FMath::IsFinite(Y)) { Fail(TEXT("Nonfinite action")); return false; }
+        Action=FVector2D(FMath::Clamp(X,-1.0,1.0),FMath::Clamp(Y,-1.0,1.0));
+        if (Action.Size()>1) Action.Normalize();
+        Remaining=4;
+    }
+    else { Fail(TEXT("Unknown trainer command")); return false; }
+    return true;
+}

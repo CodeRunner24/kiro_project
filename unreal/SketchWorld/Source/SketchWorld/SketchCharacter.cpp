@@ -1,6 +1,7 @@
 #include "SketchCharacter.h"
 #include "SketchWorldBuilder.h"
 #include "SketchEntity.h"
+#include "SketchRLComponent.h"
 #include "Camera/CameraComponent.h"
 #include "Components/InputComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -19,6 +20,7 @@ ASketchCharacter::ASketchCharacter()
     Camera=CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
     Camera->SetupAttachment(GetCapsuleComponent()); Camera->SetRelativeLocation(FVector(0,0,64)); Camera->bUsePawnControlRotation=true;
     GetCharacterMovement()->MaxWalkSpeed=500; GetCharacterMovement()->JumpZVelocity=420;
+    CreateDefaultSubobject<USketchRLComponent>(TEXT("OptionalRLBridge"));
 }
 void ASketchCharacter::Forward(float V) { AddMovementInput(FRotationMatrix(FRotator(0,GetControlRotation().Yaw,0)).GetUnitAxis(EAxis::X),V); }
 void ASketchCharacter::Right(float V) { AddMovementInput(FRotationMatrix(FRotator(0,GetControlRotation().Yaw,0)).GetUnitAxis(EAxis::Y),V); }

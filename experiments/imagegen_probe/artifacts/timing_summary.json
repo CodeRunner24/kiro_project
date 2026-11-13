@@ -1,0 +1,15 @@
+{
+  "image_generation_seconds": [
+    22.904,
+    27.273
+  ],
+  "local_request_seconds": [
+    25.876526300009573,
+    2.4786560999928042
+  ],
+  "generation_plus_requests_seconds": 78.53218240000237,
+  "first_analysis_wall_seconds": 29.10235560000001,
+  "scope": "Generation+request sum excludes coding, file copies, manual inspection and report rendering.",
+  "model_calls": 2,
+  "remaining_loaded_models": 0
+}

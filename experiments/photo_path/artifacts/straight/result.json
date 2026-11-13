@@ -1,0 +1,120 @@
+{
+  "extraction": {
+    "points_px": [
+      [
+        181.0,
+        251.0
+      ],
+      [
+        419.0,
+        349.0
+      ],
+      [
+        432.0,
+        356.0
+      ],
+      [
+        446.0,
+        360.0
+      ],
+      [
+        471.0,
+        372.0
+      ],
+      [
+        499.0,
+        382.0
+      ],
+      [
+        507.0,
+        387.0
+      ],
+      [
+        527.0,
+        393.0
+      ],
+      [
+        543.0,
+        402.0
+      ],
+      [
+        549.0,
+        403.0
+      ],
+      [
+        779.0,
+        499.0
+      ]
+    ],
+    "image_size_px": [
+      1000,
+      750
+    ],
+    "world_size_m": [
+      100,
+      75
+    ],
+    "corners_px": [
+      [
+        60.0,
+        70.0
+      ],
+      [
+        1059.0,
+        70.0
+      ],
+      [
+        1059.0,
+        819.0
+      ],
+      [
+        60.0,
+        819.0
+      ]
+    ],
+    "homography": [
+      [
+        1.0000000000000002,
+        1.2792552906834543e-17,
+        -60.00000000000002
+      ],
+      [
+        1.3419126265535415e-17,
+        1.0,
+        -70.00000000000001
+      ],
+      [
+        1.8042491061745198e-19,
+        1.8992095854468628e-20,
+        1.0
+      ]
+    ],
+    "method": "red_hsv_zhang_suen_ordered_graph",
+    "llm_used": false,
+    "extracted_points_sha256": "8a23890bb739559aeee9512b28931fb5e7eadc05d4fdd3dea6bc945bdf70aa28",
+    "skeleton_pixels": 738,
+    "elapsed_s": 0.14276600000448525,
+    "direction_note": "A: soldaki u\u00e7 otomatik se\u00e7ildi. Gerekirse Y\u00f6n\u00fc \u00e7evir; y\u00f6n foto\u011fraftan tahmin edilmedi."
+  },
+  "ground_truth": [
+    [
+      180,
+      250
+    ],
+    [
+      780,
+      500
+    ]
+  ],
+  "metrics": {
+    "case": "straight",
+    "mean_error_px": 0.5448722993311854,
+    "p95_error_px": 0.72651840363977,
+    "max_error_px": 1.4862904604140095,
+    "mean_error_m": 0.05448722993311854,
+    "endpoint_error_px": 1.4142135623730951,
+    "extraction_s": 0.14276600000448525,
+    "points": 11,
+    "auto_frame": true
+  }
+}
