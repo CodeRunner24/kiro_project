@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:12b",
+  "created_at": "2026-11-13T00:36:47.1927741Z",
+  "message": {
+    "role": "assistant",
+    "content": ""
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 31134535100,
+  "load_duration": 25075515700,
+  "prompt_eval_count": 1065,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 1261726000,
+  "eval_count": 741,
+  "eval_duration": 4639703000
+}

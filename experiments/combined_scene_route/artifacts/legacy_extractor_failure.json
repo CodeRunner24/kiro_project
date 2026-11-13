@@ -1,0 +1,4 @@
+{
+  "error": "Birden fazla ayrı kırmızı çizgi/nesne bulundu. Kırmızıyı yalnızca tek, kesintisiz rota için kullan; harita köşelerini değiştirmek başka kırmızı nesneleri rota yapmaz.",
+  "method": "existing_app_photo_path.extract"
+}

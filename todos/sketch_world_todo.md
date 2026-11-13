@@ -280,3 +280,14 @@ Kullanım: [Rota Atölyesi](../apps/route_lab/README.md). Görsel doğrulama: [H
 - [ ] Fotoğraf dünya nesneleri/ölçü OCR akışını mevcut rota arayüzüne ayrıca bağla. Şu an fotoğraftan yalnız rota çıkarılıyor ve mevcut 100 × 75 m test dünyasına eşleniyor; telefon için LAN/uzak sunucu erişimi açılmadı.
 
 [Fotoğraf rotası HTML raporu](../experiments/photo_path/RESULTS.html).
+
+## Birleşik çizim deneyi ve yarın devam — 13 Kasım 2026
+
+- [x] Tek imagegen görselinde nesneler, kırmızı rota ve 50 × 30 m ölçüsü birlikte Gemma4:12b'ye verildi. Tek ham JSON'da beş nesne türü, ölçü ve 12 rota noktası döndü. CV rotası 29 nokta / 55,50 m. Model rotası ile CV arasındaki ortalama uzaklık 1,45 m; yol kutusu hatalı. Kutular ve rota noktaları elle düzeltilmedi.
+- [x] Girdi, ham kutular, yaklaşık referanslar, metre düzlemi, ölçü tablosu, ham/birleşik JSON, prompt ve süreleri içeren [HTML rapor](../experiments/combined_scene_route/RESULTS.html) hazırlandı. 22 doğrulama geçti; Ollama modeli bellekten boşaltıldı.
+- [x] Sınırlamalar kaydedildi: otomatik çerçeve bulma başarısız olduğundan köşeler elle işaretlendi; kahverengi parçaları ayırmak için deneyde kırmızı filtresi daraltıldı. Mevcut uygulama kodu değişmedi. Bu tur yalnız 2D çıkarım; Unreal/RL çalıştırılmadı.
+- [ ] **Kullanıcı kararı: SAM 2 yerine SAM 3.1 yerelde indirilip denenecek.** Bu tur indirme/kurulum/çıkarım yapılmadı. Devamda önce resmi model adı, checkpoint, lisans ve yerel donanım gereksinimleri doğrulanacak; farklı modele sessizce geçilmeyecek.
+- [ ] SAM 3.1 ile nesne maskelerini çıkarıp mevcut Gemma kutularıyla aynı görselde karşılaştır. Maskelerden ev/köprü için açı ve boyut, orman için çokgen, nehir/yol için kıvrımlı sınır çıkarımını değerlendir. Kırmızı rota ve nesneler aynı koordinat düzleminde tek JSON'da korunacak.
+- [ ] Mevcut görsel ve eğik köprü/kıvrımlı yol içeren ikinci örnekte şekil, konum, açı ve süreleri ölç; gerçek telefon fotoğrafı başarısı olarak sunma. SAM 3.1'in bu çizimlerde başarısı henüz bilinmiyor.
+
+Devam noktası: `experiments/combined_scene_route/README.md`; mevcut ham yanıtı yeniden model çalıştırmadan incelemek için `python -u experiments/combined_scene_route/probe.py --analyze-only`.

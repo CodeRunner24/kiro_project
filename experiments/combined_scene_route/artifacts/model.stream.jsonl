@@ -1,0 +1,741 @@
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.5523069Z", "message": {"role": "assistant", "content": "{"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.6302184Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.6302184Z", "message": {"role": "assistant", "content": "  "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.6302184Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.6302184Z", "message": {"role": "assistant", "content": "world"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.6545142Z", "message": {"role": "assistant", "content": "_"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.6545142Z", "message": {"role": "assistant", "content": "size"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.6545142Z", "message": {"role": "assistant", "content": "_"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.6545142Z", "message": {"role": "assistant", "content": "m"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.6736249Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.6736249Z", "message": {"role": "assistant", "content": " ["}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.6736249Z", "message": {"role": "assistant", "content": "5"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.6736249Z", "message": {"role": "assistant", "content": "0"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.6912266Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.6917551Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.6917551Z", "message": {"role": "assistant", "content": "3"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.6917551Z", "message": {"role": "assistant", "content": "0"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.7094602Z", "message": {"role": "assistant", "content": "],"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.7094602Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.7094602Z", "message": {"role": "assistant", "content": "  "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.7094602Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.7279432Z", "message": {"role": "assistant", "content": "dimension"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.7285879Z", "message": {"role": "assistant", "content": "_"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.7285879Z", "message": {"role": "assistant", "content": "text"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.7461128Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.7461128Z", "message": {"role": "assistant", "content": " \""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.7461128Z", "message": {"role": "assistant", "content": "WORLD"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.7461128Z", "message": {"role": "assistant", "content": ":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.7632115Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.7632115Z", "message": {"role": "assistant", "content": "5"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.7632115Z", "message": {"role": "assistant", "content": "0"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.7632115Z", "message": {"role": "assistant", "content": " m"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.7819301Z", "message": {"role": "assistant", "content": " x"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.7819301Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.7819301Z", "message": {"role": "assistant", "content": "3"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.7819301Z", "message": {"role": "assistant", "content": "0"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.8024547Z", "message": {"role": "assistant", "content": " m"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.8030064Z", "message": {"role": "assistant", "content": "\","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.8030064Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.8030064Z", "message": {"role": "assistant", "content": "  "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.8206042Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.8206042Z", "message": {"role": "assistant", "content": "description"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.83853Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.83853Z", "message": {"role": "assistant", "content": " \""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.83853Z", "message": {"role": "assistant", "content": "An"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.8565102Z", "message": {"role": "assistant", "content": " overhead"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.8569067Z", "message": {"role": "assistant", "content": " sketch"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.8569067Z", "message": {"role": "assistant", "content": " of"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.8569067Z", "message": {"role": "assistant", "content": " a"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.8730157Z", "message": {"role": "assistant", "content": " landscape"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.8745186Z", "message": {"role": "assistant", "content": " featuring"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.8922445Z", "message": {"role": "assistant", "content": " a"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.8922445Z", "message": {"role": "assistant", "content": " forest"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.9100519Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.9100519Z", "message": {"role": "assistant", "content": " a"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.9100519Z", "message": {"role": "assistant", "content": " river"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.9100519Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.9305819Z", "message": {"role": "assistant", "content": " a"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.9311696Z", "message": {"role": "assistant", "content": " bridge"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.9311696Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.9311696Z", "message": {"role": "assistant", "content": " and"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.9500294Z", "message": {"role": "assistant", "content": " a"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.9500294Z", "message": {"role": "assistant", "content": " house"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.9500294Z", "message": {"role": "assistant", "content": " with"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.9695135Z", "message": {"role": "assistant", "content": " a"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.9695135Z", "message": {"role": "assistant", "content": " path"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.9695135Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:42.9880439Z", "message": {"role": "assistant", "content": " overlaid"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.0081592Z", "message": {"role": "assistant", "content": " with"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.0081592Z", "message": {"role": "assistant", "content": " a"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.0081592Z", "message": {"role": "assistant", "content": " red"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.0081592Z", "message": {"role": "assistant", "content": " route"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.0284653Z", "message": {"role": "assistant", "content": ".\","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.0284653Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.0284653Z", "message": {"role": "assistant", "content": "  "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.0284653Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.0475243Z", "message": {"role": "assistant", "content": "objects"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.0484281Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.0484281Z", "message": {"role": "assistant", "content": " ["}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.0484281Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.0679663Z", "message": {"role": "assistant", "content": "    "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.068356Z", "message": {"role": "assistant", "content": "{"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.068356Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.068356Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.0874443Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.0877754Z", "message": {"role": "assistant", "content": "type"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.0877754Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.0877754Z", "message": {"role": "assistant", "content": " \""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.1062448Z", "message": {"role": "assistant", "content": "forest"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.1242787Z", "message": {"role": "assistant", "content": "\","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.1242787Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.1242787Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.1242787Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.1417974Z", "message": {"role": "assistant", "content": "bbox"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.1417974Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.1417974Z", "message": {"role": "assistant", "content": " ["}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.1417974Z", "message": {"role": "assistant", "content": "7"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.160167Z", "message": {"role": "assistant", "content": "6"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.1609116Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.1609116Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.1609116Z", "message": {"role": "assistant", "content": "2"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.178435Z", "message": {"role": "assistant", "content": "2"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.1791033Z", "message": {"role": "assistant", "content": "1"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.1791033Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.1791033Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.196459Z", "message": {"role": "assistant", "content": "2"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.196459Z", "message": {"role": "assistant", "content": "9"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.196459Z", "message": {"role": "assistant", "content": "8"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.2134802Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.2134802Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.2134802Z", "message": {"role": "assistant", "content": "4"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.2322957Z", "message": {"role": "assistant", "content": "7"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.2498292Z", "message": {"role": "assistant", "content": "5"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.2674231Z", "message": {"role": "assistant", "content": "],"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.268118Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.268118Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.268118Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.285615Z", "message": {"role": "assistant", "content": "color"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.285615Z", "message": {"role": "assistant", "content": "_"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.3071869Z", "message": {"role": "assistant", "content": "hex"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.3071869Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.3071869Z", "message": {"role": "assistant", "content": " \"#"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.3071869Z", "message": {"role": "assistant", "content": "9"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.3244471Z", "message": {"role": "assistant", "content": "9"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.3416784Z", "message": {"role": "assistant", "content": "CC"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.3587173Z", "message": {"role": "assistant", "content": "3"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.3777629Z", "message": {"role": "assistant", "content": "3"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.3777629Z", "message": {"role": "assistant", "content": "\","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.3777629Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.3777629Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.3954173Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.3954173Z", "message": {"role": "assistant", "content": "material"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.3954173Z", "message": {"role": "assistant", "content": "_"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.3954173Z", "message": {"role": "assistant", "content": "key"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.4136418Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.4136418Z", "message": {"role": "assistant", "content": " \""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.4136418Z", "message": {"role": "assistant", "content": "grass"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.4136418Z", "message": {"role": "assistant", "content": "\","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.4313484Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.4319004Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.4319004Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.4319004Z", "message": {"role": "assistant", "content": "texture"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.4498947Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.4498947Z", "message": {"role": "assistant", "content": " \""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.4498947Z", "message": {"role": "assistant", "content": "sc"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.4673181Z", "message": {"role": "assistant", "content": "all"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.4677108Z", "message": {"role": "assistant", "content": "oped"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.4677108Z", "message": {"role": "assistant", "content": " edge"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.485971Z", "message": {"role": "assistant", "content": " with"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.485971Z", "message": {"role": "assistant", "content": " trees"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.5034038Z", "message": {"role": "assistant", "content": "\","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.5044045Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.5044045Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.5044045Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.5219466Z", "message": {"role": "assistant", "content": "description"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.5227708Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.5227708Z", "message": {"role": "assistant", "content": " \""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.5227708Z", "message": {"role": "assistant", "content": "A"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.5402935Z", "message": {"role": "assistant", "content": " green"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.5406276Z", "message": {"role": "assistant", "content": " forest"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.5581582Z", "message": {"role": "assistant", "content": " area"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.5588176Z", "message": {"role": "assistant", "content": " with"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.5588176Z", "message": {"role": "assistant", "content": " four"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.5762555Z", "message": {"role": "assistant", "content": " trees"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.5770415Z", "message": {"role": "assistant", "content": ".\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.5770415Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.5770415Z", "message": {"role": "assistant", "content": "    "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.5950098Z", "message": {"role": "assistant", "content": "},"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.5950098Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.5950098Z", "message": {"role": "assistant", "content": "    "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.5950098Z", "message": {"role": "assistant", "content": "{"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.6130429Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.6130429Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.6130429Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.6130429Z", "message": {"role": "assistant", "content": "type"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.6313713Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.6313713Z", "message": {"role": "assistant", "content": " \""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.6313713Z", "message": {"role": "assistant", "content": "river"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.6313713Z", "message": {"role": "assistant", "content": "\","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.6494842Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.6501367Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.6501367Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.6501367Z", "message": {"role": "assistant", "content": "bbox"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.6682248Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.6685311Z", "message": {"role": "assistant", "content": " ["}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.6685311Z", "message": {"role": "assistant", "content": "3"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.6685311Z", "message": {"role": "assistant", "content": "9"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.6872254Z", "message": {"role": "assistant", "content": "6"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.6872254Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.6872254Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.6872254Z", "message": {"role": "assistant", "content": "1"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.7052581Z", "message": {"role": "assistant", "content": "5"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.7052581Z", "message": {"role": "assistant", "content": "4"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.7237305Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.7237305Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.7237305Z", "message": {"role": "assistant", "content": "5"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.7431577Z", "message": {"role": "assistant", "content": "5"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.7693352Z", "message": {"role": "assistant", "content": "3"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.794606Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.794606Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.794606Z", "message": {"role": "assistant", "content": "9"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.8206836Z", "message": {"role": "assistant", "content": "5"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.8464699Z", "message": {"role": "assistant", "content": "4"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.8464699Z", "message": {"role": "assistant", "content": "],"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.8464699Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.8464699Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.8724547Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.8724547Z", "message": {"role": "assistant", "content": "color"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.8724547Z", "message": {"role": "assistant", "content": "_"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.8724547Z", "message": {"role": "assistant", "content": "hex"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.8963295Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.8963295Z", "message": {"role": "assistant", "content": " \"#"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.8963295Z", "message": {"role": "assistant", "content": "3"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.9333151Z", "message": {"role": "assistant", "content": "3"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.9333151Z", "message": {"role": "assistant", "content": "9"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.9333151Z", "message": {"role": "assistant", "content": "9"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.9333151Z", "message": {"role": "assistant", "content": "FF"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.9671928Z", "message": {"role": "assistant", "content": "\","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.9671928Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.9671928Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.9671928Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.9935436Z", "message": {"role": "assistant", "content": "material"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.9935436Z", "message": {"role": "assistant", "content": "_"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.9935436Z", "message": {"role": "assistant", "content": "key"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:43.9935436Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.0179179Z", "message": {"role": "assistant", "content": " \""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.0179179Z", "message": {"role": "assistant", "content": "water"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.0179179Z", "message": {"role": "assistant", "content": "\","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.0179179Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.0424727Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.0424727Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.0424727Z", "message": {"role": "assistant", "content": "texture"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.0424727Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.0689379Z", "message": {"role": "assistant", "content": " \""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.0689379Z", "message": {"role": "assistant", "content": "w"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.0934818Z", "message": {"role": "assistant", "content": "avy"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.0934818Z", "message": {"role": "assistant", "content": " blue"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.0934818Z", "message": {"role": "assistant", "content": " lines"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.1190347Z", "message": {"role": "assistant", "content": "\","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.1190347Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.1190347Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.1190347Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.1433582Z", "message": {"role": "assistant", "content": "description"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.1433582Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.1433582Z", "message": {"role": "assistant", "content": " \""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.1433582Z", "message": {"role": "assistant", "content": "A"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.1614275Z", "message": {"role": "assistant", "content": " vertical"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.1614275Z", "message": {"role": "assistant", "content": " blue"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.1614275Z", "message": {"role": "assistant", "content": " river"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.1614275Z", "message": {"role": "assistant", "content": " flowing"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.1789568Z", "message": {"role": "assistant", "content": " through"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.1799568Z", "message": {"role": "assistant", "content": " the"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.1799568Z", "message": {"role": "assistant", "content": " center"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.1799568Z", "message": {"role": "assistant", "content": ".\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.1978556Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.1978556Z", "message": {"role": "assistant", "content": "    "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.1978556Z", "message": {"role": "assistant", "content": "},"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.1978556Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.2160986Z", "message": {"role": "assistant", "content": "    "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.2160986Z", "message": {"role": "assistant", "content": "{"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.2160986Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.2160986Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.2346842Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.2346842Z", "message": {"role": "assistant", "content": "type"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.2346842Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.2346842Z", "message": {"role": "assistant", "content": " \""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.253174Z", "message": {"role": "assistant", "content": "bridge"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.253174Z", "message": {"role": "assistant", "content": "\","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.253174Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.253174Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.2730623Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.2730623Z", "message": {"role": "assistant", "content": "bbox"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.2730623Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.2730623Z", "message": {"role": "assistant", "content": " ["}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.2915523Z", "message": {"role": "assistant", "content": "3"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.2915523Z", "message": {"role": "assistant", "content": "6"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.2915523Z", "message": {"role": "assistant", "content": "4"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.309084Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.3095891Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.3095891Z", "message": {"role": "assistant", "content": "5"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.3284372Z", "message": {"role": "assistant", "content": "3"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.3288842Z", "message": {"role": "assistant", "content": "5"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.3482245Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.3482245Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.3482245Z", "message": {"role": "assistant", "content": "5"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.365565Z", "message": {"role": "assistant", "content": "8"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.3846247Z", "message": {"role": "assistant", "content": "2"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.3846247Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.3846247Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.3846247Z", "message": {"role": "assistant", "content": "6"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.4035076Z", "message": {"role": "assistant", "content": "4"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.4035076Z", "message": {"role": "assistant", "content": "5"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.4035076Z", "message": {"role": "assistant", "content": "],"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.4035076Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.4224094Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.4224094Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.4224094Z", "message": {"role": "assistant", "content": "color"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.4224094Z", "message": {"role": "assistant", "content": "_"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.4444878Z", "message": {"role": "assistant", "content": "hex"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.4444878Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.4444878Z", "message": {"role": "assistant", "content": " \"#"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.4444878Z", "message": {"role": "assistant", "content": "CC"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.4630097Z", "message": {"role": "assistant", "content": "9"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.4630097Z", "message": {"role": "assistant", "content": "9"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.4630097Z", "message": {"role": "assistant", "content": "6"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.4630097Z", "message": {"role": "assistant", "content": "6"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.4818239Z", "message": {"role": "assistant", "content": "\","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.4818239Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.4818239Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.4818239Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.5002696Z", "message": {"role": "assistant", "content": "material"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.5002696Z", "message": {"role": "assistant", "content": "_"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.5002696Z", "message": {"role": "assistant", "content": "key"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.5002696Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.518342Z", "message": {"role": "assistant", "content": " \""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.518342Z", "message": {"role": "assistant", "content": "wood"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.518342Z", "message": {"role": "assistant", "content": "\","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.518342Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.5402937Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.5402937Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.5402937Z", "message": {"role": "assistant", "content": "texture"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.5402937Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.5609445Z", "message": {"role": "assistant", "content": " \""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.5609445Z", "message": {"role": "assistant", "content": "sl"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.5792546Z", "message": {"role": "assistant", "content": "atted"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.5792546Z", "message": {"role": "assistant", "content": " wooden"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.5792546Z", "message": {"role": "assistant", "content": " planks"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.5792546Z", "message": {"role": "assistant", "content": "\","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.5963593Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.5972854Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.5972854Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.5972854Z", "message": {"role": "assistant", "content": "description"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.6148609Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.6148609Z", "message": {"role": "assistant", "content": " \""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.6148609Z", "message": {"role": "assistant", "content": "A"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.6148609Z", "message": {"role": "assistant", "content": " wooden"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.6335602Z", "message": {"role": "assistant", "content": " bridge"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.6335602Z", "message": {"role": "assistant", "content": " crossing"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.6335602Z", "message": {"role": "assistant", "content": " the"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.6335602Z", "message": {"role": "assistant", "content": " river"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.6518523Z", "message": {"role": "assistant", "content": ".\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.6518523Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.6518523Z", "message": {"role": "assistant", "content": "    "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.6518523Z", "message": {"role": "assistant", "content": "},"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.6700115Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.6704035Z", "message": {"role": "assistant", "content": "    "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.6704035Z", "message": {"role": "assistant", "content": "{"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.6704035Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.6889315Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.6889315Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.6889315Z", "message": {"role": "assistant", "content": "type"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.6889315Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.7076019Z", "message": {"role": "assistant", "content": " \""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.707949Z", "message": {"role": "assistant", "content": "house"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.707949Z", "message": {"role": "assistant", "content": "\","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.707949Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.7264019Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.7264019Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.7264019Z", "message": {"role": "assistant", "content": "bbox"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.7264019Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.7446841Z", "message": {"role": "assistant", "content": " ["}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.7446841Z", "message": {"role": "assistant", "content": "7"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.7446841Z", "message": {"role": "assistant", "content": "8"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.7654081Z", "message": {"role": "assistant", "content": "1"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.7654081Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.7654081Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.7654081Z", "message": {"role": "assistant", "content": "2"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.7901486Z", "message": {"role": "assistant", "content": "4"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.8131899Z", "message": {"role": "assistant", "content": "8"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.8131899Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.8131899Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.8131899Z", "message": {"role": "assistant", "content": "9"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.8397408Z", "message": {"role": "assistant", "content": "2"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.8397408Z", "message": {"role": "assistant", "content": "1"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.8397408Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.8397408Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.8634192Z", "message": {"role": "assistant", "content": "4"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.8634192Z", "message": {"role": "assistant", "content": "5"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.8869578Z", "message": {"role": "assistant", "content": "3"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.9061092Z", "message": {"role": "assistant", "content": "],"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.9061092Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.9061092Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.9061092Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.9243637Z", "message": {"role": "assistant", "content": "color"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.9243637Z", "message": {"role": "assistant", "content": "_"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.9243637Z", "message": {"role": "assistant", "content": "hex"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.9243637Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.9431625Z", "message": {"role": "assistant", "content": " \"#"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.9431625Z", "message": {"role": "assistant", "content": "FF"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.9431625Z", "message": {"role": "assistant", "content": "CC"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.9602162Z", "message": {"role": "assistant", "content": "3"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.9783835Z", "message": {"role": "assistant", "content": "3"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.9783835Z", "message": {"role": "assistant", "content": "\","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.9783835Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.9783835Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.9961018Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.9964167Z", "message": {"role": "assistant", "content": "material"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.9964167Z", "message": {"role": "assistant", "content": "_"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:44.9964167Z", "message": {"role": "assistant", "content": "key"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.0135567Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.0135567Z", "message": {"role": "assistant", "content": " \""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.0135567Z", "message": {"role": "assistant", "content": "wood"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.032205Z", "message": {"role": "assistant", "content": "\","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.032205Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.032205Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.032205Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.050264Z", "message": {"role": "assistant", "content": "texture"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.0506132Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.0506132Z", "message": {"role": "assistant", "content": " \""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.0506132Z", "message": {"role": "assistant", "content": "yellow"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.0685164Z", "message": {"role": "assistant", "content": " house"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.0685164Z", "message": {"role": "assistant", "content": " with"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.0685164Z", "message": {"role": "assistant", "content": " brown"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.0870966Z", "message": {"role": "assistant", "content": " roof"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.0870966Z", "message": {"role": "assistant", "content": " and"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.0870966Z", "message": {"role": "assistant", "content": " windows"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.0870966Z", "message": {"role": "assistant", "content": "\","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.1051624Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.1055305Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.1055305Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.1055305Z", "message": {"role": "assistant", "content": "description"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.122874Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.122874Z", "message": {"role": "assistant", "content": " \""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.122874Z", "message": {"role": "assistant", "content": "A"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.122874Z", "message": {"role": "assistant", "content": " yellow"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.1412557Z", "message": {"role": "assistant", "content": " house"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.1421688Z", "message": {"role": "assistant", "content": " with"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.1421688Z", "message": {"role": "assistant", "content": " a"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.1421688Z", "message": {"role": "assistant", "content": " brown"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.1592086Z", "message": {"role": "assistant", "content": " roof"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.1602112Z", "message": {"role": "assistant", "content": " and"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.1602112Z", "message": {"role": "assistant", "content": " a"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.17762Z", "message": {"role": "assistant", "content": " path"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.1953812Z", "message": {"role": "assistant", "content": " leading"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.1953812Z", "message": {"role": "assistant", "content": " to"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.1953812Z", "message": {"role": "assistant", "content": " it"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.2136122Z", "message": {"role": "assistant", "content": ".\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.2136122Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.2136122Z", "message": {"role": "assistant", "content": "    "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.2136122Z", "message": {"role": "assistant", "content": "},"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.2321496Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.2324887Z", "message": {"role": "assistant", "content": "    "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.2324887Z", "message": {"role": "assistant", "content": "{"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.2324887Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.2507962Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.2507962Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.2507962Z", "message": {"role": "assistant", "content": "type"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.2507962Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.2693064Z", "message": {"role": "assistant", "content": " \""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.2693064Z", "message": {"role": "assistant", "content": "road"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.2693064Z", "message": {"role": "assistant", "content": "\","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.2693064Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.2876224Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.2876224Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.2876224Z", "message": {"role": "assistant", "content": "bbox"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.2876224Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.3056353Z", "message": {"role": "assistant", "content": " ["}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.30594Z", "message": {"role": "assistant", "content": "4"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.3234696Z", "message": {"role": "assistant", "content": "8"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.340887Z", "message": {"role": "assistant", "content": "3"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.3615054Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.3615054Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.3615054Z", "message": {"role": "assistant", "content": "5"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.3615054Z", "message": {"role": "assistant", "content": "5"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.3792789Z", "message": {"role": "assistant", "content": "5"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.398227Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.398227Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.398227Z", "message": {"role": "assistant", "content": "9"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.398227Z", "message": {"role": "assistant", "content": "1"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.4212078Z", "message": {"role": "assistant", "content": "8"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.4212078Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.4212078Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.4212078Z", "message": {"role": "assistant", "content": "7"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.4413566Z", "message": {"role": "assistant", "content": "5"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.4607954Z", "message": {"role": "assistant", "content": "5"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.4607954Z", "message": {"role": "assistant", "content": "],"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.4607954Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.4607954Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.4793562Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.4793562Z", "message": {"role": "assistant", "content": "color"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.4793562Z", "message": {"role": "assistant", "content": "_"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.4793562Z", "message": {"role": "assistant", "content": "hex"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.4965659Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.497124Z", "message": {"role": "assistant", "content": " \"#"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.497124Z", "message": {"role": "assistant", "content": "9"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.5147432Z", "message": {"role": "assistant", "content": "9"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.5147432Z", "message": {"role": "assistant", "content": "6"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.5147432Z", "message": {"role": "assistant", "content": "6"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.5152565Z", "message": {"role": "assistant", "content": "3"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.5332785Z", "message": {"role": "assistant", "content": "3"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.5332785Z", "message": {"role": "assistant", "content": "\","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.5332785Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.5332785Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.5522671Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.5522671Z", "message": {"role": "assistant", "content": "material"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.5522671Z", "message": {"role": "assistant", "content": "_"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.5522671Z", "message": {"role": "assistant", "content": "key"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.5707207Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.5712924Z", "message": {"role": "assistant", "content": " \""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.5712924Z", "message": {"role": "assistant", "content": "mud"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.5712924Z", "message": {"role": "assistant", "content": "\","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.5898423Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.5898423Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.5898423Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.5898423Z", "message": {"role": "assistant", "content": "texture"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.608362Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.608362Z", "message": {"role": "assistant", "content": " \""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.608362Z", "message": {"role": "assistant", "content": "brown"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.608362Z", "message": {"role": "assistant", "content": " dirt"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.6268808Z", "message": {"role": "assistant", "content": " path"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.6268808Z", "message": {"role": "assistant", "content": "\","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.6268808Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.6268808Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.6451158Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.6451158Z", "message": {"role": "assistant", "content": "description"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.6456196Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.6456196Z", "message": {"role": "assistant", "content": " \""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.6644502Z", "message": {"role": "assistant", "content": "A"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.6644502Z", "message": {"role": "assistant", "content": " brown"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.6644502Z", "message": {"role": "assistant", "content": " dirt"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.6852371Z", "message": {"role": "assistant", "content": " path"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.6857472Z", "message": {"role": "assistant", "content": " connecting"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.7042711Z", "message": {"role": "assistant", "content": " the"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.7042711Z", "message": {"role": "assistant", "content": " bridge"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.7259437Z", "message": {"role": "assistant", "content": " to"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.7259437Z", "message": {"role": "assistant", "content": " the"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.7259437Z", "message": {"role": "assistant", "content": " house"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.7259437Z", "message": {"role": "assistant", "content": ".\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.7454658Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.7454658Z", "message": {"role": "assistant", "content": "    "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.7454658Z", "message": {"role": "assistant", "content": "}"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.7454658Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.7657452Z", "message": {"role": "assistant", "content": "  "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.7657452Z", "message": {"role": "assistant", "content": "],"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.7657452Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.7657452Z", "message": {"role": "assistant", "content": "  "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.7864221Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.7864221Z", "message": {"role": "assistant", "content": "route"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.7864221Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.7864221Z", "message": {"role": "assistant", "content": " {"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.8086494Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.8086494Z", "message": {"role": "assistant", "content": "    "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.8086494Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.8086494Z", "message": {"role": "assistant", "content": "points"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.8290825Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.8290825Z", "message": {"role": "assistant", "content": " ["}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.8535409Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.8535409Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.8535409Z", "message": {"role": "assistant", "content": "["}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.8535409Z", "message": {"role": "assistant", "content": "6"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.8732058Z", "message": {"role": "assistant", "content": "8"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.8732058Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.8732058Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.8732058Z", "message": {"role": "assistant", "content": "8"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.8924348Z", "message": {"role": "assistant", "content": "6"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.8924348Z", "message": {"role": "assistant", "content": "1"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.9123392Z", "message": {"role": "assistant", "content": "],"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.9123392Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.9123392Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.9123392Z", "message": {"role": "assistant", "content": "["}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.9302119Z", "message": {"role": "assistant", "content": "1"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.9486098Z", "message": {"role": "assistant", "content": "0"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.9486098Z", "message": {"role": "assistant", "content": "0"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.9486098Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.9486098Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.9678716Z", "message": {"role": "assistant", "content": "8"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.9678716Z", "message": {"role": "assistant", "content": "4"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.9678716Z", "message": {"role": "assistant", "content": "5"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.9900024Z", "message": {"role": "assistant", "content": "],"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.9900024Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.9900024Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:45.9900024Z", "message": {"role": "assistant", "content": "["}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.0120643Z", "message": {"role": "assistant", "content": "1"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.0120643Z", "message": {"role": "assistant", "content": "5"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.0120643Z", "message": {"role": "assistant", "content": "0"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.0120643Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.0333243Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.0333243Z", "message": {"role": "assistant", "content": "7"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.0333243Z", "message": {"role": "assistant", "content": "8"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.0592152Z", "message": {"role": "assistant", "content": "0"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.0592152Z", "message": {"role": "assistant", "content": "],"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.0592152Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.0592152Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.0794359Z", "message": {"role": "assistant", "content": "["}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.0794359Z", "message": {"role": "assistant", "content": "2"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.0794359Z", "message": {"role": "assistant", "content": "0"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.0986046Z", "message": {"role": "assistant", "content": "0"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.0986046Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.0986046Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.0986046Z", "message": {"role": "assistant", "content": "7"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.1182204Z", "message": {"role": "assistant", "content": "0"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.1408446Z", "message": {"role": "assistant", "content": "0"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.1408446Z", "message": {"role": "assistant", "content": "],"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.1408446Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.1408446Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.1620395Z", "message": {"role": "assistant", "content": "["}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.1620395Z", "message": {"role": "assistant", "content": "2"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.1620395Z", "message": {"role": "assistant", "content": "5"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.1620395Z", "message": {"role": "assistant", "content": "0"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.1825545Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.1825545Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.1825545Z", "message": {"role": "assistant", "content": "6"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.1825545Z", "message": {"role": "assistant", "content": "4"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.2030931Z", "message": {"role": "assistant", "content": "0"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.2030931Z", "message": {"role": "assistant", "content": "],"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.2030931Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.2030931Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.2233557Z", "message": {"role": "assistant", "content": "["}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.2233557Z", "message": {"role": "assistant", "content": "3"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.2233557Z", "message": {"role": "assistant", "content": "6"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.2429157Z", "message": {"role": "assistant", "content": "4"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.2429157Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.2429157Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.2429157Z", "message": {"role": "assistant", "content": "6"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.2617136Z", "message": {"role": "assistant", "content": "4"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.2816556Z", "message": {"role": "assistant", "content": "0"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.2816556Z", "message": {"role": "assistant", "content": "],"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.2816556Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.2816556Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.3056219Z", "message": {"role": "assistant", "content": "["}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.3056219Z", "message": {"role": "assistant", "content": "5"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.3056219Z", "message": {"role": "assistant", "content": "8"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.3056219Z", "message": {"role": "assistant", "content": "2"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.3330412Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.3330412Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.3330412Z", "message": {"role": "assistant", "content": "6"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.3330412Z", "message": {"role": "assistant", "content": "4"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.3593439Z", "message": {"role": "assistant", "content": "0"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.3593439Z", "message": {"role": "assistant", "content": "],"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.3593439Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.3593439Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.3896009Z", "message": {"role": "assistant", "content": "["}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.3896009Z", "message": {"role": "assistant", "content": "7"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.3896009Z", "message": {"role": "assistant", "content": "0"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.4213057Z", "message": {"role": "assistant", "content": "0"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.4213057Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.4213057Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.4213057Z", "message": {"role": "assistant", "content": "6"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.4515864Z", "message": {"role": "assistant", "content": "4"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.4515864Z", "message": {"role": "assistant", "content": "0"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.4515864Z", "message": {"role": "assistant", "content": "],"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.4515864Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.4813116Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.4813116Z", "message": {"role": "assistant", "content": "["}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.4813116Z", "message": {"role": "assistant", "content": "7"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.5081563Z", "message": {"role": "assistant", "content": "5"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.5081563Z", "message": {"role": "assistant", "content": "0"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.5081563Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.5081563Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.5406202Z", "message": {"role": "assistant", "content": "7"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.5406202Z", "message": {"role": "assistant", "content": "0"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.5406202Z", "message": {"role": "assistant", "content": "0"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.5406202Z", "message": {"role": "assistant", "content": "],"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.5777603Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.5777603Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.5777603Z", "message": {"role": "assistant", "content": "["}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.5777603Z", "message": {"role": "assistant", "content": "8"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.6088897Z", "message": {"role": "assistant", "content": "0"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.6088897Z", "message": {"role": "assistant", "content": "0"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.6088897Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.6088897Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.6389289Z", "message": {"role": "assistant", "content": "8"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.6690082Z", "message": {"role": "assistant", "content": "0"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.6690082Z", "message": {"role": "assistant", "content": "0"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.6690082Z", "message": {"role": "assistant", "content": "],"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.6690082Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.6955569Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.6955569Z", "message": {"role": "assistant", "content": "["}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.6955569Z", "message": {"role": "assistant", "content": "8"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.6955569Z", "message": {"role": "assistant", "content": "5"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.7216027Z", "message": {"role": "assistant", "content": "0"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.7216027Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.7216027Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.7216027Z", "message": {"role": "assistant", "content": "8"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.7482866Z", "message": {"role": "assistant", "content": "6"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.7777119Z", "message": {"role": "assistant", "content": "0"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.7777119Z", "message": {"role": "assistant", "content": "],"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.7777119Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.7777119Z", "message": {"role": "assistant", "content": "      "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.8029376Z", "message": {"role": "assistant", "content": "["}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.8029376Z", "message": {"role": "assistant", "content": "9"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.8029376Z", "message": {"role": "assistant", "content": "2"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.8253571Z", "message": {"role": "assistant", "content": "1"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.8498974Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.8498974Z", "message": {"role": "assistant", "content": " "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.8498974Z", "message": {"role": "assistant", "content": "8"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.8498974Z", "message": {"role": "assistant", "content": "7"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.8768353Z", "message": {"role": "assistant", "content": "5"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.8768353Z", "message": {"role": "assistant", "content": "]"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.877338Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.877338Z", "message": {"role": "assistant", "content": "    "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.9010509Z", "message": {"role": "assistant", "content": "],"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.9010509Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.9010509Z", "message": {"role": "assistant", "content": "    "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.9010509Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.9283375Z", "message": {"role": "assistant", "content": "description"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.9283375Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.9283375Z", "message": {"role": "assistant", "content": " \""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.9283375Z", "message": {"role": "assistant", "content": "A"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.9498722Z", "message": {"role": "assistant", "content": " red"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.9498722Z", "message": {"role": "assistant", "content": " line"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.9498722Z", "message": {"role": "assistant", "content": " that"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.9498722Z", "message": {"role": "assistant", "content": " starts"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.975733Z", "message": {"role": "assistant", "content": " at"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.975733Z", "message": {"role": "assistant", "content": " the"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.975733Z", "message": {"role": "assistant", "content": " bottom"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.975733Z", "message": {"role": "assistant", "content": " left"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.9978564Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.9978564Z", "message": {"role": "assistant", "content": " curves"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:46.9978564Z", "message": {"role": "assistant", "content": " upward"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.0186121Z", "message": {"role": "assistant", "content": " to"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.0186121Z", "message": {"role": "assistant", "content": " cross"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.0391954Z", "message": {"role": "assistant", "content": " the"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.0391954Z", "message": {"role": "assistant", "content": " bridge"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.0391954Z", "message": {"role": "assistant", "content": ","}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.0391954Z", "message": {"role": "assistant", "content": " and"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.0599131Z", "message": {"role": "assistant", "content": " curves"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.0599131Z", "message": {"role": "assistant", "content": " back"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.0599131Z", "message": {"role": "assistant", "content": " down"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.0599131Z", "message": {"role": "assistant", "content": " to"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.0789441Z", "message": {"role": "assistant", "content": " the"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.0789441Z", "message": {"role": "assistant", "content": " bottom"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.0789441Z", "message": {"role": "assistant", "content": " right"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.0789441Z", "message": {"role": "assistant", "content": ".\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.0991801Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.0991801Z", "message": {"role": "assistant", "content": "  "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.0991801Z", "message": {"role": "assistant", "content": "},"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.0991801Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.124377Z", "message": {"role": "assistant", "content": "  "}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.124377Z", "message": {"role": "assistant", "content": "\""}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.124377Z", "message": {"role": "assistant", "content": "bridge"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.124377Z", "message": {"role": "assistant", "content": "_"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.1480698Z", "message": {"role": "assistant", "content": "sp"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.1480698Z", "message": {"role": "assistant", "content": "ans"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.1480698Z", "message": {"role": "assistant", "content": "_"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.1480698Z", "message": {"role": "assistant", "content": "river"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.1689136Z", "message": {"role": "assistant", "content": "\":"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.1689136Z", "message": {"role": "assistant", "content": " true"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.1689136Z", "message": {"role": "assistant", "content": "\n"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.1689136Z", "message": {"role": "assistant", "content": "}"}, "done": false}
+{"model": "gemma4:12b", "created_at": "2026-11-13T00:36:47.1927741Z", "message": {"role": "assistant", "content": ""}, "done": true, "done_reason": "stop", "total_duration": 31134535100, "load_duration": 25075515700, "prompt_eval_count": 1065, "prompt_eval_cached_count": 0, "prompt_eval_duration": 1261726000, "eval_count": 741, "eval_duration": 4639703000}
