@@ -1,4 +1,4 @@
-"""A new test drawing made by code in a crayon-like style (not a human drawing).
+﻿"""A new test drawing made by code in a crayon-like style (not a human drawing).
 
 Known layout (pixels on the 1000 x 750 map) is saved to artifacts/truth.json and never shown to the model.
 """
@@ -26,17 +26,17 @@ def outline(img, mask, color, t=3):
     cv2.drawContours(img, cnts, -1, color, t, cv2.LINE_AA)
 
 
-def main():
+def main(river_extra=0, name="drawing"):
     OUT.mkdir(parents=True, exist_ok=True)
     img = np.full((H, W, 3), (232, 242, 248), np.uint8)
     truth = {}
     # Wavy river, center ~ x=430, width ~110.
     river = np.zeros((H, W), np.uint8)
-    pts_l = [(int(375 + 18 * math.sin(y / 70)), y) for y in range(0, H, 5)]
-    pts_r = [(int(485 + 18 * math.sin(y / 70 + 0.4)), y) for y in range(H - 1, -1, -5)]
+    pts_l = [(int(375 - river_extra / 2 + 18 * math.sin(y / 70)), y) for y in range(0, H, 5)]
+    pts_r = [(int(485 + river_extra / 2 + 18 * math.sin(y / 70 + 0.4)), y) for y in range(H - 1, -1, -5)]
     cv2.fillPoly(river, [np.array(pts_l + pts_r)], 255)
     crayon_fill(img, river, (235, 150, 50)); outline(img, river, (200, 110, 20))
-    truth["river"] = dict(center_x_px=430, width_px=110)
+    truth["river"] = dict(center_x_px=430, width_px=110 + river_extra)
     # Forest bottom-left with drawn trees.
     forest = np.zeros((H, W), np.uint8)
     cv2.ellipse(forest, (170, 560), (130, 110), 0, 0, 360, 255, -1)
@@ -77,10 +77,11 @@ def main():
     cv2.putText(img, "WORLD: 60 m x 40 m", (560, 718), cv2.FONT_HERSHEY_SCRIPT_SIMPLEX, 1.1, (40, 40, 40), 2, cv2.LINE_AA)
     truth["world_size_m"] = [60, 40]
     cv2.rectangle(img, (0, 0), (W - 1, H - 1), (30, 30, 30), 4)
-    cv2.imwrite(str(OUT / "drawing.png"), img)
-    (OUT / "truth.json").write_text(json.dumps(truth, indent=2), encoding="utf-8")
+    cv2.imwrite(str(OUT / f"{name}.png"), img)
+    (OUT / ("truth.json" if name == "drawing" else f"{name}.truth.json")).write_text(json.dumps(truth, indent=2), encoding="utf-8")
     print("ok")
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(int(sys.argv[1]), sys.argv[2]) if len(sys.argv) > 2 else main()

@@ -152,6 +152,14 @@ details{margin:8px 0}pre{background:#f6f8f9;border:1px solid #dfe6e9;padding:10p
 <table><tr><th>Adım</th><th>Kontrolcü</th><th>Sonuç</th><th>Zemin sırası</th></tr>{loop_rows}</table>
 <div class="grid">{fig(ROOT/'experiments/mcp_bridge_loop/artifacts/2_wide_river.png','Nehir 22 m: köprüye ulaşamadan düştüler',560)}{fig(ROOT/'experiments/mcp_bridge_loop/artifacts/3_longer_bridge.png','Köprü 28 m: geçtiler',560)}</div>
 
+<h2>7b. Kâğıtta değiştir → dünya güncellensin → RL bulsun → Kiro düzeltsin</h2>
+<p>Aynı çizimin ikinci sürümünde nehri kâğıtta genişlettim (köprü aynı). Sistem iki çizimi karşılaştırdı: nesneler ada göre değil tür + en yakın merkezle eşlendi, eski kimlikler korundu, 0,35 m altı kaymalar değişiklik sayılmadı. Sonuç tek bir yama: <b>yalnız nehir 6,78 → 18,72 m</b>; köprü, 2 ev, orman, yol değişmedi. Evin elle verilen taş malzemesi tüm adımlarda korundu.</p>
+<table><tr><th>Adım</th><th>PPO</th><th>Referans</th></tr>
+<tr><td>Çizim A (nehir 6,78 m, köprü 13,54 m)</td><td class="success">geçti</td><td class="success">geçti</td></tr>
+<tr><td>Çizim B yaması (nehir 18,72 m)</td><td class="fall">düştü (x = 18,7 m)</td><td class="fall">düştü</td></tr>
+<tr><td>Köprü 24,5 m'ye uzatıldı</td><td class="success">geçti</td><td class="success">geçti</td></tr></table>
+<div class="grid">{fig(A/"drawing_b.png","Çizim B: nehir kâğıtta genişletildi",560)}{fig(A/"revision_b/2_drawing_b_wide_river.png","Çizim B → gerçek Unreal: iki karakter de köprüye ulaşamadan düştü",560)}</div>
+<p class="note">Ara deneme: nehir 13,98 m iken (köprü 13,54 m, 2D ön kontrol "ulaşmıyor" dedi) iki karakter de yine geçti; kenarda kalan ~0,2 m'lik boşluğu kapsül fiziği aştı. 2D ön kontrolün neden yetmediğini, fizik testinin neden gerektiğini gösteriyor. Kayıtlar <code>artifacts/revision_b_river_13_98m/</code>. Revizyon çalışması ayrıca gerçek bir hata buldu: kısa kalan köprü "köprü değil" sayılıp siliniyordu; düzeltildi ve test eklendi.</p>
 <h2>8. Testler ve Kiro kullanımı</h2>
 <ul><li>13 sahne dosyası sözleşmeye göre doğrulanıyor; 54 Python testi + 3 Unreal otomasyon testi geçiyor (<code>python scripts/kiro_checks.py</code>, <code>mvp.ps1 Test</code>).</li>
 <li>Birim testi gerçek bir hata yakaladı: kırmızı rota köprüyü 1,2 m uzun ölçtürüyordu; düzeltildi. Çizim 2 ise eğik köprünün renginin sabit renk aralığının dışında kaldığını gösterdi; aralık genişletildi, iki çizim yeniden doğrulandı.</li>
@@ -170,13 +178,13 @@ details{margin:8px 0}pre{background:#f6f8f9;border:1px solid #dfe6e9;padding:10p
 
 <h2>9. Hâlâ kötü olanlar ve nasıl düzelteceğiz</h2>
 <table><tr><th>#</th><th>Sorun</th><th>Neden önemli</th><th>Düzeltme</th></tr>
-<tr><td>1</td><td>Unreal görüntüsü düz renkli kutu ve küre; kamera tepeden</td><td>Videoda ilk izlenim; jüri "oyun dünyası" görmeli</td><td>Ücretsiz/kullanım hakkı açık ağaç, ev, köprü modelleri ve materyaller; perspektif + üçüncü şahıs kamera; <code>capture_view</code> MCP aracı</td></tr>
+<tr><td>1 ◐</td><td>Unreal görüntüsü — perspektif kamera, gökyüzü, yaprak rengi, korkuluk eklendi; hazır modeller hâlâ yok</td><td>Videoda ilk izlenim; jüri "oyun dünyası" görmeli</td><td>Ücretsiz/kullanım hakkı açık ağaç, ev, köprü modelleri ve materyaller; perspektif + üçüncü şahıs kamera; <code>capture_view</code> MCP aracı</td></tr>
 <tr><td>2</td><td>Dalgalı nehir düz kutu (en fazla 1,43 m sapma)</td><td>Kıvrımlı nehirde köprü/kıyı yanlış yere düşer</td><td>Şema v3: nehir orta çizgisi + satır satır genişlik; Unreal'da parçalı su ve kıyı kesimi</td></tr>
 <tr><td>3 ✓</td><td>Ağaçlar çizildikleri yerde değildi — <b>hibritle düzeldi</b></td><td>"Çizdiğim gibi" hissi zayıflar</td><td>SAM'in tek tek bulduğu ağaç maskelerinden <code>tree_points_m</code></td></tr>
 <tr><td>4 ◐</td><td>Renk tabanlı CV kırılgan — hibrit eklendi, köprü/yol adayı hâlâ CV (çizim 2'de köprü rengi aralık dışındaydı)</td><td>Farklı kalem/kâğıt/ışıkta nesne kaybolur</td><td>Ev, ağaç, nehir için SAM maskesi; köprü/yol için CV; renk aralığını Gemma'nın verdiği renk + k-means ile çizime göre ayarlamak; kullanıcı düzeltme ekranı</td></tr>
 <tr><td>5</td><td>Gerçek el çizimi ve telefon fotoğrafı yok; çizim 1'de köşeler elle işaretlendi</td><td>Ürünün asıl vaadi kâğıttan dünya</td><td>Senin çizeceğin 5–10 kâğıt + telefon fotoğrafı; otomatik çerçeve bulmayı bu sette düzeltmek</td></tr>
 <tr><td>6</td><td>RL rotaları kolay; saklı engellerde 20/50, referans kontrolcü 50/50; zıplama yok</td><td>RL'nin değerini göstermemiz lazım</td><td>Rastgele üretilen çizim dünyalarında eğitim (müfredat), zıplama aksiyonu ve boşluklu köprüler; yeni saklı test seti; RL'yi "dünyayı gerçek fizikte deneyen test oyuncusu" olarak öne çıkarmak</td></tr>
-<tr><td>7</td><td>İkinci çizimden revizyon zinciri bağlı değil</td><td>"Çizerek geliştir" döngüsünün kalbi</td><td>İki çizimde nesne eşleştirme (tür + konum + şekil) → <code>apply_scene_patch</code>; nehir genişlerse RL düşer, Kiro düzeltir</td></tr>
+<tr><td>7 ✓</td><td>İkinci çizimden revizyon — <b>bağlandı</b> (bölüm 7b)</td><td>"Çizerek geliştir" döngüsünün kalbi</td><td>İki çizimde nesne eşleştirme (tür + konum + şekil) → <code>apply_scene_patch</code>; nehir genişlerse RL düşer, Kiro düzeltir</td></tr>
 <tr><td>8</td><td>Köprü ön kontrolü açıyı yok sayıyor; ev yüksekliği varsayılan</td><td>Eğik köprüde yanlış uyarı</td><td>Döndürülmüş geometriyle kontrol; yükseklik notu varsa okumak</td></tr>
 <tr><td>9</td><td>Tek bir kullanıcı ekranı yok (Route Lab ayrı)</td><td>Demo ve jüri denemesi</td><td>Yükle → yorumu onayla → dünya → Kiro sohbeti → test tek akışta; Windows kurulum ve video</td></tr>
 <tr><td>10</td><td>Kiro'da property-based test yok</td><td>Kiro'nun doğruluk özelliğini göstermek</td><td>Rastgele sahnelerle "tekrar yama kopya üretmez" ve "elle düzenleme kaybolmaz" özellik testleri</td></tr></table>

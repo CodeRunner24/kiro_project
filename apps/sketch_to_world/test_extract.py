@@ -1,4 +1,4 @@
-"""Synthetic painted maps with known geometry (spec: .kiro/specs/drawing-to-world/)."""
+﻿"""Synthetic painted maps with known geometry (spec: .kiro/specs/drawing-to-world/)."""
 import math
 import unittest
 
@@ -10,10 +10,10 @@ from extract import build_scene, DrawingError
 PAPER, BLUE, GREEN, YELLOW, TAN, BROWN, RED = (235, 244, 250), (240, 150, 40), (60, 200, 110), (60, 220, 250), (130, 190, 250), (60, 110, 175), (40, 20, 230)
 
 
-def painted(bridge_angle=0.0, branched_road=False, river=True):
+def painted(bridge_angle=0.0, branched_road=False, river=True, river_half=60):
     img = np.full((750, 1000, 3), PAPER, np.uint8)
     if river:
-        cv2.rectangle(img, (440, 0), (560, 749), BLUE, -1)                      # 120 px wide, center 500
+        cv2.rectangle(img, (500 - river_half, 0), (500 + river_half, 749), BLUE, -1)  # default 120 px wide, center 500
     cv2.ellipse(img, (160, 180), (110, 90), 0, 0, 360, GREEN, -1)
     cv2.rectangle(img, (800, 100), (900, 200), YELLOW, -1)
     box = cv2.boxPoints(((500, 420), (240, 50), bridge_angle)).astype(np.int32)
@@ -48,6 +48,12 @@ class ExtractTests(unittest.TestCase):
         s, _ = scene(painted(bridge_angle=12))
         b = next(x for x in s["entities"] if x["type"] == "bridge")
         self.assertAlmostEqual(abs(b.get("yaw_deg", 0)), 12, delta=2.5)
+
+    def test_short_bridge_is_still_a_bridge(self):
+        s, _ = scene(painted(river_half=130))   # river 260 px wider than the 240 px deck
+        b = [x for x in s["entities"] if x["type"] == "bridge"]
+        self.assertEqual(len(b), 1)
+        self.assertLess(b[0]["size_m"][0], next(x for x in s["entities"] if x["type"] == "river")["size_m"][0])
 
     def test_missing_river_rejected(self):
         with self.assertRaises(DrawingError):

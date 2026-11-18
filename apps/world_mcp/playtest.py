@@ -1,4 +1,4 @@
-"""Playtest jobs for the MCP server: validate a route, run worker.py in its own process.
+﻿"""Playtest jobs for the MCP server: validate a route, run worker.py in its own process.
 
 One job at a time (Unreal + policy share the GPU/CPU). Job folders: runs/<32-hex>/
   request.json  effective scene, route, controllers, hashes
@@ -109,6 +109,14 @@ class Playtests:
             raise ToolError("Trained sensor policy not found at experiments/rl_sensor/artifacts/policy.zip")
         route = validate_route(route_m, scene)
         with self.lock:
+            if self.active and self.active[1].poll() is None:
+                # The worker writes "completed" just before it exits; give a finished job a moment to close.
+                try:
+                    with open(os.path.join(self.folder, self.active[0], "status.json"), encoding="utf-8") as f:
+                        if json.load(f).get("phase") in TERMINAL:
+                            self.active[1].wait(timeout=20)
+                except (OSError, ValueError, subprocess.TimeoutExpired):
+                    pass
             if self.active and self.active[1].poll() is None:
                 raise ToolError(f"Playtest {self.active[0]} is still running; wait or cancel it")
             job = uuid.uuid4().hex

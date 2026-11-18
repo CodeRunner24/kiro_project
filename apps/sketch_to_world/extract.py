@@ -117,8 +117,12 @@ def extract(rectified_bgr, world_size_m):
     # along its length (a dilated red mask added ~1.2 m of route beyond each end; caught by test_known_geometry).
     tan = cv2.morphologyEx(tan, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_RECT, (3, 31)))
     deck_candidates = components(close(tan, 9), 800)
-    bridges = [c for c in deck_candidates if bbox(c)[0] < r_left and bbox(c)[2] > r_right]
-    roofs = [c for c in deck_candidates if not (bbox(c)[0] < r_left and bbox(c)[2] > r_right)]
+    # A bridge is a deck that sits on the river. It does NOT have to reach both banks: a too-short bridge is exactly
+    # the case the playtest must catch (found by the drawing-B revision run, where the old rule dropped the bridge).
+    # The deck is painted over the water, so test the x-range overlap with the river band (not pixel overlap).
+    on_river = lambda c: min(bbox(c)[2], r_right) - max(bbox(c)[0], r_left) > 0.5 * min(rw, bbox(c)[2] - bbox(c)[0])
+    bridges = [c for c in deck_candidates if on_river(c)]
+    roofs = [c for c in deck_candidates if not on_river(c)]
     for i, c in enumerate(bridges, 1):
         cnt = max(cv2.findContours(c, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)
         (cx, cy), (a, b), ang = cv2.minAreaRect(cnt)
