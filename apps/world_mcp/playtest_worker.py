@@ -1,4 +1,4 @@
-"""One MCP playtest: effective scene + route -> real Unreal run with frozen controllers.
+﻿"""One MCP playtest: effective scene + route -> real Unreal run with frozen controllers.
 
 Reuses the existing sensor environment, PPO policy (experiments/rl_sensor) and transport
 (experiments/rl_path). Nothing is trained and no model file is written.
@@ -23,7 +23,7 @@ from stable_baselines3 import PPO  # noqa: E402
 import matplotlib  # noqa: E402
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib.patches import Rectangle  # noqa: E402
+from matplotlib.patches import Rectangle, Ellipse  # noqa: E402
 
 sys.path.insert(0, str(HERE))
 from world_store import write_json  # noqa: E402
@@ -98,7 +98,13 @@ def plot(folder, scene, request, results):
         if e["type"] == "terrain":
             continue
         (x, y, _), (w, h, _) = e["center_m"], e["size_m"]
-        ax.add_patch(Rectangle((x - w / 2, y - h / 2), w, h, color=colors.get(e["type"], "#888"), zorder=1 if e["type"] == "river" else 2))
+        if e["type"] == "road":
+            ax.plot(*np.array(e["path_m"]).T, color="#9a6b3c", lw=max(2, e["width_m"] * 6), alpha=.8, zorder=2, solid_capstyle="round")
+        elif e["type"] == "forest":
+            ax.add_patch(Ellipse((x, y), w, h, color="#6aa84f", alpha=.8, zorder=2))
+        else:
+            ax.add_patch(Rectangle((x - w / 2, y - h / 2), w, h, angle=e.get("yaw_deg", 0), rotation_point="center",
+                                   color=colors.get(e["type"], "#888"), zorder=1 if e["type"] == "river" else 2))
         ax.text(x, y, e["id"], ha="center", va="center", fontsize=8, zorder=5)
     ax.plot(*np.array(request["points_m"]).T, "--", color="#ce4f48", lw=3, label="requested route", zorder=3)
     for r, color in zip(results, ["#205c89", "#7a4898"]):

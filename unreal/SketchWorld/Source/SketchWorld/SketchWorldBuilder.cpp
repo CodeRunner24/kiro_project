@@ -104,6 +104,7 @@ FSketchApplyResult ASketchWorldBuilder::ApplyJson(const FString& Json)
         if (!M) { R.Error=TEXT("Catalog asset missing; run setup_demo.py"); return R; }
         Loaded.Add(E.Material,M);
     }
+    auto* TrunkMaterial=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/SketchWorld/Materials/M_Wood.M_Wood"));
     auto* RoofMaterial=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/SketchWorld/Materials/M_Roof.M_Roof"));
     if (!RoofMaterial) { R.Error=TEXT("Roof catalog asset missing"); return R; }
     const auto* River=S.Entities.FindByPredicate([](const auto& E){return E.Type==TEXT("river");});
@@ -112,7 +113,7 @@ FSketchApplyResult ASketchWorldBuilder::ApplyJson(const FString& Json)
     TMap<FString,ASketchEntity*> NewActors;
     for (const auto& E:S.Entities)
     {
-        const FString Sig=E.Type+TEXT("|")+E.Material+TEXT("|")+E.CenterM.ToString()+TEXT("|")+E.SizeM.ToString()+
+        const FString Sig=E.Signature()+
             (E.Type==TEXT("terrain")?River->CenterM.ToString()+River->SizeM.ToString():TEXT(""));
         Signatures.Add(E.Id,Sig);
         if (!IsValid(FindEntity(E.Id)))
@@ -134,7 +135,7 @@ FSketchApplyResult ASketchWorldBuilder::ApplyJson(const FString& Json)
         if (auto** New=NewActors.Find(E.Id)) { A=*New; Entities.Add(E.Id,A); ++R.Created; }
         else if (A->Signature==Signatures[E.Id]) { ++R.Unchanged; continue; }
         else ++R.Updated;
-        A->Configure(E,S,Loaded[E.Material],RoofMaterial); A->Signature=Signatures[E.Id];
+        A->Configure(E,S,Loaded[E.Material],RoofMaterial,TrunkMaterial); A->Signature=Signatures[E.Id];
     }
     for (auto It=Entities.CreateIterator();It;++It)
         if (!Wanted.Contains(It.Key())) { if (IsValid(It.Value())) It.Value()->Destroy(); It.RemoveCurrent(); ++R.Removed; }

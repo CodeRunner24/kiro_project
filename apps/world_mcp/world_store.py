@@ -1,4 +1,4 @@
-"""Versioned scene store behind the MCP tools (spec: .kiro/specs/kiro-world-tools/).
+﻿"""Versioned scene store behind the MCP tools (spec: .kiro/specs/kiro-world-tools/).
 
 A world is a folder:  worlds/<name>/
   rev_0001.json ...   generated base scene per revision (schema_version 1, validated)
@@ -25,7 +25,20 @@ OVERRIDABLE = {"material_type", "description"}
 
 import sys
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
-from kiro_checks import validate_scene, MATERIALS  # noqa: E402  (one contract mirror, shared with hooks)
+import importlib  # noqa: E402
+import kiro_checks  # noqa: E402  (one contract mirror, shared with hooks)
+MATERIALS = kiro_checks.MATERIALS
+_contract_mtime = os.path.getmtime(kiro_checks.__file__)
+
+
+def validate_scene(scene):
+    """Contract check; reloads scripts/kiro_checks.py if it changed, so a running MCP server never uses a stale contract."""
+    global _contract_mtime
+    m = os.path.getmtime(kiro_checks.__file__)
+    if m != _contract_mtime:
+        importlib.reload(kiro_checks)
+        _contract_mtime = m
+    return kiro_checks.validate_scene(scene)
 
 
 class ToolError(ValueError):

@@ -1,4 +1,4 @@
-"""Fast project checks used by Kiro hooks and by hand.
+﻿"""Fast project checks used by Kiro hooks and by hand.
 
     python scripts/kiro_checks.py            # scene contract + all unit tests
     python scripts/kiro_checks.py --scenes   # scene contract only
@@ -23,12 +23,13 @@ SCENES = os.path.join(ROOT, "unreal", "SketchWorld", "Content", "Scenes", "*.jso
 TEST_DIRS = [
     "apps/route_lab",
     "apps/world_mcp",
+    "apps/sketch_to_world",
     "experiments/imagegen_probe",
     "experiments/rl_path",
     "experiments/rl_sensor",
     "experiments/sketch_revision",
 ]
-TYPES = {"terrain", "river", "house", "bridge"}
+TYPES = {"terrain", "river", "house", "bridge", "forest", "road"}
 MATERIALS = {"grass", "water", "brick", "wood", "mud", "stone"}
 EPS = 0.001
 
@@ -50,8 +51,8 @@ def validate_scene(s):
     """Return None when valid, otherwise the first error (same order as C++)."""
     if not isinstance(s, dict):
         return "Invalid JSON object"
-    if s.get("schema_version") != 1 or s.get("units") != "meters" or not _int_in(s.get("scene_revision"), 1, 1_000_000) or not _int_in(s.get("base_revision"), 0, 1_000_000):
-        return "Require schema_version=1, units=meters, bounded integer revision/base_revision"
+    if s.get("schema_version") not in (1, 2) or s.get("units") != "meters" or not _int_in(s.get("scene_revision"), 1, 1_000_000) or not _int_in(s.get("base_revision"), 0, 1_000_000):
+        return "Require schema_version 1 or 2, units=meters, bounded integer revision/base_revision"
     w = _vec(s, "world_size_m", 2)
     if not w or not (10 <= w[0] <= 1000 and 10 <= w[1] <= 1000):
         return "MVP world_size_m must be 10..1000 meters per axis"
@@ -65,8 +66,22 @@ def validate_scene(s):
         eid, c, z = e.get("id"), _vec(e, "center_m", 3), _vec(e, "size_m", 3)
         if not isinstance(eid, str) or not eid or len(eid) > 64 or eid in ids or e.get("type") not in TYPES or e.get("material_type") not in MATERIALS or not c or not z:
             return f"Invalid/duplicate entity ID, type, material key, or numeric geometry ({eid!r})"
-        if min(z) <= 0 or max(z) > 1000 or abs(c[2]) > 100 or c[0] - z[0] / 2 < -EPS or c[1] - z[1] / 2 < -EPS or c[0] + z[0] / 2 > w[0] + EPS or c[1] + z[1] / 2 > w[1] + EPS:
+        yaw = e.get("yaw_deg", 0)
+        if "yaw_deg" in e and (isinstance(yaw, bool) or not isinstance(yaw, (int, float)) or not math.isfinite(yaw) or abs(yaw) > 180 or e["type"] not in ("house", "bridge")):
+            return f"yaw_deg must be -180..180 and only on house/bridge ({eid})"
+        co, si = abs(math.cos(math.radians(yaw))), abs(math.sin(math.radians(yaw)))
+        hx, hy = (z[0] * co + z[1] * si) / 2, (z[0] * si + z[1] * co) / 2
+        if min(z) <= 0 or max(z) > 1000 or abs(c[2]) > 100 or c[0] - hx < -EPS or c[1] - hy < -EPS or c[0] + hx > w[0] + EPS or c[1] + hy > w[1] + EPS:
             return f"Entity dimensions invalid or footprint outside declared world ({eid})"
+        if e["type"] == "road":
+            path, width = e.get("path_m"), e.get("width_m")
+            if (not isinstance(path, list) or not 2 <= len(path) <= 200 or isinstance(width, bool) or not isinstance(width, (int, float))
+                    or not math.isfinite(width) or not 0.5 <= width <= 20):
+                return f"Road requires path_m (2..200 points) and width_m 0.5..20 ({eid})"
+            for p in path:
+                if not (isinstance(p, list) and len(p) == 2 and all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in p)
+                        and 0 <= p[0] <= w[0] and 0 <= p[1] <= w[1]):
+                    return f"Road path_m points must be finite meters inside the world ({eid})"
         if "asset_path" in e or "material_path" in e:
             return f"Asset paths are forbidden; use catalog material_type keys ({eid})"
         ids.add(eid)
@@ -94,6 +109,9 @@ def self_test(sample):
         "asset path": lambda s: s["entities"][-1].update(asset_path="/Game/X"),
         "outside world": lambda s: s["entities"][-1].update(center_m=[s["world_size_m"][0], 1, 0]),
         "centimeters": lambda s: s.update(units="centimeters"),
+        "yaw on river": lambda s: river(s).update(yaw_deg=10),
+        "road without path": lambda s: s["entities"].append(dict(id="road_x", type="road", center_m=[5, 5, 0], size_m=[2, 2, 0.1], material_type="mud", width_m=2)),
+        "road outside world": lambda s: s["entities"].append(dict(id="road_y", type="road", center_m=[5, 5, 0], size_m=[2, 2, 0.1], material_type="mud", width_m=2, path_m=[[1, 1], [-3, 1]])),
         "river touches edge": lambda s: river(s).update(center_m=[river(s)["size_m"][0] / 2, river(s)["center_m"][1], 0]),
     }
     return [name for name, fn in cases.items() if validate_scene(mutated(fn)) is None]

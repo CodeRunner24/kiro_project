@@ -75,7 +75,7 @@ bool FSketchScaleTest::RunTest(const FString&)
     auto* Bridge=Builder->FindEntity(TEXT("bridge_1"));
     auto* Terrain=Builder->FindEntity(TEXT("terrain_1"));
     if (!River || !Bridge || !Terrain) { AddError(TEXT("Missing user-scale actor")); return false; }
-    TestTrue(TEXT("User scale center maps to 5000x3000 centimeters"),Bridge->GetBody()->GetRelativeLocation().Equals(FVector(5000,3000,-20),0.01));
+    TestTrue(TEXT("User scale center maps to 5000x3000 centimeters"),Bridge->GetBody()->GetComponentLocation().Equals(FVector(5000,3000,-20),0.01));
     TestEqual(TEXT("100m width scales bridge span to 18m"),Bridge->GetBody()->GetRelativeScale3D().X,18.0);
     TestEqual(TEXT("User world length 60m"),Terrain->GetBody()->GetRelativeScale3D().Y,60.0);
     return true;
@@ -95,7 +95,7 @@ bool FSketchDrawingTest::RunTest(const FString&)
     auto* Terrain=Builder->FindEntity(TEXT("terrain_1"));
     if (!Bridge || !House || !River || !Terrain) { AddError(TEXT("Missing image-derived entity")); return false; }
     TestTrue(TEXT("Paper scale becomes 2500,1500 Unreal cm at map center"),
-        Bridge->GetBody()->GetRelativeLocation().Equals(FVector(2500,1500,-20),0.01));
+        Bridge->GetBody()->GetComponentLocation().Equals(FVector(2500,1500,-20),0.01));
     TestEqual(TEXT("9m bridge remains 9m"),Bridge->GetBody()->GetRelativeScale3D().X,9.0);
     TestEqual(TEXT("River initially 6m"),River->GetBody()->GetRelativeScale3D().X,6.0);
     TestEqual(TEXT("Terrain is 30m long"),Terrain->GetBody()->GetRelativeScale3D().Y,30.0);

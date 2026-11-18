@@ -299,6 +299,8 @@ Kullanım: [Rota Atölyesi](../apps/route_lab/README.md). Görsel doğrulama: [H
 - [x] Unreal `SketchRLComponent` artık doğrulanmış sahne JSON'unu doğrudan alabiliyor (aynı parser). Derleme ve 3 Unreal otomasyon testi geçti.
 - [x] Betikli MCP istemcisiyle gerçek Unreal döngüsü: temel sahnede iki kontrolcü köprüden geçti; nehir 12 → 22 m olunca ikisi de x ≈ 40,7 m'de düştü; köprü 18 → 28 m olunca ikisi de geçti. Evin elle değişen malzemesi korundu. Her sahnede kontrolcü başına tek koşu; toplam 81,3 s. [Rapor](../experiments/mcp_bridge_loop/RESULTS.html)
 - [ ] Aynı döngüyü Kiro agent'ı MCP üzerinden yürütsün ve oturum kaydedilsin (önce `.kiro/settings/mcp.json` kullanıcı tarafından eklenmeli).
-- [ ] Dünyayı çizimden üret (birleşik JSON → sahne) ve aynı döngüyü çalıştır.
+- [x] Çizimden dünya: şema v2 (orman, yol, yön açısı), Unreal'da ağaç/yol üretimi, CV çıkarıcı (`apps/sketch_to_world/`), 5 birim testi. Birleşik çizim → 6 nesne + 29 noktalı rota → MCP dünyası → gerçek Unreal: PPO ve referans kontrolcü köprüden geçti. Gerçek Unreal görüntüsü alındı. [README](../experiments/drawing_to_world/README.md)
+- [x] Kiro agent'ı MCP araçlarını sohbetten kullandı: nehir genişletme → düşme → köprü uzatma → geçiş; elle düzenleme korundu.
+- [ ] Perspektif kamera + `capture_view` MCP aracı; kıvrımlı nehir/orman çokgeni; ikinci çizimden revizyon; SAM 3.1 karşılaştırması; gerçek el çizimi seti.
 
 Devam noktası: `experiments/combined_scene_route/README.md`; mevcut ham yanıtı yeniden model çalıştırmadan incelemek için `python -u experiments/combined_scene_route/probe.py --analyze-only`.

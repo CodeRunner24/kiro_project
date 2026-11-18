@@ -13,15 +13,18 @@ class SKETCHWORLD_API ASketchEntity : public AActor
 public:
     ASketchEntity();
     void Configure(const FSketchEntityDefinition& Definition, const FSketchSceneDefinition& Scene,
-        UMaterialInterface* Material, UMaterialInterface* RoofMaterial);
+        UMaterialInterface* Material, UMaterialInterface* RoofMaterial, UMaterialInterface* TrunkMaterial=nullptr);
     FString SourceId;
     FString Signature;
     UStaticMeshComponent* GetBody() const { return Body; }
     UStaticMeshComponent* GetRoof() const { return Roof; }
+    int32 GetExtraCount() const { return Extra.Num(); }
 private:
     UPROPERTY() TObjectPtr<USceneComponent> SceneRoot;
     UPROPERTY() TObjectPtr<UStaticMeshComponent> Body;
     UPROPERTY() TObjectPtr<UStaticMeshComponent> Secondary;
     UPROPERTY() TObjectPtr<UStaticMeshComponent> Roof;
+    UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Extra;
     void Box(UStaticMeshComponent* Component, FVector CenterM, FVector SizeM, bool bCollision, UMaterialInterface* Material);
+    UStaticMeshComponent* AddPart(const TCHAR* Mesh, FVector CenterM, FVector ScaleM, FRotator Rotation, bool bCollision, UMaterialInterface* Material);
 };

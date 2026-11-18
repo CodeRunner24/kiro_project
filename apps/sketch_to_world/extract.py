@@ -1,0 +1,232 @@
+﻿"""Drawing -> validated scene JSON (schema_version 2). Spec: .kiro/specs/drawing-to-world/.
+
+Frankenstein split of responsibilities:
+  * Gemma (raw record, never edited): object types, descriptions, material suggestions, written scale note.
+  * Deterministic CV on the rectified map (this file): every coordinate and size.
+  * scripts/kiro_checks.validate_scene: the same contract the Unreal C++ parser enforces.
+
+Supported drawing language (palette of the combined test drawing): blue river crossing the map top to bottom,
+green forest blob, yellow house (+ tan roof), tan bridge over the river, brown road, red route.
+Anything else is reported as unsupported, never guessed.
+"""
+import math
+import os
+import sys
+
+import cv2
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, os.path.join(ROOT, "apps", "route_lab"))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from photo_path import thin, ordered_line  # noqa: E402  (shared skeleton + ordering)
+from kiro_checks import validate_scene  # noqa: E402
+
+# HSV bands (OpenCV H 0..179). Measured on the combined drawing; see README for the sample points.
+BANDS = {
+    "river": ((95, 70, 120), (118, 255, 255)),
+    "forest": ((33, 40, 120), (70, 255, 255)),
+    "house": ((22, 100, 220), (31, 255, 255)),
+    "tan": ((15, 60, 236), (22, 160, 255)),      # bridge deck and house roof
+    "brown": ((9, 80, 140), (17, 180, 234)),     # road, tree trunks, door
+}
+RED = [((0, 150, 120), (6, 255, 255)), ((170, 150, 120), (179, 255, 255))]
+HOUSE_HEIGHT_M = 3.0          # application default; a top-down drawing gives no height
+BRIDGE_THICKNESS_M = 0.4
+
+
+class DrawingError(ValueError):
+    pass
+
+
+def band(hsv, name):
+    lo, hi = BANDS[name]
+    return cv2.inRange(hsv, np.array(lo), np.array(hi))
+
+
+def red_mask(hsv):
+    return cv2.bitwise_or(*[cv2.inRange(hsv, np.array(a), np.array(b)) for a, b in RED])
+
+
+def components(mask, min_area):
+    n, lab, stats, _ = cv2.connectedComponentsWithStats(mask, 8)
+    out = [(lab == i).astype(np.uint8) * 255 for i in range(1, n) if stats[i, cv2.CC_STAT_AREA] >= min_area]
+    return sorted(out, key=lambda m: -int(m.sum()))
+
+
+def close(mask, k):
+    return cv2.morphologyEx(mask, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
+
+
+def bbox(mask):
+    ys, xs = np.nonzero(mask)
+    return [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1]
+
+
+def prune(skeleton, steps):
+    """Remove skeleton spurs shorter than `steps` px (thick strokes create them). Main ends shrink by `steps` px."""
+    sk = skeleton.astype(np.uint8).copy()
+    k = np.ones((3, 3), np.float32)
+    for _ in range(int(steps)):
+        nb = cv2.filter2D(sk, -1, k, borderType=cv2.BORDER_CONSTANT) - sk
+        ends = (sk == 1) & (nb <= 1)
+        if not ends.any():
+            break
+        sk[ends] = 0
+    return sk.astype(bool)
+
+
+def extract(rectified_bgr, world_size_m):
+    """Return (entities, route_m, report). Coordinates in meters, X right, Y down, per-axis scale."""
+    h, w = rectified_bgr.shape[:2]
+    sx, sy = world_size_m[0] / w, world_size_m[1] / h
+    m = lambda x, y: [round(x * sx, 3), round(y * sy, 3)]
+    hsv = cv2.cvtColor(rectified_bgr, cv2.COLOR_BGR2HSV)
+    report = dict(image_size_px=[w, h], m_per_px=[sx, sy], objects={}, unsupported=[])
+    ents = [dict(id="terrain_1", type="terrain", center_m=[world_size_m[0] / 2, world_size_m[1] / 2, 0.0],
+                 size_m=[world_size_m[0], world_size_m[1], 1.0], material_type="grass", drawing_color="paper",
+                 description="Ground covering the declared world.", provenance=dict(geometry="declared world size"))]
+
+    # River: per-row extents, straight-box approximation (MVP contract: one straight river, full Y).
+    river = components(close(band(hsv, "river"), 9), 2000)
+    if not river:
+        raise DrawingError("No blue river found; the MVP contract needs one river crossing the map")
+    rv = np.maximum.reduce(river)  # the bridge deck splits the river into an upper and a lower part
+    rows = [(y, np.nonzero(rv[y])[0]) for y in range(h)]
+    spans = [(y, xs.min(), xs.max() + 1) for y, xs in rows if len(xs) > 10]
+    covered = (spans[0][0] <= 0.03 * h, spans[-1][0] >= 0.97 * h)
+    if not all(covered):
+        raise DrawingError("Blue river does not reach both the top and bottom map edges")
+    centers = np.array([(a + b) / 2 for _, a, b in spans]); widths = np.array([b - a for _, a, b in spans])
+    rc, rw = float(np.median(centers)), float(np.median(widths))
+    ents.append(dict(id="river_1", type="river", center_m=[round(rc * sx, 3), world_size_m[1] / 2, 0.0],
+                     size_m=[round(rw * sx, 3), world_size_m[1], 0.2], material_type="water", drawing_color="blue",
+                     description="", provenance=dict(geometry="cv: median of per-row blue extents (straight approximation)")))
+    report["objects"]["river_1"] = dict(rows_measured=len(spans), center_px=round(rc, 1), width_px=round(rw, 1),
+                                        center_wiggle_px=[round(float(centers.min() - rc), 1), round(float(centers.max() - rc), 1)],
+                                        width_range_px=[int(widths.min()), int(widths.max())],
+                                        straight_approximation_max_error_m=round(float(np.abs(centers - rc).max() + np.abs(widths - rw).max() / 2) * sx, 2))
+    r_left, r_right = (rc - rw / 2), (rc + rw / 2)
+
+    # Bridge: tan component crossing the river columns. The red route is painted over it, so red counts as deck.
+    # Opening removes the sparse light highlights of the crayon road next to the deck.
+    tan = cv2.morphologyEx(band(hsv, "tan"), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
+    # The red route is painted across the deck. Fill it with a vertical-only closing so the deck never grows
+    # along its length (a dilated red mask added ~1.2 m of route beyond each end; caught by test_known_geometry).
+    tan = cv2.morphologyEx(tan, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_RECT, (3, 31)))
+    deck_candidates = components(close(tan, 9), 800)
+    bridges = [c for c in deck_candidates if bbox(c)[0] < r_left and bbox(c)[2] > r_right]
+    roofs = [c for c in deck_candidates if not (bbox(c)[0] < r_left and bbox(c)[2] > r_right)]
+    for i, c in enumerate(bridges, 1):
+        cnt = max(cv2.findContours(c, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)
+        (cx, cy), (a, b), ang = cv2.minAreaRect(cnt)
+        length, width = (a, b) if a >= b else (b, a)
+        if a < b:
+            ang += 90
+        yaw = ((ang + 90) % 180) - 90
+        ents.append(dict(id=f"bridge_{i}", type="bridge", center_m=m(cx, cy) + [0.0],
+                         size_m=[round(length * sx, 3), round(width * sy, 3), BRIDGE_THICKNESS_M], material_type="wood",
+                         drawing_color="tan", description="", **({"yaw_deg": round(yaw, 2)} if abs(yaw) > 0.5 else {}),
+                         provenance=dict(geometry="cv: min-area rectangle of tan deck crossing the river")))
+        report["objects"][f"bridge_{i}"] = dict(bbox_px=bbox(c), center_px=[round(cx, 1), round(cy, 1)], length_px=round(length, 1),
+                                                width_px=round(width, 1), angle_deg=round(yaw, 2))
+
+    # Houses: yellow walls, merged with an adjacent tan roof (the icon is drawn in elevation).
+    for i, c in enumerate(components(close(band(hsv, "house"), 7), 800), 1):
+        x0, y0, x1, y1 = bbox(c)
+        for r in roofs:
+            rx0, ry0, rx1, ry1 = bbox(r)
+            if rx1 > x0 - 10 and rx0 < x1 + 10 and ry1 >= y0 - 15 and ry0 < y0:
+                x0, y0, x1 = min(x0, rx0), min(y0, ry0), max(x1, rx1)
+        ents.append(dict(id=f"house_{i}", type="house", center_m=m((x0 + x1) / 2, (y0 + y1) / 2) + [0.0],
+                         size_m=[round((x1 - x0) * sx, 3), round((y1 - y0) * sy, 3), HOUSE_HEIGHT_M], material_type="brick",
+                         drawing_color="yellow", description="",
+                         provenance=dict(geometry="cv: bbox of yellow walls + roof; footprint from an elevation icon", height="app default 3 m")))
+        report["objects"][f"house_{i}"] = dict(bbox_px=[x0, y0, x1, y1])
+
+    # Forest: green blob (canopy + drawn trees merged).
+    green = components(close(band(hsv, "forest"), 15), 3000)
+    for i, c in enumerate(green, 1):
+        x0, y0, x1, y1 = bbox(c)
+        crowns = components(cv2.inRange(hsv, np.array((45, 95, 120)), np.array((65, 255, 245))), 300)
+        inside = [k for k in crowns if (lambda b: x0 <= b[0] and b[2] <= x1 and y0 <= b[1] and b[3] <= y1)(bbox(k))]
+        ents.append(dict(id=f"forest_{i}", type="forest", center_m=m((x0 + x1) / 2, (y0 + y1) / 2) + [0.0],
+                         size_m=[round((x1 - x0) * sx, 3), round((y1 - y0) * sy, 3), 6.0], material_type="grass",
+                         drawing_color="green", description="",
+                         provenance=dict(geometry="cv: bbox of green region; trees placed by seeded density in Unreal")))
+        report["objects"][f"forest_{i}"] = dict(bbox_px=[x0, y0, x1, y1], area_px=int(c.sum() // 255), drawn_tree_crowns=len(inside))
+
+    # Road: largest brown stroke outside houses/forests -> skeleton centerline + mean width.
+    brown = band(hsv, "brown")
+    for e in ents:
+        if e["type"] in ("house", "forest", "bridge"):
+            b = report["objects"][e["id"]]["bbox_px"]
+            brown[max(0, b[1] - 3):b[3] + 3, max(0, b[0] - 3):b[2] + 3] = 0
+    roads = components(close(brown, 7), 1500)
+    for i, c in enumerate(roads[:1], 1):
+        sk = thin(c > 0)
+        est_width = (c.sum() / 255) / max(int(sk.sum()), 1)
+        sk = prune(sk, max(3, est_width))
+        try:
+            _, pts = ordered_line(sk)
+        except Exception as ex:
+            raise DrawingError(f"Road stroke is branched or ambiguous: {ex}")
+        pts = [tuple(p) for p in pts]
+        approx = cv2.approxPolyDP(np.array(pts, np.float32).reshape(-1, 1, 2), 2.0, False).reshape(-1, 2)
+        length_px = sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
+        width_px = (c.sum() / 255) / max(length_px, 1)
+        path = [m(float(x), float(y)) for x, y in approx]
+        xs, ys = [p[0] for p in path], [p[1] for p in path]
+        width_m = round(width_px * (sx + sy) / 2, 3)
+        ents.append(dict(id=f"road_{i}", type="road", center_m=[round((min(xs) + max(xs)) / 2, 3), round((min(ys) + max(ys)) / 2, 3), 0.0],
+                         size_m=[round(max(max(xs) - min(xs), 0.5), 3), round(max(max(ys) - min(ys), 0.5), 3), 0.04],
+                         path_m=path, width_m=max(0.5, width_m), material_type="mud", drawing_color="brown", description="",
+                         provenance=dict(geometry="cv: skeleton centerline of brown stroke, width = area / length")))
+        report["objects"][f"road_{i}"] = dict(length_px=round(length_px, 1), width_px=round(width_px, 2), path_points=len(path))
+    if len(roads) > 1:
+        report["unsupported"].append(f"{len(roads) - 1} extra brown region(s) ignored")
+
+    # Red route: shared skeleton/ordering, left end first (user can reverse).
+    reds = components(close(red_mask(hsv), 5), 300)
+    route_m = []
+    if reds:
+        _, pts = ordered_line(thin(reds[0] > 0))
+        pts = [tuple(p) for p in pts]
+        if pts[0][0] > pts[-1][0]:
+            pts = pts[::-1]
+        approx = cv2.approxPolyDP(np.array(pts, np.float32).reshape(-1, 1, 2), 1.5, False).reshape(-1, 2)
+        route_m = [m(float(x), float(y)) for x, y in approx]
+        report["route"] = dict(points=len(route_m), length_m=round(sum(math.dist(a, b) for a, b in zip(route_m, route_m[1:])), 2))
+    return ents, route_m, report
+
+
+def merge_semantics(entities, model_objects):
+    """Attach Gemma's description / material suggestion by type order. Raw model record stays separate."""
+    by_type = {}
+    for o in model_objects:
+        by_type.setdefault(o["type"], []).append(o)
+    for e in entities:
+        cand = by_type.get(e["type"], [])
+        idx = int(e["id"].rsplit("_", 1)[1]) - 1
+        if idx < len(cand):
+            o = cand[idx]
+            e["description"] = o.get("description", "")
+            e["provenance"]["description"] = "gemma4:12b (raw record in experiment artifacts)"
+            e["provenance"]["model_material_suggestion"] = o.get("material_key")
+            e["provenance"]["model_color_hex"] = o.get("color_hex")
+    return entities
+
+
+def build_scene(rectified_bgr, world_size_m, scale_source, model_objects=(), original_prompt="", source=None):
+    ents, route, report = extract(rectified_bgr, world_size_m)
+    merge_semantics(ents, list(model_objects))
+    scene = dict(schema_version=2, scene_revision=1, base_revision=0, units="meters", world_size_m=list(world_size_m),
+                 image_mapping=dict(image_size_px=report["image_size_px"], origin="top_left", image_x_to_world="X",
+                                    image_y_to_world="Y", height_axis="Z", preserve_aspect_ratio=False),
+                 scale_source=scale_source, original_prompt=original_prompt, source_image=source or {},
+                 description="Generated from a drawing: CV geometry, model semantics.", entities=ents, route_m=route)
+    err = validate_scene(scene)
+    if err:
+        raise DrawingError(f"Generated scene violates the contract: {err}")
+    return scene, report

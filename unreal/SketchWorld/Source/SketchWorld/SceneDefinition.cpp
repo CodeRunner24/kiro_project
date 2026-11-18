@@ -1,4 +1,4 @@
-#include "SceneDefinition.h"
+﻿#include "SceneDefinition.h"
 #include "Dom/JsonObject.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
@@ -20,6 +20,13 @@ bool ReadVector(const TSharedPtr<FJsonObject>& Obj, const TCHAR* Key, int32 Coun
 }
 }
 
+FString FSketchEntityDefinition::Signature() const
+{
+    FString S=Type+TEXT("|")+Material+TEXT("|")+CenterM.ToString()+TEXT("|")+SizeM.ToString()+FString::Printf(TEXT("|%.4f|%.3f"),YawDeg,WidthM);
+    for (const auto& P:PathM) S+=P.ToString();
+    return S;
+}
+
 FVector FSketchSceneParser::ImageToWorldM(FVector2D P, FVector2D Image, FVector2D World)
 {
     return FVector(P.X / Image.X * World.X, P.Y / Image.Y * World.Y, 0);
@@ -33,11 +40,11 @@ bool FSketchSceneParser::Parse(const FString& Json, FSketchSceneDefinition& Out,
     { Error=TEXT("Invalid JSON object"); return false; }
     double Version, Revision, Base;
     FString Units;
-    if (!Root->TryGetNumberField(TEXT("schema_version"), Version) || Version!=1 ||
+    if (!Root->TryGetNumberField(TEXT("schema_version"), Version) || (Version!=1 && Version!=2) ||
         !Root->TryGetStringField(TEXT("units"), Units) || Units!=TEXT("meters") ||
         !Root->TryGetNumberField(TEXT("scene_revision"), Revision) || !FMath::IsFinite(Revision) || Revision<1 || Revision>1000000 || Revision!=FMath::FloorToDouble(Revision) ||
         !Root->TryGetNumberField(TEXT("base_revision"), Base) || !FMath::IsFinite(Base) || Base<0 || Base>1000000 || Base!=FMath::FloorToDouble(Base))
-    { Error=TEXT("Require schema_version=1, units=meters, bounded integer revision/base_revision"); return false; }
+    { Error=TEXT("Require schema_version 1 or 2, units=meters, bounded integer revision/base_revision"); return false; }
     S.Revision=static_cast<int32>(Revision); S.BaseRevision=static_cast<int32>(Base);
     FVector World;
     if (!ReadVector(Root,TEXT("world_size_m"),2,World) || World.X<10 || World.Y<10 || World.X>1000 || World.Y>1000)
@@ -48,7 +55,7 @@ bool FSketchSceneParser::Parse(const FString& Json, FSketchSceneDefinition& Out,
     const TArray<TSharedPtr<FJsonValue>>* Entities=nullptr;
     if (!Root->TryGetArrayField(TEXT("entities"),Entities) || Entities->Num()>100)
     { Error=TEXT("Require entities array with at most 100 entities"); return false; }
-    const TSet<FString> Types={TEXT("terrain"),TEXT("river"),TEXT("house"),TEXT("bridge")};
+    const TSet<FString> Types={TEXT("terrain"),TEXT("river"),TEXT("house"),TEXT("bridge"),TEXT("forest"),TEXT("road")};
     const TSet<FString> Materials={TEXT("grass"),TEXT("water"),TEXT("brick"),TEXT("wood"),TEXT("mud"),TEXT("stone")};
     TSet<FString> Ids;
     int32 Terrains=0, Rivers=0;
@@ -63,10 +70,35 @@ bool FSketchSceneParser::Parse(const FString& Json, FSketchSceneDefinition& Out,
             !Obj->TryGetStringField(TEXT("material_type"),E.Material) || !Materials.Contains(E.Material) ||
             !ReadVector(Obj,TEXT("center_m"),3,E.CenterM) || !ReadVector(Obj,TEXT("size_m"),3,E.SizeM))
         { Error=TEXT("Invalid/duplicate entity ID, type, material key, or numeric geometry"); return false; }
+        double Yaw=0;
+        if (Obj->TryGetNumberField(TEXT("yaw_deg"),Yaw))
+        {
+            if (!FMath::IsFinite(Yaw) || FMath::Abs(Yaw)>180 || !(E.Type==TEXT("house") || E.Type==TEXT("bridge")))
+            { Error=TEXT("yaw_deg must be -180..180 and only on house/bridge"); return false; }
+            E.YawDeg=Yaw;
+        }
+        // Rotated footprint half extents for the world-bounds check.
+        const double C=FMath::Abs(FMath::Cos(FMath::DegreesToRadians(E.YawDeg))), Sn=FMath::Abs(FMath::Sin(FMath::DegreesToRadians(E.YawDeg)));
+        const double Hx=(E.SizeM.X*C+E.SizeM.Y*Sn)/2, Hy=(E.SizeM.X*Sn+E.SizeM.Y*C)/2;
         if (E.SizeM.GetMin()<=0 || E.SizeM.GetMax()>1000 || FMath::Abs(E.CenterM.Z)>100 ||
-            E.CenterM.X-E.SizeM.X/2 < -0.001 || E.CenterM.Y-E.SizeM.Y/2 < -0.001 ||
-            E.CenterM.X+E.SizeM.X/2 > World.X+0.001 || E.CenterM.Y+E.SizeM.Y/2 > World.Y+0.001)
+            E.CenterM.X-Hx < -0.001 || E.CenterM.Y-Hy < -0.001 ||
+            E.CenterM.X+Hx > World.X+0.001 || E.CenterM.Y+Hy > World.Y+0.001)
         { Error=TEXT("Entity dimensions invalid or footprint outside declared world"); return false; }
+        if (E.Type==TEXT("road"))
+        {
+            const TArray<TSharedPtr<FJsonValue>>* Path=nullptr;
+            if (!Obj->TryGetArrayField(TEXT("path_m"),Path) || Path->Num()<2 || Path->Num()>200 ||
+                !Obj->TryGetNumberField(TEXT("width_m"),E.WidthM) || !FMath::IsFinite(E.WidthM) || E.WidthM<0.5 || E.WidthM>20)
+            { Error=TEXT("Road requires path_m (2..200 points) and width_m 0.5..20"); return false; }
+            for (const auto& PV:*Path)
+            {
+                const TArray<TSharedPtr<FJsonValue>>* Pt=nullptr; double X,Y;
+                if (!PV->TryGetArray(Pt) || Pt->Num()!=2 || !(*Pt)[0]->TryGetNumber(X) || !(*Pt)[1]->TryGetNumber(Y) ||
+                    !FMath::IsFinite(X) || !FMath::IsFinite(Y) || X<0 || Y<0 || X>World.X || Y>World.Y)
+                { Error=TEXT("Road path_m points must be finite meters inside the world"); return false; }
+                E.PathM.Add(FVector2D(X,Y));
+            }
+        }
         // The model cannot introduce filesystem paths or engine object references.
         if (Obj->HasField(TEXT("asset_path")) || Obj->HasField(TEXT("material_path")))
         { Error=TEXT("Asset paths are forbidden; use catalog material_type keys"); return false; }

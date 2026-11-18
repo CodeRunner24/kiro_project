@@ -7,6 +7,10 @@ struct FSketchEntityDefinition
     FString Id, Type, Material, Description, DrawingColor;
     FVector CenterM = FVector::ZeroVector;
     FVector SizeM = FVector::OneVector;
+    double YawDeg = 0;            // house, bridge: rotation about Z (degrees, X toward Y)
+    TArray<FVector2D> PathM;      // road: ordered centerline in meters
+    double WidthM = 0;            // road width in meters
+    FString Signature() const;    // geometry/material identity for revision diffs
 };
 
 struct FSketchSceneDefinition
