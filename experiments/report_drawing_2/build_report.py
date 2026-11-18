@@ -109,6 +109,15 @@ details{margin:8px 0}pre{background:#f6f8f9;border:1px solid #dfe6e9;padding:10p
 {fig(A/"frankenstein.png","Her organ projenin gerçek bir parçası: beyin görsel modeller, gözler CV, kalp Unreal, gövde RL, kollar Kiro MCP, cıvatalar Kiro steering/hook/spec, bacaklar sahne sözleşmesi.",1100)}
 <div class="flow"><span>Çizim</span><b>→</b><span>Gemma 4 12B<br><small>anlam + ölçü notu</small></span><b>+</b><span>CV<br><small>kesin geometri</small></span><b>+</b><span>SAM 3.1<br><small>karşılaştırma</small></span><b>→</b><span>Doğrulanmış sahne JSON</span><b>→</b><span>Kiro MCP dünyası</span><b>→</b><span>Unreal (C++)</span><b>→</b><span>RL test karakteri</span><b>→</b><span>Kiro düzeltir</span></div>
 
+<div style="background:#eef8f1;border:2px solid #3fa66a;border-radius:10px;padding:14px 18px;margin:18px 0">
+<h2 style="margin-top:0;border:0">En önemli sonuç: çizimden geometri doğruluğu 0,53 → 0,95</h2>
+{fig(ROOT/"experiments/hybrid_geometry/artifacts/iou_chart.png","Çizim 2'de gerçek kutulara göre ortalama IoU (1 = tam örtüşme). Her yöntem 1 koşu.",1000)}
+<table><tr><th>Yöntem</th><th>Ortalama IoU</th></tr>
+<tr><td>Gemma, eski prompt</td><td>0,53</td></tr>
+<tr><td>Gemma + koordinat ızgarası + yapılandırılmış çıktı (köprü uçları, yol orta çizgisi)</td><td>0,67</td></tr>
+<tr><td>Yalnız renk tabanlı CV</td><td>0,83</td></tr>
+<tr><td><b>Hibrit: SAM 3.1 taslak → Gemma denetler → eksikte SAM kutu sorgusu</b></td><td><b>0,95</b></td></tr></table>
+<p>Fikir: Gemma koordinat yazmakta orta, anlamakta çok iyi. SAM sınır çizmekte çok iyi, ama bazı nesneleri (köprü, yol) adıyla bulamıyor. Hibritte SAM ve CV aday maskeleri çıkarır, Gemma her maskeyi onaylar/reddeder ve eksik nesneyi gösterir, SAM o bölgeyi kesin maskeye çevirir. Geometri her zaman maskeden gelir.</p></div>
 <h2>1. Girdi çizimleri</h2>
 <div class="grid">{fig(ROOT/'experiments/combined_scene_route/artifacts/rectified.png','Çizim 1: image generation ile üretilmiş kroki (50 × 30 m). Harita köşeleri elle işaretlendi.',560)}
 {fig(A/'drawing.png','Çizim 2: bu rapor için kodla çizdim (60 × 40 m). Eğik köprü, kıvrımlı yol, 2 ev. Gerçek konumlar ayrı dosyada saklı, modele verilmedi.',560)}</div>
@@ -155,7 +164,7 @@ details{margin:8px 0}pre{background:#f6f8f9;border:1px solid #dfe6e9;padding:10p
 <tr><td><b>Hibrit: SAM 3.1 taslak → Gemma denetler → eksikte SAM kutu sorgusu</b></td><td><b>0,95</b></td><td>0,88</td><td>0,99</td><td>0,97 / 0,98</td><td>0,92</td><td>0,98</td></tr></table>
 <p>Gemma koordinat yazmıyor; numaralı maskeleri onaylıyor/reddediyor ve eksik nesneyi gösteriyor (bu çizimde orman alanını eksik buldu, SAM kutu sorgusuyla 0,945 skorla tamamladı). Ağaçlar artık çizildikleri yerde: 4 ağaç maskesinin merkezleri Unreal'a gitti. Hibrit sahne gerçek Unreal'da yüklendi; PPO ve referans kontrolcü kırmızı rotada köprüden geçti (birer koşu).</p>
 <div class="grid">{fig(ROOT/"experiments/hybrid_geometry/artifacts/hybrid_overlay.png","Hibrit maskeler (+ = çizilen ağacın Unreal'daki yeri)",560)}{fig(ROOT/"experiments/hybrid_geometry/artifacts/unreal/baseline_unreal.png","Hibrit sahne → Unreal: 4 ağaç çizildiği yerde",560)}</div>
-<p class="note">Not: SAM 3.1 checkpoint'i görsel modele yüklenirken 4 katman ağırlığı eksik raporlanıyor (<code>convs.3</code>); sonuçlar buna rağmen yukarıdaki gibi. Tek kodla çizilmiş görselde ölçüldü; gerçek el çizimlerinde ayrıca ölçülecek.</p>
+<p class="note">SAM 3.1 yüklenirken görülen "4 eksik ağırlık" uyarısı zararsız: görsel model 4 seviyeli bir boyun kuruyor (ölçek 4, 2, 1, 0,5) ve son seviyeyi (<code>convs.3</code>, 0,5×) <code>scalp=1</code> ile hiç kullanmıyor; SAM 3.1 checkpoint'inde bu seviye zaten yok. Doğrulama: bu ağırlıkları rastgele bozup aynı sorguları çalıştırdık; ev, ağaç ve nehir maskelerinde 0 piksel ve 0 skor farkı çıktı (<code>experiments/hybrid_geometry/artifacts/missing_keys_check.json</code>). Tek kodla çizilmiş görselde ölçüldü; gerçek el çizimlerinde ayrıca ölçülecek.</p>
 
 <h2>9. Hâlâ kötü olanlar ve nasıl düzelteceğiz</h2>
 <table><tr><th>#</th><th>Sorun</th><th>Neden önemli</th><th>Düzeltme</th></tr>

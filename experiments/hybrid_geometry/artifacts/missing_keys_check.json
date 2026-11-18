@@ -1,0 +1,21 @@
+{
+  "explanation": "Image model builds a 4-level neck (scale_factors 4,2,1,0.5) and drops the last level with scalp=1; the SAM 3.1 multiplex checkpoint has only 3 levels, so convs.3 (0.5x) is never loaded and never used.",
+  "perturbation": "convs.3 parameters += 10 * N(0,1)",
+  "results": {
+    "house": {
+      "same_count": true,
+      "max_score_diff": 0.0,
+      "mask_pixels_differ": 0
+    },
+    "trees": {
+      "same_count": true,
+      "max_score_diff": 0.0,
+      "mask_pixels_differ": 0
+    },
+    "blue river": {
+      "same_count": true,
+      "max_score_diff": 0.0,
+      "mask_pixels_differ": 0
+    }
+  }
+}
