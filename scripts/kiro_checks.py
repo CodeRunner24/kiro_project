@@ -82,6 +82,12 @@ def validate_scene(s):
                 if not (isinstance(p, list) and len(p) == 2 and all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in p)
                         and 0 <= p[0] <= w[0] and 0 <= p[1] <= w[1]):
                     return f"Road path_m points must be finite meters inside the world ({eid})"
+        if "tree_points_m" in e:
+            tp = e["tree_points_m"]
+            if e["type"] != "forest" or not isinstance(tp, list) or len(tp) > 200 or not all(
+                    isinstance(p, list) and len(p) == 2 and all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in p)
+                    and 0 <= p[0] <= w[0] and 0 <= p[1] <= w[1] for p in tp):
+                return f"tree_points_m only on forest: up to 200 [x, y] points inside the world ({eid})"
         if "asset_path" in e or "material_path" in e:
             return f"Asset paths are forbidden; use catalog material_type keys ({eid})"
         ids.add(eid)
@@ -110,6 +116,7 @@ def self_test(sample):
         "outside world": lambda s: s["entities"][-1].update(center_m=[s["world_size_m"][0], 1, 0]),
         "centimeters": lambda s: s.update(units="centimeters"),
         "yaw on river": lambda s: river(s).update(yaw_deg=10),
+        "trees on river": lambda s: river(s).update(tree_points_m=[[1, 1]]),
         "road without path": lambda s: s["entities"].append(dict(id="road_x", type="road", center_m=[5, 5, 0], size_m=[2, 2, 0.1], material_type="mud", width_m=2)),
         "road outside world": lambda s: s["entities"].append(dict(id="road_y", type="road", center_m=[5, 5, 0], size_m=[2, 2, 0.1], material_type="mud", width_m=2, path_m=[[1, 1], [-3, 1]])),
         "river touches edge": lambda s: river(s).update(center_m=[river(s)["size_m"][0] / 2, river(s)["center_m"][1], 0]),

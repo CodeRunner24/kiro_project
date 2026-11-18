@@ -304,3 +304,5 @@ Kullanım: [Rota Atölyesi](../apps/route_lab/README.md). Görsel doğrulama: [H
 - [ ] Perspektif kamera + `capture_view` MCP aracı; kıvrımlı nehir/orman çokgeni; ikinci çizimden revizyon; SAM 3.1 karşılaştırması; gerçek el çizimi seti.
 
 Devam noktası: `experiments/combined_scene_route/README.md`; mevcut ham yanıtı yeniden model çalıştırmadan incelemek için `python -u experiments/combined_scene_route/probe.py --analyze-only`.
+
+- [x] Gemma doğruluğu ölçüldü (çizim 2, tek koşu): eski prompt IoU 0,53 → ızgara+yapılandırılmış 0,67; CV 0,83; **hibrit SAM 3.1 → Gemma denetimi → SAM kutu sorgusu 0,95**. Çizilen ağaçlar artık çizildiği yerde. [Rapor](../experiments/report_drawing_2/RAPOR.html)

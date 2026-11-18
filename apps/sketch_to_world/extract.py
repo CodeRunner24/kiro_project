@@ -231,3 +231,60 @@ def build_scene(rectified_bgr, world_size_m, scale_source, model_objects=(), ori
     if err:
         raise DrawingError(f"Generated scene violates the contract: {err}")
     return scene, report
+
+def entities_from_masks(masks, world_size_m, shape):
+    """Hybrid path: verified masks per type (river/bridge/house/tree/forest/road) -> entities in meters.
+    Same geometry rules as extract(); tree masks become forest tree_points_m (trees where they were drawn)."""
+    h, w = shape[:2]; sx, sy = world_size_m[0] / w, world_size_m[1] / h
+    m = lambda x, y: [round(float(x) * sx, 3), round(float(y) * sy, 3)]
+    ents = [dict(id="terrain_1", type="terrain", center_m=[world_size_m[0] / 2, world_size_m[1] / 2, 0.0],
+                 size_m=[world_size_m[0], world_size_m[1], 1.0], material_type="grass", drawing_color="paper",
+                 description="Ground covering the declared world.", provenance=dict(geometry="declared world size"))]
+    src = "hybrid: SAM 3.1 / CV candidate, verified by Gemma"
+    rv = np.maximum.reduce(masks["river"])
+    spans = [(y, xs.min(), xs.max() + 1) for y in range(h) for xs in [np.nonzero(rv[y])[0]] if len(xs) > 10]
+    if not spans or spans[0][0] > .05 * h or spans[-1][0] < .95 * h:
+        raise DrawingError("Verified river does not cross the map top to bottom")
+    cs = np.array([(a + b) / 2 for _, a, b in spans]); ws = np.array([b - a for _, a, b in spans])
+    ents.append(dict(id="river_1", type="river", center_m=[round(float(np.median(cs)) * sx, 3), world_size_m[1] / 2, 0.0],
+                     size_m=[round(float(np.median(ws)) * sx, 3), world_size_m[1], 0.2], material_type="water", drawing_color="blue",
+                     description="", provenance=dict(geometry=src + "; median per-row extents (straight approximation)")))
+    for i, mk in enumerate(masks.get("bridge", []), 1):
+        cnt = max(cv2.findContours(mk, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)
+        (cx, cy), (a, b), ang = cv2.minAreaRect(cnt)
+        length, width = (a, b) if a >= b else (b, a)
+        if a < b: ang += 90
+        yaw = ((ang + 90) % 180) - 90
+        ents.append(dict(id=f"bridge_{i}", type="bridge", center_m=m(cx, cy) + [0.0], size_m=[round(length * sx, 3), round(width * sy, 3), BRIDGE_THICKNESS_M],
+                         material_type="wood", drawing_color="tan", description="", **({"yaw_deg": round(yaw, 2)} if abs(yaw) > .5 else {}),
+                         provenance=dict(geometry=src + "; min-area rectangle")))
+    for i, mk in enumerate(sorted(masks.get("house", []), key=lambda q: bbox(q)[1]), 1):
+        x0, y0, x1, y1 = bbox(mk)
+        ents.append(dict(id=f"house_{i}", type="house", center_m=m((x0 + x1) / 2, (y0 + y1) / 2) + [0.0],
+                         size_m=[round((x1 - x0) * sx, 3), round((y1 - y0) * sy, 3), HOUSE_HEIGHT_M], material_type="brick", drawing_color="yellow",
+                         description="", provenance=dict(geometry=src + "; mask bbox incl. roof", height="app default 3 m")))
+    trees = masks.get("tree", []); forest = masks.get("forest", [])
+    if trees or forest:
+        allm = np.maximum.reduce(trees + forest); x0, y0, x1, y1 = bbox(allm)
+        big = [t for t in trees if t.sum() / 255 < 0.25 * allm.sum() / 255]  # single trees, not the whole forest
+        pts = [m(*np.argwhere(t > 0).mean(0)[::-1]) for t in big]
+        e = dict(id="forest_1", type="forest", center_m=m((x0 + x1) / 2, (y0 + y1) / 2) + [0.0],
+                 size_m=[round((x1 - x0) * sx, 3), round((y1 - y0) * sy, 3), 6.0], material_type="grass", drawing_color="green",
+                 description="", provenance=dict(geometry=src + "; union of forest + tree masks"))
+        if pts:
+            e["tree_points_m"] = pts; e["provenance"]["trees"] = f"{len(pts)} drawn trees placed at their mask centers"
+        ents.append(e)
+    for i, mk in enumerate(masks.get("road", [])[:1], 1):
+        sk = thin(mk > 0); est = (mk.sum() / 255) / max(int(sk.sum()), 1); sk = prune(sk, max(3, est))
+        try:
+            _, pts = ordered_line(sk)
+        except Exception as ex:
+            raise DrawingError(f"Verified road is branched or ambiguous: {ex}")
+        ap = cv2.approxPolyDP(np.array(pts, np.float32).reshape(-1, 1, 2), 2.0, False).reshape(-1, 2)
+        L = sum(np.hypot(*(np.array(b_) - np.array(a_))) for a_, b_ in zip(pts, pts[1:]))
+        path = [m(x, y) for x, y in ap]; xs, ys = [p[0] for p in path], [p[1] for p in path]
+        ents.append(dict(id=f"road_{i}", type="road", center_m=[round((min(xs) + max(xs)) / 2, 3), round((min(ys) + max(ys)) / 2, 3), 0.0],
+                         size_m=[round(max(max(xs) - min(xs), .5), 3), round(max(max(ys) - min(ys), .5), 3), .04], path_m=path,
+                         width_m=max(.5, round(float(mk.sum() / 255 / max(L, 1)) * (sx + sy) / 2, 3)), material_type="mud", drawing_color="brown",
+                         description="", provenance=dict(geometry=src + "; skeleton centerline")))
+    return ents

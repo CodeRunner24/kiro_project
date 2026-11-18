@@ -1,0 +1,101 @@
+{
+  "cv_only": {
+    "per_type": {
+      "river": [
+        0.774
+      ],
+      "bridge": [
+        0.9120000004768372
+      ],
+      "house": [
+        0.742,
+        0.742
+      ],
+      "forest": [
+        0.952
+      ],
+      "road": [
+        0.884
+      ]
+    },
+    "mean_iou": 0.834
+  },
+  "hybrid": {
+    "per_type": {
+      "river": [
+        0.981
+      ],
+      "bridge": [
+        0.876
+      ],
+      "house": [
+        0.97,
+        0.978
+      ],
+      "forest": [
+        0.916
+      ],
+      "road": [
+        0.992
+      ]
+    },
+    "mean_iou": 0.952
+  },
+  "gemma_B2_grid_structured": {
+    "per_type": {
+      "river": [
+        0.859
+      ],
+      "bridge": [
+        0.6169999837875366
+      ],
+      "house": [
+        0.632,
+        0.523
+      ],
+      "forest": [
+        0.729
+      ],
+      "road": [
+        0.684
+      ]
+    },
+    "mean_iou": 0.674
+  },
+  "hybrid_log": {
+    "step": "verify",
+    "kept": {
+      "house": 2,
+      "tree": 5,
+      "river": 1,
+      "bridge": 1,
+      "road": 1,
+      "forest": 1
+    },
+    "missing": [
+      {
+        "type": "forest",
+        "bbox": [
+          40,
+          620,
+          320,
+          950
+        ]
+      }
+    ],
+    "refined": [
+      {
+        "type": "forest",
+        "gemma_bbox": [
+          40,
+          620,
+          320,
+          950
+        ],
+        "sam_score": 0.945,
+        "area_px": 4355
+      }
+    ],
+    "dimension_text": "60 m x 40 m"
+  }
+}

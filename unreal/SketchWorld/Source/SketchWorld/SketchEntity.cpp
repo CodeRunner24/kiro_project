@@ -73,12 +73,13 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
     {
         // Deterministic per-entity seed: unrelated revisions never reshuffle the trees.
         FRandomStream R(static_cast<int32>(GetTypeHash(E.Id)));
-        const int32 Count=FMath::Clamp(FMath::RoundToInt(E.SizeM.X*E.SizeM.Y/10.0),3,80);
+        const bool Drawn=E.TreePointsM.Num()>0;  // drawn trees are placed exactly where they were drawn
+        const int32 Count=Drawn?E.TreePointsM.Num():FMath::Clamp(FMath::RoundToInt(E.SizeM.X*E.SizeM.Y/10.0),3,80);
         for (int32 I=0,Tries=0;I<Count && Tries<Count*20;++Tries)
         {
             const double U=R.FRandRange(-1,1), V=R.FRandRange(-1,1);
-            if (U*U+V*V>1) continue;  // stay inside the footprint ellipse
-            const FVector P(E.CenterM.X+U*(E.SizeM.X/2-0.8),E.CenterM.Y+V*(E.SizeM.Y/2-0.8),0);
+            if (!Drawn && U*U+V*V>1) continue;  // stay inside the footprint ellipse
+            const FVector P=Drawn?FVector(E.TreePointsM[I].X,E.TreePointsM[I].Y,0):FVector(E.CenterM.X+U*(E.SizeM.X/2-0.8),E.CenterM.Y+V*(E.SizeM.Y/2-0.8),0);
             const double H=R.FRandRange(3.0,5.5), Crown=R.FRandRange(2.0,3.4);
             AddPart(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"),P+FVector(0,0,H/2),FVector(0.35,0.35,H),FRotator::ZeroRotator,true,TrunkMaterial?TrunkMaterial:Material);
             AddPart(TEXT("/Engine/BasicShapes/Sphere.Sphere"),P+FVector(0,0,H+Crown*0.3),FVector(Crown,Crown,Crown*0.9),FRotator::ZeroRotator,false,Material);

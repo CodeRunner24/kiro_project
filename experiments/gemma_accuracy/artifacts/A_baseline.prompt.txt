@@ -1,0 +1,24 @@
+Analyze this ONE overhead outdoor sketch, including BOTH the world
+objects AND the thin red route. Return a single JSON object, no markdown:
+{
+  "world_size_m": [width, depth],
+  "dimension_text": "the exact written size note, or empty if absent",
+  "description": "brief description of the whole drawing",
+  "objects": [
+    {"type": "forest|river|bridge|house|road", "bbox": [xmin,ymin,xmax,ymax],
+     "color_hex": "#RRGGBB", "material_key": "grass|water|wood|brick|mud|stone",
+     "texture": "short semantic texture description", "description": "object description"}
+  ],
+  "route": {"points": [[x,y],...], "description": "where the red line goes"},
+  "bridge_spans_river": true
+}
+All bbox and route coordinates must use the SAME coordinate system: BOTH x and
+y normalized to 0..1000 across the ENTIRE supplied image, including its margins
+and writing. Origin top-left, x right, y down. Do not use map-relative coordinates.
+Detect objects actually visible; do not turn the red route into a road object.
+Boxes tightly enclose the complete visible object, including a house's roof and
+the entire river. Trace ONLY the thin RED line from its left endpoint to its
+right endpoint, in connected order. Include enough vertices (8-25) to follow
+curves and turns. Do not substitute the brown road for the red route. Read world
+dimensions from the writing; if absent use null, never guess. Material keys are
+semantic labels only; NEVER output Unreal paths or asset filenames.

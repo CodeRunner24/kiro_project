@@ -16,5 +16,6 @@
 - [ ] 8. Perspective / third-person capture camera and `capture_view` MCP tool
 - [ ] 9. Curved river and forest polygons (schema v3)
 - [ ] 10. Revision from a second drawing (river widened in the drawing) â†’ patch, RL fail, Kiro fix, RL pass
-- [ ] 11. SAM 3.1 masks as alternative geometry source; compare with CV on the same image
+- [x] 11. Hybrid geometry (`apps/sketch_to_world/hybrid.py`): SAM 3.1 drafts › Gemma verifies/rejects + lists missing › SAM box refine. Drawing 2 mean IoU: Gemma boxes 0.53, Gemma grid+structured 0.67, CV 0.83, hybrid 0.95 (one run each)
+- [x] 11b. Drawn tree positions (`tree_points_m`, C++ + Python contract); 4 drawn trees placed in Unreal
 - [ ] 12. Real human drawing + phone photo set

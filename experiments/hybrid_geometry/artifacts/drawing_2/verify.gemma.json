@@ -1,0 +1,5 @@
+{
+  "prompt": "Overhead outdoor sketch with a labelled 0..1000 grid (x right, y down). Numbered pink outlines are candidate masks from a segmentation model. For EVERY number decide the object type it covers: river, bridge, house, tree, forest, road, or reject (wrong / text / red route / partial duplicate). Then list objects visible in the drawing that NO candidate covers, with an approximate grid box. A house includes its roof. The road is the thick brown path, not the thin red line. Return JSON only: {\"candidates\": [{\"id\": 1, \"type\": \"house|...|reject\"}], \"missing\": [{\"type\": \"...\", \"bbox\": [xmin, ymin, xmax, ymax]}], \"dimension_text\": \"...\"}",
+  "content": "{\"candidates\": [{\"id\": 1, \"type\": \"house\"}, {\"id\": 2, \"type\": \"house\"}, {\"id\": 3, \"type\": \"tree\"}, {\"id\": 4, \"type\": \"tree\"}, {\"id\": 5, \"type\": \"tree\"}, {\"id\": 6, \"type\": \"tree\"}, {\"id\": 7, \"type\": \"tree\"}, {\"id\": 8, \"type\": \"river\"}, {\"id\": 9, \"type\": \"bridge\"}, {\"id\": 10, \"type\": \"road\"}], \"missing\": [{\"type\": \"forest\", \"bbox\": [40, 620, 320, 950]}], \"dimension_text\": \"60 m x 40 m\"}",
+  "wall_s": 25.67
+}

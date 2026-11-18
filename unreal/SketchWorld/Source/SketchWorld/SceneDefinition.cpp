@@ -24,6 +24,7 @@ FString FSketchEntityDefinition::Signature() const
 {
     FString S=Type+TEXT("|")+Material+TEXT("|")+CenterM.ToString()+TEXT("|")+SizeM.ToString()+FString::Printf(TEXT("|%.4f|%.3f"),YawDeg,WidthM);
     for (const auto& P:PathM) S+=P.ToString();
+    for (const auto& P:TreePointsM) S+=TEXT("t")+P.ToString();
     return S;
 }
 
@@ -84,6 +85,19 @@ bool FSketchSceneParser::Parse(const FString& Json, FSketchSceneDefinition& Out,
             E.CenterM.X-Hx < -0.001 || E.CenterM.Y-Hy < -0.001 ||
             E.CenterM.X+Hx > World.X+0.001 || E.CenterM.Y+Hy > World.Y+0.001)
         { Error=TEXT("Entity dimensions invalid or footprint outside declared world"); return false; }
+        const TArray<TSharedPtr<FJsonValue>>* Trees=nullptr;
+        if (Obj->TryGetArrayField(TEXT("tree_points_m"),Trees))
+        {
+            if (E.Type!=TEXT("forest") || Trees->Num()>200) { Error=TEXT("tree_points_m only on forest: up to 200 [x, y] points inside the world"); return false; }
+            for (const auto& PV:*Trees)
+            {
+                const TArray<TSharedPtr<FJsonValue>>* Pt=nullptr; double X,Y;
+                if (!PV->TryGetArray(Pt) || Pt->Num()!=2 || !(*Pt)[0]->TryGetNumber(X) || !(*Pt)[1]->TryGetNumber(Y) ||
+                    !FMath::IsFinite(X) || !FMath::IsFinite(Y) || X<0 || Y<0 || X>World.X || Y>World.Y)
+                { Error=TEXT("tree_points_m only on forest: up to 200 [x, y] points inside the world"); return false; }
+                E.TreePointsM.Add(FVector2D(X,Y));
+            }
+        }
         if (E.Type==TEXT("road"))
         {
             const TArray<TSharedPtr<FJsonValue>>* Path=nullptr;

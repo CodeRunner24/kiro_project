@@ -146,12 +146,23 @@ details{margin:8px 0}pre{background:#f6f8f9;border:1px solid #dfe6e9;padding:10p
 <li>Birim testi gerçek bir hata yakaladı: kırmızı rota köprüyü 1,2 m uzun ölçtürüyordu; düzeltildi. Çizim 2 ise eğik köprünün renginin sabit renk aralığının dışında kaldığını gösterdi; aralık genişletildi, iki çizim yeniden doğrulandı.</li>
 <li>Kiro: 6 steering dosyası, 3 hook, 7 spec (requirements/design/tasks), MCP sunucusu <code>sketch-world</code> (9 araç).</li></ul>
 
+<h2>8b. Gemma daha doğru nasıl olur? Ölçtük, hibrit yöntemi kurduk</h2>
+<p>Çizim 2'de gerçek kutularla karşılaştırma (IoU, 1 = tam örtüşme; her yöntem bir kez çalıştı):</p>
+<table><tr><th>Yöntem</th><th>Ortalama IoU</th><th>Köprü</th><th>Yol</th><th>Evler</th><th>Orman</th><th>Nehir</th></tr>
+<tr><td>Gemma, eski prompt</td><td>0,53</td><td>0,35</td><td>0,00</td><td>0,81 / 0,48</td><td>0,57</td><td>0,93</td></tr>
+<tr><td>Gemma + koordinat ızgarası + yapılandırılmış çıktı</td><td>0,67</td><td>0,62</td><td>0,68</td><td>0,63 / 0,52</td><td>0,73</td><td>0,86</td></tr>
+<tr><td>Yalnız CV (renk)</td><td>0,83</td><td>0,91</td><td>0,88</td><td>0,74 / 0,74</td><td>0,95</td><td>0,77</td></tr>
+<tr><td><b>Hibrit: SAM 3.1 taslak → Gemma denetler → eksikte SAM kutu sorgusu</b></td><td><b>0,95</b></td><td>0,88</td><td>0,99</td><td>0,97 / 0,98</td><td>0,92</td><td>0,98</td></tr></table>
+<p>Gemma koordinat yazmıyor; numaralı maskeleri onaylıyor/reddediyor ve eksik nesneyi gösteriyor (bu çizimde orman alanını eksik buldu, SAM kutu sorgusuyla 0,945 skorla tamamladı). Ağaçlar artık çizildikleri yerde: 4 ağaç maskesinin merkezleri Unreal'a gitti. Hibrit sahne gerçek Unreal'da yüklendi; PPO ve referans kontrolcü kırmızı rotada köprüden geçti (birer koşu).</p>
+<div class="grid">{fig(ROOT/"experiments/hybrid_geometry/artifacts/hybrid_overlay.png","Hibrit maskeler (+ = çizilen ağacın Unreal'daki yeri)",560)}{fig(ROOT/"experiments/hybrid_geometry/artifacts/unreal/baseline_unreal.png","Hibrit sahne → Unreal: 4 ağaç çizildiği yerde",560)}</div>
+<p class="note">Not: SAM 3.1 checkpoint'i görsel modele yüklenirken 4 katman ağırlığı eksik raporlanıyor (<code>convs.3</code>); sonuçlar buna rağmen yukarıdaki gibi. Tek kodla çizilmiş görselde ölçüldü; gerçek el çizimlerinde ayrıca ölçülecek.</p>
+
 <h2>9. Hâlâ kötü olanlar ve nasıl düzelteceğiz</h2>
 <table><tr><th>#</th><th>Sorun</th><th>Neden önemli</th><th>Düzeltme</th></tr>
 <tr><td>1</td><td>Unreal görüntüsü düz renkli kutu ve küre; kamera tepeden</td><td>Videoda ilk izlenim; jüri "oyun dünyası" görmeli</td><td>Ücretsiz/kullanım hakkı açık ağaç, ev, köprü modelleri ve materyaller; perspektif + üçüncü şahıs kamera; <code>capture_view</code> MCP aracı</td></tr>
 <tr><td>2</td><td>Dalgalı nehir düz kutu (en fazla 1,43 m sapma)</td><td>Kıvrımlı nehirde köprü/kıyı yanlış yere düşer</td><td>Şema v3: nehir orta çizgisi + satır satır genişlik; Unreal'da parçalı su ve kıyı kesimi</td></tr>
-<tr><td>3</td><td>Ağaçlar çizildikleri yerde değil, rastgele (tohumlu)</td><td>"Çizdiğim gibi" hissi zayıflar</td><td>SAM'in tek tek bulduğu ağaç maskelerinden <code>tree_points_m</code></td></tr>
-<tr><td>4</td><td>Renk tabanlı CV kırılgan (çizim 2'de köprü rengi aralık dışındaydı)</td><td>Farklı kalem/kâğıt/ışıkta nesne kaybolur</td><td>Ev, ağaç, nehir için SAM maskesi; köprü/yol için CV; renk aralığını Gemma'nın verdiği renk + k-means ile çizime göre ayarlamak; kullanıcı düzeltme ekranı</td></tr>
+<tr><td>3 ✓</td><td>Ağaçlar çizildikleri yerde değildi — <b>hibritle düzeldi</b></td><td>"Çizdiğim gibi" hissi zayıflar</td><td>SAM'in tek tek bulduğu ağaç maskelerinden <code>tree_points_m</code></td></tr>
+<tr><td>4 ◐</td><td>Renk tabanlı CV kırılgan — hibrit eklendi, köprü/yol adayı hâlâ CV (çizim 2'de köprü rengi aralık dışındaydı)</td><td>Farklı kalem/kâğıt/ışıkta nesne kaybolur</td><td>Ev, ağaç, nehir için SAM maskesi; köprü/yol için CV; renk aralığını Gemma'nın verdiği renk + k-means ile çizime göre ayarlamak; kullanıcı düzeltme ekranı</td></tr>
 <tr><td>5</td><td>Gerçek el çizimi ve telefon fotoğrafı yok; çizim 1'de köşeler elle işaretlendi</td><td>Ürünün asıl vaadi kâğıttan dünya</td><td>Senin çizeceğin 5–10 kâğıt + telefon fotoğrafı; otomatik çerçeve bulmayı bu sette düzeltmek</td></tr>
 <tr><td>6</td><td>RL rotaları kolay; saklı engellerde 20/50, referans kontrolcü 50/50; zıplama yok</td><td>RL'nin değerini göstermemiz lazım</td><td>Rastgele üretilen çizim dünyalarında eğitim (müfredat), zıplama aksiyonu ve boşluklu köprüler; yeni saklı test seti; RL'yi "dünyayı gerçek fizikte deneyen test oyuncusu" olarak öne çıkarmak</td></tr>
 <tr><td>7</td><td>İkinci çizimden revizyon zinciri bağlı değil</td><td>"Çizerek geliştir" döngüsünün kalbi</td><td>İki çizimde nesne eşleştirme (tür + konum + şekil) → <code>apply_scene_patch</code>; nehir genişlerse RL düşer, Kiro düzeltir</td></tr>

@@ -10,6 +10,7 @@ struct FSketchEntityDefinition
     double YawDeg = 0;            // house, bridge: rotation about Z (degrees, X toward Y)
     TArray<FVector2D> PathM;      // road: ordered centerline in meters
     double WidthM = 0;            // road width in meters
+    TArray<FVector2D> TreePointsM;// forest: drawn tree positions (optional)
     FString Signature() const;    // geometry/material identity for revision diffs
 };
 
