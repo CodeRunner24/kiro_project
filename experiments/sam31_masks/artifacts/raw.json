@@ -1,0 +1,76 @@
+{
+  "info": {
+    "model": "SAM 3.1 image detector weights",
+    "checkpoint": "sam3.1_multiplex.pt",
+    "repo": "facebook/sam3.1",
+    "checkpoint_sha256": "0567debeec80ba4ac6369540c6c248025283cb3ff2b92827509e57e2b3541cb6",
+    "torch": "2.10.0+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "dtype": "bfloat16 autocast",
+    "confidence_threshold": 0.5,
+    "prompts": [
+      "house",
+      "bridge",
+      "forest",
+      "river",
+      "road"
+    ],
+    "input": "experiments\\combined_scene_route\\artifacts\\input.png",
+    "input_sha256": "87e5b6e3fb9f9c72f2efcb45c72fef14c767c221eb821087dd0771d63e6bad4f",
+    "image_size_px": [
+      1536,
+      1024
+    ]
+  },
+  "results": {
+    "house": {
+      "count": 1,
+      "scores": [
+        0.9141
+      ],
+      "boxes_xyxy_px": [
+        [
+          1203.4,
+          206.5,
+          1416.1,
+          388.7
+        ]
+      ],
+      "mask_area_px": [
+        26590
+      ],
+      "mask_files": [
+        "house_0.mask.png"
+      ]
+    },
+    "bridge": {
+      "count": 0,
+      "scores": [],
+      "boxes_xyxy_px": [],
+      "mask_area_px": [],
+      "mask_files": []
+    },
+    "forest": {
+      "count": 0,
+      "scores": [],
+      "boxes_xyxy_px": [],
+      "mask_area_px": [],
+      "mask_files": []
+    },
+    "river": {
+      "count": 0,
+      "scores": [],
+      "boxes_xyxy_px": [],
+      "mask_area_px": [],
+      "mask_files": []
+    },
+    "road": {
+      "count": 0,
+      "scores": [],
+      "boxes_xyxy_px": [],
+      "mask_area_px": [],
+      "mask_files": []
+    }
+  }
+}

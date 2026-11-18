@@ -8,8 +8,9 @@
   - Undeclared imports had to be added: `einops`, `triton-windows` (<3.7, Windows build of Triton), `pycocotools`, `psutil`
   - Verified: CUDA 12.8 available, RTX 5070 Ti capability (12, 0), GPU matmul OK, `build_sam3_image_model` / `Sam3Processor` import
   - _Requirements: 1.1, 1.2_
-- [ ] 3. Download the gated checkpoint (needs user: HF access approval + `hf auth login`)
-  - `HF_HOME=D:\sketchworld_models\hf-home`; record SHA-256 and size
+- [x] 3. Download the gated checkpoint
+  - `sam3.1_multiplex.pt`, 3,502,755,717 bytes, SHA-256 `0567debe…41cb6`, 62.7 s; record in `D:\sketchworld_models\sam31_checkpoint.json`
+  - First probe (bf16, threshold 0.5, combined input): load 21.3 s, set_image 8.7 s, peak 4.5 GB; single-word prompts: only `house` found (0.914). Diagnostic with fresh state per prompt: `trees` 4, `water` 1, `blue river` 1, `dirt path` 1 instance ≥ 0.5; every `bridge` wording < 0.13. Prompt wording matters; bridge is not detected by text yet. fp32 diagnostic pass stopped without output (not investigated yet).
   - _Requirements: 1.1, 1.2, 1.3_
 - [ ] 4. Write `experiments/sam31_masks/probe.py` and run it on the combined input
   - Raw masks, scores, boxes, timings, VRAM peak; release VRAM at end
