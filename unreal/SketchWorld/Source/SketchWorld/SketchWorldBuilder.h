@@ -29,4 +29,6 @@ private:
     int32 SceneRevision=0;
     FString LastDocument;
     FVector SpawnLocation = FVector(1000,3750,100);
+    bool bPerspectiveView = false;   // -SketchCaptureView=perspective: angled 3D view instead of top-down ortho
+    void ConfigureCamera(const FVector2D& WorldSizeM);
 };

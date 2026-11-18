@@ -140,6 +140,8 @@ details{margin:8px 0}pre{background:#f6f8f9;border:1px solid #dfe6e9;padding:10p
 <p>Aynı JSON gerçek Unreal C++ actor'larına dönüştü: iki kıyı, çarpışmasız su, ahşap köprü (eğik), çatılı evler, ağaçları tohumla dikilmiş orman ve yol. Görüntüler motorun kendi ekran görüntüsü.</p>
 <div class="grid">{fig(ROOT/'experiments/drawing_to_world/artifacts/unreal/baseline_unreal.png','Çizim 1 → Unreal',560)}{fig(A/'unreal/baseline_unreal.png','Çizim 2 → Unreal (köprü 10° eğik)',560)}</div>
 
+<p>Yeni: perspektif kamera, gökyüzü ışığı, koyu yeşil yapraklar ve köprü korkulukları (korkuluklar yalnız görsel; yürüme fiziği aynı).</p>
+{fig(ROOT/"experiments/hybrid_geometry/artifacts/unreal_perspective/baseline_unreal.png","Hibrit sahne → Unreal, perspektif görünüm (motorun kendi görüntüsü)",1000)}
 <h2>6. RL test karakteri çizilen kırmızı rotayı yürüdü</h2>
 <p>Rota çizimdeki kırmızı çizgiden çıkarıldı ve hiç düzeltilmedi. Testler Kiro MCP aracı <code>run_playtest</code> ile gerçek Unreal CharacterMovement üzerinde koştu. Köprü başarısı yalnız kara → köprü → karşı kara sırası görülürse sayılıyor.</p>
 <table><tr><th>Çizim</th><th>Kontrolcü</th><th>Sonuç</th><th>Oyun s</th><th>Zemin sırası</th><th>Köprüden geçti</th><th>Ort. sapma m</th></tr>{results_rows(res1,'Çizim 1')}{results_rows(res2,'Çizim 2')}</table>

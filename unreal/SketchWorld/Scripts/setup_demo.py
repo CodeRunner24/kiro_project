@@ -1,4 +1,4 @@
-"""Run with UnrealEditor-Cmd -run=pythonscript -script=<this file>."""
+﻿"""Run with UnrealEditor-Cmd -run=pythonscript -script=<this file>."""
 import unreal
 
 ROOT = '/Game/SketchWorld'
@@ -6,7 +6,7 @@ colors = {
     'Grass': (0.16, 0.38, 0.12), 'Water': (0.025, 0.28, 0.52),
     'Brick': (0.52, 0.23, 0.12), 'Wood': (0.40, 0.23, 0.08),
     'Mud': (0.16, 0.09, 0.04), 'Stone': (0.35, 0.38, 0.40),
-    'Roof': (0.32, 0.055, 0.025),
+    'Roof': (0.32, 0.055, 0.025), 'Leaves': (0.035, 0.17, 0.03),
 }
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 for name, color in colors.items():
@@ -33,8 +33,11 @@ builder.set_actor_label('JSON World Builder — select Details buttons or press 
 subsystem.spawn_actor_from_class(unreal.PlayerStart, unreal.Vector(1000, 3750, 100))
 sun = subsystem.spawn_actor_from_class(unreal.DirectionalLight, unreal.Vector(5000, 3750, 5000), unreal.Rotator(-50, -30, 0))
 sun.light_component.set_editor_property('intensity', 5.0)
+sun.light_component.set_editor_property('atmosphere_sun_light', True)  # drives the SkyAtmosphere colour
 sky = subsystem.spawn_actor_from_class(unreal.SkyLight, unreal.Vector(5000, 3750, 1000))
 sky.light_component.set_editor_property('intensity', 1.0)
+sky.light_component.set_editor_property('real_time_capture', True)
+subsystem.spawn_actor_from_class(unreal.ExponentialHeightFog, unreal.Vector(5000, 3750, 0))
 subsystem.spawn_actor_from_class(unreal.SkyAtmosphere, unreal.Vector())
 camera = subsystem.spawn_actor_from_class(unreal.CameraActor, unreal.Vector(5000, 3750, 10000), unreal.Rotator(-90, -90, 0))
 camera.set_actor_label('Overview Camera')

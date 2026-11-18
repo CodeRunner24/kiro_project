@@ -13,7 +13,7 @@ class SKETCHWORLD_API ASketchEntity : public AActor
 public:
     ASketchEntity();
     void Configure(const FSketchEntityDefinition& Definition, const FSketchSceneDefinition& Scene,
-        UMaterialInterface* Material, UMaterialInterface* RoofMaterial, UMaterialInterface* TrunkMaterial=nullptr);
+        UMaterialInterface* Material, UMaterialInterface* RoofMaterial, UMaterialInterface* TrunkMaterial=nullptr, UMaterialInterface* LeavesMaterial=nullptr);
     FString SourceId;
     FString Signature;
     UStaticMeshComponent* GetBody() const { return Body; }

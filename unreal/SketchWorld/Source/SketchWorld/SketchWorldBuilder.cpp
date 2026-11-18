@@ -30,6 +30,7 @@ ASketchWorldBuilder::ASketchWorldBuilder()
 
 void ASketchWorldBuilder::BeginPlay()
 {
+    FString View; bPerspectiveView=FParse::Value(FCommandLine::Get(),TEXT("SketchCaptureView="),View) && View==TEXT("perspective");
     Super::BeginPlay(); ApplyBaseline();
     FString CaptureDir;
     if (FParse::Value(FCommandLine::Get(),TEXT("SketchCaptureDir="),CaptureDir))
@@ -104,6 +105,7 @@ FSketchApplyResult ASketchWorldBuilder::ApplyJson(const FString& Json)
         if (!M) { R.Error=TEXT("Catalog asset missing; run setup_demo.py"); return R; }
         Loaded.Add(E.Material,M);
     }
+    auto* LeavesMaterial=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/SketchWorld/Materials/M_Leaves.M_Leaves"));  // optional (Setup)
     auto* TrunkMaterial=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/SketchWorld/Materials/M_Wood.M_Wood"));
     auto* RoofMaterial=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/SketchWorld/Materials/M_Roof.M_Roof"));
     if (!RoofMaterial) { R.Error=TEXT("Roof catalog asset missing"); return R; }
@@ -135,18 +137,13 @@ FSketchApplyResult ASketchWorldBuilder::ApplyJson(const FString& Json)
         if (auto** New=NewActors.Find(E.Id)) { A=*New; Entities.Add(E.Id,A); ++R.Created; }
         else if (A->Signature==Signatures[E.Id]) { ++R.Unchanged; continue; }
         else ++R.Updated;
-        A->Configure(E,S,Loaded[E.Material],RoofMaterial,TrunkMaterial); A->Signature=Signatures[E.Id];
+        A->Configure(E,S,Loaded[E.Material],RoofMaterial,TrunkMaterial,LeavesMaterial); A->Signature=Signatures[E.Id];
     }
     for (auto It=Entities.CreateIterator();It;++It)
         if (!Wanted.Contains(It.Key())) { if (IsValid(It.Value())) It.Value()->Destroy(); It.RemoveCurrent(); ++R.Removed; }
     const double X=S.WorldSizeM.X*100,Y=S.WorldSizeM.Y*100;
     SpawnLocation=FVector((River->CenterM.X-River->SizeM.X/2)*50.0,Y/2,100);
-    for (TActorIterator<ACameraActor> It(GetWorld());It;++It)
-    {
-        It->SetActorLocation(FVector(X/2,Y/2,FMath::Max(X,Y)));
-        It->GetCameraComponent()->SetAspectRatio(4.0f/3.0f);
-        It->GetCameraComponent()->SetOrthoWidth(FMath::Max(X,Y*4.0/3.0)*1.1);
-    }
+    ConfigureCamera(S.WorldSizeM);
     const FVector Centers[]={FVector(-50,Y/2,250),FVector(X+50,Y/2,250),FVector(X/2,-50,250),FVector(X/2,Y+50,250)};
     for (int32 I=0;I<4;++I)
     {
@@ -160,4 +157,27 @@ FSketchApplyResult ASketchWorldBuilder::ApplyJson(const FString& Json)
     UE_LOG(LogTemp,Display,TEXT("SketchWorld %s"),*Summary);
     if (GEngine) GEngine->AddOnScreenDebugMessage(-1,12,FColor::Green,Summary);
     return R;
+}
+
+void ASketchWorldBuilder::ConfigureCamera(const FVector2D& WorldSizeM)
+{
+    const double X=WorldSizeM.X*100, Y=WorldSizeM.Y*100;
+    for (TActorIterator<ACameraActor> It(GetWorld());It;++It)
+    {
+        UCameraComponent* Cam=It->GetCameraComponent();
+        Cam->SetAspectRatio(4.0f/3.0f);
+        if (bPerspectiveView)
+        {
+            // Angled view from the south side, looking at the map center: reads as a 3D level, not a map.
+            const FVector Target(X*0.5,Y*0.45,0), Eye(X*0.5,Y*1.55,FMath::Max(X,Y)*0.62);
+            Cam->SetProjectionMode(ECameraProjectionMode::Perspective); Cam->SetFieldOfView(72.f);
+            It->SetActorLocation(Eye); It->SetActorRotation((Target-Eye).Rotation());
+        }
+        else
+        {
+            Cam->SetProjectionMode(ECameraProjectionMode::Orthographic);
+            It->SetActorLocation(FVector(X/2,Y/2,FMath::Max(X,Y))); It->SetActorRotation(FRotator(-90,-90,0));
+            Cam->SetOrthoWidth(FMath::Max(X,Y*4.0/3.0)*1.1);
+        }
+    }
 }

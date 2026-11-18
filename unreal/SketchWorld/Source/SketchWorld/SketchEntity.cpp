@@ -38,7 +38,7 @@ UStaticMeshComponent* ASketchEntity::AddPart(const TCHAR* Mesh,FVector Center,FV
     Extra.Add(C); return C;
 }
 
-void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchSceneDefinition& S,UMaterialInterface* Material,UMaterialInterface* RoofMaterial,UMaterialInterface* TrunkMaterial)
+void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchSceneDefinition& S,UMaterialInterface* Material,UMaterialInterface* RoofMaterial,UMaterialInterface* TrunkMaterial,UMaterialInterface* LeavesMaterial)
 {
     SourceId=E.Id; Tags.AddUnique(FName(*FString::Printf(TEXT("sourceId:%s"),*E.Id)));
 #if WITH_EDITOR
@@ -68,6 +68,13 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
     {
         SetActorLocation(FVector(E.CenterM.X,E.CenterM.Y,0)*100.0); SetActorRotation(FRotator(0,E.YawDeg,0));
         Box(Body,FVector(0,0,E.CenterM.Z-E.SizeM.Z/2),E.SizeM,true,Material);
+        // Visual railings only (no collision): the RL sensors and walking physics see the same deck as before.
+        for (const double Side:{-1.0,1.0})
+        {
+            AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector(0,Side*(E.SizeM.Y/2-0.08),0.55),FVector(E.SizeM.X,0.12,0.1),FRotator::ZeroRotator,false,TrunkMaterial?TrunkMaterial:Material);
+            for (double P=-E.SizeM.X/2+0.3;P<=E.SizeM.X/2-0.29;P+=1.5)
+                AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector(P,Side*(E.SizeM.Y/2-0.08),0.28),FVector(0.12,0.12,0.56),FRotator::ZeroRotator,false,TrunkMaterial?TrunkMaterial:Material);
+        }
     }
     else if (E.Type==TEXT("forest"))
     {
@@ -82,7 +89,7 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
             const FVector P=Drawn?FVector(E.TreePointsM[I].X,E.TreePointsM[I].Y,0):FVector(E.CenterM.X+U*(E.SizeM.X/2-0.8),E.CenterM.Y+V*(E.SizeM.Y/2-0.8),0);
             const double H=R.FRandRange(3.0,5.5), Crown=R.FRandRange(2.0,3.4);
             AddPart(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"),P+FVector(0,0,H/2),FVector(0.35,0.35,H),FRotator::ZeroRotator,true,TrunkMaterial?TrunkMaterial:Material);
-            AddPart(TEXT("/Engine/BasicShapes/Sphere.Sphere"),P+FVector(0,0,H+Crown*0.3),FVector(Crown,Crown,Crown*0.9),FRotator::ZeroRotator,false,Material);
+            AddPart(TEXT("/Engine/BasicShapes/Sphere.Sphere"),P+FVector(0,0,H+Crown*0.3),FVector(Crown,Crown,Crown*0.9),FRotator::ZeroRotator,false,LeavesMaterial?LeavesMaterial:Material);
             ++I;
         }
     }
