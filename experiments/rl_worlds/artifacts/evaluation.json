@@ -1,0 +1,960 @@
+{
+  "meta": {
+    "heldout_sha256": "2705b5d8d58225f932b80bcbd3e68fb63f2aefc78c6ec764174c5c4246463585",
+    "old_policy_sha256": "16ff9d95b07fd58327645e2c789d9257b87e468e994a968da0dd641edc2faa86",
+    "train_steps": 131072,
+    "train_wall_s": 312.8,
+    "new_policy_sha256": "4d00e206d820edf902ccb4512ad4c4f4a6f8525a00f9c93c3aab99feed1fba88",
+    "old_policy_unchanged": true,
+    "eval_wall_s": 15.5
+  },
+  "summary": {
+    "old_sensor_ppo|solvable|random": {
+      "success": 25,
+      "fall": 0,
+      "timeout": 0,
+      "n": 25
+    },
+    "worlds_ppo|solvable|random": {
+      "success": 25,
+      "fall": 0,
+      "timeout": 0,
+      "n": 25
+    },
+    "reactive|solvable|random": {
+      "success": 25,
+      "fall": 0,
+      "timeout": 0,
+      "n": 25
+    },
+    "old_sensor_ppo|too_short_bridge|random": {
+      "success": 2,
+      "fall": 3,
+      "timeout": 0,
+      "n": 5
+    },
+    "worlds_ppo|too_short_bridge|random": {
+      "success": 2,
+      "fall": 3,
+      "timeout": 0,
+      "n": 5
+    },
+    "reactive|too_short_bridge|random": {
+      "success": 2,
+      "fall": 3,
+      "timeout": 0,
+      "n": 5
+    },
+    "old_sensor_ppo|solvable|drawing": {
+      "success": 3,
+      "fall": 0,
+      "timeout": 0,
+      "n": 3
+    },
+    "worlds_ppo|solvable|drawing": {
+      "success": 3,
+      "fall": 0,
+      "timeout": 0,
+      "n": 3
+    },
+    "reactive|solvable|drawing": {
+      "success": 3,
+      "fall": 0,
+      "timeout": 0,
+      "n": 3
+    }
+  },
+  "rows": [
+    {
+      "world": 900000,
+      "solvable": true,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 7.47,
+      "mean_dev_m": 0.359
+    },
+    {
+      "world": 900000,
+      "solvable": true,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 7.47,
+      "mean_dev_m": 0.313
+    },
+    {
+      "world": 900000,
+      "solvable": true,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 7.47,
+      "mean_dev_m": 0.047
+    },
+    {
+      "world": 900001,
+      "solvable": true,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 14.53,
+      "mean_dev_m": 0.504
+    },
+    {
+      "world": 900001,
+      "solvable": true,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 14.4,
+      "mean_dev_m": 0.327
+    },
+    {
+      "world": 900001,
+      "solvable": true,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 14.4,
+      "mean_dev_m": 0.004
+    },
+    {
+      "world": 900002,
+      "solvable": true,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 6.67,
+      "mean_dev_m": 0.423
+    },
+    {
+      "world": 900002,
+      "solvable": true,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 6.8,
+      "mean_dev_m": 0.31
+    },
+    {
+      "world": 900002,
+      "solvable": true,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 6.67,
+      "mean_dev_m": 0.024
+    },
+    {
+      "world": 900003,
+      "solvable": true,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 10.27,
+      "mean_dev_m": 0.553
+    },
+    {
+      "world": 900003,
+      "solvable": true,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 10.27,
+      "mean_dev_m": 0.493
+    },
+    {
+      "world": 900003,
+      "solvable": true,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 10.13,
+      "mean_dev_m": 0.023
+    },
+    {
+      "world": 900004,
+      "solvable": true,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 8.0,
+      "mean_dev_m": 0.254
+    },
+    {
+      "world": 900004,
+      "solvable": true,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 8.67,
+      "mean_dev_m": 0.362
+    },
+    {
+      "world": 900004,
+      "solvable": true,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 8.0,
+      "mean_dev_m": 0.046
+    },
+    {
+      "world": 900005,
+      "solvable": false,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 14.8,
+      "mean_dev_m": 0.327
+    },
+    {
+      "world": 900005,
+      "solvable": false,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 14.8,
+      "mean_dev_m": 0.356
+    },
+    {
+      "world": 900005,
+      "solvable": false,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 14.67,
+      "mean_dev_m": 0.006
+    },
+    {
+      "world": 900006,
+      "solvable": true,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 10.53,
+      "mean_dev_m": 0.677
+    },
+    {
+      "world": 900006,
+      "solvable": true,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 10.4,
+      "mean_dev_m": 0.482
+    },
+    {
+      "world": 900006,
+      "solvable": true,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 10.27,
+      "mean_dev_m": 0.02
+    },
+    {
+      "world": 900007,
+      "solvable": true,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 9.87,
+      "mean_dev_m": 0.207
+    },
+    {
+      "world": 900007,
+      "solvable": true,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 9.87,
+      "mean_dev_m": 0.215
+    },
+    {
+      "world": 900007,
+      "solvable": true,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 9.87,
+      "mean_dev_m": 0.009
+    },
+    {
+      "world": 900008,
+      "solvable": true,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 8.67,
+      "mean_dev_m": 0.386
+    },
+    {
+      "world": 900008,
+      "solvable": true,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 9.07,
+      "mean_dev_m": 0.391
+    },
+    {
+      "world": 900008,
+      "solvable": true,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 8.67,
+      "mean_dev_m": 0.038
+    },
+    {
+      "world": 900009,
+      "solvable": true,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 8.93,
+      "mean_dev_m": 0.505
+    },
+    {
+      "world": 900009,
+      "solvable": true,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 8.93,
+      "mean_dev_m": 0.376
+    },
+    {
+      "world": 900009,
+      "solvable": true,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 8.8,
+      "mean_dev_m": 0.034
+    },
+    {
+      "world": 900010,
+      "solvable": true,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 7.6,
+      "mean_dev_m": 0.223
+    },
+    {
+      "world": 900010,
+      "solvable": true,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 7.6,
+      "mean_dev_m": 0.139
+    },
+    {
+      "world": 900010,
+      "solvable": true,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 7.6,
+      "mean_dev_m": 0.011
+    },
+    {
+      "world": 900011,
+      "solvable": false,
+      "controller": "old_sensor_ppo",
+      "result": "fall",
+      "crossed_deck": false,
+      "sim_s": 3.73,
+      "mean_dev_m": 0.741
+    },
+    {
+      "world": 900011,
+      "solvable": false,
+      "controller": "worlds_ppo",
+      "result": "fall",
+      "crossed_deck": false,
+      "sim_s": 3.73,
+      "mean_dev_m": 0.614
+    },
+    {
+      "world": 900011,
+      "solvable": false,
+      "controller": "reactive",
+      "result": "fall",
+      "crossed_deck": false,
+      "sim_s": 3.73,
+      "mean_dev_m": 0.029
+    },
+    {
+      "world": 900012,
+      "solvable": true,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 10.53,
+      "mean_dev_m": 0.564
+    },
+    {
+      "world": 900012,
+      "solvable": true,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 10.53,
+      "mean_dev_m": 0.472
+    },
+    {
+      "world": 900012,
+      "solvable": true,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 10.4,
+      "mean_dev_m": 0.027
+    },
+    {
+      "world": 900013,
+      "solvable": true,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 14.27,
+      "mean_dev_m": 0.513
+    },
+    {
+      "world": 900013,
+      "solvable": true,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 14.27,
+      "mean_dev_m": 0.45
+    },
+    {
+      "world": 900013,
+      "solvable": true,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 14.0,
+      "mean_dev_m": 0.009
+    },
+    {
+      "world": 900014,
+      "solvable": true,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 9.33,
+      "mean_dev_m": 0.21
+    },
+    {
+      "world": 900014,
+      "solvable": true,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 9.33,
+      "mean_dev_m": 0.25
+    },
+    {
+      "world": 900014,
+      "solvable": true,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 9.33,
+      "mean_dev_m": 0.018
+    },
+    {
+      "world": 900015,
+      "solvable": true,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 8.93,
+      "mean_dev_m": 0.41
+    },
+    {
+      "world": 900015,
+      "solvable": true,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 8.8,
+      "mean_dev_m": 0.267
+    },
+    {
+      "world": 900015,
+      "solvable": true,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 8.8,
+      "mean_dev_m": 0.01
+    },
+    {
+      "world": 900016,
+      "solvable": true,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 9.6,
+      "mean_dev_m": 0.636
+    },
+    {
+      "world": 900016,
+      "solvable": true,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 9.6,
+      "mean_dev_m": 0.472
+    },
+    {
+      "world": 900016,
+      "solvable": true,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 9.6,
+      "mean_dev_m": 0.019
+    },
+    {
+      "world": 900017,
+      "solvable": false,
+      "controller": "old_sensor_ppo",
+      "result": "fall",
+      "crossed_deck": true,
+      "sim_s": 9.2,
+      "mean_dev_m": 0.354
+    },
+    {
+      "world": 900017,
+      "solvable": false,
+      "controller": "worlds_ppo",
+      "result": "fall",
+      "crossed_deck": false,
+      "sim_s": 7.6,
+      "mean_dev_m": 0.213
+    },
+    {
+      "world": 900017,
+      "solvable": false,
+      "controller": "reactive",
+      "result": "fall",
+      "crossed_deck": false,
+      "sim_s": 7.73,
+      "mean_dev_m": 0.002
+    },
+    {
+      "world": 900018,
+      "solvable": true,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 8.4,
+      "mean_dev_m": 0.337
+    },
+    {
+      "world": 900018,
+      "solvable": true,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 8.4,
+      "mean_dev_m": 0.284
+    },
+    {
+      "world": 900018,
+      "solvable": true,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 8.27,
+      "mean_dev_m": 0.019
+    },
+    {
+      "world": 900019,
+      "solvable": true,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 8.27,
+      "mean_dev_m": 0.206
+    },
+    {
+      "world": 900019,
+      "solvable": true,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 8.27,
+      "mean_dev_m": 0.194
+    },
+    {
+      "world": 900019,
+      "solvable": true,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 8.27,
+      "mean_dev_m": 0.017
+    },
+    {
+      "world": 900020,
+      "solvable": true,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 10.93,
+      "mean_dev_m": 0.541
+    },
+    {
+      "world": 900020,
+      "solvable": true,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 10.93,
+      "mean_dev_m": 0.49
+    },
+    {
+      "world": 900020,
+      "solvable": true,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 10.67,
+      "mean_dev_m": 0.033
+    },
+    {
+      "world": 900021,
+      "solvable": true,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 16.67,
+      "mean_dev_m": 0.263
+    },
+    {
+      "world": 900021,
+      "solvable": true,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 16.67,
+      "mean_dev_m": 0.284
+    },
+    {
+      "world": 900021,
+      "solvable": true,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 16.67,
+      "mean_dev_m": 0.011
+    },
+    {
+      "world": 900022,
+      "solvable": true,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 11.47,
+      "mean_dev_m": 0.632
+    },
+    {
+      "world": 900022,
+      "solvable": true,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 11.47,
+      "mean_dev_m": 0.472
+    },
+    {
+      "world": 900022,
+      "solvable": true,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 11.2,
+      "mean_dev_m": 0.023
+    },
+    {
+      "world": 900023,
+      "solvable": false,
+      "controller": "old_sensor_ppo",
+      "result": "fall",
+      "crossed_deck": false,
+      "sim_s": 4.93,
+      "mean_dev_m": 0.54
+    },
+    {
+      "world": 900023,
+      "solvable": false,
+      "controller": "worlds_ppo",
+      "result": "fall",
+      "crossed_deck": false,
+      "sim_s": 4.93,
+      "mean_dev_m": 0.28
+    },
+    {
+      "world": 900023,
+      "solvable": false,
+      "controller": "reactive",
+      "result": "fall",
+      "crossed_deck": true,
+      "sim_s": 7.33,
+      "mean_dev_m": 0.011
+    },
+    {
+      "world": 900024,
+      "solvable": true,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 6.53,
+      "mean_dev_m": 0.167
+    },
+    {
+      "world": 900024,
+      "solvable": true,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 6.53,
+      "mean_dev_m": 0.19
+    },
+    {
+      "world": 900024,
+      "solvable": true,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 6.53,
+      "mean_dev_m": 0.025
+    },
+    {
+      "world": 900025,
+      "solvable": true,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 7.73,
+      "mean_dev_m": 0.179
+    },
+    {
+      "world": 900025,
+      "solvable": true,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 7.73,
+      "mean_dev_m": 0.102
+    },
+    {
+      "world": 900025,
+      "solvable": true,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 7.6,
+      "mean_dev_m": 0.015
+    },
+    {
+      "world": 900026,
+      "solvable": true,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 10.93,
+      "mean_dev_m": 0.483
+    },
+    {
+      "world": 900026,
+      "solvable": true,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 10.93,
+      "mean_dev_m": 0.385
+    },
+    {
+      "world": 900026,
+      "solvable": true,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 10.8,
+      "mean_dev_m": 0.009
+    },
+    {
+      "world": 900027,
+      "solvable": true,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 11.33,
+      "mean_dev_m": 0.647
+    },
+    {
+      "world": 900027,
+      "solvable": true,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 11.2,
+      "mean_dev_m": 0.531
+    },
+    {
+      "world": 900027,
+      "solvable": true,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 11.07,
+      "mean_dev_m": 0.012
+    },
+    {
+      "world": 900028,
+      "solvable": true,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 8.8,
+      "mean_dev_m": 0.281
+    },
+    {
+      "world": 900028,
+      "solvable": true,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 9.6,
+      "mean_dev_m": 0.361
+    },
+    {
+      "world": 900028,
+      "solvable": true,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 8.8,
+      "mean_dev_m": 0.019
+    },
+    {
+      "world": 900029,
+      "solvable": false,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 9.87,
+      "mean_dev_m": 0.668
+    },
+    {
+      "world": 900029,
+      "solvable": false,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 9.73,
+      "mean_dev_m": 0.575
+    },
+    {
+      "world": 900029,
+      "solvable": false,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 9.6,
+      "mean_dev_m": 0.012
+    },
+    {
+      "world": "drawing_world_2",
+      "solvable": true,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 11.47,
+      "mean_dev_m": 0.408
+    },
+    {
+      "world": "drawing_world_2",
+      "solvable": true,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 11.6,
+      "mean_dev_m": 0.387
+    },
+    {
+      "world": "drawing_world_2",
+      "solvable": true,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 10.93,
+      "mean_dev_m": 0.042
+    },
+    {
+      "world": "drawing_report_2",
+      "solvable": true,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 10.0,
+      "mean_dev_m": 0.461
+    },
+    {
+      "world": "drawing_report_2",
+      "solvable": true,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 10.13,
+      "mean_dev_m": 0.373
+    },
+    {
+      "world": "drawing_report_2",
+      "solvable": true,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 10.0,
+      "mean_dev_m": 0.02
+    },
+    {
+      "world": "drawing_hybrid_2",
+      "solvable": true,
+      "controller": "old_sensor_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 10.0,
+      "mean_dev_m": 0.448
+    },
+    {
+      "world": "drawing_hybrid_2",
+      "solvable": true,
+      "controller": "worlds_ppo",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 10.0,
+      "mean_dev_m": 0.363
+    },
+    {
+      "world": "drawing_hybrid_2",
+      "solvable": true,
+      "controller": "reactive",
+      "result": "success",
+      "crossed_deck": true,
+      "sim_s": 10.0,
+      "mean_dev_m": 0.02
+    }
+  ]
+}

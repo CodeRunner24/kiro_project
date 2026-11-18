@@ -306,3 +306,5 @@ Kullanım: [Rota Atölyesi](../apps/route_lab/README.md). Görsel doğrulama: [H
 Devam noktası: `experiments/combined_scene_route/README.md`; mevcut ham yanıtı yeniden model çalıştırmadan incelemek için `python -u experiments/combined_scene_route/probe.py --analyze-only`.
 
 - [x] Gemma doğruluğu ölçüldü (çizim 2, tek koşu): eski prompt IoU 0,53 → ızgara+yapılandırılmış 0,67; CV 0,83; **hibrit SAM 3.1 → Gemma denetimi → SAM kutu sorgusu 0,95**. Çizilen ağaçlar artık çizildiği yerde. [Rapor](../experiments/report_drawing_2/RAPOR.html)
+
+- [x] RL rastgele çizim dünyaları (experiments/rl_worlds): 131.072 adım/312,8 s; kilitli 33 dünyada üç kontrolcü de aynı (25/25 çözülebilir, 3/3 çizim, kısa köprüde 2 başarı/3 düşme) — tavan etkisi. Sıradaki: zıplama aksiyonu ve boşluk dünyaları, yeni kilitli test seti.
