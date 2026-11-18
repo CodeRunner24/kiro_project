@@ -204,6 +204,9 @@ bool USketchRLComponent::Exchange()
         if (!FMath::IsFinite(X) || !FMath::IsFinite(Y)) { Fail(TEXT("Nonfinite action")); return false; }
         Action=FVector2D(FMath::Clamp(X,-1.0,1.0),FMath::Clamp(Y,-1.0,1.0));
         if (Action.Size()>1) Action.Normalize();
+        // Optional jump (older policies never send it). Same CharacterMovement jump as the player (JumpZ 420 cm/s).
+        double Jump=0;
+        if (Cmd->TryGetNumberField(TEXT("jump"),Jump) && FMath::IsFinite(Jump) && Jump>0.5) C->Jump(); else C->StopJumping();
         Remaining=4;
     }
     else { Fail(TEXT("Unknown trainer command")); return false; }
