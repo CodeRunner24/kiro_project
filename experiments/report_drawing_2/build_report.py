@@ -106,6 +106,7 @@ details{margin:8px 0}pre{background:#f6f8f9;border:1px solid #dfe6e9;padding:10p
 .note{background:#fff8e1;border-left:4px solid #e0a800;padding:8px 12px}"""
     page = f"""<!doctype html><html lang="tr"><meta charset="utf-8"><title>Sketch World — çizimden oynanabilir dünya</title><style>{css}</style>
 <h1>Sketch World: çizimden oynanabilir Unreal dünyası</h1><p>18 Kasım 2026 · Her şey bu rapor için gerçekten çalıştırıldı. İki örnek çizim, yerel modeller, gerçek Unreal fiziği.</p>
+{fig(A/"frankenstein.png","Her organ projenin gerçek bir parçası: beyin görsel modeller, gözler CV, kalp Unreal, gövde RL, kollar Kiro MCP, cıvatalar Kiro steering/hook/spec, bacaklar sahne sözleşmesi.",1100)}
 <div class="flow"><span>Çizim</span><b>→</b><span>Gemma 4 12B<br><small>anlam + ölçü notu</small></span><b>+</b><span>CV<br><small>kesin geometri</small></span><b>+</b><span>SAM 3.1<br><small>karşılaştırma</small></span><b>→</b><span>Doğrulanmış sahne JSON</span><b>→</b><span>Kiro MCP dünyası</span><b>→</b><span>Unreal (C++)</span><b>→</b><span>RL test karakteri</span><b>→</b><span>Kiro düzeltir</span></div>
 
 <h2>1. Girdi çizimleri</h2>
@@ -145,11 +146,19 @@ details{margin:8px 0}pre{background:#f6f8f9;border:1px solid #dfe6e9;padding:10p
 <li>Birim testi gerçek bir hata yakaladı: kırmızı rota köprüyü 1,2 m uzun ölçtürüyordu; düzeltildi. Çizim 2 ise eğik köprünün renginin sabit renk aralığının dışında kaldığını gösterdi; aralık genişletildi, iki çizim yeniden doğrulandı.</li>
 <li>Kiro: 6 steering dosyası, 3 hook, 7 spec (requirements/design/tasks), MCP sunucusu <code>sketch-world</code> (9 araç).</li></ul>
 
-<h2>9. Sıradaki</h2>
-<ul><li>Perspektif / üçüncü şahıs kamera ve <code>capture_view</code> aracı (Kiro her değişiklikte 3D görüntü göstersin).</li>
-<li>Kıvrımlı nehir ve orman çokgeni; çizimdeki ağaç konumları.</li><li>İkinci çizimden revizyon: kâğıtta nehri genişlet → RL düşer → Kiro düzeltir.</li>
-<li>RL: zıplama aksiyonu, çizimden üretilen dünyalarda eğitim, daha zor rotalar.</li><li>SAM 3.1 köprü/yol için kutu sorgusu; gerçek el çizimi ve telefon fotoğrafı seti.</li></ul>
-</html>"""
+<h2>9. Hâlâ kötü olanlar ve nasıl düzelteceğiz</h2>
+<table><tr><th>#</th><th>Sorun</th><th>Neden önemli</th><th>Düzeltme</th></tr>
+<tr><td>1</td><td>Unreal görüntüsü düz renkli kutu ve küre; kamera tepeden</td><td>Videoda ilk izlenim; jüri "oyun dünyası" görmeli</td><td>Ücretsiz/kullanım hakkı açık ağaç, ev, köprü modelleri ve materyaller; perspektif + üçüncü şahıs kamera; <code>capture_view</code> MCP aracı</td></tr>
+<tr><td>2</td><td>Dalgalı nehir düz kutu (en fazla 1,43 m sapma)</td><td>Kıvrımlı nehirde köprü/kıyı yanlış yere düşer</td><td>Şema v3: nehir orta çizgisi + satır satır genişlik; Unreal'da parçalı su ve kıyı kesimi</td></tr>
+<tr><td>3</td><td>Ağaçlar çizildikleri yerde değil, rastgele (tohumlu)</td><td>"Çizdiğim gibi" hissi zayıflar</td><td>SAM'in tek tek bulduğu ağaç maskelerinden <code>tree_points_m</code></td></tr>
+<tr><td>4</td><td>Renk tabanlı CV kırılgan (çizim 2'de köprü rengi aralık dışındaydı)</td><td>Farklı kalem/kâğıt/ışıkta nesne kaybolur</td><td>Ev, ağaç, nehir için SAM maskesi; köprü/yol için CV; renk aralığını Gemma'nın verdiği renk + k-means ile çizime göre ayarlamak; kullanıcı düzeltme ekranı</td></tr>
+<tr><td>5</td><td>Gerçek el çizimi ve telefon fotoğrafı yok; çizim 1'de köşeler elle işaretlendi</td><td>Ürünün asıl vaadi kâğıttan dünya</td><td>Senin çizeceğin 5–10 kâğıt + telefon fotoğrafı; otomatik çerçeve bulmayı bu sette düzeltmek</td></tr>
+<tr><td>6</td><td>RL rotaları kolay; saklı engellerde 20/50, referans kontrolcü 50/50; zıplama yok</td><td>RL'nin değerini göstermemiz lazım</td><td>Rastgele üretilen çizim dünyalarında eğitim (müfredat), zıplama aksiyonu ve boşluklu köprüler; yeni saklı test seti; RL'yi "dünyayı gerçek fizikte deneyen test oyuncusu" olarak öne çıkarmak</td></tr>
+<tr><td>7</td><td>İkinci çizimden revizyon zinciri bağlı değil</td><td>"Çizerek geliştir" döngüsünün kalbi</td><td>İki çizimde nesne eşleştirme (tür + konum + şekil) → <code>apply_scene_patch</code>; nehir genişlerse RL düşer, Kiro düzeltir</td></tr>
+<tr><td>8</td><td>Köprü ön kontrolü açıyı yok sayıyor; ev yüksekliği varsayılan</td><td>Eğik köprüde yanlış uyarı</td><td>Döndürülmüş geometriyle kontrol; yükseklik notu varsa okumak</td></tr>
+<tr><td>9</td><td>Tek bir kullanıcı ekranı yok (Route Lab ayrı)</td><td>Demo ve jüri denemesi</td><td>Yükle → yorumu onayla → dünya → Kiro sohbeti → test tek akışta; Windows kurulum ve video</td></tr>
+<tr><td>10</td><td>Kiro'da property-based test yok</td><td>Kiro'nun doğruluk özelliğini göstermek</td><td>Rastgele sahnelerle "tekrar yama kopya üretmez" ve "elle düzenleme kaybolmaz" özellik testleri</td></tr></table>
+<p><b>Önerilen sıra:</b> 1 → 7 → 6 → 4 → 2/3 → 5 → 9 → 10. Önce videoda görünen kalite ve revizyon döngüsü, sonra RL ve sağlamlık.</p></html>"""
     (HERE / "RAPOR.html").write_text(page, encoding="utf-8")
     print("ok", round((HERE / "RAPOR.html").stat().st_size / 1e6, 2), "MB")
 
