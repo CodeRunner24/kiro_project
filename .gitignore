@@ -22,3 +22,9 @@ experiments/photo_path/artifacts/before_app/
 apps/world_mcp/worlds/
 apps/world_mcp/runs/
 experiments/mcp_bridge_loop/artifacts/runs/
+apps/studio/.venv/
+apps/studio/.web/
+apps/studio/.states/
+apps/studio/uploaded_files/
+apps/studio/sessions/
+runtime/
