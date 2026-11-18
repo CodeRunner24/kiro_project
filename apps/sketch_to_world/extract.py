@@ -28,7 +28,7 @@ BANDS = {
     "river": ((95, 70, 120), (118, 255, 255)),
     "forest": ((33, 40, 120), (70, 255, 255)),
     "house": ((22, 100, 220), (31, 255, 255)),
-    "tan": ((15, 60, 236), (22, 160, 255)),      # bridge deck and house roof
+    "tan": ((11, 60, 230), (22, 160, 255)),      # bridge deck and house roof (H widened after drawing 2: deck H=13)
     "brown": ((9, 80, 140), (17, 180, 234)),     # road, tree trunks, door
 }
 RED = [((0, 150, 120), (6, 255, 255)), ((170, 150, 120), (179, 255, 255))]
@@ -111,7 +111,8 @@ def extract(rectified_bgr, world_size_m):
 
     # Bridge: tan component crossing the river columns. The red route is painted over it, so red counts as deck.
     # Opening removes the sparse light highlights of the crayon road next to the deck.
-    tan = cv2.morphologyEx(band(hsv, "tan"), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
+    # Close crayon speckle first (drawing 2: only ~61% of deck pixels in band), then open.
+    tan = cv2.morphologyEx(close(band(hsv, "tan"), 5), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
     # The red route is painted across the deck. Fill it with a vertical-only closing so the deck never grows
     # along its length (a dilated red mask added ~1.2 m of route beyond each end; caught by test_known_geometry).
     tan = cv2.morphologyEx(tan, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_RECT, (3, 31)))

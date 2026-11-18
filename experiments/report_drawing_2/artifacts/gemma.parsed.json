@@ -1,0 +1,126 @@
+{
+  "world_size_m": [
+    60,
+    40
+  ],
+  "dimension_text": "WORLD: 60 m x 40 m",
+  "description": "An overhead sketch showing a river, a bridge, two houses, a forest area, and a red route line.",
+  "objects": [
+    {
+      "type": "river",
+      "bbox": [
+        354,
+        0,
+        511,
+        1000
+      ],
+      "color_hex": "#3399FF",
+      "material_key": "water",
+      "texture": "blue wavy lines",
+      "description": "A blue river flowing vertically through the center."
+    },
+    {
+      "type": "bridge",
+      "bbox": [
+        308,
+        384,
+        554,
+        544
+      ],
+      "color_hex": "#D2B48C",
+      "material_key": "wood",
+      "texture": "wooden planks",
+      "description": "A wooden bridge crossing the river."
+    },
+    {
+      "type": "house",
+      "bbox": [
+        758,
+        53,
+        880,
+        251
+      ],
+      "color_hex": "#FFD700",
+      "material_key": "brick",
+      "texture": "yellow house with brown roof",
+      "description": "A house in the top right corner."
+    },
+    {
+      "type": "house",
+      "bbox": [
+        814,
+        476,
+        936,
+        724
+      ],
+      "color_hex": "#FFD700",
+      "material_key": "brick",
+      "texture": "yellow house with brown roof",
+      "description": "A house in the bottom right corner."
+    },
+    {
+      "type": "forest",
+      "bbox": [
+        38,
+        683,
+        314,
+        951
+      ],
+      "color_hex": "#32CD32",
+      "material_key": "grass",
+      "texture": "green circle with trees",
+      "description": "A circular forest area in the bottom left."
+    },
+    {
+      "type": "road",
+      "bbox": [
+        554,
+        454,
+        804,
+        826
+      ],
+      "color_hex": "#8B4513",
+      "material_key": "mud",
+      "texture": "brown path",
+      "description": "A brown path leading from the bridge to the top house."
+    }
+  ],
+  "route": {
+    "points": [
+      [
+        48,
+        495
+      ],
+      [
+        150,
+        455
+      ],
+      [
+        308,
+        415
+      ],
+      [
+        430,
+        435
+      ],
+      [
+        554,
+        485
+      ],
+      [
+        650,
+        535
+      ],
+      [
+        730,
+        630
+      ],
+      [
+        795,
+        826
+      ]
+    ],
+    "description": "The red route starts on the left, crosses the bridge, and ends near the bottom house."
+  },
+  "bridge_spans_river": true
+}
