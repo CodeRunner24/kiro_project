@@ -19,3 +19,6 @@ apps/route_lab/uploads/
 apps/route_lab/validation/*.log
 experiments/photo_path/artifacts/engine*.log
 experiments/photo_path/artifacts/before_app/
+apps/world_mcp/worlds/
+apps/world_mcp/runs/
+experiments/mcp_bridge_loop/artifacts/runs/

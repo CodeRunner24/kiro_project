@@ -1,0 +1,95 @@
+﻿"""Sketch World MCP server (R-07). Spec: .kiro/specs/kiro-world-tools/.
+
+Gives the Kiro agent the real scene store and real Unreal playtests over stdio.
+
+Run manually:  python apps/world_mcp/server.py
+Kiro config:   .kiro/settings/mcp.json  ->  {"command": "python", "args": ["apps/world_mcp/server.py"]}
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from mcp.server.fastmcp import FastMCP  # noqa: E402
+
+from world_store import WorldStore, ToolError, list_fixtures, fixture_path  # noqa: E402,F401
+from playtest import Playtests  # noqa: E402
+
+INSTRUCTIONS = (
+    "Tools for the Sketch World Unreal scene (meters; X right, Y down). Workflow: inspect_world -> "
+    "apply_scene_patch(mode='preview') -> apply -> run_playtest -> get_playtest. Only tool results are evidence: "
+    "never report a scene change or playtest outcome a tool did not return. bridge_checks are 2D prechecks, not "
+    "physical proof. A failed playtest is not proof a route is impossible. If a patch conflicts with a manual user "
+    "edit, ask the user before choosing on_conflict. The 'reactive' controller is a hand-written reference, not RL."
+)
+
+
+def build_server(store=None, playtests=None):
+    store = store or WorldStore()
+    playtests = playtests or Playtests()
+    mcp = FastMCP("sketch-world", instructions=INSTRUCTIONS)
+
+    @mcp.tool()
+    def list_worlds() -> dict:
+        """List editable worlds and the scene fixtures a new world can start from."""
+        return dict(worlds={w: store.revision(w) for w in store.list()}, fixtures=list_fixtures())
+
+    @mcp.tool()
+    def create_world(name: str, from_scene: str = "baseline") -> dict:
+        """Create an editable world (revision 1) from a validated scene fixture in Content/Scenes."""
+        return store.create(name, from_scene)
+
+    @mcp.tool()
+    def inspect_world(world: str, entity_ids: list[str] | None = None) -> dict:
+        """Read the real current world: revision, entities (meters), user overrides, dependencies,
+        2D bridge prechecks and recent history. Call before any patch."""
+        return store.inspect(world, entity_ids)
+
+    @mcp.tool()
+    def apply_scene_patch(world: str, expected_revision: int, operations: list[dict], mode: str = "preview",
+                          on_conflict: str = "fail") -> dict:
+        """Preview or apply a validated, versioned patch.
+        operations: {"op":"update","id":ID,"set":{center_m|size_m|material_type|description|drawing_color}},
+                    {"op":"add","entity":{...full entity...}}, {"op":"delete","id":ID}.
+        expected_revision must equal the current revision. Contract violations apply nothing.
+        on_conflict (when a patch touches a manual user edit): fail (default) | keep_user | take_patch.
+        Returns created/updated/unchanged/deleted, conflicts, bridge_checks_after and new_revision."""
+        return store.patch(world, expected_revision, operations, mode, on_conflict)
+
+    @mcp.tool()
+    def record_manual_edit(world: str, entity_id: str, property: str, value: str) -> dict:
+        """Record a manual user edit (material_type or description) that later patches must not silently overwrite."""
+        return store.record_manual_edit(world, entity_id, property, value)
+
+    @mcp.tool()
+    def revert_world(world: str, to_revision: int, expected_revision: int) -> dict:
+        """Undo: create a new revision equal to an earlier one. History is kept."""
+        return store.revert(world, to_revision, expected_revision)
+
+    @mcp.tool()
+    def run_playtest(world: str, route_m: list[list[float]], controller: str = "both") -> dict:
+        """Start a real Unreal playtest of the current effective world along route_m ([[x,y],...] meters, ordered).
+        controller: ppo (frozen learned policy) | reactive (hand-written reference) | both.
+        Returns job_id immediately; poll get_playtest. Typical wall time 20-40 s."""
+        scene = store.effective(world)
+        job = playtests.start(world, scene["scene_revision"], scene, route_m, controller)
+        return dict(job_id=job, world=world, revision=scene["scene_revision"], message="started; poll get_playtest")
+
+    @mcp.tool()
+    def get_playtest(job_id: str, include_trace: bool = False) -> dict:
+        """Status and, when completed, engine results per controller: success/fall/timeout, final position,
+        floor sequence, bridge entry->deck->exit crossing, hashes and file paths."""
+        return playtests.status(job_id, include_trace)
+
+    @mcp.tool()
+    def cancel_playtest(job_id: str) -> dict:
+        """Cancel a running playtest."""
+        return playtests.cancel(job_id)
+
+    return mcp
+
+
+mcp = build_server()
+
+if __name__ == "__main__":
+    print("sketch-world MCP ready (stdio)", file=sys.stderr)
+    mcp.run()

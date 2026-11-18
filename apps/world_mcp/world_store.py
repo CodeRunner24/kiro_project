@@ -1,0 +1,312 @@
+"""Versioned scene store behind the MCP tools (spec: .kiro/specs/kiro-world-tools/).
+
+A world is a folder:  worlds/<name>/
+  rev_0001.json ...   generated base scene per revision (schema_version 1, validated)
+  overrides.json      user edits: {entity_id: {property: value}} that win over the base
+  history.jsonl       one line per revision: source, operations, counts, time
+
+effective scene = base revision + user overrides. It is what Unreal receives.
+"""
+import copy
+import hashlib
+import json
+import math
+import os
+import re
+import time
+import uuid
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+FIXTURES = os.path.join(ROOT, "unreal", "SketchWorld", "Content", "Scenes")
+NAME = re.compile(r"^[A-Za-z0-9_\-]{1,64}$")
+ENTITY_FIELDS = {"center_m", "size_m", "material_type", "description", "drawing_color"}
+OVERRIDABLE = {"material_type", "description"}
+
+import sys
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from kiro_checks import validate_scene, MATERIALS  # noqa: E402  (one contract mirror, shared with hooks)
+
+
+class ToolError(ValueError):
+    """Structured, user-facing error returned to the agent."""
+
+
+def write_json(path, data):
+    temp = f"{path}.{uuid.uuid4().hex}.tmp"
+    try:
+        with open(temp, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2, allow_nan=False)
+        for attempt in range(40):
+            try:
+                os.replace(temp, path)
+                return
+            except PermissionError:  # Windows scanners may hold the file briefly
+                if attempt == 39:
+                    raise
+                time.sleep(0.025)
+    finally:
+        if os.path.exists(temp):
+            os.remove(temp)
+
+
+def scene_sha256(scene):
+    return hashlib.sha256(json.dumps(scene, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def fixture_path(name):
+    if not isinstance(name, str) or not NAME.match(name.removesuffix(".json")):
+        raise ToolError(f"Invalid scene name {name!r}: use a bare name like 'baseline' from Content/Scenes")
+    path = os.path.join(FIXTURES, name.removesuffix(".json") + ".json")
+    if not os.path.isfile(path):
+        raise ToolError(f"Scene {name!r} not found; available: {', '.join(list_fixtures())}")
+    return path
+
+
+def list_fixtures():
+    return sorted(f[:-5] for f in os.listdir(FIXTURES) if f.endswith(".json"))
+
+
+def _vec(value, n, field):
+    if not isinstance(value, list) or len(value) != n or not all(
+            isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in value):
+        raise ToolError(f"{field} must be a list of {n} finite numbers")
+    return [float(v) for v in value]
+
+
+def bridge_checks(entities):
+    """2D geometric precheck per bridge: does each end reach land past the river edge?
+
+    Not physical proof (R-06); run_playtest gives the engine result.
+    """
+    rivers = [e for e in entities if e["type"] == "river"]
+    out = []
+    for b in (e for e in entities if e["type"] == "bridge"):
+        bx, by = b["center_m"][:2]
+        bw, bh = b["size_m"][:2]
+        for r in rivers:
+            rx, ry = r["center_m"][:2]
+            rw, rh = r["size_m"][:2]
+            if abs(by - ry) > (bh + rh) / 2:
+                continue
+            left_gap = (bx - bw / 2) - (rx - rw / 2)
+            right_gap = (rx + rw / 2) - (bx + bw / 2)
+            out.append(dict(bridge=b["id"], river=r["id"], bridge_length_m=bw, river_width_m=rw,
+                            west_end_over_land_m=round(-left_gap, 3), east_end_over_land_m=round(-right_gap, 3),
+                            reaches_both_banks=left_gap < 0 and right_gap < 0,
+                            min_length_to_reach_both_banks_m=round(rw + 2 * max(0.0, abs(bx - rx)), 3),
+                            note="2D precheck only; use run_playtest for the physical result"))
+    return out
+
+
+class WorldStore:
+    def __init__(self, folder=None):
+        self.folder = folder or os.path.join(HERE, "worlds")
+        os.makedirs(self.folder, exist_ok=True)
+
+    # ---------- paths and loading ----------
+    def _dir(self, world, must_exist=True):
+        if not isinstance(world, str) or not NAME.match(world):
+            raise ToolError(f"Invalid world name {world!r}: letters, digits, _ and - only (max 64)")
+        path = os.path.join(self.folder, world)
+        if must_exist and not os.path.isdir(path):
+            raise ToolError(f"World {world!r} not found; create it with create_world. Existing: {', '.join(self.list()) or 'none'}")
+        return path
+
+    def list(self):
+        return sorted(d for d in os.listdir(self.folder) if os.path.isdir(os.path.join(self.folder, d)))
+
+    def revision(self, world):
+        revs = [int(f[4:8]) for f in os.listdir(self._dir(world)) if re.fullmatch(r"rev_\d{4}\.json", f)]
+        return max(revs) if revs else 0
+
+    def base(self, world, revision=None):
+        revision = revision or self.revision(world)
+        path = os.path.join(self._dir(world), f"rev_{revision:04d}.json")
+        if not os.path.isfile(path):
+            raise ToolError(f"World {world!r} has no revision {revision}")
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+
+    def overrides(self, world):
+        path = os.path.join(self._dir(world), "overrides.json")
+        if not os.path.isfile(path):
+            return {}
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+
+    def history(self, world):
+        path = os.path.join(self._dir(world), "history.jsonl")
+        if not os.path.isfile(path):
+            return []
+        with open(path, encoding="utf-8") as f:
+            return [json.loads(line) for line in f if line.strip()]
+
+    def effective(self, world):
+        scene = self.base(world)
+        ov = self.overrides(world)
+        for e in scene["entities"]:
+            e.update(ov.get(e["id"], {}))
+        return scene
+
+    # ---------- writing ----------
+    def _commit(self, world, scene, entry):
+        err = validate_scene(scene)
+        if err:
+            raise ToolError(f"Scene contract violation: {err}")
+        rev = scene["scene_revision"]
+        write_json(os.path.join(self._dir(world), f"rev_{rev:04d}.json"), scene)
+        with open(os.path.join(self._dir(world), "history.jsonl"), "a", encoding="utf-8") as f:
+            f.write(json.dumps(dict(revision=rev, time=round(time.time(), 3), **entry), ensure_ascii=False) + "\n")
+
+    def create(self, world, from_scene):
+        path = self._dir(world, must_exist=False)
+        if os.path.exists(path):
+            raise ToolError(f"World {world!r} already exists")
+        with open(fixture_path(from_scene), encoding="utf-8") as f:
+            scene = json.load(f)
+        err = validate_scene(scene)
+        if err:
+            raise ToolError(f"Fixture {from_scene!r} violates the scene contract: {err}")
+        scene["scene_revision"], scene["base_revision"] = 1, 0
+        os.makedirs(path)
+        self._commit(world, scene, dict(source=f"fixture:{from_scene}", operations=[]))
+        return self.inspect(world)
+
+    def inspect(self, world, entity_ids=None):
+        scene = self.effective(world)
+        ov = self.overrides(world)
+        ents = scene["entities"]
+        if entity_ids:
+            missing = sorted(set(entity_ids) - {e["id"] for e in ents})
+            if missing:
+                raise ToolError(f"Unknown entity ids: {missing}")
+            ents = [e for e in ents if e["id"] in entity_ids]
+        deps = [dict(entity=e["id"], depends_on=r["id"], reason="terrain banks are cut by the river")
+                for e in scene["entities"] if e["type"] == "terrain" for r in scene["entities"] if r["type"] == "river"]
+        return dict(world=world, revision=scene["scene_revision"], units="meters", world_size_m=scene["world_size_m"],
+                    entities=ents, user_overrides=ov, dependencies=deps, bridge_checks=bridge_checks(scene["entities"]),
+                    effective_scene_sha256=scene_sha256(scene), history=self.history(world)[-10:],
+                    allowed_material_types=sorted(MATERIALS))
+
+    def record_manual_edit(self, world, entity_id, prop, value):
+        """Store a user edit that later drawing patches must not silently overwrite (R-04)."""
+        if prop not in OVERRIDABLE:
+            raise ToolError(f"Only {sorted(OVERRIDABLE)} can be manual overrides; geometry changes go through apply_scene_patch")
+        base = self.base(world)
+        if entity_id not in {e["id"] for e in base["entities"]}:
+            raise ToolError(f"Unknown entity id {entity_id!r}")
+        if prop == "material_type" and value not in MATERIALS:
+            raise ToolError(f"Unknown material_type {value!r}; allowed: {sorted(MATERIALS)}")
+        if prop == "description" and (not isinstance(value, str) or len(value) > 2000):
+            raise ToolError("description must be a string up to 2000 characters")
+        ov = self.overrides(world)
+        ov.setdefault(entity_id, {})[prop] = value
+        candidate = self.base(world)
+        for e in candidate["entities"]:
+            e.update(ov.get(e["id"], {}))
+        err = validate_scene(candidate)
+        if err:
+            raise ToolError(f"Override would violate the scene contract: {err}")
+        write_json(os.path.join(self._dir(world), "overrides.json"), ov)
+        return dict(world=world, entity_id=entity_id, property=prop, value=value, user_overrides=ov)
+
+    def patch(self, world, expected_revision, operations, mode="preview", on_conflict="fail"):
+        if mode not in ("preview", "apply"):
+            raise ToolError("mode must be 'preview' or 'apply'")
+        if on_conflict not in ("fail", "keep_user", "take_patch"):
+            raise ToolError("on_conflict must be 'fail', 'keep_user' or 'take_patch'")
+        current = self.revision(world)
+        if expected_revision != current:
+            raise ToolError(f"Revision mismatch: expected {expected_revision}, current is {current}. Re-run inspect_world.")
+        if not isinstance(operations, list) or not 1 <= len(operations) <= 100:
+            raise ToolError("operations must be a list of 1..100 items")
+        old = self.base(world)
+        new = copy.deepcopy(old)
+        by_id = {e["id"]: e for e in new["entities"]}
+        ov = copy.deepcopy(self.overrides(world))
+        conflicts = []
+        for i, op in enumerate(operations):
+            if not isinstance(op, dict) or op.get("op") not in ("add", "update", "delete"):
+                raise ToolError(f"operations[{i}]: op must be add, update or delete")
+            if op["op"] == "add":
+                ent = op.get("entity")
+                if not isinstance(ent, dict) or ent.get("id") in by_id:
+                    raise ToolError(f"operations[{i}]: add needs an entity with a new id")
+                ent = copy.deepcopy(ent)
+                new["entities"].append(ent)
+                by_id[ent["id"]] = ent
+                continue
+            eid = op.get("id")
+            if eid not in by_id:
+                raise ToolError(f"operations[{i}]: unknown entity id {eid!r}")
+            if op["op"] == "delete":
+                if eid in ov:
+                    conflicts.append(dict(entity=eid, property="*", user_value=ov[eid], patch_value="deleted"))
+                    if on_conflict == "keep_user":
+                        continue  # the user's edited entity stays
+                new["entities"].remove(by_id.pop(eid))
+                continue
+            fields = op.get("set")
+            if not isinstance(fields, dict) or not fields or not set(fields) <= ENTITY_FIELDS:
+                raise ToolError(f"operations[{i}]: update.set must use only {sorted(ENTITY_FIELDS)}")
+            for k, v in fields.items():
+                if k in ("center_m", "size_m"):
+                    v = _vec(v, 3, k)
+                if k in ov.get(eid, {}) and ov[eid][k] != v:
+                    conflicts.append(dict(entity=eid, property=k, user_value=ov[eid][k], patch_value=v))
+                by_id[eid][k] = v
+        if conflicts and on_conflict == "take_patch":
+            for c in conflicts:
+                if c["property"] == "*":
+                    ov.pop(c["entity"], None)
+                else:
+                    ov.get(c["entity"], {}).pop(c["property"], None)
+                    if not ov.get(c["entity"]):
+                        ov.pop(c["entity"], None)
+        ov = {k: v for k, v in ov.items() if k in by_id}
+        new["scene_revision"], new["base_revision"] = current + 1, current
+        err = validate_scene(new)
+        old_ids = {e["id"]: e for e in old["entities"]}
+        diff = dict(created=[e["id"] for e in new["entities"] if e["id"] not in old_ids],
+                    deleted=[i for i in old_ids if i not in by_id],
+                    updated=[dict(id=e["id"], changes={k: dict(before=old_ids[e["id"]].get(k), after=e.get(k))
+                                                       for k in ENTITY_FIELDS if old_ids[e["id"]].get(k) != e.get(k)})
+                             for e in new["entities"] if e["id"] in old_ids and old_ids[e["id"]] != e])
+        diff["unchanged"] = [e["id"] for e in new["entities"] if e["id"] in old_ids and old_ids[e["id"]] == e]
+        effective = copy.deepcopy(new)
+        for e in effective["entities"]:
+            e.update(ov.get(e["id"], {}))
+        no_change = not (diff["created"] or diff["deleted"] or diff["updated"])
+        result = dict(world=world, mode=mode, base_revision=current, conflicts=conflicts, on_conflict=on_conflict,
+                      contract_error=err, no_change=no_change, **diff,
+                      bridge_checks_after=bridge_checks(effective["entities"]) if not err else [],
+                      preserved_user_overrides={k: v for k, v in ov.items()})
+        if err or (conflicts and on_conflict == "fail"):
+            result["applied"] = False
+            result["reason"] = f"Scene contract violation: {err}" if err else \
+                "Patch changes properties the user edited manually. Ask the user, then retry with on_conflict='keep_user' or 'take_patch'."
+            return result
+        if mode == "preview" or no_change:
+            result["applied"] = False
+            result["new_revision"] = current
+            if no_change:
+                result["reason"] = "Patch produces the current scene; nothing to apply (idempotent)."
+            return result
+        self._commit(world, new, dict(source="apply_scene_patch", operations=operations, on_conflict=on_conflict,
+                                      conflicts=conflicts, counts={k: len(diff[k]) for k in diff}))
+        write_json(os.path.join(self._dir(world), "overrides.json"), ov)
+        result.update(applied=True, new_revision=current + 1, effective_scene_sha256=scene_sha256(self.effective(world)))
+        return result
+
+    def revert(self, world, to_revision, expected_revision):
+        """Undo: create a new revision whose base equals an older one. History is never rewritten."""
+        current = self.revision(world)
+        if expected_revision != current:
+            raise ToolError(f"Revision mismatch: expected {expected_revision}, current is {current}")
+        if not isinstance(to_revision, int) or not 1 <= to_revision < current:
+            raise ToolError(f"to_revision must be an earlier revision 1..{current - 1}")
+        scene = self.base(world, to_revision)
+        scene["scene_revision"], scene["base_revision"] = current + 1, current
+        self._commit(world, scene, dict(source=f"revert_world:{to_revision}", operations=[]))
+        return self.inspect(world)

@@ -12,6 +12,8 @@
 #include "Misc/CommandLine.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
+#include "Misc/SecureHash.h"
+#include "Serialization/JsonWriter.h"
 
 USketchRLComponent::USketchRLComponent()
 {
@@ -106,7 +108,7 @@ bool USketchRLComponent::Exchange()
         { Fail(TEXT("Trainer disconnected or timed out")); return false; }
         if (B=='\n') break;
         Bytes.Add(B);
-        if (Bytes.Num()>16384) { Fail(TEXT("Oversized trainer command")); return false; }
+        if (Bytes.Num()>131072) { Fail(TEXT("Oversized trainer command")); return false; }
     }
     Bytes.Add(0);
     TSharedPtr<FJsonObject> Cmd;
@@ -116,18 +118,43 @@ bool USketchRLComponent::Exchange()
     if (Op==TEXT("close")) { SetComponentTickEnabled(false); FPlatformMisc::RequestExit(false); return false; }
     if (Op==TEXT("reset"))
     {
-        FString Requested;
-        if (!Cmd->TryGetStringField(TEXT("scene"),Requested) ||
-            !(Requested==TEXT("baseline.json") || Requested==TEXT("rl_broken.json") || Requested==TEXT("rl_narrow.json") ||
-              Requested==TEXT("rl_obstacle_off.json") || Requested==TEXT("rl_obstacle_on.json") || Requested==TEXT("rl_obstacle_wide.json") || Requested==TEXT("rl_sensor.json")))
-        { Fail(TEXT("Scene outside RL fixture whitelist")); return false; }
-        for (TActorIterator<ASketchWorldBuilder> It(GetWorld());It;++It)
-            if (Requested!=Scene)
-            {
-                It->ResetToBaseline();
-                if (Requested!=TEXT("baseline.json") && !It->LoadScene(Requested).bSuccess)
-                { Fail(TEXT("RL fixture load failed")); return false; }
-            }
+        FString Requested, InlineJson;
+        if (!Cmd->TryGetStringField(TEXT("scene"),Requested)) { Fail(TEXT("Reset requires scene")); return false; }
+        if (Requested==TEXT("inline"))
+        {
+            // MCP playtests: a full scene document from the caller. It goes through the same
+            // FSketchSceneParser as fixtures; only its revision numbers are rebased onto this session.
+            TSharedPtr<FJsonObject> Root;
+            if (!Cmd->TryGetStringField(TEXT("scene_json"),InlineJson) ||
+                !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(InlineJson),Root) || !Root.IsValid())
+            { Fail(TEXT("Inline scene requires scene_json object text")); return false; }
+            const FString Key=TEXT("inline:")+FMD5::HashAnsiString(*InlineJson);
+            if (Key!=Scene)
+                for (TActorIterator<ASketchWorldBuilder> It(GetWorld());It;++It)
+                {
+                    It->ResetToBaseline();
+                    Root->SetNumberField(TEXT("base_revision"),It->GetSceneRevision());
+                    Root->SetNumberField(TEXT("scene_revision"),It->GetSceneRevision()+1);
+                    FString Json;
+                    FJsonSerializer::Serialize(Root.ToSharedRef(),TJsonWriterFactory<>::Create(&Json));
+                    const FSketchApplyResult Applied=It->ApplyJson(Json);
+                    if (!Applied.bSuccess) { Fail(*(TEXT("Inline scene rejected: ")+Applied.Error)); return false; }
+                }
+            Requested=Key;
+        }
+        else
+        {
+            if (!(Requested==TEXT("baseline.json") || Requested==TEXT("rl_broken.json") || Requested==TEXT("rl_narrow.json") ||
+                  Requested==TEXT("rl_obstacle_off.json") || Requested==TEXT("rl_obstacle_on.json") || Requested==TEXT("rl_obstacle_wide.json") || Requested==TEXT("rl_sensor.json")))
+            { Fail(TEXT("Scene outside RL fixture whitelist")); return false; }
+            for (TActorIterator<ASketchWorldBuilder> It(GetWorld());It;++It)
+                if (Requested!=Scene)
+                {
+                    It->ResetToBaseline();
+                    if (Requested!=TEXT("baseline.json") && !It->LoadScene(Requested).bSuccess)
+                    { Fail(TEXT("RL fixture load failed")); return false; }
+                }
+        }
         Scene=Requested;
         const TSharedPtr<FJsonObject>* ObstacleSpec=nullptr;
         if (Cmd->TryGetObjectField(TEXT("obstacle"),ObstacleSpec))

@@ -1,0 +1,193 @@
+{
+  "world": "mcp_loop_20261118_220253",
+  "route_m": [
+    [
+      22.2,
+      31.1
+    ],
+    [
+      38.0,
+      37.5
+    ],
+    [
+      61.9,
+      37.5
+    ],
+    [
+      71.9,
+      43.85
+    ]
+  ],
+  "wall_s": 81.27,
+  "client": "scripted MCP stdio client (not the Kiro agent)",
+  "house_material_after": "stone",
+  "revisions": 3,
+  "playtests": {
+    "1_baseline": [
+      {
+        "controller": "ppo",
+        "result": "success",
+        "simulation_s": 10.8,
+        "floor_sequence": [
+          "terrain_1",
+          "bridge_1",
+          "terrain_1"
+        ],
+        "bridge_crossings": [
+          {
+            "bridge": "bridge_1",
+            "stepped_on_deck": true,
+            "crossed": true,
+            "entry_position": [
+              43.91604,
+              37.660513
+            ],
+            "exit_position": [
+              56.1406,
+              37.639507
+            ]
+          }
+        ],
+        "final_position_m": [
+          71.111,
+          43.534,
+          0.901
+        ]
+      },
+      {
+        "controller": "reactive",
+        "result": "success",
+        "simulation_s": 10.4,
+        "floor_sequence": [
+          "terrain_1",
+          "bridge_1",
+          "terrain_1"
+        ],
+        "bridge_crossings": [
+          {
+            "bridge": "bridge_1",
+            "stepped_on_deck": true,
+            "crossed": true,
+            "entry_position": [
+              43.805098,
+              37.489933
+            ],
+            "exit_position": [
+              56.471749,
+              37.499994
+            ]
+          }
+        ],
+        "final_position_m": [
+          70.896,
+          43.213,
+          0.901
+        ]
+      }
+    ],
+    "2_wide_river": [
+      {
+        "controller": "ppo",
+        "result": "fall",
+        "simulation_s": 4.533,
+        "floor_sequence": [
+          "terrain_1"
+        ],
+        "bridge_crossings": [
+          {
+            "bridge": "bridge_1",
+            "stepped_on_deck": false,
+            "crossed": false
+          }
+        ],
+        "final_position_m": [
+          40.661,
+          37.66,
+          -1.207
+        ]
+      },
+      {
+        "controller": "reactive",
+        "result": "fall",
+        "simulation_s": 4.4,
+        "floor_sequence": [
+          "terrain_1"
+        ],
+        "bridge_crossings": [
+          {
+            "bridge": "bridge_1",
+            "stepped_on_deck": false,
+            "crossed": false
+          }
+        ],
+        "final_position_m": [
+          40.66,
+          37.547,
+          -1.096
+        ]
+      }
+    ],
+    "3_longer_bridge": [
+      {
+        "controller": "ppo",
+        "result": "success",
+        "simulation_s": 10.933,
+        "floor_sequence": [
+          "terrain_1",
+          "bridge_1",
+          "terrain_1"
+        ],
+        "bridge_crossings": [
+          {
+            "bridge": "bridge_1",
+            "stepped_on_deck": true,
+            "crossed": true,
+            "entry_position": [
+              38.588992,
+              37.642091
+            ],
+            "exit_position": [
+              61.312923,
+              37.939397
+            ]
+          }
+        ],
+        "final_position_m": [
+          70.844,
+          43.551,
+          0.901
+        ]
+      },
+      {
+        "controller": "reactive",
+        "result": "success",
+        "simulation_s": 10.4,
+        "floor_sequence": [
+          "terrain_1",
+          "bridge_1",
+          "terrain_1"
+        ],
+        "bridge_crossings": [
+          {
+            "bridge": "bridge_1",
+            "stepped_on_deck": true,
+            "crossed": true,
+            "entry_position": [
+              38.474992,
+              37.336381
+            ],
+            "exit_position": [
+              61.138415,
+              37.5
+            ]
+          }
+        ],
+        "final_position_m": [
+          70.896,
+          43.213,
+          0.901
+        ]
+      }
+    ]
+  }
+}

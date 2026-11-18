@@ -22,6 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCENES = os.path.join(ROOT, "unreal", "SketchWorld", "Content", "Scenes", "*.json")
 TEST_DIRS = [
     "apps/route_lab",
+    "apps/world_mcp",
     "experiments/imagegen_probe",
     "experiments/rl_path",
     "experiments/rl_sensor",

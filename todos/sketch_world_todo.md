@@ -295,6 +295,10 @@ Kullanım: [Rota Atölyesi](../apps/route_lab/README.md). Görsel doğrulama: [H
 - [x] `.kiro/steering/` (product, tech, structure, evidence-rules, scene-contract), `.kiro/hooks/` (sahne sözleşmesi, hızlı Python testleri, tur sonu kanıt kontrolü) ve `scripts/kiro_checks.py` eklendi. 12 sahne ve 35 Python testi geçti.
 - [x] `.kiro/specs/` altında spec'ler: `scene-to-unreal`, `drawing-interpretation`, `rl-playtest`, `route-lab`, `sam31-segmentation`, `kiro-world-tools` (MCP). Gereksinim kimlikleri R-01…R-11 ile bağlı.
 - [x] SAM 3.1 resmi kodu ve Python 3.12 + torch 2.10.0 cu128 ortamı `D:\sketchworld_models\` altına kuruldu; GPU'da import ve CUDA doğrulandı. Checkpoint (`facebook/sam3.1`, gated) henüz indirilmedi: Hugging Face erişim onayı ve geçerli token gerekiyor.
-- [ ] Kiro MCP araçları (`inspect_world`, `apply_scene_patch`, `run_playtest`) — `.kiro/specs/kiro-world-tools/`.
+- [x] `apps/world_mcp/` MCP sunucusu: `inspect_world`, `apply_scene_patch` (önizleme/uygula, beklenen revizyon, sözleşme doğrulaması, tekrar güvenliği, elle düzenleme çatışması), `record_manual_edit`, `revert_world`, `run_playtest`/`get_playtest`/`cancel_playtest`. 14 test geçti.
+- [x] Unreal `SketchRLComponent` artık doğrulanmış sahne JSON'unu doğrudan alabiliyor (aynı parser). Derleme ve 3 Unreal otomasyon testi geçti.
+- [x] Betikli MCP istemcisiyle gerçek Unreal döngüsü: temel sahnede iki kontrolcü köprüden geçti; nehir 12 → 22 m olunca ikisi de x ≈ 40,7 m'de düştü; köprü 18 → 28 m olunca ikisi de geçti. Evin elle değişen malzemesi korundu. Her sahnede kontrolcü başına tek koşu; toplam 81,3 s. [Rapor](../experiments/mcp_bridge_loop/RESULTS.html)
+- [ ] Aynı döngüyü Kiro agent'ı MCP üzerinden yürütsün ve oturum kaydedilsin (önce `.kiro/settings/mcp.json` kullanıcı tarafından eklenmeli).
+- [ ] Dünyayı çizimden üret (birleşik JSON → sahne) ve aynı döngüyü çalıştır.
 
 Devam noktası: `experiments/combined_scene_route/README.md`; mevcut ham yanıtı yeniden model çalıştırmadan incelemek için `python -u experiments/combined_scene_route/probe.py --analyze-only`.

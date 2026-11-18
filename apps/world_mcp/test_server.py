@@ -1,0 +1,165 @@
+"""Fast tests (no Unreal). Requirement ids refer to .kiro/specs/kiro-world-tools/requirements.md."""
+import asyncio
+import json
+import os
+import sys
+import tempfile
+import unittest
+
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+
+from world_store import WorldStore, ToolError, fixture_path, bridge_checks
+from playtest import Playtests, validate_route
+import playtest_worker as worker
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RIVER = dict(op="update", id="river_1", set=dict(size_m=[22.0, 75.0, 0.2]))
+BRIDGE = dict(op="update", id="bridge_1", set=dict(size_m=[28.0, 4.0, 0.4]))
+
+
+class StoreTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.store = WorldStore(self.tmp.name)
+        self.store.create("demo", "baseline")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_fixture_names_are_confined(self):  # Req 5.1
+        for bad in ["../baseline", "..\\baseline", "C:/x", "/etc/passwd", "a/b", "", None, "x" * 80]:
+            with self.assertRaises(ToolError, msg=repr(bad)):
+                fixture_path(bad)
+        with self.assertRaises(ToolError):
+            self.store.create("../evil", "baseline")
+
+    def test_inspect_reports_bridge_precheck(self):  # Req 1.1
+        w = self.store.inspect("demo")
+        self.assertEqual(w["revision"], 1)
+        self.assertEqual(len(w["entities"]), 4)
+        self.assertTrue(w["bridge_checks"][0]["reaches_both_banks"])
+
+    def test_revision_mismatch_stops(self):  # Req 2.2
+        with self.assertRaises(ToolError):
+            self.store.patch("demo", 7, [RIVER], "apply")
+
+    def test_preview_does_not_write_and_apply_does(self):  # Req 2.1, 2.4
+        p = self.store.patch("demo", 1, [RIVER], "preview")
+        self.assertFalse(p["applied"])
+        self.assertEqual(self.store.revision("demo"), 1)
+        self.assertFalse(p["bridge_checks_after"][0]["reaches_both_banks"])
+        a = self.store.patch("demo", 1, [RIVER], "apply")
+        self.assertTrue(a["applied"])
+        self.assertEqual([u["id"] for u in a["updated"]], ["river_1"])
+        self.assertEqual(sorted(a["unchanged"]), ["bridge_1", "house_1", "terrain_1"])
+        self.assertEqual(self.store.revision("demo"), 2)
+
+    def test_same_patch_twice_is_idempotent(self):  # Req 2.5
+        self.store.patch("demo", 1, [RIVER], "apply")
+        again = self.store.patch("demo", 2, [RIVER], "apply")
+        self.assertTrue(again["no_change"])
+        self.assertFalse(again["applied"])
+        self.assertEqual(len(self.store.inspect("demo")["entities"]), 4)
+
+    def test_contract_violation_applies_nothing(self):  # Req 2.3
+        bad = [dict(op="update", id="house_1", set=dict(center_m=[99.0, 15.0, 0.0]))]
+        r = self.store.patch("demo", 1, bad, "apply")
+        self.assertFalse(r["applied"])
+        self.assertIn("outside", r["contract_error"])
+        self.assertEqual(self.store.revision("demo"), 1)
+        path = [dict(op="add", entity=dict(id="x", type="house", center_m=[10, 10, 0], size_m=[2, 2, 2],
+                                           material_type="stone", asset_path="/Game/Evil"))]
+        self.assertIn("Asset paths", self.store.patch("demo", 1, path, "apply")["contract_error"])
+
+    def test_manual_edit_survives_unrelated_patch(self):  # Req 2.4 (R-04)
+        self.store.record_manual_edit("demo", "house_1", "material_type", "stone")
+        self.store.patch("demo", 1, [RIVER], "apply")
+        self.store.patch("demo", 2, [BRIDGE], "apply")
+        house = next(e for e in self.store.effective("demo")["entities"] if e["id"] == "house_1")
+        self.assertEqual(house["material_type"], "stone")
+
+    def test_conflict_with_manual_edit_is_explicit(self):  # R-04.3
+        self.store.record_manual_edit("demo", "house_1", "material_type", "stone")
+        op = [dict(op="update", id="house_1", set=dict(material_type="wood"))]
+        r = self.store.patch("demo", 1, op, "apply")
+        self.assertFalse(r["applied"])
+        self.assertEqual(r["conflicts"][0]["user_value"], "stone")
+        self.store.patch("demo", 1, op, "apply", on_conflict="keep_user")
+        self.assertEqual(next(e for e in self.store.effective("demo")["entities"] if e["id"] == "house_1")["material_type"], "stone")
+        self.store.patch("demo", 2, [dict(op="update", id="house_1", set=dict(material_type="mud"))], "apply", on_conflict="take_patch")
+        self.assertEqual(next(e for e in self.store.effective("demo")["entities"] if e["id"] == "house_1")["material_type"], "mud")
+        self.assertEqual(self.store.overrides("demo"), {})
+
+    def test_revert_creates_new_revision(self):  # R-04.4
+        self.store.patch("demo", 1, [RIVER], "apply")
+        w = self.store.revert("demo", 1, 2)
+        self.assertEqual(w["revision"], 3)
+        self.assertEqual(next(e for e in w["entities"] if e["id"] == "river_1")["size_m"][0], 12.0)
+        self.assertEqual(len(self.store.history("demo")), 3)
+
+    def test_fixed_bridge_reaches_both_banks(self):
+        self.store.patch("demo", 1, [RIVER], "apply")
+        r = self.store.patch("demo", 2, [BRIDGE], "preview")
+        self.assertTrue(r["bridge_checks_after"][0]["reaches_both_banks"])
+
+
+class PlaytestTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.store = WorldStore(os.path.join(self.tmp.name, "w"))
+        self.store.create("demo", "baseline")
+        self.scene = self.store.effective("demo")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_route_validation(self):  # Req 3.1
+        r = validate_route([[22.2, 31.1], [38, 37.5], [61.9, 37.5], [71.9, 43.85]], self.scene)
+        self.assertLessEqual(max(map(len, [r["waypoints_m"]])), 180)
+        # water start, edge start, single point, outside world, inside the house
+        for bad in [[[50, 20], [70, 20]], [[0.2, 10], [20, 10]], [[22, 31]], [[22, 31], [222, 31]], [[80, 15], [90, 15]]]:
+            with self.assertRaises(ToolError, msg=repr(bad)):
+                validate_route(bad, self.scene)
+        validate_route([[50, 37.5], [70, 37.5]], self.scene)  # starting on the bridge deck is allowed
+
+    def test_job_record_without_engine(self):  # Req 3.1, 3.3
+        jobs = Playtests(os.path.join(self.tmp.name, "runs"))
+        job = jobs.start("demo", 1, self.scene, [[22.2, 31.1], [38, 37.5], [61.9, 37.5], [71.9, 43.85]], "both", launch=False)
+        with open(os.path.join(jobs.path(job), "request.json"), encoding="utf-8") as f:
+            req = json.load(f)
+        self.assertEqual(req["scene_sha256"], __import__("world_store").scene_sha256(self.scene))
+        self.assertEqual(jobs.status(job)["phase"], "queued")
+        with self.assertRaises(ToolError):
+            jobs.path("../x")
+
+    def test_bridge_crossing_requires_opposite_bank(self):  # R-06
+        s = lambda x, f, g=True: dict(position=[x, 37.5, 0.9], grounded=g, floor_source_id=f)
+        crossed = [s(30, "terrain_1"), s(45, "bridge_1"), s(55, "bridge_1"), s(70, "terrain_1")]
+        back = [s(30, "terrain_1"), s(45, "bridge_1"), s(35, "terrain_1")]
+        fell = [s(30, "terrain_1"), s(45, "bridge_1"), s(58, "", False)]
+        self.assertTrue(worker.bridge_crossings(crossed, self.scene)[0]["crossed"])
+        self.assertFalse(worker.bridge_crossings(back, self.scene)[0]["crossed"])
+        self.assertFalse(worker.bridge_crossings(fell, self.scene)[0]["crossed"])
+        self.assertEqual(worker.floor_sequence(crossed), ["terrain_1", "bridge_1", "terrain_1"])
+
+
+class StdioTests(unittest.TestCase):
+    def test_tools_listed_over_stdio(self):  # Req 1-3 exposed via MCP
+        async def run():
+            params = StdioServerParameters(command=sys.executable, args=[os.path.join(HERE, "server.py")])
+            async with stdio_client(params) as (read, write):
+                async with ClientSession(read, write) as session:
+                    init = await asyncio.wait_for(session.initialize(), 30)
+                    tools = await session.list_tools()
+                    listed = await session.call_tool("list_worlds", {})
+                    return init.serverInfo.name, {t.name for t in tools.tools}, listed
+        name, tools, listed = asyncio.run(run())
+        self.assertEqual(name, "sketch-world")
+        self.assertTrue({"inspect_world", "apply_scene_patch", "run_playtest", "get_playtest", "cancel_playtest",
+                         "create_world", "record_manual_edit", "revert_world", "list_worlds"} <= tools)
+        self.assertFalse(listed.isError)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

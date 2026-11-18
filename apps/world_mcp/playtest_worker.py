@@ -1,0 +1,184 @@
+"""One MCP playtest: effective scene + route -> real Unreal run with frozen controllers.
+
+Reuses the existing sensor environment, PPO policy (experiments/rl_sensor) and transport
+(experiments/rl_path). Nothing is trained and no model file is written.
+"""
+import hashlib
+import json
+import sys
+import time
+import timeit
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / "experiments/rl_sensor"))
+sys.path.insert(0, str(ROOT / "experiments/rl_path"))
+from train import SensorEnv, ReactiveSensor  # noqa: E402
+from pilot import UnrealTransport  # noqa: E402
+import gymnasium as gym  # noqa: E402
+import numpy as np  # noqa: E402
+import torch  # noqa: E402
+from stable_baselines3 import PPO  # noqa: E402
+import matplotlib  # noqa: E402
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.patches import Rectangle  # noqa: E402
+
+sys.path.insert(0, str(HERE))
+from world_store import write_json  # noqa: E402
+
+POLICY = ROOT / "experiments/rl_sensor/artifacts/policy.zip"
+
+
+class Cancelled(Exception):
+    pass
+
+
+class InlineSceneEnv(SensorEnv):
+    """SensorEnv on a caller-provided scene document; no fixture obstacle is injected."""
+    def __init__(self, transport, route, waypoints, scene_json):
+        super().__init__(transport, route)
+        self.transport = transport  # bypass ObstacleProxy (obstacles are part of the scene)
+        self.scene_json = scene_json
+        self.user_waypoints = waypoints
+        self.training = False
+
+    def reset(self, seed=None, options=None):
+        gym.Env.reset(self, seed=seed)
+        self.route = self.base_route.copy()
+        self.waypoints = self.user_waypoints.copy()
+        self.index = 1; self.steps = 0; self.episode_return = 0.0
+        self.deviations = []; self.trace = []; self.start = self.route[0].copy()
+        self.spec = dict(x=0, y=0, width=0, depth=0)
+        self.state = self.transport.request(dict(op="reset", scene="inline", scene_json=self.scene_json,
+                                                 x=float(self.start[0]), y=float(self.start[1])))
+        if not self.state["grounded"]:
+            raise RuntimeError(f"Start point did not settle on ground in Unreal: {self.state['position']}")
+        self.previous_distance = np.linalg.norm(self.waypoints[1] - self.start)
+        self.initial_frame = self.state["frame"]
+        self.trace.append(self.state)
+        return self.obs(self.state), {}
+
+
+def floor_sequence(trace):
+    seq = []
+    for s in trace:
+        f = s.get("floor_source_id") if s.get("grounded") else ""
+        if f and (not seq or seq[-1] != f):
+            seq.append(f)
+    return seq
+
+
+def bridge_crossings(trace, scene):
+    """R-06: entry (land) -> deck (bridge floor) -> exit (land on the opposite bank)."""
+    rivers = [e for e in scene["entities"] if e["type"] == "river"]
+    out = []
+    for b in (e for e in scene["entities"] if e["type"] == "bridge"):
+        on = [i for i, s in enumerate(trace) if s.get("grounded") and s.get("floor_source_id") == b["id"]]
+        row = dict(bridge=b["id"], stepped_on_deck=bool(on), crossed=False)
+        if on and rivers:
+            r = min(rivers, key=lambda r: abs(r["center_m"][0] - b["center_m"][0]))
+            land = lambda s: s.get("grounded") and s.get("floor_source_id") not in ("", b["id"])
+            before = next((trace[i] for i in range(on[0], -1, -1) if land(trace[i])), None)
+            after = next((trace[i] for i in range(on[-1], len(trace)) if land(trace[i])), None)
+            cx = r["center_m"][0]
+            row.update(entry_position=before["position"][:2] if before else None,
+                       exit_position=after["position"][:2] if after else None,
+                       crossed=bool(before and after and (before["position"][0] - cx) * (after["position"][0] - cx) < 0))
+        out.append(row)
+    return out
+
+
+def plot(folder, scene, request, results):
+    W, H = scene["world_size_m"]
+    fig, ax = plt.subplots(figsize=(12, 12 * H / W + 1)); ax.set_facecolor("#dce6cb")
+    colors = dict(river="#96c9dc", bridge="#ac8962", house="#936c5e")
+    for e in scene["entities"]:
+        if e["type"] == "terrain":
+            continue
+        (x, y, _), (w, h, _) = e["center_m"], e["size_m"]
+        ax.add_patch(Rectangle((x - w / 2, y - h / 2), w, h, color=colors.get(e["type"], "#888"), zorder=1 if e["type"] == "river" else 2))
+        ax.text(x, y, e["id"], ha="center", va="center", fontsize=8, zorder=5)
+    ax.plot(*np.array(request["points_m"]).T, "--", color="#ce4f48", lw=3, label="requested route", zorder=3)
+    for r, color in zip(results, ["#205c89", "#7a4898"]):
+        p = np.array([s["position"] for s in r["trace"]])
+        ax.plot(*p[:, :2].T, color=color, lw=2, label=f"{r['controller']}: {r['result']}", zorder=4)
+        ax.scatter(*p[-1, :2], color=color, s=50, marker="x" if r["result"] == "fall" else "o", zorder=6)
+    ax.set(xlim=(0, W), ylim=(H, 0), xlabel="X (m)", ylabel="Y (m)",
+           title=f"{request['world']} r{request['world_revision']} — recorded Unreal movement")
+    ax.set_aspect("equal"); ax.legend(loc="lower right"); fig.tight_layout()
+    fig.savefig(folder / "result.png", dpi=120); plt.close(fig)
+
+
+def main(folder):
+    t0 = timeit.default_timer()
+    created = json.loads((folder / "status.json").read_text(encoding="utf-8"))["created_at"]
+    transport, results = None, []
+
+    def status(phase, message, **extra):
+        write_json(folder / "status.json", dict(phase=phase, message=message, created_at=created,
+                                                elapsed_s=round(time.time() - created, 2), **extra))
+        print("STATUS", phase, message, flush=True)
+
+    def cancel():
+        if (folder / "cancel").exists():
+            raise Cancelled()
+    try:
+        req = json.loads((folder / "request.json").read_text(encoding="utf-8"))
+        scene = req["scene"]
+        scene_json = json.dumps(scene, separators=(",", ":"))
+        policy_hash = hashlib.sha256(POLICY.read_bytes()).hexdigest()
+        controllers = ["ppo", "reactive"] if req["controller"] == "both" else [req["controller"]]
+        torch.set_num_threads(2)
+        model = PPO.load(POLICY, device="cpu") if "ppo" in controllers else None
+        cancel(); status("starting", "Starting Unreal (NullRHI)", progress=0)
+        transport = UnrealTransport(output_dir=folder); cancel()
+        env = InlineSceneEnv(transport, np.array(req["points_m"]), np.array(req["waypoints_m"]), scene_json)
+        for k, controller in enumerate(controllers):
+            obs, _ = env.reset(seed=0); reactive = ReactiveSensor()
+            while True:
+                cancel()
+                action = model.predict(obs, deterministic=True)[0] if controller == "ppo" else reactive.action(obs)
+                obs, _, done, truncated, info = env.step(action)
+                if env.steps % 16 == 0 or done or truncated:
+                    status("running", f"{controller} walking", controller=controller, trial=k + 1, trials=len(controllers),
+                           progress=round(env.index / (len(env.waypoints) - 1), 3), simulation_s=info["simulation_s"])
+                if done or truncated:
+                    break
+            last = env.trace[-1]["position"]
+            results.append(dict(controller=controller, controller_kind="learned PPO policy (frozen)" if controller == "ppo"
+                                else "hand-written reactive sensor controller (reference, not RL)",
+                                result=info["result"], success=info["success"], fell=info["fell"],
+                                checkpoints_reached=info["checkpoints"], total_checkpoints=len(env.waypoints) - 1,
+                                simulation_s=round(info["simulation_s"], 3), actions=info["steps"],
+                                mean_deviation_m=round(info["mean_deviation_m"], 3), final_position_m=[round(v, 3) for v in last],
+                                floor_sequence=floor_sequence(env.trace), bridge_crossings=bridge_crossings(env.trace, scene),
+                                trace=env.trace))
+        status("finishing", "Writing results", progress=1)
+        transport.close(); transport = None
+        if hashlib.sha256(POLICY.read_bytes()).hexdigest() != policy_hash:
+            raise RuntimeError("Policy file changed during the test")
+        meta = dict(world=req["world"], world_revision=req["world_revision"], scene_sha256=req["scene_sha256"],
+                    policy_sha256=policy_hash, training=False, wall_s=round(timeit.default_timer() - t0, 3),
+                    startup_s=None, physics="Unreal CharacterMovement, 4 × 1/30 s frames per action, NullRHI",
+                    checkpoint_radius_m=1.25, limit="300 actions / 40 simulated s",
+                    note="A failed run is evidence about this controller in this scene, not proof the route is impossible.")
+        write_json(folder / "result.json", dict(metadata=meta, route=dict(points_m=req["points_m"], length_m=req["length_m"]),
+                                                results=results))
+        plot(folder, scene, req, results)
+        status("completed", "Playtest completed", progress=1,
+               summary=[{k: r[k] for k in ("controller", "result", "simulation_s")} for r in results])
+    except Cancelled:
+        status("cancelled", "Cancelled", progress=0)
+    except Exception as error:
+        import traceback
+        traceback.print_exc()
+        status("failed", f"{type(error).__name__}: {error}", progress=0)
+    finally:
+        if transport:
+            transport.close()
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]))
