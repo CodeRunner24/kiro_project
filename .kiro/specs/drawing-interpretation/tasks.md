@@ -1,0 +1,26 @@
+# Tasks: Drawing interpretation
+
+- [x] 1. Record Ollama inventory (model id, capability, quantization) and hardware
+  - _Requirements: 1.2_
+- [x] 2. Probe Gemma on 3 code-drawn maps with hidden ground truth; IoU, center error, missing/extra (`experiments/ollama_sketch/`)
+  - _Requirements: 1.1–1.5_
+- [x] 3. Scale note reading + palette geometry + scale modes on 2 drawings (`experiments/sketch_revision/`)
+  - _Requirements: 2.1, 3.1, 3.3_
+- [x] 4. Store description, drawing color, material suggestion; map material through the app catalog
+  - _Requirements: 3.1, 3.2, 3.4_
+- [x] 5. AI-generated freehand-style test images; record failure of fixed-RGB extractor and reject unreliable candidates (`experiments/imagegen_probe/`)
+  - _Requirements: 2.3_
+- [x] 6. `true_bridge_spans_river` end-contact rule + 8 unit tests; raw JSON kept, results in `*.checked.json`
+  - _Requirements: 4.1–4.3_
+- [x] 7. Combined objects + red route + scale in one JSON and meter plane; offline HTML report (`experiments/combined_scene_route/`)
+  - _Requirements: 5.1–5.3_
+- [ ] 8. SAM 3.1 masks for precise geometry → see `.kiro/specs/sam31-segmentation/tasks.md`
+  - _Requirements: 2.1_
+- [ ] 9. Replace bank boxes in the bridge check with bank polygons/masks (curved rivers)
+  - _Requirements: 4.1_
+- [ ] 10. Convert combined JSON into a valid scene JSON (schema v2) and load it in Unreal
+  - _Requirements: 2.1, 5.1_
+- [ ] 11. Correction/approval UI for labels, boundaries and scale before generation
+  - _Requirements: 6.2_
+- [ ] 12. Held-out set of real human drawings and phone photos, separate from development inputs; report separately from synthetic results
+  - _Requirements: 6.1_

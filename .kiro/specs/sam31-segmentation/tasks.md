@@ -1,0 +1,25 @@
+# Tasks: SAM 3.1 object masks
+
+- [x] 1. Verify official model name, checkpoint, license and prerequisites
+  - `facebook/sam3.1` / `sam3.1_multiplex.pt`, gated (manual), SAM License, Python ≥3.12, torch ≥2.7, CUDA ≥12.6
+  - _Requirements: 1.3_
+- [x] 2. Install code and environment on D:
+  - Cloned `facebookresearch/sam3` (commit 31cb7e6) to `D:\sketchworld_models\sam3`; uv venv Python 3.12.16; torch 2.10.0+cu128; `pip install -e`
+  - Undeclared imports had to be added: `einops`, `triton-windows` (<3.7, Windows build of Triton), `pycocotools`, `psutil`
+  - Verified: CUDA 12.8 available, RTX 5070 Ti capability (12, 0), GPU matmul OK, `build_sam3_image_model` / `Sam3Processor` import
+  - _Requirements: 1.1, 1.2_
+- [ ] 3. Download the gated checkpoint (needs user: HF access approval + `hf auth login`)
+  - `HF_HOME=D:\sketchworld_models\hf-home`; record SHA-256 and size
+  - _Requirements: 1.1, 1.2, 1.3_
+- [ ] 4. Write `experiments/sam31_masks/probe.py` and run it on the combined input
+  - Raw masks, scores, boxes, timings, VRAM peak; release VRAM at end
+  - _Requirements: 2.1, 3.2_
+- [ ] 5. Write `analyze.py` + unit tests on synthetic masks
+  - Rotated rects, polygons, centerlines; meters via recorded corners and 50 × 30 m
+  - _Requirements: 2.2, 2.3, 2.4_
+- [ ] 6. Compare SAM vs Gemma vs approximate reference on the same image
+  - _Requirements: 3.1_
+- [ ] 7. Create the second input (tilted bridge, curved road) and repeat 4–6
+  - _Requirements: 3.3_
+- [ ] 8. Offline HTML report, README, TODO update; verify previous experiment hashes unchanged
+  - _Requirements: 4.1, 4.2_

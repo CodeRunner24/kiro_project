@@ -1,0 +1,16 @@
+---
+inclusion: always
+---
+# Product: Sketch World (Kiroween 2026, Frankenstein category)
+
+Turn a top-down drawing of an outdoor map (terrain, forest, river, road, house, bridge) into an editable Unreal Engine world. Apply drawing revisions without losing the user's manual edits, and test the result with a trained RL character.
+
+- Scope is outdoor worlds. The old room/door idea in `plans_rules_htmls_documents/` is NOT the accepted scope.
+- Deadline: 5 Dec 2026 01:00 Turkey time (4 Dec 14:00 PT). Submission needs English description, public repo, <3 min real demo video, and a write-up of how Kiro was used.
+- Requirement IDs R-01..R-11 and the current plan live in `todos/sketch_world_todo.md` (read it when planning; it is too large to include every turn). Reference requirement IDs in specs, tests and commit messages.
+- The user writes in Turkish; reply in Turkish unless asked otherwise. Project reports are HTML (offline, images embedded), not Markdown.
+
+## Current state (keep updated)
+- Working: JSON → Unreal C++ actors in meters with stable IDs and override preservation; local Gemma reads labels/scale; CV extracts red route from photos; PPO controls real Unreal CharacterMovement; Route Lab web app.
+- Weak: precise object geometry from images (model boxes are axis-aligned and often misplaced).
+- Next decided step: try SAM 3.1 locally for object masks (see `.kiro/specs/sam31-segmentation/`).

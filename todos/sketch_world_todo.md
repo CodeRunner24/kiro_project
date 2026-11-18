@@ -290,4 +290,11 @@ Kullanım: [Rota Atölyesi](../apps/route_lab/README.md). Görsel doğrulama: [H
 - [ ] SAM 3.1 ile nesne maskelerini çıkarıp mevcut Gemma kutularıyla aynı görselde karşılaştır. Maskelerden ev/köprü için açı ve boyut, orman için çokgen, nehir/yol için kıvrımlı sınır çıkarımını değerlendir. Kırmızı rota ve nesneler aynı koordinat düzleminde tek JSON'da korunacak.
 - [ ] Mevcut görsel ve eğik köprü/kıvrımlı yol içeren ikinci örnekte şekil, konum, açı ve süreleri ölç; gerçek telefon fotoğrafı başarısı olarak sunma. SAM 3.1'in bu çizimlerde başarısı henüz bilinmiyor.
 
+## Kiro çalışma düzeni ve SAM 3.1 kurulumu — 18 Kasım 2026
+
+- [x] `.kiro/steering/` (product, tech, structure, evidence-rules, scene-contract), `.kiro/hooks/` (sahne sözleşmesi, hızlı Python testleri, tur sonu kanıt kontrolü) ve `scripts/kiro_checks.py` eklendi. 12 sahne ve 35 Python testi geçti.
+- [x] `.kiro/specs/` altında spec'ler: `scene-to-unreal`, `drawing-interpretation`, `rl-playtest`, `route-lab`, `sam31-segmentation`, `kiro-world-tools` (MCP). Gereksinim kimlikleri R-01…R-11 ile bağlı.
+- [x] SAM 3.1 resmi kodu ve Python 3.12 + torch 2.10.0 cu128 ortamı `D:\sketchworld_models\` altına kuruldu; GPU'da import ve CUDA doğrulandı. Checkpoint (`facebook/sam3.1`, gated) henüz indirilmedi: Hugging Face erişim onayı ve geçerli token gerekiyor.
+- [ ] Kiro MCP araçları (`inspect_world`, `apply_scene_patch`, `run_playtest`) — `.kiro/specs/kiro-world-tools/`.
+
 Devam noktası: `experiments/combined_scene_route/README.md`; mevcut ham yanıtı yeniden model çalıştırmadan incelemek için `python -u experiments/combined_scene_route/probe.py --analyze-only`.

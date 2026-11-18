@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Scene contract check",
+      "description": "R-02/R-09: when a scene fixture, the C++ parser or the Python mirror changes, validate all scenes against the contract and self-test the validator.",
+      "trigger": "PostFileSave",
+      "matcher": "(Content[\\\\/]Scenes[\\\\/].*\\.json|SceneDefinition\\.(cpp|h)|kiro_checks\\.py)$",
+      "action": { "type": "command", "command": "python scripts/kiro_checks.py --scenes" },
+      "timeout": 30
+    }
+  ]
+}

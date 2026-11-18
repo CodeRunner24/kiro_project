@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Evidence claim review",
+      "description": "Before finishing a turn that touched experiments or reports, re-check claims against evidence-rules.md.",
+      "trigger": "Stop",
+      "action": {
+        "type": "agent",
+        "prompt": "If this turn changed files under experiments/, apps/ or todos/, re-read the claims you made to the user against .kiro/steering/evidence-rules.md: every number has its sample count/timing source, raw model output was not edited, nothing synthetic is called a real photo/drawing, and no scripted controller is called RL. If something is wrong, correct it now; otherwise do nothing."
+      }
+    }
+  ]
+}

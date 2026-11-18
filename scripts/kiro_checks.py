@@ -1,0 +1,152 @@
+"""Fast project checks used by Kiro hooks and by hand.
+
+    python scripts/kiro_checks.py            # scene contract + all unit tests
+    python scripts/kiro_checks.py --scenes   # scene contract only
+    python scripts/kiro_checks.py --tests    # unit tests only
+
+The scene check mirrors FSketchSceneParser::Parse in
+unreal/SketchWorld/Source/SketchWorld/SceneDefinition.cpp. If the C++ rules
+change, update validate_scene() in the same commit.
+"""
+import argparse
+import copy
+import glob
+import json
+import math
+import os
+import subprocess
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SCENES = os.path.join(ROOT, "unreal", "SketchWorld", "Content", "Scenes", "*.json")
+TEST_DIRS = [
+    "apps/route_lab",
+    "experiments/imagegen_probe",
+    "experiments/rl_path",
+    "experiments/rl_sensor",
+    "experiments/sketch_revision",
+]
+TYPES = {"terrain", "river", "house", "bridge"}
+MATERIALS = {"grass", "water", "brick", "wood", "mud", "stone"}
+EPS = 0.001
+
+
+def _int_in(v, lo, hi):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and lo <= v <= hi and v == math.floor(v)
+
+
+def _vec(obj, key, n):
+    v = obj.get(key)
+    if not isinstance(v, list) or len(v) != n:
+        return None
+    if not all(isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) for x in v):
+        return None
+    return [float(x) for x in v]
+
+
+def validate_scene(s):
+    """Return None when valid, otherwise the first error (same order as C++)."""
+    if not isinstance(s, dict):
+        return "Invalid JSON object"
+    if s.get("schema_version") != 1 or s.get("units") != "meters" or not _int_in(s.get("scene_revision"), 1, 1_000_000) or not _int_in(s.get("base_revision"), 0, 1_000_000):
+        return "Require schema_version=1, units=meters, bounded integer revision/base_revision"
+    w = _vec(s, "world_size_m", 2)
+    if not w or not (10 <= w[0] <= 1000 and 10 <= w[1] <= 1000):
+        return "MVP world_size_m must be 10..1000 meters per axis"
+    ents = s.get("entities")
+    if not isinstance(ents, list) or len(ents) > 100:
+        return "Require entities array with at most 100 entities"
+    ids, terrain, river = set(), [], []
+    for e in ents:
+        if not isinstance(e, dict):
+            return "Entity must be object"
+        eid, c, z = e.get("id"), _vec(e, "center_m", 3), _vec(e, "size_m", 3)
+        if not isinstance(eid, str) or not eid or len(eid) > 64 or eid in ids or e.get("type") not in TYPES or e.get("material_type") not in MATERIALS or not c or not z:
+            return f"Invalid/duplicate entity ID, type, material key, or numeric geometry ({eid!r})"
+        if min(z) <= 0 or max(z) > 1000 or abs(c[2]) > 100 or c[0] - z[0] / 2 < -EPS or c[1] - z[1] / 2 < -EPS or c[0] + z[0] / 2 > w[0] + EPS or c[1] + z[1] / 2 > w[1] + EPS:
+            return f"Entity dimensions invalid or footprint outside declared world ({eid})"
+        if "asset_path" in e or "material_path" in e:
+            return f"Asset paths are forbidden; use catalog material_type keys ({eid})"
+        ids.add(eid)
+        (terrain if e["type"] == "terrain" else river if e["type"] == "river" else []).append((c, z))
+    if len(terrain) != 1 or len(river) != 1:
+        return "MVP requires one terrain and one straight river"
+    (tc, tz), (rc, rz) = terrain[0], river[0]
+    near = lambda a, b: abs(a - b) <= 1e-8
+    if not (near(tz[0], w[0]) and near(tz[1], w[1]) and near(tc[0], w[0] / 2) and near(tc[1], w[1] / 2) and near(tc[2], 0) and near(rc[2], 0)
+            and near(rz[1], w[1]) and near(rc[1], w[1] / 2) and rc[0] - rz[0] / 2 > 0 and rc[0] + rz[0] / 2 < w[0]):
+        return "MVP terrain must match bounds at z=0; river must cross full Y extent at z=0 with two land banks"
+    return None
+
+
+def self_test(sample):
+    """The validator must reject known-bad mutations of a valid scene."""
+    def mutated(fn):
+        s = copy.deepcopy(sample)
+        fn(s)
+        return s
+    river = lambda s: next(e for e in s["entities"] if e["type"] == "river")
+    cases = {
+        "duplicate id": lambda s: s["entities"].append(copy.deepcopy(s["entities"][-1])),
+        "unknown material": lambda s: s["entities"][-1].update(material_type="lava"),
+        "asset path": lambda s: s["entities"][-1].update(asset_path="/Game/X"),
+        "outside world": lambda s: s["entities"][-1].update(center_m=[s["world_size_m"][0], 1, 0]),
+        "centimeters": lambda s: s.update(units="centimeters"),
+        "river touches edge": lambda s: river(s).update(center_m=[river(s)["size_m"][0] / 2, river(s)["center_m"][1], 0]),
+    }
+    return [name for name, fn in cases.items() if validate_scene(mutated(fn)) is None]
+
+
+def check_scenes():
+    files = sorted(glob.glob(SCENES))
+    bad = 0
+    for f in files:
+        try:
+            with open(f, encoding="utf-8") as h:
+                err = validate_scene(json.load(h))
+        except (OSError, ValueError) as ex:
+            err = f"unreadable: {ex}"
+        if err:
+            bad += 1
+            print(f"FAIL scene {os.path.relpath(f, ROOT)}: {err}")
+    if files:
+        with open(files[0], encoding="utf-8") as h:
+            missed = self_test(json.load(h))
+        for name in missed:
+            bad += 1
+            print(f"FAIL validator self-test accepted bad scene: {name}")
+    print(f"scenes: {len(files)} checked, {bad} problem(s)")
+    return bad == 0
+
+
+def check_tests():
+    ok = True
+    for d in TEST_DIRS:
+        t = time.perf_counter()
+        p = subprocess.run([sys.executable, "-m", "unittest", "discover", "-p", "test_*.py"], cwd=os.path.join(ROOT, d), capture_output=True, text=True)
+        tail = [l for l in p.stderr.strip().splitlines() if l.startswith(("Ran ", "OK", "FAILED"))]
+        print(f"{'PASS' if p.returncode == 0 else 'FAIL'} tests {d} ({time.perf_counter() - t:.1f}s): {' | '.join(tail)}")
+        if p.returncode:
+            ok = False
+            print(p.stderr[-3000:])
+    return ok
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--scenes", action="store_true")
+    ap.add_argument("--tests", action="store_true")
+    a = ap.parse_args()
+    both = not (a.scenes or a.tests)
+    ok = True
+    if a.scenes or both:
+        ok &= check_scenes()
+    if a.tests or both:
+        ok &= check_tests()
+    print("KIRO CHECKS:", "PASS" if ok else "FAIL")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

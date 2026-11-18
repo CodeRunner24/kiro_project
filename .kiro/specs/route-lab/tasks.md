@@ -1,0 +1,25 @@
+# Tasks: Route Lab
+
+- [x] 1. Route contract and preview with checkpoints, warnings and `preview_hash`
+  - _Requirements: 1.1, 1.2, 1.4_
+- [x] 2. Flask server, single-job runner, cancel, reload restore, localhost + origin check
+  - _Requirements: 3.2, 3.3, 4.1_
+- [x] 3. Worker running frozen sensor PPO and reactive controller on real Unreal; per-run outputs
+  - _Requirements: 3.1, 3.4, 3.5_
+- [x] 4. Drawing UI with undo/clear/reverse, import/export, replay, stale-preview guard
+  - _Requirements: 1.1, 1.3_
+- [x] 5. Real Chromium validation: forward route (both pass), reverse route (PPO timeout, controller pass), edge cases, mobile
+  - _Requirements: 1, 3_
+- [x] 6. Photo upload with EXIF, frame detection or 4 manual corners, CV route extraction, ambiguity rejection, reverse direction
+  - 5 controlled inputs: mean error 0.071–0.916 px; extraction 0.14–0.28 s
+  - _Requirements: 2.1–2.5_
+- [x] 7. Photo and point hashes in route record; immutable extraction folders
+  - _Requirements: 2.6_
+- [x] 8. Fix route-length variable clash and Windows status-file sharing error; regression tests
+  - _Requirements: 3.3_
+- [ ] 9. Use a scene generated from the user's drawing (and its world size) instead of the fixed 100 × 75 m scene
+  - _Requirements: 5.1_
+- [ ] 10. Live 3D view of the run
+  - _Requirements: 5.2_
+- [ ] 11. Measure on real phone photos of human drawings (separate dataset)
+  - _Requirements: 2.3_
