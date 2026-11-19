@@ -278,6 +278,34 @@ def entities_from_masks(masks, world_size_m, shape):
         if pts:
             e["tree_points_m"] = pts; e["provenance"]["trees"] = f"{len(pts)} drawn trees placed at their mask centers"
         ents.append(e)
+    simple = dict(rock=("stone", 1.6), lake=("water", 0.2), tower=("stone", 7.0), hill=("grass", None))
+    for typ, (mat, height) in simple.items():
+        for i, mk in enumerate(sorted(masks.get(typ, []), key=lambda q: bbox(q)[0]), 1):
+            x0, y0, x1, y1 = bbox(mk); sxm, sym = round((x1 - x0) * sx, 3), round((y1 - y0) * sy, 3)
+            hgt = height if height is not None else round(min(3.0, 0.3 * min(sxm, sym)), 2)
+            ents.append(dict(id=f"{typ}_{i}", type=typ, center_m=m((x0 + x1) / 2, (y0 + y1) / 2) + [0.0], size_m=[sxm, sym, hgt],
+                             material_type=mat, drawing_color="", description="",
+                             provenance=dict(geometry=src + "; mask bbox", **({"height": "app default"} if typ != "hill" else {"height": "0.3 x footprint (app rule)"}))))
+    fid = 0
+    for mk in masks.get("fence", [])[:4]:
+        # Dashed lines: join dashes, then one straight segment per joined run (line fit + extreme projections).
+        joined = cv2.dilate(mk, np.ones((25, 25), np.uint8))
+        n, lab, st, _ = cv2.connectedComponentsWithStats(joined, 8)
+        for j in range(1, n):
+            ys, xs = np.nonzero((lab == j) & (mk > 0))
+            if len(xs) < 30:
+                continue
+            pts = np.stack([xs, ys], 1).astype(np.float32); vx, vy, x0, y0 = cv2.fitLine(pts, cv2.DIST_L2, 0, .01, .01).ravel()
+            proj = (pts[:, 0] - x0) * vx + (pts[:, 1] - y0) * vy; a, b = proj.min(), proj.max()
+            path = [m(x0 + vx * a, y0 + vy * a), m(x0 + vx * b, y0 + vy * b)]; xs_m, ys_m = [q[0] for q in path], [q[1] for q in path]
+            same = lambda e: e["type"] == "fence" and min(np.hypot(*np.subtract(e["path_m"][0], path[0])) + np.hypot(*np.subtract(e["path_m"][1], path[1])),
+                                                          np.hypot(*np.subtract(e["path_m"][0], path[1])) + np.hypot(*np.subtract(e["path_m"][1], path[0]))) < 3.0
+            if any(same(e) for e in ents):
+                continue  # the same dashed line found by two candidates
+            fid += 1
+            ents.append(dict(id=f"fence_{fid}", type="fence", center_m=[round((min(xs_m) + max(xs_m)) / 2, 3), round((min(ys_m) + max(ys_m)) / 2, 3), 0.0],
+                             size_m=[round(max(max(xs_m) - min(xs_m), .3), 3), round(max(max(ys_m) - min(ys_m), .3), 3), 1.0], path_m=path,
+                             material_type="wood", drawing_color="gray", description="", provenance=dict(geometry=src + "; dashes joined, line fit")))
     for i, mk in enumerate(masks.get("road", [])[:1], 1):
         sk = thin(mk > 0); est = (mk.sum() / 255) / max(int(sk.sum()), 1); sk = prune(sk, max(3, est))
         try:

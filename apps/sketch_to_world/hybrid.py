@@ -1,4 +1,4 @@
-"""Hybrid geometry: SAM 3.1 drafts masks -> Gemma verifies/rejects and lists what is missing -> SAM refines from Gemma's box.
+﻿"""Hybrid geometry: SAM 3.1 drafts masks -> Gemma verifies/rejects and lists what is missing -> SAM refines from Gemma's box.
 
 Runs in the SAM env (Python 3.12, torch cu128):
     D:\\sketchworld_models\\sam3-env\\Scripts\\python.exe -u apps/sketch_to_world/hybrid.py <image> <out_dir>
@@ -24,14 +24,17 @@ sys.path.insert(0, str(HERE))
 import extract as cvx  # noqa: E402  (CV fallback candidates for objects SAM cannot name)
 
 GEMMA = "gemma4:12b"
-SAM_PROMPTS = {"house": "house", "tree": "trees", "river": "blue river", "road": "dirt path", "bridge": "wooden bridge"}
+SAM_PROMPTS = {"house": "house", "tree": "trees", "river": "blue river", "road": "dirt path", "bridge": "wooden bridge",
+               "rock": "gray rock", "lake": "round blue lake", "tower": "purple tower", "fence": "dashed fence line", "hill": "hill contour rings"}
+TYPES = "river, bridge, house, tree, forest, road, rock, lake, tower, fence, hill"
 CKPT = Path(r"D:\sketchworld_models\sam31_checkpoint.json")
 
 
-def gemma(prompt, img_bgr, out, tag):
+def gemma(prompt, img_bgr, out, tag, extra=()):
+    imgs = [img_bgr, *extra]
     body = dict(model=GEMMA, think=False, stream=True, format="json", keep_alive="5m",
-                options=dict(temperature=0, seed=42, num_ctx=8192, num_predict=2600),
-                messages=[dict(role="user", content=prompt, images=[base64.b64encode(cv2.imencode(".png", img_bgr)[1]).decode()])])
+                options=dict(temperature=0, seed=42, num_ctx=12288, num_predict=2600),
+                messages=[dict(role="user", content=prompt, images=[base64.b64encode(cv2.imencode(".png", i)[1]).decode() for i in imgs])])
     t = time.perf_counter(); content = ""
     with requests.post("http://127.0.0.1:11434/api/chat", json=body, stream=True, timeout=(10, 600)) as r:
         r.raise_for_status()
@@ -40,6 +43,8 @@ def gemma(prompt, img_bgr, out, tag):
                 content += json.loads(line).get("message", {}).get("content", "")
     wall = round(time.perf_counter() - t, 2)
     cv2.imwrite(str(out / f"{tag}.input.png"), img_bgr)
+    for j, e in enumerate(extra):
+        cv2.imwrite(str(out / f"{tag}.input{j + 2}.png"), e)
     (out / f"{tag}.gemma.json").write_text(json.dumps(dict(prompt=prompt, content=content, wall_s=wall), indent=2, ensure_ascii=False), encoding="utf-8")
     return json.loads(content), wall
 
@@ -65,12 +70,30 @@ def draw_marks(img, cands):
     return m
 
 
+def contact_sheet(img, cands, tile=200, cols=6):
+    """Each candidate cropped with context and its mask outlined, big enough for the model to read."""
+    rows = (len(cands) + cols - 1) // cols; sheet = np.full((rows * (tile + 24), cols * tile, 3), 255, np.uint8); h, w = img.shape[:2]
+    for i, c in enumerate(cands):
+        ys, xs = np.nonzero(c["mask"]); x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max(); pad = int(max(x1 - x0, y1 - y0) * .35) + 12
+        X0, Y0, X1, Y1 = max(0, x0 - pad), max(0, y0 - pad), min(w, x1 + pad), min(h, y1 + pad)
+        crop = img[Y0:Y1, X0:X1].copy(); cnts, _ = cv2.findContours(c["mask"][Y0:Y1, X0:X1], cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        cv2.drawContours(crop, cnts, -1, (255, 0, 160), 2)
+        s = tile / max(crop.shape[:2]); crop = cv2.resize(crop, (max(1, int(crop.shape[1] * s)), max(1, int(crop.shape[0] * s))))
+        r, q = divmod(i, cols); oy, ox = r * (tile + 24), q * tile
+        sheet[oy + 24:oy + 24 + crop.shape[0], ox:ox + crop.shape[1]] = crop
+        cv2.putText(sheet, f"#{i + 1}", (ox + 4, oy + 18), cv2.FONT_HERSHEY_SIMPLEX, .6, (0, 0, 0), 2)
+        cv2.rectangle(sheet, (ox, oy), (ox + tile - 1, oy + tile + 23), (200, 200, 200), 1)
+    return sheet
+
+
 def to_u8(mask):
     return (mask > 0).astype(np.uint8) * 255
 
 
 def run(image_path, out):
     out.mkdir(parents=True, exist_ok=True)
+    for old in out.glob("final_*.png"):
+        old.unlink()  # never mix masks from an earlier run
     img = cv2.imread(str(image_path)); h, w = img.shape[:2]; log = dict(steps=[])
     from sam3.model_builder import build_sam3_image_model
     from sam3.model.sam3_image_processor import Sam3Processor
@@ -103,24 +126,39 @@ def run(image_path, out):
     log["steps"].append(dict(step="draft", candidates=[{k: v for k, v in c.items() if k != "mask"} for c in cands]))
 
     # 2) Gemma verifies every candidate and lists missing objects with a grid box
-    prompt = ("Overhead outdoor sketch with a labelled 0..1000 grid (x right, y down). Numbered pink outlines are candidate "
-              "masks from a segmentation model. For EVERY number decide the object type it covers: river, bridge, house, tree, "
-              "forest, road, or reject (wrong / text / red route / partial duplicate). Then list objects visible in the drawing "
-              "that NO candidate covers, with an approximate grid box. A house includes its roof. The road is the thick brown path, "
-              "not the thin red line. Return JSON only: {\"candidates\": [{\"id\": 1, \"type\": \"house|...|reject\"}], "
-              "\"missing\": [{\"type\": \"...\", \"bbox\": [xmin, ymin, xmax, ymax]}], \"dimension_text\": \"...\"}")
-    verdict, gw = gemma(prompt, draw_marks(img, cands), out, "verify")
+    proposals = "; ".join(f"#{i + 1}: {c['proposed']} ({c['source']})" for i, c in enumerate(cands))
+    prompt = ("Image 1: an overhead outdoor sketch with a labelled 0..1000 grid (x right, y down); numbered pink outlines are candidate "
+              "masks. Image 2: a contact sheet with each candidate #N cropped and enlarged. A segmentation model proposed these types: "
+              + proposals + ". For EVERY candidate confirm the proposed type or correct it to one of: " + TYPES + ", or reject "
+              "(wrong, text, red route, duplicate, or anything inside the LEGEND box). Small dark-green circles with a trunk are trees, "
+              "not towers. Use the legend, if present, to learn the symbols. Then list objects visible in the drawing that NO candidate "
+              "covers, with an approximate grid box. A house includes its roof. When the legend shows a symbol (shape AND colour) for a type, "
+              "every drawn object with that shape and colour is that type (e.g. a purple pointed building is a tower if the legend says so). "
+              "Return JSON only: {\"legend_bbox\": [xmin, ymin, xmax, ymax] or null, \"candidates\": [{\"id\": 1, "
+              "\"type\": \"...\"}], \"missing\": [{\"type\": \"...\", \"bbox\": [xmin, ymin, xmax, ymax]}], \"dimension_text\": \"...\"}")
+    verdict, gw = gemma(prompt, draw_marks(img, cands), out, "verify", extra=[contact_sheet(img, cands)])
     log["gemma_verify_s"] = gw
+    # Deterministic rule: nothing inside the legend box is part of the world.
+    lb = verdict.get("legend_bbox"); legend = None
+    if isinstance(lb, list) and len(lb) == 4 and all(isinstance(v, (int, float)) for v in lb):
+        legend = [lb[0] / 1000 * w, lb[1] / 1000 * h, lb[2] / 1000 * w, lb[3] / 1000 * h]
+    def in_legend(mask):
+        if not legend: return False
+        ys, xs = np.nonzero(mask); cx, cy = xs.mean(), ys.mean()
+        return legend[0] <= cx <= legend[2] and legend[1] <= cy <= legend[3]
+    log["legend_bbox_px"] = legend
     kept = {}
     for v in verdict.get("candidates", []):
         i, typ = v.get("id"), v.get("type")
-        if isinstance(i, int) and 1 <= i <= len(cands) and typ and typ != "reject":
+        if isinstance(i, int) and 1 <= i <= len(cands) and typ and typ != "reject" and not in_legend(cands[i - 1]["mask"]):
             kept.setdefault(typ, []).append(cands[i - 1]["mask"])
     # 3) Missing objects -> SAM box prompt -> mask
     refined = []
     for mi in verdict.get("missing", []):
         b = mi.get("bbox")
         if not (isinstance(b, list) and len(b) == 4):
+            continue
+        if legend and legend[0] <= (b[0] + b[2]) / 2000 * w <= legend[2] and legend[1] <= (b[1] + b[3]) / 2000 * h <= legend[3]:
             continue
         x0, y0, x1, y1 = [v / 1000 for v in b]
         with torch.inference_mode(), torch.autocast("cuda", dtype=torch.bfloat16):
@@ -129,10 +167,37 @@ def run(image_path, out):
         proc.reset_all_prompts(state)
         if len(sc):
             m = to_u8(ms[int(sc.argmax())] > .5)
+            red = cvx.red_mask(cv2.cvtColor(img, cv2.COLOR_BGR2HSV))
+            near_red = float((cv2.dilate(red, np.ones((41, 41), np.uint8)) & m).sum()) / max(float(m.sum()), 1.0)  # mask area hugging the red line
+            if mi.get("type") in ("road", "fence") and (near_red > .4 or m.sum() / 255 > .25 * h * w):
+                refined.append(dict(type=mi.get("type"), gemma_bbox=b, rejected="looks like the red route or is too large")); continue
             kept.setdefault(mi.get("type"), []).append(m)
             refined.append(dict(type=mi.get("type"), gemma_bbox=b, sam_score=round(float(sc.max()), 3), area_px=int(m.sum() // 255)))
         else:
             refined.append(dict(type=mi.get("type"), gemma_bbox=b, sam_score=None, area_px=0))
+    # A "road" or "fence" that mostly hugs the red line is the route, not a road.
+    red_all = cv2.dilate(cvx.red_mask(cv2.cvtColor(img, cv2.COLOR_BGR2HSV)), np.ones((41, 41), np.uint8))
+    for typ in ("road", "fence"):
+        if typ in kept:
+            kept[typ] = [mk for mk in kept[typ] if float((red_all & mk).sum()) / max(float(mk.sum()), 1.0) <= .25]
+            if not kept[typ]: kept.pop(typ)
+    # Duplicates: same type, IoU > 0.5 -> one mask.
+    for typ, ms in list(kept.items()):
+        uniq = []
+        for mk in ms:
+            j = next((k for k, u in enumerate(uniq) if (u & mk).sum() > .5 * ((u | mk).sum())), None)
+            if j is None: uniq.append(mk)
+            else: uniq[j] = np.maximum(uniq[j], mk)
+        kept[typ] = uniq
+    # A "tower" mask that touches a house mask is that house's roof (deterministic merge).
+    if kept.get("house") and kept.get("tower"):
+        houses = [cv2.dilate(hm, np.ones((9, 9), np.uint8)) for hm in kept["house"]]; towers = []
+        for tm in kept["tower"]:
+            hit = next((j for j, hm in enumerate(houses) if (hm & tm).sum() > .1 * tm.sum()), None)
+            if hit is None: towers.append(tm)
+            else: kept["house"][hit] = np.maximum(kept["house"][hit], tm)
+        kept["tower"] = towers
+        if not towers: kept.pop("tower")
     log["steps"].append(dict(step="verify", kept={k: len(v) for k, v in kept.items()}, missing=verdict.get("missing", []), refined=refined,
                              dimension_text=verdict.get("dimension_text")))
     for typ, ms in kept.items():

@@ -56,7 +56,7 @@ bool FSketchSceneParser::Parse(const FString& Json, FSketchSceneDefinition& Out,
     const TArray<TSharedPtr<FJsonValue>>* Entities=nullptr;
     if (!Root->TryGetArrayField(TEXT("entities"),Entities) || Entities->Num()>100)
     { Error=TEXT("Require entities array with at most 100 entities"); return false; }
-    const TSet<FString> Types={TEXT("terrain"),TEXT("river"),TEXT("house"),TEXT("bridge"),TEXT("forest"),TEXT("road")};
+    const TSet<FString> Types={TEXT("terrain"),TEXT("river"),TEXT("house"),TEXT("bridge"),TEXT("forest"),TEXT("road"),TEXT("rock"),TEXT("fence"),TEXT("lake"),TEXT("tower"),TEXT("hill")};
     const TSet<FString> Materials={TEXT("grass"),TEXT("water"),TEXT("brick"),TEXT("wood"),TEXT("mud"),TEXT("stone")};
     TSet<FString> Ids;
     int32 Terrains=0, Rivers=0;
@@ -74,8 +74,8 @@ bool FSketchSceneParser::Parse(const FString& Json, FSketchSceneDefinition& Out,
         double Yaw=0;
         if (Obj->TryGetNumberField(TEXT("yaw_deg"),Yaw))
         {
-            if (!FMath::IsFinite(Yaw) || FMath::Abs(Yaw)>180 || !(E.Type==TEXT("house") || E.Type==TEXT("bridge")))
-            { Error=TEXT("yaw_deg must be -180..180 and only on house/bridge"); return false; }
+            if (!FMath::IsFinite(Yaw) || FMath::Abs(Yaw)>180 || !(E.Type==TEXT("house") || E.Type==TEXT("bridge") || E.Type==TEXT("tower") || E.Type==TEXT("rock")))
+            { Error=TEXT("yaw_deg must be -180..180 and only on house/bridge/tower/rock"); return false; }
             E.YawDeg=Yaw;
         }
         // Rotated footprint half extents for the world-bounds check.
@@ -98,12 +98,15 @@ bool FSketchSceneParser::Parse(const FString& Json, FSketchSceneDefinition& Out,
                 E.TreePointsM.Add(FVector2D(X,Y));
             }
         }
-        if (E.Type==TEXT("road"))
+        if (E.Type==TEXT("hill") && E.SizeM.Z>0.35*FMath::Min(E.SizeM.X,E.SizeM.Y))
+        { Error=TEXT("Hill height must be at most 0.35 x its footprint so it stays walkable"); return false; }
+        if (E.Type==TEXT("road") || E.Type==TEXT("fence"))
         {
             const TArray<TSharedPtr<FJsonValue>>* Path=nullptr;
+            if (E.Type==TEXT("fence")) E.WidthM=0.2;
             if (!Obj->TryGetArrayField(TEXT("path_m"),Path) || Path->Num()<2 || Path->Num()>200 ||
-                !Obj->TryGetNumberField(TEXT("width_m"),E.WidthM) || !FMath::IsFinite(E.WidthM) || E.WidthM<0.5 || E.WidthM>20)
-            { Error=TEXT("Road requires path_m (2..200 points) and width_m 0.5..20"); return false; }
+                (E.Type==TEXT("road") && (!Obj->TryGetNumberField(TEXT("width_m"),E.WidthM) || !FMath::IsFinite(E.WidthM) || E.WidthM<0.5 || E.WidthM>20)))
+            { Error=TEXT("Road/fence requires path_m (2..200 points); road also width_m 0.5..20"); return false; }
             for (const auto& PV:*Path)
             {
                 const TArray<TSharedPtr<FJsonValue>>* Pt=nullptr; double X,Y;

@@ -26,6 +26,40 @@ void ASketchEntity::Box(UStaticMeshComponent* C,FVector Center,FVector Size,bool
     C->SetCollisionResponseToAllChannels(ECR_Block); C->SetMaterial(0,Material);
 }
 
+namespace
+{
+// Application-owned catalog of CC0 Kenney models (imported by Scripts/import_assets.py). Models never come from scene data.
+const TMap<FString,FString>& AssetCatalog()
+{
+    static const TMap<FString,FString> C={
+        {TEXT("tree"),TEXT("/Game/SketchWorld/Kenney/tree_oak/StaticMeshes/tree_oak.tree_oak")},
+        {TEXT("tree_alt"),TEXT("/Game/SketchWorld/Kenney/tree_pineDefaultA/StaticMeshes/tree_pineDefaultA.tree_pineDefaultA")},
+        {TEXT("rock"),TEXT("/Game/SketchWorld/Kenney/rock_largeA/StaticMeshes/rock_largeA.rock_largeA")},
+        {TEXT("fence"),TEXT("/Game/SketchWorld/Kenney/fence_simple/StaticMeshes/fence_simple.fence_simple")},
+        {TEXT("tower"),TEXT("/Game/SketchWorld/Kenney/tower-square-base/StaticMeshes/tower-square-base.tower-square-base")},
+        {TEXT("tower_roof"),TEXT("/Game/SketchWorld/Kenney/tower-hexagon-roof/StaticMeshes/tower-hexagon-roof.tower-hexagon-roof")},
+        {TEXT("bush"),TEXT("/Game/SketchWorld/Kenney/plant_bush/StaticMeshes/plant_bush.plant_bush")}};
+    return C;
+}
+}
+
+UStaticMeshComponent* ASketchEntity::AddAsset(const TCHAR* Key,FVector Base,FVector Size,double Yaw,bool Collision)
+{
+    const FString* Path=AssetCatalog().Find(Key);
+    UStaticMesh* Mesh=Path?LoadObject<UStaticMesh>(nullptr,**Path):nullptr;
+    if (!Mesh) return nullptr;  // caller falls back to a primitive
+    const FBox B=Mesh->GetBoundingBox(); const FVector Ext=B.GetSize();
+    const FVector Scale(Size.X*100/FMath::Max(Ext.X,1.),Size.Y*100/FMath::Max(Ext.Y,1.),Size.Z*100/FMath::Max(Ext.Z,1.));
+    auto* C=NewObject<UStaticMeshComponent>(this);
+    C->SetStaticMesh(Mesh); C->SetMobility(EComponentMobility::Movable); C->SetupAttachment(SceneRoot); C->RegisterComponent();
+    const FRotator R(0,Yaw,0);
+    // Put the mesh bottom-center on Base regardless of the model pivot.
+    const FVector MeshOffset=R.RotateVector(FVector(-(B.Min.X+B.Max.X)/2*Scale.X,-(B.Min.Y+B.Max.Y)/2*Scale.Y,-B.Min.Z*Scale.Z));
+    C->SetRelativeLocation(Base*100.0+MeshOffset); C->SetRelativeRotation(R); C->SetRelativeScale3D(Scale);
+    C->SetCollisionEnabled(Collision?ECollisionEnabled::QueryAndPhysics:ECollisionEnabled::NoCollision);
+    Extra.Add(C); return C;
+}
+
 UStaticMeshComponent* ASketchEntity::AddPart(const TCHAR* Mesh,FVector Center,FVector Scale,FRotator Rotation,bool Collision,UMaterialInterface* Material)
 {
     auto* C=NewObject<UStaticMeshComponent>(this);
@@ -88,9 +122,48 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
             if (!Drawn && U*U+V*V>1) continue;  // stay inside the footprint ellipse
             const FVector P=Drawn?FVector(E.TreePointsM[I].X,E.TreePointsM[I].Y,0):FVector(E.CenterM.X+U*(E.SizeM.X/2-0.8),E.CenterM.Y+V*(E.SizeM.Y/2-0.8),0);
             const double H=R.FRandRange(3.0,5.5), Crown=R.FRandRange(2.0,3.4);
-            AddPart(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"),P+FVector(0,0,H/2),FVector(0.35,0.35,H),FRotator::ZeroRotator,true,TrunkMaterial?TrunkMaterial:Material);
-            AddPart(TEXT("/Engine/BasicShapes/Sphere.Sphere"),P+FVector(0,0,H+Crown*0.3),FVector(Crown,Crown,Crown*0.9),FRotator::ZeroRotator,false,LeavesMaterial?LeavesMaterial:Material);
+            // Collision stays a simple trunk cylinder (RL sensors see the same obstacle); the visual is a CC0 model if imported.
+            auto* Trunk=AddPart(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"),P+FVector(0,0,H/2),FVector(0.35,0.35,H),FRotator::ZeroRotator,true,TrunkMaterial?TrunkMaterial:Material);
+            if (AddAsset(R.FRand()<0.5?TEXT("tree"):TEXT("tree_alt"),P,FVector(Crown*1.25,Crown*1.25,H+Crown),R.FRandRange(0,360),false)) Trunk->SetVisibility(false);
+            else AddPart(TEXT("/Engine/BasicShapes/Sphere.Sphere"),P+FVector(0,0,H+Crown*0.3),FVector(Crown,Crown,Crown*0.9),FRotator::ZeroRotator,false,LeavesMaterial?LeavesMaterial:Material);
             ++I;
+        }
+    }
+    else if (E.Type==TEXT("rock") || E.Type==TEXT("tower"))
+    {
+        SetActorLocation(FVector(E.CenterM.X,E.CenterM.Y,0)*100.0); SetActorRotation(FRotator(0,E.YawDeg,0));
+        Box(Body,FVector(0,0,E.SizeM.Z/2),E.SizeM,true,Material); // collision + fallback look
+        const bool IsTower=E.Type==TEXT("tower");
+        const double BaseH=IsTower?E.SizeM.Z*0.8:E.SizeM.Z;
+        if (AddAsset(IsTower?TEXT("tower"):TEXT("rock"),FVector::ZeroVector,FVector(E.SizeM.X,E.SizeM.Y,BaseH),0,false))
+        {
+            Body->SetVisibility(false);
+            if (IsTower) AddAsset(TEXT("tower_roof"),FVector(0,0,BaseH),FVector(E.SizeM.X*1.1,E.SizeM.Y*1.1,E.SizeM.Z*0.35),0,false);
+        }
+    }
+    else if (E.Type==TEXT("lake"))
+    {
+        // Lakes block walking at the shore (invisible collider) and show a water disc; terrain stays continuous.
+        AddPart(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"),FVector(E.CenterM.X,E.CenterM.Y,0.03),FVector(E.SizeM.X,E.SizeM.Y,0.06),FRotator::ZeroRotator,false,Material);
+        auto* Shore=AddPart(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"),FVector(E.CenterM.X,E.CenterM.Y,0.75),FVector(E.SizeM.X*0.92,E.SizeM.Y*0.92,1.5),FRotator::ZeroRotator,true,Material);
+        Shore->SetVisibility(false);
+    }
+    else if (E.Type==TEXT("hill"))
+        AddPart(TEXT("/Engine/BasicShapes/Sphere.Sphere"),FVector(E.CenterM.X,E.CenterM.Y,0),FVector(E.SizeM.X,E.SizeM.Y,E.SizeM.Z*2),FRotator::ZeroRotator,true,Material);
+    else if (E.Type==TEXT("fence"))
+    {
+        for (int32 I=0;I+1<E.PathM.Num();++I)
+        {
+            const FVector2D A=E.PathM[I], B=E.PathM[I+1], D=B-A; const double L=D.Size(); if (L<0.05) continue;
+            const double Yaw=FMath::RadiansToDegrees(FMath::Atan2(D.Y,D.X));
+            auto* Col=AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector((A.X+B.X)/2,(A.Y+B.Y)/2,0.5),FVector(L,0.2,1.0),FRotator(0,Yaw,0),true,Material);
+            bool Model=false;
+            for (double S=0;S<L-0.01;S+=1.0)
+            {
+                const double Seg=FMath::Min(1.0,L-S); const FVector2D P=A+D/L*(S+Seg/2);
+                Model|=AddAsset(TEXT("fence"),FVector(P.X,P.Y,0),FVector(Seg,0.15,1.0),Yaw,false)!=nullptr;
+            }
+            Col->SetVisibility(!Model);
         }
     }
     else if (E.Type==TEXT("road"))

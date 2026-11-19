@@ -26,5 +26,6 @@ private:
     UPROPERTY() TObjectPtr<UStaticMeshComponent> Roof;
     UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Extra;
     void Box(UStaticMeshComponent* Component, FVector CenterM, FVector SizeM, bool bCollision, UMaterialInterface* Material);
+    UStaticMeshComponent* AddAsset(const TCHAR* Key, FVector BaseCenterM, FVector SizeM, double YawDeg, bool bCollision);
     UStaticMeshComponent* AddPart(const TCHAR* Mesh, FVector CenterM, FVector ScaleM, FRotator Rotation, bool bCollision, UMaterialInterface* Material);
 };

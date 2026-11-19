@@ -29,7 +29,7 @@ TEST_DIRS = [
     "experiments/rl_sensor",
     "experiments/sketch_revision",
 ]
-TYPES = {"terrain", "river", "house", "bridge", "forest", "road"}
+TYPES = {"terrain", "river", "house", "bridge", "forest", "road", "rock", "fence", "lake", "tower", "hill"}
 MATERIALS = {"grass", "water", "brick", "wood", "mud", "stone"}
 EPS = 0.001
 
@@ -67,17 +67,19 @@ def validate_scene(s):
         if not isinstance(eid, str) or not eid or len(eid) > 64 or eid in ids or e.get("type") not in TYPES or e.get("material_type") not in MATERIALS or not c or not z:
             return f"Invalid/duplicate entity ID, type, material key, or numeric geometry ({eid!r})"
         yaw = e.get("yaw_deg", 0)
-        if "yaw_deg" in e and (isinstance(yaw, bool) or not isinstance(yaw, (int, float)) or not math.isfinite(yaw) or abs(yaw) > 180 or e["type"] not in ("house", "bridge")):
-            return f"yaw_deg must be -180..180 and only on house/bridge ({eid})"
+        if "yaw_deg" in e and (isinstance(yaw, bool) or not isinstance(yaw, (int, float)) or not math.isfinite(yaw) or abs(yaw) > 180 or e["type"] not in ("house", "bridge", "tower", "rock")):
+            return f"yaw_deg must be -180..180 and only on house/bridge/tower/rock ({eid})"
         co, si = abs(math.cos(math.radians(yaw))), abs(math.sin(math.radians(yaw)))
         hx, hy = (z[0] * co + z[1] * si) / 2, (z[0] * si + z[1] * co) / 2
         if min(z) <= 0 or max(z) > 1000 or abs(c[2]) > 100 or c[0] - hx < -EPS or c[1] - hy < -EPS or c[0] + hx > w[0] + EPS or c[1] + hy > w[1] + EPS:
             return f"Entity dimensions invalid or footprint outside declared world ({eid})"
-        if e["type"] == "road":
-            path, width = e.get("path_m"), e.get("width_m")
+        if e["type"] == "hill" and z[2] > 0.35 * min(z[0], z[1]):
+            return f"Hill height must be at most 0.35 x its footprint so it stays walkable ({eid})"
+        if e["type"] in ("road", "fence"):
+            path, width = e.get("path_m"), e.get("width_m", 0.2 if e["type"] == "fence" else None)
             if (not isinstance(path, list) or not 2 <= len(path) <= 200 or isinstance(width, bool) or not isinstance(width, (int, float))
-                    or not math.isfinite(width) or not 0.5 <= width <= 20):
-                return f"Road requires path_m (2..200 points) and width_m 0.5..20 ({eid})"
+                    or not math.isfinite(width) or (e["type"] == "road" and not 0.5 <= width <= 20)):
+                return f"Road/fence requires path_m (2..200 points); road also width_m 0.5..20 ({eid})"
             for p in path:
                 if not (isinstance(p, list) and len(p) == 2 and all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in p)
                         and 0 <= p[0] <= w[0] and 0 <= p[1] <= w[1]):
@@ -117,6 +119,8 @@ def self_test(sample):
         "centimeters": lambda s: s.update(units="centimeters"),
         "yaw on river": lambda s: river(s).update(yaw_deg=10),
         "trees on river": lambda s: river(s).update(tree_points_m=[[1, 1]]),
+        "steep hill": lambda s: s["entities"].append(dict(id="hill_x", type="hill", center_m=[10, 10, 0], size_m=[6, 6, 4], material_type="grass")),
+        "fence without path": lambda s: s["entities"].append(dict(id="fence_x", type="fence", center_m=[10, 10, 0], size_m=[4, 1, 1], material_type="wood")),
         "road without path": lambda s: s["entities"].append(dict(id="road_x", type="road", center_m=[5, 5, 0], size_m=[2, 2, 0.1], material_type="mud", width_m=2)),
         "road outside world": lambda s: s["entities"].append(dict(id="road_y", type="road", center_m=[5, 5, 0], size_m=[2, 2, 0.1], material_type="mud", width_m=2, path_m=[[1, 1], [-3, 1]])),
         "river touches edge": lambda s: river(s).update(center_m=[river(s)["size_m"][0] / 2, river(s)["center_m"][1], 0]),

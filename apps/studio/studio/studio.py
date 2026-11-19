@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import pipeline as P  # noqa: E402
 
 MATERIALS = ["grass", "water", "wood", "brick", "mud", "stone"]
-TYPE_TR = dict(terrain="zemin", river="nehir", bridge="köprü", house="ev", forest="orman", road="yol")
+TYPE_TR = dict(terrain="zemin", river="nehir", bridge="köprü", house="ev", forest="orman", road="yol", rock="kaya", fence="çit", lake="göl", tower="kule", hill="tepe")
 
 
 def publish(sess_id, src):

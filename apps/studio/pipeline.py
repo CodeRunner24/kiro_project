@@ -39,6 +39,7 @@ EXAMPLES = {
     "Kroki 1 (image generation)": ROOT / "experiments/combined_scene_route/artifacts/rectified.png",
     "Kroki 2 (eğik köprü, 2 ev)": ROOT / "experiments/report_drawing_2/artifacts/drawing.png",
     "Kroki 2-B (nehir genişletildi)": ROOT / "experiments/report_drawing_2/artifacts/drawing_b.png",
+    "Kroki 3 (lejant: kaya, göl, kule, çit, tepe)": ROOT / "experiments/drawing_3/artifacts/drawing.png",
 }
 STORE = WorldStore()
 JOBS = Playtests()
@@ -147,7 +148,8 @@ def interpret(sess, img_path, world_m, mode, model_objects=()):
     return scene
 
 
-COLORS = dict(river=(200, 90, 20), bridge=(20, 20, 210), house=(150, 30, 160), forest=(30, 120, 30), road=(20, 80, 150))
+COLORS = dict(river=(200, 90, 20), bridge=(20, 20, 210), house=(150, 30, 160), forest=(30, 120, 30), road=(20, 80, 150),
+              rock=(70, 70, 70), lake=(230, 140, 30), tower=(120, 40, 120), fence=(0, 170, 230), hill=(40, 90, 140))
 
 
 def overlay(img, scene, out):
@@ -157,7 +159,7 @@ def overlay(img, scene, out):
         if e["type"] == "terrain":
             continue
         col = COLORS.get(e["type"], (0, 0, 0))
-        if e["type"] == "road":
+        if e["type"] in ("road", "fence"):
             cv2.polylines(ov, [np.array([px(p) for p in e["path_m"]])], False, col, 5, cv2.LINE_AA)
         else:
             c = px(e["center_m"]); s = (e["size_m"][0] / W * img.shape[1], e["size_m"][1] / H * img.shape[0])
