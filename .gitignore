@@ -10,6 +10,7 @@ unreal/SketchWorld/.vs/
 *.sln
 unreal/SketchWorld/Validation/*.log
 unreal/SketchWorld/Validation/Automation/
+unreal/SketchWorld/Validation/AutomationR20/
 experiments/sketch_revision/artifacts/unreal/*.log
 experiments/rl_path/artifacts/engine*.log
 experiments/rl_obstacle/artifacts/engine*.log

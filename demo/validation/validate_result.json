@@ -1,7 +1,7 @@
 {
  "requirement": "R-27",
  "ok": true,
- "date": "2026-11-19 22:22:11",
+ "date": "2026-11-19 22:34:49",
  "url": "http://127.0.0.1:8790/kiro_project/",
  "port": 8790,
  "browser": "Playwright Chromium 151.0.7922.34 (headless, new browser + new context, no storage)",
@@ -9,7 +9,7 @@
   1600,
   1000
  ],
- "built_from_commit": "3d6335ffd5e61a1efd9b68f694a02e670714ff26",
+ "built_from_commit": "225e3bc9284e490fd2ae4fdaa6936ac885b3a06d",
  "banner": "Recorded demo: results from real runs on 2026-11-18 and 2026-11-19, run IDs shown",
  "checks_passed": 99,
  "checks_total": 99,
@@ -259,7 +259,7 @@
       "duration_s": 6.266667,
       "width": 1280,
       "height": 720,
-      "played_to_s": 0.51656
+      "played_to_s": 0.516355
      }
     }
    ],
@@ -314,7 +314,7 @@
       "duration_s": 12.533333,
       "width": 1280,
       "height": 720,
-      "played_to_s": 0.515049
+      "played_to_s": 0.528348
      }
     }
    ],
@@ -345,5 +345,5 @@
    "error": "net::ERR_ABORTED"
   }
  ],
- "wall_s": 7.9
+ "wall_s": 7.8
 }
