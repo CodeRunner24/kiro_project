@@ -681,6 +681,8 @@ class S(rx.State):
         r = P.apply_revision(sess, on_conflict)
         if r["applied"]:
             self._new_world_rev(sess, r); self.rev_planned = False; self.rev_ops = []; self.ambiguous = []; self.reshaped = []; self.conflicts = []
+        elif r.get("no_change"):  # nothing to patch: the world and the user's choices stay as they are
+            self.rev_planned = False; self.rev_ops = []; self.ambiguous = []; self.reshaped = []; self.conflicts = []
         else:
             self.error = r.get("reason") or "patch not applied"
         self._refresh(sess)

@@ -707,6 +707,10 @@ def revision_plan(sess):
 
 def apply_revision(sess, on_conflict="fail"):
     plan = json.loads(sess.path("revision_plan.json").read_text(encoding="utf-8"))
+    if not plan["ops"]:  # the same world drawn again (e.g. R-20: an extension kept as a user choice): nothing to patch
+        sess.log("revision", f"Yama gerekmedi: çizimde değişiklik yok, r{plan['expected']} ve seçimlerin aynen kaldı")
+        return dict(applied=False, no_change=True, new_revision=plan["expected"], conflicts=[],
+                    reason="No changes: both drawings describe the same world.")
     r = STORE.patch(world_name(sess), plan["expected"], plan["ops"], "apply", on_conflict)
     sess.log("revision", f"Yama {'uygulandı' if r['applied'] else 'uygulanmadı'} → r{r.get('new_revision')}", result={k: r.get(k) for k in ("applied", "reason", "conflicts")})
     return r

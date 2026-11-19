@@ -169,8 +169,8 @@ class ExtendBridgeTest(unittest.TestCase):
         ops, _ = pipeline.plan_revision(self.sess, self.drawing, [50.0, 30.0], "cv")  # same drawing again
         self.assertFalse([o for o in ops if o.get("id") == "bridge_1"], ops)
         self.assertEqual(pipeline.revision_plan(self.sess)["preserved"], {"bridge_1": {"size_m": "user_choice"}})
-        if ops:
-            self.assertTrue(pipeline.apply_revision(self.sess)["applied"])
+        r = pipeline.apply_revision(self.sess)
+        self.assertTrue(r["applied"] if ops else r["no_change"], r)
         eff = next(e for e in pipeline.STORE.effective(world)["entities"] if e["id"] == "bridge_1")
         self.assertEqual(eff["size_m"][0], check["proposed_length_m"])
 
