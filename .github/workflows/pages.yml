@@ -1,0 +1,50 @@
+# R-27: deploy the recorded browser demo (demo/) to GitHub Pages.
+# The site is built by demo/build_demo.py from git-tracked recorded artifacts only (nothing is generated or typed by hand).
+# Manual trigger only for now: enabling Pages failed on 2026-11-19 with
+#   "Your current plan does not support GitHub Pages for this repository. (HTTP 422)" (repo is private).
+# Owner step: make the repository public (the submission needs a public repo), Settings -> Pages -> Source "GitHub Actions",
+# then Actions -> "Deploy recorded demo" -> Run workflow (or: gh workflow run pages.yml).
+# Expected URL: https://coderunner24.github.io/kiro_project/
+# After Pages is enabled, add a push trigger: push: branches [main], paths ['demo/**', '.github/workflows/pages.yml'].
+name: Deploy recorded demo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # build_demo.py reads the commit that added each artifact (recorded-date upper bound)
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Build the recorded demo from tracked artifacts
+        run: python demo/build_demo.py --out _site
+      - name: Demo manifest and builder tests
+        run: python -m unittest discover -s demo -p "test_*.py"
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
