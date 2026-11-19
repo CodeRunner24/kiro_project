@@ -33,3 +33,8 @@ runtime/
 experiments/rl_video/artifacts/*/frames/
 experiments/rl_video/artifacts/*/engine*.log
 experiments/rl_worlds/artifacts/**/engine*.log
+
+# studio sessions write their scenes here at runtime
+unreal/SketchWorld/Content/Scenes/studio_*.json
+apps/studio/debug_frame.py
+experiments/hybrid_d2.log

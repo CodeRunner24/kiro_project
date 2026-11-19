@@ -1,0 +1,13 @@
+loaded D:\sketchworld_models\hf-home\hub\models--facebook--sam3.1\snapshots\daa63191845a41281374e725f4c9e51c7a824460\sam3.1_multiplex.pt and found missing and/or unexpected keys:
+missing_keys=['backbone.vision_backbone.convs.3.conv_1x1.weight', 'backbone.vision_backbone.convs.3.conv_1x1.bias', 'backbone.vision_backbone.convs.3.conv_3x3.weight', 'backbone.vision_backbone.convs.3.conv_3x3.bias']
+bfloat16 bridge {'scores_ge_0_05': [0.0889, 0.0723, 0.0605, 0.0593, 0.0518], 'count_ge_0_5': 0, 'seconds': 17.15}
+bfloat16 river {'scores_ge_0_05': [0.3047, 0.0977, 0.0645, 0.0552, 0.0513], 'count_ge_0_5': 0, 'seconds': 0.21}
+bfloat16 forest {'scores_ge_0_05': [0.0791, 0.0518], 'count_ge_0_5': 0, 'seconds': 0.23}
+bfloat16 road {'scores_ge_0_05': [0.2441, 0.1084, 0.0977, 0.0598], 'count_ge_0_5': 0, 'seconds': 0.19}
+bfloat16 house {'scores_ge_0_05': [0.9141, 0.1494, 0.0786, 0.0688, 0.0601, 0.0544, 0.053], 'count_ge_0_5': 1, 'seconds': 0.19}
+bfloat16 trees {'scores_ge_0_05': [0.8438, 0.8438, 0.8203, 0.7305, 0.1768, 0.1328, 0.1328, 0.1167], 'count_ge_0_5': 4, 'seconds': 0.23}
+bfloat16 water {'scores_ge_0_05': [0.7383, 0.2246, 0.208, 0.1338, 0.0967, 0.0908, 0.0708, 0.0688], 'count_ge_0_5': 1, 'seconds': 0.21}
+bfloat16 wooden bridge {'scores_ge_0_05': [0.1221, 0.1128, 0.103], 'count_ge_0_5': 0, 'seconds': 0.22}
+bfloat16 dirt path {'scores_ge_0_05': [0.7383, 0.2012, 0.1455, 0.1035, 0.0747, 0.0728, 0.062, 0.0596], 'count_ge_0_5': 1, 'seconds': 0.19}
+bfloat16 blue river {'scores_ge_0_05': [0.7695, 0.1138, 0.103, 0.0776, 0.0737, 0.052], 'count_ge_0_5': 1, 'seconds': 0.22}
+bfloat16 green forest {'scores_ge_0_05': [0.2217, 0.052], 'count_ge_0_5': 0, 'seconds': 0.2}

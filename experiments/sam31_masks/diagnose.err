@@ -1,0 +1,61 @@
+D:\sketchworld_models\sam3-env\Lib\site-packages\timm\models\layers\__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Traceback (most recent call last):
+  File "C:\Users\atak6\Downloads\kiro_project\experiments\sam31_masks\diagnose.py", line 32, in <module>
+    st = proc.set_image(image)
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sketchworld_models\sam3-env\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sketchworld_models\sam3\sam3\model\sam3_image_processor.py", line 59, in set_image
+    state["backbone_out"] = self.model.backbone.forward_image(image)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sketchworld_models\sam3\sam3\model\vl_combiner.py", line 82, in forward_image
+    return activation_ckpt_wrapper(self._forward_image_no_act_ckpt)(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sketchworld_models\sam3\sam3\model\act_ckpt_utils.py", line 88, in act_ckpt_wrapper
+    ret = module(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sketchworld_models\sam3\sam3\model\vl_combiner.py", line 89, in _forward_image_no_act_ckpt
+    sam3_features, sam3_pos, sam2_features, sam2_pos = self.vision_backbone.forward(
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sketchworld_models\sam3\sam3\model\necks.py", line 111, in forward
+    xs = self.trunk(tensor_list)
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sketchworld_models\sam3-env\Lib\site-packages\torch\nn\modules\module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sketchworld_models\sam3-env\Lib\site-packages\torch\nn\modules\module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sketchworld_models\sam3\sam3\model\vitdet.py", line 1003, in forward
+    x = blk(x)
+        ^^^^^^
+  File "D:\sketchworld_models\sam3-env\Lib\site-packages\torch\nn\modules\module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sketchworld_models\sam3-env\Lib\site-packages\torch\nn\modules\module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sketchworld_models\sam3\sam3\model\vitdet.py", line 754, in forward
+    x = x + self.dropout(self.drop_path(self.ls2(self.mlp(self.norm2(x)))))
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sketchworld_models\sam3-env\Lib\site-packages\torch\nn\modules\module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sketchworld_models\sam3-env\Lib\site-packages\torch\nn\modules\module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sketchworld_models\sam3\sam3\model\vitdet.py", line 74, in forward
+    x = self.fc2(x)
+        ^^^^^^^^^^^
+  File "D:\sketchworld_models\sam3-env\Lib\site-packages\torch\nn\modules\module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sketchworld_models\sam3-env\Lib\site-packages\torch\nn\modules\module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sketchworld_models\sam3-env\Lib\site-packages\torch\nn\modules\linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: mat1 and mat2 must have the same dtype, but got BFloat16 and Float

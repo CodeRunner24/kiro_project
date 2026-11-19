@@ -1,0 +1,1 @@
+{ "mcpServers": { "sketch-world": { "command": "python", "args": ["apps/world_mcp/server.py"], "disabled": false, "autoApprove": [] } } }
