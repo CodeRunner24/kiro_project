@@ -1,7 +1,7 @@
 {
  "requirement": "R-27",
  "ok": true,
- "date": "2026-11-19 22:34:49",
+ "date": "2026-11-19 23:04:18",
  "url": "http://127.0.0.1:8790/kiro_project/",
  "port": 8790,
  "browser": "Playwright Chromium 151.0.7922.34 (headless, new browser + new context, no storage)",
@@ -9,10 +9,10 @@
   1600,
   1000
  ],
- "built_from_commit": "225e3bc9284e490fd2ae4fdaa6936ac885b3a06d",
- "banner": "Recorded demo: results from real runs on 2026-11-18 and 2026-11-19, run IDs shown",
- "checks_passed": 99,
- "checks_total": 99,
+ "built_from_commit": "86238872504d50b5e19f2ccec6ad6e17b5f249d1",
+ "banner": "Recorded demo: results from real runs, run IDs shown. Timestamps inside the run files: 2026-11-18 and 2026-11-19. Files without one were recorded on or before the date of the commit that added them (2026-11-19).",
+ "checks_passed": 108,
+ "checks_total": 108,
  "checks": {
   "banner_starts_with_recorded_demo": true,
   "banner_matches_data": true,
@@ -28,6 +28,7 @@
   "draw.results_present": true,
   "draw.every_result_has_run_id": true,
   "draw.every_result_links_to_github": true,
+  "draw.result_id_label_and_date_wording": true,
   "draw.videos_http_200_full_size": true,
   "draw.videos_have_poster_and_controls": true,
   "draw.videos_decode_when_supported": true,
@@ -37,6 +38,7 @@
   "interpret.results_present": true,
   "interpret.every_result_has_run_id": true,
   "interpret.every_result_links_to_github": true,
+  "interpret.result_id_label_and_date_wording": true,
   "interpret.videos_http_200_full_size": true,
   "interpret.videos_have_poster_and_controls": true,
   "interpret.videos_decode_when_supported": true,
@@ -46,6 +48,7 @@
   "confirm.results_present": true,
   "confirm.every_result_has_run_id": true,
   "confirm.every_result_links_to_github": true,
+  "confirm.result_id_label_and_date_wording": true,
   "confirm.videos_http_200_full_size": true,
   "confirm.videos_have_poster_and_controls": true,
   "confirm.videos_decode_when_supported": true,
@@ -55,6 +58,7 @@
   "world.results_present": true,
   "world.every_result_has_run_id": true,
   "world.every_result_links_to_github": true,
+  "world.result_id_label_and_date_wording": true,
   "world.videos_http_200_full_size": true,
   "world.videos_have_poster_and_controls": true,
   "world.videos_decode_when_supported": true,
@@ -64,6 +68,7 @@
   "playtest.results_present": true,
   "playtest.every_result_has_run_id": true,
   "playtest.every_result_links_to_github": true,
+  "playtest.result_id_label_and_date_wording": true,
   "playtest.videos_http_200_full_size": true,
   "playtest.videos_have_poster_and_controls": true,
   "playtest.videos_decode_when_supported": true,
@@ -73,6 +78,7 @@
   "revise.results_present": true,
   "revise.every_result_has_run_id": true,
   "revise.every_result_links_to_github": true,
+  "revise.result_id_label_and_date_wording": true,
   "revise.videos_http_200_full_size": true,
   "revise.videos_have_poster_and_controls": true,
   "revise.videos_decode_when_supported": true,
@@ -82,6 +88,7 @@
   "fall.results_present": true,
   "fall.every_result_has_run_id": true,
   "fall.every_result_links_to_github": true,
+  "fall.result_id_label_and_date_wording": true,
   "fall.videos_http_200_full_size": true,
   "fall.videos_have_poster_and_controls": true,
   "fall.videos_decode_when_supported": true,
@@ -91,6 +98,7 @@
   "fix.results_present": true,
   "fix.every_result_has_run_id": true,
   "fix.every_result_links_to_github": true,
+  "fix.result_id_label_and_date_wording": true,
   "fix.videos_http_200_full_size": true,
   "fix.videos_have_poster_and_controls": true,
   "fix.videos_decode_when_supported": true,
@@ -100,6 +108,7 @@
   "retest.results_present": true,
   "retest.every_result_has_run_id": true,
   "retest.every_result_links_to_github": true,
+  "retest.result_id_label_and_date_wording": true,
   "retest.videos_http_200_full_size": true,
   "retest.videos_have_poster_and_controls": true,
   "retest.videos_decode_when_supported": true,
@@ -117,7 +126,7 @@
  "counts": {
   "steps": 9,
   "images": 23,
-  "results": 65,
+  "results": 68,
   "videos": 2
  },
  "h264_can_play_type": [
@@ -139,6 +148,7 @@
     "results_present": true,
     "every_result_has_run_id": true,
     "every_result_links_to_github": true,
+    "result_id_label_and_date_wording": true,
     "videos_http_200_full_size": true,
     "videos_have_poster_and_controls": true,
     "videos_decode_when_supported": true
@@ -158,6 +168,7 @@
     "results_present": true,
     "every_result_has_run_id": true,
     "every_result_links_to_github": true,
+    "result_id_label_and_date_wording": true,
     "videos_http_200_full_size": true,
     "videos_have_poster_and_controls": true,
     "videos_decode_when_supported": true
@@ -177,6 +188,7 @@
     "results_present": true,
     "every_result_has_run_id": true,
     "every_result_links_to_github": true,
+    "result_id_label_and_date_wording": true,
     "videos_http_200_full_size": true,
     "videos_have_poster_and_controls": true,
     "videos_decode_when_supported": true
@@ -196,6 +208,7 @@
     "results_present": true,
     "every_result_has_run_id": true,
     "every_result_links_to_github": true,
+    "result_id_label_and_date_wording": true,
     "videos_http_200_full_size": true,
     "videos_have_poster_and_controls": true,
     "videos_decode_when_supported": true
@@ -215,6 +228,7 @@
     "results_present": true,
     "every_result_has_run_id": true,
     "every_result_links_to_github": true,
+    "result_id_label_and_date_wording": true,
     "videos_http_200_full_size": true,
     "videos_have_poster_and_controls": true,
     "videos_decode_when_supported": true
@@ -234,6 +248,7 @@
     "results_present": true,
     "every_result_has_run_id": true,
     "every_result_links_to_github": true,
+    "result_id_label_and_date_wording": true,
     "videos_http_200_full_size": true,
     "videos_have_poster_and_controls": true,
     "videos_decode_when_supported": true
@@ -244,7 +259,7 @@
    "step": "fall",
    "screenshot": "07_fall.png",
    "images": 3,
-   "results": 11,
+   "results": 14,
    "videos": [
     {
      "src": "a/experiments/rl_video_character/artifacts/revb_r2_wide_river/revb_r2_wide_river.mp4",
@@ -259,7 +274,7 @@
       "duration_s": 6.266667,
       "width": 1280,
       "height": 720,
-      "played_to_s": 0.516355
+      "played_to_s": 0.534726
      }
     }
    ],
@@ -270,6 +285,7 @@
     "results_present": true,
     "every_result_has_run_id": true,
     "every_result_links_to_github": true,
+    "result_id_label_and_date_wording": true,
     "videos_http_200_full_size": true,
     "videos_have_poster_and_controls": true,
     "videos_decode_when_supported": true
@@ -289,6 +305,7 @@
     "results_present": true,
     "every_result_has_run_id": true,
     "every_result_links_to_github": true,
+    "result_id_label_and_date_wording": true,
     "videos_http_200_full_size": true,
     "videos_have_poster_and_controls": true,
     "videos_decode_when_supported": true
@@ -314,7 +331,7 @@
       "duration_s": 12.533333,
       "width": 1280,
       "height": 720,
-      "played_to_s": 0.528348
+      "played_to_s": 0.513216
      }
     }
    ],
@@ -325,6 +342,7 @@
     "results_present": true,
     "every_result_has_run_id": true,
     "every_result_links_to_github": true,
+    "result_id_label_and_date_wording": true,
     "videos_http_200_full_size": true,
     "videos_have_poster_and_controls": true,
     "videos_decode_when_supported": true
@@ -345,5 +363,5 @@
    "error": "net::ERR_ABORTED"
   }
  ],
- "wall_s": 7.8
+ "wall_s": 8.6
 }
