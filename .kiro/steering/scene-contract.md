@@ -2,15 +2,22 @@
 inclusion: fileMatch
 fileMatchPattern: ["unreal/SketchWorld/Content/Scenes/*.json", "unreal/SketchWorld/Source/**/*", "scripts/kiro_checks.py", "**/combined*.json"]
 ---
-# Scene contract (schema_version 1)
+# Scene contract (schema_version 1, 2, 3)
 
 Authoritative parser: #[[file:unreal/SketchWorld/Source/SketchWorld/SceneDefinition.cpp]]
-Python mirror used by hooks: `scripts/kiro_checks.py` → `validate_scene()`. Change both in the same commit.
+Python mirror used by hooks: `scripts/kiro_checks.py` → `validate_scene()`. Change both in the same commit, with the same rule order and the same error messages, and add a negative case to `self_test()` for every new rule.
 
-- Units are meters; Unreal converts m → cm. `world_size_m` is 10..1000 per axis and comes from the user or a confirmed drawing note, never guessed.
+- Units are meters; Unreal converts m → cm. X right, Y down, Z up. `world_size_m` is 10..1000 per axis and comes from the user or a confirmed drawing note, never guessed.
+- `schema_version` is 1, 2 or 3. Use the lowest version that the scene needs: extraction emits 3 only when it uses a v3 field.
 - Entity `id` is stable identity across revisions; labels are not identity. Re-applying the same revision must not create actors.
-- Allowed `type`: terrain, river, house, bridge (MVP). Allowed `material_type`: grass, water, brick, wood, mud, stone.
+- Allowed `type`: terrain, river, house, bridge, forest, road, rock, fence, lake, tower, hill. Exactly one terrain (matching the world bounds at z=0) and one river crossing the full Y extent with land on both banks.
+- Allowed `material_type`: grass, water, brick, wood, mud, stone.
+- Optional fields: `yaw_deg` (-180..180, house/bridge/tower/rock; rotated footprint stays inside the world); `path_m` + `width_m` on road (width 0.5..20) and fence (`path_m` only); `tree_points_m` (forest, up to 200 points); hill height ≤ 0.35 × footprint.
+- v3 fields (schema 3 only):
+  - `path_m` on river: 2..200 points from y=0 to y=world height with strictly increasing y, one constant `width_m` 0.5..200, land on both banks at every point. `center_m`/`size_m` stay the bounding box and enclose path + width. `path_m` is allowed only on road, fence or river.
+  - `outline_m` on forest or lake: 3..64 finite [x, y] points inside the world.
 - The app maps `material_type` → catalog → real Unreal material. `asset_path` / `material_path` are forbidden; models never produce file paths.
 - Keep observed color (`drawing_color`) separate from requested material (`material_type`): brown is a color, mud is a material.
 - `original_prompt` is the user's unmodified prompt (may be empty). Model prompts and raw responses live in experiment artifacts, not here.
 - User overrides (e.g. a manually changed roof material) are preserved across unrelated revisions.
+- Collision stays simple primitives, so RL sensors see the same world; visual-only parts have no collision.

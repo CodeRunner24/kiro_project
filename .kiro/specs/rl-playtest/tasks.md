@@ -24,3 +24,9 @@
   - _Requirements: 6.2_
 - [ ] 12. Measure VRAM/CPU/RAM with Unreal + model + training running together
   - _Requirements: 1.1_
+- [ ] 13. Product controllers `ppo_jump`, `reactive_jump`, `both_jump`; fixture `gap_bridge.json`; real playtests in `experiments/rl_product_jump/`; Studio-default rule applied and recorded
+  - _Requirements: R-17.1, R-17.2_
+- [ ] 14. Goal-only exploration: GoalEnv, worlds with a too-short drawn bridge and a second good bridge, held-out seeds 940000..940039 written and hashed before training
+  - _Requirements: R-17.3–R-17.5_
+- [ ] 15. Train 3 seeds × 262,144 steps; evaluate against route-following and goal-only references; README, RESULTS.html, evaluation.json
+  - _Requirements: R-17.6_

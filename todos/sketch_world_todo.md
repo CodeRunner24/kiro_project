@@ -70,6 +70,13 @@ Değer, ilk sahne üretiminden sonra çizerek geliştirmeye devam edebilmek ve o
 - **R-09 / Görünüş ve kaynak:** Nesne açıklaması, çizimde gözlenen renk, istenen yüzey/malzeme ve bunların kaynağı ayrı saklanır. Özgün kullanıcı istemi değiştirilmeden ilgili çizim revizyonuna bağlanır. Gerçek Unreal materyalini bizim asset eşleme sistemimiz seçer; model dosya yolu üretmez.
 - **R-10 / Fiziksel ölçek:** Kullanıcı metre cinsinden dünya genişliği/yüksekliğini girebilir veya çizime yazabilir. Ölçü notunun model yorumu görünür tutulur; çelişki kullanıcı kararıyla çözülür. Harita koordinatları seçilen ölçüye, ardından metre→Unreal santimetre dönüşümüne tabi tutulur.
 - **R-11 / İki çizim:** Önceki ve yeni çizimden doğrulanmış geometri karşılaştırılır; değişen kaynak nesneler ve bağımlılıklar ayrılır. İlgisiz sahne nesneleri ve kullanıcı düzenlemeleri korunur, etkilenen geçiş testleri yeniden çalıştırılır.
+- **R-12 / Kıvrımlı nehir:** Sözleşme v3'te nehir, y=0'dan dünya yüksekliğine artan y ile sıralı orta çizgi (`path_m`) ve sabit genişlik (`width_m`) taşır; Unreal çarpışması, köprü kontrolleri ve oyun testleri yerel nehir merkezini kullanır.
+- **R-13 / Orman ve göl sınırı:** Orman ve göl `outline_m` çokgeni (3..64 nokta, şema 3) taşıyabilir; ağaçlar çokgen içinde üretilir, göl dilimlerle kurulur. Yazılı nottan ev yüksekliği ek (stretch) iştir ve kullanıcı onayı ister.
+- **R-14 / Kimlik eşleme:** İki çizim arasında nesneler türe göre `linear_sum_assignment` ile eşlenir (merkez uzaklığı + 0,5 × boyut farkı, 8 m kapı); belirsiz eşleşmeler kullanıcıya sorulur, eşlenen nesne kimliğini ve elle düzenlemelerini korur.
+- **R-15 / Canlı editör:** MCP dünyası açık Unreal Editor'a `ApplySceneJsonText` ile aktarılır, `find_actors` ile doğrulanır, görüntü yakalanır ve editörde oynatma başlatılır; uygun editör aracı yoksa bu iş durur ve raporlanır.
+- **R-16 / Oynanabilir seviye:** Kırmızı rota başlangıç, kontrol noktaları ve hedefe (süreli) dönüşür; su gövdesi, dış zemin, sis ve görsel süsler çarpışmasızdır, RL sonuçları değişmez. Kayıt ve oyun modunda test karakteri Kenney mini karakteridir.
+- **R-17 / Zıplayan test karakteri ve hedef odaklı keşif:** Ürüne zıplayabilen BC+PPO test karakteri eklenir. Yalnız hedefi bilen keşif deneyi, eğitimden önce yazılıp hash'lenen ayrı test setiyle, 3 tohumla ve iki referansla kıyaslanarak sonucu ne olursa olsun raporlanır.
+- **R-18 / Stüdyo deneyimi:** Stüdyo tek ekran, varsayılan İngilizce (TR seçeneğiyle): adım çubuğu, çizim, büyük dünya görünümü, denetçi ve oyun testi rozetli revizyon zaman çizelgesi; seçim tüm panellerde bağlıdır. Chromium ile doğrulanır.
 
 ## 4. Kısıtlar ve açık kararlar
 

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Unreal C++ build reminder",
+      "description": "After saving Unreal C++ or build files, remind to build and run the automation tests before committing, and to keep the Python scene mirror in sync.",
+      "trigger": "PostFileSave",
+      "matcher": "unreal[\\\\/]SketchWorld[\\\\/]Source[\\\\/].*\\.(cpp|h|cs)$",
+      "action": {
+        "type": "agent",
+        "prompt": "An Unreal C++ source file was saved. Before committing C++ changes, run ./unreal/SketchWorld/Scripts/mvp.ps1 -Action Build and then -Action Test, and check unreal/SketchWorld/Validation/Automation/index.json for 0 failed. The build fails while any SketchWorld UnrealEditor process runs: close the SketchWorld editor gracefully (CloseMainWindow, wait up to 120 s), never kill it. If SceneDefinition.cpp changed, keep scripts/kiro_checks.py validate_scene in sync (same rule order and messages, plus a self_test case) in the same commit. Do not run the build from this hook; only remind."
+      }
+    }
+  ]
+}

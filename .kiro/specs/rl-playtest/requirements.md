@@ -42,3 +42,14 @@ A small PPO policy controls the real Unreal CharacterMovement and tries to follo
 1. Turning and jumping actions; multiple training seeds; varied worlds generated from drawings.
 2. Re-run affected crossing tests automatically after a scene revision.
 3. A new pre-locked held-out set for the next iteration (the current one has been seen).
+
+## Requirement R-17 — Jump tester in the product and goal-only exploration
+**User story:** As a user, I want the product tester to be able to jump, and I want to know whether a learned tester finds a working crossing that my drawn route misses.
+
+#### Acceptance criteria
+1. The product SHALL offer the jump-capable BC+PPO tester as controllers `ppo_jump`, `reactive_jump` and `both_jump`; MCP `run_playtest(controller="both")` SHALL keep its current behaviour.
+2. The Studio default SHALL stay `both` unless `both_jump` does at least as well as `both` on the 3 drawing worlds and on drawing_v3 (one deterministic run each).
+3. A goal-only exploration experiment SHALL use a new GoalEnv: progress reward on the distance to the goal, the same 31 sensor observations and 3 actions, training started from `policy_bc_ppo.zip`.
+4. Its worlds SHALL include a drawn route over a too-short bridge while a second, good bridge exists, so a route follower fails by construction.
+5. The held-out set (seeds 940000..940039) SHALL be written and hashed before training (the hash timestamp precedes the training log) and SHALL NOT be reused once looked at.
+6. Training SHALL use 3 seeds; results SHALL be reported whatever they are, against a route-following reference (`reactive_jump`) and a hand-written goal-only reference (straight to the goal, then bank-following). "Beats the reference" SHALL be claimed only if the success count is strictly higher, and only for this held-out set.
