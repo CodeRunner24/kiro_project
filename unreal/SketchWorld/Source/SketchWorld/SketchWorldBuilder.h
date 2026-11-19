@@ -19,6 +19,14 @@ public:
     UFUNCTION(BlueprintCallable,CallInEditor) void ApplyBaseline();
     UFUNCTION(BlueprintCallable,CallInEditor) void ApplyRevision();
     UFUNCTION(BlueprintCallable,CallInEditor) void ResetToBaseline();
+    // Live editor sync (R-15): applies a scene document rebased onto the current revision
+    // (base_revision=SceneRevision, scene_revision=SceneRevision+1), like the RL inline reset.
+    // Returns compact JSON {success,error,created,updated,unchanged,removed,revision,entity_count}.
+    UFUNCTION(BlueprintCallable) FString ApplySceneJsonText(const FString& Json);
+    // JSON {revision, entities:[{id, actor_name, label}]}, ids sorted.
+    UFUNCTION(BlueprintCallable) FString GetSyncSummary() const;
+    // Destroys generated entities, markers and dressing; revision 0; no baseline load.
+    UFUNCTION(BlueprintCallable,CallInEditor) void ClearGenerated();
     ASketchEntity* FindEntity(const FString& Id) const;
     int32 GetEntityCount() const { return Entities.Num(); }
     int32 GetSceneRevision() const { return SceneRevision; }
@@ -38,6 +46,10 @@ private:
     TArray<FVector2D> RouteM;
     double GoalStartS=-1, GoalReachTimeS=-1;
     bool bGoalReached=false;
+    // R-15: true while ApplyJson runs in an editor world; spawned entities and builder parts get RF_Transient,
+    // so saving the map never bakes generated content.
+    bool bTransientSpawn=false;
+    EObjectFlags PartFlags() const { return bTransientSpawn?RF_Transient:RF_NoFlags; }
     UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Dressing;  // outer ground ring + CC0 scatter (R-16), all NoCollision
     UStaticMeshComponent* AddMarker(const TCHAR* Mesh, FVector CenterM, FVector ScaleM, UMaterialInterface* Material);
     void BuildGameLayer(const FSketchSceneDefinition& Scene);

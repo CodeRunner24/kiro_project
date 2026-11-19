@@ -307,4 +307,66 @@ bool FSketchVariantsTest::RunTest(const FString&)
     TestEqual(TEXT("Entity count unchanged"),Builder->GetEntityCount(),S.Entities.Num());
     return true;
 }
+
+// R-15: live editor sync. Rebased apply keeps identity; generated actors are transient in an editor level.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSketchEditorSyncTest,"SketchWorld.MVP.EditorSync",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FSketchEditorSyncTest::RunTest(const FString&)
+{
+    auto ParseObj=[](const FString& Text){ TSharedPtr<FJsonObject> O; FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text),O); return O; };
+    FString Baseline, Revision;
+    FFileHelper::LoadFileToString(Baseline,*(FPaths::ProjectContentDir()/TEXT("Scenes/baseline.json")));
+    FFileHelper::LoadFileToString(Revision,*(FPaths::ProjectContentDir()/TEXT("Scenes/bridge_revision.json")));
+    UWorld* W=FAutomationEditorCommonUtils::CreateNewMap();
+    TestTrue(TEXT("Test map is an editor world"),W->WorldType==EWorldType::Editor);
+    auto* Builder=W->SpawnActor<ASketchWorldBuilder>();
+    auto R1=ParseObj(Builder->ApplySceneJsonText(Baseline));
+    if (!R1.IsValid()) { AddError(TEXT("ApplySceneJsonText did not return JSON")); return false; }
+    TestTrue(TEXT("First sync succeeds"),R1->GetBoolField(TEXT("success")));
+    TestEqual(TEXT("First sync creates 4"),static_cast<int32>(R1->GetNumberField(TEXT("created"))),4);
+    TestEqual(TEXT("First sync revision 1"),static_cast<int32>(R1->GetNumberField(TEXT("revision"))),1);
+    TestEqual(TEXT("Entity count in result"),static_cast<int32>(R1->GetNumberField(TEXT("entity_count"))),4);
+    auto* Bridge=Builder->FindEntity(TEXT("bridge_1"));
+    if (!Bridge) { AddError(TEXT("Missing bridge_1")); return false; }
+    TestTrue(TEXT("Editor-world entity is transient"),Bridge->HasAnyFlags(RF_Transient));
+    TestTrue(TEXT("Editor-world entity tagged SketchEditorSync"),Bridge->Tags.Contains(TEXT("SketchEditorSync")));
+    TestTrue(TEXT("Builder markers/dressing are transient"),Builder->GetDressing().Num()>0 && Builder->GetDressing()[0]->HasAnyFlags(RF_Transient));
+    auto R2=ParseObj(Builder->ApplySceneJsonText(Baseline));
+    TestTrue(TEXT("Same text again is not rejected as stale"),R2->GetBoolField(TEXT("success")));
+    TestEqual(TEXT("Same text again: unchanged 4"),static_cast<int32>(R2->GetNumberField(TEXT("unchanged"))),4);
+    TestEqual(TEXT("Same text again: updated 0"),static_cast<int32>(R2->GetNumberField(TEXT("updated"))),0);
+    TestEqual(TEXT("Same text again: created 0"),static_cast<int32>(R2->GetNumberField(TEXT("created"))),0);
+    TestEqual(TEXT("Revision rebased to 2"),static_cast<int32>(R2->GetNumberField(TEXT("revision"))),2);
+    auto R3=ParseObj(Builder->ApplySceneJsonText(Revision));
+    TestTrue(TEXT("Bridge revision succeeds"),R3->GetBoolField(TEXT("success")));
+    TestEqual(TEXT("Bridge revision: updated 1"),static_cast<int32>(R3->GetNumberField(TEXT("updated"))),1);
+    TestEqual(TEXT("Bridge revision: unchanged 3"),static_cast<int32>(R3->GetNumberField(TEXT("unchanged"))),3);
+    TestTrue(TEXT("Bridge actor identity preserved"),Builder->FindEntity(TEXT("bridge_1"))==Bridge);
+    TestEqual(TEXT("Bridge updated span"),Bridge->GetBody()->GetRelativeScale3D().X,24.0);
+    auto Summary=ParseObj(Builder->GetSyncSummary());
+    if (!Summary.IsValid()) { AddError(TEXT("GetSyncSummary did not return JSON")); return false; }
+    TestEqual(TEXT("Summary revision 3"),static_cast<int32>(Summary->GetNumberField(TEXT("revision"))),3);
+    const auto& List=Summary->GetArrayField(TEXT("entities"));
+    TestEqual(TEXT("Summary lists 4 ids"),List.Num(),4);
+    bool BridgeListed=false;
+    for (const auto& V:List)
+    {
+        const auto O=V->AsObject();
+        TestEqual(TEXT("Label equals id"),O->GetStringField(TEXT("label")),O->GetStringField(TEXT("id")));
+        if (O->GetStringField(TEXT("id"))==TEXT("bridge_1")) BridgeListed=O->GetStringField(TEXT("actor_name"))==Bridge->GetName();
+    }
+    TestTrue(TEXT("bridge_1 listed with its actor name"),BridgeListed);
+    auto Bad=ParseObj(Builder->ApplySceneJsonText(TEXT("not json")));
+    TestFalse(TEXT("Invalid text rejected"),Bad->GetBoolField(TEXT("success")));
+    TestEqual(TEXT("Invalid text error"),Bad->GetStringField(TEXT("error")),FString(TEXT("Invalid JSON object")));
+    TestEqual(TEXT("Rejected text left 4 entities"),Builder->GetEntityCount(),4);
+    Builder->ClearGenerated();
+    TestEqual(TEXT("ClearGenerated: entity count 0"),Builder->GetEntityCount(),0);
+    TestEqual(TEXT("ClearGenerated: revision 0"),Builder->GetSceneRevision(),0);
+    TestFalse(TEXT("ClearGenerated destroyed the bridge actor"),IsValid(Bridge));
+    TestEqual(TEXT("ClearGenerated: no dressing"),Builder->GetDressing().Num(),0);
+    auto R4=ParseObj(Builder->ApplySceneJsonText(Baseline));
+    TestEqual(TEXT("Sync after clear creates 4"),static_cast<int32>(R4->GetNumberField(TEXT("created"))),4);
+    TestEqual(TEXT("Sync after clear restarts at revision 1"),static_cast<int32>(R4->GetNumberField(TEXT("revision"))),1);
+    return true;
+}
 #endif

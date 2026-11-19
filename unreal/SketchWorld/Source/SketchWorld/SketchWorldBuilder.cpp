@@ -19,6 +19,11 @@
 #include "Misc/CommandLine.h"
 #include "HAL/FileManager.h"
 #include "TimerManager.h"
+#include "Dom/JsonObject.h"
+#include "Serialization/JsonReader.h"
+#include "Serialization/JsonSerializer.h"
+#include "Serialization/JsonWriter.h"
+#include "Policies/CondensedJsonPrintPolicy.h"
 
 ASketchWorldBuilder::ASketchWorldBuilder()
 {
@@ -87,6 +92,71 @@ void ASketchWorldBuilder::ResetToBaseline()
     Entities.Empty(); SceneRevision=0; LastDocument.Reset(); ApplyBaseline();
 }
 
+namespace
+{
+FString CondensedJson(const TSharedRef<FJsonObject>& O)
+{
+    FString Out;
+    FJsonSerializer::Serialize(O,TJsonWriterFactory<TCHAR,TCondensedJsonPrintPolicy<TCHAR>>::Create(&Out));
+    return Out;
+}
+}
+
+FString ASketchWorldBuilder::ApplySceneJsonText(const FString& Json)
+{
+    FSketchApplyResult R;
+    TSharedPtr<FJsonObject> Root;
+    if (!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json),Root) || !Root.IsValid())
+        R.Error=TEXT("Invalid JSON object");
+    else
+    {
+        // Rebase onto the current revision (same as the RL inline reset), so a repeated sync is never stale.
+        Root->SetNumberField(TEXT("base_revision"),SceneRevision);
+        Root->SetNumberField(TEXT("scene_revision"),SceneRevision+1);
+        FString Doc;
+        FJsonSerializer::Serialize(Root.ToSharedRef(),TJsonWriterFactory<>::Create(&Doc));
+        R=ApplyJson(Doc);
+    }
+    auto O=MakeShared<FJsonObject>();
+    O->SetBoolField(TEXT("success"),R.bSuccess); O->SetStringField(TEXT("error"),R.Error);
+    O->SetNumberField(TEXT("created"),R.Created); O->SetNumberField(TEXT("updated"),R.Updated);
+    O->SetNumberField(TEXT("unchanged"),R.Unchanged); O->SetNumberField(TEXT("removed"),R.Removed);
+    O->SetNumberField(TEXT("revision"),SceneRevision); O->SetNumberField(TEXT("entity_count"),Entities.Num());
+    return CondensedJson(O);
+}
+
+FString ASketchWorldBuilder::GetSyncSummary() const
+{
+    TArray<FString> Ids; Entities.GetKeys(Ids); Ids.Sort();
+    TArray<TSharedPtr<FJsonValue>> List;
+    for (const FString& Id:Ids)
+    {
+        const ASketchEntity* A=FindEntity(Id);
+        if (!IsValid(A)) continue;
+        auto E=MakeShared<FJsonObject>();
+        E->SetStringField(TEXT("id"),Id); E->SetStringField(TEXT("actor_name"),A->GetName());
+#if WITH_EDITOR
+        E->SetStringField(TEXT("label"),A->GetActorLabel());
+#else
+        E->SetStringField(TEXT("label"),Id);
+#endif
+        List.Add(MakeShared<FJsonValueObject>(E));
+    }
+    auto O=MakeShared<FJsonObject>();
+    O->SetNumberField(TEXT("revision"),SceneRevision); O->SetArrayField(TEXT("entities"),List);
+    return CondensedJson(O);
+}
+
+void ASketchWorldBuilder::ClearGenerated()
+{
+    for (auto& Pair:Entities) if (IsValid(Pair.Value)) Pair.Value->Destroy();
+    Entities.Empty();
+    for (auto& C:Markers) if (IsValid(C)) C->DestroyComponent();
+    for (auto& C:Dressing) if (IsValid(C)) C->DestroyComponent();
+    Markers.Reset(); Dressing.Reset(); RouteM.Reset();
+    SceneRevision=0; LastDocument.Reset();
+}
+
 FSketchApplyResult ASketchWorldBuilder::ApplyJson(const FString& Json)
 {
     FSketchApplyResult R; FSketchSceneDefinition S;
@@ -113,6 +183,9 @@ FSketchApplyResult ASketchWorldBuilder::ApplyJson(const FString& Json)
     auto* TrunkMaterial=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/SketchWorld/Materials/M_Wood.M_Wood"));
     auto* RoofMaterial=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/SketchWorld/Materials/M_Roof.M_Roof"));
     if (!RoofMaterial) { R.Error=TEXT("Roof catalog asset missing"); return R; }
+    // R-15: in an editor level, generated content is transient (never saved into the map).
+    bTransientSpawn=GetWorld()->WorldType==EWorldType::Editor;
+    FActorSpawnParameters SpawnParams; SpawnParams.ObjectFlags|=PartFlags();
     const auto* River=S.Entities.FindByPredicate([](const auto& E){return E.Type==TEXT("river");});
     TMap<FString,FString> Signatures;
     // Pre-spawn new actors before changing existing ones. Failure only discards new actors.
@@ -123,12 +196,13 @@ FSketchApplyResult ASketchWorldBuilder::ApplyJson(const FString& Json)
         Signatures.Add(E.Id,Sig);
         if (!IsValid(FindEntity(E.Id)))
         {
-            auto* A=GetWorld()->SpawnActor<ASketchEntity>();
+            auto* A=GetWorld()->SpawnActor<ASketchEntity>(ASketchEntity::StaticClass(),FTransform::Identity,SpawnParams);
             if (!A)
             {
                 for (auto& Pair:NewActors) Pair.Value->Destroy();
                 R.Error=TEXT("Actor creation failed; no existing actor changed"); return R;
             }
+            if (bTransientSpawn) { A->SetFlags(RF_Transient); A->Tags.AddUnique(TEXT("SketchEditorSync")); }
             NewActors.Add(E.Id,A);
         }
     }
@@ -168,7 +242,7 @@ FSketchApplyResult ASketchWorldBuilder::ApplyJson(const FString& Json)
 
 UStaticMeshComponent* ASketchWorldBuilder::AddMarker(const TCHAR* Mesh,FVector CenterM,FVector ScaleM,UMaterialInterface* Material)
 {
-    auto* C=NewObject<UStaticMeshComponent>(this);
+    auto* C=NewObject<UStaticMeshComponent>(this,NAME_None,PartFlags());
     C->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,Mesh)); C->SetMobility(EComponentMobility::Movable);
     C->SetCollisionEnabled(ECollisionEnabled::NoCollision);  // visual only: RL sensors and walking physics are unchanged
     C->SetupAttachment(GetRootComponent()); C->RegisterComponent();
@@ -217,7 +291,7 @@ void ASketchWorldBuilder::BuildSurroundings(const FSketchSceneDefinition& S)
     const FVector Siz[]={FVector(Ring,H+2*Ring,Depth),FVector(Ring,H+2*Ring,Depth),FVector(W,Ring,Depth),FVector(W,Ring,Depth)};
     for (int32 I=0;I<4;++I)
     {
-        auto* C=NewObject<UStaticMeshComponent>(this);
+        auto* C=NewObject<UStaticMeshComponent>(this,NAME_None,PartFlags());
         C->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cube.Cube"))); C->SetMobility(EComponentMobility::Movable);
         C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetupAttachment(GetRootComponent()); C->RegisterComponent();
         C->SetRelativeLocation(FVector(Ctr[I].X,Ctr[I].Y,Top-Depth/2)*100.0); C->SetRelativeScale3D(Siz[I]); if (Grass) C->SetMaterial(0,Grass);
@@ -268,7 +342,7 @@ void ASketchWorldBuilder::BuildSurroundings(const FSketchSceneDefinition& S)
         if (!Mesh) continue;  // not imported: no dressing, the world stays valid
         const FBox B=Mesh->GetBoundingBox(); const double Sc=Hgt*100/FMath::Max(B.GetSize().Z,1.);
         const FRotator Rot(0,Yaw,0);
-        auto* C=NewObject<UStaticMeshComponent>(this);
+        auto* C=NewObject<UStaticMeshComponent>(this,NAME_None,PartFlags());
         C->SetStaticMesh(Mesh); C->SetMobility(EComponentMobility::Movable); C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
         C->SetupAttachment(GetRootComponent()); C->RegisterComponent();
         const FVector Offset=Rot.RotateVector(FVector(-(B.Min.X+B.Max.X)/2,-(B.Min.Y+B.Max.Y)/2,-B.Min.Z)*Sc);
