@@ -18,3 +18,7 @@
   - _Requirements: R-12, R-13, R-14_
 - [ ] 9. (stretch) House height from a written note
   - _Requirements: 13.5_
+- [ ] 10. R-19a legend vocabulary (synonym table), `needs_confirmation` / `confirmation_reason`, end-to-end run on a new code-drawn drawing
+  - _Requirements: 19.1–19.4_
+- [ ] 11. R-19b `variant` enum and new region/prop types in both mirrors, Unreal variants, collision rule per type, automation test, renders
+  - _Requirements: 19.5–19.8_

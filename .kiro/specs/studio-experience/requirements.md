@@ -18,3 +18,11 @@ Studio (Reflex, port 3017) is a 3,500 px Turkish form today. Judges read English
 7. The Studio playtest default SHALL stay `both` unless `both_jump` does at least as well as `both` on the 3 drawing worlds and on drawing_v3 (one deterministic run each).
 8. The Reflex badge SHALL be hidden.
 9. `python apps/studio/validate_ui4.py` SHALL exit 0 in Chromium with no page errors and save screenshots.
+
+## Requirement R-19c — Choices and confirmation (human in the loop)
+User request (19 Nov 2026): ask the user to confirm some detected things, and let the user pick variants afterwards (a green area → lawn / flower meadow / dry grass / autumn).
+
+10. After interpretation, a "Your choices" step before "Build world" SHALL show 2–4 variant cards with thumbnails for each region/object type present, with the default preselected and one click to change. Thumbnails are rendered once offline and stored under `apps/studio/assets/`.
+11. A "Needs your confirmation" list (R-19a) SHALL highlight each flagged item on the drawing with its reason and offer confirm, change type and delete. "Build world" stays enabled and shows how many items are unconfirmed.
+12. Choices SHALL be stored as user overrides with provenance `user_choice` (`variant` added to the world store's overridable fields, same conflict rule), so a later drawing revision never silently overwrites a chosen variant; the revision diff shows them as preserved. A unit or property test SHALL cover this.
+13. A Chromium validation SHALL click a variant card and a confirmation, rebuild, and show the chosen variant in the Unreal render, with screenshots saved.

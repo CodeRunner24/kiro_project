@@ -8,3 +8,5 @@
   - _Requirements: 18.4–18.7_
 - [ ] 4. `validate_ui4.py` Chromium validation with screenshots
   - _Requirements: 18.9_
+- [ ] 5. R-19c "Your choices" variant cards, "Needs your confirmation" list, choices stored as `user_choice` overrides, Chromium validation
+  - _Requirements: R-19c.10–R-19c.13_

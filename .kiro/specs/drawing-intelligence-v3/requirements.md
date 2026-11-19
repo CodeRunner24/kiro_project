@@ -39,6 +39,26 @@ Scene contract v2 can only describe a river as a straight strip and forests/lake
 4. WHEN a match is ambiguous THEN Studio SHALL ask the user to confirm before applying.
 5. Matched entities SHALL keep their id, so overrides and history stay attached.
 
+## Requirement 19 — Richer drawing vocabulary and human in the loop (R-19)
+User request (19 Nov 2026): strengthen drawing → game, allow many more things in the drawing, ask the user to confirm some detected things, and let the user pick variants afterwards (for example a green area → lawn, flower meadow, dry grass or autumn).
+
+**User story:** As a user, I want to draw more kinds of things through the legend, confirm what the system was unsure about, and choose how each region looks.
+
+#### R-19a — Extraction (FEAT-002)
+1. WHEN the drawing has a legend THEN Gemma SHALL read each legend label, and code SHALL map it to a catalog type with a fixed synonym table (for example 'meadow', 'flowers' → meadow; 'field', 'wheat' → field; 'sand', 'beach' → sand; windmill, watermill, well, campfire, tent, lamp/lantern, market/stall).
+2. IF a label has no confident mapping THEN it SHALL become a question for the user, never a silent guess.
+3. Every extracted entity SHALL carry `needs_confirmation` and `confirmation_reason` (Gemma rejected or unsure, tiny mask, unmapped label, ambiguous identity match from R-14, ambiguous region type) in the derived interpretation, not in raw model output.
+4. One end-to-end run on a new code-drawn drawing (labelled synthetic) with at least 4 new legend symbols SHALL record per-object IoU/center error, the flagged items and reasons, model id, settings and timings.
+
+#### R-19b — Contract and Unreal (FEAT-003)
+5. Entities MAY carry `variant` from a fixed per-type enum (terrain/meadow: lawn | meadow_flowers | dry_grass | autumn; forest: oak | pine | autumn | mixed; house: wood | stone | brick; bridge: wood | stone; road: dirt | cobble; tower: stone_square | hexagon). Absent = current look; an unknown value SHALL be a contract error listing the allowed values. Both mirrors change in the same commit.
+6. New types SHALL include at least meadow, field and sand ground regions (outline_m or box, NoCollision visual layer on the terrain) and windmill, watermill, well, campfire, tent, lamp and stall point props from the staged CC0 Kenney kits.
+7. The spec SHALL record per type whether it blocks movement (building-size props get simple box collision; small props are NoCollision), because collision changes RL results.
+8. Unreal SHALL render each variant differently; an automation test SHALL cover every variant value and new type; a drawing_3 playtest SHALL show unchanged outcomes when only NoCollision variants change.
+
+#### R-19c — Studio (FEAT-006)
+9. See `.kiro/specs/studio-experience/requirements.md`, Requirement 18, criteria 10–13.
+
 ## Open
 - Constant river width (one `width_m` for the whole path); multiple rivers; rivers not running top to bottom.
 - Real human drawings and phone photos.

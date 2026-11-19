@@ -77,6 +77,7 @@ Değer, ilk sahne üretiminden sonra çizerek geliştirmeye devam edebilmek ve o
 - **R-16 / Oynanabilir seviye:** Kırmızı rota başlangıç, kontrol noktaları ve hedefe (süreli) dönüşür; su gövdesi, dış zemin, sis ve görsel süsler çarpışmasızdır, RL sonuçları değişmez. Kayıt ve oyun modunda test karakteri Kenney mini karakteridir.
 - **R-17 / Zıplayan test karakteri ve hedef odaklı keşif:** Ürüne zıplayabilen BC+PPO test karakteri eklenir. Yalnız hedefi bilen keşif deneyi, eğitimden önce yazılıp hash'lenen ayrı test setiyle, 3 tohumla ve iki referansla kıyaslanarak sonucu ne olursa olsun raporlanır.
 - **R-18 / Stüdyo deneyimi:** Stüdyo tek ekran, varsayılan İngilizce (TR seçeneğiyle): adım çubuğu, çizim, büyük dünya görünümü, denetçi ve oyun testi rozetli revizyon zaman çizelgesi; seçim tüm panellerde bağlıdır. Chromium ile doğrulanır.
+- **R-19 / Zengin çizim sözlüğü ve insan onayı:** Lejanttaki her sembol ve yazılı etiket sabit eş anlamlı tablosuyla katalog türüne eşlenir (çayır, tarla, kum, yel değirmeni, su değirmeni, kuyu, kamp ateşi, çadır, fener, tezgâh); eşlenemeyen etiket kullanıcıya sorulur. Emin olunmayan nesneler onaya işaretlenir; kullanıcı her bölge için varyant seçer (ör. yeşil alan → çim / çiçekli çayır / kuru ot / sonbahar) ve seçimi kullanıcı düzenlemesi olarak korunur.
 
 ## 4. Kısıtlar ve açık kararlar
 
