@@ -174,7 +174,7 @@ class StdioTests(unittest.TestCase):
         self.assertEqual(name, "sketch-world")
         self.assertTrue({"inspect_world", "apply_scene_patch", "run_playtest", "get_playtest", "cancel_playtest",
                          "create_world", "record_manual_edit", "revert_world", "list_worlds",
-                         "sync_to_editor", "capture_editor_view"} <= tools)  # R-15
+                         "sync_to_editor", "capture_editor_view", "pull_editor_edits"} <= tools)  # R-15
         self.assertFalse(listed.isError)
 
 

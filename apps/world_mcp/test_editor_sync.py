@@ -41,7 +41,13 @@ class FakeEditor:
                         cameraLocation=args["captureTransform"]["location"], cameraRotation={}, cameraFOV=90)
         if tool == "IsPIERunning":
             return True
+        if tool == "get_properties":
+            label = args["instance"]["refPath"].rsplit(".", 2)[1].rstrip("#")
+            ref = self.materials.get(label)
+            return json.dumps(dict(OverrideMaterials=[dict(refPath=ref)] if ref else []))
         return None
+
+    materials = {}
 
     def scene_json(self):
         return next(a["scene_json"] for _, t, a in self.calls if t == "apply_scene_json")
@@ -94,6 +100,38 @@ class EditorSyncTests(unittest.TestCase):
         cam = [a for _, t, a in fake.calls if t == "SetCameraTransform"][0]["transform"]
         self.assertEqual(cam["location"], dict(x=5000.0, y=3750.0, z=10000.0))
         self.assertEqual(cam["rotation"]["pitch"], -90.0)
+
+    def _editor_with_materials(self, materials):
+        fake = FakeEditor(labels=[e["id"] for e in self.scene["entities"]])
+        fake.materials = materials
+        return fake
+
+    def test_pull_proposes_only_catalog_material_changes(self):  # R-04, R-15 stretch
+        mat = "/Game/SketchWorld/Materials/{0}.{0}".format
+        scene = json.loads(json.dumps(self.scene))
+        scene["entities"].append(dict(id="house_9", type="house", material_type="brick", variant="wood"))
+        fake = self._editor_with_materials({"house_1": mat("M_Stone"), "bridge_1": mat("M_Wood"),
+                                            "river_1": "/Game/Other/M_Glass.M_Glass", "house_9": mat("M_Wood")})
+        fake.labels.append("house_9")
+        out = EditorSync(fake).material_edits(scene)
+        self.assertEqual([(p["entity_id"], p["value"], p["scene_value"]) for p in out["proposals"]],
+                         [("house_1", "stone", "brick")])
+        self.assertEqual(sorted((s["entity_id"], s["reason"]) for s in out["skipped"]),
+                         [("house_9", "variant sets the look"), ("river_1", "not a catalog material")])
+
+    def test_pull_apply_records_manual_edit_that_survives_a_revision(self):  # R-04, R-15 stretch
+        fake = self._editor_with_materials({"house_1": "/Game/SketchWorld/Materials/M_Stone.M_Stone"})
+        preview = es.pull_editor_edits(self.store, EditorSync(fake), "demo", "preview")
+        self.assertEqual((len(preview["proposals"]), preview["recorded"]), (1, []))
+        self.assertNotIn("house_1", self.store.overrides("demo"))
+        applied = es.pull_editor_edits(self.store, EditorSync(fake), "demo", "apply")
+        self.assertEqual(len(applied["recorded"]), 1)
+        rev = self.store.revision("demo")
+        self.store.patch("demo", rev, [dict(op="update", id="river_1", set=dict(size_m=[22.0, 75.0, 0.2]))], "apply")
+        house = next(e for e in self.store.effective("demo")["entities"] if e["id"] == "house_1")
+        self.assertEqual(house["material_type"], "stone")
+        with self.assertRaises(ValueError):
+            es.pull_editor_edits(self.store, EditorSync(fake), "demo", "merge")
 
     def test_perspective_camera_matches_builder(self):  # R-15: ConfigureCamera perspective eye/target
         cam = camera_transform([100, 75], "perspective")

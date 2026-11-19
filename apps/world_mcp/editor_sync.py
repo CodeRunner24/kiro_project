@@ -26,6 +26,10 @@ BUILDER_CLASS = "/Script/SketchWorld.SketchWorldBuilder"
 BUILDER_LABEL = "JSON World Builder"
 CHANNELS = ["ObjectTypeQuery1"]   # find_actors needs a non-empty list
 SYNC_TAG = "SketchEditorSync"
+OBJECT = "editor_toolset.toolsets.object.ObjectTools"
+# Same fixed catalog as ASketchWorldBuilder::ApplyJson (material_type -> asset name).
+CATALOG = {"grass": "M_Grass", "water": "M_Water", "brick": "M_Brick", "wood": "M_Wood", "mud": "M_Mud", "stone": "M_Stone"}
+KEY_BY_ASSET = {v: k for k, v in CATALOG.items()}
 VIEWS = ("overview", "perspective")
 # CaptureViewport requires an annotations config; grid and labels off = the plain engine render.
 NO_ANNOTATIONS = dict(gridSpacing=0, gridExtent=0, gridHeight=0, maxLabelDistance=0,
@@ -118,6 +122,36 @@ class EditorSync:
                     missing=missing, extra=extra, summary=summary, scene_revision=scene.get("scene_revision"),
                     wall_s=round(time.perf_counter() - t0, 3))
 
+    def body_material(self, actor_path):
+        """refPath of the Body component's first override material in the editor, or None."""
+        props = _loads(self.editor.call(OBJECT, "get_properties", instance=dict(refPath=actor_path + ".Body"),
+                                        properties=["OverrideMaterials"]))
+        mats = (props or {}).get("OverrideMaterials") or []
+        return mats[0]["refPath"] if mats and mats[0] else None
+
+    @editor_errors
+    def material_edits(self, scene):
+        """Body materials changed in the editor that map to a catalog key -> proposed material_type edits.
+
+        Skipped: actors without a single body material (curved terrain/river, forest, lake, road), entities with a
+        `variant` (the variant picks the look), and non-catalog materials (they cannot be expressed in the contract)."""
+        entities = {e["id"]: e for e in scene["entities"]}
+        proposals, skipped = [], []
+        for label, path in self.labels():
+            e = entities.get(label)
+            ref = self.body_material(path) if e else None
+            if not ref:
+                continue
+            key = KEY_BY_ASSET.get(ref.rsplit(".", 1)[-1])
+            if e.get("variant"):
+                skipped.append(dict(entity_id=label, editor_material=ref, reason="variant sets the look"))
+            elif key is None:
+                skipped.append(dict(entity_id=label, editor_material=ref, reason="not a catalog material"))
+            elif key != e["material_type"]:
+                proposals.append(dict(entity_id=label, property="material_type", value=key,
+                                      scene_value=e["material_type"], editor_material=ref))
+        return dict(proposals=proposals, skipped=skipped)
+
     @editor_errors
     def capture(self, world_size_m, view="overview", out_path=None):
         """Set the viewport camera, capture the engine-rendered viewport, save the PNG."""
@@ -147,3 +181,16 @@ class EditorSync:
     def stop_play(self):
         res = self.editor.call(APP, "StopPIE")
         return dict(stop_response=res, running=bool(self.editor.call(APP, "IsPIERunning")))
+
+
+def pull_editor_edits(store, sync, world, mode="preview"):
+    """R-04 + R-15: turn material edits made in the editor into recorded manual edits (apply) or proposals (preview)."""
+    if mode not in ("preview", "apply"):
+        raise ValueError("mode must be 'preview' or 'apply'")
+    scene = store.effective(world)
+    found = sync.material_edits(scene)
+    if "error" in found:
+        return dict(world=world, mode=mode, **found)
+    recorded = [store.record_manual_edit(world, p["entity_id"], p["property"], p["value"]) for p in found["proposals"]] \
+        if mode == "apply" else []
+    return dict(world=world, mode=mode, revision=scene["scene_revision"], recorded=recorded, **found)

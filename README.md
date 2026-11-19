@@ -78,7 +78,7 @@ PPO alone never learned to jump. Behaviour cloning from 240 demonstrations of th
 
 **Look variants and new drawable types** ([`experiments/variants/`](experiments/variants/README.md), hand-written fixtures): meadow, field and sand regions; windmill, watermill, well, campfire, tent, lamp and stall props; per-type `variant` (e.g. a green area: lawn, flower meadow, dry grass or autumn). Unreal automation tests 7/7. drawing_3 with look-only variants: same playtest result (one deterministic run, 15.1 s wall).
 
-**Live Unreal Editor sync** ([`experiments/editor_live/`](experiments/editor_live/README.md), one run, world from the code-drawn drawing v3 a, 60 m x 40 m): our MCP server drives Unreal Editor's own MCP server. Sync r1 created 8 actors in the open level, and the labels read back with `find_actors` matched the 8 entity ids (3.44 s). After the a → b revision (river 6 → 9 m, one house moved), sync r2 updated 3 (river, house, and the terrain whose banks follow the river) and left 5 unchanged; all 8 actors kept their names (3.49 s). Viewport captures come from the engine. Play In Editor started and played the synced world.
+**Live Unreal Editor sync** ([`experiments/editor_live/`](experiments/editor_live/README.md), one run, world from the code-drawn drawing v3 a, 60 m x 40 m): our MCP server drives Unreal Editor's own MCP server. Sync r1 created 8 actors in the open level, and the labels read back with `find_actors` matched the 8 entity ids (3.44 s). After the a → b revision (river 6 → 9 m, one house moved), sync r2 updated 3 (river, house, and the terrain whose banks follow the river) and left 5 unchanged; all 8 actors kept their names (3.49 s). Viewport captures come from the engine. Play In Editor started and played the synced world. A house material changed in the editor was pulled back as a manual edit (`pull_editor_edits`) and was still `M_Stone` in the editor after the next drawing revision (one run).
 
 Full report with embedded images and videos (Turkish, opens offline): [`experiments/report_drawing_2/RAPOR.html`](experiments/report_drawing_2/RAPOR.html).
 
@@ -126,7 +126,7 @@ Optional pieces:
 - House height defaults to 3 m and is not measured from the drawing.
 - The new region/prop types and `variant` are in the contract and in Unreal, but extraction does not emit them yet, and the Studio has no variant picker yet.
 - Curved river and outline lake edges are stepped slices; sand bank strips cover the steps on camera, they do not remove them.
-- Live editor sync needs the SketchWorld editor open. The UE 5.8 built-in editor tools cannot call an actor function, so the project registers its own editor toolset (`unreal/SketchWorld/Content/Python`). Manual edits made in the editor are not written back to the world store, and the generated actors are transient.
+- Live editor sync needs the SketchWorld editor open. The UE 5.8 built-in editor tools cannot call an actor function, so the project registers its own editor toolset (`unreal/SketchWorld/Content/Python`). Only catalog body materials changed in the editor are pulled back to the world store; moves and other edits are not, and the generated actors are transient.
 - With rendering on, UE 5.8.4 hit a RenderGraph assertion in 2 of 10 recorded runs (cause unknown); the recorder retries the same run. Headless playtests are not affected by this.
 
 ## Third-party components

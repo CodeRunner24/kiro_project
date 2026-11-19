@@ -38,4 +38,14 @@ Updated 3 is the expected count: river_1 and house_1 changed, and terrain_1 depe
 
 - One run, one world. A sync is not a playtest; physical results come only from `run_playtest`.
 - The sync needs the editor open. When it is closed, the tools return `error: editor_unavailable`.
-- Manual edits made in the editor are not written back to the world store (stretch item: pull material edits). Generated actors are transient, so such edits are lost when the editor closes or when that entity is rebuilt.
+- Only body material edits that map to a catalog key are pulled back (`pull_editor_edits`). Moves, scale changes and non-catalog materials made in the editor are not written to the world store. Generated actors are transient, so such edits are lost when the editor closes or when that entity is rebuilt.
+
+## Stretch: pull a material edit back from the editor (R-04 + R-15)
+
+```powershell
+python experiments/editor_live/pull_edits.py --world <new name>
+```
+
+One run (world `editor_pull`, 28.7 s; `artifacts/pull/`). Acting as the user, the script changed house_1's Body material to `M_Stone` with Unreal's own `ObjectTools.set_properties`. `pull_editor_edits` in preview mode proposed exactly one edit, house_1 `material_type` brick → stone, and skipped nothing. Apply mode recorded it with `record_manual_edit`. The drawing_v3 a → b revision then moved house_1 and widened the river. The store reported no conflict and kept the override. Sync r2 updated 3 and left 5 unchanged, house_1 kept the same actor, and the house's Body material read back from the editor was `M_Stone`. The evidence is that engine read-back. The top-down capture `pull/r2_overview.png` shows only the roofs.
+
+Proposals cover only actors with a single body material (house, bridge, tower, props). Entities with a `variant` and non-catalog materials are listed as skipped, never guessed.

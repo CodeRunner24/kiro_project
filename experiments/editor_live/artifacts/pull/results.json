@@ -1,0 +1,115 @@
+{
+  "world": "editor_pull",
+  "fixture": "Content/Scenes/drawing_v3_a.json",
+  "ops": "experiments\\drawing_v3\\artifacts\\revision\\ops.json",
+  "runs": 1,
+  "started_utc": "2026-11-19T12:17:34Z",
+  "sync_r1": {
+    "applied": {
+      "success": true,
+      "error": "",
+      "created": 8,
+      "updated": 0,
+      "unchanged": 0,
+      "removed": 0,
+      "revision": 1,
+      "entity_count": 8
+    },
+    "verified": true,
+    "wall_s": 3.643
+  },
+  "house_before": "/Game/SketchWorld/Materials/M_Brick.M_Brick",
+  "user_edit": {
+    "tool": "editor_toolset.toolsets.object.ObjectTools.set_properties",
+    "instance": "/Game/SketchWorld/Maps/Demo.Demo:PersistentLevel.SketchEntity_11.Body",
+    "result": true
+  },
+  "house_after_user_edit": "/Game/SketchWorld/Materials/M_Stone.M_Stone",
+  "capture_user_edit": {
+    "path": "C:\\Users\\atak6\\Downloads\\kiro_project\\experiments\\editor_live\\artifacts\\pull\\user_edit_overview.png",
+    "sha256": "130ccbb2b61afb411cb7a59c3d5a3480e4a42631e3bf88cdb212680ca3422578",
+    "view": "overview",
+    "bytes": 1189470,
+    "mime": "image/png",
+    "camera_location": {
+      "x": 3000,
+      "y": 2000,
+      "z": 6000
+    },
+    "camera_rotation": {
+      "pitch": -90,
+      "yaw": -90,
+      "roll": 0
+    },
+    "camera_fov": 90
+  },
+  "pull": {
+    "proposals": [
+      {
+        "entity_id": "house_1",
+        "property": "material_type",
+        "value": "stone",
+        "scene_value": "brick",
+        "editor_material": "/Game/SketchWorld/Materials/M_Stone.M_Stone"
+      }
+    ],
+    "skipped": [],
+    "recorded": 1,
+    "overrides_after": {
+      "house_1": {
+        "material_type": "stone"
+      }
+    }
+  },
+  "patch": {
+    "applied": true,
+    "new_revision": 2,
+    "updated": [
+      "river_1",
+      "house_1"
+    ],
+    "conflicts": [],
+    "preserved_user_overrides": {
+      "house_1": {
+        "material_type": "stone"
+      }
+    }
+  },
+  "sync_r2": {
+    "applied": {
+      "success": true,
+      "error": "",
+      "created": 0,
+      "updated": 3,
+      "unchanged": 5,
+      "removed": 0,
+      "revision": 2,
+      "entity_count": 8
+    },
+    "verified": true,
+    "wall_s": 3.658
+  },
+  "house_scene_material_type_r2": "stone",
+  "house_actor_same": true,
+  "house_after_r2_sync": "/Game/SketchWorld/Materials/M_Stone.M_Stone",
+  "edit_survived": true,
+  "capture_r2": {
+    "path": "C:\\Users\\atak6\\Downloads\\kiro_project\\experiments\\editor_live\\artifacts\\pull\\r2_overview.png",
+    "sha256": "47437e6a3db1618d6a228736b7d02141907cb9e46cbc000ebf13465dcb5b02db",
+    "view": "overview",
+    "bytes": 1181476,
+    "mime": "image/png",
+    "camera_location": {
+      "x": 3000,
+      "y": 2000,
+      "z": 6000
+    },
+    "camera_rotation": {
+      "pitch": -90,
+      "yaw": -90,
+      "roll": 0
+    },
+    "camera_fov": 90
+  },
+  "total_s": 28.685
+}

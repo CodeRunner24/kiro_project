@@ -69,10 +69,23 @@ oluşturucu yoluna göre süreç belleğinde tutuluyor. -game ve RL koşuları e
 <h2>Sınırlar</h2><ul>
 <li>Bir çalıştırma, tek dünya. Senkron bir oyun testi değildir; fiziksel sonuçlar yalnızca <code>run_playtest</code>'ten gelir.</li>
 <li>Senkron yalnızca editör açıkken çalışır; kapalıysa araçlar <code>editor_unavailable</code> döndürür.</li>
-<li>Editörde elle yapılan değişiklikler dünya deposuna kaydedilmez. O varlık bir sonraki güncellemede yeniden kurulunca ya da editör kapanınca kaybolur (aktörler geçicidir).
-Yalnızca <code>record_manual_edit</code> ile kaydedilen override'lar (malzeme, açıklama) korunur.</li>
+<li>Editörde yapılan değişikliklerden yalnızca katalog gövde malzemeleri <code>pull_editor_edits</code> ile depoya çekilir. Taşıma, ölçek ve katalog dışı malzemeler
+kaydedilmez; o varlık yeniden kurulunca ya da editör kapanınca kaybolur (aktörler geçicidir).</li>
 <li>Görüntüler 1534x843 editör penceresinden; JPEG kopyaları bu sayfaya gömülü, ham PNG'ler <code>artifacts/</code> içinde.</li></ul>
 </body></html>"""
+    pull_path = ART / "pull" / "results.json"
+    if pull_path.exists():
+        p = json.loads(pull_path.read_text(encoding="utf-8"))
+        prop = p["pull"]["proposals"]
+        page = page.replace("<h2>Sınırlar</h2>", f"""<h2>Ek: editördeki malzeme düzenlemesini geri çekme (R-04 + R-15)</h2>
+<p>Bir çalıştırma, dünya <code>{p['world']}</code>, {p['total_s']} s. "Kullanıcı" düzenlemesi Unreal'ın kendi MCP aracıyla yapıldı
+(<code>ObjectTools.set_properties</code>, house_1 gövdesi → M_Stone). <code>pull_editor_edits</code> önizleme: {len(prop)} öneri
+({', '.join(f"{x['entity_id']}: {x['scene_value']} → {x['value']}" for x in prop)}), atlanan {len(p['pull']['skipped'])}. Uygula ile
+<code>record_manual_edit</code> kaydedildi. Ardından drawing_v3 a → b revizyonu (nehir genişledi, house_1 kaydı) uygulandı ve senkronlandı:
+güncellenen {p['sync_r2']['applied']['updated']}, değişmeyen {p['sync_r2']['applied']['unchanged']}, aynı aktör={p['house_actor_same']}.
+Editörden geri okunan house_1 gövde malzemesi: <code>{p['house_after_r2_sync']}</code>; düzenleme korundu={p['edit_survived']}.
+Kanıt bu motor okumasıdır; üstten görüntüde yalnız çatılar görünür.</p>{img('pull/r2_overview.png')}
+<h2>Sınırlar</h2>""")
     (HERE / "RESULTS.html").write_text(page, encoding="utf-8")
     print("wrote RESULTS.html", len(page) // 1024, "KB")
 

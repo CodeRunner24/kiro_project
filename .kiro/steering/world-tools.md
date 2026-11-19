@@ -15,3 +15,4 @@ Loop: `inspect_world` → `apply_scene_patch(mode="preview")` → show the diff 
 - One playtest at a time; each takes ~15 s, the first one in a session up to ~50 s (engine start).
 - Default demo route (meters): `[[22.2,31.1],[38,37.5],[61.9,37.5],[71.9,43.85]]`.
 - `sync_to_editor` puts the effective world into the open Unreal Editor level and verifies actor labels against entity ids; it is not a playtest. `capture_editor_view` returns an engine viewport PNG path and sha256. If either returns `error: editor_unavailable`, say the editor is closed and continue with the store and playtests.
+- `pull_editor_edits(world, mode='preview')` lists body materials the user changed in the editor that map to a catalog key. Show the proposals and ask before `mode='apply'`, which records them with `record_manual_edit`. Skipped items (variant entities, non-catalog materials) are reported, never guessed.

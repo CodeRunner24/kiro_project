@@ -13,7 +13,7 @@ from mcp.server.fastmcp import FastMCP  # noqa: E402
 
 from world_store import WorldStore, ToolError, list_fixtures, fixture_path  # noqa: E402,F401
 from playtest import Playtests  # noqa: E402
-from editor_sync import EditorSync  # noqa: E402
+from editor_sync import EditorSync, pull_editor_edits as pull_edits  # noqa: E402
 
 INSTRUCTIONS = (
     "Tools for the Sketch World Unreal scene (meters; X right, Y down). Workflow: inspect_world -> "
@@ -107,6 +107,16 @@ def build_server(store=None, playtests=None, editor_sync=None):
         if view not in ("perspective", "overview"):
             raise ToolError("view must be 'perspective' or 'overview'")
         return dict(world=world, revision=scene["scene_revision"], **editor_sync.capture(scene["world_size_m"], view))
+
+    @mcp.tool()
+    def pull_editor_edits(world: str, mode: str = "preview") -> dict:
+        """Read body materials the user changed in the open Unreal Editor and map them to catalog material_type keys.
+        preview: list proposed manual edits. apply: record them with record_manual_edit, so later drawing revisions
+        keep them. Non-catalog materials and variant entities are listed as skipped, never guessed."""
+        try:
+            return pull_edits(store, editor_sync, world, mode)
+        except ValueError as e:
+            raise ToolError(str(e)) from e
 
     return mcp
 

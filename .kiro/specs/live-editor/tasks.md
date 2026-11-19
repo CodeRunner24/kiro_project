@@ -8,5 +8,5 @@
   - _Requirements: 15.4, 15.5, 15.7, 15.8_
 - [x] 4. Real evidence in `experiments/editor_live/`
   - _Requirements: 15.4, 15.5_
-- [ ] 5. (stretch) `pull_editor_edits`
+- [x] 5. (stretch) `pull_editor_edits`
   - _Requirements: 15.9_
