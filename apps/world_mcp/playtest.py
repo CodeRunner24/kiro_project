@@ -16,7 +16,7 @@ import threading
 import time
 import uuid
 
-from world_store import ROOT, HERE, ToolError, write_json, scene_sha256
+from world_store import ROOT, HERE, ToolError, write_json, scene_sha256, river_x_at, river_half_width
 
 TERMINAL = {"completed", "cancelled", "failed"}
 CONTROLLERS = ("ppo", "reactive", "both")
@@ -56,8 +56,12 @@ def start_problem(p, scene):
         return "start must be at least 1 m inside the world (and inside the engine's 1..99 × 1..74 m reset area)"
     def inside(e, margin):
         return all(abs(p[i] - e["center_m"][i]) <= e["size_m"][i] / 2 + margin for i in (0, 1))
+    def on_water(r):  # curved river (R-12): local channel, not the bounding box
+        if r.get("path_m"):
+            return abs(p[0] - river_x_at(r, p[1])) <= river_half_width(r) + 0.4
+        return inside(r, 0.4)
     on_bridge = any(e["type"] == "bridge" and inside(e, -0.4) for e in scene["entities"])
-    if any(e["type"] == "river" and inside(e, 0.4) for e in scene["entities"]) and not on_bridge:
+    if any(e["type"] == "river" and on_water(e) for e in scene["entities"]) and not on_bridge:
         return "start is on water; the walker must start on land or on a bridge"
     if any(e["type"] == "house" and inside(e, 0.4) for e in scene["entities"]):
         return "start is inside or touching a house/obstacle"

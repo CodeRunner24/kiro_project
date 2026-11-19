@@ -1,0 +1,82 @@
+{
+  "fixture": "curved_river (hand-written schema 3 fixture, not a drawing)",
+  "job_id": "8e61703931dc4de0b2f9f98196ee7d97",
+  "phase": "completed",
+  "message": "Playtest completed",
+  "wall_s": 15.0,
+  "runs": 1,
+  "reset_seed": 0,
+  "ppo": "deterministic=True",
+  "bridge_checks_2d": [
+    {
+      "bridge": "bridge_1",
+      "river": "river_1",
+      "bridge_length_m": 12.0,
+      "river_width_m": 6.0,
+      "west_end_over_land_m": 3.0,
+      "east_end_over_land_m": 3.0,
+      "reaches_both_banks": true,
+      "min_length_to_reach_both_banks_m": 6.0,
+      "note": "2D precheck only; use run_playtest for the physical result"
+    }
+  ],
+  "results": [
+    {
+      "controller": "ppo",
+      "controller_kind": "learned PPO policy (frozen)",
+      "result": "success",
+      "success": true,
+      "checkpoints": "10/10",
+      "simulation_s": 7.6,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "terrain_1"
+      ],
+      "bridge_crossings": [
+        {
+          "bridge": "bridge_1",
+          "stepped_on_deck": true,
+          "crossed": true,
+          "entry_position": [
+            29.434761,
+            29.130457
+          ],
+          "exit_position": [
+            42.517153,
+            29.11987
+          ]
+        }
+      ]
+    },
+    {
+      "controller": "reactive",
+      "controller_kind": "hand-written reactive sensor controller (reference, not RL)",
+      "result": "success",
+      "success": true,
+      "checkpoints": "10/10",
+      "simulation_s": 7.467,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "terrain_1"
+      ],
+      "bridge_crossings": [
+        {
+          "bridge": "bridge_1",
+          "stepped_on_deck": true,
+          "crossed": true,
+          "entry_position": [
+            29.47049,
+            29.0
+          ],
+          "exit_position": [
+            42.137157,
+            29.0
+          ]
+        }
+      ]
+    }
+  ],
+  "time": "2026-11-19 12:26:28"
+}

@@ -23,10 +23,10 @@ from stable_baselines3 import PPO  # noqa: E402
 import matplotlib  # noqa: E402
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib.patches import Rectangle, Ellipse  # noqa: E402
+from matplotlib.patches import Rectangle, Ellipse, Polygon  # noqa: E402
 
 sys.path.insert(0, str(HERE))
-from world_store import write_json  # noqa: E402
+from world_store import write_json, river_x_at, river_bank_polygon  # noqa: E402
 
 POLICY = ROOT / "experiments/rl_sensor/artifacts/policy.zip"
 
@@ -78,11 +78,12 @@ def bridge_crossings(trace, scene):
         on = [i for i, s in enumerate(trace) if s.get("grounded") and s.get("floor_source_id") == b["id"]]
         row = dict(bridge=b["id"], stepped_on_deck=bool(on), crossed=False)
         if on and rivers:
-            r = min(rivers, key=lambda r: abs(r["center_m"][0] - b["center_m"][0]))
+            by = b["center_m"][1]
+            r = min(rivers, key=lambda r: abs(river_x_at(r, by) - b["center_m"][0]))
             land = lambda s: s.get("grounded") and s.get("floor_source_id") not in ("", b["id"])
             before = next((trace[i] for i in range(on[0], -1, -1) if land(trace[i])), None)
             after = next((trace[i] for i in range(on[-1], len(trace)) if land(trace[i])), None)
-            cx = r["center_m"][0]
+            cx = river_x_at(r, by)  # local center for a curved river (R-12)
             row.update(entry_position=before["position"][:2] if before else None,
                        exit_position=after["position"][:2] if after else None,
                        crossed=bool(before and after and (before["position"][0] - cx) * (after["position"][0] - cx) < 0))
@@ -98,7 +99,9 @@ def plot(folder, scene, request, results):
         if e["type"] == "terrain":
             continue
         (x, y, _), (w, h, _) = e["center_m"], e["size_m"]
-        if e["type"] == "road":
+        if e["type"] == "river" and river_bank_polygon(e):
+            ax.add_patch(Polygon(river_bank_polygon(e), closed=True, color=colors["river"], zorder=1))
+        elif e["type"] == "road":
             ax.plot(*np.array(e["path_m"]).T, color="#9a6b3c", lw=max(2, e["width_m"] * 6), alpha=.8, zorder=2, solid_capstyle="round")
         elif e["type"] == "forest":
             ax.add_patch(Ellipse((x, y), w, h, color="#6aa84f", alpha=.8, zorder=2))

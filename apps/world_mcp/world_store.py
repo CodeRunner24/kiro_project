@@ -88,9 +88,36 @@ def _vec(value, n, field):
     return [float(v) for v in value]
 
 
+def river_x_at(river, y):
+    """River center x at height y: linear along path_m (schema 3, increasing y) or the bbox center (R-12)."""
+    path = river.get("path_m")
+    if not path or len(path) < 2:
+        return river["center_m"][0]
+    if y <= path[0][1]:
+        return path[0][0]
+    for (x0, y0), (x1, y1) in zip(path, path[1:]):
+        if y <= y1:
+            return x0 + (x1 - x0) * (y - y0) / max(y1 - y0, 1e-9)
+    return path[-1][0]
+
+
+def river_half_width(river):
+    """Half the local channel width: width_m/2 for a path river, else half the bbox width."""
+    return river["width_m"] / 2 if river.get("path_m") and len(river["path_m"]) >= 2 else river["size_m"][0] / 2
+
+
+def river_bank_polygon(river):
+    """Channel outline [[x, y], ...] as horizontal bands, the same shape Unreal's terrain slices cut; None for a straight river."""
+    path, hw = river.get("path_m"), river_half_width(river)
+    if not path or len(path) < 2:
+        return None
+    return [[x - hw, y] for x, y in path] + [[x + hw, y] for x, y in reversed(path)]
+
+
 def bridge_checks(entities):
     """2D geometric precheck per bridge: does each end reach land past the river edge?
 
+    Uses the local river center/width at the bridge's y for curved rivers (R-12).
     Not physical proof (R-06); run_playtest gives the engine result.
     """
     rivers = [e for e in entities if e["type"] == "river"]
@@ -99,8 +126,8 @@ def bridge_checks(entities):
         bx, by = b["center_m"][:2]
         bw, bh = b["size_m"][:2]
         for r in rivers:
-            rx, ry = r["center_m"][:2]
-            rw, rh = r["size_m"][:2]
+            ry, rh = r["center_m"][1], r["size_m"][1]
+            rx, rw = river_x_at(r, by), 2 * river_half_width(r)
             if abs(by - ry) > (bh + rh) / 2:
                 continue
             left_gap = (bx - bw / 2) - (rx - rw / 2)

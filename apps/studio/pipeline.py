@@ -24,7 +24,7 @@ for p in ("apps/sketch_to_world", "apps/world_mcp", "apps/route_lab", "scripts")
     sys.path.insert(0, str(ROOT / p))
 from extract import build_scene, entities_from_masks, extract, merge_semantics, DrawingError  # noqa: E402
 from revision import diff  # noqa: E402
-from world_store import WorldStore, ToolError  # noqa: E402
+from world_store import WorldStore, ToolError, river_bank_polygon  # noqa: E402
 from playtest import Playtests  # noqa: E402
 from kiro_checks import validate_scene  # noqa: E402
 
@@ -179,6 +179,8 @@ def overlay(img, scene, out):
         col = COLORS.get(e["type"], (0, 0, 0))
         if e["type"] in ("road", "fence"):
             cv2.polylines(ov, [np.array([px(p) for p in e["path_m"]])], False, col, 5, cv2.LINE_AA)
+        elif e["type"] == "river" and river_bank_polygon(e):  # curved river: channel band of width_m (R-12)
+            cv2.polylines(ov, [np.array([px(p) for p in river_bank_polygon(e)])], True, col, 3, cv2.LINE_AA)
         else:
             c = px(e["center_m"]); s = (e["size_m"][0] / W * img.shape[1], e["size_m"][1] / H * img.shape[0])
             cv2.polylines(ov, [cv2.boxPoints(((c[0], c[1]), s, e.get("yaw_deg", 0))).astype(int)], True, col, 3, cv2.LINE_AA)
