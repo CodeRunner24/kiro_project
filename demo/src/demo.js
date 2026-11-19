@@ -15,11 +15,17 @@
     a.href = href; a.target = "_blank"; a.rel = "noopener";
     return a;
   }
+  // "Run ID" only for IDs read from the artifact; typed descriptions of files without a run ID are shown as "Source".
+  function idLabel(item) { return item.id_kind === "run" ? "Run ID " : "Source "; }
+  // A commit date is an upper bound (the commit that added the file), not a measured run date.
+  function recordedText(r) {
+    return r.kind === "commit" ? "recorded on or before " + r.date + " (commit " + r.commit + ")" : "recorded " + r.date;
+  }
   function runIdLine(item) {
     var p = el("div", "meta");
-    p.appendChild(document.createTextNode("Run ID "));
+    p.appendChild(document.createTextNode(idLabel(item)));
     p.appendChild(el("span", "runid", item.run_id));
-    p.appendChild(document.createTextNode(" · recorded " + item.recorded.date + " · "));
+    p.appendChild(document.createTextNode(" · " + recordedText(item.recorded) + " · "));
     var a = link(item.github, "raw file on GitHub");
     a.title = item.recorded.basis;
     p.appendChild(a);
@@ -72,7 +78,7 @@
       img.addEventListener("click", function () {
         var z = document.getElementById("zoom");
         z.querySelector("img").src = a.url;
-        z.querySelector(".zoomcap").textContent = a.label + " · run ID " + a.run_id;
+        z.querySelector(".zoomcap").textContent = a.label + " · " + idLabel(a) + a.run_id;
         z.hidden = false;
       });
       f.appendChild(img);
@@ -107,9 +113,9 @@
     c.appendChild(el("div", "rlabel", fact.label));
     c.appendChild(el("div", "rvalue", fact.value));
     var m = el("div", "rmeta");
-    m.appendChild(document.createTextNode("Run ID "));
+    m.appendChild(document.createTextNode(idLabel(fact)));
     m.appendChild(el("span", "runid", fact.run_id));
-    m.appendChild(document.createTextNode(" · recorded " + fact.recorded.date + " · "));
+    m.appendChild(document.createTextNode(" · " + recordedText(fact.recorded) + " · "));
     var a = link(fact.github, fact.file.split("/").pop() + " " + fact.pointer);
     a.title = "Raw file on GitHub: " + fact.file + " (JSON pointer " + fact.pointer + ")";
     m.appendChild(a);

@@ -58,6 +58,20 @@ def manifest_files(m):
     return sorted(set(files))
 
 
+def ident(item, cache, where):
+    """What identifies a shown item: a run ID read from an artifact ({file, template}), or a typed 'source' description
+    for files that hold no run ID. A typed string is never shown as a run ID."""
+    if "source" in item:
+        if "run_id" in item:
+            raise BuildError(f"{where}: give either run_id or source, not both")
+        if not isinstance(item["source"], str) or not item["source"].strip():
+            raise BuildError(f"{where}: empty source")
+        return {"kind": "source", "text": item["source"]}
+    if not isinstance(item.get("run_id"), dict):
+        raise BuildError(f"{where}: run_id must be {{file, template}} read from the artifact; use 'source' for a typed description")
+    return {"kind": "run", "text": run_id(item["run_id"], cache, where)}
+
+
 def check_tracked(files):
     """Fail unless every file is tracked by git and its working copy equals HEAD."""
     p = subprocess.run(["git", "ls-files", "--error-unmatch", "--", *files], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
@@ -101,20 +115,20 @@ def resolve(doc, pointer, where):
 
 
 def run_id(spec, cache, where):
-    """A literal id, or {file, template} where each {/pointer} or {/pointer:N} is read from the file."""
-    if isinstance(spec, str):
-        if not spec.strip():
-            raise BuildError(f"{where}: empty run_id")
-        return spec
+    """{file, template}: each {/pointer} or {/pointer:N} is read from the file; {dir} is the name of the file's folder
+    (a playtest job folder is named by its job ID)."""
     if not isinstance(spec, dict) or "file" not in spec or "template" not in spec:
-        raise BuildError(f"{where}: run_id must be a string or {{file, template}}")
+        raise BuildError(f"{where}: run_id must be {{file, template}}")
     doc = read_doc(spec["file"], cache)
 
     def sub(mt):
-        val = resolve(doc, mt.group(1), f"{where} run_id")
+        val = pathlib.PurePosixPath(spec["file"]).parent.name if mt.group(1) == "dir" else resolve(doc, mt.group(1), f"{where} run_id")
         val = str(val)
         return val[: int(mt.group(2))] if mt.group(2) else val
-    return re.sub(r"\{(/[^}:]*)(?::(\d+))?\}", sub, spec["template"])
+    out = re.sub(r"\{(/[^}:]*|dir)(?::(\d+))?\}", sub, spec["template"])
+    if not out.strip():
+        raise BuildError(f"{where}: empty run_id")
+    return out
 
 
 def to_date(val, where):
@@ -144,12 +158,13 @@ def recorded(spec, path, cache, where):
     """'commit' = date of the commit that added the file; or {file, pointer} to a timestamp inside an artifact."""
     added = committed(path, cache)
     if spec == "commit":
-        return {"date": added["date"], "basis": f"date of commit {added['commit']} that added the file (upper bound)"}
+        return {"kind": "commit", "date": added["date"], "commit": added["commit"],
+                "basis": f"date of commit {added['commit']} that added the file (upper bound)"}
     if isinstance(spec, dict) and "file" in spec and "pointer" in spec:
         d = to_date(resolve(read_doc(spec["file"], cache), spec["pointer"], where), where)
         if d > added["date"]:
             raise BuildError(f"{where}: recorded {d} is after the commit that added {path} ({added['date']})")
-        return {"date": d, "basis": f"{spec['file']}#{spec['pointer']}"}
+        return {"kind": "artifact", "date": d, "basis": f"{spec['file']}#{spec['pointer']}"}
     raise BuildError(f"{where}: recorded must be 'commit' or {{file, pointer}}")
 
 
@@ -200,7 +215,8 @@ def build(out, manifest_path=MANIFEST):
     if out.exists():
         shutil.rmtree(out)
     (out / "a").mkdir(parents=True)
-    blob = m["repo_url"].rstrip("/") + "/blob/main/"
+    commit = git("rev-parse", "HEAD").strip()
+    blob = m["repo_url"].rstrip("/") + f"/blob/{commit}/"  # pinned: the files equal HEAD (check_tracked), so links show what the demo shows
     cache, info = {}, {}
     for path in files:
         dst = out / "a" / path
@@ -208,33 +224,37 @@ def build(out, manifest_path=MANIFEST):
         shutil.copyfile(ROOT / path, dst)
         info[path] = {"url": "a/" + path, "github": blob + path, "sha256": sha256(ROOT / path), "bytes": (ROOT / path).stat().st_size,
                       "added": committed(path, cache)}
-    steps, dates = [], set()
+    steps, dates = [], {"artifact": set(), "commit": set()}
     for step in m["steps"]:
         s = {k: step[k] for k in ("id", "title", "text", "notes", "parts")}
         s["artifacts"], s["facts"] = [], []
         for i, a in enumerate(step["artifacts"]):
             where = f"step {step['id']} artifact {i} ({a['path']})"
             rec = recorded(a["recorded"], a["path"], cache, where)
-            item = dict(info[a["path"]], path=a["path"], kind=a["kind"], label=a["label"], run_id=run_id(a["run_id"], cache, where), recorded=rec)
+            idn = ident(a, cache, where)
+            item = dict(info[a["path"]], path=a["path"], kind=a["kind"], label=a["label"], run_id=idn["text"], id_kind=idn["kind"], recorded=rec)
             if a.get("poster"):
                 item["poster"] = info[a["poster"]]["url"]
             s["artifacts"].append(item)
-            dates.add(rec["date"])
+            dates[rec["kind"]].add(rec["date"])
         for i, f in enumerate(step["facts"]):
             where = f"step {step['id']} fact {i} ({f['file']}#{f['pointer']})"
             raw = resolve(read_doc(f["file"], cache), f["pointer"], where)
             rec = recorded(f["recorded"], f["file"], cache, where)
+            idn = ident(f, cache, where)
             s["facts"].append({"label": f["label"], "value": fmt(raw, f["format"], where), "raw": raw, "file": f["file"], "pointer": f["pointer"],
-                               "github": info[f["file"]]["github"], "url": info[f["file"]]["url"], "run_id": run_id(f["run_id"], cache, where), "recorded": rec})
-            dates.add(rec["date"])
+                               "github": info[f["file"]]["github"], "url": info[f["file"]]["url"], "run_id": idn["text"], "id_kind": idn["kind"],
+                               "recorded": rec})
+            dates[rec["kind"]].add(rec["date"])
         steps.append(s)
-    ds = sorted(dates)
-    date_text = ds[0] if len(ds) == 1 else ", ".join(ds[:-1]) + " and " + ds[-1]
+    join = lambda ds: ds[0] if len(ds) == 1 else ", ".join(ds[:-1]) + " and " + ds[-1]
+    run_dates, commit_dates = sorted(dates["artifact"]), sorted(dates["commit"])
     data = {
         "title": m["title"], "subtitle": m["subtitle"], "requirement": m["requirement"],
-        "banner": m["banner_template"].format(dates=date_text), "dates": ds,
+        "banner": m["banner_template"].format(run_dates=join(run_dates), commit_dates=join(commit_dates)),
+        "dates": sorted(set(run_dates) | set(commit_dates)), "run_dates": run_dates, "commit_dates": commit_dates,
         "repo_url": m["repo_url"], "run_it_url": m["run_it_url"], "parts": m["parts"], "controller_note": m["controller_note"],
-        "generated_from_commit": git("rev-parse", "HEAD").strip(),
+        "generated_from_commit": commit,
         "files": {p: {k: v for k, v in info[p].items() if k != "url"} for p in files},
         "steps": steps,
     }

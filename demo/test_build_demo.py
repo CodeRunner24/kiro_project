@@ -42,9 +42,27 @@ class ManifestTest(unittest.TestCase):
             for item in s["artifacts"] + s["facts"]:
                 path = item.get("path") or item["file"]
                 with self.subTest(step=s["id"], item=item["label"]):
-                    self.assertTrue(B.run_id(item["run_id"], self.cache, item["label"]).strip())
+                    self.assertTrue(B.ident(item, self.cache, item["label"])["text"].strip())
                     rec = B.recorded(item["recorded"], path, self.cache, item["label"])
                     self.assertRegex(rec["date"], r"^\d{4}-\d{2}-\d{2}$")
+                    self.assertEqual(rec["kind"], "commit" if item["recorded"] == "commit" else "artifact")
+
+    def test_run_ids_are_read_from_artifacts(self):  # a typed string is a 'source', never a run ID
+        for s in self.m["steps"]:
+            for item in s["artifacts"] + s["facts"]:
+                with self.subTest(step=s["id"], item=item["label"]):
+                    if "run_id" in item:
+                        self.assertIsInstance(item["run_id"], dict)
+                        self.assertNotIn("source", item)
+                    else:
+                        self.assertIsInstance(item["source"], str)
+        with self.assertRaises(B.BuildError):
+            B.ident({"run_id": "typed id"}, self.cache, "x")
+
+    def test_job_run_id_comes_from_the_job_folder(self):
+        f = "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json"
+        self.assertEqual(B.run_id({"file": f, "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"}, self.cache, "x"),
+                         "job db7f9b5deb644d6290c5066ee3e1e69c · drawing_rev_b r2")
 
     def test_step_text_and_notes_carry_no_result_numbers(self):
         for s in self.m["steps"]:
@@ -88,15 +106,20 @@ class BuildTest(unittest.TestCase):
             for name in ("index.html", "demo.css", "demo.js", "data.json", ".nojekyll", "fonts/GrenzeGotisch-wght.ttf", "fonts/OFL-GrenzeGotisch.txt"):
                 self.assertTrue((out / name).is_file(), name)
             self.assertTrue(data["banner"].startswith("Recorded demo"))
+            if data["commit_dates"]:  # commit dates are upper bounds and the banner says so
+                self.assertIn("on or before", data["banner"])
             disk = json.loads((out / "data.json").read_text(encoding="utf-8"))
             self.assertEqual(len(disk["steps"]), 9)
+            pinned = disk["repo_url"] + "/blob/" + disk["generated_from_commit"] + "/"
             for s in disk["steps"]:
                 for a in s["artifacts"]:
                     self.assertTrue((out / a["url"]).is_file(), a["url"])
                     self.assertEqual(B.sha256(out / a["url"]), a["sha256"])
-                    self.assertTrue(a["github"].startswith(disk["repo_url"] + "/blob/main/"))
+                    self.assertTrue(a["github"].startswith(pinned), a["github"])
                 for f in s["facts"]:
                     self.assertTrue(f["run_id"] and f["recorded"]["date"])
+                    self.assertIn(f["id_kind"], ("run", "source"))
+                    self.assertTrue(f["github"].startswith(pinned), f["github"])
             html = (out / "index.html").read_text(encoding="utf-8") + (out / "demo.js").read_text(encoding="utf-8") + (out / "demo.css").read_text(encoding="utf-8")
             self.assertNotRegex(html, r"(src|href)=\"/|url\(\"?/|https?://(?!github\.com/CodeRunner24)", "only relative URLs and the repo link")
 

@@ -98,7 +98,8 @@ def main():
                 page.wait_for_function("Array.from(document.querySelectorAll('#panel img')).every(i => i.complete)", timeout=20000)
                 imgs = page.evaluate("Array.from(document.querySelectorAll('#panel img')).map(i => [i.getAttribute('src'), i.naturalWidth])")
                 results = page.evaluate("Array.from(document.querySelectorAll('#panel .result')).map(r => { const id = r.querySelector('.runid');"
-                                        " const a = r.querySelector('a'); return [id ? id.textContent.trim() : '', a ? a.href : ''] })")
+                                        " const a = r.querySelector('a'); const m = r.querySelector('.rmeta');"
+                                        " return [id ? id.textContent.trim() : '', a ? a.href : '', m ? m.textContent : ''] })")
                 videos = page.evaluate("Array.from(document.querySelectorAll('#panel video')).map(v => [v.querySelector('source').getAttribute('src'),"
                                        f" v.canPlayType('{H264}'), v.getAttribute('poster') || '', v.getAttribute('preload'), v.controls])")
                 active = page.evaluate("Array.from(document.querySelectorAll('.stepitem.current')).map(b => b.id)")
@@ -119,8 +120,15 @@ def main():
                     "images_present": len(imgs) == sum(a["kind"] == "image" for a in step["artifacts"]),
                     "images_loaded": all(w > 0 for _, w in imgs),
                     "results_present": len(results) == len(step["facts"]) > 0,
-                    "every_result_has_run_id": all(rid for rid, _ in results),
-                    "every_result_links_to_github": all(h.startswith(data["repo_url"] + "/blob/main/") for _, h in results),
+                    "every_result_has_run_id": all(rid for rid, _, _ in results),
+                    # links pinned to the commit the demo was built from, so they show the same file content
+                    "every_result_links_to_github": all(h.startswith(f"{data['repo_url']}/blob/{data['generated_from_commit']}/") for _, h, _ in results),
+                    # 'Run ID' only for IDs read from an artifact; commit dates shown as an upper bound
+                    "result_id_label_and_date_wording": len(results) == len(step["facts"]) and all(
+                        meta.startswith("Run ID " if f["id_kind"] == "run" else "Source ")
+                        and (("recorded on or before " + f["recorded"]["date"]) in meta if f["recorded"]["kind"] == "commit"
+                             else ("recorded " + f["recorded"]["date"]) in meta and "on or before" not in meta)
+                        for (_, _, meta), f in zip(results, step["facts"])),
                     "videos_http_200_full_size": all(v["status"] == 200 and v["bytes"] == v["expected_bytes"] for v in video_checks),
                     "videos_have_poster_and_controls": all(v["poster"] and v["controls"] and v["preload"] == "metadata" for v in video_checks),
                     "videos_decode_when_supported": all(v["playback"] is None or (v["playback"]["played_to_s"] >= 0.5 and v["playback"]["width"] > 0)
