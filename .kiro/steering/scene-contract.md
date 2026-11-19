@@ -21,5 +21,5 @@ Python mirror used by hooks: `scripts/kiro_checks.py` → `validate_scene()`. Ch
 - The app maps `material_type` → catalog → real Unreal material. `asset_path` / `material_path` are forbidden; models never produce file paths.
 - Keep observed color (`drawing_color`) separate from requested material (`material_type`): brown is a color, mud is a material.
 - `original_prompt` is the user's unmodified prompt (may be empty). Model prompts and raw responses live in experiment artifacts, not here.
-- User overrides (e.g. a manually changed roof material) are preserved across unrelated revisions.
+- User overrides (e.g. a manually changed roof material) are preserved across unrelated revisions. A bridge `size_m` may be an override only as the user's choice "extend to reach both banks" (`source="user_choice"`, provenance in `override_provenance.json`, R-20); the generated base keeps the drawn length and a bridge is never lengthened silently.
 - Collision stays simple primitives, so RL sensors see the same world; visual-only parts have no collision.

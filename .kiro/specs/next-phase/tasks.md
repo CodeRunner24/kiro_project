@@ -1,6 +1,30 @@
 # Tasks: Next phase
 
-Only R-28 has tasks so far; R-20 … R-27 are planned in `requirements.md` and the todo.
+R-20 and R-28 have tasks; R-21 … R-27 are planned in `requirements.md` and the todo.
+
+## R-20 Bridges come out too short
+
+Experiment `experiments/bridge_length_r20/` (README, `RESULTS.html` in Turkish, raw `artifacts/before|after/`). Inputs: 12 code-drawn synthetic drawings (not hand drawings), 2 recorded hybrid outputs (not re-run), 22 tracked fixtures; one measurement run each, 0.05 m sampling; 29 bridges whose truth reaches both banks.
+
+- [x] 1. Measure before any fix, per step (extraction A, scene JSON / 2D precheck B, Unreal build C: collision and rendered top), with the Unreal probe `SketchBridgeProbe` + `SketchWorld.R20.BridgeMeasure` (`mvp.ps1 -Action BridgeMeasure`).
+  - _Requirements: 20.1_
+  - Done (`15bcc77`, `02c4ce8`, `7b47f15`): the shortening step is the Unreal build, visually: "C engine visible vs engine collision" 29/29 bridges, median −6.8 m (−12.8 … −3.8 m). Collision = scene length within one step (0/29). Extraction 1/29 > 0.25 m (drawing 3: 14.812 vs 15.2 m). Over land the deck top (z 0) was coplanar with the terrain on 29/29 and under the river's sand strips; visible over land 0.0 m at both ends on 29/29.
+- [x] 2. One bridge rule: yaw-aware `bridge_checks`, `bank_margin_m` 1.0, `proposed_length_m` = `min_length_to_reach_both_banks_m` + 2 × 1.0 m, `end_short_of_bank` (margin along the deck axis); flag `bridge_end_short_of_bank` in CV and hybrid extraction with the proposal in `provenance.bridge_end_check`; never lengthened silently.
+  - _Requirements: 20.2, 20.6_
+  - Done (`8d83753`, axis fix `c888c93` after the after run showed the 10° drawing 2-B extension still flagged at 0.985 m in x): new tests `test_bridge_r20.py` (7), 3 in `test_extract.py`. After run: 2 drawings flagged (drawing 2-B, painted `river_half=130`), none of the drawings that reach both banks.
+- [x] 3. User choice: `size_m` overridable only on a bridge with `source="user_choice"`, provenance in `override_provenance.json` / `inspect_world.user_override_provenance`; Studio "Extend to reach both banks (P m)" before the build; base revision keeps the drawn length; `plan_revision` diffs against the base, so the same drawing keeps the choice and a redrawn length conflicts. Suggest fix uses `proposed_length_m` (was + 5 m).
+  - _Requirements: 20.2, 20.3_
+  - Done (`8d83753`, `e7fdcad`): 2 tests in `test_pipeline.py`. Chromium `validate_r20.py` (session `46923545ef`): 12/12 checks, no page errors: drawing 2-B flagged, extended 13.541 → 23.484 m, base 13.541 m, effective 23.484 m, kept after a revision with the same drawing. `validate_ui5.py` 30/30, no page errors (`apps/studio/validation/r20_ui5_20261119/`).
+- [x] 4. Unreal: NoCollision visual deck top over the full deck (top z 0.03 m, above the terrain and the 0.012 m sand strips), collision unchanged; automation test `SketchWorld.MVP.BridgeDeckEnds` (deck ends of baseline, drawing_3, curved_river, drawing_v3_a: terrain under the end, bridge collider hit, bridge topmost ≥ 0.01 m; gap_bridge east end over the water gap).
+  - _Requirements: 20.4_
+  - Done (`4c57409`): `mvp.ps1 -Action Build` exit 0, `-Action Test` exit 0, 11 tests, 0 failed. The test checks the bridge-only trace, because the collision tops of deck and terrain are coplanar (the scene-wide trace reported `terrain_1` at two of the eight deck ends before).
+- [x] 5. Re-measure after the fix and playtest the affected scenes (real Unreal, both_jump, 10 runs, seed 0; reactive_jump is a hand-written reference, not RL).
+  - _Requirements: 20.5_
+  - Done (`e7566e3`): coplanar deck/terrain 29/29 → 0/29; visible over land at both ends 0/29 → 29/29 (drawing v3-B visible 8.0 → 13.55 m of 13.95 m collision); remaining "visible vs collision" deviation 8/29, median −0.2 m, max −0.5 m, all under route markers (NoCollision game layer). Playtests before → after: drawing_3 `79ce8dc0…` → `402fb79a…` ppo_jump 10/10 → 10/10, reactive_jump 10/10 → 10/10; drawing_v3_a `b936cff6…` → `ad7eeb64…` 10/10 → 10/10 both; gap_bridge `71109f98…` → `e0f9a219…` 10/10 → 10/10 both; drawing 2-B as drawn `cd0a7adf…` → `b9447d5c…` 0/10 → 0/10 both (never lengthened by itself); drawing 2-B with the user's extension `bd2113d1…` ppo_jump 10/10, reactive_jump 10/10.
+- [x] 6. Same rule in `world-tools.md`, `.kiro/agents/level-doctor.md`, `docs/KIRO.md`, the MCP and Studio READMEs and the scene-contract steering.
+  - _Requirements: 20.6_
+  - Done. The Level Doctor custom agent has still not been run in an IDE session.
+- Limits: synthetic inputs only; one measurement run and one playtest seed per case; the drawing 2-B extension is one scene.
 
 ## R-28 Light "Frankenstein lab" Studio theme and layout fixes
 

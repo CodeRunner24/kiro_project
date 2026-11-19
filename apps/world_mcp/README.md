@@ -19,4 +19,16 @@ Requires `pip install -r apps/world_mcp/requirements.txt` and, for playtests, th
 | `revert_world` | Undo as a new revision |
 | `run_playtest`, `get_playtest`, `cancel_playtest` | Real Unreal run with frozen PPO and/or reactive reference controller |
 
+## Bridge precheck and bridge length choice (R-20)
+`bridge_checks` (in `inspect_world` and `apply_scene_patch.bridge_checks_after`) is a 2D precheck, not physical proof.
+Per bridge and river: `west_end_over_land_m` / `east_end_over_land_m` (x distance of each deck end past the river edge
+at the bridge row; the ends follow `yaw_deg`), `reaches_both_banks`, `min_length_to_reach_both_banks_m` (deck length),
+`bank_margin_m` (1.0), `proposed_length_m` = min + 2 × 1.0 m, and `end_short_of_bank` (an end less than 1.0 m over land
+along the deck). The extraction flags such a bridge `bridge_end_short_of_bank`; nothing lengthens it silently.
+`size_m` is overridable only on a bridge and only with `source="user_choice"` (the Studio's "Extend to reach both
+banks"; `WorldStore.record_manual_edit(..., provenance={...})`, else `ToolError`). Its provenance is stored in
+`worlds/<name>/override_provenance.json` and returned by `inspect_world` as `user_override_provenance`. A patch that sets
+another bridge length reports a conflict like any override. The MCP tool `record_manual_edit` keeps string values
+(material/description/variant); the agent changes geometry through `apply_scene_patch`.
+
 Runtime data (`worlds/`, `runs/`) is git-ignored. Tests: `python -m unittest test_server` in this folder (also run by `scripts/kiro_checks.py`).
