@@ -220,7 +220,8 @@ class S(rx.State):
                 break
         async with self:
             if st["phase"] == "completed":
-                self.results = [dict(controller="PPO (öğrenilmiş)" if r["controller"] == "ppo" else "Referans (elle yazılmış)",
+                self.results = [dict(controller=("PPO (öğrenilmiş)" if r["controller"].startswith("ppo") else "Referans (elle yazılmış, RL değil)")
+                                     + (" + zıplama" if r["controller"].endswith("_jump") else ""),
                                      result=r["result"], sim=f"{r['simulation_s']:.1f} s", floors=" → ".join(r["floor_sequence"]) or "–",
                                      crossed="evet" if any(c["crossed"] for c in r["bridge_crossings"]) else "hayır")
                                 for r in st["result"]["results"]]

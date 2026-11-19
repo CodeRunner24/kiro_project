@@ -19,8 +19,9 @@ import uuid
 from world_store import ROOT, HERE, ToolError, write_json, scene_sha256, river_x_at, river_half_width
 
 TERMINAL = {"completed", "cancelled", "failed"}
-CONTROLLERS = ("ppo", "reactive", "both")
+CONTROLLERS = ("ppo", "reactive", "both", "ppo_jump", "reactive_jump", "both_jump")
 POLICY = os.path.join(ROOT, "experiments", "rl_sensor", "artifacts", "policy.zip")
+POLICY_JUMP = os.path.join(ROOT, "experiments", "rl_worlds", "artifacts", "jump_bc", "policy_bc_ppo.zip")  # R-17
 ENGINE_LIMIT = dict(x=(1.0, 99.0), y=(1.0, 74.0))  # reset bounds in SketchRLComponent
 
 
@@ -111,6 +112,8 @@ class Playtests:
             raise ToolError(f"controller must be one of {CONTROLLERS}")
         if controller in ("ppo", "both") and not os.path.isfile(POLICY):
             raise ToolError("Trained sensor policy not found at experiments/rl_sensor/artifacts/policy.zip")
+        if controller in ("ppo_jump", "both_jump") and not os.path.isfile(POLICY_JUMP):
+            raise ToolError("Jump policy not found at experiments/rl_worlds/artifacts/jump_bc/policy_bc_ppo.zip")
         route = validate_route(route_m, scene)
         with self.lock:
             if self.active and self.active[1].poll() is None:

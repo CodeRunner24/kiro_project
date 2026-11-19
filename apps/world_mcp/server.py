@@ -74,7 +74,9 @@ def build_server(store=None, playtests=None, editor_sync=None):
     @mcp.tool()
     def run_playtest(world: str, route_m: list[list[float]], controller: str = "both") -> dict:
         """Start a real Unreal playtest of the current effective world along route_m ([[x,y],...] meters, ordered).
-        controller: ppo (frozen learned policy) | reactive (hand-written reference) | both.
+        controller: ppo (frozen learned policy, walks only) | reactive (hand-written reference, not RL) | both (ppo + reactive)
+        | ppo_jump (frozen learned BC+PPO policy that can jump) | reactive_jump (hand-written reference with a jump rule,
+        not RL) | both_jump (ppo_jump + reactive_jump). Results report jumps per controller.
         Returns job_id immediately; poll get_playtest. Typical wall time 20-40 s."""
         scene = store.effective(world)
         job = playtests.start(world, scene["scene_revision"], scene, route_m, controller)

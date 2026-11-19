@@ -35,6 +35,8 @@ experiments/rl_video/artifacts/*/engine*.log
 experiments/rl_video_character/artifacts/*/frames/
 experiments/rl_video_character/artifacts/*/engine*.log
 experiments/rl_worlds/artifacts/**/engine*.log
+experiments/rl_product_jump/artifacts/**/engine*.log
+experiments/playtest_report_v2/artifacts/**/engine*.log
 
 # studio sessions write their scenes here at runtime
 unreal/SketchWorld/Content/Scenes/studio_*.json

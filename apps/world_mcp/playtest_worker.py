@@ -5,6 +5,7 @@ Reuses the existing sensor environment, PPO policy (experiments/rl_sensor) and t
 """
 import hashlib
 import json
+import math
 import sys
 import time
 import timeit
@@ -29,10 +30,39 @@ sys.path.insert(0, str(HERE))
 from world_store import write_json, river_x_at, river_bank_polygon  # noqa: E402
 
 POLICY = ROOT / "experiments/rl_sensor/artifacts/policy.zip"
+POLICY_JUMP = ROOT / "experiments/rl_worlds/artifacts/jump_bc/policy_bc_ppo.zip"  # R-17: BC + PPO jump policy (frozen)
+KINDS = {"ppo": "learned PPO policy (frozen)",
+         "reactive": "hand-written reactive sensor controller (reference, not RL)",
+         "ppo_jump": "learned BC+PPO policy with jump (frozen)",
+         "reactive_jump": "hand-written reactive sensor controller with jump rule (reference, not RL)"}
 
 
 class Cancelled(Exception):
     pass
+
+
+def expand_controllers(name):
+    """Request name -> controllers run in this order. 'both' keeps its meaning (ppo + reactive)."""
+    return {"both": ["ppo", "reactive"], "both_jump": ["ppo_jump", "reactive_jump"]}.get(name, [name])
+
+
+class JumpFlag:
+    """Same idea as experiments/rl_worlds/jump_rl.JumpProxy: adds the jump flag to 'action' commands.
+    jump=None (walking controllers) sends the command unchanged."""
+    def __init__(self, transport):
+        self.t = transport; self.jump = None
+
+    def request(self, cmd):
+        if cmd["op"] == "action" and self.jump is not None:
+            cmd = {**cmd, "jump": self.jump}
+        return self.t.request(cmd)
+
+
+def reactive_jump_action(rx, obs):
+    """Copy of experiments/rl_worlds/bc_jump.reactive_jump (not imported: bc_jump mutates sys.argv).
+    Jump when grounded and the ground ray in the move direction finds no support."""
+    mv = rx.action(obs[:31]); idx = int(round(math.atan2(mv[1], mv[0]) / (math.pi / 4))) % 8
+    return np.r_[mv, 1.0 if obs[6] > .5 and obs[7 + idx] < .5 else -1.0].astype(np.float32)
 
 
 class InlineSceneEnv(SensorEnv):
@@ -74,13 +104,14 @@ def bridge_crossings(trace, scene):
     """R-06: entry (land) -> deck (bridge floor) -> exit (land on the opposite bank)."""
     rivers = [e for e in scene["entities"] if e["type"] == "river"]
     out = []
+    decks = {e["id"] for e in scene["entities"] if e["type"] == "bridge"}  # another deck is not land (gap bridges, R-17)
     for b in (e for e in scene["entities"] if e["type"] == "bridge"):
         on = [i for i, s in enumerate(trace) if s.get("grounded") and s.get("floor_source_id") == b["id"]]
         row = dict(bridge=b["id"], stepped_on_deck=bool(on), crossed=False)
         if on and rivers:
             by = b["center_m"][1]
             r = min(rivers, key=lambda r: abs(river_x_at(r, by) - b["center_m"][0]))
-            land = lambda s: s.get("grounded") and s.get("floor_source_id") not in ("", b["id"])
+            land = lambda s: s.get("grounded") and s.get("floor_source_id") not in decks | {""}
             before = next((trace[i] for i in range(on[0], -1, -1) if land(trace[i])), None)
             after = next((trace[i] for i in range(on[-1], len(trace)) if land(trace[i])), None)
             cx = river_x_at(r, by)  # local center for a curved river (R-12)
@@ -140,17 +171,26 @@ def main(folder):
         scene = req["scene"]
         scene_json = json.dumps(scene, separators=(",", ":"))
         policy_hash = hashlib.sha256(POLICY.read_bytes()).hexdigest()
-        controllers = ["ppo", "reactive"] if req["controller"] == "both" else [req["controller"]]
+        controllers = expand_controllers(req["controller"])
+        jump_hash = hashlib.sha256(POLICY_JUMP.read_bytes()).hexdigest() if "ppo_jump" in controllers else None
         torch.set_num_threads(2)
         model = PPO.load(POLICY, device="cpu") if "ppo" in controllers else None
+        jump_model = PPO.load(POLICY_JUMP, device="cpu") if "ppo_jump" in controllers else None
         cancel(); status("starting", "Starting Unreal (NullRHI)", progress=0)
         transport = UnrealTransport(output_dir=folder); cancel()
         env = InlineSceneEnv(transport, np.array(req["points_m"]), np.array(req["waypoints_m"]), scene_json)
+        flag = env.transport = JumpFlag(transport)
         for k, controller in enumerate(controllers):
-            obs, _ = env.reset(seed=0); reactive = ReactiveSensor()
+            obs, _ = env.reset(seed=0); reactive = ReactiveSensor(); jumps = 0
             while True:
                 cancel()
-                action = model.predict(obs, deterministic=True)[0] if controller == "ppo" else reactive.action(obs)
+                if controller == "ppo":
+                    action = model.predict(obs, deterministic=True)[0]
+                elif controller == "reactive":
+                    action = reactive.action(obs)
+                else:  # 3-dim action: move x, move y, jump
+                    a = jump_model.predict(obs, deterministic=True)[0] if controller == "ppo_jump" else reactive_jump_action(reactive, obs)
+                    flag.jump = 1.0 if a[2] > 0 else 0.0; jumps += int(a[2] > 0); action = a[:2]
                 obs, _, done, truncated, info = env.step(action)
                 if env.steps % 16 == 0 or done or truncated:
                     status("running", f"{controller} walking", controller=controller, trial=k + 1, trials=len(controllers),
@@ -158,9 +198,9 @@ def main(folder):
                 if done or truncated:
                     break
             last = env.trace[-1]["position"]
-            results.append(dict(controller=controller, controller_kind="learned PPO policy (frozen)" if controller == "ppo"
-                                else "hand-written reactive sensor controller (reference, not RL)",
-                                result=info["result"], success=info["success"], fell=info["fell"],
+            flag.jump = None
+            results.append(dict(controller=controller, controller_kind=KINDS[controller],
+                                result=info["result"], jumps=jumps, success=info["success"], fell=info["fell"],
                                 checkpoints_reached=info["checkpoints"], total_checkpoints=len(env.waypoints) - 1,
                                 simulation_s=round(info["simulation_s"], 3), actions=info["steps"],
                                 mean_deviation_m=round(info["mean_deviation_m"], 3), final_position_m=[round(v, 3) for v in last],
@@ -168,10 +208,11 @@ def main(folder):
                                 trace=env.trace))
         status("finishing", "Writing results", progress=1)
         transport.close(); transport = None
-        if hashlib.sha256(POLICY.read_bytes()).hexdigest() != policy_hash:
+        if hashlib.sha256(POLICY.read_bytes()).hexdigest() != policy_hash or (
+                jump_hash and hashlib.sha256(POLICY_JUMP.read_bytes()).hexdigest() != jump_hash):
             raise RuntimeError("Policy file changed during the test")
         meta = dict(world=req["world"], world_revision=req["world_revision"], scene_sha256=req["scene_sha256"],
-                    policy_sha256=policy_hash, training=False, wall_s=round(timeit.default_timer() - t0, 3),
+                    policy_sha256=policy_hash, jump_policy_sha256=jump_hash, training=False, wall_s=round(timeit.default_timer() - t0, 3),
                     startup_s=None, physics="Unreal CharacterMovement, 4 × 1/30 s frames per action, NullRHI",
                     checkpoint_radius_m=1.25, limit="300 actions / 40 simulated s",
                     note="A failed run is evidence about this controller in this scene, not proof the route is impossible.")

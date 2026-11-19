@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 
+import numpy as np
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
@@ -158,6 +159,53 @@ class PlaytestTests(unittest.TestCase):
         self.assertFalse(worker.bridge_crossings(back, self.scene)[0]["crossed"])
         self.assertFalse(worker.bridge_crossings(fell, self.scene)[0]["crossed"])
         self.assertEqual(worker.floor_sequence(crossed), ["terrain_1", "bridge_1", "terrain_1"])
+
+    def test_gap_bridge_deck_is_not_land(self):  # R-17, R-06: a jump into the gap is no crossing
+        with open(fixture_path("gap_bridge"), encoding="utf-8") as f:
+            gap = json.load(f)
+        s = lambda x, f, g=True: dict(position=[x, 20.0, 0.9], grounded=g, floor_source_id=f)
+        jumped = [s(20, "terrain_1"), s(27, "bridge_1"), s(32, "bridge_2"), s(40, "terrain_1")]
+        fell = [s(20, "terrain_1"), s(27, "bridge_1"), s(29.8, "", False), s(30, "", False)]
+        self.assertEqual([c["crossed"] for c in worker.bridge_crossings(jumped, gap)], [True, True])
+        self.assertEqual([c["crossed"] for c in worker.bridge_crossings(fell, gap)], [False, False])
+
+    def test_jump_controllers_accepted(self):  # R-17
+        jobs = Playtests(os.path.join(self.tmp.name, "runs"))
+        route = [[22.2, 31.1], [38, 37.5], [61.9, 37.5], [71.9, 43.85]]
+        for c in ("ppo_jump", "reactive_jump", "both_jump", "both"):
+            job = jobs.start("demo", 1, self.scene, route, c, launch=False)
+            with open(os.path.join(jobs.path(job), "request.json"), encoding="utf-8") as f:
+                self.assertEqual(json.load(f)["controller"], c)
+        with self.assertRaises(ToolError):
+            jobs.start("demo", 1, self.scene, route, "jump", launch=False)
+
+    def test_missing_jump_policy_raises(self):  # R-17
+        import playtest
+        jobs = Playtests(os.path.join(self.tmp.name, "runs"))
+        old = playtest.POLICY_JUMP
+        playtest.POLICY_JUMP = os.path.join(self.tmp.name, "missing.zip")
+        try:
+            for c in ("ppo_jump", "both_jump"):
+                with self.assertRaises(ToolError):
+                    jobs.start("demo", 1, self.scene, [[22.2, 31.1], [38, 37.5]], c, launch=False)
+            jobs.start("demo", 1, self.scene, [[22.2, 31.1], [38, 37.5]], "reactive_jump", launch=False)  # no model needed
+        finally:
+            playtest.POLICY_JUMP = old
+
+    def test_controller_expansion(self):  # R-17: 'both' keeps its meaning
+        self.assertEqual(worker.expand_controllers("both"), ["ppo", "reactive"])
+        self.assertEqual(worker.expand_controllers("both_jump"), ["ppo_jump", "reactive_jump"])
+        self.assertEqual(worker.expand_controllers("reactive_jump"), ["reactive_jump"])
+        self.assertEqual(set(worker.KINDS), {"ppo", "reactive", "ppo_jump", "reactive_jump"})
+        self.assertIn("not RL", worker.KINDS["reactive_jump"])
+
+    def test_reactive_jump_rule(self):  # R-17: copy of bc_jump.reactive_jump
+        obs = np.zeros(31, dtype=np.float32); obs[0] = 1.0; obs[6] = 1.0; obs[7:15] = 1.0; obs[15:] = 1.0
+        self.assertLess(worker.reactive_jump_action(worker.ReactiveSensor(), obs)[2], 0)  # ground ahead: no jump
+        obs[7] = 0.0  # +X ground ray lost
+        a = worker.reactive_jump_action(worker.ReactiveSensor(), obs)
+        self.assertGreater(a[2], 0)
+        self.assertEqual(a.shape, (3,))
 
 
 class StdioTests(unittest.TestCase):

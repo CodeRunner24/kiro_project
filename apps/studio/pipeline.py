@@ -44,6 +44,7 @@ EXAMPLES = {
 }
 STORE = WorldStore()
 JOBS = Playtests()
+STUDIO_CONTROLLER = "both_jump"  # R-17 measured rule, see experiments/rl_product_jump/README.md
 
 
 class Session:
@@ -279,7 +280,9 @@ def start_playtest(sess):
     route = base.get("route_m") or []
     if len(route) < 2:
         raise ToolError("Çizimde kırmızı rota bulunamadı")
-    job = JOBS.start(world_name(sess), scene["scene_revision"], scene, route, "both")
+    # R-17: both_jump (learned BC+PPO jump policy + hand-written jump reference); the rule and its numbers are in
+    # experiments/rl_product_jump/README.md. MCP run_playtest keeps 'both' as its default.
+    job = JOBS.start(world_name(sess), scene["scene_revision"], scene, route, STUDIO_CONTROLLER)
     sess.log("playtest", f"Gerçek Unreal testi başladı (r{scene['scene_revision']})", job=job)
     return job
 
