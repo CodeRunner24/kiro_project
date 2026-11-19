@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "scene_revision": 1,
+  "base_revision": 0,
+  "units": "meters",
+  "world_size_m": [60.0, 40.0],
+  "scale_source": "fixture",
+  "original_prompt": "",
+  "description": "Contract v3 fixture (R-13): concave L-shaped forest outline without drawn trees and a lake outline with a notch (x 42..46, y 12..20). Hand-written, not extracted from a drawing.",
+  "entities": [
+    {
+      "id": "terrain_1",
+      "type": "terrain",
+      "center_m": [30.0, 20.0, 0.0],
+      "size_m": [60.0, 40.0, 1.0],
+      "material_type": "grass",
+      "description": "Ground covering the declared world."
+    },
+    {
+      "id": "river_1",
+      "type": "river",
+      "center_m": [30.0, 20.0, 0.0],
+      "size_m": [6.0, 40.0, 0.2],
+      "material_type": "water",
+      "drawing_color": "blue",
+      "description": "Straight river."
+    },
+    {
+      "id": "bridge_1",
+      "type": "bridge",
+      "center_m": [30.0, 32.0, 0.0],
+      "size_m": [12.0, 3.0, 0.4],
+      "material_type": "wood",
+      "drawing_color": "tan",
+      "description": "Wooden bridge."
+    },
+    {
+      "id": "forest_1",
+      "type": "forest",
+      "center_m": [12.0, 13.0, 0.0],
+      "size_m": [16.0, 18.0, 6.0],
+      "material_type": "grass",
+      "drawing_color": "green",
+      "description": "L-shaped forest; the corner x 10..20, y 10..22 is open ground.",
+      "outline_m": [[4.0, 4.0], [20.0, 4.0], [20.0, 10.0], [10.0, 10.0], [10.0, 22.0], [4.0, 22.0]]
+    },
+    {
+      "id": "lake_1",
+      "type": "lake",
+      "center_m": [46.0, 13.0, 0.0],
+      "size_m": [16.0, 14.0, 1.0],
+      "material_type": "water",
+      "drawing_color": "blue",
+      "description": "U-shaped lake; the notch x 42..46, y 12..20 is dry land.",
+      "outline_m": [[38.0, 6.0], [54.0, 6.0], [54.0, 20.0], [46.0, 20.0], [46.0, 12.0], [42.0, 12.0], [42.0, 20.0], [38.0, 20.0]]
+    }
+  ],
+  "route_m": [[10.0, 32.0], [24.0, 32.0], [36.0, 32.0], [50.0, 32.0]]
+}

@@ -150,4 +150,37 @@ bool FSketchCurvedRiverTest::RunTest(const FString&)
     TestEqual(TEXT("No new actor"),Repeat.Created,0);
     return true;
 }
+
+// R-13: schema 3 outline polygons. Trees stay inside a concave forest; a lake notch is dry land.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSketchOutlineTest,"SketchWorld.MVP.OutlinePolygons",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FSketchOutlineTest::RunTest(const FString&)
+{
+    UWorld* W=FAutomationEditorCommonUtils::CreateNewMap();
+    auto* Builder=W->SpawnActor<ASketchWorldBuilder>();
+    auto A=Builder->LoadScene(TEXT("outlines_v3.json"));
+    TestTrue(TEXT("Outline scene loaded"),A.bSuccess); if (!A.bSuccess) { AddError(A.Error); return false; }
+    auto* Forest=Builder->FindEntity(TEXT("forest_1"));
+    if (!Forest) { AddError(TEXT("Missing forest")); return false; }
+    // Independent of PointInPolygon: the L outline is the union of x 4..20 / y 4..10 and x 4..10 / y 4..22.
+    int32 Trunks=0, Outside=0;
+    for (const auto& C:Forest->GetExtras())
+    {
+        if (!IsValid(C) || C->GetCollisionEnabled()==ECollisionEnabled::NoCollision) continue;
+        ++Trunks;
+        const FVector P=C->GetComponentLocation()/100.0;
+        const bool In=(P.X>=4 && P.X<=20 && P.Y>=4 && P.Y<=10) || (P.X>=4 && P.X<=10 && P.Y>=4 && P.Y<=22);
+        if (!In) { ++Outside; AddInfo(FString::Printf(TEXT("Trunk outside outline at %.2f, %.2f"),P.X,P.Y)); }
+    }
+    TestEqual(TEXT("Outline area 168 m2 -> 17 trunks"),Trunks,17);
+    TestEqual(TEXT("Every trunk inside the L outline"),Outside,0);
+    auto Shore=[W](double X,double Y){ FHitResult H; return W->LineTraceSingleByChannel(H,FVector(X*100,Y*100,300),FVector(X*100,Y*100,10),ECC_Visibility); };
+    TestFalse(TEXT("Lake notch (44, 17): inside bbox, outside polygon, no collider"),Shore(44,17));
+    TestTrue(TEXT("Lake body (50, 13) blocks at the shore collider"),Shore(50,13));
+    TestTrue(TEXT("Lake west arm (40, 17) blocks"),Shore(40,17));
+    TestTrue(TEXT("Polygon test: notch outside"),!ASketchEntity::PointInPolygon({{38,6},{54,6},{54,20},{46,20},{46,12},{42,12},{42,20},{38,20}},FVector2D(44,17)));
+    auto Repeat=Builder->LoadScene(TEXT("outlines_v3.json"));
+    TestTrue(TEXT("Repeat accepted"),Repeat.bSuccess);
+    TestEqual(TEXT("Repeat is a no-op"),Repeat.Unchanged,5);
+    return true;
+}
 #endif

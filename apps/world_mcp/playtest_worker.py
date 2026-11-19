@@ -101,6 +101,8 @@ def plot(folder, scene, request, results):
         (x, y, _), (w, h, _) = e["center_m"], e["size_m"]
         if e["type"] == "river" and river_bank_polygon(e):
             ax.add_patch(Polygon(river_bank_polygon(e), closed=True, color=colors["river"], zorder=1))
+        elif e.get("outline_m"):  # schema 3 forest/lake polygon (R-13)
+            ax.add_patch(Polygon(e["outline_m"], closed=True, color="#6aa84f" if e["type"] == "forest" else colors["river"], alpha=.8, zorder=2))
         elif e["type"] == "road":
             ax.plot(*np.array(e["path_m"]).T, color="#9a6b3c", lw=max(2, e["width_m"] * 6), alpha=.8, zorder=2, solid_capstyle="round")
         elif e["type"] == "forest":

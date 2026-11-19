@@ -181,6 +181,8 @@ def overlay(img, scene, out):
             cv2.polylines(ov, [np.array([px(p) for p in e["path_m"]])], False, col, 5, cv2.LINE_AA)
         elif e["type"] == "river" and river_bank_polygon(e):  # curved river: channel band of width_m (R-12)
             cv2.polylines(ov, [np.array([px(p) for p in river_bank_polygon(e)])], True, col, 3, cv2.LINE_AA)
+        elif e.get("outline_m"):  # schema 3 forest/lake polygon (R-13)
+            cv2.polylines(ov, [np.array([px(p) for p in e["outline_m"]])], True, col, 3, cv2.LINE_AA)
         else:
             c = px(e["center_m"]); s = (e["size_m"][0] / W * img.shape[1], e["size_m"][1] / H * img.shape[0])
             cv2.polylines(ov, [cv2.boxPoints(((c[0], c[1]), s, e.get("yaw_deg", 0))).astype(int)], True, col, 3, cv2.LINE_AA)

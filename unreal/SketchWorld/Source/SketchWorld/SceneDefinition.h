@@ -11,6 +11,7 @@ struct FSketchEntityDefinition
     TArray<FVector2D> PathM;      // road/fence: ordered centerline in meters; river (schema 3): centerline with increasing y
     double WidthM = 0;            // road width / curved river width in meters
     TArray<FVector2D> TreePointsM;// forest: drawn tree positions (optional)
+    TArray<FVector2D> OutlineM;   // forest/lake (schema 3): footprint polygon in meters (optional)
     FString Signature() const;    // geometry/material identity for revision diffs
 };
 

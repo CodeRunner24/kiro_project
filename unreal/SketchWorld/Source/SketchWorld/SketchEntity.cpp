@@ -50,6 +50,22 @@ double RiverXAt(const TArray<FVector2D>& P,double Y)
         if (Y<=P[I+1].Y) return FMath::Lerp(P[I].X,P[I+1].X,(Y-P[I].Y)/FMath::Max(P[I+1].Y-P[I].Y,1e-9));
     return P.Last().X;
 }
+
+// Shoelace formula (absolute area in m^2).
+double PolygonArea(const TArray<FVector2D>& P)
+{
+    double A=0;
+    for (int32 I=0;I<P.Num();++I) { const FVector2D& U=P[I]; const FVector2D& V=P[(I+1)%P.Num()]; A+=U.X*V.Y-V.X*U.Y; }
+    return FMath::Abs(A)/2;
+}
+}
+
+bool ASketchEntity::PointInPolygon(const TArray<FVector2D>& P,FVector2D Q)
+{
+    bool In=false;
+    for (int32 I=0,J=P.Num()-1;I<P.Num();J=I++)
+        if ((P[I].Y>Q.Y)!=(P[J].Y>Q.Y) && Q.X<(P[J].X-P[I].X)*(Q.Y-P[I].Y)/(P[J].Y-P[I].Y)+P[I].X) In=!In;
+    return In;
 }
 
 UStaticMeshComponent* ASketchEntity::AddAsset(const TCHAR* Key,FVector Base,FVector Size,double Yaw,bool Collision)
@@ -150,12 +166,22 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
         // Deterministic per-entity seed: unrelated revisions never reshuffle the trees.
         FRandomStream R(static_cast<int32>(GetTypeHash(E.Id)));
         const bool Drawn=E.TreePointsM.Num()>0;  // drawn trees are placed exactly where they were drawn
-        const int32 Count=Drawn?E.TreePointsM.Num():FMath::Clamp(FMath::RoundToInt(E.SizeM.X*E.SizeM.Y/10.0),3,80);
-        for (int32 I=0,Tries=0;I<Count && Tries<Count*20;++Tries)
+        const bool Outline=!Drawn && E.OutlineM.Num()>=3;  // schema 3 polygon footprint (R-13)
+        FBox2D OB(E.OutlineM);
+        int32 Count=Drawn?E.TreePointsM.Num():FMath::Clamp(FMath::RoundToInt(E.SizeM.X*E.SizeM.Y/10.0),3,80);
+        if (Outline) Count=FMath::Clamp(FMath::RoundToInt(PolygonArea(E.OutlineM)/10.0),3,80);
+        for (int32 I=0,Tries=0;I<Count && Tries<Count*(Outline?60:20);++Tries)
         {
             const double U=R.FRandRange(-1,1), V=R.FRandRange(-1,1);
-            if (!Drawn && U*U+V*V>1) continue;  // stay inside the footprint ellipse
-            const FVector P=Drawn?FVector(E.TreePointsM[I].X,E.TreePointsM[I].Y,0):FVector(E.CenterM.X+U*(E.SizeM.X/2-0.8),E.CenterM.Y+V*(E.SizeM.Y/2-0.8),0);
+            if (!Drawn && !Outline && U*U+V*V>1) continue;  // stay inside the footprint ellipse
+            FVector P=Drawn?FVector(E.TreePointsM[I].X,E.TreePointsM[I].Y,0):FVector(E.CenterM.X+U*(E.SizeM.X/2-0.8),E.CenterM.Y+V*(E.SizeM.Y/2-0.8),0);
+            if (Outline)
+            {
+                // Uniform in the outline bbox shrunk by 0.8 m; keep only points inside the polygon.
+                const FVector2D C=OB.GetCenter(), Half=OB.GetExtent()-FVector2D(0.8,0.8);
+                P=FVector(C.X+U*FMath::Max(Half.X,0.0),C.Y+V*FMath::Max(Half.Y,0.0),0);
+                if (!PointInPolygon(E.OutlineM,FVector2D(P.X,P.Y))) continue;
+            }
             const double H=R.FRandRange(3.0,5.5), Crown=R.FRandRange(2.0,3.4);
             // Collision stays a simple trunk cylinder (RL sensors see the same obstacle); the visual is a CC0 model if imported.
             auto* Trunk=AddPart(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"),P+FVector(0,0,H/2),FVector(0.35,0.35,H),FRotator::ZeroRotator,true,TrunkMaterial?TrunkMaterial:Material);
@@ -175,6 +201,31 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
             Body->SetVisibility(false);
             if (IsTower) for (int32 M=0;M<Model->GetNumMaterials();++M) Model->SetMaterial(M,Material);  // catalog stone, not the kit's white colormap
             if (IsTower) AddAsset(TEXT("tower_roof"),FVector(0,0,BaseH),FVector(E.SizeM.X*1.1,E.SizeM.Y*1.1,E.SizeM.Z*0.35),0,false);
+        }
+    }
+    else if (E.Type==TEXT("lake") && E.OutlineM.Num()>=3)
+    {
+        // Outline lake (R-13): horizontal slices; per polygon x-interval a water box and an inset invisible shore collider.
+        const FBox2D OB(E.OutlineM); const double BH=OB.Max.Y-OB.Min.Y;
+        const int32 N=FMath::Max(1,FMath::CeilToInt(BH/FMath::Clamp(BH/80.0,0.25,1.0)));
+        const double Step=BH/N;
+        for (int32 I=0;I<N;++I)
+        {
+            const double Y=OB.Min.Y+(I+0.5)*Step;
+            TArray<double> Xs;
+            for (int32 K=0;K<E.OutlineM.Num();++K)
+            {
+                const FVector2D A=E.OutlineM[K], B=E.OutlineM[(K+1)%E.OutlineM.Num()];
+                if ((A.Y>Y)!=(B.Y>Y)) Xs.Add(A.X+(Y-A.Y)*(B.X-A.X)/(B.Y-A.Y));
+            }
+            Xs.Sort();
+            for (int32 K=0;K+1<Xs.Num();K+=2)
+            {
+                const double X0=Xs[K], X1=Xs[K+1];
+                AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector((X0+X1)/2,Y,0.03),FVector(X1-X0,Step*1.02,0.06),FRotator::ZeroRotator,false,Material);
+                if (X1-X0>0.8)
+                    AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector((X0+X1)/2,Y,0.75),FVector(X1-X0-0.8,Step*1.02,1.5),FRotator::ZeroRotator,true,Material)->SetVisibility(false);
+            }
         }
     }
     else if (E.Type==TEXT("lake"))

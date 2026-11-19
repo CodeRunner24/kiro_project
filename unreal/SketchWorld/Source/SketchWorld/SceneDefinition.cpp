@@ -25,6 +25,7 @@ FString FSketchEntityDefinition::Signature() const
     FString S=Type+TEXT("|")+Material+TEXT("|")+CenterM.ToString()+TEXT("|")+SizeM.ToString()+FString::Printf(TEXT("|%.4f|%.3f"),YawDeg,WidthM);
     for (const auto& P:PathM) S+=P.ToString();
     for (const auto& P:TreePointsM) S+=TEXT("t")+P.ToString();
+    for (const auto& P:OutlineM) S+=TEXT("o")+P.ToString();
     return S;
 }
 
@@ -140,6 +141,23 @@ bool FSketchSceneParser::Parse(const FString& Json, FSketchSceneDefinition& Out,
             if (Pts[0].Y>0.001 || Pts.Last().Y<World.Y-0.001 || E.SizeM.X<(MaxX-MinX)+Wd-0.01)
             { Error=Msg; return false; }
             E.PathM=MoveTemp(Pts); E.WidthM=Wd;
+        }
+        if (Obj->HasField(TEXT("outline_m")))
+        {
+            // Schema 3 outline polygon (R-13) for forest and lake footprints.
+            const TCHAR* Msg=TEXT("outline_m only on forest/lake (schema_version 3): 3..64 [x, y] points inside the world");
+            const TArray<TSharedPtr<FJsonValue>>* Outline=nullptr;
+            if (!(E.Type==TEXT("forest") || E.Type==TEXT("lake")) || Version!=3 ||
+                !Obj->TryGetArrayField(TEXT("outline_m"),Outline) || Outline->Num()<3 || Outline->Num()>64)
+            { Error=Msg; return false; }
+            for (const auto& PV:*Outline)
+            {
+                const TArray<TSharedPtr<FJsonValue>>* Pt=nullptr; double X,Y;
+                if (!PV->TryGetArray(Pt) || Pt->Num()!=2 || !(*Pt)[0]->TryGetNumber(X) || !(*Pt)[1]->TryGetNumber(Y) ||
+                    !FMath::IsFinite(X) || !FMath::IsFinite(Y) || X<0 || Y<0 || X>World.X || Y>World.Y)
+                { Error=Msg; return false; }
+                E.OutlineM.Add(FVector2D(X,Y));
+            }
         }
         // The model cannot introduce filesystem paths or engine object references.
         if (Obj->HasField(TEXT("asset_path")) || Obj->HasField(TEXT("material_path")))

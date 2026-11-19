@@ -113,6 +113,11 @@ def validate_scene(s):
             return f"path_m only on road, fence or river ({eid})"
         if e["type"] == "river" and "path_m" in e and not _river_path_ok(s, e, w, z):
             return f"River path_m requires schema_version 3: 2..200 points from y=0 to y=world height with increasing y, width_m 0.5..200, land on both banks ({eid})"
+        if "outline_m" in e:
+            ol = e["outline_m"]
+            if e["type"] not in ("forest", "lake") or s.get("schema_version") != 3 or not isinstance(ol, list) or not 3 <= len(ol) <= 64 or not all(
+                    isinstance(p, list) and len(p) == 2 and _num(p[0]) and _num(p[1]) and 0 <= p[0] <= w[0] and 0 <= p[1] <= w[1] for p in ol):
+                return f"outline_m only on forest/lake (schema_version 3): 3..64 [x, y] points inside the world ({eid})"
         if "asset_path" in e or "material_path" in e:
             return f"Asset paths are forbidden; use catalog material_type keys ({eid})"
         ids.add(eid)
@@ -139,6 +144,7 @@ def self_test(sample):
         """Straight centerline through the river bbox at the given fractions of the world height (valid in schema 3)."""
         r = river(s)
         r.update(path_m=[[r["center_m"][0], f * s["world_size_m"][1]] for f in fractions], width_m=r["size_m"][0])
+    forest_outline = lambda pts: dict(id="forest_o", type="forest", center_m=[10, 10, 0], size_m=[6, 6, 6], material_type="grass", outline_m=pts)
     cases = {
         "duplicate id": lambda s: s["entities"].append(copy.deepcopy(s["entities"][-1])),
         "unknown material": lambda s: s["entities"][-1].update(material_type="lava"),
@@ -157,6 +163,11 @@ def self_test(sample):
         "river path touches edge": lambda s: (s.update(schema_version=3), river_path(s, [0, 0.5, 1]),
                                               river(s)["path_m"][1].__setitem__(0, river(s)["width_m"] / 2)),
         "path_m on house": lambda s: next(e for e in s["entities"] if e["type"] == "house").update(path_m=[[1, 1], [2, 2]]),
+        "outline on house": lambda s: (s.update(schema_version=3),
+                                       next(e for e in s["entities"] if e["type"] == "house").update(outline_m=[[1, 1], [3, 1], [2, 3]])),
+        "outline in schema 2": lambda s: (s.update(schema_version=2), s["entities"].append(forest_outline([[7, 7], [13, 7], [10, 13]]))),
+        "outline too short": lambda s: (s.update(schema_version=3), s["entities"].append(forest_outline([[7, 7], [13, 7]]))),
+        "outline outside world": lambda s: (s.update(schema_version=3), s["entities"].append(forest_outline([[7, 7], [13, 7], [10, -1]]))),
     }
     return [name for name, fn in cases.items() if validate_scene(mutated(fn)) is None]
 

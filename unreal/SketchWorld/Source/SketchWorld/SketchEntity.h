@@ -19,6 +19,8 @@ public:
     UStaticMeshComponent* GetBody() const { return Body; }
     UStaticMeshComponent* GetRoof() const { return Roof; }
     int32 GetExtraCount() const { return Extra.Num(); }
+    const TArray<TObjectPtr<UStaticMeshComponent>>& GetExtras() const { return Extra; }
+    static bool PointInPolygon(const TArray<FVector2D>& Polygon, FVector2D Point);  // even-odd rule
 private:
     UPROPERTY() TObjectPtr<USceneComponent> SceneRoot;
     UPROPERTY() TObjectPtr<UStaticMeshComponent> Body;
