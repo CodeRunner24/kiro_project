@@ -20,7 +20,8 @@ from world_store import ROOT, HERE, ToolError, write_json, scene_sha256, river_x
 from playtest_summary import plan_runs, MAX_RUNS, JITTER_RADIUS_M, YAW_NOTE
 
 TERMINAL = {"completed", "cancelled", "failed"}
-CONTROLLERS = ("ppo", "reactive", "both", "ppo_jump", "reactive_jump", "both_jump")
+CONTROLLERS = ("ppo", "reactive", "both", "ppo_jump", "reactive_jump", "both_jump", "ppo_jump_level", "both_level")
+LEVEL_CONTROLLERS = ("ppo_jump_level", "both_level")  # need level_job: a 'train on this level' job for this exact scene
 POLICY = os.path.join(ROOT, "experiments", "rl_sensor", "artifacts", "policy.zip")
 POLICY_JUMP = os.path.join(ROOT, "experiments", "rl_worlds", "artifacts", "jump_bc", "policy_bc_ppo.zip")  # R-17
 ENGINE_LIMIT = dict(x=(1.0, 99.0), y=(1.0, 74.0))  # reset bounds in SketchRLComponent
@@ -108,7 +109,7 @@ class Playtests:
             raise ToolError(f"Playtest {job_id} not found")
         return p
 
-    def start(self, world, revision, scene, route_m, controller, launch=True, runs=1, seed=0):
+    def start(self, world, revision, scene, route_m, controller, launch=True, runs=1, seed=0, level_job=None):
         if controller not in CONTROLLERS:
             raise ToolError(f"controller must be one of {CONTROLLERS}")
         if isinstance(runs, bool) or not isinstance(runs, int) or not 1 <= runs <= MAX_RUNS:
@@ -117,13 +118,53 @@ class Playtests:
             raise ToolError("seed must be an integer 0..2147483647")
         if controller in ("ppo", "both") and not os.path.isfile(POLICY):
             raise ToolError("Trained sensor policy not found at experiments/rl_sensor/artifacts/policy.zip")
-        if controller in ("ppo_jump", "both_jump") and not os.path.isfile(POLICY_JUMP):
+        if controller in ("ppo_jump", "both_jump", "both_level") and not os.path.isfile(POLICY_JUMP):
             raise ToolError("Jump policy not found at experiments/rl_worlds/artifacts/jump_bc/policy_bc_ppo.zip")
+        level = self.level_policy(level_job, scene) if controller in LEVEL_CONTROLLERS else None
+        if level_job is not None and not level:
+            raise ToolError(f"level_job is only used with controller {LEVEL_CONTROLLERS}")
         route = validate_route(route_m, scene)
         try:  # R-17 report v2: run 0 at the drawn start, runs 1.. jittered inside 0.5 m (invalid starts redrawn)
             run_plan = plan_runs(route["points_m"][0], runs, seed, lambda p: start_problem(p, scene))
         except ValueError as error:
             raise ToolError(f"Route start: {error}")
+        return self._launch("playtest_worker.py", launch, dict(
+            world=world, world_revision=revision, scene=scene, scene_sha256=scene_sha256(scene),
+            controller=controller, route_input_m=route_m, runs=runs, seed=seed, jitter_radius_m=JITTER_RADIUS_M,
+            yaw_jitter=YAW_NOTE, run_plan=run_plan, **(level or {}), **route))
+
+    def level_policy(self, level_job, scene):
+        """A completed 'train on this level' job for exactly this scene (same sha256), else ToolError."""
+        if level_job is None:
+            raise ToolError("controller ppo_jump_level/both_level needs level_job (a completed train_on_level job_id)")
+        folder = self.path(level_job)
+        try:
+            with open(os.path.join(folder, "result.json"), encoding="utf-8") as f:
+                meta = json.load(f)["metadata"]
+        except (OSError, ValueError, KeyError):
+            raise ToolError(f"Job {level_job} has no finished training result")
+        policy = os.path.join(folder, "policy_level.zip")
+        if meta.get("kind") != "train_level" or not os.path.isfile(policy):
+            raise ToolError(f"Job {level_job} is not a completed train_on_level job")
+        if meta["scene_sha256"] != scene_sha256(scene):
+            raise ToolError(f"The level policy of job {level_job} was trained on a different world revision "
+                            f"(r{meta.get('world_revision')}); train again on this revision")
+        return dict(level_job=level_job, level_policy=policy, level_policy_sha256=meta["level_policy_sha256"])
+
+    def start_training(self, world, revision, scene, route_m, steps=65536, seed=31, launch=True):
+        """'Train on this level' (R-17): fine-tune a copy of the frozen jump policy on this world + route (~2.5 s per 1,024 steps)."""
+        if isinstance(steps, bool) or not isinstance(steps, int) or not 8192 <= steps <= 131072 or steps % 1024:
+            raise ToolError("steps must be a multiple of 1024 in 8192..131072")
+        if isinstance(seed, bool) or not isinstance(seed, int) or not 0 <= seed <= 2**31 - 1:
+            raise ToolError("seed must be an integer 0..2147483647")
+        if not os.path.isfile(POLICY_JUMP):
+            raise ToolError("Jump policy not found at experiments/rl_worlds/artifacts/jump_bc/policy_bc_ppo.zip")
+        route = validate_route(route_m, scene)
+        return self._launch("level_train_worker.py", launch, dict(
+            kind="train_level", world=world, world_revision=revision, scene=scene, scene_sha256=scene_sha256(scene),
+            route_input_m=route_m, steps=steps, seed=seed, label="trained and tested on the same world, not generalization", **route))
+
+    def _launch(self, script, launch, request):
         with self.lock:
             if self.active and self.active[1].poll() is None:
                 # The worker writes "completed" just before it exits; give a finished job a moment to close.
@@ -138,16 +179,13 @@ class Playtests:
             job = uuid.uuid4().hex
             folder = os.path.join(self.folder, job)
             os.makedirs(folder)
-            write_json(os.path.join(folder, "request.json"), dict(
-                world=world, world_revision=revision, scene=scene, scene_sha256=scene_sha256(scene),
-                controller=controller, route_input_m=route_m, runs=runs, seed=seed, jitter_radius_m=JITTER_RADIUS_M,
-                yaw_jitter=YAW_NOTE, run_plan=run_plan, **route))
+            write_json(os.path.join(folder, "request.json"), request)
             write_json(os.path.join(folder, "status.json"), dict(phase="queued", message="queued", created_at=time.time(), progress=0))
             if not launch:
                 return job
             log = open(os.path.join(folder, "terminal.log"), "w", encoding="utf-8")
             try:
-                proc = subprocess.Popen([sys.executable, "-u", os.path.join(HERE, "playtest_worker.py"), folder], cwd=ROOT,
+                proc = subprocess.Popen([sys.executable, "-u", os.path.join(HERE, script), folder], cwd=ROOT,
                                         stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
                                         env=dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1"),
                                         creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)

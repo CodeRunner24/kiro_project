@@ -198,7 +198,9 @@ class PlaytestTests(unittest.TestCase):
         self.assertEqual(worker.expand_controllers("both"), ["ppo", "reactive"])
         self.assertEqual(worker.expand_controllers("both_jump"), ["ppo_jump", "reactive_jump"])
         self.assertEqual(worker.expand_controllers("reactive_jump"), ["reactive_jump"])
-        self.assertEqual(set(worker.KINDS), {"ppo", "reactive", "ppo_jump", "reactive_jump"})
+        self.assertEqual(set(worker.KINDS), {"ppo", "reactive", "ppo_jump", "reactive_jump", "ppo_jump_level"})
+        self.assertEqual(worker.expand_controllers("both_level"), ["ppo_jump", "ppo_jump_level"])
+        self.assertIn("not generalization", worker.KINDS["ppo_jump_level"])
         self.assertIn("not RL", worker.KINDS["reactive_jump"])
 
     def test_runs_one_is_the_old_playtest(self):  # R-17 report v2: backward compatibility
@@ -251,6 +253,36 @@ class PlaytestTests(unittest.TestCase):
         self.assertEqual([f["run"] for f in ppo["fall_points"]], [1])
         self.assertEqual(ppo["fall_points"][0]["fell_into"], "river_1")
         self.assertEqual((rx["label"], rx["success_sim_s"]), ("0/1 runs, seed 5", None))
+
+    def test_train_on_level_job_and_level_policy_gate(self):  # R-17 'train on this level'
+        jobs = Playtests(os.path.join(self.tmp.name, "runs"))
+        route = [[22.2, 31.1], [38, 37.5], [61.9, 37.5], [71.9, 43.85]]
+        for bad in (1000, 8000, 200000, True):
+            with self.assertRaises(ToolError, msg=repr(bad)):
+                jobs.start_training("demo", 1, self.scene, route, steps=bad, launch=False)
+        job = jobs.start_training("demo", 1, self.scene, route, steps=8192, launch=False)
+        with open(os.path.join(jobs.path(job), "request.json"), encoding="utf-8") as f:
+            self.assertEqual(json.load(f)["kind"], "train_level")
+        with self.assertRaises(ToolError):  # no level_job
+            jobs.start("demo", 1, self.scene, route, "both_level", launch=False)
+        with self.assertRaises(ToolError):  # training not finished
+            jobs.start("demo", 1, self.scene, route, "both_level", launch=False, level_job=job)
+        with self.assertRaises(ToolError):  # level_job with a normal controller
+            jobs.start("demo", 1, self.scene, route, "both", launch=False, level_job=job)
+        # simulate a finished training job for this exact scene
+        folder = jobs.path(job)
+        open(os.path.join(folder, "policy_level.zip"), "wb").close()
+        meta = dict(kind="train_level", world_revision=1, scene_sha256=__import__("world_store").scene_sha256(self.scene),
+                    level_policy_sha256="x")
+        with open(os.path.join(folder, "result.json"), "w", encoding="utf-8") as f:
+            json.dump(dict(metadata=meta, results=[]), f)
+        ok = jobs.start("demo", 1, self.scene, route, "both_level", launch=False, level_job=job, runs=10)
+        with open(os.path.join(jobs.path(ok), "request.json"), encoding="utf-8") as f:
+            self.assertEqual(json.load(f)["level_job"], job)
+        self.assertEqual(jobs.status(job)["phase"], "queued")
+        other = dict(self.scene, entities=[dict(e, size_m=[22.0, 75.0, 0.2]) if e["id"] == "river_1" else e for e in self.scene["entities"]])
+        with self.assertRaises(ToolError):  # trained on another revision
+            jobs.start("demo", 2, other, route, "ppo_jump_level", launch=False, level_job=job)
 
     def test_reactive_jump_rule(self):  # R-17: copy of bc_jump.reactive_jump
         obs = np.zeros(31, dtype=np.float32); obs[0] = 1.0; obs[6] = 1.0; obs[7:15] = 1.0; obs[15:] = 1.0

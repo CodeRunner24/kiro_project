@@ -1,0 +1,826 @@
+{
+ "meta": {
+  "case": "drawing_rev_b_r2",
+  "scene_source": "apps/world_mcp/worlds/drawing_rev_b/rev_0002.json + overrides.json",
+  "frozen_policy_sha256": "ce44405139e626591ae38836ef0f7d4c3d43fd27ce8ad064c88459b5b242c507",
+  "start_copy_sha256": "ce44405139e626591ae38836ef0f7d4c3d43fd27ce8ad064c88459b5b242c507",
+  "train_steps": 65536,
+  "train_jitter_seed": 1000,
+  "ppo_seed": 31,
+  "learning_rate": 0.0001,
+  "jump_cost": 0.002,
+  "eval_runs": 10,
+  "eval_seed": 0,
+  "engine_startup_s": 5.66,
+  "label": "trained and tested on the same world, not generalization",
+  "eval_before_wall_s": 1.4,
+  "train_wall_s": 154.2,
+  "level_policy_sha256": "a9767535bd507d4173c4dd2868f0735cb06eb8b3f83b2da385b86a2a9983717c",
+  "eval_after_wall_s": 1.6,
+  "frozen_policy_unchanged": true,
+  "improved": true,
+  "ship": true
+ },
+ "summary": [
+  {
+   "controller": "ppo_jump",
+   "controller_kind": "learned BC+PPO policy with jump (frozen)",
+   "runs": 10,
+   "successes": 6,
+   "falls": 4,
+   "timeouts": 0,
+   "success_rate": 0.6,
+   "label": "6/10 runs, seed 0",
+   "success_sim_s": {
+    "median": 10.0,
+    "min": 10.0,
+    "max": 10.133
+   },
+   "jumps": 20,
+   "bridge_crossed_runs": 6,
+   "fall_points": [
+    {
+     "run": 1,
+     "last_support_m": [
+      30.604,
+      16.779
+     ],
+     "last_floor": "bridge_1",
+     "final_m": [
+      35.144,
+      17.948
+     ],
+     "fell_into": "river_1"
+    },
+    {
+     "run": 3,
+     "last_support_m": [
+      30.531,
+      16.771
+     ],
+     "last_floor": "bridge_1",
+     "final_m": [
+      35.18,
+      17.938
+     ],
+     "fell_into": "river_1"
+    },
+    {
+     "run": 6,
+     "last_support_m": [
+      30.534,
+      16.77
+     ],
+     "last_floor": "bridge_1",
+     "final_m": [
+      35.18,
+      17.939
+     ],
+     "fell_into": "river_1"
+    },
+    {
+     "run": 7,
+     "last_support_m": [
+      30.512,
+      16.769
+     ],
+     "last_floor": "bridge_1",
+     "final_m": [
+      35.18,
+      17.937
+     ],
+     "fell_into": "river_1"
+    }
+   ]
+  },
+  {
+   "controller": "ppo_jump_level",
+   "controller_kind": "learned BC+PPO policy with jump, fine-tuned copy: trained and tested on the same world, not generalization",
+   "runs": 10,
+   "successes": 9,
+   "falls": 1,
+   "timeouts": 0,
+   "success_rate": 0.9,
+   "label": "9/10 runs, seed 0",
+   "success_sim_s": {
+    "median": 10.133,
+    "min": 10.0,
+    "max": 10.133
+   },
+   "jumps": 20,
+   "bridge_crossed_runs": 9,
+   "fall_points": [
+    {
+     "run": 1,
+     "last_support_m": [
+      30.561,
+      16.814
+     ],
+     "last_floor": "bridge_1",
+     "final_m": [
+      35.17,
+      17.761
+     ],
+     "fell_into": "river_1"
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "controller": "ppo_jump",
+   "controller_kind": "learned BC+PPO policy with jump (frozen)",
+   "run": 0,
+   "start_m": [
+    2.46,
+    17.6
+   ],
+   "result": "success",
+   "simulation_s": 10.0,
+   "jumps": 2,
+   "floor_sequence": [
+    "terrain_1",
+    "bridge_1",
+    "terrain_1"
+   ],
+   "bridge_crossings": [
+    {
+     "bridge": "bridge_1",
+     "stepped_on_deck": true,
+     "crossed": true,
+     "entry_position": [
+      14.958773,
+      14.982921
+     ],
+     "exit_position": [
+      35.348287,
+      17.691146
+     ]
+    }
+   ],
+   "fall_point": null
+  },
+  {
+   "controller": "ppo_jump",
+   "controller_kind": "learned BC+PPO policy with jump (frozen)",
+   "run": 1,
+   "start_m": [
+    2.4105,
+    17.996
+   ],
+   "result": "fall",
+   "simulation_s": 7.067,
+   "jumps": 2,
+   "floor_sequence": [
+    "terrain_1",
+    "bridge_1"
+   ],
+   "bridge_crossings": [
+    {
+     "bridge": "bridge_1",
+     "stepped_on_deck": true,
+     "crossed": false,
+     "entry_position": [
+      15.463159,
+      14.945451
+     ],
+     "exit_position": null
+    }
+   ],
+   "fall_point": {
+    "last_support_m": [
+     30.604,
+     16.779
+    ],
+    "last_floor": "bridge_1",
+    "final_m": [
+     35.144,
+     17.948
+    ],
+    "fell_into": "river_1"
+   }
+  },
+  {
+   "controller": "ppo_jump",
+   "controller_kind": "learned BC+PPO policy with jump (frozen)",
+   "run": 2,
+   "start_m": [
+    2.5607,
+    17.6105
+   ],
+   "result": "success",
+   "simulation_s": 10.0,
+   "jumps": 2,
+   "floor_sequence": [
+    "terrain_1",
+    "bridge_1",
+    "terrain_1"
+   ],
+   "bridge_crossings": [
+    {
+     "bridge": "bridge_1",
+     "stepped_on_deck": true,
+     "crossed": true,
+     "entry_position": [
+      15.051361,
+      14.97636
+     ],
+     "exit_position": [
+      35.441401,
+      17.693416
+     ]
+    }
+   ],
+   "fall_point": null
+  },
+  {
+   "controller": "ppo_jump",
+   "controller_kind": "learned BC+PPO policy with jump (frozen)",
+   "run": 3,
+   "start_m": [
+    2.8448,
+    17.365
+   ],
+   "result": "fall",
+   "simulation_s": 6.933,
+   "jumps": 2,
+   "floor_sequence": [
+    "terrain_1",
+    "bridge_1"
+   ],
+   "bridge_crossings": [
+    {
+     "bridge": "bridge_1",
+     "stepped_on_deck": true,
+     "crossed": false,
+     "entry_position": [
+      15.385298,
+      14.942328
+     ],
+     "exit_position": null
+    }
+   ],
+   "fall_point": {
+    "last_support_m": [
+     30.531,
+     16.771
+    ],
+    "last_floor": "bridge_1",
+    "final_m": [
+     35.18,
+     17.938
+    ],
+    "fell_into": "river_1"
+   }
+  },
+  {
+   "controller": "ppo_jump",
+   "controller_kind": "learned BC+PPO policy with jump (frozen)",
+   "run": 4,
+   "start_m": [
+    2.41,
+    17.2138
+   ],
+   "result": "success",
+   "simulation_s": 10.0,
+   "jumps": 2,
+   "floor_sequence": [
+    "terrain_1",
+    "bridge_1",
+    "terrain_1"
+   ],
+   "bridge_crossings": [
+    {
+     "bridge": "bridge_1",
+     "stepped_on_deck": true,
+     "crossed": true,
+     "entry_position": [
+      15.000009,
+      14.975236
+     ],
+     "exit_position": [
+      35.390154,
+      17.69589
+     ]
+    }
+   ],
+   "fall_point": null
+  },
+  {
+   "controller": "ppo_jump",
+   "controller_kind": "learned BC+PPO policy with jump (frozen)",
+   "run": 5,
+   "start_m": [
+    2.7984,
+    17.4537
+   ],
+   "result": "success",
+   "simulation_s": 10.0,
+   "jumps": 2,
+   "floor_sequence": [
+    "terrain_1",
+    "bridge_1",
+    "terrain_1"
+   ],
+   "bridge_crossings": [
+    {
+     "bridge": "bridge_1",
+     "stepped_on_deck": true,
+     "crossed": true,
+     "entry_position": [
+      15.320111,
+      14.946203
+     ],
+     "exit_position": [
+      35.712594,
+      17.721169
+     ]
+    }
+   ],
+   "fall_point": null
+  },
+  {
+   "controller": "ppo_jump",
+   "controller_kind": "learned BC+PPO policy with jump (frozen)",
+   "run": 6,
+   "start_m": [
+    2.9116,
+    17.6078
+   ],
+   "result": "fall",
+   "simulation_s": 6.933,
+   "jumps": 2,
+   "floor_sequence": [
+    "terrain_1",
+    "bridge_1"
+   ],
+   "bridge_crossings": [
+    {
+     "bridge": "bridge_1",
+     "stepped_on_deck": true,
+     "crossed": false,
+     "entry_position": [
+      15.390889,
+      14.94616
+     ],
+     "exit_position": null
+    }
+   ],
+   "fall_point": {
+    "last_support_m": [
+     30.534,
+     16.77
+    ],
+    "last_floor": "bridge_1",
+    "final_m": [
+     35.18,
+     17.939
+    ],
+    "fell_into": "river_1"
+   }
+  },
+  {
+   "controller": "ppo_jump",
+   "controller_kind": "learned BC+PPO policy with jump (frozen)",
+   "run": 7,
+   "start_m": [
+    2.9127,
+    17.697
+   ],
+   "result": "fall",
+   "simulation_s": 6.933,
+   "jumps": 2,
+   "floor_sequence": [
+    "terrain_1",
+    "bridge_1"
+   ],
+   "bridge_crossings": [
+    {
+     "bridge": "bridge_1",
+     "stepped_on_deck": true,
+     "crossed": false,
+     "entry_position": [
+      15.367265,
+      14.948757
+     ],
+     "exit_position": null
+    }
+   ],
+   "fall_point": {
+    "last_support_m": [
+     30.512,
+     16.769
+    ],
+    "last_floor": "bridge_1",
+    "final_m": [
+     35.18,
+     17.937
+    ],
+    "fell_into": "river_1"
+   }
+  },
+  {
+   "controller": "ppo_jump",
+   "controller_kind": "learned BC+PPO policy with jump (frozen)",
+   "run": 8,
+   "start_m": [
+    2.6523,
+    17.9813
+   ],
+   "result": "success",
+   "simulation_s": 10.0,
+   "jumps": 2,
+   "floor_sequence": [
+    "terrain_1",
+    "bridge_1",
+    "terrain_1"
+   ],
+   "bridge_crossings": [
+    {
+     "bridge": "bridge_1",
+     "stepped_on_deck": true,
+     "crossed": true,
+     "entry_position": [
+      15.035308,
+      14.984396
+     ],
+     "exit_position": [
+      35.423863,
+      17.69154
+     ]
+    }
+   ],
+   "fall_point": null
+  },
+  {
+   "controller": "ppo_jump",
+   "controller_kind": "learned BC+PPO policy with jump (frozen)",
+   "run": 9,
+   "start_m": [
+    2.0111,
+    17.4803
+   ],
+   "result": "success",
+   "simulation_s": 10.133,
+   "jumps": 2,
+   "floor_sequence": [
+    "terrain_1",
+    "bridge_1",
+    "terrain_1"
+   ],
+   "bridge_crossings": [
+    {
+     "bridge": "bridge_1",
+     "stepped_on_deck": true,
+     "crossed": true,
+     "entry_position": [
+      15.211699,
+      14.957416
+     ],
+     "exit_position": [
+      35.604624,
+      17.706537
+     ]
+    }
+   ],
+   "fall_point": null
+  },
+  {
+   "controller": "ppo_jump_level",
+   "controller_kind": "learned BC+PPO policy with jump, fine-tuned copy: trained and tested on the same world, not generalization",
+   "run": 0,
+   "start_m": [
+    2.46,
+    17.6
+   ],
+   "result": "success",
+   "simulation_s": 10.133,
+   "jumps": 2,
+   "floor_sequence": [
+    "terrain_1",
+    "bridge_1",
+    "terrain_1"
+   ],
+   "bridge_crossings": [
+    {
+     "bridge": "bridge_1",
+     "stepped_on_deck": true,
+     "crossed": true,
+     "entry_position": [
+      14.945316,
+      14.932013
+     ],
+     "exit_position": [
+      35.349363,
+      17.535049
+     ]
+    }
+   ],
+   "fall_point": null
+  },
+  {
+   "controller": "ppo_jump_level",
+   "controller_kind": "learned BC+PPO policy with jump, fine-tuned copy: trained and tested on the same world, not generalization",
+   "run": 1,
+   "start_m": [
+    2.4105,
+    17.996
+   ],
+   "result": "fall",
+   "simulation_s": 7.067,
+   "jumps": 2,
+   "floor_sequence": [
+    "terrain_1",
+    "bridge_1"
+   ],
+   "bridge_crossings": [
+    {
+     "bridge": "bridge_1",
+     "stepped_on_deck": true,
+     "crossed": false,
+     "entry_position": [
+      15.452784,
+      14.885925
+     ],
+     "exit_position": null
+    }
+   ],
+   "fall_point": {
+    "last_support_m": [
+     30.561,
+     16.814
+    ],
+    "last_floor": "bridge_1",
+    "final_m": [
+     35.17,
+     17.761
+    ],
+    "fell_into": "river_1"
+   }
+  },
+  {
+   "controller": "ppo_jump_level",
+   "controller_kind": "learned BC+PPO policy with jump, fine-tuned copy: trained and tested on the same world, not generalization",
+   "run": 2,
+   "start_m": [
+    2.5607,
+    17.6105
+   ],
+   "result": "success",
+   "simulation_s": 10.133,
+   "jumps": 2,
+   "floor_sequence": [
+    "terrain_1",
+    "bridge_1",
+    "terrain_1"
+   ],
+   "bridge_crossings": [
+    {
+     "bridge": "bridge_1",
+     "stepped_on_deck": true,
+     "crossed": true,
+     "entry_position": [
+      15.038775,
+      14.921627
+     ],
+     "exit_position": [
+      35.435515,
+      17.540343
+     ]
+    }
+   ],
+   "fall_point": null
+  },
+  {
+   "controller": "ppo_jump_level",
+   "controller_kind": "learned BC+PPO policy with jump, fine-tuned copy: trained and tested on the same world, not generalization",
+   "run": 3,
+   "start_m": [
+    2.8448,
+    17.365
+   ],
+   "result": "success",
+   "simulation_s": 10.0,
+   "jumps": 2,
+   "floor_sequence": [
+    "terrain_1",
+    "bridge_1",
+    "terrain_1"
+   ],
+   "bridge_crossings": [
+    {
+     "bridge": "bridge_1",
+     "stepped_on_deck": true,
+     "crossed": true,
+     "entry_position": [
+      15.37406,
+      14.876748
+     ],
+     "exit_position": [
+      35.746588,
+      17.64577
+     ]
+    }
+   ],
+   "fall_point": null
+  },
+  {
+   "controller": "ppo_jump_level",
+   "controller_kind": "learned BC+PPO policy with jump, fine-tuned copy: trained and tested on the same world, not generalization",
+   "run": 4,
+   "start_m": [
+    2.41,
+    17.2138
+   ],
+   "result": "success",
+   "simulation_s": 10.133,
+   "jumps": 2,
+   "floor_sequence": [
+    "terrain_1",
+    "bridge_1",
+    "terrain_1"
+   ],
+   "bridge_crossings": [
+    {
+     "bridge": "bridge_1",
+     "stepped_on_deck": true,
+     "crossed": true,
+     "entry_position": [
+      14.984845,
+      14.914062
+     ],
+     "exit_position": [
+      35.38924,
+      17.539215
+     ]
+    }
+   ],
+   "fall_point": null
+  },
+  {
+   "controller": "ppo_jump_level",
+   "controller_kind": "learned BC+PPO policy with jump, fine-tuned copy: trained and tested on the same world, not generalization",
+   "run": 5,
+   "start_m": [
+    2.7984,
+    17.4537
+   ],
+   "result": "success",
+   "simulation_s": 10.0,
+   "jumps": 2,
+   "floor_sequence": [
+    "terrain_1",
+    "bridge_1",
+    "terrain_1"
+   ],
+   "bridge_crossings": [
+    {
+     "bridge": "bridge_1",
+     "stepped_on_deck": true,
+     "crossed": true,
+     "entry_position": [
+      15.307527,
+      14.88539
+     ],
+     "exit_position": [
+      35.597843,
+      18.073379
+     ]
+    }
+   ],
+   "fall_point": null
+  },
+  {
+   "controller": "ppo_jump_level",
+   "controller_kind": "learned BC+PPO policy with jump, fine-tuned copy: trained and tested on the same world, not generalization",
+   "run": 6,
+   "start_m": [
+    2.9116,
+    17.6078
+   ],
+   "result": "success",
+   "simulation_s": 10.0,
+   "jumps": 2,
+   "floor_sequence": [
+    "terrain_1",
+    "bridge_1",
+    "terrain_1"
+   ],
+   "bridge_crossings": [
+    {
+     "bridge": "bridge_1",
+     "stepped_on_deck": true,
+     "crossed": true,
+     "entry_position": [
+      15.379668,
+      14.886163
+     ],
+     "exit_position": [
+      35.760065,
+      17.563797
+     ]
+    }
+   ],
+   "fall_point": null
+  },
+  {
+   "controller": "ppo_jump_level",
+   "controller_kind": "learned BC+PPO policy with jump, fine-tuned copy: trained and tested on the same world, not generalization",
+   "run": 7,
+   "start_m": [
+    2.9127,
+    17.697
+   ],
+   "result": "success",
+   "simulation_s": 10.0,
+   "jumps": 2,
+   "floor_sequence": [
+    "terrain_1",
+    "bridge_1",
+    "terrain_1"
+   ],
+   "bridge_crossings": [
+    {
+     "bridge": "bridge_1",
+     "stepped_on_deck": true,
+     "crossed": true,
+     "entry_position": [
+      15.357331,
+      14.891807
+     ],
+     "exit_position": [
+      35.737265,
+      17.562455
+     ]
+    }
+   ],
+   "fall_point": null
+  },
+  {
+   "controller": "ppo_jump_level",
+   "controller_kind": "learned BC+PPO policy with jump, fine-tuned copy: trained and tested on the same world, not generalization",
+   "run": 8,
+   "start_m": [
+    2.6523,
+    17.9813
+   ],
+   "result": "success",
+   "simulation_s": 10.133,
+   "jumps": 2,
+   "floor_sequence": [
+    "terrain_1",
+    "bridge_1",
+    "terrain_1"
+   ],
+   "bridge_crossings": [
+    {
+     "bridge": "bridge_1",
+     "stepped_on_deck": true,
+     "crossed": true,
+     "entry_position": [
+      15.027757,
+      14.939277
+     ],
+     "exit_position": [
+      35.422839,
+      17.539327
+     ]
+    }
+   ],
+   "fall_point": null
+  },
+  {
+   "controller": "ppo_jump_level",
+   "controller_kind": "learned BC+PPO policy with jump, fine-tuned copy: trained and tested on the same world, not generalization",
+   "run": 9,
+   "start_m": [
+    2.0111,
+    17.4803
+   ],
+   "result": "success",
+   "simulation_s": 10.133,
+   "jumps": 2,
+   "floor_sequence": [
+    "terrain_1",
+    "bridge_1",
+    "terrain_1"
+   ],
+   "bridge_crossings": [
+    {
+     "bridge": "bridge_1",
+     "stepped_on_deck": true,
+     "crossed": true,
+     "entry_position": [
+      15.196869,
+      14.89067
+     ],
+     "exit_position": [
+      35.500492,
+      18.042201
+     ]
+    }
+   ],
+   "fall_point": null
+  }
+ ]
+}

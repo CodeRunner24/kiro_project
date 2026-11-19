@@ -85,7 +85,18 @@ Zıplayan çift bu boşlukları zıplayarak kısmen geçti: ppo_jump 6/10, react
 Sonra aynı 10 koşuluk rapor (jitter seed {m['eval_seed']}) aynı süreçte önce donmuş kopya, sonra ince ayarlı politika için çalıştırıldı.
 Yeni politika sha256 <code>{m.get('level_policy_sha256')}</code>; donmuş dosya değişmedi: {m['frozen_policy_unchanged']}.</p>
 {table([dict(case=m['case'], wall_s=m.get('eval_after_wall_s'), summary=t['summary'])])}
-<p><b>Karar:</b> {'ölçülen k/N arttı; Studio/MCP seçeneği olarak sunulabilir, etiketiyle' if m['ship'] else 'k/N artmadı; ürüne eklenmedi, sayılar burada kayıtlı'}.</p>"""
+<p><b>Karar:</b> {'ölçülen k/N arttı (aynı 10 başlangıç); MCP aracı <code>train_on_level</code> ve Studio işlevi <code>pipeline.train_on_level</code> olarak, "aynı dünyada eğitildi ve test edildi, genelleme değil" etiketiyle sunuldu. Tek eğitim tohumu, tek dünya, 10 koşu: küçük bir örnek' if m['ship'] else 'k/N artmadı; ürüne eklenmedi, sayılar burada kayıtlı'}.</p>"""
+    lp = A / "level_product.json"
+    if lp.exists():
+        p = json.loads(lp.read_text(encoding="utf-8")); m = p.get("train") or {}
+        body += f"""<h3>Ürün yolu: MCP <code>train_on_level</code> + <code>run_playtest(controller='both_level', runs=10)</code></h3>
+<p>Ürüne eklenen iş kodu (<code>apps/world_mcp/level_train_worker.py</code>) aynı dünyada ayrı bir eğitimle çalıştırıldı: {m.get('steps')} adım, seed {m.get('seed')},
+eğitim {m.get('train_wall_s')} s, iş toplamı {m.get('wall_s')} s; yeni politika <code>{m.get('level_policy_sha256')}</code>; donmuş dosya değişmedi: {m.get('frozen_policy_unchanged')}.
+Bu ikinci eğitim yukarıdakinden farklı bir başlangıç rng'si kullandığı için sonuç aynı olmak zorunda değil.</p>
+{table([dict(case=p['case'], wall_s=p.get('playtest_wall_s'), summary=p['summary'])]) if p.get('summary') else '<p>Oyun testi tamamlanmadı: ' + html.escape(str(p.get('playtest_phase') or p.get('train_phase'))) + '</p>'}"""
+        png = next((A / "level_product").glob(f"{p.get('playtest_job', '-')}/result.png"), None)
+        if png:
+            body += img(png)
     body += "<p>Kaynak dosyalar: <code>artifacts/summary.json</code>, <code>artifacts/summary_walk.json</code>, iş klasörleri (request.json, result.json, result.png, terminal.log), <code>artifacts/inputs/</code>.</p></html>"
     (HERE / "RESULTS.html").write_text(body, encoding="utf-8")
 

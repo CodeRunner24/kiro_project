@@ -45,6 +45,27 @@ Reading:
 - gap_bridge: the 1.6 m gap is crossed by the jump pair in 10/10 runs (1 jump each); walking crosses it in 5/10 (ppo) and 7/10 (reactive) runs.
 - Determinism check: walking ppo run 0 on gap_bridge (route start) gives fall at 5.067 s, the same as the separate single-run job in `experiments/rl_product_jump`.
 
+## Optional: "train on this level" (trained and tested on the same world, not generalization)
+
+`train_level.py` fine-tuned a COPY of the frozen jump policy on drawing_rev_b r2, the case where ppo_jump had 6/10. PPO, 65,536 steps, learning rate 1e-4, PPO seed 31, training starts from a separate jitter generator (seed 1000), 154.2 s training wall time. Then the same 10-run report (seed 0 starts) ran in the same engine process for the frozen copy and the fine-tuned copy, with the product's env code:
+
+| policy | k/N | median sim s (min–max) | falls |
+|---|---|---|---|
+| ppo_jump (frozen) | 6/10 runs, seed 0 | 10.0 (10.0–10.133) | runs 1, 3, 6, 7 |
+| level copy, sha256 `a9767535…3717c` | 9/10 runs, seed 0 | 10.133 (10.0–10.133) | run 1 |
+
+The frozen run reproduced the product worker exactly (same 6 successes, same sim times). The frozen file `policy_bc_ppo.zip` was unchanged (sha256 before = after = `ce444051…2c507`). Files: `artifacts/train_level/` (train_level.json, policy_level.zip, policy_start_copy.zip), `terminal_train_level.log`.
+
+k/N improved, so it shipped as an option, labelled "trained and tested on the same world, not generalization":
+
+- MCP tool `train_on_level(world, route_m, steps=65536, seed=31)` runs `apps/world_mcp/level_train_worker.py` as a job (same one-job-at-a-time rule as playtests). The job writes `policy_level.zip` and its sha256 into its own folder; the frozen product policy is never written.
+- `run_playtest(controller="both_level" | "ppo_jump_level", level_job=<job_id>)` loads that policy only if the job was trained on exactly this scene (scene sha256); a new revision needs new training. `both_level` runs frozen `ppo_jump` and `ppo_jump_level` from the same starts.
+- Studio backend: `pipeline.train_on_level(sess)` and `pipeline.start_playtest(sess, level_job=...)`. The Studio button is not added yet (UI work is in FEAT-006).
+
+Product-path check (`level_product.py`, a second training through the shipped job code, jitter/PPO seed 31, 65,536 steps, 156.3 s training, 163.7 s job wall time; level policy `59c5e7f3…d322d`): `both_level`, 10 runs, seed 0, 9.6 s job wall time: ppo_jump 6/10, ppo_jump_level 9/10 (falls: run 1). Total 185.3 s. Files: `artifacts/level_product.json`, `artifacts/level_product/<jobs>/`.
+
+Limit: one world, two training runs, 10 starts each. This does not show that the level copy is better on other worlds; it was not tested on them.
+
 ## Limits
 
 - k/N is for this world, this route and these 10 starts (seed 0) only; not a general success rate and not generalization.

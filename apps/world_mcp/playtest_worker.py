@@ -35,7 +35,8 @@ POLICY_JUMP = ROOT / "experiments/rl_worlds/artifacts/jump_bc/policy_bc_ppo.zip"
 KINDS = {"ppo": "learned PPO policy (frozen)",
          "reactive": "hand-written reactive sensor controller (reference, not RL)",
          "ppo_jump": "learned BC+PPO policy with jump (frozen)",
-         "reactive_jump": "hand-written reactive sensor controller with jump rule (reference, not RL)"}
+         "reactive_jump": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+         "ppo_jump_level": "BC+PPO jump policy fine-tuned on this world (trained and tested on the same world, not generalization)"}
 
 
 class Cancelled(Exception):
@@ -44,7 +45,8 @@ class Cancelled(Exception):
 
 def expand_controllers(name):
     """Request name -> controllers run in this order. 'both' keeps its meaning (ppo + reactive)."""
-    return {"both": ["ppo", "reactive"], "both_jump": ["ppo_jump", "reactive_jump"]}.get(name, [name])
+    return {"both": ["ppo", "reactive"], "both_jump": ["ppo_jump", "reactive_jump"],
+            "both_level": ["ppo_jump", "ppo_jump_level"]}.get(name, [name])
 
 
 class JumpFlag:
@@ -191,6 +193,12 @@ def main(folder):
         torch.set_num_threads(2)
         model = PPO.load(POLICY, device="cpu") if "ppo" in controllers else None
         jump_model = PPO.load(POLICY_JUMP, device="cpu") if "ppo_jump" in controllers else None
+        level_model = None
+        if "ppo_jump_level" in controllers:  # R-17 'train on this level' policy of the job in request.level_job
+            if hashlib.sha256(Path(req["level_policy"]).read_bytes()).hexdigest() != req["level_policy_sha256"]:
+                raise RuntimeError("Level policy file does not match its recorded sha256")
+            level_model = PPO.load(req["level_policy"], device="cpu")
+        jump_models = dict(ppo_jump=jump_model, ppo_jump_level=level_model)
         cancel(); status("starting", "Starting Unreal (NullRHI)", progress=0)
         transport = UnrealTransport(output_dir=folder); cancel()
         env = InlineSceneEnv(transport, np.array(req["points_m"]), np.array(req["waypoints_m"]), scene_json)
@@ -206,7 +214,8 @@ def main(folder):
                 elif controller == "reactive":
                     action = reactive.action(obs)
                 else:  # 3-dim action: move x, move y, jump
-                    a = jump_model.predict(obs, deterministic=True)[0] if controller == "ppo_jump" else reactive_jump_action(reactive, obs)
+                    a = (jump_models[controller].predict(obs, deterministic=True)[0] if controller in jump_models
+                         else reactive_jump_action(reactive, obs))
                     flag.jump = 1.0 if a[2] > 0 else 0.0; jumps += int(a[2] > 0); action = a[:2]
                 obs, _, done, truncated, info = env.step(action)
                 if env.steps % 16 == 0 or done or truncated:
@@ -232,7 +241,8 @@ def main(folder):
                 jump_hash and hashlib.sha256(POLICY_JUMP.read_bytes()).hexdigest() != jump_hash):
             raise RuntimeError("Policy file changed during the test")
         meta = dict(world=req["world"], world_revision=req["world_revision"], scene_sha256=req["scene_sha256"],
-                    policy_sha256=policy_hash, jump_policy_sha256=jump_hash, training=False, wall_s=round(timeit.default_timer() - t0, 3),
+                    policy_sha256=policy_hash, jump_policy_sha256=jump_hash, level_job=req.get("level_job"),
+                    level_policy_sha256=req.get("level_policy_sha256"), training=False, wall_s=round(timeit.default_timer() - t0, 3),
                     startup_s=None, physics="Unreal CharacterMovement, 4 × 1/30 s frames per action, NullRHI",
                     checkpoint_radius_m=1.25, limit="300 actions / 40 simulated s",
                     note="A failed run is evidence about this controller in this scene, not proof the route is impossible.")

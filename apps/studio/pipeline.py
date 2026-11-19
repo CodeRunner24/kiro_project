@@ -276,15 +276,30 @@ def play_world(sess):
 
 
 # ---------- 4. playtest ----------
-def start_playtest(sess):
-    scene = STORE.effective(world_name(sess)); base = json.loads(sess.path("scene.json").read_text(encoding="utf-8"))
-    route = base.get("route_m") or []
+def _route(sess):
+    route = json.loads(sess.path("scene.json").read_text(encoding="utf-8")).get("route_m") or []
     if len(route) < 2:
         raise ToolError("Çizimde kırmızı rota bulunamadı")
+    return route
+
+
+def start_playtest(sess, level_job=None):
+    """level_job (a finished train_on_level job for this revision) runs 'both_level': frozen ppo_jump vs the level copy."""
+    scene = STORE.effective(world_name(sess)); route = _route(sess)
     # R-17: both_jump (learned BC+PPO jump policy + hand-written jump reference); the rule and its numbers are in
     # experiments/rl_product_jump/README.md. MCP run_playtest keeps 'both' as its default.
-    job = JOBS.start(world_name(sess), scene["scene_revision"], scene, route, STUDIO_CONTROLLER, runs=STUDIO_RUNS, seed=STUDIO_SEED)
+    job = JOBS.start(world_name(sess), scene["scene_revision"], scene, route, "both_level" if level_job else STUDIO_CONTROLLER,
+                     runs=STUDIO_RUNS, seed=STUDIO_SEED, level_job=level_job)
     sess.log("playtest", f"Gerçek Unreal testi başladı (r{scene['scene_revision']}, {STUDIO_RUNS} koşu, seed {STUDIO_SEED})", job=job)
+    return job
+
+
+def train_on_level(sess, steps=65536):
+    """R-17 'train on this level': fine-tune a copy of the jump policy on this world (~155 s). Poll playtest_status(job);
+    then start_playtest(sess, level_job=job). Trained and tested on the same world, not generalization."""
+    scene = STORE.effective(world_name(sess))
+    job = JOBS.start_training(world_name(sess), scene["scene_revision"], scene, _route(sess), steps=steps)
+    sess.log("train_level", f"Bu seviyede eğitim başladı (r{scene['scene_revision']}, {steps} adım)", job=job)
     return job
 
 
@@ -297,7 +312,9 @@ def playtest_cards(result):
     cards = []
     for s in result.get("summary", []):
         learned = s["controller"].startswith("ppo")
-        name = ("PPO (öğrenilmiş)" if learned else "Referans (elle yazılmış, RL değil)") + (" + zıplama" if s["controller"].endswith("_jump") else "")
+        name = ("PPO (öğrenilmiş)" if learned else "Referans (elle yazılmış, RL değil)") + (" + zıplama" if "_jump" in s["controller"] else "")
+        if s["controller"].endswith("_level"):
+            name += ", bu dünyada eğitildi (aynı dünyada eğitildi ve test edildi, genelleme değil)"
         t = s["success_sim_s"]
         falls = "; ".join(f"({f['last_support_m'][0]:.1f}, {f['last_support_m'][1]:.1f})" + (f" → {f['fell_into']}" if f.get("fell_into") else "")
                           for f in s["fall_points"] if f.get("last_support_m")) or "–"

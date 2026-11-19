@@ -72,18 +72,34 @@ def build_server(store=None, playtests=None, editor_sync=None):
         return store.revert(world, to_revision, expected_revision)
 
     @mcp.tool()
-    def run_playtest(world: str, route_m: list[list[float]], controller: str = "both", runs: int = 1, seed: int = 0) -> dict:
+    def run_playtest(world: str, route_m: list[list[float]], controller: str = "both", runs: int = 1, seed: int = 0,
+                     level_job: str | None = None) -> dict:
         """Start a real Unreal playtest of the current effective world along route_m ([[x,y],...] meters, ordered).
         controller: ppo (frozen learned policy, walks only) | reactive (hand-written reference, not RL) | both (ppo + reactive)
         | ppo_jump (frozen learned BC+PPO policy that can jump) | reactive_jump (hand-written reference with a jump rule,
         not RL) | both_jump (ppo_jump + reactive_jump). Results report jumps per controller.
         runs: 1..20 runs per controller (default 1). Run 0 starts at the route start; runs 1.. start at a seeded random
         point within 0.5 m of it (numpy default_rng(seed)), so runs differ only by the start. Same frozen policies.
+        ppo_jump_level | both_level (ppo_jump + ppo_jump_level) use the policy of a completed train_on_level job
+        (level_job) trained on exactly this world revision; that policy is trained and tested on the same world, not
+        generalization.
         Returns job_id immediately; poll get_playtest. Typical wall time 10-40 s for runs=1, about 1-2 s more per run."""
         scene = store.effective(world)
-        job = playtests.start(world, scene["scene_revision"], scene, route_m, controller, runs=runs, seed=seed)
+        job = playtests.start(world, scene["scene_revision"], scene, route_m, controller, runs=runs, seed=seed, level_job=level_job)
         return dict(job_id=job, world=world, revision=scene["scene_revision"], runs=runs, seed=seed,
                     message="started; poll get_playtest")
+
+    @mcp.tool()
+    def train_on_level(world: str, route_m: list[list[float]], steps: int = 65536, seed: int = 31) -> dict:
+        """'Train on this level': fine-tune a COPY of the frozen jump policy (ppo_jump) on the current effective world
+        and route in real Unreal (steps: multiple of 1024 in 8192..131072; ~155 s for 65,536). The frozen policy is
+        never changed. Poll get_playtest(job_id); then compare with
+        run_playtest(controller='both_level', level_job=job_id, runs=10). Report the result as trained and tested on
+        the same world, not generalization, and only claim an improvement when k/N is higher."""
+        scene = store.effective(world)
+        job = playtests.start_training(world, scene["scene_revision"], scene, route_m, steps=steps, seed=seed)
+        return dict(job_id=job, world=world, revision=scene["scene_revision"], steps=steps, seed=seed,
+                    message="training started; poll get_playtest")
 
     @mcp.tool()
     def get_playtest(job_id: str, include_trace: bool = False) -> dict:
