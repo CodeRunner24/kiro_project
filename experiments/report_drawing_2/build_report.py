@@ -93,6 +93,17 @@ def main():
     for k, rs in mcp["playtests"].items():
         for r in rs:
             loop_rows += f"<tr><td>{labels[k]}</td><td>{'PPO' if r['controller']=='ppo' else 'Referans'}</td><td class='{r['result']}'>{r['result']}</td><td>{' → '.join(r['floor_sequence'])}</td></tr>"
+    V = ROOT / "experiments/rl_video/artifacts"
+    vids = [("drawing3_ppo", "Çizim 3 (lejantlı): rota boyunca köprüden geçiş"), ("revb_r2_wide_river", "Çizim B: nehir genişledi, köprü kısa kaldı → düştü"),
+            ("revb_r3_bridge_fixed", "Kiro köprüyü 24,5 m'ye uzattı → geçti")]
+    video_rows, video_figs = "", ""
+    for lab, cap in vids:
+        r = J(V / lab / "record.json")
+        video_rows += (f"<tr><td>{cap}</td><td><code>{r['world']}</code> r{r['revision']}</td><td class='{r['result']}'>{r['result']}</td>"
+                       f"<td>{r['simulation_s']} s, {r['frames']} kare</td></tr>")
+        mp4 = base64.b64encode((V / lab / f"{lab}.mp4").read_bytes()).decode()
+        video_figs += (f"<figure><video controls muted loop playsinline style='width:100%;border-radius:6px' poster='{img64(V / lab / f'{lab}_sheet.jpg', 560)}' "
+                       f"src='data:video/mp4;base64,{mp4}'></video><figcaption>{cap} ({r['result']})</figcaption></figure>")
     gemma_json = json.dumps({k: parsed[k] for k in ("world_size_m", "dimension_text", "description") if k in parsed} |
                             {"objects": [{k: o.get(k) for k in ("type", "bbox", "material_key", "description")} for o in parsed["objects"]]}, indent=1, ensure_ascii=False)
     scene_json = json.dumps(scene2, indent=1, ensure_ascii=False)
@@ -167,8 +178,13 @@ details{margin:8px 0}pre{background:#f6f8f9;border:1px solid #dfe6e9;padding:10p
 <tr><td>15 boşluk 1,0–2,4 m</td><td>3/15</td><td>5/15</td><td class="success">15/15</td><td class="success">15/15</td><td>5/15</td><td>15/15</td></tr>
 <tr><td>5 geniş boşluk 3,6–5,0 m</td><td>0/5</td><td>0/5</td><td>0/5</td><td>0/5</td><td>0/5</td><td>0/5</td></tr></table>
 <p>Yalnız PPO, 393.216 adımda bile hiç zıplamadı (ödül seyrek, zıplama tam kenarda olmalı). Elle yazılmış zıplayan kontrolcünün 240 gösteriminden taklitle öğrenen politika boşlukların 15/15'ini zıplayarak geçti. Ardından PPO ince ayarı test sonucunu değiştirmedi; öğrenilmiş politika referansla aynı, onu geçmiyor. Geniş boşlukları hiçbir karakter geçemedi: tasarımcıya raporlanması gereken durum tam olarak bu.</p>
+<h2>7d. RL test karakteri videoda: gerçek Unreal, takip kamerası</h2>
+<p>Playtest'lerdeki aynı donmuş PPO politikası ve aynı 1/30 s fizik adımı; yalnız render açık ve kamera karakterin arkasında. Her video tek koşu (seed 0); sonuçlar aynı revizyonların headless playtest sonuçlarıyla aynı.</p>
+<table><tr><th>Video</th><th>Dünya / revizyon</th><th>Sonuç</th><th>Simülasyon</th></tr>{video_rows}</table>
+<div class="grid">{video_figs}</div>
+<p class="note">Render açıkken UE 5.8.4 6 koşunun 2'sinde RenderGraph assertion (<code>RenderGraphDefinitions.h:360</code>) ile çöktü; nedeni bilinmiyor, headless koşularda görülmedi. Kayıt aracı çökmeyi saklayıp aynı koşuyu tekrarlıyor. Ayrıntı: <code>experiments/rl_video/README.md</code>.</p>
 <h2>8. Testler ve Kiro kullanımı</h2>
-<ul><li>13 sahne dosyası sözleşmeye göre doğrulanıyor; 54 Python testi + 3 Unreal otomasyon testi geçiyor (<code>python scripts/kiro_checks.py</code>, <code>mvp.ps1 Test</code>).</li>
+<ul><li>Repo'daki 16 sahne dosyası sözleşmeye göre doğrulanıyor; 67 Python testi + 3 Unreal otomasyon testi geçiyor (<code>python scripts/kiro_checks.py</code>, <code>mvp.ps1 Test</code>).</li>
 <li>Birim testi gerçek bir hata yakaladı: kırmızı rota köprüyü 1,2 m uzun ölçtürüyordu; düzeltildi. Çizim 2 ise eğik köprünün renginin sabit renk aralığının dışında kaldığını gösterdi; aralık genişletildi, iki çizim yeniden doğrulandı.</li>
 <li>Kiro: 6 steering dosyası, 3 hook, 7 spec (requirements/design/tasks), MCP sunucusu <code>sketch-world</code> (9 araç).</li></ul>
 
