@@ -25,6 +25,6 @@ On seed 1 the level copy is not better than the frozen policy. The seed-0 gain (
 
 ## Limits
 
-- Seed 1 is a fresh set of starts, but it comes from the same 0.5 m disc around the same route start that `LevelEnv` trains on. It is an in-distribution check on the training world, not a held-out world and not generalization.
-- One seed, 10 runs per controller. Seed 0 and seed 1 together (20 starts) give frozen 15/20 and level copy 18/20; this is still one world and one route.
+- Seed 1 gives 9 new starts plus the unjittered route start: run 0 of every seed is the route start itself (`jitter_m` [0, 0] in `fresh_seed.json`), so that one start had already been seen on seed 0. All starts come from the same 0.5 m disc around the same route start that `LevelEnv` trains on. It is an in-distribution check on the training world, not a held-out world and not generalization.
+- One seed, 10 runs per controller. Seed 0 and seed 1 together are 20 runs from 19 distinct starts (run 0 is the same route start in both) and give frozen 15/20 and level copy 18/20 runs; this is still one world and one route.
 - The frozen policy did much better on seed 1 (9/10) than on seed 0 (6/10), so 10-run k/N on this world varies strongly with the start seed.

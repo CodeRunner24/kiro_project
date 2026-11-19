@@ -40,8 +40,8 @@ iş <code>{d['playtest_job']}</code>, iş süresi {d['playtest_wall_s']} s, topl
 <h2>Seed 1 (yeni)</h2><table>{head}{rows(d['summary'])}</table>
 <h2>Seed 0 (önceki, <code>playtest_report_v2/artifacts/level_product.json</code>)</h2><table>{head}{rows(s0['summary'])}</table>
 <p class="note">Seed 1'de ince ayarlı kopya donmuş politikadan iyi değil (9/10'a 9/10). Seed 0'daki artış burada tekrarlanmadı.
-Seed 1 yeni başlangıçlar verir ama eğitimin kullandığı aynı 0,5 m'lik başlangıç diskinden gelir: aynı dünyada dağılım içi kontrol; ayrı tutulmuş dünya değil, genelleme değil.
-İki seed birlikte (20 başlangıç): donmuş 15/20, kopya 18/20; yine tek dünya, tek rota. Donmuş politika seed 0'da 6/10, seed 1'de 9/10: 10 koşuluk k/N bu dünyada seed'e çok bağlı.</p>
+Seed 1 dokuz yeni başlangıç ve kaydırılmamış rota başlangıcını verir: her seed'in 0. koşusu rota başlangıcının kendisidir (<code>jitter_m</code> [0, 0]), bu başlangıç seed 0'da da görülmüştü. Hepsi eğitimin kullandığı aynı 0,5 m'lik başlangıç diskinden gelir: aynı dünyada dağılım içi kontrol; ayrı tutulmuş dünya değil, genelleme değil.
+İki seed birlikte 20 koşu, 19 farklı başlangıç (0. koşu ikisinde aynı rota başlangıcı): donmuş 15/20, kopya 18/20 koşu; yine tek dünya, tek rota. Donmuş politika seed 0'da 6/10, seed 1'de 9/10: 10 koşuluk k/N bu dünyada seed'e çok bağlı.</p>
 <h2>Motor çizimi (seed 1, tüm koşular; kırmızı X düşme noktası)</h2><img src="data:image/png;base64,{img}" alt="result.png">
 """
     (HERE / "RESULTS.html").write_text(page, encoding="utf-8")
