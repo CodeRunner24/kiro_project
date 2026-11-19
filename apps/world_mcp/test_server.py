@@ -173,7 +173,8 @@ class StdioTests(unittest.TestCase):
         name, tools, listed = asyncio.run(run())
         self.assertEqual(name, "sketch-world")
         self.assertTrue({"inspect_world", "apply_scene_patch", "run_playtest", "get_playtest", "cancel_playtest",
-                         "create_world", "record_manual_edit", "revert_world", "list_worlds"} <= tools)
+                         "create_world", "record_manual_edit", "revert_world", "list_worlds",
+                         "sync_to_editor", "capture_editor_view"} <= tools)  # R-15
         self.assertFalse(listed.isError)
 
 

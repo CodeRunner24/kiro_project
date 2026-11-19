@@ -1,0 +1,145 @@
+"""Live Unreal Editor sync (R-15). Steering: .kiro/steering/unreal-editor.md.
+
+Drives the open SketchWorld editor through Unreal's own MCP server (apps/world_mcp/unreal_editor.py):
+the project toolset SketchWorldTools calls ASketchWorldBuilder::ApplySceneJsonText (stable ids,
+Signature diff, transient editor actors); SceneTools.find_actors + ActorTools.get_label verify the
+result independently of the builder; EditorAppToolset captures the viewport and starts PIE.
+A sync is not a playtest: physics results come only from run_playtest.
+"""
+import base64
+import hashlib
+import json
+import math
+import os
+import time
+
+from unreal_editor import EditorToolError, EditorUnavailable, UnrealEditor
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+CAPTURE_DIR = os.path.join(ROOT, "runtime", "editor_captures")   # git-ignored
+
+SW = "sketch_world_toolset.tools.SketchWorldTools"
+SCENE = "editor_toolset.toolsets.scene.SceneTools"
+ACTOR = "editor_toolset.toolsets.actor.ActorTools"
+APP = "EditorToolset.EditorAppToolset"
+BUILDER_CLASS = "/Script/SketchWorld.SketchWorldBuilder"
+BUILDER_LABEL = "JSON World Builder"
+CHANNELS = ["ObjectTypeQuery1"]   # find_actors needs a non-empty list
+SYNC_TAG = "SketchEditorSync"
+VIEWS = ("overview", "perspective")
+
+
+def editor_errors(fn):
+    """Map an unreachable editor to a structured error dict instead of raising."""
+    def wrapper(*args, **kwargs):
+        try:
+            return fn(*args, **kwargs)
+        except EditorUnavailable as e:
+            return dict(error="editor_unavailable", message=str(e))
+        except EditorToolError as e:
+            return dict(error="editor_tool_error", message=str(e))
+    wrapper.__name__, wrapper.__doc__ = fn.__name__, fn.__doc__
+    return wrapper
+
+
+def camera_transform(world_size_m, view):
+    """Viewport camera pose in Unreal cm/degrees.
+
+    overview: top-down, max(W, H) m above the map center.
+    perspective: the angled eye/target of ASketchWorldBuilder::ConfigureCamera (perspective branch)."""
+    if view not in VIEWS:
+        raise ValueError(f"view must be one of {VIEWS}")
+    w, h = float(world_size_m[0]) * 100, float(world_size_m[1]) * 100
+    if view == "overview":
+        loc, rot = (w / 2, h / 2, max(w, h)), (-90.0, -90.0, 0.0)
+    else:
+        target, eye = (w * 0.5, h * 0.45, 0.0), (w * 0.5, h * 1.55, max(w, h) * 0.62)
+        d = [t - e for t, e in zip(target, eye)]
+        rot = (math.degrees(math.atan2(d[2], math.hypot(d[0], d[1]))), math.degrees(math.atan2(d[1], d[0])), 0.0)
+        loc = eye
+    return dict(location=dict(x=loc[0], y=loc[1], z=loc[2]),
+                rotation=dict(pitch=rot[0], yaw=rot[1], roll=rot[2]),
+                scale=dict(x=1.0, y=1.0, z=1.0))
+
+
+def _loads(value):
+    return json.loads(value) if isinstance(value, str) else value
+
+
+class EditorSync:
+    def __init__(self, editor=None, capture_dir=CAPTURE_DIR):
+        self.editor = editor or UnrealEditor(timeout=120)
+        self.capture_dir = capture_dir
+        self._builder = None
+
+    def _find(self, **kw):
+        args = dict(name="", tag="", collision_channels=CHANNELS)
+        args.update(kw)
+        return self.editor.call(SCENE, "find_actors", **args) or []
+
+    def find_builder(self):
+        """refPath dict of the SketchWorldBuilder in the current level; spawns one at the origin if none."""
+        if self._builder:
+            return self._builder
+        found = self._find(actor_type=dict(refPath=BUILDER_CLASS)) or self._find(name=BUILDER_LABEL)
+        if not found:
+            self.editor.call(SCENE, "add_to_scene_from_class", actor_type=dict(refPath=BUILDER_CLASS),
+                             name=BUILDER_LABEL, xform=dict(location=dict(x=0, y=0, z=0),
+                                                            rotation=dict(pitch=0, yaw=0, roll=0),
+                                                            scale=dict(x=1, y=1, z=1)))
+            found = self._find(actor_type=dict(refPath=BUILDER_CLASS))
+        if not found:
+            raise EditorToolError("No SketchWorldBuilder in the current level and spawning one failed")
+        self._builder = found[0]
+        return self._builder
+
+    def summary(self):
+        return _loads(self.editor.call(SW, "get_sync_summary", builder=self.find_builder()))
+
+    def labels(self):
+        """[(label, actor refPath)] of every editor-sync actor, read through the editor's own tools."""
+        return [(self.editor.call(ACTOR, "get_label", actor=a), a["refPath"]) for a in self._find(tag=SYNC_TAG)]
+
+    @editor_errors
+    def sync(self, scene):
+        """Apply the scene in the open editor, then verify actor labels == scene entity ids."""
+        t0 = time.perf_counter()
+        applied = _loads(self.editor.call(SW, "apply_scene_json", builder=self.find_builder(),
+                                          scene_json=json.dumps(scene)))
+        labels = [label for label, _ in self.labels()]
+        ids = {e["id"] for e in scene["entities"]}
+        missing = sorted(ids - set(labels))
+        extra = sorted(l for l in labels if l not in ids) + sorted({l for l in labels if l in ids and labels.count(l) > 1})
+        summary = self.summary()
+        return dict(applied=applied, verified=bool(applied.get("success")) and not missing and not extra,
+                    missing=missing, extra=extra, summary=summary, scene_revision=scene.get("scene_revision"),
+                    wall_s=round(time.perf_counter() - t0, 3))
+
+    @editor_errors
+    def capture(self, world_size_m, view="overview", out_path=None):
+        """Set the viewport camera, capture the engine-rendered viewport, save the PNG."""
+        xform = camera_transform(world_size_m, view)
+        self.editor.call(APP, "SetCameraTransform", transform=xform)
+        cap = self.editor.call(APP, "CaptureViewport", captureTransform=xform, bShowUI=False)
+        data = base64.b64decode(cap["image"]["data"])
+        if not out_path:
+            os.makedirs(self.capture_dir, exist_ok=True)
+            out_path = os.path.join(self.capture_dir, f"{time.strftime('%Y%m%d_%H%M%S')}_{view}.png")
+        os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
+        with open(out_path, "wb") as f:
+            f.write(data)
+        return dict(path=os.path.abspath(out_path), sha256=hashlib.sha256(data).hexdigest(), view=view,
+                    bytes=len(data), mime=cap["image"].get("mimeType"), camera_location=cap.get("cameraLocation"),
+                    camera_rotation=cap.get("cameraRotation"), camera_fov=cap.get("cameraFOV"))
+
+    @editor_errors
+    def play_in_editor(self, warmup_s=1.0):
+        """Start Play In Editor in the level viewport; returns the tool response and IsPIERunning."""
+        res = self.editor.call(APP, "StartPIE", options=dict(bSimulate=False, playMode="PlayMode_InViewPort",
+                                                              warmupSeconds=warmup_s))
+        return dict(start_response=res, running=bool(self.editor.call(APP, "IsPIERunning")))
+
+    @editor_errors
+    def stop_play(self):
+        res = self.editor.call(APP, "StopPIE")
+        return dict(stop_response=res, running=bool(self.editor.call(APP, "IsPIERunning")))

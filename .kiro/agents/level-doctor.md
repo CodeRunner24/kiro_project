@@ -9,10 +9,10 @@ resources:
 permissions:
   rules:
     - capability: mcp
-      match: ["sketch-world/list_worlds", "sketch-world/inspect_world", "sketch-world/get_playtest", "sketch-world/run_playtest", "sketch-world/cancel_playtest"]
+      match: ["sketch-world/list_worlds", "sketch-world/inspect_world", "sketch-world/get_playtest", "sketch-world/run_playtest", "sketch-world/cancel_playtest", "sketch-world/capture_editor_view"]
       effect: allow
     - capability: mcp
-      match: ["sketch-world/apply_scene_patch", "sketch-world/revert_world", "sketch-world/record_manual_edit", "sketch-world/create_world"]
+      match: ["sketch-world/apply_scene_patch", "sketch-world/revert_world", "sketch-world/record_manual_edit", "sketch-world/create_world", "sketch-world/sync_to_editor"]
       effect: ask
     - capability: fs_write
       match: ["**"]

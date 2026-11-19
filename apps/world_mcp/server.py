@@ -13,19 +13,24 @@ from mcp.server.fastmcp import FastMCP  # noqa: E402
 
 from world_store import WorldStore, ToolError, list_fixtures, fixture_path  # noqa: E402,F401
 from playtest import Playtests  # noqa: E402
+from editor_sync import EditorSync  # noqa: E402
 
 INSTRUCTIONS = (
     "Tools for the Sketch World Unreal scene (meters; X right, Y down). Workflow: inspect_world -> "
-    "apply_scene_patch(mode='preview') -> apply -> run_playtest -> get_playtest. Only tool results are evidence: "
+    "apply_scene_patch(mode='preview') -> apply -> sync_to_editor -> capture_editor_view -> run_playtest -> "
+    "get_playtest. Only tool results are evidence: "
     "never report a scene change or playtest outcome a tool did not return. bridge_checks are 2D prechecks, not "
     "physical proof. A failed playtest is not proof a route is impossible. If a patch conflicts with a manual user "
-    "edit, ask the user before choosing on_conflict. The 'reactive' controller is a hand-written reference, not RL."
+    "edit, ask the user before choosing on_conflict. The 'reactive' controller is a hand-written reference, not RL. "
+    "sync_to_editor puts the world into the open Unreal Editor level; it is not a playtest. capture_editor_view "
+    "returns a PNG path rendered by the engine viewport: read the image file to see the world."
 )
 
 
-def build_server(store=None, playtests=None):
+def build_server(store=None, playtests=None, editor_sync=None):
     store = store or WorldStore()
     playtests = playtests or Playtests()
+    editor_sync = editor_sync or EditorSync()
     mcp = FastMCP("sketch-world", instructions=INSTRUCTIONS)
 
     @mcp.tool()
@@ -85,6 +90,23 @@ def build_server(store=None, playtests=None):
     def cancel_playtest(job_id: str) -> dict:
         """Cancel a running playtest."""
         return playtests.cancel(job_id)
+
+    @mcp.tool()
+    def sync_to_editor(world: str) -> dict:
+        """Put the current effective world into the open Unreal Editor level (stable ids: unchanged entities keep
+        their actors). Returns created/updated/unchanged/removed, verified (editor actor labels == entity ids),
+        missing/extra labels and wall time. Not a playtest. error='editor_unavailable' when the editor is closed."""
+        scene = store.effective(world)
+        return dict(world=world, revision=scene["scene_revision"], **editor_sync.sync(scene))
+
+    @mcp.tool()
+    def capture_editor_view(world: str, view: str = "perspective") -> dict:
+        """Capture the Unreal Editor viewport (view: perspective | overview) framed on the world's size.
+        Returns the PNG path and sha256; read the image file to see it. Call sync_to_editor first."""
+        scene = store.effective(world)
+        if view not in ("perspective", "overview"):
+            raise ToolError("view must be 'perspective' or 'overview'")
+        return dict(world=world, revision=scene["scene_revision"], **editor_sync.capture(scene["world_size_m"], view))
 
     return mcp
 
