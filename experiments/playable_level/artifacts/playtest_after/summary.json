@@ -1,0 +1,70 @@
+{
+  "job_id": "4eda60ec1c684173956d1a898b33260b",
+  "folder": "apps/world_mcp/runs/4eda60ec1c684173956d1a898b33260b",
+  "phase": "completed",
+  "message": "Playtest completed",
+  "wall_s": 15.0,
+  "runs": 1,
+  "ppo": "deterministic=True",
+  "controllers": "both (ppo = frozen RL policy; reactive = hand-written reference, not RL)",
+  "results": [
+    {
+      "controller": "ppo",
+      "result": "success",
+      "simulation_s": 14.933,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "terrain_1"
+      ],
+      "bridge_crossed": [
+        true
+      ]
+    },
+    {
+      "controller": "reactive",
+      "result": "success",
+      "simulation_s": 14.933,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "terrain_1"
+      ],
+      "bridge_crossed": [
+        true
+      ]
+    }
+  ],
+  "sketch_goal_lines": [
+    "[2026.11.19-10.43.11:209][471]LogTemp: Display: SketchGoal reached 15.17 s"
+  ],
+  "earlier": [
+    {
+      "controller": "ppo",
+      "result": "success",
+      "simulation_s": 14.933,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "terrain_1"
+      ],
+      "bridge_crossed": [
+        true
+      ]
+    },
+    {
+      "controller": "reactive",
+      "result": "success",
+      "simulation_s": 14.933,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "terrain_1"
+      ],
+      "bridge_crossed": [
+        true
+      ]
+    }
+  ],
+  "earlier_source": "experiments/drawing_3/artifacts/playtest_result.json (commit 188f9cb)"
+}

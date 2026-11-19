@@ -149,6 +149,7 @@ FSketchApplyResult ASketchWorldBuilder::ApplyJson(const FString& Json)
     if (River->PathM.Num()>=2) { LeftBank=TNumericLimits<double>::Max(); for (const auto& P:River->PathM) LeftBank=FMath::Min(LeftBank,P.X-River->WidthM/2); }
     SpawnLocation=S.RouteM.Num()>0?FVector(S.RouteM[0].X*100,S.RouteM[0].Y*100,100):FVector(LeftBank*50.0,Y/2,100);
     BuildGameLayer(S);
+    BuildSurroundings(S);
     ConfigureCamera(S.WorldSizeM);
     const FVector Centers[]={FVector(-50,Y/2,250),FVector(X+50,Y/2,250),FVector(X/2,-50,250),FVector(X/2,Y+50,250)};
     for (int32 I=0;I<4;++I)
@@ -183,7 +184,7 @@ void ASketchWorldBuilder::BuildGameLayer(const FSketchSceneDefinition& S)
     const auto Mat=[](const TCHAR* Name){ return LoadObject<UMaterialInterface>(nullptr,*FString::Printf(TEXT("/Game/SketchWorld/Materials/%s.%s"),Name,Name)); };
     const TCHAR* Cyl=TEXT("/Engine/BasicShapes/Cylinder.Cylinder");
     const FVector2D Start=RouteM[0], Goal=RouteM.Last();
-    AddMarker(Cyl,FVector(Start.X,Start.Y,0.05),FVector(2,2,0.1),Mat(TEXT("M_Grass")));  // start pad, 2 m
+    AddMarker(Cyl,FVector(Start.X,Start.Y,0.05),FVector(2,2,0.1),Mat(TEXT("M_Stone")));  // start pad, 2 m (stone: a grass pad was invisible on grass)
     // Checkpoint posts every 8 m of route length (1.2 m tall).
     auto* Wood=Mat(TEXT("M_Wood")); double Along=0, Next=8;
     for (int32 I=0;I+1<RouteM.Num();++I)
@@ -192,7 +193,7 @@ void ASketchWorldBuilder::BuildGameLayer(const FSketchSceneDefinition& S)
         while (L>0 && Next<=Along+L)
         {
             const FVector2D P=A+(B-A)*((Next-Along)/L);
-            if (FVector2D::Distance(P,Goal)>2) AddMarker(Cyl,FVector(P.X,P.Y,0.6),FVector(0.12,0.12,1.2),Wood);
+            if (FVector2D::Distance(P,Goal)>2) AddMarker(Cyl,FVector(P.X,P.Y,0.6),FVector(0.2,0.2,1.2),Wood);
             Next+=8;
         }
         Along+=L;
@@ -200,6 +201,76 @@ void ASketchWorldBuilder::BuildGameLayer(const FSketchSceneDefinition& S)
     auto* Beacon=Mat(TEXT("M_Roof"));
     AddMarker(Cyl,FVector(Goal.X,Goal.Y,2),FVector(0.3,0.3,4),Beacon);
     AddMarker(TEXT("/Engine/BasicShapes/Sphere.Sphere"),FVector(Goal.X,Goal.Y,4.3),FVector(0.8,0.8,0.8),Beacon);
+}
+
+void ASketchWorldBuilder::BuildSurroundings(const FSketchSceneDefinition& S)
+{
+    for (auto& C:Dressing) if (IsValid(C)) C->DestroyComponent();
+    Dressing.Reset();
+    const double W=S.WorldSizeM.X, H=S.WorldSizeM.Y, Ring=200, Top=-0.02, Depth=6.5;
+    auto* Grass=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/SketchWorld/Materials/M_Grass.M_Grass"));
+    // Outer ground (R-16): a 200 m NoCollision ring just below the terrain top, so the map does not float in a void.
+    const FVector Ctr[]={FVector(-Ring/2,H/2,0),FVector(W+Ring/2,H/2,0),FVector(W/2,-Ring/2,0),FVector(W/2,H+Ring/2,0)};
+    const FVector Siz[]={FVector(Ring,H+2*Ring,Depth),FVector(Ring,H+2*Ring,Depth),FVector(W,Ring,Depth),FVector(W,Ring,Depth)};
+    for (int32 I=0;I<4;++I)
+    {
+        auto* C=NewObject<UStaticMeshComponent>(this);
+        C->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cube.Cube"))); C->SetMobility(EComponentMobility::Movable);
+        C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetupAttachment(GetRootComponent()); C->RegisterComponent();
+        C->SetRelativeLocation(FVector(Ctr[I].X,Ctr[I].Y,Top-Depth/2)*100.0); C->SetRelativeScale3D(Siz[I]); if (Grass) C->SetMaterial(0,Grass);
+        Dressing.Add(C);
+    }
+    // CC0 dressing scattered on free land, seeded from the world size so the same world always looks the same.
+    const auto* River=S.Entities.FindByPredicate([](const auto& E){return E.Type==TEXT("river");});
+    auto RiverX=[River](double Y)
+    {
+        const auto& P=River->PathM;
+        if (P.Num()<2) return River->CenterM.X;
+        if (Y<=P[0].Y) return P[0].X;
+        for (int32 I=0;I+1<P.Num();++I) if (Y<=P[I+1].Y) return FMath::Lerp(P[I].X,P[I+1].X,(Y-P[I].Y)/FMath::Max(P[I+1].Y-P[I].Y,1e-9));
+        return P.Last().X;
+    };
+    const double RiverHalf=River->PathM.Num()>=2?River->WidthM/2:River->SizeM.X/2;
+    auto Free=[&](const FVector2D& Q)
+    {
+        if (FMath::Abs(Q.X-RiverX(Q.Y))<RiverHalf+1.5) return false;
+        for (const auto& E:S.Entities)
+        {
+            if (E.Type==TEXT("terrain") || E.Type==TEXT("river")) continue;
+            // Distance to the yawed footprint rectangle in its local frame.
+            const FVector2D L=(Q-FVector2D(E.CenterM.X,E.CenterM.Y)).GetRotated(-E.YawDeg);
+            const double Dx=FMath::Max(FMath::Abs(L.X)-E.SizeM.X/2,0.0), Dy=FMath::Max(FMath::Abs(L.Y)-E.SizeM.Y/2,0.0);
+            if (Dx*Dx+Dy*Dy<1.5*1.5) return false;
+        }
+        for (int32 I=0;I+1<S.RouteM.Num();++I)
+        {
+            const FVector2D A=S.RouteM[I], B=S.RouteM[I+1], D=B-A;
+            const double T=FMath::Clamp(FVector2D::DotProduct(Q-A,D)/FMath::Max(D.SizeSquared(),1e-9),0.0,1.0);
+            if (FVector2D::Distance(Q,A+D*T)<2.0) return false;
+        }
+        return true;
+    };
+    FRandomStream R(static_cast<int32>(FMath::RoundToInt(W*1000+H)));
+    const int32 Count=FMath::Clamp(FMath::RoundToInt(W*H/40.0),10,150);
+    const TCHAR* Keys[]={TEXT("bush"),TEXT("flower"),TEXT("rock_small")};
+    const double Heights[][2]={{0.6,1.2},{0.3,0.5},{0.3,0.7}};
+    for (int32 I=0,Tries=0;I<Count && Tries<Count*20;++Tries)
+    {
+        const FVector2D Q(R.FRandRange(0.5,W-0.5),R.FRandRange(0.5,H-0.5));
+        const int32 K=R.RandRange(0,2); const double Yaw=R.FRandRange(0,360), Hgt=R.FRandRange(Heights[K][0],Heights[K][1]);
+        if (!Free(Q)) continue;
+        ++I;
+        UStaticMesh* Mesh=ASketchEntity::CatalogMesh(Keys[K]);
+        if (!Mesh) continue;  // not imported: no dressing, the world stays valid
+        const FBox B=Mesh->GetBoundingBox(); const double Sc=Hgt*100/FMath::Max(B.GetSize().Z,1.);
+        const FRotator Rot(0,Yaw,0);
+        auto* C=NewObject<UStaticMeshComponent>(this);
+        C->SetStaticMesh(Mesh); C->SetMobility(EComponentMobility::Movable); C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        C->SetupAttachment(GetRootComponent()); C->RegisterComponent();
+        const FVector Offset=Rot.RotateVector(FVector(-(B.Min.X+B.Max.X)/2,-(B.Min.Y+B.Max.Y)/2,-B.Min.Z)*Sc);
+        C->SetRelativeLocation(FVector(Q.X*100,Q.Y*100,0)+Offset); C->SetRelativeRotation(Rot); C->SetRelativeScale3D(FVector(Sc));
+        Dressing.Add(C);
+    }
 }
 
 bool ASketchWorldBuilder::UpdateGoal(const FVector& PawnLocationCm,double NowS)

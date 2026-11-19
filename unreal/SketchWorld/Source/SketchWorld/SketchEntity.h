@@ -5,6 +5,7 @@
 #include "SketchEntity.generated.h"
 
 class UStaticMeshComponent;
+class UStaticMesh;
 class UMaterialInterface;
 UCLASS()
 class SKETCHWORLD_API ASketchEntity : public AActor
@@ -21,6 +22,7 @@ public:
     int32 GetExtraCount() const { return Extra.Num(); }
     const TArray<TObjectPtr<UStaticMeshComponent>>& GetExtras() const { return Extra; }
     static bool PointInPolygon(const TArray<FVector2D>& Polygon, FVector2D Point);  // even-odd rule
+    static UStaticMesh* CatalogMesh(const TCHAR* Key);  // application-owned CC0 catalog; nullptr if not imported
 private:
     UPROPERTY() TObjectPtr<USceneComponent> SceneRoot;
     UPROPERTY() TObjectPtr<UStaticMeshComponent> Body;

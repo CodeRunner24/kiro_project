@@ -1,0 +1,221 @@
+{
+  "tower": {
+    "mesh": "/Game/SketchWorld/Kenney/tower-square-base/StaticMeshes/tower-square-base",
+    "uv_channels": 0,
+    "materials": [
+      {
+        "path": "/Game/SketchWorld/Kenney/tower-square-base/Materials/colormap.colormap",
+        "cls": "MaterialInstanceConstant",
+        "parent": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque_DS.MI_Default_Opaque_DS",
+        "textures": {
+          "BaseColorTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+          "MetallicRoughnessTexture": "/InterchangeAssets/gltf/Textures/T_White_Linear.T_White_Linear",
+          "NormalTexture": "/InterchangeAssets/gltf/Textures/T_Generic_N.T_Generic_N",
+          "OcclusionTexture": "/InterchangeAssets/gltf/Textures/T_White_Linear.T_White_Linear",
+          "SpecularTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+          "EmissiveTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+          "IridescenceTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+          "IridescenceThicknessTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+          "AnisotropyTexture": "/InterchangeAssets/gltf/Textures/T_Anisotropy_Direction_Linear.T_Anisotropy_Direction_Linear"
+        },
+        "vectors": {
+          "BaseColorFactor": "<Struct 'LinearColor' (0x0000017D188197A0) {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}>",
+          "MetallicRoughnessTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D188197A0) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "BaseColorTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D188197A0) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "NormalTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D188197A0) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "OcclusionTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D188197A0) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "SpecularTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D188197A0) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "EmissiveTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D188197A0) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "EmissiveFactor": "<Struct 'LinearColor' (0x0000017D18819920) {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}>",
+          "SpecularTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D18819920) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "OcclusionTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D18819920) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "NormalTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D18819920) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "EmissiveTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D18819920) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "MetallicRoughnessTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D18819920) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "BaseColorTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D18819920) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "IridescenceTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D18819920) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "IridescenceThicknessTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D18819920) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "IridescenceTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D18819920) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "IridescenceThicknessTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D18819920) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "AnisotropyTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D18819920) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "AnisotropyTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D18819920) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>"
+        }
+      }
+    ]
+  },
+  "tower_roof": {
+    "mesh": "/Game/SketchWorld/Kenney/tower-hexagon-roof/StaticMeshes/tower-hexagon-roof",
+    "uv_channels": 0,
+    "materials": [
+      {
+        "path": "/Game/SketchWorld/Kenney/tower-hexagon-roof/Materials/colormap.colormap",
+        "cls": "MaterialInstanceConstant",
+        "parent": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque_DS.MI_Default_Opaque_DS",
+        "textures": {
+          "BaseColorTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+          "MetallicRoughnessTexture": "/InterchangeAssets/gltf/Textures/T_White_Linear.T_White_Linear",
+          "NormalTexture": "/InterchangeAssets/gltf/Textures/T_Generic_N.T_Generic_N",
+          "OcclusionTexture": "/InterchangeAssets/gltf/Textures/T_White_Linear.T_White_Linear",
+          "SpecularTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+          "EmissiveTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+          "IridescenceTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+          "IridescenceThicknessTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+          "AnisotropyTexture": "/InterchangeAssets/gltf/Textures/T_Anisotropy_Direction_Linear.T_Anisotropy_Direction_Linear"
+        },
+        "vectors": {
+          "BaseColorFactor": "<Struct 'LinearColor' (0x0000017D18819B20) {r: 1.000000, g: 1.000000, b: 1.000000, a: 1.000000}>",
+          "MetallicRoughnessTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D18819B20) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "BaseColorTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D18819B20) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "NormalTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D18819B20) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "OcclusionTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D18819B20) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "SpecularTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D18819B20) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "EmissiveTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D18819B20) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "EmissiveFactor": "<Struct 'LinearColor' (0x0000017D18819BE0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}>",
+          "SpecularTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D18819BE0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "OcclusionTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D18819BE0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "NormalTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D18819BE0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "EmissiveTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D18819BE0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "MetallicRoughnessTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D18819BE0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "BaseColorTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D18819BE0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "IridescenceTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D18819BE0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "IridescenceThicknessTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D18819BE0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "IridescenceTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D18819BE0) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "IridescenceThicknessTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D18819BE0) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "AnisotropyTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D18819BE0) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "AnisotropyTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D18819BE0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>"
+        }
+      }
+    ]
+  },
+  "rock": {
+    "mesh": "/Game/SketchWorld/Kenney/rock_largeA/StaticMeshes/rock_largeA",
+    "uv_channels": 0,
+    "materials": [
+      {
+        "path": "/Game/SketchWorld/Kenney/rock_largeA/Materials/dirt.dirt",
+        "cls": "MaterialInstanceConstant",
+        "parent": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "textures": {
+          "BaseColorTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+          "MetallicRoughnessTexture": "/InterchangeAssets/gltf/Textures/T_White_Linear.T_White_Linear",
+          "NormalTexture": "/InterchangeAssets/gltf/Textures/T_Generic_N.T_Generic_N",
+          "OcclusionTexture": "/InterchangeAssets/gltf/Textures/T_White_Linear.T_White_Linear",
+          "SpecularTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+          "EmissiveTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+          "IridescenceTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+          "IridescenceThicknessTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+          "AnisotropyTexture": "/InterchangeAssets/gltf/Textures/T_Anisotropy_Direction_Linear.T_Anisotropy_Direction_Linear"
+        },
+        "vectors": {
+          "BaseColorFactor": "<Struct 'LinearColor' (0x0000017D18819D60) {r: 0.886275, g: 0.513726, b: 0.341176, a: 1.000000}>",
+          "MetallicRoughnessTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D18819D60) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "BaseColorTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D18819D60) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "NormalTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D18819D60) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "OcclusionTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D18819D60) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "SpecularTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D18819D60) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "EmissiveTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D18819D60) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "EmissiveFactor": "<Struct 'LinearColor' (0x0000017D18819DE0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}>",
+          "SpecularTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D18819DE0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "OcclusionTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D18819DE0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "NormalTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D18819DE0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "EmissiveTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D18819DE0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "MetallicRoughnessTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D18819DE0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "BaseColorTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D18819DE0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "IridescenceTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D18819DE0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "IridescenceThicknessTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D18819DE0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "IridescenceTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D18819DE0) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "IridescenceThicknessTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D18819DE0) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "AnisotropyTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D18819DE0) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "AnisotropyTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D18819DE0) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>"
+        }
+      },
+      {
+        "path": "/Game/SketchWorld/Kenney/rock_largeA/Materials/grass.grass",
+        "cls": "MaterialInstanceConstant",
+        "parent": "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque.MI_Default_Opaque",
+        "textures": {
+          "BaseColorTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+          "MetallicRoughnessTexture": "/InterchangeAssets/gltf/Textures/T_White_Linear.T_White_Linear",
+          "NormalTexture": "/InterchangeAssets/gltf/Textures/T_Generic_N.T_Generic_N",
+          "OcclusionTexture": "/InterchangeAssets/gltf/Textures/T_White_Linear.T_White_Linear",
+          "SpecularTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+          "EmissiveTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+          "IridescenceTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+          "IridescenceThicknessTexture": "/InterchangeAssets/gltf/Textures/T_White_srgb.T_White_srgb",
+          "AnisotropyTexture": "/InterchangeAssets/gltf/Textures/T_Anisotropy_Direction_Linear.T_Anisotropy_Direction_Linear"
+        },
+        "vectors": {
+          "BaseColorFactor": "<Struct 'LinearColor' (0x0000017D1881A1A0) {r: 0.172549, g: 0.847059, b: 0.721569, a: 1.000000}>",
+          "MetallicRoughnessTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D1881A1A0) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "BaseColorTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D1881A1A0) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "NormalTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D1881A1A0) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "OcclusionTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D1881A1A0) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "SpecularTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D1881A1A0) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "EmissiveTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D1881A1A0) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "EmissiveFactor": "<Struct 'LinearColor' (0x0000017D1881A220) {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}>",
+          "SpecularTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D1881A220) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "OcclusionTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D1881A220) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "NormalTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D1881A220) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "EmissiveTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D1881A220) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "MetallicRoughnessTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D1881A220) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "BaseColorTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D1881A220) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "IridescenceTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D1881A220) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "IridescenceThicknessTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D1881A220) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>",
+          "IridescenceTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D1881A220) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "IridescenceThicknessTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D1881A220) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "AnisotropyTexture_OffsetScale": "<Struct 'LinearColor' (0x0000017D1881A220) {r: 0.000000, g: 0.000000, b: 1.000000, a: 1.000000}>",
+          "AnisotropyTexture_TilingMethod": "<Struct 'LinearColor' (0x0000017D1881A220) {r: 0.000000, g: 0.000000, b: 0.000000, a: 0.000000}>"
+        }
+      }
+    ]
+  },
+  "M_Stone": {
+    "path": "/Game/SketchWorld/Materials/M_Stone.M_Stone",
+    "cls": "Material",
+    "base_color_node": "MaterialExpressionConstant3Vector",
+    "base_color": "<Struct 'LinearColor' (0x0000017D18545148) {r: 0.350000, g: 0.380000, b: 0.400000, a: 1.000000}>",
+    "num_expressions": 2
+  },
+  "M_Grass": {
+    "path": "/Game/SketchWorld/Materials/M_Grass.M_Grass",
+    "cls": "Material",
+    "base_color_node": "MaterialExpressionConstant3Vector",
+    "base_color": "<Struct 'LinearColor' (0x0000017D18545E68) {r: 0.160000, g: 0.380000, b: 0.120000, a: 1.000000}>",
+    "num_expressions": 2
+  },
+  "M_Water": {
+    "path": "/Game/SketchWorld/Materials/M_Water.M_Water",
+    "cls": "Material",
+    "base_color_node": "MaterialExpressionConstant3Vector",
+    "base_color": "<Struct 'LinearColor' (0x0000017D185455A8) {r: 0.025000, g: 0.280000, b: 0.520000, a: 1.000000}>",
+    "num_expressions": 2
+  },
+  "M_Wood": {
+    "path": "/Game/SketchWorld/Materials/M_Wood.M_Wood",
+    "cls": "Material",
+    "base_color_node": "MaterialExpressionConstant3Vector",
+    "base_color": "<Struct 'LinearColor' (0x0000017D18545BC8) {r: 0.400000, g: 0.230000, b: 0.080000, a: 1.000000}>",
+    "num_expressions": 2
+  },
+  "M_Roof": {
+    "path": "/Game/SketchWorld/Materials/M_Roof.M_Roof",
+    "cls": "Material",
+    "base_color_node": "MaterialExpressionConstant3Vector",
+    "base_color": "<Struct 'LinearColor' (0x0000017D185461E8) {r: 0.320000, g: 0.055000, b: 0.025000, a: 1.000000}>",
+    "num_expressions": 2
+  },
+  "/Game/SketchWorld/Kenney/tower-square-base/Textures/colormap": {
+    "size": [
+      512,
+      512
+    ],
+    "srgb": true
+  },
+  "/Game/SketchWorld/Kenney/tower-hexagon-roof/Textures/colormap": {
+    "size": [
+      512,
+      512
+    ],
+    "srgb": true
+  }
+}

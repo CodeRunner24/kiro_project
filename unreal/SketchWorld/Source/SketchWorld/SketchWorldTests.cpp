@@ -202,6 +202,18 @@ bool FSketchGameLayerTest::RunTest(const FString&)
     int32 Colliding=0;
     for (const auto& M:Builder->GetMarkers()) if (!IsValid(M) || M->GetCollisionEnabled()!=ECollisionEnabled::NoCollision) ++Colliding;
     TestEqual(TEXT("All markers NoCollision"),Colliding,0);
+    // World look (R-16): outer ground ring + scattered CC0 dressing, water body, house details; all visual only.
+    TestTrue(TEXT("Ring (4) + at least 10 dressing items"),Builder->GetDressing().Num()>=14);
+    for (const auto& M:Builder->GetDressing()) if (!IsValid(M) || M->GetCollisionEnabled()!=ECollisionEnabled::NoCollision) ++Colliding;
+    TestEqual(TEXT("All dressing NoCollision"),Colliding,0);
+    auto* River=Builder->FindEntity(TEXT("river_1")); auto* House=Builder->FindEntity(TEXT("house_1"));
+    if (!River || !House) { AddError(TEXT("Missing river/house")); return false; }
+    TestEqual(TEXT("Straight river has one water-body part"),River->GetExtraCount(),1);
+    TestEqual(TEXT("House has door, two windows, chimney"),House->GetExtraCount(),4);
+    for (const auto* Part:{River,House}) for (const auto& C:Part->GetExtras()) if (!IsValid(C) || C->GetCollisionEnabled()!=ECollisionEnabled::NoCollision) ++Colliding;
+    TestEqual(TEXT("Water body and house details NoCollision"),Colliding,0);
+    FHitResult Hit; const double Rx=S.Entities.FindByPredicate([](const auto& E){return E.Type==TEXT("river");})->CenterM.X*100;
+    TestFalse(TEXT("River gap still has no hidden floor"),W->LineTraceSingleByChannel(Hit,FVector(Rx,500,1000),FVector(Rx,500,-2000),ECC_Visibility));
     TestTrue(TEXT("Spawn at the first route point (cm, z 100)"),Builder->GetSpawnLocation().Equals(FVector(S.RouteM[0].X*100,S.RouteM[0].Y*100,100),0.01));
     const FVector2D G=S.RouteM.Last();
     TestFalse(TEXT("Far from the goal: not reached"),Builder->UpdateGoal(FVector(S.RouteM[0].X*100,S.RouteM[0].Y*100,100),10.0));

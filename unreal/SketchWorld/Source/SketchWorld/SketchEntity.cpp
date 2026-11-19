@@ -38,7 +38,9 @@ const TMap<FString,FString>& AssetCatalog()
         {TEXT("fence"),TEXT("/Game/SketchWorld/Kenney/fence_simple/StaticMeshes/fence_simple.fence_simple")},
         {TEXT("tower"),TEXT("/Game/SketchWorld/Kenney/tower-square-base/StaticMeshes/tower-square-base.tower-square-base")},
         {TEXT("tower_roof"),TEXT("/Game/SketchWorld/Kenney/tower-hexagon-roof/StaticMeshes/tower-hexagon-roof.tower-hexagon-roof")},
-        {TEXT("bush"),TEXT("/Game/SketchWorld/Kenney/plant_bush/StaticMeshes/plant_bush.plant_bush")}};
+        {TEXT("bush"),TEXT("/Game/SketchWorld/Kenney/plant_bush/StaticMeshes/plant_bush.plant_bush")},
+        {TEXT("flower"),TEXT("/Game/SketchWorld/Kenney/flower_redA/StaticMeshes/flower_redA.flower_redA")},
+        {TEXT("rock_small"),TEXT("/Game/SketchWorld/Kenney/rock_smallA/StaticMeshes/rock_smallA.rock_smallA")}};
     return C;
 }
 
@@ -68,10 +70,15 @@ bool ASketchEntity::PointInPolygon(const TArray<FVector2D>& P,FVector2D Q)
     return In;
 }
 
-UStaticMeshComponent* ASketchEntity::AddAsset(const TCHAR* Key,FVector Base,FVector Size,double Yaw,bool Collision)
+UStaticMesh* ASketchEntity::CatalogMesh(const TCHAR* Key)
 {
     const FString* Path=AssetCatalog().Find(Key);
-    UStaticMesh* Mesh=Path?LoadObject<UStaticMesh>(nullptr,**Path):nullptr;
+    return Path?LoadObject<UStaticMesh>(nullptr,**Path):nullptr;
+}
+
+UStaticMeshComponent* ASketchEntity::AddAsset(const TCHAR* Key,FVector Base,FVector Size,double Yaw,bool Collision)
+{
+    UStaticMesh* Mesh=CatalogMesh(Key);
     if (!Mesh) return nullptr;  // caller falls back to a primitive
     const FBox B=Mesh->GetBoundingBox(); const FVector Ext=B.GetSize();
     const FVector Scale(Size.X*100/FMath::Max(Ext.X,1.),Size.Y*100/FMath::Max(Ext.Y,1.),Size.Z*100/FMath::Max(Ext.Z,1.));
@@ -132,15 +139,21 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
     }
     else if (E.Type==TEXT("river"))
     {
+        // Water body below the surface (R-16): fills the gap from z -0.5 to -6 m so a fall reads as falling into water.
+        // NoCollision, so traces still find the gap and the RL fall rule (z < -0.5 m) is unchanged.
         if (E.PathM.Num()>=2)
             for (int32 I=0;I+1<E.PathM.Num();++I)
             {
                 const FVector2D A=E.PathM[I], B=E.PathM[I+1], D=B-A; const double L=D.Size();
-                AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector((A.X+B.X)/2,(A.Y+B.Y)/2,-0.4),FVector(L+E.WidthM*0.5,E.WidthM,0.2),
-                    FRotator(0,FMath::RadiansToDegrees(FMath::Atan2(D.Y,D.X)),0),false,Material);
+                const FRotator R(0,FMath::RadiansToDegrees(FMath::Atan2(D.Y,D.X)),0);
+                AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector((A.X+B.X)/2,(A.Y+B.Y)/2,-0.4),FVector(L+E.WidthM*0.5,E.WidthM,0.2),R,false,Material);
+                AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector((A.X+B.X)/2,(A.Y+B.Y)/2,-3.25),FVector(L+E.WidthM*0.5,E.WidthM,5.5),R,false,Material);
             }
         else
+        {
             Box(Body,FVector(E.CenterM.X,E.CenterM.Y,-0.4),FVector(E.SizeM.X,E.SizeM.Y,0.2),false,Material);
+            AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector(E.CenterM.X,E.CenterM.Y,-3.25),FVector(E.SizeM.X,E.SizeM.Y,5.5),FRotator::ZeroRotator,false,Material);
+        }
     }
     else if (E.Type==TEXT("house"))
     {
@@ -148,6 +161,15 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
         SetActorLocation(FVector(E.CenterM.X,E.CenterM.Y,0)*100.0); SetActorRotation(FRotator(0,E.YawDeg,0));
         Box(Body,FVector(0,0,E.CenterM.Z+E.SizeM.Z/2),E.SizeM,true,Material);
         Box(Roof,FVector(0,0,E.CenterM.Z+E.SizeM.Z+0.25),FVector(E.SizeM.X+0.8,E.SizeM.Y+0.8,0.5),true,RoofMaterial);
+        // Visual details only (R-16), NoCollision: a door and two windows on the +Y face, a chimney on the roof.
+        // Body and Roof stay unchanged, so roof overrides (R-04) and walking collision are as before.
+        auto* Stone=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/SketchWorld/Materials/M_Stone.M_Stone"));
+        const double Face=E.SizeM.Y/2+0.05, Z0=E.CenterM.Z, DoorH=FMath::Min(2.1,E.SizeM.Z*0.7);
+        AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector(0,Face,Z0+DoorH/2),FVector(FMath::Min(1.1,E.SizeM.X*0.3),0.1,DoorH),FRotator::ZeroRotator,false,TrunkMaterial?TrunkMaterial:Material);
+        const double WinZ=Z0+FMath::Min(E.SizeM.Z*0.6,DoorH*0.8), WinS=FMath::Min(1.0,E.SizeM.Z*0.3);
+        for (const double Side:{-1.0,1.0})
+            AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector(Side*E.SizeM.X*0.3,Face,WinZ),FVector(FMath::Min(WinS,E.SizeM.X*0.2),0.1,WinS),FRotator::ZeroRotator,false,Stone?Stone:Material);
+        AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector(E.SizeM.X*0.25,-E.SizeM.Y*0.2,Z0+E.SizeM.Z+0.5+0.6),FVector(0.7,0.7,1.2),FRotator::ZeroRotator,false,Material);
     }
     else if (E.Type==TEXT("bridge"))
     {
@@ -199,7 +221,9 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
         if (auto* Model=AddAsset(IsTower?TEXT("tower"):TEXT("rock"),FVector::ZeroVector,FVector(E.SizeM.X,E.SizeM.Y,BaseH),0,false))
         {
             Body->SetVisibility(false);
-            if (IsTower) for (int32 M=0;M<Model->GetNumMaterials();++M) Model->SetMaterial(M,Material);  // catalog stone, not the kit's white colormap
+            // A stone tower keeps the Castle Kit colormap (its BaseColorTexture is bound by Scripts/setup_visuals.py);
+            // other catalog materials replace it.
+            if (IsTower && E.Material!=TEXT("stone")) for (int32 M=0;M<Model->GetNumMaterials();++M) Model->SetMaterial(M,Material);
             if (IsTower) AddAsset(TEXT("tower_roof"),FVector(0,0,BaseH),FVector(E.SizeM.X*1.1,E.SizeM.Y*1.1,E.SizeM.Z*0.35),0,false);
         }
     }

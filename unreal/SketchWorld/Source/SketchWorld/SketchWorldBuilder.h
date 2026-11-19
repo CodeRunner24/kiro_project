@@ -38,8 +38,12 @@ private:
     TArray<FVector2D> RouteM;
     double GoalStartS=-1, GoalReachTimeS=-1;
     bool bGoalReached=false;
+    UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Dressing;  // outer ground ring + CC0 scatter (R-16), all NoCollision
     UStaticMeshComponent* AddMarker(const TCHAR* Mesh, FVector CenterM, FVector ScaleM, UMaterialInterface* Material);
     void BuildGameLayer(const FSketchSceneDefinition& Scene);
+    void BuildSurroundings(const FSketchSceneDefinition& Scene);
+public:
+    const TArray<TObjectPtr<UStaticMeshComponent>>& GetDressing() const { return Dressing; }
     int32 SceneRevision=0;
     FString LastDocument;
     FVector SpawnLocation = FVector(1000,3750,100);
