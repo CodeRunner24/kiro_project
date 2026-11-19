@@ -8,8 +8,8 @@ struct FSketchEntityDefinition
     FVector CenterM = FVector::ZeroVector;
     FVector SizeM = FVector::OneVector;
     double YawDeg = 0;            // house, bridge: rotation about Z (degrees, X toward Y)
-    TArray<FVector2D> PathM;      // road: ordered centerline in meters
-    double WidthM = 0;            // road width in meters
+    TArray<FVector2D> PathM;      // road/fence: ordered centerline in meters; river (schema 3): centerline with increasing y
+    double WidthM = 0;            // road width / curved river width in meters
     TArray<FVector2D> TreePointsM;// forest: drawn tree positions (optional)
     FString Signature() const;    // geometry/material identity for revision diffs
 };

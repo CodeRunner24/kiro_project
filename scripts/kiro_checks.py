@@ -47,12 +47,31 @@ def _vec(obj, key, n):
     return [float(x) for x in v]
 
 
+def _num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
+def _river_path_ok(s, e, w, z):
+    """Schema 3 curved river (R-12): same rule as the river path_m block in SceneDefinition.cpp."""
+    path, wd = e.get("path_m"), e.get("width_m")
+    if s.get("schema_version") != 3 or not isinstance(path, list) or not 2 <= len(path) <= 200 or not _num(wd) or not 0.5 <= wd <= 200:
+        return False
+    prev = None
+    for p in path:
+        if not (isinstance(p, list) and len(p) == 2 and _num(p[0]) and _num(p[1]) and 0 <= p[0] <= w[0] and 0 <= p[1] <= w[1]
+                and p[0] - wd / 2 > 0 and p[0] + wd / 2 < w[0] and (prev is None or p[1] > prev)):
+            return False
+        prev = p[1]
+    xs = [p[0] for p in path]
+    return path[0][1] <= EPS and path[-1][1] >= w[1] - EPS and z[0] >= (max(xs) - min(xs)) + wd - 0.01
+
+
 def validate_scene(s):
     """Return None when valid, otherwise the first error (same order as C++)."""
     if not isinstance(s, dict):
         return "Invalid JSON object"
-    if s.get("schema_version") not in (1, 2) or s.get("units") != "meters" or not _int_in(s.get("scene_revision"), 1, 1_000_000) or not _int_in(s.get("base_revision"), 0, 1_000_000):
-        return "Require schema_version 1 or 2, units=meters, bounded integer revision/base_revision"
+    if s.get("schema_version") not in (1, 2, 3) or s.get("units") != "meters" or not _int_in(s.get("scene_revision"), 1, 1_000_000) or not _int_in(s.get("base_revision"), 0, 1_000_000):
+        return "Require schema_version 1, 2 or 3, units=meters, bounded integer revision/base_revision"
     w = _vec(s, "world_size_m", 2)
     if not w or not (10 <= w[0] <= 1000 and 10 <= w[1] <= 1000):
         return "MVP world_size_m must be 10..1000 meters per axis"
@@ -90,6 +109,10 @@ def validate_scene(s):
                     isinstance(p, list) and len(p) == 2 and all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in p)
                     and 0 <= p[0] <= w[0] and 0 <= p[1] <= w[1] for p in tp):
                 return f"tree_points_m only on forest: up to 200 [x, y] points inside the world ({eid})"
+        if "path_m" in e and e["type"] not in ("road", "fence", "river"):
+            return f"path_m only on road, fence or river ({eid})"
+        if e["type"] == "river" and "path_m" in e and not _river_path_ok(s, e, w, z):
+            return f"River path_m requires schema_version 3: 2..200 points from y=0 to y=world height with increasing y, width_m 0.5..200, land on both banks ({eid})"
         if "asset_path" in e or "material_path" in e:
             return f"Asset paths are forbidden; use catalog material_type keys ({eid})"
         ids.add(eid)
@@ -111,6 +134,11 @@ def self_test(sample):
         fn(s)
         return s
     river = lambda s: next(e for e in s["entities"] if e["type"] == "river")
+
+    def river_path(s, fractions):
+        """Straight centerline through the river bbox at the given fractions of the world height (valid in schema 3)."""
+        r = river(s)
+        r.update(path_m=[[r["center_m"][0], f * s["world_size_m"][1]] for f in fractions], width_m=r["size_m"][0])
     cases = {
         "duplicate id": lambda s: s["entities"].append(copy.deepcopy(s["entities"][-1])),
         "unknown material": lambda s: s["entities"][-1].update(material_type="lava"),
@@ -124,6 +152,11 @@ def self_test(sample):
         "road without path": lambda s: s["entities"].append(dict(id="road_x", type="road", center_m=[5, 5, 0], size_m=[2, 2, 0.1], material_type="mud", width_m=2)),
         "road outside world": lambda s: s["entities"].append(dict(id="road_y", type="road", center_m=[5, 5, 0], size_m=[2, 2, 0.1], material_type="mud", width_m=2, path_m=[[1, 1], [-3, 1]])),
         "river touches edge": lambda s: river(s).update(center_m=[river(s)["size_m"][0] / 2, river(s)["center_m"][1], 0]),
+        "river path in schema 2": lambda s: (s.update(schema_version=2), river_path(s, [0, 0.5, 1])),
+        "river path not increasing": lambda s: (s.update(schema_version=3), river_path(s, [0, 0.5, 0.5, 1])),
+        "river path touches edge": lambda s: (s.update(schema_version=3), river_path(s, [0, 0.5, 1]),
+                                              river(s)["path_m"][1].__setitem__(0, river(s)["width_m"] / 2)),
+        "path_m on house": lambda s: next(e for e in s["entities"] if e["type"] == "house").update(path_m=[[1, 1], [2, 2]]),
     }
     return [name for name, fn in cases.items() if validate_scene(mutated(fn)) is None]
 

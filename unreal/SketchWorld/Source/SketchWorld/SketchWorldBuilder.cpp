@@ -115,8 +115,7 @@ FSketchApplyResult ASketchWorldBuilder::ApplyJson(const FString& Json)
     TMap<FString,ASketchEntity*> NewActors;
     for (const auto& E:S.Entities)
     {
-        const FString Sig=E.Signature()+
-            (E.Type==TEXT("terrain")?River->CenterM.ToString()+River->SizeM.ToString():TEXT(""));
+        const FString Sig=E.Signature()+(E.Type==TEXT("terrain")?River->Signature():TEXT(""));  // banks follow the river
         Signatures.Add(E.Id,Sig);
         if (!IsValid(FindEntity(E.Id)))
         {
@@ -142,7 +141,9 @@ FSketchApplyResult ASketchWorldBuilder::ApplyJson(const FString& Json)
     for (auto It=Entities.CreateIterator();It;++It)
         if (!Wanted.Contains(It.Key())) { if (IsValid(It.Value())) It.Value()->Destroy(); It.RemoveCurrent(); ++R.Removed; }
     const double X=S.WorldSizeM.X*100,Y=S.WorldSizeM.Y*100;
-    SpawnLocation=FVector((River->CenterM.X-River->SizeM.X/2)*50.0,Y/2,100);
+    double LeftBank=River->CenterM.X-River->SizeM.X/2;
+    if (River->PathM.Num()>=2) { LeftBank=TNumericLimits<double>::Max(); for (const auto& P:River->PathM) LeftBank=FMath::Min(LeftBank,P.X-River->WidthM/2); }
+    SpawnLocation=FVector(LeftBank*50.0,Y/2,100);
     ConfigureCamera(S.WorldSizeM);
     const FVector Centers[]={FVector(-50,Y/2,250),FVector(X+50,Y/2,250),FVector(X/2,-50,250),FVector(X/2,Y+50,250)};
     for (int32 I=0;I<4;++I)

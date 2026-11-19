@@ -123,4 +123,31 @@ bool FSketchDrawingTest::RunTest(const FString&)
     TestTrue(TEXT("50x30 pixel mapping"),FSketchSceneParser::ImageToWorldM(FVector2D(500,300),FVector2D(1000,600),FVector2D(50,30)).Equals(FVector(25,15,0)));
     return true;
 }
+
+// R-12: schema 3 curved river. Collision must follow the centerline, not the bounding box.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSketchCurvedRiverTest,"SketchWorld.MVP.CurvedRiver",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FSketchCurvedRiverTest::RunTest(const FString&)
+{
+    UWorld* W=FAutomationEditorCommonUtils::CreateNewMap();
+    auto* Builder=W->SpawnActor<ASketchWorldBuilder>();
+    auto A=Builder->LoadScene(TEXT("curved_river.json"));
+    TestTrue(TEXT("Curved river scene loaded"),A.bSuccess); if (!A.bSuccess) { AddError(A.Error); return false; }
+    TestEqual(TEXT("Five entities created"),A.Created,5);
+    auto* Terrain=Builder->FindEntity(TEXT("terrain_1"));
+    if (!Terrain) { AddError(TEXT("Missing terrain")); return false; }
+    TestEqual(TEXT("40 m world -> 160 slices x 2 bank boxes"),Terrain->GetExtraCount(),320);
+    auto Down=[W](double X,double Y){ FHitResult H; return W->LineTraceSingleByChannel(H,FVector(X*100,Y*100,1000),FVector(X*100,Y*100,-2000),ECC_Visibility); };
+    // Bbox is x 22..39 for all y. At y=12 the channel is x 22..28 (center 25).
+    TestFalse(TEXT("Channel center at y=12 (x=25) is a gap"),Down(25,12));
+    TestTrue(TEXT("Bbox center line at y=12 (x=30.5) is land"),Down(30.5,12));
+    TestTrue(TEXT("East bank inside bbox at y=12 (x=36) is land"),Down(36,12));
+    TestFalse(TEXT("Channel at y=34 (x=35.25) is a gap"),Down(35.25,34));
+    TestTrue(TEXT("West bank at y=34 (x=31) is land"),Down(31,34));
+    TestTrue(TEXT("Bridge deck center has collision"),Down(36,29));
+    auto Repeat=Builder->LoadScene(TEXT("curved_river.json"));
+    TestTrue(TEXT("Repeat accepted"),Repeat.bSuccess);
+    TestEqual(TEXT("Repeat is a no-op"),Repeat.Unchanged,5);
+    TestEqual(TEXT("No new actor"),Repeat.Created,0);
+    return true;
+}
 #endif

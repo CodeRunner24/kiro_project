@@ -41,11 +41,11 @@ bool FSketchSceneParser::Parse(const FString& Json, FSketchSceneDefinition& Out,
     { Error=TEXT("Invalid JSON object"); return false; }
     double Version, Revision, Base;
     FString Units;
-    if (!Root->TryGetNumberField(TEXT("schema_version"), Version) || (Version!=1 && Version!=2) ||
+    if (!Root->TryGetNumberField(TEXT("schema_version"), Version) || (Version!=1 && Version!=2 && Version!=3) ||
         !Root->TryGetStringField(TEXT("units"), Units) || Units!=TEXT("meters") ||
         !Root->TryGetNumberField(TEXT("scene_revision"), Revision) || !FMath::IsFinite(Revision) || Revision<1 || Revision>1000000 || Revision!=FMath::FloorToDouble(Revision) ||
         !Root->TryGetNumberField(TEXT("base_revision"), Base) || !FMath::IsFinite(Base) || Base<0 || Base>1000000 || Base!=FMath::FloorToDouble(Base))
-    { Error=TEXT("Require schema_version 1 or 2, units=meters, bounded integer revision/base_revision"); return false; }
+    { Error=TEXT("Require schema_version 1, 2 or 3, units=meters, bounded integer revision/base_revision"); return false; }
     S.Revision=static_cast<int32>(Revision); S.BaseRevision=static_cast<int32>(Base);
     FVector World;
     if (!ReadVector(Root,TEXT("world_size_m"),2,World) || World.X<10 || World.Y<10 || World.X>1000 || World.Y>1000)
@@ -115,6 +115,31 @@ bool FSketchSceneParser::Parse(const FString& Json, FSketchSceneDefinition& Out,
                 { Error=TEXT("Road path_m points must be finite meters inside the world"); return false; }
                 E.PathM.Add(FVector2D(X,Y));
             }
+        }
+        if (Obj->HasField(TEXT("path_m")) && !(E.Type==TEXT("road") || E.Type==TEXT("fence") || E.Type==TEXT("river")))
+        { Error=TEXT("path_m only on road, fence or river"); return false; }
+        if (E.Type==TEXT("river") && Obj->HasField(TEXT("path_m")))
+        {
+            // Schema 3 curved river (R-12): centerline from y=0 to y=H with increasing y, one width, land on both banks.
+            const TCHAR* Msg=TEXT("River path_m requires schema_version 3: 2..200 points from y=0 to y=world height with increasing y, width_m 0.5..200, land on both banks");
+            const TArray<TSharedPtr<FJsonValue>>* Path=nullptr; double Wd=0;
+            if (Version!=3 || !Obj->TryGetArrayField(TEXT("path_m"),Path) || Path->Num()<2 || Path->Num()>200 ||
+                !Obj->TryGetNumberField(TEXT("width_m"),Wd) || !FMath::IsFinite(Wd) || Wd<0.5 || Wd>200)
+            { Error=Msg; return false; }
+            double MinX=TNumericLimits<double>::Max(), MaxX=-TNumericLimits<double>::Max();
+            TArray<FVector2D> Pts;
+            for (const auto& PV:*Path)
+            {
+                const TArray<TSharedPtr<FJsonValue>>* Pt=nullptr; double X,Y;
+                if (!PV->TryGetArray(Pt) || Pt->Num()!=2 || !(*Pt)[0]->TryGetNumber(X) || !(*Pt)[1]->TryGetNumber(Y) ||
+                    !FMath::IsFinite(X) || !FMath::IsFinite(Y) || X<0 || Y<0 || X>World.X || Y>World.Y ||
+                    X-Wd/2<=0 || X+Wd/2>=World.X || (Pts.Num()>0 && Y<=Pts.Last().Y))
+                { Error=Msg; return false; }
+                MinX=FMath::Min(MinX,X); MaxX=FMath::Max(MaxX,X); Pts.Add(FVector2D(X,Y));
+            }
+            if (Pts[0].Y>0.001 || Pts.Last().Y<World.Y-0.001 || E.SizeM.X<(MaxX-MinX)+Wd-0.01)
+            { Error=Msg; return false; }
+            E.PathM=MoveTemp(Pts); E.WidthM=Wd;
         }
         // The model cannot introduce filesystem paths or engine object references.
         if (Obj->HasField(TEXT("asset_path")) || Obj->HasField(TEXT("material_path")))
