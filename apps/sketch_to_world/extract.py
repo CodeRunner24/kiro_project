@@ -166,6 +166,48 @@ def river_local_span_m(river, y_m):
     return cx - hw, cx + hw
 
 
+ELLIPSE_IOU_TOL = 0.9   # a region this close to its bbox ellipse is built as that ellipse/disc already (no outline, schema 2)
+
+
+def outline_from_mask(mask, sx, sy, max_points=64):
+    """Largest external contour -> closed polygon in meters (<= max_points, eps from 0.5 m upward), clamped to the world."""
+    cnts, _ = cv2.findContours((mask > 0).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    if not cnts:
+        return None
+    cnt = max(cnts, key=cv2.contourArea)
+    eps_m, scale = 0.5, (sx + sy) / 2
+    while True:
+        poly = cv2.approxPolyDP(cnt, eps_m / scale, True).reshape(-1, 2)
+        if len(poly) <= max_points:
+            break
+        eps_m *= 1.25
+    if len(poly) < 3:
+        return None
+    W, H = mask.shape[1] * sx, mask.shape[0] * sy
+    return [[round(min(max(float(x) * sx, 0.0), W), 3), round(min(max(float(y) * sy, 0.0), H), 3)] for x, y in poly]
+
+
+def ellipse_iou(mask):
+    """IoU of the mask with the ellipse inscribed in its bbox (the shape Unreal builds without outline_m)."""
+    x0, y0, x1, y1 = bbox(mask)
+    ell = np.zeros(mask.shape, np.uint8)
+    cv2.ellipse(ell, (((x0 + x1) / 2, (y0 + y1) / 2), (x1 - x0, y1 - y0), 0), 255, -1)
+    a, b = mask > 0, ell > 0
+    return float((a & b).sum()) / max(int((a | b).sum()), 1)
+
+
+def region_outline(mask, sx, sy):
+    """outline_m for a forest/lake mask, or None when the bbox ellipse already fits (IoU >= 0.9) or the mask is
+    fragmented (largest contour < 90% of the mask area; the bbox stays the honest footprint). R-13."""
+    m = (mask > 0).astype(np.uint8)
+    if ellipse_iou(m) >= ELLIPSE_IOU_TOL:
+        return None
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m, 8)
+    if n < 2 or st[1:, cv2.CC_STAT_AREA].max() < 0.9 * m.sum():
+        return None
+    return outline_from_mask(m, sx, sy)
+
+
 def scene_schema(ents):
     """Lowest schema that holds the entities: 3 only when a v3 field (river path_m, outline_m) is used."""
     return 3 if any(e.get("outline_m") or (e["type"] == "river" and e.get("path_m")) for e in ents) else 2
@@ -248,11 +290,16 @@ def extract(rectified_bgr, world_size_m):
         x0, y0, x1, y1 = bbox(c)
         crowns = components(cv2.inRange(hsv, np.array((45, 95, 120)), np.array((65, 255, 245))), 300)
         inside = [k for k in crowns if (lambda b: x0 <= b[0] and b[2] <= x1 and y0 <= b[1] and b[3] <= y1)(bbox(k))]
-        ents.append(dict(id=f"forest_{i}", type="forest", center_m=m((x0 + x1) / 2, (y0 + y1) / 2) + [0.0],
-                         size_m=[round((x1 - x0) * sx, 3), round((y1 - y0) * sy, 3), 6.0], material_type="grass",
-                         drawing_color="green", description="",
-                         provenance=dict(geometry="cv: bbox of green region; trees placed by seeded density in Unreal")))
-        report["objects"][f"forest_{i}"] = dict(bbox_px=[x0, y0, x1, y1], area_px=int(c.sum() // 255), drawn_tree_crowns=len(inside))
+        fe = dict(id=f"forest_{i}", type="forest", center_m=m((x0 + x1) / 2, (y0 + y1) / 2) + [0.0],
+                  size_m=[round((x1 - x0) * sx, 3), round((y1 - y0) * sy, 3), 6.0], material_type="grass",
+                  drawing_color="green", description="",
+                  provenance=dict(geometry="cv: bbox of green region; trees placed by seeded density in Unreal"))
+        outline = region_outline(c, sx, sy)
+        if outline:
+            fe["outline_m"] = outline; fe["provenance"]["outline"] = "cv: contour polygon"
+        ents.append(fe)
+        report["objects"][f"forest_{i}"] = dict(bbox_px=[x0, y0, x1, y1], area_px=int(c.sum() // 255), drawn_tree_crowns=len(inside),
+                                                ellipse_iou=round(ellipse_iou(c), 3), outline_points=len(outline or []))
 
     # Road: largest brown stroke outside houses/forests -> skeleton centerline + mean width.
     brown = band(hsv, "brown")
@@ -366,15 +413,22 @@ def entities_from_masks(masks, world_size_m, shape):
                  description="", provenance=dict(geometry=src + "; union of forest + tree masks"))
         if pts:
             e["tree_points_m"] = pts; e["provenance"]["trees"] = f"{len(pts)} drawn trees placed at their mask centers"
+        outline = region_outline(allm, sx, sy)
+        if outline:
+            e["outline_m"] = outline; e["provenance"]["outline"] = src + "; contour polygon of the union mask"
         ents.append(e)
     simple = dict(rock=("stone", 1.6), lake=("water", 0.2), tower=("stone", 7.0), hill=("grass", None))
     for typ, (mat, height) in simple.items():
         for i, mk in enumerate(sorted(masks.get(typ, []), key=lambda q: bbox(q)[0]), 1):
             x0, y0, x1, y1 = bbox(mk); sxm, sym = round((x1 - x0) * sx, 3), round((y1 - y0) * sy, 3)
             hgt = height if height is not None else round(min(3.0, 0.3 * min(sxm, sym)), 2)
-            ents.append(dict(id=f"{typ}_{i}", type=typ, center_m=m((x0 + x1) / 2, (y0 + y1) / 2) + [0.0], size_m=[sxm, sym, hgt],
-                             material_type=mat, drawing_color="", description="",
-                             provenance=dict(geometry=src + "; mask bbox", **({"height": "app default"} if typ != "hill" else {"height": "0.3 x footprint (app rule)"}))))
+            se = dict(id=f"{typ}_{i}", type=typ, center_m=m((x0 + x1) / 2, (y0 + y1) / 2) + [0.0], size_m=[sxm, sym, hgt],
+                      material_type=mat, drawing_color="", description="",
+                      provenance=dict(geometry=src + "; mask bbox", **({"height": "app default"} if typ != "hill" else {"height": "0.3 x footprint (app rule)"})))
+            outline = region_outline(mk, sx, sy) if typ == "lake" else None
+            if outline:
+                se["outline_m"] = outline; se["provenance"]["outline"] = src + "; contour polygon"
+            ents.append(se)
     fid = 0
     for mk in masks.get("fence", [])[:4]:
         # Dashed lines: join dashes into runs; per run, order the dash centres along the line and simplify to a polyline

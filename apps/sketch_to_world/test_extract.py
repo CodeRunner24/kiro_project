@@ -15,13 +15,23 @@ PAPER, BLUE, GREEN, YELLOW, TAN, BROWN, RED = (235, 244, 250), (240, 150, 40), (
 S_CURVE = [(380, 0), (380, 200), (500, 330), (500, 500), (620, 630), (620, 749)]
 
 
-def painted(bridge_angle=0.0, branched_road=False, river=True, river_half=60, river_curve=False):
+def l_forest(img, color):
+    """Concave L-shaped green blob: two overlapping ellipses (R-13 outline test)."""
+    cv2.ellipse(img, (200, 150), (150, 50), 0, 0, 360, color, -1)
+    cv2.ellipse(img, (100, 300), (50, 180), 0, 0, 360, color, -1)
+    return img
+
+
+def painted(bridge_angle=0.0, branched_road=False, river=True, river_half=60, river_curve=False, forest_l=False):
     img = np.full((750, 1000, 3), PAPER, np.uint8)
     if river and river_curve:
         cv2.polylines(img, [np.array(S_CURVE)], False, BLUE, 120)   # 120 px = 6 m perpendicular width
     elif river:
         cv2.rectangle(img, (500 - river_half, 0), (500 + river_half, 749), BLUE, -1)  # default 120 px wide, center 500
-    cv2.ellipse(img, (160, 180), (110, 90), 0, 0, 360, GREEN, -1)
+    if forest_l:
+        l_forest(img, GREEN)
+    else:
+        cv2.ellipse(img, (160, 180), (110, 90), 0, 0, 360, GREEN, -1)
     cv2.rectangle(img, (800, 100), (900, 200), YELLOW, -1)
     box = cv2.boxPoints(((500, 420), (240, 50), bridge_angle)).astype(np.int32)
     cv2.fillPoly(img, [box], TAN)
@@ -99,6 +109,34 @@ class ExtractTests(unittest.TestCase):
         dists = [seg_dist((x * sx, y * sy), r["path_m"]) for x, y in true]
         self.assertLess(float(np.mean(dists)), 0.5)
         self.assertIn("polyline_max_error_m", rep["objects"]["river_1"])
+
+    def test_concave_forest_outline(self):  # R-13
+        s, _ = scene(painted(forest_l=True))
+        f = next(x for x in s["entities"] if x["type"] == "forest")
+        self.assertIn("outline_m", f)
+        self.assertLessEqual(len(f["outline_m"]), 64)
+        self.assertEqual(s["schema_version"], 3)
+        self.assertIsNone(validate_scene(s))
+        truth = l_forest(np.zeros((750, 1000), np.uint8), 255) > 0
+        got = np.zeros((750, 1000), np.uint8)
+        cv2.fillPoly(got, [np.round(np.array([[x / 0.05, y / 0.04] for x, y in f["outline_m"]])).astype(np.int32)], 255)
+        got = got > 0
+        self.assertGreaterEqual((truth & got).sum() / (truth | got).sum(), 0.85)
+
+    def test_ellipse_forest_has_no_outline(self):  # the bbox ellipse already fits: stays schema 2
+        s, _ = scene(painted())
+        self.assertNotIn("outline_m", next(x for x in s["entities"] if x["type"] == "forest"))
+
+    def test_hybrid_lake_outline(self):  # R-13, hybrid masks
+        from extract import entities_from_masks
+        river = np.zeros((750, 1000), np.uint8); river[:, 480:520] = 255
+        lake = np.zeros((750, 1000), np.uint8); cv2.rectangle(lake, (650, 100), (900, 400), 255, -1); cv2.rectangle(lake, (650, 100), (780, 300), 0, -1)
+        ents = entities_from_masks(dict(river=[river], lake=[lake]), (100, 75), (750, 1000))
+        (lk,) = [e for e in ents if e["type"] == "lake"]
+        self.assertIn("outline_m", lk)
+        got = np.zeros((750, 1000), np.uint8)
+        cv2.fillPoly(got, [np.round(np.array([[x / 0.1, y / 0.1] for x, y in lk["outline_m"]])).astype(np.int32)], 255)
+        self.assertGreaterEqual(((lake > 0) & (got > 0)).sum() / ((lake > 0) | (got > 0)).sum(), 0.85)
 
     def test_provenance_marks_cv_geometry(self):
         s, _ = scene(painted())
