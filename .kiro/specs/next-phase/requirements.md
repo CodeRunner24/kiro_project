@@ -1,0 +1,62 @@
+# Requirements: Next phase (after the overnight workflow)
+
+Covers R-20 … R-25. Starts after the `sketch-world-overnight` workflow (R-12 … R-19) has finished. Context and the assessment these come from: `notes.md` in this folder (kept as written).
+
+## Introduction
+
+The overnight run builds curved rivers, outlines, identity matching, the game layer and world look, the live editor link, playtest report v2 and the one-screen Studio. This spec records what remains for a winning submission.
+
+**Order set by the user:** improve the product first (R-20, R-23, R-24, R-25 and whatever the overnight run left open). The real hand-drawing evaluation (R-21) and the demo video (R-22) are done last, in the final days before the deadline (5 Dec 2026 01:00 Turkey time).
+
+## Requirement 20 — Bridges come out too short (R-20)
+
+**User story:** As a user, when I draw a bridge across a river, I want the Unreal bridge to reach both banks, so the tester does not fall off a bridge I drew correctly.
+
+**Observation (user, 19 Nov 2026):** generated bridges are generally too short. The cause is not yet known. Candidates to check: the SAM/CV mask loses the bridge ends where they overlap the river or bank colour; the min-area box shortens a tilted deck; river slicing in Unreal cuts into the deck ends; the 2D precheck and the engine disagree on where land starts; the drawn bridge is in fact short.
+
+#### Acceptance criteria
+1. Before any fix, bridge length error SHALL be measured against known truth on every code-drawn fixture with a bridge (extracted length vs drawn length, west/east overhang over land). The extraction step, the scene JSON and the Unreal build SHALL be compared separately, so the step that shortens the bridge is identified. Results SHALL state run count and inputs.
+2. WHEN a drawn bridge visually spans the river but an extracted end stops short of a bank (or within a small margin of it) THEN the system SHALL flag it with `needs_confirmation` and reason `bridge_end_short_of_bank`, and SHALL offer the user "extend to reach both banks" with the proposed length. It SHALL NOT lengthen the bridge silently: a short bridge may be the user's intent (the revision test scenes depend on one).
+3. WHEN the user accepts THEN the change SHALL be stored as a user choice with provenance, preserved across later drawing revisions like other user overrides.
+4. The Unreal bridge SHALL rest on land at both ends when its length reaches the banks: a deck trace at each end SHALL hit terrain, verified by an automation test.
+5. After the fix, the same measurement as criterion 1 SHALL be repeated and both results reported side by side, plus a real playtest on each affected scene.
+6. The Level Doctor agent and `world-tools.md` SHALL use the same rule: propose a length from `min_length_to_reach_both_banks_m` plus a stated margin, and show the preview before applying.
+
+## Requirement 21 — Real hand drawings and phone photos (R-21, final days)
+
+**User story:** As a judge, I want to see the system work on a real drawing on paper, because that is the product's promise.
+
+#### Acceptance criteria
+1. The user SHALL provide 2–3 real hand drawings with a legend and the size note, photographed with a phone. Nothing synthetic SHALL be presented as one of these.
+2. Each SHALL be measured with the same pipeline and metrics as the synthetic sets, with truth taken from the user's own annotation or measured on the paper, kept separate from model output.
+3. Failures found SHALL be fixed or listed as known limits; the synthetic results SHALL stay reported separately.
+
+## Requirement 22 — Demo video (R-22, final days)
+
+**User story:** As a judge, I want a clear video under 3 minutes that shows the full loop working.
+
+#### Acceptance criteria
+1. The video SHALL follow `docs/DEMO_SCRIPT.md` (updated to the final product), be under 3 minutes, in English, uploaded publicly to YouTube, with no copyrighted music.
+2. Every shot SHALL be a real recording; every number on screen SHALL trace to a run ID in the repo.
+3. The key moment SHALL be shown: widen the river on paper → the tester falls in → Kiro lengthens the bridge through MCP → the same tester crosses.
+
+## Requirement 23 — "Functional application" for the submission (R-23)
+
+**User story:** As a judge without a 16 GB GPU and Unreal 5.8, I want a way to see or try the application.
+
+#### Acceptance criteria
+1. A decision SHALL be recorded among: repo + video only; a packaged Windows build; a Studio demo mode that replays recorded real runs (clearly labelled as recorded). The reasoning SHALL be written down.
+2. Whatever is chosen SHALL be tested on a clean path (fresh clone, documented steps) before submission.
+
+## Requirement 24 — The "why RL" answer in the product and write-up (R-24)
+
+**User story:** As a judge, I want to understand what the learned tester adds over NavMesh or a script.
+
+#### Acceptance criteria
+1. The README and write-up SHALL state, with the measured numbers: the tester acts through physics and sensors like a player; it runs on any drawn world without per-level code; it learned a new mechanic (jump) from demonstrations; and that it matches but does not beat the hand-written reference.
+2. The goal-only exploration experiment (postponed from R-17) SHALL stay an open item; it MAY be run if time allows, with a held-out set hashed before training.
+
+## Requirement 25 — Position against prior work (R-25)
+
+#### Acceptance criteria
+1. The write-up SHALL name Sketch2Scene (arXiv 2408.04567) and state the difference: revisions that keep manual edits, a learned tester on every revision, and an agent that repairs the world through MCP, all local.
