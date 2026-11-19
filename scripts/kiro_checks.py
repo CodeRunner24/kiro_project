@@ -25,6 +25,7 @@ TEST_DIRS = [
     "apps/world_mcp",
     "apps/sketch_to_world",
     "apps/studio",  # test_pipeline.py: pipeline.py imports cv2 and the apps modules, not Reflex
+    "demo",  # R-27 recorded demo builder (stdlib only)
     "experiments/imagegen_probe",
     "experiments/rl_path",
     "experiments/rl_sensor",

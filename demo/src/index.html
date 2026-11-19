@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sketch World: recorded demo</title>
+<meta name="description" content="Recorded demo of Sketch World: a drawing becomes an Unreal world, tested by a learned PPO tester. Built only from recorded runs; run IDs shown.">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<div id="recorded-banner" class="banner" role="status">Recorded demo: loading the recorded runs…</div>
+<header class="header">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+    <div>
+      <h1 class="apptitle serif" id="title">Sketch World</h1>
+      <p class="subtitle" id="subtitle"></p>
+    </div>
+  </div>
+  <div class="partsbox">
+    <div class="stitched-label">Stitched together from</div>
+    <div class="parts" id="parts"></div>
+  </div>
+  <a class="runit" id="run-it" href="https://github.com/CodeRunner24/kiro_project#run-it" target="_blank" rel="noopener">Run it yourself</a>
+</header>
+<nav class="stepper" id="stepper" aria-label="Demo steps"></nav>
+<main class="main">
+  <section id="panel" class="card current" aria-live="polite"></section>
+  <div class="nav">
+    <button id="prev" class="btn" type="button">← Prev</button>
+    <span id="counter" class="counter"></span>
+    <button id="next" class="btn primary" type="button">Next →</button>
+  </div>
+  <p class="foot" id="foot"></p>
+</main>
+<div id="zoom" class="zoom" hidden><img alt=""><div class="zoomcap"></div></div>
+<noscript><p class="foot">This recorded demo needs JavaScript to page through the steps. The raw files are in the repository.</p></noscript>
+<script src="demo.js"></script>
+</body>
+</html>
