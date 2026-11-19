@@ -24,6 +24,7 @@ sys.path.insert(0, os.path.join(ROOT, "apps", "route_lab"))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from photo_path import thin, ordered_line  # noqa: E402  (shared skeleton + ordering)
 from kiro_checks import validate_scene  # noqa: E402
+from legend import confirmation_reasons, flag  # noqa: E402  (R-19a confirmation rules)
 
 # HSV bands (OpenCV H 0..179). Measured on the combined drawing; see README for the sample points.
 BANDS = {
@@ -293,7 +294,8 @@ def extract(rectified_bgr, world_size_m):
     for i, c in enumerate(green, 1):
         x0, y0, x1, y1 = bbox(c)
         crowns = components(cv2.inRange(hsv, np.array((45, 95, 120)), np.array((65, 255, 245))), 300)
-        inside = [k for k in crowns if (lambda b: x0 <= b[0] and b[2] <= x1 and y0 <= b[1] and b[3] <= y1)(bbox(k))]
+        inside = [k for k in crowns if (lambda b: x0 <= b[0] and b[2] <= x1 and y0 <= b[1] and b[3] <= y1)(bbox(k))
+                  and k.sum() < 0.25 * c.sum()]  # a flat green blob is not a drawn tree crown
         fe = dict(id=f"forest_{i}", type="forest", center_m=m((x0 + x1) / 2, (y0 + y1) / 2) + [0.0],
                   size_m=[round((x1 - x0) * sx, 3), round((y1 - y0) * sy, 3), 6.0], material_type="grass",
                   drawing_color="green", description="",
@@ -379,9 +381,38 @@ def merge_semantics(entities, model_objects):
     return entities
 
 
+def flag_cv(ents, report):
+    """needs_confirmation / confirmation_reason on CV entities (R-19a): tiny regions, green areas without drawn trees."""
+    w, h = report["image_size_px"]
+    for e in ents:
+        o = report["objects"].get(e["id"], {})
+        flag(e, [] if e["type"] == "terrain" else confirmation_reasons(e, o.get("area_px"), w * h, drawn_trees=o.get("drawn_tree_crowns")))
+    return ents
+
+
+def flag_hybrid(ents, masks, shape, world_size_m, sources=None):
+    """needs_confirmation / confirmation_reason on hybrid entities (R-19a). `sources` = {type: [source per mask]} from
+    hybrid.py's final_sources.json (proposed type, Gemma's type); masks are tied to an entity by centroid in its bbox."""
+    h, w = shape[:2]; sx, sy = world_size_m[0] / w, world_size_m[1] / h
+    for e in ents:
+        if e["type"] == "terrain":
+            flag(e, []); continue
+        x0, y0 = (e["center_m"][0] - e["size_m"][0] / 2) / sx - 2, (e["center_m"][1] - e["size_m"][1] / 2) / sy - 2
+        x1, y1 = (e["center_m"][0] + e["size_m"][0] / 2) / sx + 2, (e["center_m"][1] + e["size_m"][1] / 2) / sy + 2
+        hit = lambda mk: (lambda c: x0 <= c[0] <= x1 and y0 <= c[1] <= y1)(np.argwhere(mk > 0).mean(0)[::-1]) if mk.any() else False
+        types = [e["type"]] + (["tree"] if e["type"] == "forest" else [])
+        inside = [(t, i, mk) for t in types for i, mk in enumerate(masks.get(t, [])) if hit(mk)]
+        area = sum(int((mk > 0).sum()) for t, _, mk in inside if t == e["type"]) or None
+        srcs = [(sources or {}).get(t, [None] * (i + 1))[i] for t, i, _ in inside]
+        src = next((s for s in srcs if s and s.get("gemma_type") and s.get("proposed") and s["gemma_type"] != str(s["proposed"]).rstrip("?")), None)
+        flag(e, confirmation_reasons(e, area, h * w, src, drawn_trees=len(e.get("tree_points_m", [])) if e["type"] == "forest" else None))
+    return ents
+
+
 def build_scene(rectified_bgr, world_size_m, scale_source, model_objects=(), original_prompt="", source=None):
     ents, route, report = extract(rectified_bgr, world_size_m)
     merge_semantics(ents, list(model_objects))
+    flag_cv(ents, report)
     scene = dict(schema_version=scene_schema(ents), scene_revision=1, base_revision=0, units="meters", world_size_m=list(world_size_m),
                  image_mapping=dict(image_size_px=report["image_size_px"], origin="top_left", image_x_to_world="X",
                                     image_y_to_world="Y", height_axis="Z", preserve_aspect_ratio=False),
@@ -392,9 +423,10 @@ def build_scene(rectified_bgr, world_size_m, scale_source, model_objects=(), ori
         raise DrawingError(f"Generated scene violates the contract: {err}")
     return scene, report
 
-def entities_from_masks(masks, world_size_m, shape):
+def entities_from_masks(masks, world_size_m, shape, sources=None):
     """Hybrid path: verified masks per type (river/bridge/house/tree/forest/road) -> entities in meters.
-    Same geometry rules as extract(); tree masks become forest tree_points_m (trees where they were drawn)."""
+    Same geometry rules as extract(); tree masks become forest tree_points_m (trees where they were drawn).
+    Every entity gets needs_confirmation / confirmation_reason (flag_hybrid, R-19a)."""
     h, w = shape[:2]; sx, sy = world_size_m[0] / w, world_size_m[1] / h
     m = lambda x, y: [round(float(x) * sx, 3), round(float(y) * sy, 3)]
     ents = [dict(id="terrain_1", type="terrain", center_m=[world_size_m[0] / 2, world_size_m[1] / 2, 0.0],
@@ -503,4 +535,4 @@ def entities_from_masks(masks, world_size_m, shape):
                          size_m=[round(max(max(xs) - min(xs), .5), 3), round(max(max(ys) - min(ys), .5), 3), .04], path_m=path,
                          width_m=max(.5, round(float(mk.sum() / 255 / max(L, 1)) * (sx + sy) / 2, 3)), material_type="mud", drawing_color="brown",
                          description="", provenance=dict(geometry=src + "; skeleton centerline")))
-    return ents
+    return flag_hybrid(ents, masks, shape, world_size_m, sources)

@@ -92,7 +92,7 @@ def to_u8(mask):
 
 def run(image_path, out):
     out.mkdir(parents=True, exist_ok=True)
-    for old in out.glob("final_*.png"):
+    for old in [*out.glob("final_*.png"), *out.glob("final_sources.json")]:
         old.unlink()  # never mix masks from an earlier run
     img = cv2.imread(str(image_path)); h, w = img.shape[:2]; log = dict(steps=[])
     from sam3.model_builder import build_sam3_image_model
@@ -228,9 +228,18 @@ def run(image_path, out):
         if not towers: kept.pop("tower")
     log["steps"].append(dict(step="verify", kept={k: len(v) for k, v in kept.items()}, missing=verdict.get("missing", []), refined=refined,
                              dimension_text=verdict.get("dimension_text")))
+    verdict_type = {v.get("id"): v.get("type") for v in verdict.get("candidates", []) if isinstance(v, dict)}
+    sources = {}
     for typ, ms in kept.items():
         for j, m in enumerate(ms, 1):
             cv2.imwrite(str(out / f"final_{typ}_{j}.png"), m)
+            # Where this final mask came from (R-19a confirmation rules): the best-overlapping draft candidate, else a Gemma 'missing' box.
+            ious = [float(((c["mask"] > 0) & (m > 0)).sum()) / max(float(((c["mask"] > 0) | (m > 0)).sum()), 1.0) for c in cands]
+            k = int(np.argmax(ious)) if ious else -1
+            sources[f"final_{typ}_{j}.png"] = (dict(source=cands[k]["source"], proposed=cands[k]["proposed"], sam_score=cands[k]["score"],
+                                                    gemma_type=verdict_type.get(k + 1), iou_with_candidate=round(ious[k], 3))
+                                               if k >= 0 and ious[k] > .5 else dict(source="SAM box prompt from a Gemma 'missing' box", proposed=None, gemma_type=typ))
+    (out / "final_sources.json").write_text(json.dumps(sources, indent=2, ensure_ascii=False), encoding="utf-8")
     (out / "hybrid_log.json").write_text(json.dumps(log, indent=2, ensure_ascii=False), encoding="utf-8")
     requests.post("http://127.0.0.1:11434/api/generate", json=dict(model=GEMMA, keep_alive=0), timeout=60)
     del model, proc, state; torch.cuda.empty_cache()

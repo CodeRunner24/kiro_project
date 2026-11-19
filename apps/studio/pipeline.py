@@ -24,6 +24,7 @@ for p in ("apps/sketch_to_world", "apps/world_mcp", "apps/route_lab", "scripts")
     sys.path.insert(0, str(ROOT / p))
 from extract import build_scene, entities_from_masks, extract, merge_semantics, scene_schema, DrawingError  # noqa: E402
 from revision import diff  # noqa: E402
+from legend import add_reason  # noqa: E402
 from world_store import WorldStore, ToolError, river_bank_polygon  # noqa: E402
 from playtest import Playtests  # noqa: E402
 from kiro_checks import validate_scene  # noqa: E402
@@ -296,6 +297,11 @@ def plan_revision(sess, img_path, world_m, mode):
     finite = lambda m: {**m, "margin": None if math.isinf(m["margin"]) else m["margin"]}  # strict JSON: no Infinity
     matches = [finite(m) for m in matches]
     ambiguous = [m for m in matches if m["ambiguous"]]  # R-14: the user confirms these identities
+    if ambiguous:  # R-19a: the derived interpretation marks them too
+        by_id = {e["id"]: e for e in new["entities"]}
+        for m in ambiguous:
+            add_reason(by_id[m["new_extraction_id"]], "ambiguous identity match with the previous revision (R-14)")
+        sub.path("scene.json").write_text(json.dumps(new, indent=2, ensure_ascii=False), encoding="utf-8")
     sess.path("revision_plan.json").write_text(json.dumps(dict(ops=ops, matches=matches, ambiguous=ambiguous, expected=old["scene_revision"]), indent=2),
                                                encoding="utf-8")
     shutil.copy(sub.path("overlay.png"), sess.path("revision_overlay.png"))
