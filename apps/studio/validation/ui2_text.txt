@@ -1,0 +1,350 @@
+Sketch World Studio
+
+Kâğıttaki çizimden oynanabilir Unreal dünyasına — ve gerçek fizikle sına.
+
+Gemma 4
+SAM 3.1
+CV
+Unreal 5.8
+PPO
+Kiro MCP
+1
+
+Çizim
+
+Kâğıt fotoğrafı yükle ya da hazır bir krokiyle başla.
+
+Fotoğrafı buraya bırak
+
+JPG / PNG · kırmızı kalemle rota, köşede “WORLD: 60 m x 40 m”
+
+Yükle
+
+ya da örnek:
+
+Kroki 1 (image generation)
+Kroki 2 (eğik köprü, 2 ev)
+Kroki 2-B (nehir genişletildi)
+Kroki 3 (lejant: kaya, göl, kule, çit, tepe)
+
+kâğıt çerçevesi bulundu ve düzeltildi
+
+2
+
+Yorum
+
+Gemma ölçü notunu okur; geometri CV ya da SAM 3.1 + Gemma denetimiyle çıkar. Yanlışı burada düzelt.
+
+Dünya ölçüsü (m)
+
+×
+
+Gemma okusun
+
+Çizimdeki not: WORLD: 80 m x 60 m
+
+Geometri yöntemi
+
+Hızlı CV · <1 s
+Hızlı CV · <1 s
+Hibrit SAM 3.1 + Gemma · ~40 s
+Hibrit SAM 3.1 + Gemma · ~40 s
+
+Çizimi yorumla
+
+Sistemin gördüğü: kutular nesneler, pembe çizgi kırmızı rota (9 nokta)
+
+id	tür	boyut	açı	malzeme	ağaç	kaynak	
+
+
+river_1
+
+	nehir	7.2 × 60.0 m	0.0°	
+water
+	
+
+	
+
+hybrid: SAM 3.1 / CV candidate, verified by Gemma; median pe
+
+	
+
+
+
+bridge_1
+
+	köprü	14.8 × 3.0 m	-6.0°	
+wood
+	
+
+	
+
+hybrid: SAM 3.1 / CV candidate, verified by Gemma; min-area
+
+	
+
+
+
+house_1
+
+	ev	10.0 × 11.1 m	0.0°	
+brick
+	
+
+	
+
+hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox
+
+	
+
+
+
+forest_1
+
+	orman	15.4 × 11.8 m	0.0°	
+grass
+	
+
+5
+
+	
+
+hybrid: SAM 3.1 / CV candidate, verified by Gemma; union of
+
+	
+
+
+
+rock_1
+
+	kaya	5.1 × 5.0 m	0.0°	
+stone
+	
+
+	
+
+hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox
+
+	
+
+
+
+rock_2
+
+	kaya	3.6 × 4.1 m	0.0°	
+stone
+	
+
+	
+
+hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox
+
+	
+
+
+
+rock_3
+
+	kaya	3.8 × 3.8 m	0.0°	
+stone
+	
+
+	
+
+hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox
+
+	
+
+
+
+lake_1
+
+	göl	15.4 × 11.5 m	0.0°	
+water
+	
+
+	
+
+hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox
+
+	
+
+
+
+tower_1
+
+	kule	5.7 × 8.3 m	0.0°	
+stone
+	
+
+	
+
+hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox
+
+	
+
+
+
+hill_1
+
+	tepe	17.2 × 13.2 m	0.0°	
+grass
+	
+
+	
+
+hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox
+
+	
+
+
+
+fence_1
+
+	çit	1.0 × 15.9 m	0.0°	
+wood
+	
+
+	
+
+hybrid: SAM 3.1 / CV candidate, verified by Gemma; dashes jo
+
+	
+
+
+
+fence_2
+
+	çit	2.8 × 2.3 m	0.0°	
+wood
+	
+
+	
+
+hybrid: SAM 3.1 / CV candidate, verified by Gemma; dashes jo
+
+	
+
+
+
+fence_3
+
+	çit	1.1 × 0.3 m	0.0°	
+wood
+	
+
+	
+
+hybrid: SAM 3.1 / CV candidate, verified by Gemma; dashes jo
+
+	
+
+
+
+road_1
+
+	yol	22.1 × 8.6 m	0.0°	
+mud
+	
+
+	
+
+hybrid: SAM 3.1 / CV candidate, verified by Gemma; skeleton
+
+	
+3
+
+Dünya
+
+Onaylanan sahne doğrulanır, sürümlü dünyaya dönüşür ve gerçek Unreal'da açılır.
+
+Dünyayı oluştur
+
+Unreal'da göster (~30 s, pencere açılır)
+
+Elle düzenle: ev çatısı/malzeme = taş
+
+revizyon
+
+r1
+
+bridge_1: 14.8 m köprü, 7.2 m nehir — iki kıyıya ulaşıyor (2D ön kontrol)
+
+Unreal Engine 5.8 — motorun kendi görüntüsü (perspektif)
+
+4
+
+Gerçek fizik testi
+
+Öğrenilmiş PPO karakteri ve elle yazılmış referans, çizdiğin kırmızı rotayı Unreal'da yürür.
+
+Testi başlat
+
+kontrolcü	sonuç	oyun süresi	zemin sırası	köprüden geçti
+PPO (öğrenilmiş)	
+
+success
+
+	15.1 s	terrain_1 → bridge_1 → terrain_1	evet
+Referans (elle yazılmış)	
+
+success
+
+	14.9 s	terrain_1 → bridge_1 → terrain_1	evet
+
+Köprü başarısı yalnız kara → köprü → karşı kara sırasıyla sayılır. Düşmek yolun imkânsız olduğunu kanıtlamaz.
+
+Kaydedilen hareket (kuşbakışı)
+
+5
+
+Çizerek geliştir
+
+Kâğıtta değiştir, yeniden yükle: yalnız değişen nesneler güncellenir, elle düzenlemelerin korunur.
+
+İkinci çizimi bırak
+
+Karşılaştır
+Örnek: Kroki 2-B
+
+Laboratuvar defteri
+
+Her adım gerçek çıktısıyla kaydedilir.
+
+03:46:46
+
+playtest
+
+Gerçek Unreal testi başladı (r1)
+
+03:46:46
+
+render
+
+Unreal görüntüsü (37.5 s)
+
+03:46:06
+
+world
+
+Dünya oluşturuldu: studio_41dcfb5b92 r1, 15 nesne
+
+03:46:06
+
+interpret
+
+Hibrit çıkarım 56.2 s: 14 nesne, rota 9 nokta
+
+03:45:08
+
+gemma
+
+Gemma 7.9 s: ölçü notu 'WORLD: 80 m x 60 m', 5 nesne
+
+03:44:56
+
+drawing
+
+Çizim yüklendi (kâğıt çerçevesi bulundu ve düzeltildi)
+
+Built with Reflex

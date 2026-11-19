@@ -135,9 +135,10 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
         Box(Body,FVector(0,0,E.SizeM.Z/2),E.SizeM,true,Material); // collision + fallback look
         const bool IsTower=E.Type==TEXT("tower");
         const double BaseH=IsTower?E.SizeM.Z*0.8:E.SizeM.Z;
-        if (AddAsset(IsTower?TEXT("tower"):TEXT("rock"),FVector::ZeroVector,FVector(E.SizeM.X,E.SizeM.Y,BaseH),0,false))
+        if (auto* Model=AddAsset(IsTower?TEXT("tower"):TEXT("rock"),FVector::ZeroVector,FVector(E.SizeM.X,E.SizeM.Y,BaseH),0,false))
         {
             Body->SetVisibility(false);
+            if (IsTower) for (int32 M=0;M<Model->GetNumMaterials();++M) Model->SetMaterial(M,Material);  // catalog stone, not the kit's white colormap
             if (IsTower) AddAsset(TEXT("tower_roof"),FVector(0,0,BaseH),FVector(E.SizeM.X*1.1,E.SizeM.Y*1.1,E.SizeM.Z*0.35),0,false);
         }
     }

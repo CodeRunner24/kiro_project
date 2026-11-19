@@ -306,6 +306,28 @@ def entities_from_masks(masks, world_size_m, shape):
             ents.append(dict(id=f"fence_{fid}", type="fence", center_m=[round((min(xs_m) + max(xs_m)) / 2, 3), round((min(ys_m) + max(ys_m)) / 2, 3), 0.0],
                              size_m=[round(max(max(xs_m) - min(xs_m), .3), 3), round(max(max(ys_m) - min(ys_m), .3), 3), 1.0], path_m=path,
                              material_type="wood", drawing_color="gray", description="", provenance=dict(geometry=src + "; dashes joined, line fit")))
+    # Collinear fence pieces split by a road or a gap (< 4 m) are one fence.
+    fences = [e for e in ents if e["type"] == "fence"]
+    merged = True
+    while merged:
+        merged = False
+        for a in fences:
+            for b in fences:
+                if a is b: continue
+                da = np.subtract(a["path_m"][1], a["path_m"][0]); db = np.subtract(b["path_m"][1], b["path_m"][0])
+                cosang = abs(np.dot(da, db)) / (np.linalg.norm(da) * np.linalg.norm(db) + 1e-9)
+                ends = [(i, j, np.hypot(*np.subtract(a["path_m"][i], b["path_m"][j]))) for i in (0, 1) for j in (0, 1)]
+                i, j, gap = min(ends, key=lambda q: q[2])
+                if cosang > .98 and gap < 4.0:
+                    pts = [a["path_m"][1 - i], b["path_m"][1 - j]]
+                    a["path_m"] = pts; xs, ys = [q[0] for q in pts], [q[1] for q in pts]
+                    a["center_m"] = [round((min(xs) + max(xs)) / 2, 3), round((min(ys) + max(ys)) / 2, 3), 0.0]
+                    a["size_m"] = [round(max(max(xs) - min(xs), .3), 3), round(max(max(ys) - min(ys), .3), 3), 1.0]
+                    a["provenance"]["geometry"] += "; collinear pieces merged"
+                    fences.remove(b); ents.remove(b); merged = True; break
+            if merged: break
+    for k, e in enumerate([e for e in ents if e["type"] == "fence"], 1):
+        e["id"] = f"fence_{k}"
     for i, mk in enumerate(masks.get("road", [])[:1], 1):
         sk = thin(mk > 0); est = (mk.sum() / 255) / max(int(sk.sum()), 1); sk = prune(sk, max(3, est))
         try:

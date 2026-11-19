@@ -271,12 +271,12 @@
       "id": "fence_1",
       "type": "fence",
       "center_m": [
-        59.84,
-        19.99,
+        65.16,
+        19.992,
         0.0
       ],
       "size_m": [
-        3.2,
+        13.84,
         0.3,
         1.0
       ],
@@ -284,36 +284,6 @@
         [
           58.24,
           19.995
-        ],
-        [
-          61.44,
-          19.985
-        ]
-      ],
-      "material_type": "wood",
-      "drawing_color": "gray",
-      "description": "",
-      "provenance": {
-        "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; dashes joined, line fit"
-      }
-    },
-    {
-      "id": "fence_2",
-      "type": "fence",
-      "center_m": [
-        67.96,
-        19.995,
-        0.0
-      ],
-      "size_m": [
-        8.24,
-        0.3,
-        1.0
-      ],
-      "path_m": [
-        [
-          63.84,
-          20.0
         ],
         [
           72.08,
@@ -324,11 +294,11 @@
       "drawing_color": "gray",
       "description": "",
       "provenance": {
-        "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; dashes joined, line fit"
+        "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; dashes joined, line fit; collinear pieces merged"
       }
     },
     {
-      "id": "fence_3",
+      "id": "fence_2",
       "type": "fence",
       "center_m": [
         58.591,
