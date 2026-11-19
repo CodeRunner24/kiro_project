@@ -8,12 +8,13 @@ Kiroween 2026 · Frankenstein category · MIT license
 
 ## What it does
 
-1. **Draw** a top-down outdoor map: river, bridge, house, forest, road, rocks, fence, lake, tower, hill, a red route and a size note such as `WORLD: 60 m x 40 m`. Upload a scan or a photo.
-2. **Interpret.** SAM 3.1 proposes object masks, local Gemma 4 (via Ollama) checks each mask against the legend and reads the size note, then SAM refines every accepted object from a box prompt. Classic computer vision measures the final geometry in meters. Gemma never writes a final coordinate.
-3. **Build.** The validated scene JSON becomes real Unreal C++ actors with collision, stable IDs and CC0 Kenney models.
-4. **Playtest.** A PPO policy drives the real Unreal `CharacterMovement` along the drawn route and reports success, fall or timeout, the floor sequence and every bridge crossing (entry → deck → exit).
-5. **Revise.** Draw the next version. Only the objects that changed are patched; your manual edits in the world (for example a stone roof) are kept, conflicts are shown, and undo is a new revision. The affected playtests run again.
-6. **Let Kiro fix it.** The `sketch-world` MCP server gives the Kiro agent the same world: it can inspect the scene, preview and apply patches, and run real playtests.
+1. **Draw** a top-down outdoor map: a river (straight or curved), bridge, house, forest, road, rocks, fence, lake, tower, hill, meadow/field/sand areas, windmill, well, campfire, tent and other props, a red route and a size note such as `WORLD: 60 m x 40 m`. Upload a scan or a photo.
+2. **Interpret.** SAM 3.1 proposes object masks, local Gemma 4 (via Ollama) checks each mask against the legend and reads the size note, then SAM refines every accepted object from a box prompt. Classic computer vision measures the final geometry in meters: curved rivers become a centerline polyline with a width, forests and lakes become outline polygons. Gemma never writes a final coordinate.
+3. **Choose and confirm.** The Studio flags what it is unsure about (for example "green area without drawn trees: forest, meadow or lawn?") and lets you confirm, change the type or delete it. You pick the look per type from cards (a green area: lawn, flower meadow, dry grass or autumn). Your choices are stored as user overrides.
+4. **Build.** The validated scene JSON becomes real Unreal C++ actors with collision, stable IDs and CC0 Kenney models. The red route becomes a start pad, checkpoints and a goal. Show the world live in the open Unreal Editor, or **play it yourself** in a game window.
+5. **Playtest.** A learned PPO tester (walking, or the jump-capable BC+PPO policy) drives the real Unreal `CharacterMovement` along the drawn route 10 times from seeded starts and reports k/N, fall points, the floor sequence and every bridge crossing (entry → deck → exit). In recordings the tester is an animated character.
+6. **Revise.** Draw the next version. Objects are matched to the previous revision by an optimal assignment (ambiguous matches are shown for you to check); only the objects that changed are patched; your manual edits and look choices are kept, conflicts are shown, and undo is a new revision. The affected playtests run again.
+7. **Let Kiro fix it.** The `sketch-world` MCP server gives the Kiro agent the same world: it can inspect the scene, preview and apply patches, run real playtests and sync the world into the Unreal Editor through Unreal's own MCP server.
 
 The loop we show in the demo: the river gets wider in the second drawing, the RL tester falls into it, Kiro lengthens the bridge through MCP, and the same tester crosses.
 
@@ -82,11 +83,17 @@ PPO alone never learned to jump. Behaviour cloning from 240 demonstrations of th
 
 **Jump-capable tester and multi-run playtest report** ([`experiments/rl_product_jump/`](experiments/rl_product_jump/README.md), [`experiments/playtest_report_v2/`](experiments/playtest_report_v2/README.md)): playtests accept `ppo_jump` (learned BC+PPO policy that can jump), `reactive_jump` (hand-written reference with a jump rule, not RL) and `both_jump`; `both` still means ppo + reactive. One deterministic run each on 4 drawing worlds: ppo and ppo_jump both succeeded everywhere, so Studio now uses `both_jump`. `run_playtest(runs=10, seed=0)` runs each controller from 10 starts (the route start plus 9 seeded starts within 0.5 m) and reports "k/N runs, seed s", sim-time median/min/max and fall points. Measured (10 runs per controller, seed 0, 63.3 s wall for 4 jobs): drawing_3 10/10 for both jump controllers; drawing_rev_b r2 (too-short bridge) ppo_jump 6/10 and reactive_jump 5/10 by jumping the missing ends, while the walking ppo and reactive were 0/10 and fell at the west bank; after the bridge fix (r3) 10/10; gap_bridge (1.6 m gap, code-written fixture) jump controllers 10/10, walking ppo 5/10, reactive 7/10. Optional "train on this level" (MCP `train_on_level`, then `run_playtest(controller="both_level")`): fine-tuning a copy of the jump policy on drawing_rev_b r2 for 65,536 steps (~155 s) raised it from 6/10 to 9/10 on the same 10 starts, in two separate trainings. That is trained and tested on the same world, not generalization; the frozen policy file is never changed.
 
-Full report with embedded images and videos (Turkish, opens offline): [`experiments/report_drawing_2/RAPOR.html`](experiments/report_drawing_2/RAPOR.html).
+**One-screen Studio with choices and confirmations** ([`apps/studio/README.md`](apps/studio/README.md), `apps/studio/validation/ui4_result.json`): real Chromium walk-through at 1600 × 1000 (one run, 15/15 checks, no page errors, 87.3 s): drawing v3 a → CV → the flagged forest confirmed → terrain look "autumn" picked before the build and forest look "pine" after it → the Unreal render scene carried both looks → playtest r1 (both_jump, 10 runs, seed 0): PPO 10/10, reference 10/10 → live editor sync verified (0 missing, 0 extra) → revision with drawing v3 b: no ambiguous matches, both choices listed as kept → playtest r2: 10/10 and 10/10. The older Studio walk-throughs still pass after switching to TR (one run each).
+
+Full reports with embedded images (Turkish, open offline): overnight work [`experiments/report_v3/RAPOR.html`](experiments/report_v3/RAPOR.html) (includes the hash check that every experiment folder from before this work is unchanged, [`hash_check.json`](experiments/report_v3/hash_check.json)); earlier work [`experiments/report_drawing_2/RAPOR.html`](experiments/report_drawing_2/RAPOR.html).
+
+## Prior work
+
+[Sketch2Scene (Tencent, arXiv 2408.04567)](https://arxiv.org/abs/2408.04567) generates playable 3D game scenes from casual sketches with diffusion and procedural generation in a game engine. Sketch World differs in what happens after the first scene: drawing revisions are applied without losing manual edits and look choices, a learned tester plays every revision in engine physics, and the Kiro agent repairs the world through MCP. Everything runs locally on one GPU.
 
 ## How Kiro was used
 
-See [`docs/KIRO.md`](docs/KIRO.md). Short version: 7 specs with requirement IDs R-01…R-11, 6 steering files (always, fileMatch and auto inclusion), 3 hooks (scene contract and unit tests on save, evidence review on stop), a project MCP server the Kiro agent used to break and fix a world, and property-based tests for the world store.
+See [`docs/KIRO.md`](docs/KIRO.md). Short version: 12 specs with requirement IDs R-01…R-19 (and the next phase R-20…R-27), 8 steering files (always, fileMatch and auto inclusion), 4 hooks (scene contract and unit tests on save, a C++ build reminder, evidence review on stop), a custom agent (Level Doctor), two MCP servers working together (our `sketch-world` server and Unreal Editor's own MCP server), and property-based tests for the world store. An overnight Kiro workflow built R-12…R-19 from a written plan, one requirement-tagged commit per step.
 
 ## Run it
 
@@ -94,7 +101,7 @@ Tested on Windows 11, RTX 5070 Ti 16 GB, Python 3.11, Unreal Engine 5.8.4, Visua
 
 ```powershell
 pip install -r requirements.txt -r apps/world_mcp/requirements.txt -r apps/route_lab/requirements.txt
-python scripts/kiro_checks.py                      # scene contract + 67 Python tests, ~10 s
+python scripts/kiro_checks.py                      # scene contract + 120 Python tests, ~40 s
 ./unreal/SketchWorld/Scripts/mvp.ps1 -Action Build  # build the Unreal project
 ./unreal/SketchWorld/Scripts/mvp.ps1 -Action Test   # Unreal automation tests
 ./apps/studio/start.ps1                             # Sketch World Studio on http://localhost:3017
@@ -121,13 +128,16 @@ Optional pieces:
 
 ## Known limits
 
-- Inputs so far are code-drawn maps and a synthetic photo, not real hand drawings or camera photos.
-- The learned tester matches the hand-written reference on gaps; it does not beat it yet.
+- Inputs so far are code-drawn maps, hand-written fixtures and a synthetic photo, not real hand drawings or camera photos.
+- The learned tester matches the hand-written reference on gaps; it does not beat it yet. The planned goal-only exploration experiment (the tester gets only the goal, not the route) was postponed and has no result.
+- The Level Doctor custom agent has not yet been run in a Kiro IDE chat session with the new tools (`sync_to_editor`, `run_playtest(runs=…)`); in the overnight workflow the agent's IDE still ran an old `sketch-world` server process, so those tools were exercised only by a scripted MCP client, labelled as such.
+- The richer legend vocabulary has low precision on its code-drawn test (41 of 53 predictions unmatched), and the hybrid path is weak on flat-colour forests and lakes (forest IoU 0.044 in drawing v3).
 - Playtest k/N holds for one world, one route and 10 seeded starts; runs differ only by a start within 0.5 m (start yaw is not varied: the engine reset has no yaw, and controller inputs are in world axes). It is not a general success rate.
 - Rivers can curve (schema 3 `path_m`), but the centerline must be monotonic in y and the width is one constant (median); Unreal builds the banks as stepped slices. One river per map.
 - Forest and lake outlines have at most 64 points; a region that its bbox ellipse already fits (IoU ≥ 0.9) keeps the ellipse.
-- House height defaults to 3 m and is not measured from the drawing.
-- The new region/prop types and `variant` are in the contract and in Unreal, but extraction does not emit them yet, and the Studio has no variant picker yet.
+- House height defaults to 3 m. A written note such as "H 6 m" can be read by Gemma and parsed by code, but in its one test run the model's box was 3.35 m off and no house got the suggestion.
+- The new region/prop types and `variant` are in the contract, Unreal and the Studio choice cards, but CV/hybrid extraction does not emit the new types into scenes yet (legend matches stay proposals).
+- Studio selection is linked from the object list to the drawing highlight and the inspector; clicking the drawing itself does not select. Drawn collectibles and a Kiroween night theme were planned as stretch items and are not done.
 - Curved river and outline lake edges are stepped slices; sand bank strips cover the steps on camera, they do not remove them.
 - Live editor sync needs the SketchWorld editor open. The UE 5.8 built-in editor tools cannot call an actor function, so the project registers its own editor toolset (`unreal/SketchWorld/Content/Python`). Only catalog body materials changed in the editor are pulled back to the world store; moves and other edits are not, and the generated actors are transient.
 - With rendering on, UE 5.8.4 hit a RenderGraph assertion in 2 of 10 recorded runs (cause unknown); the recorder retries the same run. Headless playtests are not affected by this.

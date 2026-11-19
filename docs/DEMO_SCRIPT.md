@@ -15,6 +15,19 @@ Rules from the hackathon: under 3 minutes, real footage of the app running on Wi
 | 2:20–2:35 | Chase-camera video: character crosses the longer bridge | "Same tester, same policy. It crosses." | `record.py` |
 | 2:35–2:45 | Chimera diagram + repo URL | "OpenCV, SAM, Gemma, Unreal, PPO and MCP, stitched together with Kiro specs, steering and hooks. Sketch World." | README diagram |
 
+## Shots added after the overnight work (each backed by a real artifact)
+
+These can replace or shorten the shots above; the timing will be set after a dry run. The source column is the artifact the shot is cut from or must re-create. All inputs are code-drawn; on screen they must be labelled as test drawings, never as paper.
+
+| Shot | Voice-over (draft) | Source |
+|---|---|---|
+| Curved river drawing → Studio overlay (polyline band, forest and lake outlines) → Unreal render | "Rivers can curve, forests and lakes keep their outline." | `experiments/drawing_v3/artifacts/cv_a/overlay.png`, `render_r1/baseline_unreal.png`; live: Studio with "Drawing v3-A" |
+| Studio "Your choices" cards: pick Autumn for the terrain, Pine for the forest; "Needs your confirmation": confirm the forest | "It asks when it is unsure, and I choose how things look." | `apps/studio/validation/ui4_1a_flagged.png`, `ui4_1_choices.png`; live: Studio |
+| "Show in Unreal Editor": the world appears in the open editor; second drawing → only the river and one house update, actor names stay | "The same world goes live into the Unreal Editor, through Unreal's own MCP server." | `experiments/editor_live/artifacts/r1_perspective.png`, `r2_perspective.png`, `sync_r2.json`; Studio `ui4_4_editor.png` |
+| "Play it yourself": game window with the start pad, checkpoints and goal | "And I can play it myself." | Live recording needed (launcher tested, `experiments/playable_level/artifacts/play_world_smoke.log`; not yet played by a human on camera) |
+| Animated tester falls into the wider river (fall pose), then crosses the fixed bridge | "The tester falls in the river. After the fix it crosses." | `experiments/rl_video_character/artifacts/revb_r2_wide_river/revb_r2_wide_river.mp4`, `revb_r3_bridge_fixed/revb_r3_bridge_fixed.mp4` |
+| Timeline badges r1 crossed → r2 fell at x=… → r3 crossed; k/N table, red X fall points | "Every revision gets a badge from ten real runs." | `apps/studio/validation/ui_text.txt` (r2: PPO 0/10, fell at x=13.6), `4_playtest_fixed.png`; `experiments/playtest_report_v2/` |
+
 ## Before recording
 
 - Real hand drawing and phone photo (needs the user). Synthetic images must not be shown as paper.
