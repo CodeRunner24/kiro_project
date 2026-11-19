@@ -103,6 +103,22 @@ class StoreTests(unittest.TestCase):
         r = self.store.patch("demo", 2, [BRIDGE], "preview")
         self.assertTrue(r["bridge_checks_after"][0]["reaches_both_banks"])
 
+    def test_geometry_update_fields_are_accepted(self):  # R-03, R-11: ops that revision.diff emits
+        self.store.create("combined", "drawing_combined")
+        path = [[31.0, 16.0], [38.0, 15.0], [44.0, 9.0]]
+        r = self.store.patch("combined", 1, [dict(op="update", id="road_1", set=dict(path_m=path))], "apply")
+        self.assertTrue(r["applied"], r.get("reason"))
+        self.assertEqual(r["updated"][0]["changes"]["path_m"]["after"], path)
+        road = next(e for e in self.store.effective("combined")["entities"] if e["id"] == "road_1")
+        self.assertEqual(road["path_m"], path)
+
+    def test_geometry_update_outside_world_is_rejected(self):  # R-03, R-11
+        self.store.create("combined", "drawing_combined")
+        r = self.store.patch("combined", 1, [dict(op="update", id="road_1", set=dict(path_m=[[31.0, 16.0], [60.0, 15.0]]))], "apply")
+        self.assertFalse(r["applied"])
+        self.assertIn("inside the world", r["contract_error"])
+        self.assertEqual(self.store.revision("combined"), 1)
+
 
 class PlaytestTests(unittest.TestCase):
     def setUp(self):

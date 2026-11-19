@@ -48,7 +48,8 @@ def build_server(store=None, playtests=None):
     def apply_scene_patch(world: str, expected_revision: int, operations: list[dict], mode: str = "preview",
                           on_conflict: str = "fail") -> dict:
         """Preview or apply a validated, versioned patch.
-        operations: {"op":"update","id":ID,"set":{center_m|size_m|material_type|description|drawing_color}},
+        operations: {"op":"update","id":ID,"set":{center_m|size_m|material_type|description|drawing_color|
+                    yaw_deg|path_m|width_m|tree_points_m|outline_m}},
                     {"op":"add","entity":{...full entity...}}, {"op":"delete","id":ID}.
         expected_revision must equal the current revision. Contract violations apply nothing.
         on_conflict (when a patch touches a manual user edit): fail (default) | keep_user | take_patch.
