@@ -61,6 +61,17 @@ PPO alone never learned to jump. Behaviour cloning from 240 demonstrations of th
 
 **Revision loop through MCP** (Kiro agent session, one run per controller per scene): river 12 → 22 m, both controllers fell at x ≈ 40.7 m; bridge 18 → 28 m, both crossed terrain → bridge → terrain; the manual house material survived. Evidence: [`experiments/mcp_bridge_loop/artifacts/kiro_agent_session/`](experiments/mcp_bridge_loop/artifacts/kiro_agent_session/).
 
+**Drawing intelligence v3** (code-drawn S-curve drawing with known truth, 60 m x 40 m, one run each; [`experiments/drawing_v3/`](experiments/drawing_v3/README.md)):
+
+| Measure | CV (0.50 s) | Hybrid SAM 3.1 + Gemma (57.0 s) |
+|---|---|---|
+| Curved river centerline, mean / max error | 0.125 / 0.358 m | 0.13 / 0.33 m |
+| River width (true 6 m) | 6.00 m | 5.94 m |
+| Concave forest outline IoU | 0.912 | 0.044 (mask covered the paper around the forest) |
+| Kidney lake outline IoU | 0.887 | 0.596 |
+| Identity across revision a → b (river widened 6 → 9 m, one house moved 1.5 m) | 7/7 correct, 0 ambiguous, 0 adds/deletes | — |
+| Unreal playtest r1 / r2 (ppo and hand-written reactive, seed 0) | both 15/15 and bridge crossed in r1 and r2 | — |
+
 **Rendered RL videos** (same frozen policy, seed 0): [drawing 3 success](experiments/rl_video/artifacts/drawing3_ppo/drawing3_ppo.mp4), [wider river: fall](experiments/rl_video/artifacts/revb_r2_wide_river/revb_r2_wide_river.mp4), [longer bridge: success](experiments/rl_video/artifacts/revb_r3_bridge_fixed/revb_r3_bridge_fixed.mp4).
 
 Full report with embedded images and videos (Turkish, opens offline): [`experiments/report_drawing_2/RAPOR.html`](experiments/report_drawing_2/RAPOR.html).
@@ -104,7 +115,9 @@ Optional pieces:
 
 - Inputs so far are code-drawn maps and a synthetic photo, not real hand drawings or camera photos.
 - The learned tester matches the hand-written reference on gaps; it does not beat it yet.
-- Rivers are straight strips; house height defaults to 3 m and is not measured from the drawing.
+- Rivers can curve (schema 3 `path_m`), but the centerline must be monotonic in y and the width is one constant (median); Unreal builds the banks as stepped slices. One river per map.
+- Forest and lake outlines have at most 64 points; a region that its bbox ellipse already fits (IoU ≥ 0.9) keeps the ellipse.
+- House height defaults to 3 m and is not measured from the drawing.
 - With rendering on, UE 5.8.4 hit a RenderGraph assertion in 2 of 10 recorded runs (cause unknown); the recorder retries the same run. Headless playtests are not affected by this.
 
 ## Third-party components

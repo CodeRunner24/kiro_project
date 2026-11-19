@@ -1,0 +1,97 @@
+[
+  {
+    "old_id": "terrain_1",
+    "new_extraction_id": "terrain_1",
+    "type": "terrain",
+    "center_shift_m": 0.0,
+    "changed": [],
+    "cost": 0.0,
+    "margin": null,
+    "candidates": 1,
+    "ambiguous": false
+  },
+  {
+    "old_id": "river_1",
+    "new_extraction_id": "river_1",
+    "type": "river",
+    "center_shift_m": 0.57,
+    "changed": [
+      "center_m",
+      "path_m",
+      "size_m",
+      "width_m"
+    ],
+    "cost": 1.5,
+    "margin": null,
+    "candidates": 1,
+    "ambiguous": false
+  },
+  {
+    "old_id": "bridge_1",
+    "new_extraction_id": "bridge_1",
+    "type": "bridge",
+    "center_shift_m": 0.0,
+    "changed": [],
+    "cost": 0.0,
+    "margin": null,
+    "candidates": 1,
+    "ambiguous": false
+  },
+  {
+    "old_id": "house_1",
+    "new_extraction_id": "house_1",
+    "type": "house",
+    "center_shift_m": 1.494,
+    "changed": [
+      "center_m"
+    ],
+    "cost": 1.494,
+    "margin": null,
+    "candidates": 1,
+    "ambiguous": false
+  },
+  {
+    "old_id": "house_2",
+    "new_extraction_id": "house_2",
+    "type": "house",
+    "center_shift_m": 0.0,
+    "changed": [],
+    "cost": 0.0,
+    "margin": null,
+    "candidates": 1,
+    "ambiguous": false
+  },
+  {
+    "old_id": "forest_1",
+    "new_extraction_id": "forest_1",
+    "type": "forest",
+    "center_shift_m": 0.0,
+    "changed": [],
+    "cost": 0.0,
+    "margin": null,
+    "candidates": 1,
+    "ambiguous": false
+  },
+  {
+    "old_id": "lake_1",
+    "new_extraction_id": "lake_1",
+    "type": "lake",
+    "center_shift_m": 0.0,
+    "changed": [],
+    "cost": 0.0,
+    "margin": null,
+    "candidates": 1,
+    "ambiguous": false
+  },
+  {
+    "old_id": "road_1",
+    "new_extraction_id": "road_1",
+    "type": "road",
+    "center_shift_m": 0.0,
+    "changed": [],
+    "cost": 0.0,
+    "margin": null,
+    "candidates": 1,
+    "ambiguous": false
+  }
+]

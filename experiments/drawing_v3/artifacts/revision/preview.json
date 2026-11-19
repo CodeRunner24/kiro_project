@@ -1,0 +1,173 @@
+{
+  "world": "drawing_v3",
+  "mode": "preview",
+  "base_revision": 1,
+  "conflicts": [],
+  "on_conflict": "fail",
+  "contract_error": null,
+  "no_change": false,
+  "created": [],
+  "deleted": [],
+  "updated": [
+    {
+      "id": "river_1",
+      "changes": {
+        "path_m": {
+          "before": [
+            [
+              25.65,
+              0.0
+            ],
+            [
+              21.6,
+              5.867
+            ],
+            [
+              21.12,
+              10.133
+            ],
+            [
+              21.78,
+              12.267
+            ],
+            [
+              23.4,
+              14.933
+            ],
+            [
+              31.8,
+              24.0
+            ],
+            [
+              33.36,
+              26.133
+            ],
+            [
+              34.8,
+              29.333
+            ],
+            [
+              34.44,
+              33.973
+            ],
+            [
+              30.36,
+              40.0
+            ]
+          ],
+          "after": [
+            [
+              25.65,
+              0.0
+            ],
+            [
+              21.6,
+              5.867
+            ],
+            [
+              21.12,
+              10.133
+            ],
+            [
+              21.78,
+              12.267
+            ],
+            [
+              23.4,
+              14.933
+            ],
+            [
+              31.14,
+              23.467
+            ],
+            [
+              33.66,
+              28.267
+            ],
+            [
+              33.66,
+              33.973
+            ],
+            [
+              32.22,
+              37.173
+            ],
+            [
+              30.24,
+              40.0
+            ]
+          ]
+        },
+        "size_m": {
+          "before": [
+            19.68,
+            40.0,
+            0.2
+          ],
+          "after": [
+            21.54,
+            40.0,
+            0.2
+          ]
+        },
+        "width_m": {
+          "before": 6.0,
+          "after": 9.0
+        },
+        "center_m": {
+          "before": [
+            27.96,
+            20.0,
+            0.0
+          ],
+          "after": [
+            27.39,
+            20.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "house_1",
+      "changes": {
+        "center_m": {
+          "before": [
+            54.03,
+            8.053,
+            0.0
+          ],
+          "after": [
+            54.03,
+            9.547,
+            0.0
+          ]
+        }
+      }
+    }
+  ],
+  "unchanged": [
+    "terrain_1",
+    "bridge_1",
+    "house_2",
+    "forest_1",
+    "lake_1",
+    "road_1"
+  ],
+  "bridge_checks_after": [
+    {
+      "bridge": "bridge_1",
+      "river": "river_1",
+      "bridge_length_m": 13.98,
+      "river_width_m": 9.0,
+      "west_end_over_land_m": 1.14,
+      "east_end_over_land_m": 3.84,
+      "reaches_both_banks": true,
+      "min_length_to_reach_both_banks_m": 11.7,
+      "note": "2D precheck only; use run_playtest for the physical result"
+    }
+  ],
+  "preserved_user_overrides": {},
+  "applied": false,
+  "new_revision": 1
+}

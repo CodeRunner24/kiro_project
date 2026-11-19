@@ -234,7 +234,8 @@ def render(sess, label):
     """Real Unreal render of the current effective world (perspective). Opens an Unreal window for ~30 s."""
     scene = STORE.effective(world_name(sess))
     fix = f"studio_{sess.id}_render"
-    (SCENES / f"{fix}.json").write_text(json.dumps(scene, ensure_ascii=False), encoding="utf-8")
+    # A fresh -game process starts at revision 0 and rejects r2+/base>0 as stale; render the same entities as r1/base 0.
+    (SCENES / f"{fix}.json").write_text(json.dumps({**scene, "scene_revision": 1, "base_revision": 0}, ensure_ascii=False), encoding="utf-8")
     out = sess.path(f"render_{label}"); shutil.rmtree(out, ignore_errors=True); out.mkdir()
     t = time.perf_counter()
     subprocess.run([str(UE), str(PROJECT), "/Game/SketchWorld/Maps/Demo", "-game", "-windowed", "-ResX=1280", "-ResY=960", "-WinX=60", "-WinY=60",
