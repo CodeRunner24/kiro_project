@@ -262,6 +262,10 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
     {
         SetActorLocation(FVector(E.CenterM.X,E.CenterM.Y,0)*100.0); SetActorRotation(FRotator(0,E.YawDeg,0));
         Box(Body,FVector(0,0,E.CenterM.Z-E.SizeM.Z/2),E.SizeM,true,Material);
+        // R-20: visual deck top over the full deck length, 0.03 m above the collision top (above the terrain top z 0 and the
+        // river's 0.012 m sand strips), NoCollision. Before, the deck over land was coplanar with the terrain and hidden
+        // (experiments/bridge_length_r20). Collision is unchanged, so walking physics and RL sensors see the same deck.
+        AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector(0,0,E.CenterM.Z+0.015),FVector(E.SizeM.X,E.SizeM.Y,0.03),FRotator::ZeroRotator,false,Material);
         // Visual railings only (no collision): the RL sensors and walking physics see the same deck as before.
         for (const double Side:{-1.0,1.0})
         {

@@ -3,6 +3,7 @@
 #include "Tests/AutomationEditorCommon.h"
 #include "SketchWorldBuilder.h"
 #include "SketchEntity.h"
+#include "SketchBridgeProbe.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/World.h"
 #include "Materials/MaterialInterface.h"
@@ -466,6 +467,61 @@ bool FSketchRouteSpawnTest::RunTest(const FString&)
         TestTrue(FString(Case.What)+TEXT(": applied"),R.bSuccess);
         TestTrue(FString::Printf(TEXT("%s: spawn %s"),Case.What,*Builder->GetSpawnLocation().ToString()),Builder->GetSpawnLocation().Equals(Case.Expected,0.5));
     }
+    return true;
+}
+
+// R-20: bridge deck ends rest on land and are visible there. Samples 0.25 m inside each deck end along the deck axis
+// (SketchBridgeProbe). Collision: the terrain is under the end and the bridge's own collider is hit there (its top is
+// coplanar with the terrain top z 0, so the scene-wide trace may report either actor; the bridge-only trace is used).
+// Look: the topmost rendered surface is the bridge, >= 0.01 m above the next owner (terrain or sand strip). Route markers
+// (NoCollision game layer, not part of the bridge) are hidden for the probe.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSketchBridgeDeckEndsTest,"SketchWorld.MVP.BridgeDeckEnds",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FSketchBridgeDeckEndsTest::RunTest(const FString&)
+{
+    auto Nearest=[](const TArray<FSketchBridgeSample>& Ss,double S){ const FSketchBridgeSample* B=nullptr;
+        for (const auto& X:Ss) if (!B || FMath::Abs(X.S-S)<FMath::Abs(B->S-S)) B=&X; return B; };
+    auto Build=[this](const TCHAR* Name,FSketchSceneDefinition& S,UWorld*& W)
+    {
+        FString Json; FFileHelper::LoadFileToString(Json,*(FPaths::ProjectContentDir()/TEXT("Scenes")/Name));
+        FString Error;
+        if (!FSketchSceneParser::Parse(Json,S,Error)) { AddError(FString(Name)+TEXT(": ")+Error); return false; }
+        W=FAutomationEditorCommonUtils::CreateNewMap();
+        auto* Builder=W->SpawnActor<ASketchWorldBuilder>();
+        const auto A=Builder->LoadScene(Name);
+        if (!A.bSuccess) { AddError(FString(Name)+TEXT(": ")+A.Error); return false; }
+        for (const auto& M:Builder->GetMarkers()) if (IsValid(M)) M->SetVisibility(false);
+        return true;
+    };
+    for (const TCHAR* Name:{TEXT("baseline.json"),TEXT("drawing_3.json"),TEXT("curved_river.json"),TEXT("drawing_v3_a.json")})
+    {
+        FSketchSceneDefinition S; UWorld* W=nullptr;
+        if (!Build(Name,S,W)) return false;
+        int32 Bridges=0;
+        for (const auto& E:S.Entities)
+        {
+            if (E.Type!=TEXT("bridge")) continue;
+            ++Bridges;
+            const TArray<FSketchBridgeSample> Ss=ProbeBridge(W,E,0.05,0.0);
+            for (const double Side:{-1.0,1.0})
+            {
+                const FSketchBridgeSample* P=Nearest(Ss,Side*(E.SizeM.X/2-0.25));
+                if (!P) { AddError(FString::Printf(TEXT("%s %s: no samples"),Name,*E.Id)); return false; }
+                const FString At=FString::Printf(TEXT("%s %s s=%.2f"),Name,*E.Id,P->S);
+                TestEqual(At+TEXT(": terrain under the deck end"),P->HitWithoutBridge,FString(TEXT("terrain_1")));
+                TestTrue(At+TEXT(": bridge collider at the deck end"),P->bBridgeOnlyHit && P->BridgeOnlyZ>=-0.001);
+                TestEqual(At+TEXT(": bridge is the topmost rendered surface"),P->TopOwner,E.Id);
+                TestTrue(FString::Printf(TEXT("%s: deck top %.3f m >= 0.01 m above %s (%.3f m)"),*At,P->TopZ,*P->SecondOwner,P->SecondZ),
+                    P->TopZ-P->SecondZ>=0.01);
+            }
+        }
+        TestTrue(FString(Name)+TEXT(" has a bridge"),Bridges>0);
+    }
+    FSketchSceneDefinition S; UWorld* W=nullptr;
+    if (!Build(TEXT("gap_bridge.json"),S,W)) return false;
+    const FSketchEntityDefinition* Gap=S.Entities.FindByPredicate([](const FSketchEntityDefinition& E){ return E.Id==TEXT("bridge_1"); });
+    if (!Gap) { AddError(TEXT("gap_bridge.json: missing bridge_1")); return false; }
+    const FSketchBridgeSample* P=Nearest(ProbeBridge(W,*Gap,0.05,0.0),Gap->SizeM.X/2-0.25);
+    TestTrue(TEXT("gap_bridge bridge_1 east end is over the water gap (no terrain under it)"),P && P->HitWithoutBridge.IsEmpty());
     return true;
 }
 #endif
