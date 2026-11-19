@@ -127,6 +127,21 @@ class ExtractTests(unittest.TestCase):
         s, _ = scene(painted())
         self.assertNotIn("outline_m", next(x for x in s["entities"] if x["type"] == "forest"))
 
+    def test_cv_lake_is_not_part_of_the_river(self):  # R-13: blue region off the map edges = lake
+        img = painted()
+        truth = np.zeros((750, 1000), np.uint8)
+        cv2.ellipse(truth, (200, 600), (110, 50), 0, 0, 360, 255, -1); cv2.ellipse(truth, (300, 600), (40, 70), 0, 0, 360, 255, -1)
+        img[truth > 0] = BLUE
+        s, _ = scene(img)
+        e = {x["id"]: x for x in s["entities"]}
+        self.assertAlmostEqual(e["river_1"]["center_m"][0], 25.0, delta=0.15)
+        self.assertNotIn("path_m", e["river_1"])
+        self.assertIn("outline_m", e["lake_1"])
+        got = np.zeros((750, 1000), np.uint8)
+        cv2.fillPoly(got, [np.round(np.array([[x / 0.05, y / 0.04] for x, y in e["lake_1"]["outline_m"]])).astype(np.int32)], 255)
+        self.assertGreaterEqual(((truth > 0) & (got > 0)).sum() / ((truth > 0) | (got > 0)).sum(), 0.85)
+        self.assertIsNone(validate_scene(s))
+
     def test_hybrid_lake_outline(self):  # R-13, hybrid masks
         from extract import entities_from_masks
         river = np.zeros((750, 1000), np.uint8); river[:, 480:520] = 255

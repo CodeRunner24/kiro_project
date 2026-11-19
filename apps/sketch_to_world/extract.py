@@ -6,8 +6,9 @@ Frankenstein split of responsibilities:
   * Deterministic CV on the rectified map (this file): every coordinate and size.
   * scripts/kiro_checks.validate_scene: the same contract the Unreal C++ parser enforces.
 
-Supported drawing language (palette of the combined test drawing): blue river crossing the map top to bottom,
-green forest blob, yellow house (+ tan roof), tan bridge over the river, brown road, red route.
+Supported drawing language (palette of the combined test drawing): blue river crossing the map top to bottom
+(straight or curved), blue lake (a blue region that does not reach a map edge), green forest blob,
+yellow house (+ tan roof), tan bridge over the river, brown road, red route.
 Anything else is reported as unsupported, never guessed.
 """
 import math
@@ -225,7 +226,10 @@ def extract(rectified_bgr, world_size_m):
                  description="Ground covering the declared world.", provenance=dict(geometry="declared world size"))]
 
     # River: per-row extents, straight-box approximation (MVP contract: one straight river, full Y).
-    river = components(close(band(hsv, "river"), 9), 2000)
+    # Blue regions that reach the top or bottom map edge are the river; the others are lakes (R-13).
+    blue = components(close(band(hsv, "river"), 9), 2000)
+    at_edge = lambda c: bbox(c)[1] <= 0.03 * h or bbox(c)[3] >= 0.97 * h
+    river, lakes = [c for c in blue if at_edge(c)], [c for c in blue if not at_edge(c)]
     if not river:
         raise DrawingError("No blue river found; the MVP contract needs one river crossing the map")
     rv = np.maximum.reduce(river)  # the bridge deck splits the river into an upper and a lower part
@@ -300,6 +304,19 @@ def extract(rectified_bgr, world_size_m):
         ents.append(fe)
         report["objects"][f"forest_{i}"] = dict(bbox_px=[x0, y0, x1, y1], area_px=int(c.sum() // 255), drawn_tree_crowns=len(inside),
                                                 ellipse_iou=round(ellipse_iou(c), 3), outline_points=len(outline or []))
+
+    # Lakes: blue regions that do not reach a map edge; outline only when the bbox disc does not fit.
+    for i, c in enumerate(sorted(lakes, key=lambda q: bbox(q)[0]), 1):
+        x0, y0, x1, y1 = bbox(c)
+        le = dict(id=f"lake_{i}", type="lake", center_m=m((x0 + x1) / 2, (y0 + y1) / 2) + [0.0],
+                  size_m=[round((x1 - x0) * sx, 3), round((y1 - y0) * sy, 3), 0.2], material_type="water", drawing_color="blue",
+                  description="", provenance=dict(geometry="cv: bbox of a blue region that does not reach a map edge"))
+        outline = region_outline(c, sx, sy)
+        if outline:
+            le["outline_m"] = outline; le["provenance"]["outline"] = "cv: contour polygon"
+        ents.append(le)
+        report["objects"][f"lake_{i}"] = dict(bbox_px=[x0, y0, x1, y1], area_px=int(c.sum() // 255), ellipse_iou=round(ellipse_iou(c), 3),
+                                              outline_points=len(outline or []))
 
     # Road: largest brown stroke outside houses/forests -> skeleton centerline + mean width.
     brown = band(hsv, "brown")
