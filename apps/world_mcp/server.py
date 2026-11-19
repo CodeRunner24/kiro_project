@@ -54,8 +54,10 @@ def build_server(store=None, playtests=None, editor_sync=None):
                           on_conflict: str = "fail") -> dict:
         """Preview or apply a validated, versioned patch.
         operations: {"op":"update","id":ID,"set":{center_m|size_m|material_type|description|drawing_color|
-                    yaw_deg|path_m|width_m|tree_points_m|outline_m}},
+                    yaw_deg|path_m|width_m|tree_points_m|outline_m|variant},"unset":[path_m|width_m|outline_m]},
                     {"op":"add","entity":{...full entity...}}, {"op":"delete","id":ID}.
+        unset removes a shape field (curved river -> straight, outline removed). A river path_m or an outline_m raises
+        the world to schema_version 3 (returned as schema_version before/after).
         expected_revision must equal the current revision. Contract violations apply nothing.
         on_conflict (when a patch touches a manual user edit): fail (default) | keep_user | take_patch.
         Returns created/updated/unchanged/deleted, conflicts, bridge_checks_after and new_revision."""
@@ -126,11 +128,19 @@ def build_server(store=None, playtests=None, editor_sync=None):
     @mcp.tool()
     def capture_editor_view(world: str, view: str = "perspective") -> dict:
         """Capture the Unreal Editor viewport (view: perspective | overview) framed on the world's size.
-        Returns the PNG path and sha256; read the image file to see it. Call sync_to_editor first."""
+        Returns the PNG path and sha256; read the image file to see it. Call sync_to_editor first.
+        editor_check.shows_world says whether the editor level holds this world's current effective scene (the
+        editor is shared); when it is false, a warning is returned and the image is not this world revision."""
         scene = store.effective(world)
         if view not in ("perspective", "overview"):
             raise ToolError("view must be 'perspective' or 'overview'")
-        return dict(world=world, revision=scene["scene_revision"], **editor_sync.capture(scene["world_size_m"], view))
+        check = editor_sync.shows(scene)
+        out = dict(world=world, revision=scene["scene_revision"], editor_check=check,
+                   **editor_sync.capture(scene["world_size_m"], view))
+        if not check.get("shows_world"):
+            out["warning"] = (f"The editor does not hold {world} r{scene['scene_revision']} "
+                              f"({check.get('reason') or check.get('message') or check.get('error')}); do not label this image as that revision.")
+        return out
 
     @mcp.tool()
     def pull_editor_edits(world: str, mode: str = "preview") -> dict:

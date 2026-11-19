@@ -213,7 +213,8 @@ def check_scenes():
         for name in missed:
             bad += 1
             print(f"FAIL validator self-test accepted bad scene: {name}")
-    print(f"scenes: {len(files)} checked, {bad} problem(s)")
+    runtime = sum(os.path.basename(f).startswith("studio_") for f in files)  # git-ignored Studio sessions
+    print(f"scenes: {len(files)} checked ({len(files) - runtime} tracked fixtures + {runtime} runtime studio_*.json), {bad} problem(s)")
     return bad == 0
 
 

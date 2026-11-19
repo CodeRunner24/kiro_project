@@ -73,6 +73,17 @@ def _loads(value):
     return json.loads(value) if isinstance(value, str) else value
 
 
+def _same(a, b, tol=1e-6):
+    """Structural equality with a numeric tolerance (the engine re-serializes the synced document)."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(_same(a[k], b[k], tol) for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(_same(x, y, tol) for x, y in zip(a, b))
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)) and not isinstance(a, bool) and not isinstance(b, bool):
+        return abs(a - b) <= tol * max(1.0, abs(a), abs(b))
+    return a == b
+
+
 class EditorSync:
     def __init__(self, editor=None, capture_dir=CAPTURE_DIR):
         self.editor = editor or UnrealEditor(timeout=120)
@@ -102,6 +113,21 @@ class EditorSync:
 
     def summary(self):
         return _loads(self.editor.call(SW, "get_sync_summary", builder=self.find_builder()))
+
+    @editor_errors
+    def shows(self, scene):
+        """Does the open editor level hold this scene? Compares the builder's last synced document (engine memory,
+        get_sync_document) with the scene, ignoring the rebased scene_revision/base_revision. The editor is shared
+        (Studio, experiments, Kiro), so a capture is labelled with what the engine says it holds."""
+        raw = self.editor.call(SW, "get_sync_document", builder=self.find_builder())
+        doc = _loads(raw) if raw else None
+        strip = lambda s: {k: v for k, v in s.items() if k not in ("scene_revision", "base_revision")}
+        if not doc:
+            return dict(shows_world=False, method="sync_document", reason="the editor builder has no synced document")
+        same = _same(strip(doc), strip(scene))
+        return dict(shows_world=same, method="sync_document", editor_document_revision=doc.get("scene_revision"),
+                    editor_entity_ids=sorted(e["id"] for e in doc.get("entities", [])),
+                    reason="" if same else "the editor holds a different scene; call sync_to_editor for this world first")
 
     def labels(self):
         """[(label, actor refPath)] of every editor-sync actor, read through the editor's own tools."""

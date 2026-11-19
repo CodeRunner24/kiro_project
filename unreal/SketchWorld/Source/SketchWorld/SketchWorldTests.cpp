@@ -371,4 +371,101 @@ bool FSketchEditorSyncTest::RunTest(const FString&)
     TestEqual(TEXT("Sync after clear restarts at revision 1"),static_cast<int32>(R4->GetNumberField(TEXT("revision"))),1);
     return true;
 }
+
+namespace
+{
+TSharedPtr<FJsonObject> LoadSceneObject(const TCHAR* Name)
+{
+    FString J; FFileHelper::LoadFileToString(J,*(FPaths::ProjectContentDir()/TEXT("Scenes")/Name));
+    TSharedPtr<FJsonObject> O; FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(J),O); return O;
+}
+FString SceneText(const TSharedPtr<FJsonObject>& O)
+{ FString Out; FJsonSerializer::Serialize(O.ToSharedRef(),TJsonWriterFactory<>::Create(&Out)); return Out; }
+TSharedPtr<FJsonObject> SceneEntity(const TSharedPtr<FJsonObject>& O,const TCHAR* Id)
+{
+    for (const auto& V:O->GetArrayField(TEXT("entities"))) if (V->AsObject()->GetStringField(TEXT("id"))==Id) return V->AsObject();
+    return nullptr;
+}
+TArray<TSharedPtr<FJsonValue>> PointList(std::initializer_list<FVector2D> Ps)
+{
+    TArray<TSharedPtr<FJsonValue>> A;
+    for (const auto& P:Ps) A.Add(MakeShared<FJsonValueArray>(TArray<TSharedPtr<FJsonValue>>{MakeShared<FJsonValueNumber>(P.X),MakeShared<FJsonValueNumber>(P.Y)}));
+    return A;
+}
+void SetPoint(const TSharedPtr<FJsonObject>& O,const TCHAR* Field,int32 Index,FVector2D P)
+{
+    TArray<TSharedPtr<FJsonValue>> A=O->GetArrayField(Field);
+    A[Index]=PointList({P})[0]; O->SetArrayField(Field,A);
+}
+}
+
+// Review follow-up: C++ negative cases for the v3 path/outline/route rules, same messages as kiro_checks.validate_scene.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSketchContractNegativesTest,"SketchWorld.MVP.ContractNegatives",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FSketchContractNegativesTest::RunTest(const FString&)
+{
+    const TCHAR* RiverMsg=TEXT("River path_m requires schema_version 3: 2..200 points from y=0 to y=world height with increasing y, width_m 0.5..200, land on both banks");
+    const TCHAR* OutlineMsg=TEXT("outline_m only on forest/lake/meadow/field/sand (schema_version 3): 3..64 [x, y] points inside the world");
+    const TCHAR* RouteMsg=TEXT("route_m must be 2..500 [x, y] points inside the world (or empty)");
+    auto Expect=[this](const TCHAR* What,const TSharedPtr<FJsonObject>& O,const TCHAR* Msg)
+    {
+        FSketchSceneDefinition S; FString Error;
+        TestFalse(FString(What)+TEXT(" rejected"),FSketchSceneParser::Parse(SceneText(O),S,Error));
+        TestEqual(FString(What)+TEXT(" message"),Error,FString(Msg));
+    };
+    for (const TCHAR* Name:{TEXT("curved_river.json"),TEXT("outlines_v3.json")})
+    { FSketchSceneDefinition S; FString Error; TestTrue(FString(Name)+TEXT(" parses"),FSketchSceneParser::Parse(SceneText(LoadSceneObject(Name)),S,Error)); }
+    auto C=LoadSceneObject(TEXT("curved_river.json")); C->SetNumberField(TEXT("schema_version"),2);
+    Expect(TEXT("river path in schema 2"),C,RiverMsg);
+    C=LoadSceneObject(TEXT("curved_river.json")); SetPoint(SceneEntity(C,TEXT("river_1")),TEXT("path_m"),2,FVector2D(25,6));
+    Expect(TEXT("river path not increasing"),C,RiverMsg);
+    C=LoadSceneObject(TEXT("curved_river.json")); SetPoint(SceneEntity(C,TEXT("river_1")),TEXT("path_m"),1,FVector2D(3,6));
+    Expect(TEXT("river path touches edge"),C,RiverMsg);
+    C=LoadSceneObject(TEXT("curved_river.json")); SceneEntity(C,TEXT("house_1"))->SetArrayField(TEXT("path_m"),PointList({{1,1},{2,2}}));
+    Expect(TEXT("path_m on house"),C,TEXT("path_m only on road, fence or river"));
+    C=LoadSceneObject(TEXT("curved_river.json")); SceneEntity(C,TEXT("house_1"))->SetArrayField(TEXT("outline_m"),PointList({{48,8},{52,8},{50,12}}));
+    Expect(TEXT("outline on house"),C,OutlineMsg);
+    auto O=LoadSceneObject(TEXT("outlines_v3.json")); O->SetNumberField(TEXT("schema_version"),2);
+    Expect(TEXT("outline in schema 2"),O,OutlineMsg);
+    O=LoadSceneObject(TEXT("outlines_v3.json")); SceneEntity(O,TEXT("forest_1"))->SetArrayField(TEXT("outline_m"),PointList({{7,7},{13,7}}));
+    Expect(TEXT("outline too short"),O,OutlineMsg);
+    O=LoadSceneObject(TEXT("outlines_v3.json")); SceneEntity(O,TEXT("forest_1"))->SetArrayField(TEXT("outline_m"),PointList({{7,7},{13,7},{10,-1}}));
+    Expect(TEXT("outline outside world"),O,OutlineMsg);
+    C=LoadSceneObject(TEXT("curved_river.json")); SetPoint(C,TEXT("route_m"),1,FVector2D(61,29));
+    Expect(TEXT("route outside world"),C,RouteMsg);
+    C=LoadSceneObject(TEXT("curved_river.json")); C->SetArrayField(TEXT("route_m"),PointList({{12,29}}));
+    Expect(TEXT("route single point"),C,RouteMsg);
+    return true;
+}
+
+// Review follow-up (R-16): play mode spawns at the route start only when playtest start_problem would accept it.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSketchRouteSpawnTest,"SketchWorld.MVP.RouteStartSpawn",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FSketchRouteSpawnTest::RunTest(const FString&)
+{
+    auto C=LoadSceneObject(TEXT("curved_river.json"));
+    FSketchSceneDefinition S; FString Error;
+    TestTrue(TEXT("curved_river parses"),FSketchSceneParser::Parse(SceneText(C),S,Error));
+    TestFalse(TEXT("Route start on land is free"),ASketchWorldBuilder::IsBlockedStart(S,FVector2D(12,29)));
+    TestTrue(TEXT("Curved channel is water"),ASketchWorldBuilder::IsBlockedStart(S,FVector2D(25,12)));
+    TestFalse(TEXT("Inside the river bbox but off the curved channel is land"),ASketchWorldBuilder::IsBlockedStart(S,FVector2D(30,12)));
+    TestFalse(TEXT("Bridge deck over water is free"),ASketchWorldBuilder::IsBlockedStart(S,FVector2D(36,29)));
+    TestTrue(TEXT("House is blocked"),ASketchWorldBuilder::IsBlockedStart(S,FVector2D(50,10)));
+    UWorld* W=FAutomationEditorCommonUtils::CreateNewMap();
+    auto* Builder=W->SpawnActor<ASketchWorldBuilder>();
+    const FVector Bank(22*50.0,40*50.0,100);  // LeftBank = min(x - width/2) = 22 m, at half the world height
+    const struct { FVector2D Start; FVector Expected; const TCHAR* What; } Cases[]={
+        {FVector2D(12,29),FVector(1200,2900,100),TEXT("land start")},
+        {FVector2D(25,12),Bank,TEXT("water start falls back to the bank")},
+        {FVector2D(30,12),FVector(3000,1200,100),TEXT("land start inside the river bbox")},
+        {FVector2D(50,10),Bank,TEXT("house start falls back to the bank")}};
+    int32 Rev=0;
+    for (const auto& Case:Cases)
+    {
+        SetPoint(C,TEXT("route_m"),0,Case.Start);
+        C->SetNumberField(TEXT("base_revision"),Rev); C->SetNumberField(TEXT("scene_revision"),++Rev);
+        const auto R=Builder->ApplyJson(SceneText(C));
+        TestTrue(FString(Case.What)+TEXT(": applied"),R.bSuccess);
+        TestTrue(FString::Printf(TEXT("%s: spawn %s"),Case.What,*Builder->GetSpawnLocation().ToString()),Builder->GetSpawnLocation().Equals(Case.Expected,0.5));
+    }
+    return true;
+}
 #endif

@@ -36,6 +36,9 @@ class FakeEditor:
                                    revision=1, entity_count=n))
         if tool == "get_sync_summary":
             return json.dumps(dict(revision=1, entities=[]))
+        if tool == "get_sync_document":  # the builder keeps the last applied document, rebased (revision 7 here)
+            sent = [a["scene_json"] for _, t, a in self.calls if t == "apply_scene_json"]
+            return json.dumps({**json.loads(sent[-1]), "scene_revision": 7, "base_revision": 6}) if sent else ""
         if tool == "CaptureViewport":
             return dict(image=dict(mimeType="image/png", data=base64.b64encode(PNG).decode()),
                         cameraLocation=args["captureTransform"]["location"], cameraRotation={}, cameraFOV=90)
@@ -90,6 +93,20 @@ class EditorSyncTests(unittest.TestCase):
         for out in (sync.sync(self.scene), sync.capture([100, 75]), sync.play_in_editor(), sync.stop_play()):
             self.assertEqual(out["error"], "editor_unavailable")
             self.assertIn("127.0.0.1:8001", out["message"])
+
+    def test_shows_compares_the_editor_document_with_the_world(self):  # R-15 review: captures name what the editor holds
+        sync = EditorSync(FakeEditor())
+        self.assertFalse(sync.shows(self.scene)["shows_world"])  # nothing synced yet
+        sync.sync(self.scene)
+        same = sync.shows(self.scene)
+        self.assertTrue(same["shows_world"], same)
+        self.assertEqual(same["editor_document_revision"], 7)  # rebased revision is ignored
+        other = self.store.patch("demo", 1, [dict(op="update", id="river_1", set=dict(size_m=[22.0, 75.0, 0.2]))], "apply")
+        self.assertTrue(other["applied"])
+        moved = sync.shows(self.store.effective("demo"))
+        self.assertFalse(moved["shows_world"])
+        self.assertIn("sync_to_editor", moved["reason"])
+        self.assertEqual(EditorSync(FakeEditor(unavailable=True)).shows(self.scene)["error"], "editor_unavailable")
 
     def test_capture_saves_engine_png_with_hash(self):  # R-15
         fake = FakeEditor()

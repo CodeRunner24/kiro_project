@@ -22,6 +22,7 @@ FIXTURES = os.path.join(ROOT, "unreal", "SketchWorld", "Content", "Scenes")
 NAME = re.compile(r"^[A-Za-z0-9_\-]{1,64}$")
 ENTITY_FIELDS = {"center_m", "size_m", "material_type", "description", "drawing_color",
                  "yaw_deg", "path_m", "width_m", "tree_points_m", "outline_m", "variant"}  # the rest is checked by validate_scene
+UNSETTABLE = {"path_m", "width_m", "outline_m"}  # update.unset: curved -> straight river, outline removed (R-12/R-13)
 OVERRIDABLE = {"material_type", "description", "variant"}  # variant: R-19c user look choice
 OVERRIDE_SOURCES = ("manual_edit", "user_choice")
 
@@ -113,6 +114,11 @@ def river_bank_polygon(river):
     if not path or len(path) < 2:
         return None
     return [[x - hw, y] for x, y in path] + [[x + hw, y] for x, y in reversed(path)]
+
+
+def uses_v3(scene):
+    """True when the scene has a schema-3-only field: a river path_m or any outline_m (R-12/R-13)."""
+    return any((e["type"] == "river" and "path_m" in e) or "outline_m" in e for e in scene["entities"])
 
 
 def bridge_checks(entities):
@@ -308,9 +314,13 @@ class WorldStore:
                         continue  # the user's edited entity stays
                 new["entities"].remove(by_id.pop(eid))
                 continue
-            fields = op.get("set")
-            if not isinstance(fields, dict) or not fields or not set(fields) <= ENTITY_FIELDS:
+            fields, unset = op.get("set", {}), op.get("unset", [])
+            if not isinstance(unset, list) or not set(unset) <= UNSETTABLE or set(unset) & set(fields if isinstance(fields, dict) else {}):
+                raise ToolError(f"operations[{i}]: update.unset must list only {sorted(UNSETTABLE)}, none of them also in set")
+            if not isinstance(fields, dict) or not (fields or unset) or not set(fields) <= ENTITY_FIELDS:
                 raise ToolError(f"operations[{i}]: update.set must use only {sorted(ENTITY_FIELDS)}")
+            for k in unset:
+                by_id[eid].pop(k, None)
             for k, v in fields.items():
                 if k in ("center_m", "size_m"):
                     v = _vec(v, 3, k)
@@ -327,6 +337,8 @@ class WorldStore:
                         ov.pop(c["entity"], None)
         ov = {k: v for k, v in ov.items() if k in by_id}
         new["scene_revision"], new["base_revision"] = current + 1, current
+        if new["schema_version"] < 3 and uses_v3(new):  # lowest version the scene needs (scene-contract steering)
+            new["schema_version"] = 3
         err = validate_scene(new)
         old_ids = {e["id"]: e for e in old["entities"]}
         diff = dict(created=[e["id"] for e in new["entities"] if e["id"] not in old_ids],
@@ -341,6 +353,7 @@ class WorldStore:
         no_change = not (diff["created"] or diff["deleted"] or diff["updated"])
         result = dict(world=world, mode=mode, base_revision=current, conflicts=conflicts, on_conflict=on_conflict,
                       contract_error=err, no_change=no_change, **diff,
+                      schema_version=dict(before=old["schema_version"], after=new["schema_version"]),
                       bridge_checks_after=bridge_checks(effective["entities"]) if not err else [],
                       preserved_user_overrides={k: v for k, v in ov.items()})
         if err or (conflicts and on_conflict == "fail"):

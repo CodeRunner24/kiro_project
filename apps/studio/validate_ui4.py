@@ -4,10 +4,12 @@ drawing v3-A (code-drawn) -> CV -> inspector names the river polyline and the po
 pick a terrain look (variant card) -> build -> pick a forest look after the build (recorded as a user override) ->
 real Unreal render -> real playtest (badge r1) -> Show in Unreal Editor (only if the editor answers) -> revision with
 drawing v3-B (ambiguous-match list or 'No ambiguous matches', choices listed as kept) -> apply -> playtest (badge r2) -> TR toggle.
-Screenshots: apps/studio/validation/ui4_*.png. Exit 0 only when every check passes and the page has no errors.
+Screenshots: apps/studio/validation/ui4_*.png, or the folder in STUDIO_VALIDATION_OUT (so a re-run does not overwrite
+committed evidence). Exit 0 only when every check passes and the page has no errors.
 Needs the built Unreal project and the app on :3017 (apps/studio/start.ps1).
 """
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -16,7 +18,7 @@ from playwright.sync_api import sync_playwright
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-OUT = HERE / "validation"; OUT.mkdir(exist_ok=True)
+OUT = Path(os.environ.get("STUDIO_VALIDATION_OUT") or HERE / "validation"); OUT.mkdir(parents=True, exist_ok=True)
 SESSIONS = ROOT / "runtime/studio_sessions"
 SCENES = ROOT / "unreal/SketchWorld/Content/Scenes"
 TERRAIN_LOOK, FOREST_LOOK = "autumn", "pine"

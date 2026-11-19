@@ -70,5 +70,39 @@ class OptimalMatchingTests(unittest.TestCase):  # R-14
         self.assertTrue(all(x["margin"] == float("inf") for x in m if x["type"] in ("river", "bridge", "terrain")))
 
 
+PATH = [[24, 0], [28, 20], [24, 40]]
+
+
+class ShapeChangeTests(unittest.TestCase):  # R-12/R-13: v3 shape fields present on one side only
+    def test_straight_to_curved_river_sets_path_and_flags_match(self):
+        new = copy.deepcopy(BASE); new["entities"][1].update(path_m=PATH, width_m=6)
+        ops, m = diff(BASE, new)
+        self.assertEqual(ops, [dict(op="update", id="river_1", set=dict(path_m=PATH, width_m=6))])
+        rm = next(x for x in m if x["type"] == "river")
+        self.assertEqual((rm["shape_change"], rm["needs_confirmation"]), ("straight → curved", True))
+
+    def test_curved_to_straight_river_unsets_path(self):
+        old = copy.deepcopy(BASE); old["entities"][1].update(path_m=PATH, width_m=6)
+        ops, m = diff(old, copy.deepcopy(BASE))
+        self.assertEqual(ops, [dict(op="update", id="river_1", set={}, unset=["path_m", "width_m"])])
+        self.assertEqual(next(x for x in m if x["type"] == "river")["shape_change"], "curved → straight")
+
+    def test_outline_added_and_removed(self):
+        lake = dict(id="lake_1", type="lake", center_m=[45, 30, 0], size_m=[8, 6, .2])
+        outline = [[41, 27], [49, 27], [45, 33]]
+        old = copy.deepcopy(BASE); old["entities"].append(lake)
+        new = copy.deepcopy(old); new["entities"][-1]["outline_m"] = outline
+        ops, m = diff(old, new)
+        self.assertEqual(ops, [dict(op="update", id="lake_1", set=dict(outline_m=outline))])
+        self.assertEqual(next(x for x in m if x["type"] == "lake")["shape_change"], "outline added")
+        ops, m = diff(new, old)
+        self.assertEqual(ops, [dict(op="update", id="lake_1", set={}, unset=["outline_m"])])
+        self.assertEqual(next(x for x in m if x["type"] == "lake")["shape_change"], "outline removed")
+
+    def test_same_shape_has_no_flag(self):
+        _, m = diff(BASE, copy.deepcopy(BASE))
+        self.assertFalse(any("shape_change" in x for x in m))
+
+
 if __name__ == "__main__":
     unittest.main()

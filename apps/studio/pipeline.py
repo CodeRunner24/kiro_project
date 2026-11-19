@@ -26,7 +26,7 @@ from extract import build_scene, entities_from_masks, extract, merge_semantics, 
 from revision import diff  # noqa: E402
 from legend import add_reason  # noqa: E402
 from world_store import WorldStore, ToolError, river_bank_polygon  # noqa: E402
-from playtest import Playtests  # noqa: E402
+from playtest import Playtests, start_problem  # noqa: E402
 from kiro_checks import validate_scene, VARIANTS, OUTLINE_TYPES  # noqa: E402
 
 SCENES = ROOT / "unreal/SketchWorld/Content/Scenes"
@@ -473,7 +473,12 @@ def play_world(sess):
     # A fresh -game process starts at revision 0; present the effective world as r1/base 0 (same as render()).
     (SCENES / f"{fixture}.json").write_text(json.dumps({**scene, "scene_revision": 1, "base_revision": 0}, ensure_ascii=False), encoding="utf-8")
     proc = subprocess.Popen(play_command(fixture))
-    sess.log("play", "Oyun penceresi açıldı", pid=proc.pid, fixture=fixture)
+    route = scene.get("route_m") or []
+    # Unreal spawns at the route start only when it passes the same water/house rule (ASketchWorldBuilder::IsBlockedStart).
+    problem = start_problem(route[0], scene) if route else None
+    bank = bool(problem) and ("water" in problem or "house" in problem)  # the engine-limit rule only applies to RL resets
+    note = f"; rota başlangıcı kullanılamadı ({problem}), oyuncu kıyıda başlar" if bank else ""
+    sess.log("play", "Oyun penceresi açıldı" + note, pid=proc.pid, fixture=fixture, start_problem=problem)
     return proc.pid
 
 
@@ -609,10 +614,13 @@ def plan_revision(sess, img_path, world_m, mode):
     finite = lambda m: {**m, "margin": None if math.isinf(m["margin"]) else m["margin"]}  # strict JSON: no Infinity
     matches = [finite(m) for m in matches]
     ambiguous = [m for m in matches if m["ambiguous"]]  # R-14: the user confirms these identities
-    if ambiguous:  # R-19a: the derived interpretation marks them too
+    reshaped = [m for m in matches if m.get("shape_change")]  # R-12/R-13: straight <-> curved river, outline added/removed
+    if ambiguous or reshaped:  # R-19a: the derived interpretation marks them too
         by_id = {e["id"]: e for e in new["entities"]}
         for m in ambiguous:
             add_reason(by_id[m["new_extraction_id"]], "ambiguous identity match with the previous revision (R-14)")
+        for m in reshaped:
+            add_reason(by_id[m["new_extraction_id"]], f"shape changed since the previous revision: {m['shape_change']} (R-12/R-13)")
         sub.path("scene.json").write_text(json.dumps(new, indent=2, ensure_ascii=False), encoding="utf-8")
     sess.path("revision_plan.json").write_text(json.dumps(dict(ops=ops, matches=matches, ambiguous=ambiguous, expected=old["scene_revision"],
                                                                conflicts=prev.get("conflicts", []),

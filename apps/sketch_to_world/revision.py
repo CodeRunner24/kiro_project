@@ -4,6 +4,8 @@ Entities are matched per type by an optimal assignment (R-14; labels/ids from th
 cost = center distance + 0.5 x (|dx size| + |dy size|), solved with scipy's linear_sum_assignment.
 Matched entities keep the OLD id; only geometry that moved more than a tolerance becomes an update.
 A match is `ambiguous` when another old entity of the same type costs less than AMBIGUOUS_MARGIN_M more.
+A v3 shape field on one side only (straight <-> curved river, outline added/removed) becomes update.set / update.unset,
+and the match gets shape_change + needs_confirmation; WorldStore.patch raises schema_version to 3 when needed.
 """
 import math
 
@@ -15,6 +17,16 @@ TOL_M = 0.35          # extraction jitter below this is not a change
 MAX_MATCH_M = 8.0     # farther than this -> delete + add, never a silent move
 AMBIGUOUS_MARGIN_M = 1.5
 _GATED = 1e6          # cost of a pair whose centers are farther apart than MAX_MATCH_M
+SHAPE = ("path_m", "width_m", "outline_m")  # v3 shape fields: added via update.set, removed via update.unset
+
+
+def _shape_change(o, n):
+    """'straight → curved' / 'curved → straight' for a river, 'outline added' / 'outline removed', else None."""
+    if o["type"] == "river" and ("path_m" in o) != ("path_m" in n):
+        return "straight → curved" if "path_m" in n else "curved → straight"
+    if ("outline_m" in o) != ("outline_m" in n):
+        return "outline added" if "outline_m" in n else "outline removed"
+    return None
 
 
 def _changed(a, b):
@@ -67,12 +79,19 @@ def diff(old_scene, new_scene):
         fields = {k: n[k] for k in GEOM if k in n and k in best and _changed(best[k], n[k])}
         if "yaw_deg" in n and "yaw_deg" not in best and abs(n["yaw_deg"]) > 0.5:
             fields["yaw_deg"] = n["yaw_deg"]
-        matches.append(dict(old_id=best["id"], new_extraction_id=n["id"], type=n["type"],
-                            center_shift_m=round(math.dist(best["center_m"][:2], n["center_m"][:2]), 3), changed=sorted(fields),
-                            cost=round(cost, 3), margin=margin if math.isinf(margin) else round(margin, 3), candidates=n_cand,
-                            ambiguous=n_cand >= 2 and margin < AMBIGUOUS_MARGIN_M))
-        if fields:
-            ops.append(dict(op="update", id=best["id"], set=fields))
+        # Contract v3 shape fields present on one side only (R-12/R-13): straight <-> curved river, outline added/removed.
+        fields.update({k: n[k] for k in SHAPE if k in n and k not in best})
+        unset = sorted(k for k in SHAPE if k in best and k not in n)
+        shape = _shape_change(best, n)
+        match = dict(old_id=best["id"], new_extraction_id=n["id"], type=n["type"],
+                     center_shift_m=round(math.dist(best["center_m"][:2], n["center_m"][:2]), 3), changed=sorted(fields) + unset,
+                     cost=round(cost, 3), margin=margin if math.isinf(margin) else round(margin, 3), candidates=n_cand,
+                     ambiguous=n_cand >= 2 and margin < AMBIGUOUS_MARGIN_M)
+        if shape:
+            match.update(shape_change=shape, needs_confirmation=True)
+        matches.append(match)
+        if fields or unset:
+            ops.append(dict(op="update", id=best["id"], set=fields, **(dict(unset=unset) if unset else {})))
     for o in old:
         if o["id"] not in used and o["type"] != "terrain":
             ops.append(dict(op="delete", id=o["id"]))

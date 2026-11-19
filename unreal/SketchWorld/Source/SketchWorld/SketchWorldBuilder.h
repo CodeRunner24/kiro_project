@@ -31,8 +31,11 @@ public:
     int32 GetEntityCount() const { return Entities.Num(); }
     int32 GetSceneRevision() const { return SceneRevision; }
     // Last document applied by ApplySceneJsonText in an editor level (Play In Editor plays it).
-    FString GetEditorSyncDocument() const;
+    // Also read by capture_editor_view to check which world the editor shows (R-15).
+    UFUNCTION(BlueprintCallable) FString GetEditorSyncDocument() const;
     FVector GetSpawnLocation() const { return SpawnLocation; }
+    // True when a start point is on water (not on a bridge) or in a house: playtest start_problem's rule.
+    static bool IsBlockedStart(const FSketchSceneDefinition& S, const FVector2D& P);
     // Game layer (R-16): builder-owned, NoCollision route markers; not entities.
     const TArray<TObjectPtr<UStaticMeshComponent>>& GetMarkers() const { return Markers; }
     // True exactly once, when the pawn is within 1.5 m (XY) of the route goal; stores the time since the first call.

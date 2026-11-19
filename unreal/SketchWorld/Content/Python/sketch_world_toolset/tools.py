@@ -44,6 +44,19 @@ class SketchWorldTools(unreal.ToolsetDefinition):
 
     @toolset_registry.tool_call
     @staticmethod
+    def get_sync_document(builder: unreal.SketchWorldBuilder) -> str:
+        """Returns the last scene document applied by apply_scene_json in this editor level (rebased revision).
+
+        Args:
+            builder: The SketchWorldBuilder actor in the current level.
+
+        Returns:
+            Scene JSON text, or an empty string when nothing was synced since the editor started or the last clear.
+        """
+        return builder.get_editor_sync_document()
+
+    @toolset_registry.tool_call
+    @staticmethod
     def clear_generated(builder: unreal.SketchWorldBuilder) -> bool:
         """Destroys all generated entities, markers and dressing; the revision restarts at 0.
 

@@ -170,6 +170,31 @@ void ASketchWorldBuilder::ClearGenerated()
     if (GetWorld() && GetWorld()->WorldType==EWorldType::Editor) SyncDocs().Remove(SyncKey());
 }
 
+bool ASketchWorldBuilder::IsBlockedStart(const FSketchSceneDefinition& S, const FVector2D& P)
+{
+    // Mirror of apps/world_mcp/playtest.py start_problem (water and house rules; bboxes ignore yaw there too).
+    auto Inside=[&P](const FSketchEntityDefinition& E,double Margin)
+    { return FMath::Abs(P.X-E.CenterM.X)<=E.SizeM.X/2+Margin && FMath::Abs(P.Y-E.CenterM.Y)<=E.SizeM.Y/2+Margin; };
+    auto OnWater=[&](const FSketchEntityDefinition& R)
+    {
+        if (R.PathM.Num()<2) return Inside(R,0.4);
+        double Cx=R.PathM.Last().X;
+        if (P.Y<=R.PathM[0].Y) Cx=R.PathM[0].X;
+        else for (int32 I=1;I<R.PathM.Num();++I)
+            if (P.Y<=R.PathM[I].Y)
+            { const FVector2D& A=R.PathM[I-1]; const FVector2D& B=R.PathM[I]; Cx=A.X+(B.X-A.X)*(P.Y-A.Y)/FMath::Max(B.Y-A.Y,1e-9); break; }
+        return FMath::Abs(P.X-Cx)<=R.WidthM/2+0.4;
+    };
+    bool bWater=false, bBridge=false;
+    for (const auto& E:S.Entities)
+    {
+        if (E.Type==TEXT("river") && OnWater(E)) bWater=true;
+        if (E.Type==TEXT("bridge") && Inside(E,-0.4)) bBridge=true;
+        if (E.Type==TEXT("house") && Inside(E,0.4)) return true;
+    }
+    return bWater && !bBridge;
+}
+
 FString ASketchWorldBuilder::SyncKey() const { return UWorld::RemovePIEPrefix(GetPathName()); }
 FString ASketchWorldBuilder::GetEditorSyncDocument() const { return SyncDocs().FindRef(SyncKey()); }
 
@@ -237,7 +262,12 @@ FSketchApplyResult ASketchWorldBuilder::ApplyJson(const FString& Json)
     const double X=S.WorldSizeM.X*100,Y=S.WorldSizeM.Y*100;
     double LeftBank=River->CenterM.X-River->SizeM.X/2;
     if (River->PathM.Num()>=2) { LeftBank=TNumericLimits<double>::Max(); for (const auto& P:River->PathM) LeftBank=FMath::Min(LeftBank,P.X-River->WidthM/2); }
-    SpawnLocation=S.RouteM.Num()>0?FVector(S.RouteM[0].X*100,S.RouteM[0].Y*100,100):FVector(LeftBank*50.0,Y/2,100);
+    // Play mode / PIE spawn at the route start, unless it is on water or in a house (same rule as playtest
+    // start_problem); then the bank spawn. RL resets pass their own validated start.
+    const bool bRouteSpawn=S.RouteM.Num()>0 && !IsBlockedStart(S,S.RouteM[0]);
+    if (S.RouteM.Num()>0 && !bRouteSpawn)
+        UE_LOG(LogTemp,Display,TEXT("SketchWorld route start (%.2f, %.2f) m is on water or in a house; spawning on the bank"),S.RouteM[0].X,S.RouteM[0].Y);
+    SpawnLocation=bRouteSpawn?FVector(S.RouteM[0].X*100,S.RouteM[0].Y*100,100):FVector(LeftBank*50.0,Y/2,100);
     BuildGameLayer(S);
     BuildSurroundings(S);
     ConfigureCamera(S.WorldSizeM);

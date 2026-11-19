@@ -141,6 +141,40 @@ class StoreTests(unittest.TestCase):
         self.assertIn("inside the world", r["contract_error"])
         self.assertEqual(self.store.revision("combined"), 1)
 
+    def _curve(self):
+        river = next(e for e in self.store.effective("demo")["entities"] if e["id"] == "river_1")
+        (cx, h) = river["center_m"][0], river["size_m"][1]
+        return [[cx, 0.0], [cx + 2.0, h / 2], [cx, h]]
+
+    def test_straight_to_curved_river_raises_schema_and_back(self):  # R-12: ops shaped like revision.diff output
+        old_version = self.store.base("demo")["schema_version"]
+        self.assertLess(old_version, 3)
+        curve = [dict(op="update", id="river_1", set=dict(path_m=self._curve(), width_m=8.0))]
+        r = self.store.patch("demo", 1, curve, "apply")
+        self.assertTrue(r["applied"], r.get("reason"))
+        self.assertEqual(r["schema_version"], dict(before=old_version, after=3))
+        river = next(e for e in self.store.effective("demo")["entities"] if e["id"] == "river_1")
+        self.assertEqual((river["path_m"], river["width_m"]), (self._curve(), 8.0))
+        back = self.store.patch("demo", 2, [dict(op="update", id="river_1", set={}, unset=["path_m", "width_m"])], "apply")
+        self.assertTrue(back["applied"], back.get("reason"))
+        river = next(e for e in self.store.effective("demo")["entities"] if e["id"] == "river_1")
+        self.assertNotIn("path_m", river)
+        self.assertEqual(back["updated"][0]["changes"]["path_m"]["after"], None)
+
+    def test_outline_add_to_old_schema_world_is_accepted(self):  # R-13: was a whole-patch contract error
+        lake = dict(id="lake_9", type="lake", center_m=[20.0, 60.0, 0.0], size_m=[8.0, 6.0, 0.2], material_type="water",
+                    outline_m=[[16.0, 57.0], [24.0, 57.0], [20.0, 63.0]])
+        r = self.store.patch("demo", 1, [dict(op="add", entity=lake)], "apply")
+        self.assertTrue(r["applied"], r.get("reason"))
+        self.assertEqual(r["schema_version"]["after"], 3)
+
+    def test_unset_is_limited_to_shape_fields(self):  # R-12/R-13
+        for bad in (dict(op="update", id="house_1", set={}, unset=["center_m"]),
+                    dict(op="update", id="river_1", set=dict(width_m=4.0), unset=["width_m"]),
+                    dict(op="update", id="river_1", set={})):
+            with self.assertRaises(ToolError, msg=repr(bad)):
+                self.store.patch("demo", 1, [bad], "preview")
+
 
 class PlaytestTests(unittest.TestCase):
     def setUp(self):
