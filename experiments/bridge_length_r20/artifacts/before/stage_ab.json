@@ -1,0 +1,2519 @@
+{
+ "requirement": "R-20.1",
+ "phase": "before",
+ "date": "2026-11-19 21:09:29",
+ "runs": 1,
+ "note": "Drawings are code-drawn synthetic images, not hand drawings or phone photos. bridge_checks is a 2D precheck that ignores yaw_deg (precheck_end_x_m); yaw_aware_end_x_m is computed by this script.",
+ "total_wall_s": 10.4,
+ "cases": [
+  {
+   "case": "drawing_3",
+   "kind": "drawing",
+   "label": "code-drawn synthetic",
+   "world_size_m": [
+    80,
+    60
+   ],
+   "truth": {
+    "length_m": 15.2,
+    "center_m": [
+     41.2,
+     26.4
+    ],
+    "yaw_deg": -6,
+    "west_end_x_m": 33.642,
+    "east_end_x_m": 48.758,
+    "river_left_m": 37.6,
+    "river_right_m": 44.8,
+    "source": "experiments/drawing_3/artifacts/truth.json (px, world_size_m from the same file)",
+    "west_over_land_m": 3.958,
+    "east_over_land_m": 3.958,
+    "reaches_both_banks": true
+   },
+   "input": "experiments/drawing_3/artifacts/drawing.png",
+   "input_sha256": "55e4be0ee595a6942c6781ae394e6fe88d0c0759bc908568fa39c619f0d08328",
+   "stage_a": {
+    "method": "extract.extract (CV)",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "length_m": 14.812,
+      "width_m": 3.058,
+      "yaw_deg": -6.04,
+      "center_m": [
+       41.16,
+       26.36,
+       0.0
+      ],
+      "px": {
+       "bbox_px": [
+        422,
+        302,
+        606,
+        358
+       ],
+       "center_px": [
+        514.5,
+        329.5
+       ],
+       "length_px": 185.1,
+       "width_px": 38.2,
+       "angle_deg": -6.04
+      }
+     }
+    ],
+    "matched": "bridge_1",
+    "extracted_length_m": 14.812
+   },
+   "stage_b": {
+    "method": "pipeline.load_drawing + pipeline.interpret(mode='cv'), world_store.bridge_checks",
+    "load_note": "harita çerçevesi doğrudan kullanıldı; iç harita çerçevesi bulundu",
+    "scene_file": "scenes/draw_drawing_3.json",
+    "scene_sha256": "c958c62cc0a10b021386ccf251a6965f974812c7b0e0fd99435fe8c62d15f44c",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 14.812,
+      "width_m": 3.058,
+      "yaw_deg": -6.04,
+      "center_m": [
+       41.16,
+       26.36,
+       0.0
+      ],
+      "river_width_m": 7.2,
+      "precheck_west_over_land_m": 3.277,
+      "precheck_east_over_land_m": 4.335,
+      "precheck_min_length_m": 8.258,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       33.754,
+       48.566
+      ],
+      "yaw_aware_end_x_m": [
+       33.795,
+       48.525
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ],
+    "matched": "bridge_1"
+   },
+   "wall_s": 1.13
+  },
+  {
+   "case": "report_drawing_2_a",
+   "kind": "drawing",
+   "label": "code-drawn synthetic",
+   "world_size_m": [
+    60,
+    40
+   ],
+   "truth": {
+    "length_m": 13.756,
+    "center_m": [
+     25.8,
+     16.0
+    ],
+    "yaw_deg": 10,
+    "west_end_x_m": 19.005,
+    "east_end_x_m": 32.595,
+    "river_left_m": 22.5,
+    "river_right_m": 29.1,
+    "source": "experiments/report_drawing_2/artifacts/truth.json (px)",
+    "west_over_land_m": 3.495,
+    "east_over_land_m": 3.495,
+    "reaches_both_banks": true
+   },
+   "input": "experiments/report_drawing_2/artifacts/drawing.png",
+   "input_sha256": "8609d2ebca93a020c5be3d579027b73b8940d5864c473220fae199276fb05e3f",
+   "stage_a": {
+    "method": "extract.extract (CV)",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "length_m": 13.541,
+      "width_m": 2.28,
+      "yaw_deg": 10.01,
+      "center_m": [
+       25.77,
+       15.973,
+       0.0
+      ],
+      "px": {
+       "bbox_px": [
+        316,
+        260,
+        544,
+        340
+       ],
+       "center_px": [
+        429.5,
+        299.5
+       ],
+       "length_px": 225.7,
+       "width_px": 42.8,
+       "angle_deg": 10.01
+      }
+     }
+    ],
+    "matched": "bridge_1",
+    "extracted_length_m": 13.541
+   },
+   "stage_b": {
+    "method": "pipeline.load_drawing + pipeline.interpret(mode='cv'), world_store.bridge_checks",
+    "load_note": "harita çerçevesi doğrudan kullanıldı; iç harita çerçevesi bulundu",
+    "scene_file": "scenes/draw_report_drawing_2_a.json",
+    "scene_sha256": "62872006c492482cc78b8a8f02fc3eb173e5698659d531ad0473f1ff8a55bdf7",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 13.541,
+      "width_m": 2.28,
+      "yaw_deg": 10.01,
+      "center_m": [
+       25.77,
+       15.973,
+       0.0
+      ],
+      "river_width_m": 6.78,
+      "precheck_west_over_land_m": 2.578,
+      "precheck_east_over_land_m": 4.183,
+      "precheck_min_length_m": 8.385,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       18.999,
+       32.541
+      ],
+      "yaw_aware_end_x_m": [
+       19.103,
+       32.437
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ],
+    "matched": "bridge_1"
+   },
+   "wall_s": 1.11
+  },
+  {
+   "case": "report_drawing_2_b",
+   "kind": "drawing",
+   "label": "code-drawn synthetic",
+   "world_size_m": [
+    60,
+    40
+   ],
+   "truth": {
+    "length_m": 13.756,
+    "center_m": [
+     25.8,
+     16.0
+    ],
+    "yaw_deg": 10,
+    "west_end_x_m": 19.005,
+    "east_end_x_m": 32.595,
+    "river_left_m": 16.5,
+    "river_right_m": 35.1,
+    "source": "experiments/report_drawing_2/artifacts/drawing_b.truth.json (px)",
+    "west_over_land_m": -2.505,
+    "east_over_land_m": -2.505,
+    "reaches_both_banks": false
+   },
+   "input": "experiments/report_drawing_2/artifacts/drawing_b.png",
+   "input_sha256": "54881c711c3dab22c06c598d64c428a38b18cdfe1399ffecece18a5bda9578b0",
+   "stage_a": {
+    "method": "extract.extract (CV)",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "length_m": 13.541,
+      "width_m": 2.28,
+      "yaw_deg": 10.01,
+      "center_m": [
+       25.77,
+       15.973,
+       0.0
+      ],
+      "px": {
+       "bbox_px": [
+        316,
+        260,
+        544,
+        340
+       ],
+       "center_px": [
+        429.5,
+        299.5
+       ],
+       "length_px": 225.7,
+       "width_px": 42.8,
+       "angle_deg": 10.01
+      }
+     }
+    ],
+    "matched": "bridge_1",
+    "extracted_length_m": 13.541
+   },
+   "stage_b": {
+    "method": "pipeline.load_drawing + pipeline.interpret(mode='cv'), world_store.bridge_checks",
+    "load_note": "harita çerçevesi doğrudan kullanıldı; iç harita çerçevesi bulundu",
+    "scene_file": "scenes/draw_report_drawing_2_b.json",
+    "scene_sha256": "9567146e8f49a55e2dffd21c6fbd627ecc0ff9b18dd80d05cea7237dd0d1229b",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 13.541,
+      "width_m": 2.28,
+      "yaw_deg": 10.01,
+      "center_m": [
+       25.77,
+       15.973,
+       0.0
+      ],
+      "river_width_m": 18.72,
+      "precheck_west_over_land_m": -3.808,
+      "precheck_east_over_land_m": -1.371,
+      "precheck_min_length_m": 21.157,
+      "precheck_reaches_both_banks": false,
+      "precheck_end_x_m": [
+       18.999,
+       32.541
+      ],
+      "yaw_aware_end_x_m": [
+       19.103,
+       32.437
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ],
+    "matched": "bridge_1"
+   },
+   "wall_s": 1.08
+  },
+  {
+   "case": "drawing_v3_a",
+   "kind": "drawing",
+   "label": "code-drawn synthetic",
+   "world_size_m": [
+    60.0,
+    40.0
+   ],
+   "truth": {
+    "length_m": 14.0,
+    "center_m": [
+     35.0,
+     31.1
+    ],
+    "yaw_deg": 0,
+    "west_end_x_m": 28.0,
+    "east_end_x_m": 42.0,
+    "river_left_m": 31.999,
+    "river_right_m": 37.999,
+    "source": "experiments/drawing_v3/artifacts/truth.json versions.a (m; river x at the bridge row from centerline_m)",
+    "west_over_land_m": 3.999,
+    "east_over_land_m": 4.001,
+    "reaches_both_banks": true
+   },
+   "input": "experiments/drawing_v3/artifacts/drawing_v3_a.png",
+   "input_sha256": "f2462949f86d17f2d886160aaba07d10ed439a95ffc4337fb9065174331cf06b",
+   "stage_a": {
+    "method": "extract.extract (CV)",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "length_m": 13.98,
+      "width_m": 2.987,
+      "yaw_deg": 0.0,
+      "center_m": [
+       35.01,
+       31.093,
+       0.0
+      ],
+      "px": {
+       "bbox_px": [
+        467,
+        555,
+        701,
+        612
+       ],
+       "center_px": [
+        583.5,
+        583.0
+       ],
+       "length_px": 233.0,
+       "width_px": 56.0,
+       "angle_deg": 0.0
+      }
+     }
+    ],
+    "matched": "bridge_1",
+    "extracted_length_m": 13.98
+   },
+   "stage_b": {
+    "method": "pipeline.load_drawing + pipeline.interpret(mode='cv'), world_store.bridge_checks",
+    "load_note": "harita çerçevesi doğrudan kullanıldı",
+    "scene_file": "scenes/draw_drawing_v3_a.json",
+    "scene_sha256": "3cf52180869ebfc3c6c7380d251d6d0007b3c6f7438dfc53a02e9221243b9f35",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 13.98,
+      "width_m": 2.987,
+      "yaw_deg": 0.0,
+      "center_m": [
+       35.01,
+       31.093,
+       0.0
+      ],
+      "river_width_m": 6.0,
+      "precheck_west_over_land_m": 3.643,
+      "precheck_east_over_land_m": 4.337,
+      "precheck_min_length_m": 6.693,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       28.02,
+       42.0
+      ],
+      "yaw_aware_end_x_m": [
+       28.02,
+       42.0
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ],
+    "matched": "bridge_1"
+   },
+   "wall_s": 1.01
+  },
+  {
+   "case": "drawing_v3_b",
+   "kind": "drawing",
+   "label": "code-drawn synthetic",
+   "world_size_m": [
+    60.0,
+    40.0
+   ],
+   "truth": {
+    "length_m": 14.0,
+    "center_m": [
+     35.0,
+     31.1
+    ],
+    "yaw_deg": 0,
+    "west_end_x_m": 28.0,
+    "east_end_x_m": 42.0,
+    "river_left_m": 29.499,
+    "river_right_m": 38.499,
+    "source": "experiments/drawing_v3/artifacts/truth.json versions.b (m; river x at the bridge row from centerline_m)",
+    "west_over_land_m": 1.499,
+    "east_over_land_m": 3.501,
+    "reaches_both_banks": true
+   },
+   "input": "experiments/drawing_v3/artifacts/drawing_v3_b.png",
+   "input_sha256": "a253494e00ef47c477b787ef888e3917bb19aae4341583dd014c09dea84ba5b2",
+   "stage_a": {
+    "method": "extract.extract (CV)",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "length_m": 13.98,
+      "width_m": 2.987,
+      "yaw_deg": 0.0,
+      "center_m": [
+       35.01,
+       31.093,
+       0.0
+      ],
+      "px": {
+       "bbox_px": [
+        467,
+        555,
+        701,
+        612
+       ],
+       "center_px": [
+        583.5,
+        583.0
+       ],
+       "length_px": 233.0,
+       "width_px": 56.0,
+       "angle_deg": 0.0
+      }
+     }
+    ],
+    "matched": "bridge_1",
+    "extracted_length_m": 13.98
+   },
+   "stage_b": {
+    "method": "pipeline.load_drawing + pipeline.interpret(mode='cv'), world_store.bridge_checks",
+    "load_note": "harita çerçevesi doğrudan kullanıldı",
+    "scene_file": "scenes/draw_drawing_v3_b.json",
+    "scene_sha256": "3e8dd24f4b740b383e5d08bd3f9b412392634f30d3abfa136721c48fd45f5973",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 13.98,
+      "width_m": 2.987,
+      "yaw_deg": 0.0,
+      "center_m": [
+       35.01,
+       31.093,
+       0.0
+      ],
+      "river_width_m": 9.0,
+      "precheck_west_over_land_m": 1.14,
+      "precheck_east_over_land_m": 3.84,
+      "precheck_min_length_m": 11.7,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       28.02,
+       42.0
+      ],
+      "yaw_aware_end_x_m": [
+       28.02,
+       42.0
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ],
+    "matched": "bridge_1"
+   },
+   "wall_s": 0.99
+  },
+  {
+   "case": "drawing_vocab",
+   "kind": "drawing",
+   "label": "code-drawn synthetic",
+   "world_size_m": [
+    60.0,
+    40.0
+   ],
+   "truth": {
+    "length_m": 12.0,
+    "center_m": [
+     30.0,
+     20.0
+    ],
+    "yaw_deg": 0,
+    "west_end_x_m": 24.0,
+    "east_end_x_m": 36.0,
+    "river_left_m": 27.0,
+    "river_right_m": 33.0,
+    "source": "experiments/drawing_vocab/artifacts/truth.json objects bridge/river bbox_m (axis-aligned)",
+    "west_over_land_m": 3.0,
+    "east_over_land_m": 3.0,
+    "reaches_both_banks": true
+   },
+   "input": "experiments/drawing_vocab/artifacts/drawing_vocab.png",
+   "input_sha256": "a8686d36692e05f228921cf01c3ab975678988a586c5ed14b36ed648976587b2",
+   "stage_a": {
+    "method": "extract.extract (CV)",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "length_m": 12.0,
+      "width_m": 2.987,
+      "yaw_deg": 0.0,
+      "center_m": [
+       30.0,
+       20.0,
+       0.0
+      ],
+      "px": {
+       "bbox_px": [
+        400,
+        347,
+        601,
+        404
+       ],
+       "center_px": [
+        500.0,
+        375.0
+       ],
+       "length_px": 200.0,
+       "width_px": 56.0,
+       "angle_deg": 0.0
+      }
+     }
+    ],
+    "matched": "bridge_1",
+    "extracted_length_m": 12.0
+   },
+   "stage_b": {
+    "method": "pipeline.load_drawing + pipeline.interpret(mode='cv'), world_store.bridge_checks",
+    "load_note": "harita çerçevesi doğrudan kullanıldı",
+    "scene_file": "scenes/draw_drawing_vocab.json",
+    "scene_sha256": "366f8806d855b3d74bd2b7ae6ae6a4649dc2d75ed7b7d50dbb49d959b25e2e7c",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 12.0,
+      "width_m": 2.987,
+      "yaw_deg": 0.0,
+      "center_m": [
+       30.0,
+       20.0,
+       0.0
+      ],
+      "river_width_m": 6.06,
+      "precheck_west_over_land_m": 3.0,
+      "precheck_east_over_land_m": 2.94,
+      "precheck_min_length_m": 6.12,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       24.0,
+       36.0
+      ],
+      "yaw_aware_end_x_m": [
+       24.0,
+       36.0
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ],
+    "matched": "bridge_1"
+   },
+   "wall_s": 0.41
+  },
+  {
+   "case": "sketch_revision_a",
+   "kind": "drawing",
+   "label": "code-drawn synthetic",
+   "world_size_m": [
+    50,
+    30
+   ],
+   "truth": {
+    "length_m": 9,
+    "river_width_m": 6,
+    "reaches_both_banks": true,
+    "west_end_x_m": null,
+    "source": "experiments/sketch_revision/artifacts/drawing_a.ground_truth.json (length and spans flag only; bridge center not recorded, so per-end over-land truth is unknown)"
+   },
+   "input": "experiments/sketch_revision/artifacts/drawing_a.png",
+   "input_sha256": "aa3d824826f754fba102488b86aace213ba936a9fd5d40c9cb6e13987553e889",
+   "stage_a": {
+    "method": "extract.extract (CV) on map_frame_px crop [80, 120, 1080, 720]",
+    "bridges": [],
+    "matched": null,
+    "extracted_length_m": null
+   },
+   "stage_b": {
+    "method": "pipeline.load_drawing + pipeline.interpret(mode='cv'), world_store.bridge_checks",
+    "load_note": "kâğıt çerçevesi bulundu ve düzeltildi; iç harita çerçevesi bulundu",
+    "scene_file": "scenes/draw_sketch_revision_a.json",
+    "scene_sha256": "cdc09b0a60cef329d32a29180bc2e35c16fa2ee31450a11c54ed8d857949f902",
+    "bridges": [],
+    "matched": null
+   },
+   "wall_s": 0.19
+  },
+  {
+   "case": "sketch_revision_b",
+   "kind": "drawing",
+   "label": "code-drawn synthetic",
+   "world_size_m": [
+    50,
+    30
+   ],
+   "truth": {
+    "length_m": 9,
+    "river_width_m": 14,
+    "reaches_both_banks": false,
+    "west_end_x_m": null,
+    "source": "experiments/sketch_revision/artifacts/drawing_b.ground_truth.json (length and spans flag only; bridge center not recorded, so per-end over-land truth is unknown)"
+   },
+   "input": "experiments/sketch_revision/artifacts/drawing_b.png",
+   "input_sha256": "9909cbd5dff336da39ac26d326a250949be532f2751417a9c3bdeb4a52783d5b",
+   "stage_a": {
+    "method": "extract.extract (CV) on map_frame_px crop [80, 120, 1080, 720]",
+    "bridges": [],
+    "matched": null,
+    "extracted_length_m": null
+   },
+   "stage_b": {
+    "method": "pipeline.load_drawing + pipeline.interpret(mode='cv'), world_store.bridge_checks",
+    "load_note": "kâğıt çerçevesi bulundu ve düzeltildi; iç harita çerçevesi bulundu",
+    "scene_file": "scenes/draw_sketch_revision_b.json",
+    "scene_sha256": "f5a6a34d4f55d3b0dd6e729ff4048b3b50ea644d7d1984f4853a44e02a808fec",
+    "bridges": [],
+    "matched": null
+   },
+   "wall_s": 0.18
+  },
+  {
+   "case": "painted_default",
+   "kind": "drawing",
+   "label": "code-drawn synthetic",
+   "world_size_m": [
+    50.0,
+    30.0
+   ],
+   "truth": {
+    "length_m": 12.0,
+    "center_m": [
+     25.0,
+     16.8
+    ],
+    "yaw_deg": 0.0,
+    "west_end_x_m": 19.0,
+    "east_end_x_m": 31.0,
+    "river_left_m": 22.0,
+    "river_right_m": 28.0,
+    "source": "apps/sketch_to_world/test_extract.painted(): deck 240 px, river 120 px",
+    "west_over_land_m": 3.0,
+    "east_over_land_m": 3.0,
+    "reaches_both_banks": true
+   },
+   "input": "experiments/bridge_length_r20/artifacts/before/inputs/painted_default.png",
+   "input_sha256": "e627176d141e17752fd919b41ec8fe33c9b949ad58e859d4961d352dda7d2822",
+   "input_note": "written by this script from test_extract.painted",
+   "stage_a": {
+    "method": "extract.extract (CV)",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "length_m": 12.0,
+      "width_m": 2.0,
+      "yaw_deg": 0.0,
+      "center_m": [
+       25.0,
+       16.8,
+       0.0
+      ],
+      "px": {
+       "bbox_px": [
+        380,
+        395,
+        621,
+        446
+       ],
+       "center_px": [
+        500.0,
+        420.0
+       ],
+       "length_px": 240.0,
+       "width_px": 50.0,
+       "angle_deg": 0.0
+      }
+     }
+    ],
+    "matched": "bridge_1",
+    "extracted_length_m": 12.0
+   },
+   "stage_b": {
+    "method": "pipeline.load_drawing + pipeline.interpret(mode='cv'), world_store.bridge_checks",
+    "load_note": "harita çerçevesi doğrudan kullanıldı",
+    "scene_file": "scenes/draw_painted_default.json",
+    "scene_sha256": "1c29b317ed0552a0da4b7a187f45e561458366f7f20d5a10fe235c1d52b0d76b",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 12.0,
+      "width_m": 2.0,
+      "yaw_deg": 0.0,
+      "center_m": [
+       25.0,
+       16.8,
+       0.0
+      ],
+      "river_width_m": 6.05,
+      "precheck_west_over_land_m": 3.0,
+      "precheck_east_over_land_m": 2.95,
+      "precheck_min_length_m": 6.1,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       19.0,
+       31.0
+      ],
+      "yaw_aware_end_x_m": [
+       19.0,
+       31.0
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ],
+    "matched": "bridge_1"
+   },
+   "wall_s": 1.05
+  },
+  {
+   "case": "painted_angle12",
+   "kind": "drawing",
+   "label": "code-drawn synthetic",
+   "world_size_m": [
+    50.0,
+    30.0
+   ],
+   "truth": {
+    "length_m": 11.906,
+    "center_m": [
+     25.0,
+     16.8
+    ],
+    "yaw_deg": 12.0,
+    "west_end_x_m": 19.131,
+    "east_end_x_m": 30.869,
+    "river_left_m": 22.0,
+    "river_right_m": 28.0,
+    "source": "apps/sketch_to_world/test_extract.painted(bridge_angle=12.0): deck 240 px, river 120 px",
+    "west_over_land_m": 2.869,
+    "east_over_land_m": 2.869,
+    "reaches_both_banks": true
+   },
+   "input": "experiments/bridge_length_r20/artifacts/before/inputs/painted_angle12.png",
+   "input_sha256": "14f2ff1f49e9d412bdf2156fccd487c9fa9ad4944861838ec43e4fd8fd9e33e9",
+   "input_note": "written by this script from test_extract.painted",
+   "stage_a": {
+    "method": "extract.extract (CV)",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "length_m": 12.063,
+      "width_m": 2.039,
+      "yaw_deg": 12.01,
+      "center_m": [
+       24.975,
+       16.78,
+       0.0
+      ],
+      "px": {
+       "bbox_px": [
+        378,
+        371,
+        619,
+        469
+       ],
+       "center_px": [
+        499.5,
+        419.5
+       ],
+       "length_px": 241.3,
+       "width_px": 51.0,
+       "angle_deg": 12.01
+      }
+     }
+    ],
+    "matched": "bridge_1",
+    "extracted_length_m": 12.063
+   },
+   "stage_b": {
+    "method": "pipeline.load_drawing + pipeline.interpret(mode='cv'), world_store.bridge_checks",
+    "load_note": "harita çerçevesi doğrudan kullanıldı",
+    "scene_file": "scenes/draw_painted_angle12.json",
+    "scene_sha256": "d0c819ee7d0172d015912b9a2ecc0e37d336308df59b5976ec663eb8fc54f8ca",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 12.063,
+      "width_m": 2.039,
+      "yaw_deg": 12.01,
+      "center_m": [
+       24.975,
+       16.78,
+       0.0
+      ],
+      "river_width_m": 6.05,
+      "precheck_west_over_land_m": 3.056,
+      "precheck_east_over_land_m": 2.957,
+      "precheck_min_length_m": 6.15,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       18.944,
+       31.007
+      ],
+      "yaw_aware_end_x_m": [
+       19.076,
+       30.874
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ],
+    "matched": "bridge_1"
+   },
+   "wall_s": 1.02
+  },
+  {
+   "case": "painted_half130",
+   "kind": "drawing",
+   "label": "code-drawn synthetic",
+   "world_size_m": [
+    50.0,
+    30.0
+   ],
+   "truth": {
+    "length_m": 12.0,
+    "center_m": [
+     25.0,
+     16.8
+    ],
+    "yaw_deg": 0.0,
+    "west_end_x_m": 19.0,
+    "east_end_x_m": 31.0,
+    "river_left_m": 18.5,
+    "river_right_m": 31.5,
+    "source": "apps/sketch_to_world/test_extract.painted(river_half=130): deck 240 px, river 260 px",
+    "west_over_land_m": -0.5,
+    "east_over_land_m": -0.5,
+    "reaches_both_banks": false
+   },
+   "input": "experiments/bridge_length_r20/artifacts/before/inputs/painted_half130.png",
+   "input_sha256": "cdeb4bea523c6bc31a283bcc415f10cacb47b205f8bd99894ffe4859e4dc8f58",
+   "input_note": "written by this script from test_extract.painted",
+   "stage_a": {
+    "method": "extract.extract (CV)",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "length_m": 12.0,
+      "width_m": 2.0,
+      "yaw_deg": 0.0,
+      "center_m": [
+       25.0,
+       16.8,
+       0.0
+      ],
+      "px": {
+       "bbox_px": [
+        380,
+        395,
+        621,
+        446
+       ],
+       "center_px": [
+        500.0,
+        420.0
+       ],
+       "length_px": 240.0,
+       "width_px": 50.0,
+       "angle_deg": 0.0
+      }
+     }
+    ],
+    "matched": "bridge_1",
+    "extracted_length_m": 12.0
+   },
+   "stage_b": {
+    "method": "pipeline.load_drawing + pipeline.interpret(mode='cv'), world_store.bridge_checks",
+    "load_note": "harita çerçevesi doğrudan kullanıldı",
+    "scene_file": "scenes/draw_painted_half130.json",
+    "scene_sha256": "aafe42f8792745f60ff0d087861acb8d5a548092cf0d0014e889f6cbc040db8f",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 12.0,
+      "width_m": 2.0,
+      "yaw_deg": 0.0,
+      "center_m": [
+       25.0,
+       16.8,
+       0.0
+      ],
+      "river_width_m": 13.05,
+      "precheck_west_over_land_m": -0.5,
+      "precheck_east_over_land_m": -0.55,
+      "precheck_min_length_m": 13.1,
+      "precheck_reaches_both_banks": false,
+      "precheck_end_x_m": [
+       19.0,
+       31.0
+      ],
+      "yaw_aware_end_x_m": [
+       19.0,
+       31.0
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ],
+    "matched": "bridge_1"
+   },
+   "wall_s": 1.02
+  },
+  {
+   "case": "painted_curve",
+   "kind": "drawing",
+   "label": "code-drawn synthetic",
+   "world_size_m": [
+    50.0,
+    30.0
+   ],
+   "truth": {
+    "length_m": 12.0,
+    "center_m": [
+     25.0,
+     16.8
+    ],
+    "yaw_deg": 0.0,
+    "west_end_x_m": 19.0,
+    "east_end_x_m": 31.0,
+    "river_left_m": 22.0,
+    "river_right_m": 28.0,
+    "source": "apps/sketch_to_world/test_extract.painted(river_curve=True): deck 240 px, river 120 px",
+    "west_over_land_m": 3.0,
+    "east_over_land_m": 3.0,
+    "reaches_both_banks": true
+   },
+   "input": "experiments/bridge_length_r20/artifacts/before/inputs/painted_curve.png",
+   "input_sha256": "7c7e093c3af7fc233e9a24b07f5434fb8290a6391050a2ab1a715c75c0a3e2e5",
+   "input_note": "written by this script from test_extract.painted",
+   "stage_a": {
+    "method": "extract.extract (CV)",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "length_m": 12.0,
+      "width_m": 2.0,
+      "yaw_deg": 0.0,
+      "center_m": [
+       25.0,
+       16.8,
+       0.0
+      ],
+      "px": {
+       "bbox_px": [
+        380,
+        395,
+        621,
+        446
+       ],
+       "center_px": [
+        500.0,
+        420.0
+       ],
+       "length_px": 240.0,
+       "width_px": 50.0,
+       "angle_deg": 0.0
+      }
+     }
+    ],
+    "matched": "bridge_1",
+    "extracted_length_m": 12.0
+   },
+   "stage_b": {
+    "method": "pipeline.load_drawing + pipeline.interpret(mode='cv'), world_store.bridge_checks",
+    "load_note": "harita çerçevesi doğrudan kullanıldı",
+    "scene_file": "scenes/draw_painted_curve.json",
+    "scene_sha256": "424384bde4723a5528542b03841dee42034d25701c4d894fcf61623069227afa",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 12.0,
+      "width_m": 2.0,
+      "yaw_deg": 0.0,
+      "center_m": [
+       25.0,
+       16.8,
+       0.0
+      ],
+      "river_width_m": 6.15,
+      "precheck_west_over_land_m": 2.969,
+      "precheck_east_over_land_m": 2.881,
+      "precheck_min_length_m": 6.237,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       19.0,
+       31.0
+      ],
+      "yaw_aware_end_x_m": [
+       19.0,
+       31.0
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ],
+    "matched": "bridge_1"
+   },
+   "wall_s": 1.04
+  },
+  {
+   "case": "hybrid_drawing_v3_a",
+   "kind": "hybrid_recorded",
+   "label": "code-drawn synthetic; recorded run, not re-run",
+   "input": "experiments/drawing_v3/artifacts/scene_hybrid_a.checked.json",
+   "input_sha256": "7480292b05e908b610e1c13e4acd86246632dfc85f901e06892c1bd53594c475",
+   "source_image": {
+    "file": "drawing_v3_a.png",
+    "kind": "code-drawn synthetic image (not a hand drawing or photo)"
+   },
+   "world_size_m": [
+    60.0,
+    40.0
+   ],
+   "truth": {
+    "length_m": 14.0,
+    "center_m": [
+     35.0,
+     31.1
+    ],
+    "yaw_deg": 0,
+    "west_end_x_m": 28.0,
+    "east_end_x_m": 42.0,
+    "river_left_m": 31.999,
+    "river_right_m": 37.999,
+    "source": "experiments/drawing_v3/artifacts/truth.json versions.a (m; river x at the bridge row from centerline_m)",
+    "west_over_land_m": 3.999,
+    "east_over_land_m": 4.001,
+    "reaches_both_banks": true
+   },
+   "stage_a": {
+    "method": "recorded hybrid output (SAM 3.1 + Gemma), not re-run",
+    "extracted_length_m": 13.98,
+    "matched": "bridge_1"
+   },
+   "stage_b": {
+    "method": "world_store.bridge_checks on the recorded scene",
+    "scene_file": "scenes/hyb_hybrid_drawing_v3_a.json",
+    "scene_sha256": "2808ec782bebda355cd8232fc7636832f032fbc148c5bf38c32a5750080be0a7",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 13.98,
+      "width_m": 2.987,
+      "yaw_deg": 0.0,
+      "center_m": [
+       35.01,
+       31.093,
+       0.0
+      ],
+      "river_width_m": 5.94,
+      "precheck_west_over_land_m": 3.696,
+      "precheck_east_over_land_m": 4.344,
+      "precheck_min_length_m": 6.588,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       28.02,
+       42.0
+      ],
+      "yaw_aware_end_x_m": [
+       28.02,
+       42.0
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ],
+    "matched": "bridge_1"
+   },
+   "wall_s": 0.01
+  },
+  {
+   "case": "hybrid_report_drawing_2_a",
+   "kind": "hybrid_recorded",
+   "label": "code-drawn synthetic; recorded run, not re-run",
+   "input": "unreal/SketchWorld/Content/Scenes/drawing_hybrid_2.json",
+   "input_sha256": "43eb7227469b0c1032451db2efa667a0f0f100328a09188605707ffa2c70fee4",
+   "source_image": {
+    "file": "experiments/report_drawing_2/artifacts/drawing.png",
+    "synthetic_image": true,
+    "made_by": "code"
+   },
+   "world_size_m": [
+    60.0,
+    40.0
+   ],
+   "truth": {
+    "length_m": 13.756,
+    "center_m": [
+     25.8,
+     16.0
+    ],
+    "yaw_deg": 10,
+    "west_end_x_m": 19.005,
+    "east_end_x_m": 32.595,
+    "river_left_m": 22.5,
+    "river_right_m": 29.1,
+    "source": "experiments/report_drawing_2/artifacts/truth.json (px)",
+    "west_over_land_m": 3.495,
+    "east_over_land_m": 3.495,
+    "reaches_both_banks": true
+   },
+   "stage_a": {
+    "method": "recorded hybrid output (SAM 3.1 + Gemma), not re-run",
+    "extracted_length_m": 13.541,
+    "matched": "bridge_1"
+   },
+   "stage_b": {
+    "method": "world_store.bridge_checks on the recorded scene",
+    "scene_file": "scenes/hyb_hybrid_report_drawing_2_a.json",
+    "scene_sha256": "03d8564552becc35a57afbb4c516a659a6484e9dab9affb2061b9ea04c3bf987",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 13.541,
+      "width_m": 2.28,
+      "yaw_deg": 10.01,
+      "center_m": [
+       25.77,
+       15.973,
+       0.0
+      ],
+      "river_width_m": 6.72,
+      "precheck_west_over_land_m": 3.801,
+      "precheck_east_over_land_m": 3.021,
+      "precheck_min_length_m": 7.5,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       18.999,
+       32.541
+      ],
+      "yaw_aware_end_x_m": [
+       19.103,
+       32.437
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ],
+    "matched": "bridge_1"
+   },
+   "wall_s": 0.01
+  },
+  {
+   "case": "fixture_baseline",
+   "kind": "fixture",
+   "label": "hand-written fixture",
+   "input": "unreal/SketchWorld/Content/Scenes/baseline.json",
+   "input_sha256": "939db30f51e42656adca71e66705ff875ad76fc6df7fe780d3aa563f02bd1bfc",
+   "original_revision": [
+    1,
+    0
+   ],
+   "world_size_m": [
+    100.0,
+    75.0
+   ],
+   "truth": {
+    "source": "the fixture itself",
+    "bridges": {
+     "bridge_1": {
+      "length_m": 18.0,
+      "reaches_both_banks": true
+     }
+    }
+   },
+   "stage_b": {
+    "method": "tracked fixture (rev normalized to 1/0 for a fresh builder), world_store.bridge_checks",
+    "scene_file": "scenes/fix_baseline.json",
+    "scene_sha256": "7fbf57b8b1d68bd3329c98123f103b229160def8fc340d4ece63ae0d7929c629",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 18.0,
+      "width_m": 4.0,
+      "yaw_deg": 0.0,
+      "center_m": [
+       50.0,
+       37.5,
+       0.0
+      ],
+      "river_width_m": 12.0,
+      "precheck_west_over_land_m": 3.0,
+      "precheck_east_over_land_m": 3.0,
+      "precheck_min_length_m": 12.0,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       41.0,
+       59.0
+      ],
+      "yaw_aware_end_x_m": [
+       41.0,
+       59.0
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ]
+   },
+   "wall_s": 0.01
+  },
+  {
+   "case": "fixture_bridge_revision",
+   "kind": "fixture",
+   "label": "hand-written fixture",
+   "input": "unreal/SketchWorld/Content/Scenes/bridge_revision.json",
+   "input_sha256": "c06ae73cdabbd530e9eebbd9e44c67b318c8bdd13fba40dacebac9c4e80585d3",
+   "original_revision": [
+    2,
+    1
+   ],
+   "world_size_m": [
+    100.0,
+    75.0
+   ],
+   "truth": {
+    "source": "the fixture itself",
+    "bridges": {
+     "bridge_1": {
+      "length_m": 24.0,
+      "reaches_both_banks": true
+     }
+    }
+   },
+   "stage_b": {
+    "method": "tracked fixture (rev normalized to 1/0 for a fresh builder), world_store.bridge_checks",
+    "scene_file": "scenes/fix_bridge_revision.json",
+    "scene_sha256": "f7493ac7fd9b6aa5a73913450612e30838381843dd2c293aa1ddb270d031a8d2",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 24.0,
+      "width_m": 4.0,
+      "yaw_deg": 0.0,
+      "center_m": [
+       50.0,
+       37.5,
+       0.0
+      ],
+      "river_width_m": 12.0,
+      "precheck_west_over_land_m": 6.0,
+      "precheck_east_over_land_m": 6.0,
+      "precheck_min_length_m": 12.0,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       38.0,
+       62.0
+      ],
+      "yaw_aware_end_x_m": [
+       38.0,
+       62.0
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ]
+   },
+   "wall_s": 0.0
+  },
+  {
+   "case": "fixture_curved_river",
+   "kind": "fixture",
+   "label": "hand-written fixture",
+   "input": "unreal/SketchWorld/Content/Scenes/curved_river.json",
+   "input_sha256": "e2a2d831e3aae9ba382464be917bb1c48301542f2c420b694672e1cc86cdcfb7",
+   "original_revision": [
+    1,
+    0
+   ],
+   "world_size_m": [
+    60.0,
+    40.0
+   ],
+   "truth": {
+    "source": "the fixture itself",
+    "bridges": {
+     "bridge_1": {
+      "length_m": 12.0,
+      "reaches_both_banks": true
+     }
+    }
+   },
+   "stage_b": {
+    "method": "tracked fixture (rev normalized to 1/0 for a fresh builder), world_store.bridge_checks",
+    "scene_file": "scenes/fix_curved_river.json",
+    "scene_sha256": "ac37b8e423436f640a44a4dc7edae3b3145684d490c0afd755959e49a474477d",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 12.0,
+      "width_m": 3.0,
+      "yaw_deg": 0.0,
+      "center_m": [
+       36.0,
+       29.0,
+       0.0
+      ],
+      "river_width_m": 6.0,
+      "precheck_west_over_land_m": 3.0,
+      "precheck_east_over_land_m": 3.0,
+      "precheck_min_length_m": 6.0,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       30.0,
+       42.0
+      ],
+      "yaw_aware_end_x_m": [
+       30.0,
+       42.0
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ]
+   },
+   "wall_s": 0.01
+  },
+  {
+   "case": "fixture_drawing_3",
+   "kind": "fixture",
+   "label": "tracked fixture from a recorded extraction/model run on a code-drawn synthetic drawing",
+   "input": "unreal/SketchWorld/Content/Scenes/drawing_3.json",
+   "input_sha256": "caec28b47c857dd8300a3bada2981df159a3ba36c20e1f8caed5e7d5af882b1e",
+   "original_revision": [
+    1,
+    0
+   ],
+   "world_size_m": [
+    80.0,
+    60.0
+   ],
+   "truth": {
+    "source": "the fixture itself",
+    "bridges": {
+     "bridge_1": {
+      "length_m": 14.812,
+      "reaches_both_banks": true
+     }
+    }
+   },
+   "stage_b": {
+    "method": "tracked fixture (rev normalized to 1/0 for a fresh builder), world_store.bridge_checks",
+    "scene_file": "scenes/fix_drawing_3.json",
+    "scene_sha256": "a86b73ced54aaa1366e2ba17b399a9124117d3cd46295ca2a13bb082065efdda",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 14.812,
+      "width_m": 3.058,
+      "yaw_deg": -6.04,
+      "center_m": [
+       41.16,
+       26.36,
+       0.0
+      ],
+      "river_width_m": 7.2,
+      "precheck_west_over_land_m": 3.966,
+      "precheck_east_over_land_m": 3.646,
+      "precheck_min_length_m": 7.52,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       33.754,
+       48.566
+      ],
+      "yaw_aware_end_x_m": [
+       33.795,
+       48.525
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ]
+   },
+   "wall_s": 0.0
+  },
+  {
+   "case": "fixture_drawing_3_variants",
+   "kind": "fixture",
+   "label": "hand-written fixture",
+   "input": "unreal/SketchWorld/Content/Scenes/drawing_3_variants.json",
+   "input_sha256": "60a7697e8e4ddffebc884b15bf64214bb0c60d848c51ac849ce8ea0baebe1763",
+   "original_revision": [
+    1,
+    0
+   ],
+   "world_size_m": [
+    80.0,
+    60.0
+   ],
+   "truth": {
+    "source": "the fixture itself",
+    "bridges": {
+     "bridge_1": {
+      "length_m": 14.812,
+      "reaches_both_banks": true
+     }
+    }
+   },
+   "stage_b": {
+    "method": "tracked fixture (rev normalized to 1/0 for a fresh builder), world_store.bridge_checks",
+    "scene_file": "scenes/fix_drawing_3_variants.json",
+    "scene_sha256": "a7167990f373b830ddae5e9e6dd4b1323f4bb58b01cd672334a18a5f404f4901",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 14.812,
+      "width_m": 3.058,
+      "yaw_deg": -6.04,
+      "center_m": [
+       41.16,
+       26.36,
+       0.0
+      ],
+      "river_width_m": 7.2,
+      "precheck_west_over_land_m": 3.966,
+      "precheck_east_over_land_m": 3.646,
+      "precheck_min_length_m": 7.52,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       33.754,
+       48.566
+      ],
+      "yaw_aware_end_x_m": [
+       33.795,
+       48.525
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ]
+   },
+   "wall_s": 0.01
+  },
+  {
+   "case": "fixture_drawing_a",
+   "kind": "fixture",
+   "label": "tracked fixture from a recorded extraction/model run on a code-drawn synthetic drawing",
+   "input": "unreal/SketchWorld/Content/Scenes/drawing_a.json",
+   "input_sha256": "f3944a7f8bc1782f43f574dc4fb6935c196833178283740ad3d4ddd1baa9fa13",
+   "original_revision": [
+    1,
+    0
+   ],
+   "world_size_m": [
+    50,
+    30
+   ],
+   "truth": {
+    "source": "the fixture itself",
+    "bridges": {
+     "bridge_1": {
+      "length_m": 9.0,
+      "reaches_both_banks": true
+     }
+    }
+   },
+   "stage_b": {
+    "method": "tracked fixture (rev normalized to 1/0 for a fresh builder), world_store.bridge_checks",
+    "scene_file": "scenes/fix_drawing_a.json",
+    "scene_sha256": "442f8227c71b9e83eefe8c316b208d08e88b1964ca8945949f8f0726dde3d3ff",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 9.0,
+      "width_m": 2.0,
+      "yaw_deg": 0.0,
+      "center_m": [
+       25.0,
+       15.0,
+       0
+      ],
+      "river_width_m": 6.0000000000000036,
+      "precheck_west_over_land_m": 1.5,
+      "precheck_east_over_land_m": 1.5,
+      "precheck_min_length_m": 6.0,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       20.5,
+       29.5
+      ],
+      "yaw_aware_end_x_m": [
+       20.5,
+       29.5
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ]
+   },
+   "wall_s": 0.01
+  },
+  {
+   "case": "fixture_drawing_b",
+   "kind": "fixture",
+   "label": "tracked fixture from a recorded extraction/model run on a code-drawn synthetic drawing",
+   "input": "unreal/SketchWorld/Content/Scenes/drawing_b.json",
+   "input_sha256": "49a30bbf10147f71bf307158ad67eae073e563a75b0290da8f99e9d05a56c66f",
+   "original_revision": [
+    2,
+    1
+   ],
+   "world_size_m": [
+    50,
+    30
+   ],
+   "truth": {
+    "source": "the fixture itself",
+    "bridges": {
+     "bridge_1": {
+      "length_m": 9.0,
+      "reaches_both_banks": false
+     }
+    }
+   },
+   "stage_b": {
+    "method": "tracked fixture (rev normalized to 1/0 for a fresh builder), world_store.bridge_checks",
+    "scene_file": "scenes/fix_drawing_b.json",
+    "scene_sha256": "1031405e7ec4b591da88d5e6afdcd9467fdf30bcc69b95871781c4435eb0d7b8",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 9.0,
+      "width_m": 2.0,
+      "yaw_deg": 0.0,
+      "center_m": [
+       25.0,
+       15.0,
+       0
+      ],
+      "river_width_m": 14.0,
+      "precheck_west_over_land_m": -2.5,
+      "precheck_east_over_land_m": -2.5,
+      "precheck_min_length_m": 14.0,
+      "precheck_reaches_both_banks": false,
+      "precheck_end_x_m": [
+       20.5,
+       29.5
+      ],
+      "yaw_aware_end_x_m": [
+       20.5,
+       29.5
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ]
+   },
+   "wall_s": 0.01
+  },
+  {
+   "case": "fixture_drawing_combined",
+   "kind": "fixture",
+   "label": "tracked fixture from a recorded extraction/model run on a code-drawn synthetic drawing",
+   "input": "unreal/SketchWorld/Content/Scenes/drawing_combined.json",
+   "input_sha256": "783826f3a735c5af548a5273b23c35bc8db8dd5592cffb7205cbaf447b0ae6ba",
+   "original_revision": [
+    1,
+    0
+   ],
+   "world_size_m": [
+    50.0,
+    30.0
+   ],
+   "truth": {
+    "source": "the fixture itself",
+    "bridges": {
+     "bridge_1": {
+      "length_m": 11.25,
+      "reaches_both_banks": true
+     }
+    }
+   },
+   "stage_b": {
+    "method": "tracked fixture (rev normalized to 1/0 for a fresh builder), world_store.bridge_checks",
+    "scene_file": "scenes/fix_drawing_combined.json",
+    "scene_sha256": "e6db58297b82622351725de1996faabad98ab7f3b7e047426344d7e3c6bdc185",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 11.25,
+      "width_m": 2.0,
+      "yaw_deg": 0.0,
+      "center_m": [
+       23.775,
+       17.0,
+       0.0
+      ],
+      "river_width_m": 6.7,
+      "precheck_west_over_land_m": 2.3,
+      "precheck_east_over_land_m": 2.25,
+      "precheck_min_length_m": 6.75,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       18.15,
+       29.4
+      ],
+      "yaw_aware_end_x_m": [
+       18.15,
+       29.4
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ]
+   },
+   "wall_s": 0.0
+  },
+  {
+   "case": "fixture_drawing_hybrid_2",
+   "kind": "fixture",
+   "label": "tracked fixture from a recorded extraction/model run on a code-drawn synthetic drawing",
+   "input": "unreal/SketchWorld/Content/Scenes/drawing_hybrid_2.json",
+   "input_sha256": "43eb7227469b0c1032451db2efa667a0f0f100328a09188605707ffa2c70fee4",
+   "original_revision": [
+    1,
+    0
+   ],
+   "world_size_m": [
+    60.0,
+    40.0
+   ],
+   "truth": {
+    "source": "the fixture itself",
+    "bridges": {
+     "bridge_1": {
+      "length_m": 13.541,
+      "reaches_both_banks": true
+     }
+    }
+   },
+   "stage_b": {
+    "method": "tracked fixture (rev normalized to 1/0 for a fresh builder), world_store.bridge_checks",
+    "scene_file": "scenes/fix_drawing_hybrid_2.json",
+    "scene_sha256": "03d8564552becc35a57afbb4c516a659a6484e9dab9affb2061b9ea04c3bf987",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 13.541,
+      "width_m": 2.28,
+      "yaw_deg": 10.01,
+      "center_m": [
+       25.77,
+       15.973,
+       0.0
+      ],
+      "river_width_m": 6.72,
+      "precheck_west_over_land_m": 3.801,
+      "precheck_east_over_land_m": 3.021,
+      "precheck_min_length_m": 7.5,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       18.999,
+       32.541
+      ],
+      "yaw_aware_end_x_m": [
+       19.103,
+       32.437
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ]
+   },
+   "wall_s": 0.0
+  },
+  {
+   "case": "fixture_drawing_report_2",
+   "kind": "fixture",
+   "label": "tracked fixture from a recorded extraction/model run on a code-drawn synthetic drawing",
+   "input": "unreal/SketchWorld/Content/Scenes/drawing_report_2.json",
+   "input_sha256": "41a0278729e33a3ad593d4bdf3d2094a95ca1afdaf2d26f4d2216f25829517e5",
+   "original_revision": [
+    1,
+    0
+   ],
+   "world_size_m": [
+    60.0,
+    40.0
+   ],
+   "truth": {
+    "source": "the fixture itself",
+    "bridges": {
+     "bridge_1": {
+      "length_m": 13.541,
+      "reaches_both_banks": true
+     }
+    }
+   },
+   "stage_b": {
+    "method": "tracked fixture (rev normalized to 1/0 for a fresh builder), world_store.bridge_checks",
+    "scene_file": "scenes/fix_drawing_report_2.json",
+    "scene_sha256": "6ab480fedd5c78cb2774b4e7aa9e0281e0b419fa44ec5543e9d48ce4be83fa1e",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 13.541,
+      "width_m": 2.28,
+      "yaw_deg": 10.01,
+      "center_m": [
+       25.77,
+       15.973,
+       0.0
+      ],
+      "river_width_m": 6.78,
+      "precheck_west_over_land_m": 3.771,
+      "precheck_east_over_land_m": 2.991,
+      "precheck_min_length_m": 7.56,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       18.999,
+       32.541
+      ],
+      "yaw_aware_end_x_m": [
+       19.103,
+       32.437
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ]
+   },
+   "wall_s": 0.01
+  },
+  {
+   "case": "fixture_drawing_user_a",
+   "kind": "fixture",
+   "label": "tracked fixture from a recorded extraction/model run on a code-drawn synthetic drawing",
+   "input": "unreal/SketchWorld/Content/Scenes/drawing_user_a.json",
+   "input_sha256": "764d9d83710c5448b098ae649bb03f1cb4b2646f1c3f8ef32114352dbdeed389",
+   "original_revision": [
+    1,
+    0
+   ],
+   "world_size_m": [
+    100.0,
+    60.0
+   ],
+   "truth": {
+    "source": "the fixture itself",
+    "bridges": {
+     "bridge_1": {
+      "length_m": 18.0,
+      "reaches_both_banks": true
+     }
+    }
+   },
+   "stage_b": {
+    "method": "tracked fixture (rev normalized to 1/0 for a fresh builder), world_store.bridge_checks",
+    "scene_file": "scenes/fix_drawing_user_a.json",
+    "scene_sha256": "7a29de13d7a5e6f6b5e10bb9497f91e078b2806bdcf80d2e84eda56df0ed7c80",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 18.0,
+      "width_m": 4.0,
+      "yaw_deg": 0.0,
+      "center_m": [
+       50.0,
+       30.0,
+       0
+      ],
+      "river_width_m": 12.000000000000007,
+      "precheck_west_over_land_m": 3.0,
+      "precheck_east_over_land_m": 3.0,
+      "precheck_min_length_m": 12.0,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       41.0,
+       59.0
+      ],
+      "yaw_aware_end_x_m": [
+       41.0,
+       59.0
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ]
+   },
+   "wall_s": 0.0
+  },
+  {
+   "case": "fixture_drawing_user_b",
+   "kind": "fixture",
+   "label": "tracked fixture from a recorded extraction/model run on a code-drawn synthetic drawing",
+   "input": "unreal/SketchWorld/Content/Scenes/drawing_user_b.json",
+   "input_sha256": "43c7951ae1af543467522b56b0fc1fb805f132c4aaaac121f8d3166fc0ba4904",
+   "original_revision": [
+    2,
+    1
+   ],
+   "world_size_m": [
+    100.0,
+    60.0
+   ],
+   "truth": {
+    "source": "the fixture itself",
+    "bridges": {
+     "bridge_1": {
+      "length_m": 18.0,
+      "reaches_both_banks": false
+     }
+    }
+   },
+   "stage_b": {
+    "method": "tracked fixture (rev normalized to 1/0 for a fresh builder), world_store.bridge_checks",
+    "scene_file": "scenes/fix_drawing_user_b.json",
+    "scene_sha256": "99ec75adf6755ad04a22fd179d704dda00f78e10a139e611a828896c3c189532",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 18.0,
+      "width_m": 4.0,
+      "yaw_deg": 0.0,
+      "center_m": [
+       50.0,
+       30.0,
+       0
+      ],
+      "river_width_m": 28.0,
+      "precheck_west_over_land_m": -5.0,
+      "precheck_east_over_land_m": -5.0,
+      "precheck_min_length_m": 28.0,
+      "precheck_reaches_both_banks": false,
+      "precheck_end_x_m": [
+       41.0,
+       59.0
+      ],
+      "yaw_aware_end_x_m": [
+       41.0,
+       59.0
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ]
+   },
+   "wall_s": 0.0
+  },
+  {
+   "case": "fixture_drawing_v3_a",
+   "kind": "fixture",
+   "label": "tracked fixture from a recorded extraction/model run on a code-drawn synthetic drawing",
+   "input": "unreal/SketchWorld/Content/Scenes/drawing_v3_a.json",
+   "input_sha256": "67c1103fb63b920daea8f40da4afd889fd1607a4e05df394b6ee1f5ea66ee963",
+   "original_revision": [
+    1,
+    0
+   ],
+   "world_size_m": [
+    60.0,
+    40.0
+   ],
+   "truth": {
+    "source": "the fixture itself",
+    "bridges": {
+     "bridge_1": {
+      "length_m": 13.98,
+      "reaches_both_banks": true
+     }
+    }
+   },
+   "stage_b": {
+    "method": "tracked fixture (rev normalized to 1/0 for a fresh builder), world_store.bridge_checks",
+    "scene_file": "scenes/fix_drawing_v3_a.json",
+    "scene_sha256": "dc698145f0e0d345be2627a51d6f019766b0e44bc9c348534d52ac8f73886c2e",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 13.98,
+      "width_m": 2.987,
+      "yaw_deg": 0.0,
+      "center_m": [
+       35.01,
+       31.093,
+       0.0
+      ],
+      "river_width_m": 6.0,
+      "precheck_west_over_land_m": 3.643,
+      "precheck_east_over_land_m": 4.337,
+      "precheck_min_length_m": 6.693,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       28.02,
+       42.0
+      ],
+      "yaw_aware_end_x_m": [
+       28.02,
+       42.0
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ]
+   },
+   "wall_s": 0.0
+  },
+  {
+   "case": "fixture_gap_bridge",
+   "kind": "fixture",
+   "label": "hand-written fixture",
+   "input": "unreal/SketchWorld/Content/Scenes/gap_bridge.json",
+   "input_sha256": "9949ee87b99ab2219bdb816c3daf89a985273a65001a1dea85af567c1a198391",
+   "original_revision": [
+    1,
+    0
+   ],
+   "world_size_m": [
+    60.0,
+    40.0
+   ],
+   "truth": {
+    "source": "the fixture itself",
+    "bridges": {
+     "bridge_1": {
+      "length_m": 6.2,
+      "reaches_both_banks": false
+     },
+     "bridge_2": {
+      "length_m": 6.2,
+      "reaches_both_banks": false
+     }
+    }
+   },
+   "stage_b": {
+    "method": "tracked fixture (rev normalized to 1/0 for a fresh builder), world_store.bridge_checks",
+    "scene_file": "scenes/fix_gap_bridge.json",
+    "scene_sha256": "e3bb85af46475c6efda2e31ca869bdd0be0601afd400d97a208ae22eb2aafa46",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 6.2,
+      "width_m": 3.0,
+      "yaw_deg": 0.0,
+      "center_m": [
+       26.1,
+       20.0,
+       0.0
+      ],
+      "river_width_m": 10.0,
+      "precheck_west_over_land_m": 2.0,
+      "precheck_east_over_land_m": -5.8,
+      "precheck_min_length_m": 17.8,
+      "precheck_reaches_both_banks": false,
+      "precheck_end_x_m": [
+       23.0,
+       29.2
+      ],
+      "yaw_aware_end_x_m": [
+       23.0,
+       29.2
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     },
+     {
+      "id": "bridge_2",
+      "scene_length_m": 6.2,
+      "width_m": 3.0,
+      "yaw_deg": 0.0,
+      "center_m": [
+       33.9,
+       20.0,
+       0.0
+      ],
+      "river_width_m": 10.0,
+      "precheck_west_over_land_m": -5.8,
+      "precheck_east_over_land_m": 2.0,
+      "precheck_min_length_m": 17.8,
+      "precheck_reaches_both_banks": false,
+      "precheck_end_x_m": [
+       30.8,
+       37.0
+      ],
+      "yaw_aware_end_x_m": [
+       30.8,
+       37.0
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ]
+   },
+   "wall_s": 0.01
+  },
+  {
+   "case": "fixture_outlines_v3",
+   "kind": "fixture",
+   "label": "hand-written fixture",
+   "input": "unreal/SketchWorld/Content/Scenes/outlines_v3.json",
+   "input_sha256": "4278eb8138d1f200f0dc1930b4ec06e1903d47d765616c5ec7f22eb2a04ec0de",
+   "original_revision": [
+    1,
+    0
+   ],
+   "world_size_m": [
+    60.0,
+    40.0
+   ],
+   "truth": {
+    "source": "the fixture itself",
+    "bridges": {
+     "bridge_1": {
+      "length_m": 12.0,
+      "reaches_both_banks": true
+     }
+    }
+   },
+   "stage_b": {
+    "method": "tracked fixture (rev normalized to 1/0 for a fresh builder), world_store.bridge_checks",
+    "scene_file": "scenes/fix_outlines_v3.json",
+    "scene_sha256": "e8acd85f6c1ec2dff381fc5ccdb0cb53f90b713fef55739a20b1dfd023543c47",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 12.0,
+      "width_m": 3.0,
+      "yaw_deg": 0.0,
+      "center_m": [
+       30.0,
+       32.0,
+       0.0
+      ],
+      "river_width_m": 6.0,
+      "precheck_west_over_land_m": 3.0,
+      "precheck_east_over_land_m": 3.0,
+      "precheck_min_length_m": 6.0,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       24.0,
+       36.0
+      ],
+      "yaw_aware_end_x_m": [
+       24.0,
+       36.0
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ]
+   },
+   "wall_s": 0.01
+  },
+  {
+   "case": "fixture_rl_broken",
+   "kind": "fixture",
+   "label": "hand-written fixture",
+   "input": "unreal/SketchWorld/Content/Scenes/rl_broken.json",
+   "input_sha256": "aa5ef8dd797a6cd6897ced46d85efe5d46ca03a2b05608a8db1a6214776d9f87",
+   "original_revision": [
+    2,
+    1
+   ],
+   "world_size_m": [
+    100.0,
+    75.0
+   ],
+   "truth": {
+    "source": "the fixture itself",
+    "bridges": {
+     "bridge_1": {
+      "length_m": 18.0,
+      "reaches_both_banks": false
+     }
+    }
+   },
+   "stage_b": {
+    "method": "tracked fixture (rev normalized to 1/0 for a fresh builder), world_store.bridge_checks",
+    "scene_file": "scenes/fix_rl_broken.json",
+    "scene_sha256": "64096bc0c78897a5b956ed5f4fb3b0884fcfc92b66dc40496574c6afe69baa28",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 18.0,
+      "width_m": 4.0,
+      "yaw_deg": 0.0,
+      "center_m": [
+       50.0,
+       37.5,
+       0.0
+      ],
+      "river_width_m": 26.0,
+      "precheck_west_over_land_m": -4.0,
+      "precheck_east_over_land_m": -4.0,
+      "precheck_min_length_m": 26.0,
+      "precheck_reaches_both_banks": false,
+      "precheck_end_x_m": [
+       41.0,
+       59.0
+      ],
+      "yaw_aware_end_x_m": [
+       41.0,
+       59.0
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ]
+   },
+   "wall_s": 0.0
+  },
+  {
+   "case": "fixture_rl_narrow",
+   "kind": "fixture",
+   "label": "hand-written fixture",
+   "input": "unreal/SketchWorld/Content/Scenes/rl_narrow.json",
+   "input_sha256": "20731ebebaafd82405f8310f23fb1580746734ec0d49c205b4eaf5ab156fc2d9",
+   "original_revision": [
+    2,
+    1
+   ],
+   "world_size_m": [
+    100.0,
+    75.0
+   ],
+   "truth": {
+    "source": "the fixture itself",
+    "bridges": {
+     "bridge_1": {
+      "length_m": 18.0,
+      "reaches_both_banks": true
+     }
+    }
+   },
+   "stage_b": {
+    "method": "tracked fixture (rev normalized to 1/0 for a fresh builder), world_store.bridge_checks",
+    "scene_file": "scenes/fix_rl_narrow.json",
+    "scene_sha256": "c112448c9f7259b14225abe26d8994f29562e05fea01d513832364c91ca9128d",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 18.0,
+      "width_m": 1.4,
+      "yaw_deg": 0.0,
+      "center_m": [
+       50.0,
+       37.5,
+       0.0
+      ],
+      "river_width_m": 12.0,
+      "precheck_west_over_land_m": 3.0,
+      "precheck_east_over_land_m": 3.0,
+      "precheck_min_length_m": 12.0,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       41.0,
+       59.0
+      ],
+      "yaw_aware_end_x_m": [
+       41.0,
+       59.0
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ]
+   },
+   "wall_s": 0.01
+  },
+  {
+   "case": "fixture_rl_obstacle_off",
+   "kind": "fixture",
+   "label": "hand-written fixture",
+   "input": "unreal/SketchWorld/Content/Scenes/rl_obstacle_off.json",
+   "input_sha256": "dff62437900a9c07e94bba63fb5ae8f80bbd04d95c649129de1ee7314130aa02",
+   "original_revision": [
+    2,
+    1
+   ],
+   "world_size_m": [
+    100.0,
+    75.0
+   ],
+   "truth": {
+    "source": "the fixture itself",
+    "bridges": {
+     "bridge_1": {
+      "length_m": 18.0,
+      "reaches_both_banks": true
+     }
+    }
+   },
+   "stage_b": {
+    "method": "tracked fixture (rev normalized to 1/0 for a fresh builder), world_store.bridge_checks",
+    "scene_file": "scenes/fix_rl_obstacle_off.json",
+    "scene_sha256": "807b496480d18c0a4195a398bd6b29e56d87a818c8e158ffa91529cd764f4d1d",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 18.0,
+      "width_m": 4.0,
+      "yaw_deg": 0.0,
+      "center_m": [
+       50.0,
+       37.5,
+       0.0
+      ],
+      "river_width_m": 12.0,
+      "precheck_west_over_land_m": 3.0,
+      "precheck_east_over_land_m": 3.0,
+      "precheck_min_length_m": 12.0,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       41.0,
+       59.0
+      ],
+      "yaw_aware_end_x_m": [
+       41.0,
+       59.0
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ]
+   },
+   "wall_s": 0.0
+  },
+  {
+   "case": "fixture_rl_obstacle_on",
+   "kind": "fixture",
+   "label": "hand-written fixture",
+   "input": "unreal/SketchWorld/Content/Scenes/rl_obstacle_on.json",
+   "input_sha256": "7a0bcac3e64666db46033b5740f48c5436cf15624c6981bde4980e842f077ade",
+   "original_revision": [
+    2,
+    1
+   ],
+   "world_size_m": [
+    100.0,
+    75.0
+   ],
+   "truth": {
+    "source": "the fixture itself",
+    "bridges": {
+     "bridge_1": {
+      "length_m": 18.0,
+      "reaches_both_banks": true
+     }
+    }
+   },
+   "stage_b": {
+    "method": "tracked fixture (rev normalized to 1/0 for a fresh builder), world_store.bridge_checks",
+    "scene_file": "scenes/fix_rl_obstacle_on.json",
+    "scene_sha256": "048772a75bddf7d3201a3a6ea7664793ab2fc87ae4dc6de03402072df59832ca",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 18.0,
+      "width_m": 4.0,
+      "yaw_deg": 0.0,
+      "center_m": [
+       50.0,
+       37.5,
+       0.0
+      ],
+      "river_width_m": 12.0,
+      "precheck_west_over_land_m": 3.0,
+      "precheck_east_over_land_m": 3.0,
+      "precheck_min_length_m": 12.0,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       41.0,
+       59.0
+      ],
+      "yaw_aware_end_x_m": [
+       41.0,
+       59.0
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ]
+   },
+   "wall_s": 0.01
+  },
+  {
+   "case": "fixture_rl_obstacle_wide",
+   "kind": "fixture",
+   "label": "hand-written fixture",
+   "input": "unreal/SketchWorld/Content/Scenes/rl_obstacle_wide.json",
+   "input_sha256": "ef53d075fd7290293d7b46e46185718c96d57451bc19bc3b9fc91695ce719cc6",
+   "original_revision": [
+    2,
+    1
+   ],
+   "world_size_m": [
+    100.0,
+    75.0
+   ],
+   "truth": {
+    "source": "the fixture itself",
+    "bridges": {
+     "bridge_1": {
+      "length_m": 18.0,
+      "reaches_both_banks": true
+     }
+    }
+   },
+   "stage_b": {
+    "method": "tracked fixture (rev normalized to 1/0 for a fresh builder), world_store.bridge_checks",
+    "scene_file": "scenes/fix_rl_obstacle_wide.json",
+    "scene_sha256": "5015dc3fb5bf814c8cb2e70db78068d6951f13789bbc718c21422d54fee6e88b",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 18.0,
+      "width_m": 4.0,
+      "yaw_deg": 0.0,
+      "center_m": [
+       50.0,
+       37.5,
+       0.0
+      ],
+      "river_width_m": 12.0,
+      "precheck_west_over_land_m": 3.0,
+      "precheck_east_over_land_m": 3.0,
+      "precheck_min_length_m": 12.0,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       41.0,
+       59.0
+      ],
+      "yaw_aware_end_x_m": [
+       41.0,
+       59.0
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ]
+   },
+   "wall_s": 0.01
+  },
+  {
+   "case": "fixture_rl_sensor",
+   "kind": "fixture",
+   "label": "hand-written fixture",
+   "input": "unreal/SketchWorld/Content/Scenes/rl_sensor.json",
+   "input_sha256": "6f36cc5fa69455b7652d2a09c6866578d9a2bae7fe697565f90b193e529ab7ae",
+   "original_revision": [
+    2,
+    1
+   ],
+   "world_size_m": [
+    100.0,
+    75.0
+   ],
+   "truth": {
+    "source": "the fixture itself",
+    "bridges": {
+     "bridge_1": {
+      "length_m": 18.0,
+      "reaches_both_banks": true
+     }
+    }
+   },
+   "stage_b": {
+    "method": "tracked fixture (rev normalized to 1/0 for a fresh builder), world_store.bridge_checks",
+    "scene_file": "scenes/fix_rl_sensor.json",
+    "scene_sha256": "975ebe94e95b3604afdd62e3f4648d04e350a34bdd36f6c8bac9504b64556479",
+    "bridges": [
+     {
+      "id": "bridge_1",
+      "scene_length_m": 18.0,
+      "width_m": 4.0,
+      "yaw_deg": 0.0,
+      "center_m": [
+       50.0,
+       37.5,
+       0.0
+      ],
+      "river_width_m": 12.0,
+      "precheck_west_over_land_m": 3.0,
+      "precheck_east_over_land_m": 3.0,
+      "precheck_min_length_m": 12.0,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       41.0,
+       59.0
+      ],
+      "yaw_aware_end_x_m": [
+       41.0,
+       59.0
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ]
+   },
+   "wall_s": 0.0
+  },
+  {
+   "case": "fixture_variants_v1",
+   "kind": "fixture",
+   "label": "hand-written fixture",
+   "input": "unreal/SketchWorld/Content/Scenes/variants_v1.json",
+   "input_sha256": "ca5b096154de81cf27be1f39c47ff250447b0c3a7d19fa3faeb1d6af7ce35752",
+   "original_revision": [
+    1,
+    0
+   ],
+   "world_size_m": [
+    80.0,
+    60.0
+   ],
+   "truth": {
+    "source": "the fixture itself",
+    "bridges": {
+     "bridge_wood": {
+      "length_m": 10,
+      "reaches_both_banks": true
+     },
+     "bridge_stone": {
+      "length_m": 10,
+      "reaches_both_banks": true
+     }
+    }
+   },
+   "stage_b": {
+    "method": "tracked fixture (rev normalized to 1/0 for a fresh builder), world_store.bridge_checks",
+    "scene_file": "scenes/fix_variants_v1.json",
+    "scene_sha256": "ad2d6b08519cabe1e130752c73721dcd112dc1d376bc8517eabaec6560990f62",
+    "bridges": [
+     {
+      "id": "bridge_wood",
+      "scene_length_m": 10,
+      "width_m": 3,
+      "yaw_deg": 0.0,
+      "center_m": [
+       40,
+       26,
+       0.0
+      ],
+      "river_width_m": 6.0,
+      "precheck_west_over_land_m": 2.0,
+      "precheck_east_over_land_m": 2.0,
+      "precheck_min_length_m": 6.0,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       35.0,
+       45.0
+      ],
+      "yaw_aware_end_x_m": [
+       35.0,
+       45.0
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     },
+     {
+      "id": "bridge_stone",
+      "scene_length_m": 10,
+      "width_m": 3,
+      "yaw_deg": 0.0,
+      "center_m": [
+       40,
+       56,
+       0.0
+      ],
+      "river_width_m": 6.0,
+      "precheck_west_over_land_m": 2.0,
+      "precheck_east_over_land_m": 2.0,
+      "precheck_min_length_m": 6.0,
+      "precheck_reaches_both_banks": true,
+      "precheck_end_x_m": [
+       35.0,
+       45.0
+      ],
+      "yaw_aware_end_x_m": [
+       35.0,
+       45.0
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+     }
+    ]
+   },
+   "wall_s": 0.01
+  }
+ ]
+}

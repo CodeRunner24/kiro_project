@@ -1,0 +1,9 @@
+{
+	"scene": "draw_sketch_revision_b.json",
+	"engine": "UE 5.8.4 NullRHI automation",
+	"step_m": 0.050000000000000003,
+	"pad_m": 3,
+	"apply_success": true,
+	"apply_error": "",
+	"bridges": []
+}

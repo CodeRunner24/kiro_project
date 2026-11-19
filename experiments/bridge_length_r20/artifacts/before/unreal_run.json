@@ -1,0 +1,7 @@
+{
+ "command": "unreal/SketchWorld/Scripts/mvp.ps1 -Action BridgeMeasure -MeasureDir artifacts/before/scenes",
+ "exit_code": 0,
+ "wall_s": 22.6,
+ "outputs": 36,
+ "date": "2026-11-19 21:12:16"
+}
