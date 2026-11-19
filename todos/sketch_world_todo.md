@@ -313,3 +313,14 @@ Devam noktası: `experiments/combined_scene_route/README.md`; mevcut ham yanıt�
 
 - [x] RL videosu (R-09, experiments/rl_video): gerçek Unreal'da render açık, karakteri takip eden kamera. Aynı donmuş PPO ve 1/30 s fizik adımı. Çizim 3 başarı (14,93 s), drawing_rev_b r2 geniş nehir düşme (3,73 s), r3 uzatılmış köprü başarı (10,0 s); her biri tek koşu, seed 0, sonuçlar headless playtest ile aynı. Sınır: render açıkken UE 5.8.4 10 render koşusunun 2'sinde RenderGraph assertion ile çöktü (nedeni bilinmiyor); kayıt aracı aynı koşuyu tekrarlıyor ve çökmeyi record.json'a yazıyor.
 - [x] Fotoğraf girdisi: iç harita çerçevesi bulunuyor ve düzeltiliyor. Çit maskesinden renkli pikseller (çatı kenarı) atılıyor, çit kesik çizgi boyunca gri çizgi parçalarıyla büyütülüyor; L biçimli çit tek çoklu çizgi (3 nokta), yolun böldüğü parçalar birleşiyor. Sentetik fotoğrafta: ev 9,76 × 11,04 m (fixture 10,0 × 11,12), tek L çit; eski koşuda çatıda sahte çit vardı ve alt çit 1,1 m'ydi. Tek koşu; gerçek telefon fotoğrafı değil.
+
+## Teslim hazırlığı — 19 Kasım 2026 (R-07, R-08)
+
+- [x] MIT `LICENSE` eklendi (Devpost: lisans repo "About" bölümünde görünmeli). Üçüncü taraf lisansları README'de listelendi; model ağırlıkları ve Unreal repoda değil.
+- [x] README İngilizce yeniden yazıldı: ne yapıyor, neden, chimera tablosu, ölçülen sonuçlar (örnek sayıları ile), kurulum, bilinen sınırlar.
+- [x] `docs/KIRO.md`: "Kiro'yu nasıl kullandık" yazısı (steering inclusion türleri, 7 spec, 3 hook, MCP oturumu, bellek). Erken işin Codex ile yapıldığı açıkça yazıldı.
+- [x] `.kiro/agents/level-doctor.md`: özel Kiro agent'ı; yalnız sketch-world MCP araçları, yazma işlemleri onay istiyor, dosya yazma yasak. Henüz gerçek bir oturumda denenmedi.
+- [x] `docs/DEMO_SCRIPT.md`: 2:45 hedefli demo akışı. İngilizce chimera diyagramı `docs/frankenstein_en.png` (Türkçe sürüm değişmedi, hash aynı).
+- [x] Unreal Editor'ün kendi MCP sunucusu (UE 5.8 `ModelContextProtocol` + `AllToolsets`, yalnız Editor hedefi) SketchWorld'de açıldı; port 8001 (`Config/DefaultEditorPerProjectUserSettings.ini`), `.kiro/settings/mcp.json` içinde `unreal-mcp`. Kiro bağlandı: `get_current_level` → `/Game/SketchWorld/Maps/Demo`, `find_actors` 14 aktör döndü. Derleme ve 3/3 Unreal otomasyon testi eklentiler açıkken geçti.
+- [ ] Level Doctor agent'ını gerçek oturumda çalıştır, oturumu kaydet.
+- [ ] Gerçek el çizimi + telefon fotoğrafı (kullanıcı), sonra demo videosu ve Devpost metni.

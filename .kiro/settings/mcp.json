@@ -1,1 +1,15 @@
-{ "mcpServers": { "sketch-world": { "command": "python", "args": ["apps/world_mcp/server.py"], "disabled": false, "autoApprove": [] } } }
+{
+  "mcpServers": {
+    "sketch-world": {
+      "command": "python",
+      "args": ["apps/world_mcp/server.py"],
+      "disabled": false,
+      "autoApprove": []
+    },
+    "unreal-mcp": {
+      "url": "http://127.0.0.1:8001/mcp",
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}

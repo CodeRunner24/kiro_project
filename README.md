@@ -1,22 +1,116 @@
 # Sketch World
 
-Kuşbakışı çizimden düzenlenebilir Unreal dünyası üretme, çizim revizyonlarını koruyarak uygulama ve öğrenilmiş RL karakteriyle test etme projesi.
+**Draw a map on paper. Get a playable Unreal Engine world. Let a trained RL character tell you where your level is broken.**
 
-Mevcut çalışan örnek: yerel görsel modelden ölçü notunu okuma, kullanıcının metre boyutunu seçmesi, kontrollü renkli iki çizimden geometri çıkarma ve Unreal C++ actorlarını ID'lerini koruyarak güncelleme. İlk RL pilotunda kırmızı rota metreye çevrilip PPO politikası gerçek Unreal CharacterMovement üzerinde eğitildi. Genel çizim desteği, kullanıcı arayüzü ve görsel kalite geliştirmeleri sürüyor.
+Kiroween 2026 · Frankenstein category · MIT license
 
-- [Güncel TODO](todos/sketch_world_todo.md)
-- [Rota çizim arayüzü: kurulum ve kullanım](apps/route_lab/README.md) — `./apps/route_lab/start.ps1`
-- [Fotoğraftaki kırmızı rota: koordinat ölçümleri ve Gemma karşılaştırması](experiments/photo_path/RESULTS.html)
-- [Metre ölçeği ve iki çizim deneyi](experiments/sketch_revision/README.md)
-- [İlk yerel Gemma koordinat deneyi](experiments/ollama_sketch/RESULTS.md)
-- [Imagegen girdileri ve köprü temas kontrolü — HTML rapor](experiments/imagegen_probe/RESULTS.html)
-- [Kırmızı rota ve gerçek Unreal RL pilotu — HTML rapor](experiments/rl_path/RESULTS.html)
-- [Rota üzerindeki engel: dondurulmuş PPO ve kontrolcü karşılaştırması](experiments/rl_obstacle/RESULTS.html)
-- [Yatay sensörlü PPO eğitimi ve görülmemiş engellerde test](experiments/rl_sensor/RESULTS.html)
-- [RL pilotunu tekrar çalıştırma](experiments/rl_path/README.md)
-- [Unreal C++ MVP ve çalıştırma](unreal/SketchWorld/README.md)
-- [Ölçek/revizyon sonuçları](experiments/sketch_revision/RESULTS.md)
+![Drawing 3 rendered in Unreal Engine 5.8](experiments/drawing_3/artifacts/unreal/baseline_unreal.png)
 
-Kurulumda model ağırlığı indirilmez. Görsel deneyler için yerel Ollama ve `gemma4:12b`, Python ve ilgili README'deki paketler gerekir. Unreal örneği Windows üzerinde Unreal 5.8.4 ve Visual Studio 2022 C++ araçlarıyla doğrulandı. Ham model çıktıları ile desteklenen çizim diline ait deterministik geometri ayrı tutulur.
+## What it does
 
-İlk belgeler `plans_rules_htmls_documents/` altındadır. Buradaki eski oda–kapı önerisi kabul edilen ürün kapsamı değildir; güncel TODO dış mekân dünyası üzerinden ilerler.
+1. **Draw** a top-down outdoor map: river, bridge, house, forest, road, rocks, fence, lake, tower, hill, a red route and a size note such as `WORLD: 60 m x 40 m`. Upload a scan or a photo.
+2. **Interpret.** SAM 3.1 proposes object masks, local Gemma 4 (via Ollama) checks each mask against the legend and reads the size note, then SAM refines every accepted object from a box prompt. Classic computer vision measures the final geometry in meters. Gemma never writes a final coordinate.
+3. **Build.** The validated scene JSON becomes real Unreal C++ actors with collision, stable IDs and CC0 Kenney models.
+4. **Playtest.** A PPO policy drives the real Unreal `CharacterMovement` along the drawn route and reports success, fall or timeout, the floor sequence and every bridge crossing (entry → deck → exit).
+5. **Revise.** Draw the next version. Only the objects that changed are patched; your manual edits in the world (for example a stone roof) are kept, conflicts are shown, and undo is a new revision. The affected playtests run again.
+6. **Let Kiro fix it.** The `sketch-world` MCP server gives the Kiro agent the same world: it can inspect the scene, preview and apply patches, and run real playtests.
+
+The loop we show in the demo: the river gets wider in the second drawing, the RL tester falls into it, Kiro lengthens the bridge through MCP, and the same tester crosses.
+
+## Why
+
+Level designers and hobby game makers think in sketches, but turning a sketch into a level and checking that a character can actually traverse it takes hours of manual blocking and play. Sketch World keeps the sketch as the source of truth and uses a learned tester instead of a person running around the map after every change.
+
+## The chimera
+
+| Part | Technology | Role |
+|---|---|---|
+| Eyes | OpenCV | Exact geometry in meters: masks, skeletons, angles, red route |
+| Brain | SAM 3.1 (local, GPU) + Gemma 4 12B (local, Ollama) | Object proposals, legend check, size note, descriptions |
+| Spine | Versioned scene contract (JSON, Python mirror + C++ parser) | Stable IDs, user overrides, dependencies, conflicts, undo |
+| Heart | Unreal Engine 5.8 C++ | Actors, collision, physics, rendering |
+| Legs | Gymnasium + Stable Baselines3 PPO over a local TCP bridge | Learned tester that walks and jumps in real engine physics |
+| Arms | Custom MCP server | Kiro agent inspects, patches and playtests the world |
+| Face | Reflex web app (Sketch World Studio) | One screen for the full loop, lab notebook of real steps |
+| Bolts | Kiro specs, steering, hooks | How the whole thing was built and kept honest |
+
+![Architecture](docs/frankenstein_en.png)
+
+## Measured results
+
+Every number below is one recorded run unless a count is given. Inputs are code-drawn test maps and one synthetic phone-style photo; tests on real hand drawings and phone photos are in progress.
+
+**Geometry from a drawing** (drawing 2, mean IoU against the known shapes, one run each):
+
+| Method | Mean IoU |
+|---|---|
+| Gemma boxes, first prompt | 0.53 |
+| Gemma, grid + structured output | 0.67 |
+| CV only | 0.83 |
+| Hybrid SAM 3.1 → Gemma check → SAM box query | **0.95** |
+
+**RL tester** (held-out worlds written and hashed before training, one deterministic run per world and controller):
+
+| Held-out set | PPO + jump, no demos | BC + PPO | Hand-written reference (not RL) |
+|---|---|---|---|
+| 10 normal bridges | 10/10 | 10/10 | 10/10 |
+| 15 bridges with 1.0–2.4 m gaps | 5/15 | **15/15** | 15/15 |
+| 5 wide gaps 3.6–5.0 m | 0/5 | 0/5 | 0/5 |
+
+PPO alone never learned to jump. Behaviour cloning from 240 demonstrations of the reference controller followed by PPO fine-tuning reached 15/15 on the gaps, matching the reference. Details: [`experiments/rl_worlds/README.md`](experiments/rl_worlds/README.md).
+
+**Revision loop through MCP** (Kiro agent session, one run per controller per scene): river 12 → 22 m, both controllers fell at x ≈ 40.7 m; bridge 18 → 28 m, both crossed terrain → bridge → terrain; the manual house material survived. Evidence: [`experiments/mcp_bridge_loop/artifacts/kiro_agent_session/`](experiments/mcp_bridge_loop/artifacts/kiro_agent_session/).
+
+**Rendered RL videos** (same frozen policy, seed 0): [drawing 3 success](experiments/rl_video/artifacts/drawing3_ppo/drawing3_ppo.mp4), [wider river: fall](experiments/rl_video/artifacts/revb_r2_wide_river/revb_r2_wide_river.mp4), [longer bridge: success](experiments/rl_video/artifacts/revb_r3_bridge_fixed/revb_r3_bridge_fixed.mp4).
+
+Full report with embedded images and videos (Turkish, opens offline): [`experiments/report_drawing_2/RAPOR.html`](experiments/report_drawing_2/RAPOR.html).
+
+## How Kiro was used
+
+See [`docs/KIRO.md`](docs/KIRO.md). Short version: 7 specs with requirement IDs R-01…R-11, 6 steering files (always, fileMatch and auto inclusion), 3 hooks (scene contract and unit tests on save, evidence review on stop), a project MCP server the Kiro agent used to break and fix a world, and property-based tests for the world store.
+
+## Run it
+
+Tested on Windows 11, RTX 5070 Ti 16 GB, Python 3.11, Unreal Engine 5.8.4, Visual Studio 2022 C++.
+
+```powershell
+pip install -r requirements.txt -r apps/world_mcp/requirements.txt -r apps/route_lab/requirements.txt
+python scripts/kiro_checks.py                      # scene contract + 67 Python tests, ~10 s
+./unreal/SketchWorld/Scripts/mvp.ps1 -Action Build  # build the Unreal project
+./unreal/SketchWorld/Scripts/mvp.ps1 -Action Test   # Unreal automation tests
+./apps/studio/start.ps1                             # Sketch World Studio on http://localhost:3017
+```
+
+Optional pieces:
+
+- **Gemma:** install [Ollama](https://ollama.com) and `ollama pull gemma4:12b`. Needed for the size note and the hybrid check.
+- **SAM 3.1:** gated weights from Hugging Face (`facebook/sam3.1`); setup notes in [`.kiro/specs/sam31-segmentation/`](.kiro/specs/sam31-segmentation/). Without it, use the Studio's CV-only interpretation mode.
+- **MCP in Kiro:** [`.kiro/settings/mcp.json`](.kiro/settings/mcp.json) registers `apps/world_mcp/server.py`; see [`apps/world_mcp/README.md`](apps/world_mcp/README.md).
+
+## Repository map
+
+| Path | Contents |
+|---|---|
+| `apps/studio/` | Sketch World Studio (Reflex): drawing → world → Unreal → RL → revision |
+| `apps/sketch_to_world/` | Drawing interpretation: CV, hybrid SAM + Gemma, schema v2 |
+| `apps/world_mcp/` | MCP server: versioned world store and real playtests |
+| `apps/route_lab/` | Draw or upload a red route, run it in Unreal, replay |
+| `unreal/SketchWorld/` | UE 5.8 C++ project: scene parser, actors, `SketchRLComponent` |
+| `experiments/` | One folder per experiment with script, README, report and raw artifacts |
+| `.kiro/` | Specs, steering, hooks, MCP config |
+| `todos/sketch_world_todo.md` | Living plan (Turkish) with checked items and limits |
+
+## Known limits
+
+- Inputs so far are code-drawn maps and a synthetic photo, not real hand drawings or camera photos.
+- The learned tester matches the hand-written reference on gaps; it does not beat it yet.
+- Rivers are straight strips; house height defaults to 3 m and is not measured from the drawing.
+- With rendering on, UE 5.8.4 hit a RenderGraph assertion in 2 of 10 recorded runs (cause unknown); the recorder retries the same run. Headless playtests are not affected by this.
+
+## Third-party components
+
+Unreal Engine 5.8 (Epic EULA, not included) · SAM 3.1 (Meta, SAM License; weights not included) · Gemma 4 (Gemma Terms of Use; pulled through Ollama) · Kenney 3D models (CC0) · Stable Baselines3, Gymnasium (MIT) · OpenCV, Reflex (Apache-2.0) · Flask (BSD-3-Clause).
+
+---
+
+Türkçe plan ve ayrıntılı deney kayıtları: [`todos/sketch_world_todo.md`](todos/sketch_world_todo.md).

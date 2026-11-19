@@ -7,7 +7,11 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, Polygon, Circle, Ellipse, Rectangle, PathPatch
 from matplotlib.path import Path as MPath
 
-OUT = Path(__file__).resolve().parent / "artifacts" / "frankenstein.png"
+import sys
+
+LANG = "en" if "--en" in sys.argv else "tr"
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "docs" / "frankenstein_en.png" if LANG == "en" else Path(__file__).resolve().parent / "artifacts" / "frankenstein.png"
 SKIN, SKIN_D, DARK, STITCH = "#8fbf6a", "#6e9e4f", "#1f2a24", "#2b2b2b"
 fig, ax = plt.subplots(figsize=(16, 12), dpi=110)
 ax.set_xlim(0, 160); ax.set_ylim(0, 120); ax.axis("off")
@@ -103,15 +107,32 @@ def label(xy, text_xy, title, body, color):
     ax.text(*text_xy, title, fontsize=15, weight="bold", color=color, ha="center", va="bottom", zorder=11)
     ax.text(text_xy[0], text_xy[1] - .6, body, fontsize=10.5, color="#e8ecef", ha="center", va="top", zorder=11, linespacing=1.35)
 
-label((80, 101), (40, 104), "BEYİN: Görsel modeller", "Gemma 4 12B → tür, açıklama, ölçü notu\nSAM 3.1 → nesne maskeleri", "#f2a6c8")
-label((72, 87), (34, 84), "GÖZLER: CV", "renk maskesi, iskelet, açı\nkesin geometri (metre)", "#8ec5ff")
-label((70, 60), (22, 66), "KALP: Unreal Engine 5.8", "C++ dünya, çarpışma,\nCharacterMovement fiziği", "#ff7b7b")
-label((86, 43), (138, 62), "GÖVDE: RL test karakteri", "PPO politikası, 31 sensör\ngerçek fizikte rotayı yürür", "#7fd1ff")
-label((95, 72), (138, 86), "CIVATALAR: Kiro", "steering · hooks · specs\nher değişiklikte testler", "#d6dae0")
-label((116, 52), (142, 46), "KOLLAR: Kiro MCP", "inspect · patch · playtest\ndünyayı bozar ve düzeltir", "#ffd479")
-label((24, 21), (14, 12), "EL: Kâğıt çizim", "nehir, köprü, ev, orman\nkırmızı rota", "#f6efdf")
-label((78, 18), (118, 14), "BACAKLAR: Sahne sözleşmesi", "doğrulanmış JSON, revizyonlar,\nelle düzenleme korunur", "#ffd479")
-ax.text(80, 116, "SKETCH WORLD — parçalardan doğan canavar", ha="center", fontsize=24, weight="bold", color="#c9f29b")
+TEXT = {
+    "tr": ["SKETCH WORLD — parçalardan doğan canavar",
+           ("BEYİN: Görsel modeller", "Gemma 4 12B → tür, açıklama, ölçü notu\nSAM 3.1 → nesne maskeleri"),
+           ("GÖZLER: CV", "renk maskesi, iskelet, açı\nkesin geometri (metre)"),
+           ("KALP: Unreal Engine 5.8", "C++ dünya, çarpışma,\nCharacterMovement fiziği"),
+           ("GÖVDE: RL test karakteri", "PPO politikası, 31 sensör\ngerçek fizikte rotayı yürür"),
+           ("CIVATALAR: Kiro", "steering · hooks · specs\nher değişiklikte testler"),
+           ("KOLLAR: Kiro MCP", "inspect · patch · playtest\ndünyayı bozar ve düzeltir"),
+           ("EL: Kâğıt çizim", "nehir, köprü, ev, orman\nkırmızı rota"),
+           ("BACAKLAR: Sahne sözleşmesi", "doğrulanmış JSON, revizyonlar,\nelle düzenleme korunur")],
+    "en": ["SKETCH WORLD — a monster stitched from parts",
+           ("BRAIN: Vision models", "Gemma 4 12B → labels, size note\nSAM 3.1 → object masks"),
+           ("EYES: Computer vision", "color masks, skeletons, angles\nexact geometry in meters"),
+           ("HEART: Unreal Engine 5.8", "C++ world, collision,\nCharacterMovement physics"),
+           ("BODY: RL tester", "PPO policy, 31 sensors\nwalks the route in real physics"),
+           ("BOLTS: Kiro", "steering · hooks · specs\nchecks on every change"),
+           ("ARMS: Kiro MCP", "inspect · patch · playtest\nbreaks and fixes the world"),
+           ("HAND: Paper drawing", "river, bridge, house, forest\nred route"),
+           ("LEGS: Scene contract", "validated JSON, revisions,\nmanual edits kept")],
+}[LANG]
+spots = [((80, 101), (40, 104), "#f2a6c8"), ((72, 87), (34, 84), "#8ec5ff"), ((70, 60), (22, 66), "#ff7b7b"),
+         ((86, 43), (138, 62), "#7fd1ff"), ((95, 72), (138, 86), "#d6dae0"), ((116, 52), (142, 46), "#ffd479"),
+         ((24, 21), (14, 12), "#f6efdf"), ((78, 18), (118, 14), "#ffd479")]
+for (xy, txy, color), (title, body) in zip(spots, TEXT[1:]):
+    label(xy, txy, title, body, color)
+ax.text(80, 116, TEXT[0], ha="center", fontsize=24, weight="bold", color="#c9f29b")
 ax.text(80, 112.2, "Kiroween 2026 · Frankenstein", ha="center", fontsize=12, color="#9aa7b0")
 fig.savefig(OUT, facecolor=fig.get_facecolor(), bbox_inches="tight", pad_inches=.2)
 print(OUT)
