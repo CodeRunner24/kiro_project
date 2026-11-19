@@ -1,6 +1,7 @@
 param(
-    [ValidateSet('Build','Setup','Visuals','ImportAssets','ImportCharacter','ImportVariants','Test','Play','Capture','Drawings')][string]$Action = 'Play',
-    [string]$EngineRoot = 'D:\epic\UE_5.8'
+    [ValidateSet('Build','Setup','Visuals','ImportAssets','ImportCharacter','ImportVariants','Test','Play','Capture','Drawings','BridgeMeasure')][string]$Action = 'Play',
+    [string]$EngineRoot = 'D:\epic\UE_5.8',
+    [string]$MeasureDir = ''
 )
 $projectDir = Split-Path -Parent $PSScriptRoot
 $projectFile = Join-Path $projectDir 'SketchWorld.uproject'
@@ -17,6 +18,7 @@ switch ($Action) {
     'ImportVariants' { & "$EngineRoot\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" $projectFile -run=pythonscript "-script=$PSScriptRoot\import_variants.py" -unattended -nop4 -NullRHI -nosound "-abslog=$validationDir\import_variants.log" }
     'ImportAssets' { & "$EngineRoot\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" $projectFile -run=pythonscript "-script=$PSScriptRoot\import_assets.py" -unattended -nop4 -NullRHI -nosound "-abslog=$validationDir\import_assets.log" }
     'Test' { & "$EngineRoot\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" $projectFile -unattended -nop4 -NullRHI -nosound '-ExecCmds=Automation RunTests SketchWorld.MVP' '-TestExit=Automation Test Queue Empty' "-ReportExportPath=$validationDir\Automation" "-abslog=$validationDir\tests.log" }
+    'BridgeMeasure' { & "$EngineRoot\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" $projectFile -unattended -nop4 -NullRHI -nosound '-ExecCmds=Automation RunTests SketchWorld.R20' '-TestExit=Automation Test Queue Empty' "-SketchBridgeMeasureDir=$MeasureDir" "-ReportExportPath=$validationDir\AutomationR20" "-abslog=$validationDir\bridge_measure.log" }
     'Play' { & "$EngineRoot\Engine\Binaries\Win64\UnrealEditor.exe" $projectFile /Game/SketchWorld/Maps/Demo -game -windowed -ResX=1280 -ResY=960 }
     'Capture' { & "$EngineRoot\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" $projectFile /Game/SketchWorld/Maps/Demo -game -windowed -ResX=1280 -ResY=960 -unattended -nosound -SketchWalkProbe "-SketchCaptureDir=$validationDir" "-abslog=$validationDir\capture.log" }
     'Drawings' {
@@ -31,6 +33,15 @@ if ($Action -eq 'Test' -and $code -eq 0) {
     else {
         $report = Get-Content -LiteralPath $reportPath -Raw | ConvertFrom-Json
         if ($report.failed -gt 0 -or $report.notRun -gt 0 -or $report.inProcess -gt 0 -or $report.tests.Count -lt 1) { $code = 1 }
+    }
+}
+if ($Action -eq 'BridgeMeasure') {
+    # R-20: the probe test must have run and passed (the report is written even when the exit code is 0).
+    $reportPath = Join-Path $validationDir 'AutomationR20\index.json'
+    if (-not (Test-Path -LiteralPath $reportPath)) { $code = 1 }
+    else {
+        $report = Get-Content -LiteralPath $reportPath -Raw | ConvertFrom-Json
+        if ($report.failed -gt 0 -or $report.tests.Count -lt 1) { $code = 1 }
     }
 }
 if ($Action -eq 'Drawings' -and $code -eq 0) {
