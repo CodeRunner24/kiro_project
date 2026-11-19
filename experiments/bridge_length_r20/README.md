@@ -3,7 +3,8 @@
 User observation (19 Nov 2026): generated bridges look generally too short; cause unknown.
 Goal of this experiment (R-20.1): measure the bridge length against known truth on every code-drawn drawing and
 tracked fixture with a bridge, separately for each step, and name the step that shortens the bridge. Phase
-`before` is the state before any fix (commit `02c4ce8`). Phase `after` is added by the fix step.
+`before` is the state before any fix (commit `02c4ce8`). Phase `after` is the state with the R-20 fix (see "Fix").
+Side-by-side report: `RESULTS.html` (Turkish, offline).
 
 ## Inputs and labels
 
@@ -91,9 +92,68 @@ The three fixtures cross, which matches the finding that collision is not shorte
 bridge shorter than its river (truth: 2.5 m short at each end), so the falls into `river_1` are the expected result
 for that drawing, not evidence about the Unreal step. A failed run is not proof that a route is impossible.
 
+## Fix (R-20.2 to R-20.5)
+
+Chosen from the before finding (the Unreal build, visual only):
+
+- **Unreal** (`4c57409`): the bridge gets a NoCollision visual deck top over its full length (top z 0.03 m, above the
+  terrain top z 0 and the 0.012 m sand strips). Collision is unchanged, so walking physics and RL sensors see the same
+  deck. New automation test `SketchWorld.MVP.BridgeDeckEnds` (11 MVP tests, 0 failed).
+- **One bridge rule** (`8d83753`, `world_store.bridge_checks`): deck ends follow `yaw_deg`; `bank_margin_m` 1.0 m;
+  `proposed_length_m = min_length_to_reach_both_banks_m + 2 x 1.0 m`; `end_short_of_bank` when an end lies less than
+  1.0 m over land along the deck axis (the axis reading was fixed in the follow-up commit after the after run showed
+  the extended 10° deck of drawing 2-B still flagged at 0.985 m in x).
+- **Never lengthened silently:** CV and hybrid extraction add the flag `bridge_end_short_of_bank` with the proposal;
+  the Studio offers "Extend to reach both banks", stored as a `size_m` user choice with provenance in the world store
+  and kept across drawing revisions.
+
+## Commands (phase `after`, run 19 Nov 2026)
+
+```
+python experiments/bridge_length_r20/measure.py scenes   --phase after   # 10.5 s, 37 cases (+ drawing 2-B extended)
+python experiments/bridge_length_r20/measure.py unreal   --phase after   # 22.7 s, 37 *.unreal.json (editor closed)
+python experiments/bridge_length_r20/measure.py derive   --phase after
+python experiments/bridge_length_r20/measure.py playtest --phase after   # 87.3 s, 5 jobs
+python experiments/bridge_length_r20/measure.py capture  --phase after   # 33.7 s (editor answered after 17.2 s)
+python experiments/bridge_length_r20/report.py                           # RESULTS.html (Turkish, images embedded)
+```
+
+The extra case `report_drawing_2_b_extended` is drawing 2-B's stage-B scene in a temp world store
+(`runtime/r20_store_after`) with `record_manual_edit("bridge_1", "size_m", [23.484, ...], source="user_choice",
+provenance=...)`; its effective scene is `scenes/draw_report_drawing_2_b_extended.json`. It stands for the user's
+choice; it is not a drawing.
+
+## Finding (after; 1 run each, 0.05 m sampling)
+
+- Coplanar deck/terrain: 29/29 bridges before, **0/29 after** (`tie_length_m` 0.0 everywhere).
+- Deck visible over land at both ends: 0/29 before, **29/29 after** (`visible_over_land_m`). Example drawing v3-B:
+  visible 8.0 m before, 13.55 m after, for 13.95 m collision; the remaining 0.4 m is under a route marker
+  (`builder:marker`, NoCollision game layer).
+- `shortening_stages` after: "C engine visible vs engine collision" 8/29 bridges, median −0.2 m, range −0.5 … 0.0 m;
+  in every case the occluding owner is a route marker. Extraction (A) is unchanged (1/29, max −0.388 m).
+- Collision unchanged: collision length equals the scene length within one step, as before.
+- Drawing 2-B extended (23.484 m): visible 21.45 m of 23.45 m collision; 1.8 m at the east end lies under the drawn
+  `road_1` (a road drawn onto the bank), 0.2 m under a route marker.
+- Captures `artifacts/after/captures/*_overview.png` (sha256 `e61839b3…` drawing v3-B, `d74a2080…` drawing 3,
+  `49b25712…` drawing 2-B extended): the deck reaches onto the grass on both banks.
+
+## Playtests (after, `both_jump`, 10 runs, seed 0)
+
+| Case | Job | ppo_jump | reactive_jump (reference, not RL) |
+| --- | --- | --- | --- |
+| fixture drawing_3 | `402fb79ab99c454a913f61ca26fc32bf` | 10/10 runs, seed 0 | 10/10 runs, seed 0 |
+| fixture drawing_v3_a | `ad7eeb64fd5a45fd85ce31d9d219e458` | 10/10 runs, seed 0 | 10/10 runs, seed 0 |
+| fixture gap_bridge | `e0f9a219ab344638a483c03776c8f008` | 10/10 runs, seed 0 | 10/10 runs, seed 0 |
+| drawing 2-B stage-B scene (as drawn) | `b9447d5c39624012ad447662bf74d248` | 0/10 runs, seed 0 (10 falls) | 0/10 runs, seed 0 (10 falls) |
+| drawing 2-B with the user's extension | `bd2113d17ae641579cca6d5f01d8ad80` | 10/10 runs, seed 0 | 10/10 runs, seed 0 |
+
+The fixtures give the same results as before (collision did not change). Drawing 2-B as drawn still falls: the fix
+never lengthens a bridge by itself. With the user's "extend to reach both banks" choice both controllers cross.
+
 ## Limits
 
 - One measurement run per scene and one playtest job per case; all drawings are code-drawn synthetic images.
+- The drawing 2-B extension is one scene with one seed; it shows the choice works on that scene, not in general.
 - Hybrid numbers come from recorded outputs; SAM 3.1 + Gemma was not re-run.
 - "Visible" is a geometric measure (highest top face of mesh bounds), not a pixel count; the engine captures are the
   visual check. Coplanar surfaces have no defined winner on screen (z-fighting).

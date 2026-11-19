@@ -1,0 +1,105 @@
+{
+ "schema_version": 1,
+ "scene_revision": 1,
+ "base_revision": 0,
+ "units": "meters",
+ "world_size_m": [
+  100.0,
+  60.0
+ ],
+ "scale_source": "user_input",
+ "original_prompt": "",
+ "description": "A top-down view of a green terrain area divided by a blue river with a wooden bridge and a small house.",
+ "source_image": "drawing_a.png",
+ "image_mapping": {
+  "map_frame_px": [
+   80,
+   120,
+   1080,
+   720
+  ],
+  "meters_per_pixel": [
+   0.1,
+   0.1
+  ],
+  "fit_policy": "explicit axis-wise dimension mapping; arbitrary aspect ratio requires user choice"
+ },
+ "entities": [
+  {
+   "id": "terrain_1",
+   "type": "terrain",
+   "center_m": [
+    50.0,
+    30.0,
+    0
+   ],
+   "size_m": [
+    100.0,
+    60.0,
+    1.0
+   ],
+   "material_type": "grass",
+   "drawing_color": "#a8cb83",
+   "description": "Large green grassy area",
+   "geometry_source": "declared_palette_pixel_segmentation",
+   "material_source": "application_palette_catalog"
+  },
+  {
+   "id": "river_1",
+   "type": "river",
+   "center_m": [
+    50.0,
+    30.0,
+    0
+   ],
+   "size_m": [
+    12.000000000000007,
+    60.0,
+    0.2
+   ],
+   "material_type": "water",
+   "drawing_color": "#70bce3",
+   "description": "A vertical blue river running through the center",
+   "geometry_source": "declared_palette_pixel_segmentation",
+   "material_source": "application_palette_catalog"
+  },
+  {
+   "id": "house_1",
+   "type": "house",
+   "center_m": [
+    80.0,
+    12.0,
+    0
+   ],
+   "size_m": [
+    8.0,
+    6.0,
+    3.0
+   ],
+   "material_type": "brick",
+   "drawing_color": "#cf815c",
+   "description": "A small orange house in the upper right quadrant",
+   "geometry_source": "declared_palette_pixel_segmentation",
+   "material_source": "application_palette_catalog"
+  },
+  {
+   "id": "bridge_1",
+   "type": "bridge",
+   "center_m": [
+    50.0,
+    30.0,
+    0
+   ],
+   "size_m": [
+    18.0,
+    4.0,
+    0.4
+   ],
+   "material_type": "wood",
+   "drawing_color": "#d9b66c",
+   "description": "A small wooden bridge crossing the river",
+   "geometry_source": "declared_palette_pixel_segmentation",
+   "material_source": "application_palette_catalog"
+  }
+ ]
+}

@@ -1,0 +1,501 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "ERDEM",
+			"instance": "EF3B841F458ED0A9E79CF48FDC4F928C",
+			"instanceName": "ERDEM-64484",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (26H2) [10.0.26300.9974] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 5070 Ti",
+			"cPUModel": "AMD Ryzen 7 7800X3D 8-Core Processor           ",
+			"rAMInGB": 32,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.11.19-18.33.16",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 2.8094112873077393,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "BridgeMeasure",
+			"fullTestPath": "SketchWorld.R20.BridgeMeasure",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"EF3B841F458ED0A9E79CF48FDC4F928C"
+			],
+			"duration": 2.8094112873077393,
+			"dateTime": "2026.11.19-18.33.14",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure draw_drawing_3.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.14"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure draw_drawing_v3_a.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.14"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure draw_drawing_v3_b.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.14"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure draw_drawing_vocab.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.14"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure draw_painted_angle12.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.14"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure draw_painted_curve.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.14"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure draw_painted_default.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.14"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure draw_painted_half130.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.14"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure draw_report_drawing_2_a.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.14"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure draw_report_drawing_2_b.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.14"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure draw_report_drawing_2_b_extended.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.15"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure draw_sketch_revision_a.json: 0 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.15"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure draw_sketch_revision_b.json: 0 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.15"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure fix_baseline.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.15"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure fix_bridge_revision.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.15"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure fix_curved_river.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.15"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure fix_drawing_3.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.15"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure fix_drawing_3_variants.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.15"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure fix_drawing_a.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.15"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure fix_drawing_b.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.15"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure fix_drawing_combined.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.15"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure fix_drawing_hybrid_2.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.15"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure fix_drawing_report_2.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.15"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure fix_drawing_user_a.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.15"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure fix_drawing_user_b.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.15"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure fix_drawing_v3_a.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.16"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure fix_gap_bridge.json: 2 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.16"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure fix_outlines_v3.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.16"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure fix_rl_broken.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.16"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure fix_rl_narrow.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.16"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure fix_rl_obstacle_off.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.16"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure fix_rl_obstacle_on.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.16"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure fix_rl_obstacle_wide.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.16"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure fix_rl_sensor.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.16"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure fix_variants_v1.json: 2 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.16"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure hyb_hybrid_drawing_v3_a.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.16"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure hyb_hybrid_report_drawing_2_a.json: 1 bridge(s), apply_success=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.16"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SketchBridgeMeasure wrote 37 file(s) in C:\\Users\\atak6\\Downloads\\kiro_project\\experiments\\bridge_length_r20\\artifacts\\after\\scenes",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.19-18.33.16"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

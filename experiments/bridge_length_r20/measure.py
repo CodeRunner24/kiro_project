@@ -35,6 +35,7 @@ THRESHOLD_M = 0.25      # a stage "shortens/changes" the bridge when it deviates
 TIE_M = 0.001           # rendered tops within 1 mm count as coplanar (z-fighting, no defined winner)
 SYNTH = "code-drawn synthetic"
 RUNS, SEED, CONTROLLER = 10, 0, "both_jump"
+REQ = dict(before="R-20.1", after="R-20")  # before: measurement before any fix; after: re-measurement with the R-20 fix
 
 
 def sha(p):
@@ -186,8 +187,37 @@ def b_rows(scene, check_fn):
                          precheck_min_length_m=c.get("min_length_to_reach_both_banks_m"), precheck_reaches_both_banks=c.get("reaches_both_banks"),
                          precheck_end_x_m=[round(b["center_m"][0] - b["size_m"][0] / 2, 3), round(b["center_m"][0] + b["size_m"][0] / 2, 3)],
                          yaw_aware_end_x_m=[we, ee], needs_confirmation=b.get("needs_confirmation", False),
-                         confirmation_reason=b.get("confirmation_reason", "")))
+                         confirmation_reason=b.get("confirmation_reason", ""),
+                         # R-20 fields (present only when bridge_checks has them, i.e. the 'after' code)
+                         precheck_bank_margin_m=c.get("bank_margin_m"), precheck_proposed_length_m=c.get("proposed_length_m"),
+                         precheck_end_short_of_bank=c.get("end_short_of_bank"),
+                         flag_bridge_end_short_of_bank="bridge_end_short_of_bank" in b.get("confirmation_reason", "")))
     return rows
+
+
+EXT_SOURCE = "draw_report_drawing_2_b"  # drawing 2-B (as drawn: 2.5 m short per end) -> the user's 'extend to reach both banks'
+
+
+def extended_2b(phase):
+    """R-20 after: drawing 2-B's stage-B scene in a fresh temp WorldStore (runtime/r20_store_<phase>), the extension recorded as
+    a size_m user_choice override with provenance (the Studio's built=True path), and the effective scene."""
+    from world_store import WorldStore, bridge_checks
+    folder = ROOT / "runtime" / f"r20_store_{phase}"
+    shutil.rmtree(folder, ignore_errors=True)
+    store = WorldStore(str(folder)); world = "r20_drawing_2b_extended"
+    scene = rjson(out_dir(phase) / "scenes" / f"{EXT_SOURCE}.json")
+    (folder / world).mkdir(parents=True)
+    store._commit(world, scene, dict(source=f"experiments/bridge_length_r20 scenes/{EXT_SOURCE}.json", operations=[]))
+    c = next(x for x in bridge_checks(scene["entities"]) if x["bridge"] == "bridge_1")
+    b = next(e for e in scene["entities"] if e["id"] == "bridge_1")
+    size = [c["proposed_length_m"], *b["size_m"][1:]]
+    prov = dict(reason="bridge_end_short_of_bank", drawn_size_m=b["size_m"], proposed_length_m=c["proposed_length_m"],
+                min_length_to_reach_both_banks_m=c["min_length_to_reach_both_banks_m"], bank_margin_m=c["bank_margin_m"], revision=1,
+                note="recorded by experiments/bridge_length_r20/measure.py as the user's choice (same WorldStore call as the Studio)")
+    store.record_manual_edit(world, "bridge_1", "size_m", size, source="user_choice", provenance=prov)
+    eff = store.effective(world)
+    return store, world, eff, dict(check_before=c, provenance=prov, inspect_bridge_checks=store.inspect(world)["bridge_checks"],
+                                   override_sources=store.override_sources(world), store=rel(folder))
 
 
 def normalized(scene):
@@ -280,9 +310,26 @@ def cmd_scenes(phase):
                           stage_b=dict(method="tracked fixture (rev normalized to 1/0 for a fresh builder), world_store.bridge_checks",
                                        scene_file=f"scenes/{name}", scene_sha256=sha(scenes / name), bridges=rows),
                           wall_s=round(time.time() - t0, 2)))
-    wjson(out / "stage_ab.json", dict(requirement="R-20.1", phase=phase, date=time.strftime("%Y-%m-%d %H:%M:%S"), runs=1,
-                                      note="Drawings are code-drawn synthetic images, not hand drawings or phone photos. bridge_checks is a 2D precheck "
-                                           "that ignores yaw_deg (precheck_end_x_m); yaw_aware_end_x_m is computed by this script.",
+    if phase == "after":  # the user's 'extend to reach both banks' on drawing 2-B, as a world-store user choice (R-20)
+        t0 = time.time(); _, world, eff, info = extended_2b(phase)
+        name = f"{EXT_SOURCE}_extended.json"; wjson(scenes / name, normalized(eff))
+        src = next(r for r in cases if r["case"] == "report_drawing_2_b")
+        cases.append(dict(case="report_drawing_2_b_extended", kind="user_choice_extension",
+                          label=f"{SYNTH}; drawing 2-B with the user's 'extend to reach both banks' choice (size_m user_choice override), not a drawing",
+                          input=f"scenes/{EXT_SOURCE}.json", input_sha256=sha(scenes / f"{EXT_SOURCE}.json"), world=world,
+                          world_size_m=eff["world_size_m"], truth=src["truth"], extension=info,
+                          stage_a=dict(method="same extraction as report_drawing_2_b", extracted_length_m=src["stage_a"].get("extracted_length_m"),
+                                       matched="bridge_1"),
+                          stage_b=dict(method="WorldStore.effective (base = drawn scene + size_m user_choice), world_store.bridge_checks",
+                                       scene_file=f"scenes/{name}", scene_sha256=sha(scenes / name), bridges=b_rows(eff, bridge_checks),
+                                       matched="bridge_1"),
+                          wall_s=round(time.time() - t0, 2)))
+    note = ("Drawings are code-drawn synthetic images, not hand drawings or phone photos. bridge_checks is a 2D precheck "
+            + ("that ignores yaw_deg (precheck_end_x_m); yaw_aware_end_x_m is computed by this script." if phase == "before" else
+               "with yaw-aware ends (R-20), bank margin 1.0 m and proposed_length_m; precheck_end_x_m is still the axis-aligned end, "
+               "yaw_aware_end_x_m the rotated one."))
+    wjson(out / "stage_ab.json", dict(requirement="R-20.1" if phase == "before" else "R-20", phase=phase, date=time.strftime("%Y-%m-%d %H:%M:%S"), runs=1,
+                                      note=note,
                                       total_wall_s=round(time.time() - t_all, 1), cases=cases))
     print("stage_ab.json:", len(cases), "cases,", round(time.time() - t_all, 1), "s")
 
@@ -425,7 +472,7 @@ def cmd_derive(phase):
     named = [dict(stage=s, bridges=k, of=n, measured=len(deltas(s)), median_delta_m=deltas(s)[len(deltas(s)) // 2],
                   min_delta_m=deltas(s)[0], max_delta_m=deltas(s)[-1]) for s, k in stage_counts.most_common()]
     wjson(out / "measure.json", dict(
-        requirement="R-20.1", phase=phase, date=time.strftime("%Y-%m-%d %H:%M:%S"), runs=1, step_m=0.05, threshold_m=THRESHOLD_M, tie_m=TIE_M,
+        requirement=REQ[phase], phase=phase, date=time.strftime("%Y-%m-%d %H:%M:%S"), runs=1, step_m=0.05, threshold_m=THRESHOLD_M, tie_m=TIE_M,
         inputs=dict(stage_ab="stage_ab.json", raw=[r["raw"] for r in rows], unreal_run=rjson(out / "unreal_run.json")),
         definitions=dict(
             collision_length_m="contiguous samples around the deck center where a down trace against the bridge actor's colliding "
@@ -453,6 +500,12 @@ def cmd_playtest(phase):
              ("fixture_drawing_v3_a", "drawing_v3_a", SCENES_DIR / "drawing_v3_a.json"),
              ("fixture_gap_bridge", "gap_bridge", SCENES_DIR / "gap_bridge.json"),
              ("drawing_2b_stage_b", "r20_drawing_2b", out.parent / "scenes/draw_report_drawing_2_b.json")]
+    if phase == "after":  # effective scene of the temp store world with the size_m user choice (scenes/..._extended.json)
+        _, world, eff, _ = extended_2b(phase)
+        path = out.parent / "scenes" / f"{EXT_SOURCE}_extended.json"
+        if rjson(path)["entities"] != normalized(eff)["entities"]:
+            raise SystemExit(f"{path.name} differs from the store's effective scene; re-run 'scenes --phase after'")
+        cases.append(("drawing_2b_user_extended", world, path))
     for label, world, path in cases:
         scene = rjson(path); jobs = Playtests(str(out / label)); t = time.time()
         job = jobs.start(world, 1, scene, scene["route_m"], CONTROLLER, runs=RUNS, seed=SEED)
@@ -469,7 +522,7 @@ def cmd_playtest(phase):
             for s in res["summary"]:
                 print("  ", s["controller"], s["label"], "falls", s["falls"], flush=True)
         rows.append(row)
-    wjson(out / "summary.json", dict(requirement="R-20.1", phase=phase, controller=CONTROLLER, runs_per_controller=RUNS, seed=SEED,
+    wjson(out / "summary.json", dict(requirement=REQ[phase], phase=phase, controller=CONTROLLER, runs_per_controller=RUNS, seed=SEED,
                                      note="both_jump = ppo_jump (learned BC+PPO, frozen) + reactive_jump (hand-written reference, not RL). "
                                           "A failed run is not proof that the route is impossible.",
                                      date=time.strftime("%Y-%m-%d %H:%M:%S"), total_wall_s=round(time.time() - t_all, 1), cases=rows))
@@ -499,7 +552,7 @@ def cmd_capture(phase):
     from editor_sync import EditorSync
     out = out_dir(phase) / "captures"; out.mkdir(exist_ok=True); t_all = time.time()
     ready = open_editor(); rows = []
-    for case in ("drawing_v3_b", "drawing_3"):
+    for case in ("drawing_v3_b", "drawing_3") + (("report_drawing_2_b_extended",) if phase == "after" else ()):
         path = out.parent / "scenes" / f"draw_{case}.json"; scene = rjson(path)
         row = dict(case=case, scene=rel(path), scene_sha256=sha(path), scene_revision=scene["scene_revision"], view="overview")
         if ready is None:
@@ -514,7 +567,7 @@ def cmd_capture(phase):
         row["wall_s"] = round(time.time() - t, 1)
         wjson(out / f"{case}_overview.json", row); rows.append(row)
         print(case, row.get("error") or cap["sha256"], "shows_world", row["check"].get("shows_world"), flush=True)
-    wjson(out / "summary.json", dict(requirement="R-20.1", phase=phase, editor_ready_after_s=ready,
+    wjson(out / "summary.json", dict(requirement=REQ[phase], phase=phase, editor_ready_after_s=ready,
                                      note="Engine-rendered viewport captures (visual evidence only); a sync is not a playtest.",
                                      date=time.strftime("%Y-%m-%d %H:%M:%S"), total_wall_s=round(time.time() - t_all, 1), cases=rows))
 

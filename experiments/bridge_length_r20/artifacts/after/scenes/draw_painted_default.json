@@ -1,0 +1,205 @@
+{
+ "schema_version": 2,
+ "scene_revision": 1,
+ "base_revision": 0,
+ "units": "meters",
+ "world_size_m": [
+  50.0,
+  30.0
+ ],
+ "image_mapping": {
+  "image_size_px": [
+   1000,
+   750
+  ],
+  "origin": "top_left",
+  "image_x_to_world": "X",
+  "image_y_to_world": "Y",
+  "height_axis": "Z",
+  "preserve_aspect_ratio": false
+ },
+ "scale_source": "studio",
+ "original_prompt": "",
+ "source_image": {},
+ "description": "Generated from a drawing: CV geometry, model semantics.",
+ "entities": [
+  {
+   "id": "terrain_1",
+   "type": "terrain",
+   "center_m": [
+    25.0,
+    15.0,
+    0.0
+   ],
+   "size_m": [
+    50.0,
+    30.0,
+    1.0
+   ],
+   "material_type": "grass",
+   "drawing_color": "paper",
+   "description": "Ground covering the declared world.",
+   "provenance": {
+    "geometry": "declared world size"
+   },
+   "needs_confirmation": false,
+   "confirmation_reason": ""
+  },
+  {
+   "id": "river_1",
+   "type": "river",
+   "center_m": [
+    25.025,
+    15.0,
+    0.0
+   ],
+   "size_m": [
+    6.05,
+    30.0,
+    0.2
+   ],
+   "material_type": "water",
+   "drawing_color": "blue",
+   "description": "",
+   "provenance": {
+    "geometry": "cv: median of per-row blue extents (straight approximation)"
+   },
+   "needs_confirmation": false,
+   "confirmation_reason": ""
+  },
+  {
+   "id": "bridge_1",
+   "type": "bridge",
+   "center_m": [
+    25.0,
+    16.8,
+    0.0
+   ],
+   "size_m": [
+    12.0,
+    2.0,
+    0.4
+   ],
+   "material_type": "wood",
+   "drawing_color": "tan",
+   "description": "",
+   "provenance": {
+    "geometry": "cv: min-area rectangle of tan deck crossing the river"
+   },
+   "needs_confirmation": false,
+   "confirmation_reason": ""
+  },
+  {
+   "id": "house_1",
+   "type": "house",
+   "center_m": [
+    42.525,
+    6.02,
+    0.0
+   ],
+   "size_m": [
+    5.05,
+    4.04,
+    3.0
+   ],
+   "material_type": "brick",
+   "drawing_color": "yellow",
+   "description": "",
+   "provenance": {
+    "geometry": "cv: bbox of yellow walls + roof; footprint from an elevation icon",
+    "height": "app default 3 m"
+   },
+   "needs_confirmation": false,
+   "confirmation_reason": ""
+  },
+  {
+   "id": "forest_1",
+   "type": "forest",
+   "center_m": [
+    8.025,
+    7.22,
+    0.0
+   ],
+   "size_m": [
+    11.05,
+    7.24,
+    6.0
+   ],
+   "material_type": "grass",
+   "drawing_color": "green",
+   "description": "",
+   "provenance": {
+    "geometry": "cv: bbox of green region; trees placed by seeded density in Unreal"
+   },
+   "needs_confirmation": true,
+   "confirmation_reason": "green area without drawn trees: forest, meadow or lawn?"
+  },
+  {
+   "id": "road_1",
+   "type": "road",
+   "center_m": [
+    37.775,
+    13.22,
+    0.0
+   ],
+   "size_m": [
+    9.45,
+    7.16,
+    0.04
+   ],
+   "path_m": [
+    [
+     33.05,
+     16.68
+    ],
+    [
+     37.45,
+     16.8
+    ],
+    [
+     38.15,
+     16.64
+    ],
+    [
+     42.35,
+     12.16
+    ],
+    [
+     42.5,
+     11.56
+    ],
+    [
+     42.5,
+     9.64
+    ]
+   ],
+   "width_m": 1.114,
+   "material_type": "mud",
+   "drawing_color": "brown",
+   "description": "",
+   "provenance": {
+    "geometry": "cv: skeleton centerline of brown stroke, width = area / length"
+   },
+   "needs_confirmation": false,
+   "confirmation_reason": ""
+  }
+ ],
+ "route_m": [
+  [
+   2.0,
+   26.0
+  ],
+  [
+   15.05,
+   17.2
+  ],
+  [
+   34.95,
+   17.2
+  ],
+  [
+   47.75,
+   25.8
+  ]
+ ]
+}

@@ -1,0 +1,186 @@
+{
+ "schema_version": 3,
+ "scene_revision": 1,
+ "base_revision": 0,
+ "units": "meters",
+ "world_size_m": [
+  50,
+  30
+ ],
+ "image_mapping": {
+  "image_size_px": [
+   1000,
+   750
+  ],
+  "origin": "top_left",
+  "image_x_to_world": "X",
+  "image_y_to_world": "Y",
+  "height_axis": "Z",
+  "preserve_aspect_ratio": false
+ },
+ "scale_source": "studio",
+ "original_prompt": "",
+ "source_image": {},
+ "description": "Generated from a drawing: CV geometry, model semantics.",
+ "entities": [
+  {
+   "id": "terrain_1",
+   "type": "terrain",
+   "center_m": [
+    25.0,
+    15.0,
+    0.0
+   ],
+   "size_m": [
+    50,
+    30,
+    1.0
+   ],
+   "material_type": "grass",
+   "drawing_color": "paper",
+   "description": "Ground covering the declared world.",
+   "provenance": {
+    "geometry": "declared world size"
+   },
+   "needs_confirmation": false,
+   "confirmation_reason": ""
+  },
+  {
+   "id": "river_1",
+   "type": "river",
+   "center_m": [
+    25.0,
+    15.0,
+    0.0
+   ],
+   "size_m": [
+    5.9,
+    30,
+    0.2
+   ],
+   "material_type": "water",
+   "drawing_color": "blue",
+   "description": "",
+   "provenance": {
+    "geometry": "cv: median of per-row blue extents (straight approximation)"
+   },
+   "needs_confirmation": false,
+   "confirmation_reason": ""
+  },
+  {
+   "id": "forest_1",
+   "type": "forest",
+   "center_m": [
+    11.0,
+    15.0,
+    0.0
+   ],
+   "size_m": [
+    22.0,
+    30.0,
+    6.0
+   ],
+   "material_type": "grass",
+   "drawing_color": "green",
+   "description": "",
+   "provenance": {
+    "geometry": "cv: bbox of green region; trees placed by seeded density in Unreal",
+    "outline": "cv: contour polygon"
+   },
+   "outline_m": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     29.96
+    ],
+    [
+     21.95,
+     29.96
+    ],
+    [
+     21.95,
+     16.0
+    ],
+    [
+     20.45,
+     15.76
+    ],
+    [
+     20.5,
+     14.12
+    ],
+    [
+     21.95,
+     13.96
+    ],
+    [
+     21.95,
+     0.0
+    ]
+   ],
+   "needs_confirmation": true,
+   "confirmation_reason": "green area without drawn trees: forest, meadow or lawn?"
+  },
+  {
+   "id": "forest_2",
+   "type": "forest",
+   "center_m": [
+    39.0,
+    15.0,
+    0.0
+   ],
+   "size_m": [
+    22.0,
+    30.0,
+    6.0
+   ],
+   "material_type": "grass",
+   "drawing_color": "green",
+   "description": "",
+   "provenance": {
+    "geometry": "cv: bbox of green region; trees placed by seeded density in Unreal",
+    "outline": "cv: contour polygon"
+   },
+   "outline_m": [
+    [
+     28.0,
+     0.0
+    ],
+    [
+     28.0,
+     13.96
+    ],
+    [
+     29.5,
+     14.2
+    ],
+    [
+     29.45,
+     15.84
+    ],
+    [
+     28.0,
+     16.0
+    ],
+    [
+     28.0,
+     29.96
+    ],
+    [
+     49.95,
+     29.96
+    ],
+    [
+     49.95,
+     0.0
+    ]
+   ],
+   "needs_confirmation": true,
+   "confirmation_reason": "green area without drawn trees: forest, meadow or lawn?"
+  }
+ ],
+ "route_m": []
+}

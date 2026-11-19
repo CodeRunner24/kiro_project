@@ -1,0 +1,105 @@
+{
+ "schema_version": 1,
+ "scene_revision": 1,
+ "base_revision": 0,
+ "units": "meters",
+ "world_size_m": [
+  50,
+  30
+ ],
+ "scale_source": "image_dimension_note",
+ "original_prompt": "",
+ "description": "A top-down layout showing a river flowing through a grassy landscape with a bridge and a small structure.",
+ "source_image": "drawing_b.png",
+ "image_mapping": {
+  "map_frame_px": [
+   80,
+   120,
+   1080,
+   720
+  ],
+  "meters_per_pixel": [
+   0.05,
+   0.05
+  ],
+  "fit_policy": "explicit axis-wise dimension mapping; arbitrary aspect ratio requires user choice"
+ },
+ "entities": [
+  {
+   "id": "terrain_1",
+   "type": "terrain",
+   "center_m": [
+    25.0,
+    15.0,
+    0
+   ],
+   "size_m": [
+    50.0,
+    30.0,
+    1.0
+   ],
+   "material_type": "grass",
+   "drawing_color": "#a8cb83",
+   "description": "Grassy land on both sides of the river",
+   "geometry_source": "declared_palette_pixel_segmentation",
+   "material_source": "application_palette_catalog"
+  },
+  {
+   "id": "river_1",
+   "type": "river",
+   "center_m": [
+    25.0,
+    15.0,
+    0
+   ],
+   "size_m": [
+    14.0,
+    30.0,
+    0.2
+   ],
+   "material_type": "water",
+   "drawing_color": "#70bce3",
+   "description": "A blue river running vertically through the center",
+   "geometry_source": "declared_palette_pixel_segmentation",
+   "material_source": "application_palette_catalog"
+  },
+  {
+   "id": "house_1",
+   "type": "house",
+   "center_m": [
+    40.0,
+    6.0,
+    0
+   ],
+   "size_m": [
+    4.0,
+    3.0,
+    3.0
+   ],
+   "material_type": "brick",
+   "drawing_color": "#cf815c",
+   "description": "A small brick structure on the right side",
+   "geometry_source": "declared_palette_pixel_segmentation",
+   "material_source": "application_palette_catalog"
+  },
+  {
+   "id": "bridge_1",
+   "type": "bridge",
+   "center_m": [
+    25.0,
+    15.0,
+    0
+   ],
+   "size_m": [
+    9.0,
+    2.0,
+    0.4
+   ],
+   "material_type": "wood",
+   "drawing_color": "#d9b66c",
+   "description": "A wooden bridge crossing the river",
+   "geometry_source": "declared_palette_pixel_segmentation",
+   "material_source": "application_palette_catalog"
+  }
+ ]
+}

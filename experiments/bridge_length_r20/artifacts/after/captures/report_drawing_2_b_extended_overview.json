@@ -1,0 +1,98 @@
+{
+ "case": "report_drawing_2_b_extended",
+ "scene": "experiments/bridge_length_r20/artifacts/after/scenes/draw_report_drawing_2_b_extended.json",
+ "scene_sha256": "12266da82465e0001c754fdc762df8500b55bf05969f0c8c7e587094f753b973",
+ "scene_revision": 1,
+ "view": "overview",
+ "sync": {
+  "applied": {
+   "success": true,
+   "error": "",
+   "created": 1,
+   "updated": 6,
+   "unchanged": 0,
+   "removed": 1,
+   "revision": 3,
+   "entity_count": 7
+  },
+  "verified": true,
+  "missing": [],
+  "extra": [],
+  "summary": {
+   "revision": 3,
+   "entities": [
+    {
+     "id": "bridge_1",
+     "actor_name": "SketchEntity_2",
+     "label": "bridge_1"
+    },
+    {
+     "id": "forest_1",
+     "actor_name": "SketchEntity_5",
+     "label": "forest_1"
+    },
+    {
+     "id": "house_1",
+     "actor_name": "SketchEntity_3",
+     "label": "house_1"
+    },
+    {
+     "id": "house_2",
+     "actor_name": "SketchEntity_8",
+     "label": "house_2"
+    },
+    {
+     "id": "river_1",
+     "actor_name": "SketchEntity_1",
+     "label": "river_1"
+    },
+    {
+     "id": "road_1",
+     "actor_name": "SketchEntity_7",
+     "label": "road_1"
+    },
+    {
+     "id": "terrain_1",
+     "actor_name": "SketchEntity_0",
+     "label": "terrain_1"
+    }
+   ]
+  },
+  "scene_revision": 1,
+  "wall_s": 4.17
+ },
+ "check": {
+  "shows_world": true,
+  "method": "sync_document",
+  "editor_document_revision": 3,
+  "editor_entity_ids": [
+   "bridge_1",
+   "forest_1",
+   "house_1",
+   "house_2",
+   "river_1",
+   "road_1",
+   "terrain_1"
+  ],
+  "reason": ""
+ },
+ "capture": {
+  "path": "experiments/bridge_length_r20/artifacts/after/captures/report_drawing_2_b_extended_overview.png",
+  "sha256": "49b25712040db519916d8922d49d814f5be0beb73a47d29522cc9ede1188987b",
+  "view": "overview",
+  "bytes": 1169469,
+  "mime": "image/png",
+  "camera_location": {
+   "x": 3000,
+   "y": 2000,
+   "z": 6000
+  },
+  "camera_rotation": {
+   "pitch": -90,
+   "yaw": -90,
+   "roll": 0
+  },
+  "camera_fov": 90
+ },
+ "wall_s": 5.3
+}

@@ -1,0 +1,330 @@
+{
+ "schema_version": 2,
+ "scene_revision": 1,
+ "base_revision": 0,
+ "units": "meters",
+ "world_size_m": [
+  50.0,
+  30.0
+ ],
+ "image_mapping": {
+  "image_size_px": [
+   1000,
+   750
+  ],
+  "origin": "top_left",
+  "image_x_to_world": "X",
+  "image_y_to_world": "Y",
+  "height_axis": "Z",
+  "preserve_aspect_ratio": false
+ },
+ "scale_source": "model_read_written_note",
+ "original_prompt": "",
+ "source_image": {
+  "file": "experiments/combined_scene_route/artifacts/input.png",
+  "sha256": "87e5b6e3fb9f9c72f2efcb45c72fef14c767c221eb821087dd0771d63e6bad4f",
+  "synthetic_image": true,
+  "real_phone_photo": false,
+  "map_corners": "manually marked (recorded in combined.json)"
+ },
+ "description": "Generated from a drawing: CV geometry, model semantics.",
+ "entities": [
+  {
+   "id": "terrain_1",
+   "type": "terrain",
+   "center_m": [
+    25.0,
+    15.0,
+    0.0
+   ],
+   "size_m": [
+    50.0,
+    30.0,
+    1.0
+   ],
+   "material_type": "grass",
+   "drawing_color": "paper",
+   "description": "Ground covering the declared world.",
+   "provenance": {
+    "geometry": "declared world size"
+   }
+  },
+  {
+   "id": "river_1",
+   "type": "river",
+   "center_m": [
+    23.8,
+    15.0,
+    0.0
+   ],
+   "size_m": [
+    6.7,
+    30.0,
+    0.2
+   ],
+   "material_type": "water",
+   "drawing_color": "blue",
+   "description": "A vertical blue river flowing through the center.",
+   "provenance": {
+    "geometry": "cv: median of per-row blue extents (straight approximation)",
+    "description": "gemma4:12b (raw record in experiment artifacts)",
+    "model_material_suggestion": "water",
+    "model_color_hex": "#3399FF"
+   }
+  },
+  {
+   "id": "bridge_1",
+   "type": "bridge",
+   "center_m": [
+    23.775,
+    17.0,
+    0.0
+   ],
+   "size_m": [
+    11.25,
+    2.0,
+    0.4
+   ],
+   "material_type": "wood",
+   "drawing_color": "tan",
+   "description": "A wooden bridge crossing the river.",
+   "provenance": {
+    "geometry": "cv: min-area rectangle of tan deck crossing the river",
+    "description": "gemma4:12b (raw record in experiment artifacts)",
+    "model_material_suggestion": "wood",
+    "model_color_hex": "#CC9966"
+   }
+  },
+  {
+   "id": "house_1",
+   "type": "house",
+   "center_m": [
+    44.0,
+    6.24,
+    0.0
+   ],
+   "size_m": [
+    5.8,
+    5.76,
+    3.0
+   ],
+   "material_type": "brick",
+   "drawing_color": "yellow",
+   "description": "A yellow house with a brown roof and a path leading to it.",
+   "provenance": {
+    "geometry": "cv: bbox of yellow walls + roof; footprint from an elevation icon",
+    "height": "app default 3 m",
+    "description": "gemma4:12b (raw record in experiment artifacts)",
+    "model_material_suggestion": "wood",
+    "model_color_hex": "#FFCC33"
+   }
+  },
+  {
+   "id": "forest_1",
+   "type": "forest",
+   "center_m": [
+    8.0,
+    7.56,
+    0.0
+   ],
+   "size_m": [
+    12.1,
+    11.28,
+    6.0
+   ],
+   "material_type": "grass",
+   "drawing_color": "green",
+   "description": "A green forest area with four trees.",
+   "provenance": {
+    "geometry": "cv: bbox of green region; trees placed by seeded density in Unreal",
+    "description": "gemma4:12b (raw record in experiment artifacts)",
+    "model_material_suggestion": "grass",
+    "model_color_hex": "#99CC33"
+   }
+  },
+  {
+   "id": "road_1",
+   "type": "road",
+   "center_m": [
+    37.925,
+    12.88,
+    0.0
+   ],
+   "size_m": [
+    13.15,
+    7.12,
+    0.04
+   ],
+   "path_m": [
+    [
+     31.35,
+     16.44
+    ],
+    [
+     34.55,
+     16.28
+    ],
+    [
+     40.25,
+     16.32
+    ],
+    [
+     41.4,
+     16.12
+    ],
+    [
+     42.05,
+     15.84
+    ],
+    [
+     42.6,
+     15.4
+    ],
+    [
+     43.05,
+     14.64
+    ],
+    [
+     43.35,
+     13.28
+    ],
+    [
+     43.75,
+     9.8
+    ],
+    [
+     44.5,
+     9.32
+    ]
+   ],
+   "width_m": 1.278,
+   "material_type": "mud",
+   "drawing_color": "brown",
+   "description": "A brown dirt path connecting the bridge to the house.",
+   "provenance": {
+    "geometry": "cv: skeleton centerline of brown stroke, width = area / length",
+    "description": "gemma4:12b (raw record in experiment artifacts)",
+    "model_material_suggestion": "mud",
+    "model_color_hex": "#996633"
+   }
+  }
+ ],
+ "route_m": [
+  [
+   1.45,
+   27.8
+  ],
+  [
+   2.3,
+   27.64
+  ],
+  [
+   3.75,
+   27.08
+  ],
+  [
+   5.25,
+   26.24
+  ],
+  [
+   6.6,
+   25.16
+  ],
+  [
+   7.3,
+   24.36
+  ],
+  [
+   8.05,
+   23.24
+  ],
+  [
+   8.9,
+   21.36
+  ],
+  [
+   9.65,
+   20.08
+  ],
+  [
+   10.3,
+   19.28
+  ],
+  [
+   11.15,
+   18.56
+  ],
+  [
+   12.5,
+   17.76
+  ],
+  [
+   13.9,
+   17.2
+  ],
+  [
+   15.2,
+   16.92
+  ],
+  [
+   16.9,
+   16.8
+  ],
+  [
+   18.05,
+   16.92
+  ],
+  [
+   30.0,
+   16.96
+  ],
+  [
+   31.25,
+   17.16
+  ],
+  [
+   32.55,
+   17.76
+  ],
+  [
+   33.3,
+   18.4
+  ],
+  [
+   34.0,
+   19.4
+  ],
+  [
+   34.85,
+   21.44
+  ],
+  [
+   35.65,
+   22.8
+  ],
+  [
+   36.75,
+   24.04
+  ],
+  [
+   38.2,
+   25.28
+  ],
+  [
+   39.55,
+   26.04
+  ],
+  [
+   41.75,
+   26.88
+  ],
+  [
+   45.8,
+   27.88
+  ],
+  [
+   47.7,
+   28.16
+  ]
+ ]
+}
