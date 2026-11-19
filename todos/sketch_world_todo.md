@@ -1,315 +1,315 @@
-﻿# Ã‡izimden oynanabilir dÃ¼nyaya â€” uygulama TODO'su
+# Çizimden oynanabilir dünyaya — uygulama TODO'su
 
-Bu plan kullanÄ±cÄ±nÄ±n dÄ±ÅŸ mekÃ¢n fikrine aittir: arazi, orman, nehir, yol, ev, kÃ¶prÃ¼ ve yÃ¼kseklik. Odaâ€“kapÄ± yaklaÅŸÄ±mÄ± kapsam dÄ±ÅŸÄ±dÄ±r.
+Bu plan kullanıcının dış mekân fikrine aittir: arazi, orman, nehir, yol, ev, köprü ve yükseklik. Oda–kapı yaklaşımı kapsam dışıdır.
 
-## Ä°lk C++ MVP ilerlemesi
+## İlk C++ MVP ilerlemesi
 
-- [x] `unreal/SketchWorld/` altÄ±nda baÄŸÄ±msÄ±z Unreal 5.8.4 C++ projesi oluÅŸturuldu ve derlendi.
-- [x] Metre cinsinden aÃ§Ä±k dÃ¼nya sÄ±nÄ±rÄ± ve nesne geometrisi kullanan iki elle yazÄ±lmÄ±ÅŸ JSON hazÄ±rlandÄ±. Ä°lk alan 100 Ã— 75 metre; gÃ¶rÃ¼ntÃ¼den tahmin edilmedi.
-- [x] Zemin, dÃ¼z nehir, kutu ev ve kÃ¶prÃ¼ gerÃ§ek Unreal actor/component'lerine dÃ¶nÃ¼ÅŸÃ¼yor. Materyaller uygulamanÄ±n kataloÄŸundan yÃ¼kleniyor.
-- [x] KÃ¶prÃ¼ uzunluÄŸu 18 â†’ 24 metre revizyonunda aynÄ± actor gÃ¼ncelleniyor; ilk yÃ¼kleme 4 yeni entity, revizyon 0 yeni/1 gÃ¼ncellenen/3 deÄŸiÅŸmeyen entity.
-- [x] Ä°lgisiz revizyonda evin elle deÄŸiÅŸen Ã§atÄ± materyali ve ayrÄ± manuel dekor korunuyor; tekrar yÃ¼kleme kopya Ã¼retmiyor.
-- [x] Motor iÃ§indeki iki otomatik test Ã¶lÃ§ek, sÄ±nÄ±r, katalog doÄŸrulamasÄ±, kimlik, koruma ve Ã§arpÄ±ÅŸma sorgularÄ±nÄ± doÄŸruluyor.
-- [x] GerÃ§ek Unreal render'Ä±nda ilk ve revize sahne gÃ¶rÃ¼ntÃ¼lendi; kaynak JSON'un Ã¶lÃ§Ã¼lÃ¼ yerleÅŸim PNG'si de hazÄ±rlandÄ±.
-- [x] GerÃ§ek CharacterMovement'e betik hareket girdisi verilerek kÃ¶prÃ¼ Ã¼zerinden X=22 â†’ 70 metre yÃ¼rÃ¼yÃ¼ÅŸ doÄŸrulandÄ±; kÃ¶prÃ¼ temasÄ± var, havada kalma yok. KayÄ±t 11.732 saniye (2 saniye hazÄ±rlÄ±k dahil); RL deÄŸildir.
-- [ ] GÃ¶rsel model Ã§Ä±ktÄ±sÄ±nÄ± bu C++ sÃ¶zleÅŸmesine baÄŸla; ham bbox'larÄ± Ã¼retime hazÄ±r geometri sayma.
-- [ ] Genel override/Ã§atÄ±ÅŸma Ã§Ã¶zÃ¼mÃ¼, poligon/spline geometri, arazi yÃ¼ksekliÄŸi ve RL entegrasyonunu tamamla. YukarÄ±daki ilk Ã¶rnek bu kapsamlarÄ±n bitiÅŸi deÄŸildir.
+- [x] `unreal/SketchWorld/` altında bağımsız Unreal 5.8.4 C++ projesi oluşturuldu ve derlendi.
+- [x] Metre cinsinden açık dünya sınırı ve nesne geometrisi kullanan iki elle yazılmış JSON hazırlandı. İlk alan 100 × 75 metre; görüntüden tahmin edilmedi.
+- [x] Zemin, düz nehir, kutu ev ve köprü gerçek Unreal actor/component'lerine dönüşüyor. Materyaller uygulamanın kataloğundan yükleniyor.
+- [x] Köprü uzunluğu 18 → 24 metre revizyonunda aynı actor güncelleniyor; ilk yükleme 4 yeni entity, revizyon 0 yeni/1 güncellenen/3 değişmeyen entity.
+- [x] İlgisiz revizyonda evin elle değişen çatı materyali ve ayrı manuel dekor korunuyor; tekrar yükleme kopya üretmiyor.
+- [x] Motor içindeki iki otomatik test ölçek, sınır, katalog doğrulaması, kimlik, koruma ve çarpışma sorgularını doğruluyor.
+- [x] Gerçek Unreal render'ında ilk ve revize sahne görüntülendi; kaynak JSON'un ölçülü yerleşim PNG'si de hazırlandı.
+- [x] Gerçek CharacterMovement'e betik hareket girdisi verilerek köprü üzerinden X=22 → 70 metre yürüyüş doğrulandı; köprü teması var, havada kalma yok. Kayıt 11.732 saniye (2 saniye hazırlık dahil); RL değildir.
+- [ ] Görsel model çıktısını bu C++ sözleşmesine bağla; ham bbox'ları üretime hazır geometri sayma.
+- [ ] Genel override/çatışma çözümü, poligon/spline geometri, arazi yüksekliği ve RL entegrasyonunu tamamla. Yukarıdaki ilk örnek bu kapsamların bitişi değildir.
 
-Tekrar komutlarÄ± ve kapsam: `unreal/SketchWorld/README.md`. KanÄ±tlar: `unreal/SketchWorld/Validation/`.
+Tekrar komutları ve kapsam: `unreal/SketchWorld/README.md`. Kanıtlar: `unreal/SketchWorld/Validation/`.
 
-## Metre Ã¶lÃ§eÄŸi ve iki Ã§izim revizyonu
+## Metre ölçeği ve iki çizim revizyonu
 
-- [x] KullanÄ±cÄ±nÄ±n geniÅŸlik/yÃ¼kseklik deÄŸerlerini metreyle girdiÄŸi CLI ve Ã¶lÃ§ek Ã§Ã¶zÃ¼mleme sÃ¶zleÅŸmesi eklendi.
-- [x] Ä°ki kontrollÃ¼ Ã§izimde el yazÄ±sÄ± fontlu `WORLD: 50 m x 30 m` notu yerel Gemma tarafÄ±ndan okundu; 50 Ã— 30 metre gerÃ§ek Unreal koordinatlarÄ±na aktarÄ±ldÄ±.
-- [x] KullanÄ±cÄ± tercihi / gÃ¶rsel Ã¶lÃ§Ã¼ notu ayrÄ±ldÄ±; Ã§eliÅŸkide aÃ§Ä±k seÃ§im isteniyor, eksik Ã¶lÃ§Ã¼ uydurulmuyor.
-- [x] AynÄ± gÃ¶rÃ¼ntÃ¼ verisi iÃ§in aÃ§Ä±k kullanÄ±cÄ± seÃ§imi 100 Ã— 60 metreye taÅŸÄ±ndÄ±; merkez, kÃ¶prÃ¼ uzunluÄŸu ve arazi boyutu C++ actorlarÄ±nda doÄŸrulandÄ±.
-- [x] Ä°ki PNG'nin geometri kayÄ±tlarÄ±ndan kaynak deÄŸiÅŸikliÄŸi Ã§Ä±karÄ±ldÄ±: nehir 6 â†’ 14 metre. BaÄŸÄ±mlÄ± zeminle birlikte 2 actor gÃ¼ncellendi; ev ve kÃ¶prÃ¼ kimlikleri/elle Ã§atÄ± materyali korundu.
-- [x] GÃ¶rseldeki harita Ã§erÃ§evesi baÅŸlÄ±k/kenar boÅŸluklarÄ±ndan ayrÄ±ldÄ±; metre/piksel eÅŸlemesi kaydedildi.
-- [x] Modelin yanlÄ±ÅŸ kÃ¶prÃ¼ geÃ§iÅŸi yorumundan ayrÄ± olarak, kod her uÃ§ta 2.5 metre boÅŸluk hesapladÄ±; Unreal Ã§arpÄ±ÅŸma sorgusu gerÃ§ek boÅŸluÄŸu doÄŸruladÄ±.
-- [x] Yerel model promptu, ham cevaplar, renk/malzeme Ã¶nerisi ve nesne aÃ§Ä±klamalarÄ± saklandÄ±. Materyal Ã¼retimde uygulama kataloÄŸundan seÃ§iliyor.
-- [ ] KullanÄ±cÄ±ya dÃ¶nÃ¼k gÃ¶rsel yÃ¼kleme/Ã¶lÃ§Ã¼ onay ekranÄ±nÄ± ekle; mevcut deney CLI Ã¼zerinden kontrollÃ¼ girdilerle Ã§alÄ±ÅŸÄ±yor.
-- [ ] GerÃ§ek insan el Ã§izimi ve kÃ¢ÄŸÄ±t fotoÄŸrafÄ±nda OCR, hizalama ve geometriyi ayrÄ± veriyle Ã¶lÃ§. Mevcut Ã¶rnekler kodla Ã§izilmiÅŸ, sabit paletli ve tek nesne/tÃ¼r iÃ§eren diyagramlardÄ±r.
-- [ ] AynÄ± tÃ¼rden Ã§oklu nesne iÃ§in genel kimlik eÅŸleÅŸtirme ve silme/taÅŸÄ±ma belirsizliÄŸi Ã§Ã¶zÃ¼mÃ¼nÃ¼ geliÅŸtir.
-- [ ] 3D gÃ¶rsel kaliteyi ve asset Ã§eÅŸitliliÄŸini sonraki aÅŸamada ele al; bu deneyde yalnÄ±z Ã¶lÃ§ek ve deÄŸiÅŸiklik doÄŸrulandÄ±.
+- [x] Kullanıcının genişlik/yükseklik değerlerini metreyle girdiği CLI ve ölçek çözümleme sözleşmesi eklendi.
+- [x] İki kontrollü çizimde el yazısı fontlu `WORLD: 50 m x 30 m` notu yerel Gemma tarafından okundu; 50 × 30 metre gerçek Unreal koordinatlarına aktarıldı.
+- [x] Kullanıcı tercihi / görsel ölçü notu ayrıldı; çelişkide açık seçim isteniyor, eksik ölçü uydurulmuyor.
+- [x] Aynı görüntü verisi için açık kullanıcı seçimi 100 × 60 metreye taşındı; merkez, köprü uzunluğu ve arazi boyutu C++ actorlarında doğrulandı.
+- [x] İki PNG'nin geometri kayıtlarından kaynak değişikliği çıkarıldı: nehir 6 → 14 metre. Bağımlı zeminle birlikte 2 actor güncellendi; ev ve köprü kimlikleri/elle çatı materyali korundu.
+- [x] Görseldeki harita çerçevesi başlık/kenar boşluklarından ayrıldı; metre/piksel eşlemesi kaydedildi.
+- [x] Modelin yanlış köprü geçişi yorumundan ayrı olarak, kod her uçta 2.5 metre boşluk hesapladı; Unreal çarpışma sorgusu gerçek boşluğu doğruladı.
+- [x] Yerel model promptu, ham cevaplar, renk/malzeme önerisi ve nesne açıklamaları saklandı. Materyal üretimde uygulama kataloğundan seçiliyor.
+- [ ] Kullanıcıya dönük görsel yükleme/ölçü onay ekranını ekle; mevcut deney CLI üzerinden kontrollü girdilerle çalışıyor.
+- [ ] Gerçek insan el çizimi ve kâğıt fotoğrafında OCR, hizalama ve geometriyi ayrı veriyle ölç. Mevcut örnekler kodla çizilmiş, sabit paletli ve tek nesne/tür içeren diyagramlardır.
+- [ ] Aynı türden çoklu nesne için genel kimlik eşleştirme ve silme/taşıma belirsizliği çözümünü geliştir.
+- [ ] 3D görsel kaliteyi ve asset çeşitliliğini sonraki aşamada ele al; bu deneyde yalnız ölçek ve değişiklik doğrulandı.
 
-AyrÄ±ntÄ±lÄ± sonuÃ§: `experiments/sketch_revision/RESULTS.md`. Ã‡alÄ±ÅŸtÄ±rma: `experiments/sketch_revision/README.md`.
+Ayrıntılı sonuç: `experiments/sketch_revision/RESULTS.md`. Çalıştırma: `experiments/sketch_revision/README.md`.
 
-## Image generation ile serbest Ã§izim gÃ¶rÃ¼nÃ¼mÃ¼ â€” iki test
+## Image generation ile serbest çizim görünümü — iki test
 
-- [x] YerleÅŸik image_gen aracÄ±yla kalem dokulu bir kroki ve nehir geniÅŸletilmiÅŸ revizyonu Ã¼retildi; her biri yerel Gemma'ya bir kez verildi.
-- [x] Ä°ki girdide 50 Ã— 30 metre notu ve dÃ¶rt nesne tÃ¼rÃ¼ okundu. Ä°kinci girdide kÃ¶prÃ¼ baÄŸlantÄ±sÄ± yanlÄ±ÅŸ yorumlandÄ±; kutularda konum hatalarÄ± gÃ¶zlendi.
-- [x] Eski sabit RGB Ã§Ä±karÄ±mÄ± iki gÃ¶rselde de baÅŸarÄ±sÄ±z oldu. Basit renk tonu kÃ¶prÃ¼ adayÄ± da gÃ¼venilmez bulundu ve reddedildi; otomatik Unreal Ã¼retimine gÃ¶nderilmedi.
-- [x] Ãœretim/model yÃ¼kleme/istek sÃ¼releri ve ham yanÄ±tlar kaydedildi; model test sonunda VRAM'den Ã§Ä±karÄ±ldÄ±.
-- [ ] Daha dayanÄ±klÄ± segmentasyon ve kullanÄ±cÄ±ya sÄ±nÄ±r dÃ¼zeltme/onay yÃ¼zeyi ekle. Bu AI gÃ¶rselleri gerÃ§ek insan Ã§izimi/fotoÄŸrafÄ± deÄŸerlendirmesinin yerine geÃ§mez.
+- [x] Yerleşik image_gen aracıyla kalem dokulu bir kroki ve nehir genişletilmiş revizyonu üretildi; her biri yerel Gemma'ya bir kez verildi.
+- [x] İki girdide 50 × 30 metre notu ve dört nesne türü okundu. İkinci girdide köprü bağlantısı yanlış yorumlandı; kutularda konum hataları gözlendi.
+- [x] Eski sabit RGB çıkarımı iki görselde de başarısız oldu. Basit renk tonu köprü adayı da güvenilmez bulundu ve reddedildi; otomatik Unreal üretimine gönderilmedi.
+- [x] Üretim/model yükleme/istek süreleri ve ham yanıtlar kaydedildi; model test sonunda VRAM'den çıkarıldı.
+- [ ] Daha dayanıklı segmentasyon ve kullanıcıya sınır düzeltme/onay yüzeyi ekle. Bu AI görselleri gerçek insan çizimi/fotoğrafı değerlendirmesinin yerine geçmez.
 
-Rapor: `experiments/imagegen_probe/RESULTS.html`. Ä°ki gÃ¶rselin Ã¼retim ve dÃ¼zenleme promptlarÄ± `artifacts/generation.json` iÃ§inde.
+Rapor: `experiments/imagegen_probe/RESULTS.html`. İki görselin üretim ve düzenleme promptları `artifacts/generation.json` içinde.
 
-- [x] `true_bridge_spans_river = model_true AND birinci_uÃ§_kara_temasÄ± AND ikinci_uÃ§_kara_temasÄ±` kuralÄ± eklendi. Tek bÃ¼yÃ¼k terrain kutusu yerine nehir kutusundan tÃ¼retilen karÅŸÄ± kÄ±yÄ± kutularÄ± ve kÃ¶prÃ¼ uÃ§ bantlarÄ± kullanÄ±lÄ±yor.
-- [x] A Ã¶rneÄŸi true, B Ã¶rneÄŸi false verdi; tek taraflÄ± temas/dikey kÃ¶prÃ¼/eksik veri dahil 8 birim testi geÃ§ti. Ham model JSON'u korunuyor; sonuÃ§lar ayrÄ± `checked.json` dosyalarÄ±nda.
-- [x] Rapor Ã§evrimdÄ±ÅŸÄ±, gÃ¶rselleri gÃ¶mÃ¼lÃ¼ HTML'e taÅŸÄ±ndÄ±; kÄ±yÄ± ve uÃ§ kutularÄ± aÃ§Ä±lÄ±p kapatÄ±labiliyor.
-- [ ] Bu kutu yaklaÅŸÄ±mÄ±nÄ± kÄ±yÄ± poligonu/maske kontrolÃ¼yle gÃ¼Ã§lendir. Ã–zellikle kÄ±vrÄ±mlÄ± nehirde global bbox yanlÄ±ÅŸ ret Ã¼retebilir; bu alan fiziksel geÃ§iÅŸ kanÄ±tÄ± deÄŸildir.
+- [x] `true_bridge_spans_river = model_true AND birinci_uç_kara_teması AND ikinci_uç_kara_teması` kuralı eklendi. Tek büyük terrain kutusu yerine nehir kutusundan türetilen karşı kıyı kutuları ve köprü uç bantları kullanılıyor.
+- [x] A örneği true, B örneği false verdi; tek taraflı temas/dikey köprü/eksik veri dahil 8 birim testi geçti. Ham model JSON'u korunuyor; sonuçlar ayrı `checked.json` dosyalarında.
+- [x] Rapor çevrimdışı, görselleri gömülü HTML'e taşındı; kıyı ve uç kutuları açılıp kapatılabiliyor.
+- [ ] Bu kutu yaklaşımını kıyı poligonu/maske kontrolüyle güçlendir. Özellikle kıvrımlı nehirde global bbox yanlış ret üretebilir; bu alan fiziksel geçiş kanıtı değildir.
 
 ## 1. Hedef
 
-KuÅŸbakÄ±ÅŸÄ± Ã§izimden dÃ¼zenlenebilir bir Unreal dÃ¼nyasÄ± Ã¼retmek; Ã§izim revizyonlarÄ±nÄ± kullanÄ±cÄ±nÄ±n elle yaptÄ±ÄŸÄ± iÅŸleri koruyarak uygulamak ve dÃ¼nyayÄ± eÄŸitilmiÅŸ bir RL karakteriyle gerÃ§ekten sÄ±namak.
+Kuşbakışı çizimden düzenlenebilir bir Unreal dünyası üretmek; çizim revizyonlarını kullanıcının elle yaptığı işleri koruyarak uygulamak ve dünyayı eğitilmiş bir RL karakteriyle gerçekten sınamak.
 
 ## 2. Neden bu hedef?
 
-DeÄŸer, ilk sahne Ã¼retiminden sonra Ã§izerek geliÅŸtirmeye devam edebilmek ve oluÅŸan dÃ¼nyada gerÃ§ek hareket sorunlarÄ±nÄ± gÃ¶rebilmektir. GÃ¶rsel model yorumlama bileÅŸenidir; sahne yÃ¶netimi ve test sonucu bizim doÄŸrulanabilir sistemimizden gelir.
+Değer, ilk sahne üretiminden sonra çizerek geliştirmeye devam edebilmek ve oluşan dünyada gerçek hareket sorunlarını görebilmektir. Görsel model yorumlama bileşenidir; sahne yönetimi ve test sonucu bizim doğrulanabilir sistemimizden gelir.
 
-## 3. BaÅŸarÄ± Ã¶lÃ§Ã¼tleri ve gereksinimler
+## 3. Başarı ölçütleri ve gereksinimler
 
-- **R-01 / Ã‡izim:** Desteklenen Ã§izimde arazi, orman, nehir, yol, ev ve kÃ¶prÃ¼ yorumlanÄ±r; sÄ±nÄ±r ve etiketler kullanÄ±cÄ±ya gÃ¶sterilip dÃ¼zeltilebilir.
-- **R-02 / Ãœretim:** OnaylÄ± sahne verisi Unreal'da dÃ¼zenlenebilir, Ã§arpÄ±ÅŸmasÄ± olan nesnelere dÃ¶nÃ¼ÅŸÃ¼r; oyuncu dÃ¼nyada yÃ¼rÃ¼r.
-- **R-03 / Revizyon:** Nehir geniÅŸliÄŸi deÄŸiÅŸince ilgili su/geometri ve baÄŸÄ±mlÄ± geÃ§iÅŸ kontrolleri gÃ¼ncellenir; ilgisiz nesne kimlikleri korunur. AynÄ± revizyon tekrar uygulanÄ±nca nesne Ã§oÄŸalmaz.
-- **R-04 / Elle dÃ¼zenleme:** Evin elle deÄŸiÅŸtirilmiÅŸ Ã§atÄ±sÄ±, orman/nehir revizyonunda korunur. AynÄ± Ã¶zelliÄŸi iki kaynak deÄŸiÅŸtirirse aÃ§Ä±k Ã§atÄ±ÅŸma gÃ¶sterilir; geri alma Ã§alÄ±ÅŸÄ±r.
-- **R-05 / RL testi:** Ã–ÄŸrenilmiÅŸ politika karakterin hareket aksiyonlarÄ±nÄ± gerÃ§ekten Ã¼retir; sahne/politika sÃ¼rÃ¼mÃ¼, baÅŸlangÄ±Ã§, yol, dÃ¼ÅŸme, takÄ±lma, sÃ¼re ve hedef sonucu kaydedilir.
-- **R-06 / KanÄ±t:** KÃ¶prÃ¼yÃ¼ sÄ±nayan test kÃ¶prÃ¼ giriÅŸâ€“tabliyeâ€“Ã§Ä±kÄ±ÅŸ kontrol noktalarÄ±nÄ± izler; baÅŸka yoldan hedefe gitmek kÃ¶prÃ¼ baÅŸarÄ±sÄ± deÄŸildir. Ajan baÅŸarÄ±sÄ±zlÄ±ÄŸÄ± geÃ§ilmezlik kanÄ±tÄ± sayÄ±lmaz.
-- **R-07 / Kiro:** GeliÅŸtirmede gerÃ§ek spec, steering, hook ve gereksinimâ†’test izi vardÄ±r. ÃœrÃ¼n iÃ§inden MCP ile sahne okuma/deÄŸiÅŸtirme/test kullanÄ±mÄ± ayrÄ± doÄŸrulanÄ±r.
-- **R-08 / Teslim:** Belirlenen Windows ortamÄ±nda tekrarlanabilir kurulum ve Ã§alÄ±ÅŸan test build/araÃ§ eriÅŸimi; Ä°ngilizce aÃ§Ä±klama, aÃ§Ä±k kaynak repo ve gerÃ§ek uÃ§tan uca video.
-- **R-09 / GÃ¶rÃ¼nÃ¼ÅŸ ve kaynak:** Nesne aÃ§Ä±klamasÄ±, Ã§izimde gÃ¶zlenen renk, istenen yÃ¼zey/malzeme ve bunlarÄ±n kaynaÄŸÄ± ayrÄ± saklanÄ±r. Ã–zgÃ¼n kullanÄ±cÄ± istemi deÄŸiÅŸtirilmeden ilgili Ã§izim revizyonuna baÄŸlanÄ±r. GerÃ§ek Unreal materyalini bizim asset eÅŸleme sistemimiz seÃ§er; model dosya yolu Ã¼retmez.
-- **R-10 / Fiziksel Ã¶lÃ§ek:** KullanÄ±cÄ± metre cinsinden dÃ¼nya geniÅŸliÄŸi/yÃ¼ksekliÄŸini girebilir veya Ã§izime yazabilir. Ã–lÃ§Ã¼ notunun model yorumu gÃ¶rÃ¼nÃ¼r tutulur; Ã§eliÅŸki kullanÄ±cÄ± kararÄ±yla Ã§Ã¶zÃ¼lÃ¼r. Harita koordinatlarÄ± seÃ§ilen Ã¶lÃ§Ã¼ye, ardÄ±ndan metreâ†’Unreal santimetre dÃ¶nÃ¼ÅŸÃ¼mÃ¼ne tabi tutulur.
-- **R-11 / Ä°ki Ã§izim:** Ã–nceki ve yeni Ã§izimden doÄŸrulanmÄ±ÅŸ geometri karÅŸÄ±laÅŸtÄ±rÄ±lÄ±r; deÄŸiÅŸen kaynak nesneler ve baÄŸÄ±mlÄ±lÄ±klar ayrÄ±lÄ±r. Ä°lgisiz sahne nesneleri ve kullanÄ±cÄ± dÃ¼zenlemeleri korunur, etkilenen geÃ§iÅŸ testleri yeniden Ã§alÄ±ÅŸtÄ±rÄ±lÄ±r.
+- **R-01 / Çizim:** Desteklenen çizimde arazi, orman, nehir, yol, ev ve köprü yorumlanır; sınır ve etiketler kullanıcıya gösterilip düzeltilebilir.
+- **R-02 / Üretim:** Onaylı sahne verisi Unreal'da düzenlenebilir, çarpışması olan nesnelere dönüşür; oyuncu dünyada yürür.
+- **R-03 / Revizyon:** Nehir genişliği değişince ilgili su/geometri ve bağımlı geçiş kontrolleri güncellenir; ilgisiz nesne kimlikleri korunur. Aynı revizyon tekrar uygulanınca nesne çoğalmaz.
+- **R-04 / Elle düzenleme:** Evin elle değiştirilmiş çatısı, orman/nehir revizyonunda korunur. Aynı özelliği iki kaynak değiştirirse açık çatışma gösterilir; geri alma çalışır.
+- **R-05 / RL testi:** Öğrenilmiş politika karakterin hareket aksiyonlarını gerçekten üretir; sahne/politika sürümü, başlangıç, yol, düşme, takılma, süre ve hedef sonucu kaydedilir.
+- **R-06 / Kanıt:** Köprüyü sınayan test köprü giriş–tabliye–çıkış kontrol noktalarını izler; başka yoldan hedefe gitmek köprü başarısı değildir. Ajan başarısızlığı geçilmezlik kanıtı sayılmaz.
+- **R-07 / Kiro:** Geliştirmede gerçek spec, steering, hook ve gereksinim→test izi vardır. Ürün içinden MCP ile sahne okuma/değiştirme/test kullanımı ayrı doğrulanır.
+- **R-08 / Teslim:** Belirlenen Windows ortamında tekrarlanabilir kurulum ve çalışan test build/araç erişimi; İngilizce açıklama, açık kaynak repo ve gerçek uçtan uca video.
+- **R-09 / Görünüş ve kaynak:** Nesne açıklaması, çizimde gözlenen renk, istenen yüzey/malzeme ve bunların kaynağı ayrı saklanır. Özgün kullanıcı istemi değiştirilmeden ilgili çizim revizyonuna bağlanır. Gerçek Unreal materyalini bizim asset eşleme sistemimiz seçer; model dosya yolu üretmez.
+- **R-10 / Fiziksel ölçek:** Kullanıcı metre cinsinden dünya genişliği/yüksekliğini girebilir veya çizime yazabilir. Ölçü notunun model yorumu görünür tutulur; çelişki kullanıcı kararıyla çözülür. Harita koordinatları seçilen ölçüye, ardından metre→Unreal santimetre dönüşümüne tabi tutulur.
+- **R-11 / İki çizim:** Önceki ve yeni çizimden doğrulanmış geometri karşılaştırılır; değişen kaynak nesneler ve bağımlılıklar ayrılır. İlgisiz sahne nesneleri ve kullanıcı düzenlemeleri korunur, etkilenen geçiş testleri yeniden çalıştırılır.
 
-## 4. KÄ±sÄ±tlar ve aÃ§Ä±k kararlar
+## 4. Kısıtlar ve açık kararlar
 
-- Kontrol edilen makine: RTX 5070 Ti, 16303 MiB VRAM, yaklaÅŸÄ±k 31.7 GB RAM. Unreal+model+eÄŸitimin eÅŸzamanlÄ± bellek kullanÄ±mÄ± henÃ¼z Ã¶lÃ§Ã¼lmedi.
-- Ollama yerel envanterinde `gemma4:12b` bulunuyor: 11.9B, Q4_K_M, vision capability. Bu bilgi kalite kanÄ±tÄ± deÄŸildir.
-- Ä°lk gÃ¶rsel deney Ã¼Ã§ kontrollÃ¼ sentetik diyagramdÄ±r; gerÃ§ek el Ã§izimi/fotoÄŸraf baÅŸarÄ±sÄ±nÄ± temsil etmez. Model indirme ve eÄŸitim bu ilk deneyin parÃ§asÄ± deÄŸildir.
-- DÃ¼nya Ã¶lÃ§eÄŸi ve yÃ¼kseklik kullanÄ±cÄ± tarafÄ±ndan belirtilir. Tek Ã¼stten gÃ¶rÃ¼nÃ¼ÅŸten kesin yÃ¼kseklik Ã§Ä±karÄ±ldÄ±ÄŸÄ± iddia edilmez.
-- Unreal sÃ¼rÃ¼mÃ¼, eklenti uyumu ve editÃ¶r aracÄ± / baÄŸÄ±msÄ±z uygulama seÃ§imi ilk teknik denemede kesinleÅŸtirilecek. Unreal Python/editÃ¶r API'leri paketlenmiÅŸ runtime varsayÄ±lmayacak.
-- RL projenin istenen iÅŸlevlerinden biridir. NavMesh veya sabit hareket betiÄŸi, RL'nin yerine tamamlandÄ± diye gÃ¶sterilmeyecek; karÅŸÄ±laÅŸtÄ±rma ve teÅŸhis iÃ§in kullanÄ±lacak.
-- ResmÃ® son tarih: 5 AralÄ±k 2026 01.00 TSÄ°. SÃ¼re tahminleri ilk Ã¶lÃ§Ã¼len teknik denemelerden sonra yazÄ±lacak; henÃ¼z eÄŸitim sÃ¼resi taahhÃ¼dÃ¼ yok.
+- Kontrol edilen makine: RTX 5070 Ti, 16303 MiB VRAM, yaklaşık 31.7 GB RAM. Unreal+model+eğitimin eşzamanlı bellek kullanımı henüz ölçülmedi.
+- Ollama yerel envanterinde `gemma4:12b` bulunuyor: 11.9B, Q4_K_M, vision capability. Bu bilgi kalite kanıtı değildir.
+- İlk görsel deney üç kontrollü sentetik diyagramdır; gerçek el çizimi/fotoğraf başarısını temsil etmez. Model indirme ve eğitim bu ilk deneyin parçası değildir.
+- Dünya ölçeği ve yükseklik kullanıcı tarafından belirtilir. Tek üstten görünüşten kesin yükseklik çıkarıldığı iddia edilmez.
+- Unreal sürümü, eklenti uyumu ve editör aracı / bağımsız uygulama seçimi ilk teknik denemede kesinleştirilecek. Unreal Python/editör API'leri paketlenmiş runtime varsayılmayacak.
+- RL projenin istenen işlevlerinden biridir. NavMesh veya sabit hareket betiği, RL'nin yerine tamamlandı diye gösterilmeyecek; karşılaştırma ve teşhis için kullanılacak.
+- Resmî son tarih: 5 Aralık 2026 01.00 TSİ. Süre tahminleri ilk ölçülen teknik denemelerden sonra yazılacak; henüz eğitim süresi taahhüdü yok.
 
-## 5. MantÄ±k sÄ±rasÄ±na gÃ¶re plan
+## 5. Mantık sırasına göre plan
 
-### AÅŸama 0 â€” Yerel gÃ¶rsel modelin sÄ±nÄ±rÄ±nÄ± Ã¶lÃ§ (R-01)
+### Aşama 0 — Yerel görsel modelin sınırını ölç (R-01)
 
-- [x] Ollama model envanteri, capability, model kimliÄŸi ve quantization bilgisini kaydet.
-- [x] Kodla koordinatlarÄ± bilinen dÄ±ÅŸ mekÃ¢n haritasÄ± Ã§iz; gerÃ§ek sÄ±nÄ±rlarÄ± ayrÄ± dosyada sakla.
-- [x] Gemma'ya yalnÄ±z PNG ve aÃ§Ä±k koordinat sÃ¶zleÅŸmesi ver; gerÃ§ek cevaplarÄ± prompta koyma.
-- [x] Ä°lk harita, geniÅŸletilmiÅŸ nehir ve kaydÄ±rÄ±lmÄ±ÅŸ harita iÃ§in ham yanÄ±tlarÄ± sakla.
-- [x] Kutu IoU, merkez hatasÄ±, eksik/fazla nesne ve geÃ§ersiz koordinatlarÄ± hesapla.
-- [x] KÃ¶prÃ¼â€“nehir iliÅŸkisini ve bilinen kaymanÄ±n takip edilmesini ayrÄ±ca deÄŸerlendir.
-- [x] Girdi, gerÃ§ek/tahmin kutu PNG'leri, sÃ¼reler, token bilgisi ve terminal kaydÄ±nÄ± Ã¼ret.
-- [x] Sonucu bu kÃ¼Ã§Ã¼k deneyin kapsamÄ±yla raporla; kutuyu poligon veya Unreal Ã¼retimi sayma.
+- [x] Ollama model envanteri, capability, model kimliği ve quantization bilgisini kaydet.
+- [x] Kodla koordinatları bilinen dış mekân haritası çiz; gerçek sınırları ayrı dosyada sakla.
+- [x] Gemma'ya yalnız PNG ve açık koordinat sözleşmesi ver; gerçek cevapları prompta koyma.
+- [x] İlk harita, genişletilmiş nehir ve kaydırılmış harita için ham yanıtları sakla.
+- [x] Kutu IoU, merkez hatası, eksik/fazla nesne ve geçersiz koordinatları hesapla.
+- [x] Köprü–nehir ilişkisini ve bilinen kaymanın takip edilmesini ayrıca değerlendir.
+- [x] Girdi, gerçek/tahmin kutu PNG'leri, süreler, token bilgisi ve terminal kaydını üret.
+- [x] Sonucu bu küçük deneyin kapsamıyla raporla; kutuyu poligon veya Unreal üretimi sayma.
 
-**BittiÄŸinde:** ÃœÃ§ Ã§aÄŸrÄ±nÄ±n gerÃ§ek Ã§Ä±ktÄ±sÄ± ve gÃ¶rsel karÅŸÄ±laÅŸtÄ±rmasÄ± incelenmiÅŸ olmalÄ±. SonuÃ§ kÃ¶tÃ¼ ise eÄŸitim kararÄ± vermeden Ã¶nce hata tÃ¼rÃ¼ ayrÄ±ÅŸtÄ±rÄ±lmalÄ±.
+**Bittiğinde:** Üç çağrının gerçek çıktısı ve görsel karşılaştırması incelenmiş olmalı. Sonuç kötü ise eğitim kararı vermeden önce hata türü ayrıştırılmalı.
 
-**GerÃ§ekleÅŸen ilk deney:** Ortalama kutu IoU ilk haritada 0.586, geniÅŸ nehirde 0.435, kaydÄ±rÄ±lmÄ±ÅŸ haritada 0.643. GeniÅŸ nehirde yol eksik ve kÃ¶prÃ¼ iliÅŸkisi yanlÄ±ÅŸ; kaydÄ±rÄ±lmÄ±ÅŸ kÃ¶prÃ¼nÃ¼n IoU'su 0. Bu sonuÃ§lardan tam sahne Ã¼retimi veya gerÃ§ek Ã§izim baÅŸarÄ±sÄ± iddia edilmiyor. AyrÄ±ntÄ±: `experiments/ollama_sketch/RESULTS.md`.
+**Gerçekleşen ilk deney:** Ortalama kutu IoU ilk haritada 0.586, geniş nehirde 0.435, kaydırılmış haritada 0.643. Geniş nehirde yol eksik ve köprü ilişkisi yanlış; kaydırılmış köprünün IoU'su 0. Bu sonuçlardan tam sahne üretimi veya gerçek çizim başarısı iddia edilmiyor. Ayrıntı: `experiments/ollama_sketch/RESULTS.md`.
 
-### AÅŸama 1 â€” Unreal ve RL baÄŸlantÄ±sÄ±nÄ± erken sÄ±na (R-02, R-05, R-08)
+### Aşama 1 — Unreal ve RL bağlantısını erken sına (R-02, R-05, R-08)
 
-- [ ] Kurulu Unreal sÃ¼rÃ¼mÃ¼nÃ¼ ve uygun eklenti sÃ¼rÃ¼mlerini doÄŸrula; sÃ¼rÃ¼mleri sabitle.
-- [ ] Third Person karakteriyle kÃ¼Ã§Ã¼k bir elle kurulmuÅŸ araziâ€“kÃ¶prÃ¼ parkurunda yÃ¼rÃ¼.
-- [x] Ä°lk gÃ¶zlemâ†’aksiyonâ†’reset dÃ¶ngÃ¼sÃ¼ Ã¶zel, yalnÄ±z yerel TCP baÄŸlantÄ±sÄ±yla Ã§alÄ±ÅŸtÄ±rÄ±ldÄ±; Schola/Learning Agents bu pilotta kullanÄ±lmadÄ±. Gymnasium + Stable Baselines3 PPO, gerÃ§ek Unreal CharacterMovement'i kontrol ediyor.
-- [x] KÄ±sa PPO eÄŸitimi yapÄ±ldÄ±; checkpoint kaydedilip yeniden yÃ¼klenerek ayrÄ± deÄŸerlendirmede kullanÄ±ldÄ±. SonuÃ§lar yalnÄ±z kontrollÃ¼ pilot kapsamÄ±ndadÄ±r; genel Ã¶ÄŸrenilmiÅŸ baÅŸarÄ± iddiasÄ± deÄŸildir.
-- [ ] GÃ¶rsel model, Unreal ve RL iÃ§in VRAM/CPU/RAM ve simÃ¼lasyon adÄ±m hÄ±zÄ±nÄ± Ã¶lÃ§; gerekiyorsa iÅŸleri sÄ±rayla Ã§alÄ±ÅŸtÄ±r.
-- [ ] Hedef teslimde Ã¶rnek aÃ§ma, yÃ¼rÃ¼me ve politika Ã§Ä±karÄ±mÄ±nÄ± kÃ¼Ã§Ã¼k test build/araÃ§ Ã¼zerinde erken dene.
+- [ ] Kurulu Unreal sürümünü ve uygun eklenti sürümlerini doğrula; sürümleri sabitle.
+- [ ] Third Person karakteriyle küçük bir elle kurulmuş arazi–köprü parkurunda yürü.
+- [x] İlk gözlem→aksiyon→reset döngüsü özel, yalnız yerel TCP bağlantısıyla çalıştırıldı; Schola/Learning Agents bu pilotta kullanılmadı. Gymnasium + Stable Baselines3 PPO, gerçek Unreal CharacterMovement'i kontrol ediyor.
+- [x] Kısa PPO eğitimi yapıldı; checkpoint kaydedilip yeniden yüklenerek ayrı değerlendirmede kullanıldı. Sonuçlar yalnız kontrollü pilot kapsamındadır; genel öğrenilmiş başarı iddiası değildir.
+- [ ] Görsel model, Unreal ve RL için VRAM/CPU/RAM ve simülasyon adım hızını ölç; gerekiyorsa işleri sırayla çalıştır.
+- [ ] Hedef teslimde örnek açma, yürüme ve politika çıkarımını küçük test build/araç üzerinde erken dene.
 
-**BittiÄŸinde:** Motorla gerÃ§ek etkileÅŸim, reset ve checkpoint yÃ¼kleme Ã§alÄ±ÅŸmalÄ±; daÄŸÄ±tÄ±m yolu aÃ§Ä±k olmalÄ±. EÄŸitim sÃ¼resi iÃ§in ancak bu Ã¶lÃ§Ã¼mlerden sonra bÃ¼tÃ§e Ã§Ä±karÄ±lmalÄ±.
+**Bittiğinde:** Motorla gerçek etkileşim, reset ve checkpoint yükleme çalışmalı; dağıtım yolu açık olmalı. Eğitim süresi için ancak bu ölçümlerden sonra bütçe çıkarılmalı.
 
-### AÅŸama 2 â€” Ortak sahne sÃ¶zleÅŸmesi ve Ã¼retim (R-02, R-09)
+### Aşama 2 — Ortak sahne sözleşmesi ve üretim (R-02, R-09)
 
-- [ ] `schema_version`, `scene_revision`, kaynak Ã§izim sÃ¼rÃ¼mÃ¼, koordinat eksenleri, metre Ã¶lÃ§eÄŸi ve seed alanlarÄ±nÄ± tanÄ±mla.
-- [ ] Arazi iÃ§in yÃ¼kseklik verisi; nehir/orman iÃ§in poligon; yol iÃ§in merkez Ã§izgisi+geniÅŸlik; ev iÃ§in footprint+yÃ¶n; kÃ¶prÃ¼ iÃ§in uÃ§lar+tabliye+baÄŸlÄ± nehir sakla.
-- [ ] KararlÄ± entity kimliÄŸi, asset anahtarÄ±, sahiplik, baÄŸÄ±mlÄ±lÄ±k ve kullanÄ±cÄ± override alanlarÄ±nÄ± tanÄ±mla.
-- [ ] Sahne ve nesne dÃ¼zeyinde `description` alanÄ±nÄ± tanÄ±mla. Model aÃ§Ä±klamasÄ±nÄ± kullanÄ±cÄ± metninden ayÄ±r; aÃ§Ä±klama tek baÅŸÄ±na doÄŸrulanmÄ±ÅŸ geometri veya test sonucu sayÄ±lmasÄ±n.
-- [ ] `appearance.drawing_color` ve `appearance.drawing_color_hex` ile Ã§izimde gÃ¶zlenen rengi; `surface.material_type` ile istenen malzeme tÃ¼rÃ¼nÃ¼ (Ã¶r. `mud`, `soil`, `wood`) ayrÄ± tut. `brown` renk, `mud` malzeme tÃ¼rÃ¼dÃ¼r. Renkten malzemeye geÃ§iÅŸ sÃ¶zlÃ¼k, kullanÄ±cÄ± notu veya onaylÄ± model Ã¶nerisiyle aÃ§Ä±klansÄ±n.
-- [ ] AlanlarÄ±n kaynaÄŸÄ±nÄ± belirt: kullanÄ±cÄ± seÃ§imi, kullanÄ±cÄ± notu, gÃ¶rÃ¼ntÃ¼den Ã¶lÃ§Ã¼m, renk sÃ¶zlÃ¼ÄŸÃ¼ veya model Ã¶nerisi. Bilinmeyen malzemeyi uydurma; boÅŸ/kararsÄ±z durumu kullanÄ±cÄ±ya gÃ¶ster.
-- [ ] `original_prompt` iÃ§inde kullanÄ±cÄ±nÄ±n Ã¶zgÃ¼n istemini deÄŸiÅŸtirmeden, Ã§izim revizyonu dÃ¼zeyinde sakla. KullanÄ±cÄ± yalnÄ±z gÃ¶rsel verdiyse bu alan boÅŸ olabilir; kullanÄ±cÄ± adÄ±na istem Ã¼retme. AyrÄ± nesneler bu kayda referans verebilsin.
-- [ ] Modele gÃ¶nderilen gerÃ§ek talimatÄ± (`model_prompt`), model kimliÄŸini, Ã¼retim ayarlarÄ±nÄ± ve ham yanÄ±tÄ± da ayrÄ± deney/yorum kaydÄ±nda sakla; bunlarÄ± `original_prompt` ile karÄ±ÅŸtÄ±rma.
-- [ ] Ä°zinli malzeme tÃ¼rÃ¼ â†’ katalog anahtarÄ± â†’ gerÃ§ek Unreal materyal referansÄ± eÅŸleme tablosu oluÅŸtur. Ã–rnek: `mud` â†’ katalogdaki Ã§amur materyali. GerÃ§ek materyal ve dosya yolunu uygulama seÃ§sin; model yalnÄ±z izinli anlamsal deÄŸer Ã¶nersin.
-- [ ] Bilinmeyen malzeme/katalog anahtarÄ±nÄ± ve modelin dÃ¶ndÃ¼rdÃ¼ÄŸÃ¼ dosya yollarÄ±nÄ± doÄŸrulamada yakala; sessizce rastgele asset kullanma. KullanÄ±cÄ± seÃ§imi veya aÃ§Ä±kÃ§a belirtilen varsayÄ±lan yoluyla Ã§Ã¶z.
-- [ ] GeÃ§ersiz referans, poligon, Ã¶lÃ§ek, asset ve sÃ¼rÃ¼mÃ¼ sahneye uygulanmadan reddet.
-- [ ] Elle yazÄ±lmÄ±ÅŸ geÃ§erli veriden kÃ¼Ã§Ã¼k dÄ±ÅŸ mekÃ¢nÄ± Unreal'da Ã¼ret; hazÄ±r, kullanÄ±m hakkÄ± olan assetler kullan.
-- [ ] Karakter boyutu, Ã§arpÄ±ÅŸma, kÃ¶prÃ¼ giriÅŸ yÃ¼ksekliÄŸi ve zemin geÃ§iÅŸlerini kontrol et.
+- [ ] `schema_version`, `scene_revision`, kaynak çizim sürümü, koordinat eksenleri, metre ölçeği ve seed alanlarını tanımla.
+- [ ] Arazi için yükseklik verisi; nehir/orman için poligon; yol için merkez çizgisi+genişlik; ev için footprint+yön; köprü için uçlar+tabliye+bağlı nehir sakla.
+- [ ] Kararlı entity kimliği, asset anahtarı, sahiplik, bağımlılık ve kullanıcı override alanlarını tanımla.
+- [ ] Sahne ve nesne düzeyinde `description` alanını tanımla. Model açıklamasını kullanıcı metninden ayır; açıklama tek başına doğrulanmış geometri veya test sonucu sayılmasın.
+- [ ] `appearance.drawing_color` ve `appearance.drawing_color_hex` ile çizimde gözlenen rengi; `surface.material_type` ile istenen malzeme türünü (ör. `mud`, `soil`, `wood`) ayrı tut. `brown` renk, `mud` malzeme türüdür. Renkten malzemeye geçiş sözlük, kullanıcı notu veya onaylı model önerisiyle açıklansın.
+- [ ] Alanların kaynağını belirt: kullanıcı seçimi, kullanıcı notu, görüntüden ölçüm, renk sözlüğü veya model önerisi. Bilinmeyen malzemeyi uydurma; boş/kararsız durumu kullanıcıya göster.
+- [ ] `original_prompt` içinde kullanıcının özgün istemini değiştirmeden, çizim revizyonu düzeyinde sakla. Kullanıcı yalnız görsel verdiyse bu alan boş olabilir; kullanıcı adına istem üretme. Ayrı nesneler bu kayda referans verebilsin.
+- [ ] Modele gönderilen gerçek talimatı (`model_prompt`), model kimliğini, üretim ayarlarını ve ham yanıtı da ayrı deney/yorum kaydında sakla; bunları `original_prompt` ile karıştırma.
+- [ ] İzinli malzeme türü → katalog anahtarı → gerçek Unreal materyal referansı eşleme tablosu oluştur. Örnek: `mud` → katalogdaki çamur materyali. Gerçek materyal ve dosya yolunu uygulama seçsin; model yalnız izinli anlamsal değer önersin.
+- [ ] Bilinmeyen malzeme/katalog anahtarını ve modelin döndürdüğü dosya yollarını doğrulamada yakala; sessizce rastgele asset kullanma. Kullanıcı seçimi veya açıkça belirtilen varsayılan yoluyla çöz.
+- [ ] Geçersiz referans, poligon, ölçek, asset ve sürümü sahneye uygulanmadan reddet.
+- [ ] Elle yazılmış geçerli veriden küçük dış mekânı Unreal'da üret; hazır, kullanım hakkı olan assetler kullan.
+- [ ] Karakter boyutu, çarpışma, köprü giriş yüksekliği ve zemin geçişlerini kontrol et.
 
-**BittiÄŸinde:** Elle yazÄ±lmÄ±ÅŸ veriden oynanabilir dÄ±ÅŸ mekÃ¢n oluÅŸmalÄ± ve sahne tekrar aÃ§Ä±labilmeli.
+**Bittiğinde:** Elle yazılmış veriden oynanabilir dış mekân oluşmalı ve sahne tekrar açılabilmeli.
 
-### AÅŸama 3 â€” Ã‡izimden geometri ve anlam Ã§Ä±karÄ±mÄ± (R-01, R-09)
+### Aşama 3 — Çizimden geometri ve anlam çıkarımı (R-01, R-09)
 
-- [ ] Ä°lk sÃ¶zlÃ¼ÄŸÃ¼ tanÄ±mla: arazi/orman/nehir/yol/ev/kÃ¶prÃ¼, baÅŸlangÄ±Ã§ ve hedef, ayrÄ± yÃ¼kseklik notu.
-- [ ] Dijital Ã§izimde doÄŸrudan ÅŸekil verisini kullan; PNG/fotoÄŸrafta hizalama, renk ve kontur yolunu ekle.
-- [ ] Gemma'nÄ±n etiket/not/iliÅŸki Ã¶nerisini geometriden ayrÄ± kaydet; ÅŸema doÄŸrulamasÄ± yap.
-- [ ] GÃ¶rsel deneyin sonraki sÃ¼rÃ¼mÃ¼ne nesne aÃ§Ä±klamasÄ±, gÃ¶zlenen renk ve malzeme Ã¶nerisini ekle. Kahverengi ÅŸekil tek baÅŸÄ±na `mud` kanÄ±tÄ± olmasÄ±n; kullanÄ±cÄ± notu/renk sÃ¶zlÃ¼ÄŸÃ¼yle belirtilen malzeme ile modelin tahminini ayrÄ± deÄŸerlendir.
-- [ ] Ã–zgÃ¼n istemin birebir korunduÄŸunu, aÃ§Ä±klama ve renk alanlarÄ±nÄ±n doÄŸrulandÄ±ÄŸÄ±nÄ±, `mud` eÅŸlemesinin gerÃ§ek katalogdan geldiÄŸini ve uydurma dosya yolunun reddedildiÄŸini kontrol et.
-- [ ] Serbest model kutularÄ±nÄ± otomatik olarak kesin sÄ±nÄ±r kabul etme; poligon/spline Ã§Ä±karÄ±mÄ± ve dÃ¼zeltme ekranÄ± ekle.
-- [ ] FarklÄ± kiÅŸilerden/Ã§izimlerden ayrÄ±lmÄ±ÅŸ geliÅŸtirme ve saklÄ± deÄŸerlendirme girdileri oluÅŸtur. AynÄ± haritanÄ±n revizyonlarÄ±nÄ± baÄŸÄ±msÄ±z Ã¶rnek sayma.
-- [ ] Basit CV ile Gemma katkÄ±sÄ±nÄ± aynÄ± girdilerde karÅŸÄ±laÅŸtÄ±r. SÄ±nÄ±r hatasÄ± kalÄ±rsa SAM gibi bir aday modeli Ã¶lÃ§.
-- [ ] Ä°nce ayarÄ± yalnÄ±z tekrarlanan Ã¶lÃ§Ã¼lmÃ¼ÅŸ hata ve yeterli etiketli veri varsa deÄŸerlendir; genel gÃ¶rsel modeli sÄ±fÄ±rdan eÄŸitme iÅŸine baÅŸlangÄ±Ã§ta girme.
+- [ ] İlk sözlüğü tanımla: arazi/orman/nehir/yol/ev/köprü, başlangıç ve hedef, ayrı yükseklik notu.
+- [ ] Dijital çizimde doğrudan şekil verisini kullan; PNG/fotoğrafta hizalama, renk ve kontur yolunu ekle.
+- [ ] Gemma'nın etiket/not/ilişki önerisini geometriden ayrı kaydet; şema doğrulaması yap.
+- [ ] Görsel deneyin sonraki sürümüne nesne açıklaması, gözlenen renk ve malzeme önerisini ekle. Kahverengi şekil tek başına `mud` kanıtı olmasın; kullanıcı notu/renk sözlüğüyle belirtilen malzeme ile modelin tahminini ayrı değerlendir.
+- [ ] Özgün istemin birebir korunduğunu, açıklama ve renk alanlarının doğrulandığını, `mud` eşlemesinin gerçek katalogdan geldiğini ve uydurma dosya yolunun reddedildiğini kontrol et.
+- [ ] Serbest model kutularını otomatik olarak kesin sınır kabul etme; poligon/spline çıkarımı ve düzeltme ekranı ekle.
+- [ ] Farklı kişilerden/çizimlerden ayrılmış geliştirme ve saklı değerlendirme girdileri oluştur. Aynı haritanın revizyonlarını bağımsız örnek sayma.
+- [ ] Basit CV ile Gemma katkısını aynı girdilerde karşılaştır. Sınır hatası kalırsa SAM gibi bir aday modeli ölç.
+- [ ] İnce ayarı yalnız tekrarlanan ölçülmüş hata ve yeterli etiketli veri varsa değerlendir; genel görsel modeli sıfırdan eğitme işine başlangıçta girme.
 
-**BittiÄŸinde:** Desteklenen gerÃ§ek Ã§izim onaylÄ± sÃ¶zleÅŸmeye dÃ¶nÃ¼ÅŸÃ¼p Unreal'da yerleÅŸim korunarak aÃ§Ä±lmalÄ±. Sentetik deney ile gerÃ§ek Ã§izim sonuÃ§larÄ± ayrÄ± raporlanmalÄ±.
+**Bittiğinde:** Desteklenen gerçek çizim onaylı sözleşmeye dönüşüp Unreal'da yerleşim korunarak açılmalı. Sentetik deney ile gerçek çizim sonuçları ayrı raporlanmalı.
 
-### AÅŸama 4 â€” Revizyon, kimlik ve elle dÃ¼zenleme (R-03, R-04)
+### Aşama 4 — Revizyon, kimlik ve elle düzenleme (R-03, R-04)
 
-- [ ] Dijital ÅŸekil ID'lerini koru; raster revizyonda hizalama ve tÃ¼r/konum/ÅŸekil/iliÅŸki eÅŸleÅŸtirmesi yap.
-- [ ] DÃ¼ÅŸÃ¼k gÃ¼venli eÅŸleÅŸmeyi kullanÄ±cÄ±ya sor; oda adÄ±/etiket gibi deÄŸiÅŸebilir metinleri kimlik sayma.
-- [ ] Ekleme, gÃ¼ncelleme ve silme farkÄ±nÄ± hesapla; nehirâ†’kÃ¶prÃ¼/kÄ±yÄ±/test baÄŸÄ±mlÄ±lÄ±klarÄ±nÄ± geniÅŸlet.
-- [ ] Entity/bÃ¶lge bazlÄ± seed kullan; ilgisiz orman parÃ§alarÄ± revizyonda rastgele deÄŸiÅŸmesin.
-- [ ] Ãœretilen temel deÄŸerleri kullanÄ±cÄ± override'larÄ±ndan ayÄ±r. AyrÄ± manuel dekor ile Ã¼retilen evin Ã§atÄ±sÄ±ndaki deÄŸiÅŸikliÄŸi ayrÄ± test et.
-- [ ] SÃ¼rÃ¼m denetimi, Ã¶nizleme, tek iÅŸlemde uygulama, hata halinde geri dÃ¶nÃ¼ÅŸ ve undo ekle.
-- [ ] AynÄ± yamanÄ±n tekrarÄ±, Ã§atÄ± korumasÄ±, silme Ã§atÄ±ÅŸmasÄ± ve iÅŸlem ortasÄ± hata senaryolarÄ±nÄ± doÄŸrula.
+- [ ] Dijital şekil ID'lerini koru; raster revizyonda hizalama ve tür/konum/şekil/ilişki eşleştirmesi yap.
+- [ ] Düşük güvenli eşleşmeyi kullanıcıya sor; oda adı/etiket gibi değişebilir metinleri kimlik sayma.
+- [ ] Ekleme, güncelleme ve silme farkını hesapla; nehir→köprü/kıyı/test bağımlılıklarını genişlet.
+- [ ] Entity/bölge bazlı seed kullan; ilgisiz orman parçaları revizyonda rastgele değişmesin.
+- [ ] Üretilen temel değerleri kullanıcı override'larından ayır. Ayrı manuel dekor ile üretilen evin çatısındaki değişikliği ayrı test et.
+- [ ] Sürüm denetimi, önizleme, tek işlemde uygulama, hata halinde geri dönüş ve undo ekle.
+- [ ] Aynı yamanın tekrarı, çatı koruması, silme çatışması ve işlem ortası hata senaryolarını doğrula.
 
-**BittiÄŸinde:** Nehir deÄŸiÅŸir, ilgili parÃ§alar yenilenir, ev Ã§atÄ±sÄ± ve ilgisiz nesneler korunur; aynÄ± yama kopya Ã¼retmez.
+**Bittiğinde:** Nehir değişir, ilgili parçalar yenilenir, ev çatısı ve ilgisiz nesneler korunur; aynı yama kopya üretmez.
 
-### AÅŸama 5 â€” RL test oyuncusunu eÄŸit ve Ã¶lÃ§ (R-05, R-06)
+### Aşama 5 — RL test oyuncusunu eğit ve ölç (R-05, R-06)
 
-- [ ] Ä°lk gÃ¶zlem: hedef yÃ¶nÃ¼/mesafesi, hÄ±z, yere temas, yerel engel ve uÃ§urum sensÃ¶rleri. GÃ¶rÃ¼ntÃ¼den RL'yi ayrÄ± geniÅŸletme olarak tut.
-- [ ] Aksiyon: hareket, dÃ¶nÃ¼ÅŸ, zÄ±plama. EÄŸitim ve testte aynÄ± karakter/kapsÃ¼l/hareket parametrelerini kullan.
-- [ ] Ã–dÃ¼lÃ¼ hedefe ilerleme+belirlenen geÃ§iÅŸe uyma+ulaÅŸma Ã¼zerinden kur; boÅŸluk, takÄ±lma ve sÃ¼re aÅŸÄ±mÄ±nÄ± kaydet. Ã–dÃ¼l kestirmelerini incele.
-- [ ] Ã–nce dÃ¼z hedef, sonra geniÅŸ kÃ¶prÃ¼, ardÄ±ndan dar kÃ¶prÃ¼/eÄŸim/basamak; eÄŸitim parkurlarÄ±nÄ± Ã§eÅŸitlendir.
-- [ ] PPO gibi hazÄ±r algoritma uygulamasÄ±yla politikayÄ± eÄŸit. KullanÄ±lÄ±rsa insan gÃ¶sterimi/taklit Ã¶n eÄŸitimini ve RL katkÄ±sÄ±nÄ± ayrÄ± belgele.
-- [ ] EÄŸitim ve saklÄ± test parkurlarÄ±nÄ± ayÄ±r; eriÅŸilebilir ve kasÄ±tlÄ± kopuk Ã¶rnekleri ayÄ±r. Kopuk sahneleri yanlÄ±ÅŸlÄ±kla her zaman Ã§Ã¶zÃ¼lebilir eÄŸitim gÃ¶revi sayma.
-- [ ] PolitikayÄ± sabitle; yeni Ã§izimlerden Ã¼retilen dÃ¼nyalarda yeniden eÄŸitim olmadan birden fazla deneme yap.
-- [ ] AynÄ± parkurlarda NavMesh/basit kontrolcÃ¼ ve RL sonuÃ§larÄ±nÄ± ayrÄ± gÃ¶ster; RL'nin ne kattÄ±ÄŸÄ±nÄ± Ã¶lÃ§.
-- [ ] KÃ¶prÃ¼ kontrol noktasÄ± sÄ±rasÄ±nÄ±, yÃ¶rÃ¼ngeyi, baÅŸarÄ±sÄ±zlÄ±k konumunu, politika/sahne sÃ¼rÃ¼mÃ¼nÃ¼ ve baÅŸlangÄ±Ã§ seed'ini kaydet.
-- [ ] BaÅŸarÄ± oranÄ±nÄ± Ã¶rnek ve deneme sayÄ±sÄ±yla raporla; ajan baÅŸarÄ±sÄ±zlÄ±ÄŸÄ±nÄ± imkÃ¢nsÄ±zlÄ±k diye etiketleme.
+- [ ] İlk gözlem: hedef yönü/mesafesi, hız, yere temas, yerel engel ve uçurum sensörleri. Görüntüden RL'yi ayrı genişletme olarak tut.
+- [ ] Aksiyon: hareket, dönüş, zıplama. Eğitim ve testte aynı karakter/kapsül/hareket parametrelerini kullan.
+- [ ] Ödülü hedefe ilerleme+belirlenen geçişe uyma+ulaşma üzerinden kur; boşluk, takılma ve süre aşımını kaydet. Ödül kestirmelerini incele.
+- [ ] Önce düz hedef, sonra geniş köprü, ardından dar köprü/eğim/basamak; eğitim parkurlarını çeşitlendir.
+- [ ] PPO gibi hazır algoritma uygulamasıyla politikayı eğit. Kullanılırsa insan gösterimi/taklit ön eğitimini ve RL katkısını ayrı belgele.
+- [ ] Eğitim ve saklı test parkurlarını ayır; erişilebilir ve kasıtlı kopuk örnekleri ayır. Kopuk sahneleri yanlışlıkla her zaman çözülebilir eğitim görevi sayma.
+- [ ] Politikayı sabitle; yeni çizimlerden üretilen dünyalarda yeniden eğitim olmadan birden fazla deneme yap.
+- [ ] Aynı parkurlarda NavMesh/basit kontrolcü ve RL sonuçlarını ayrı göster; RL'nin ne kattığını ölç.
+- [ ] Köprü kontrol noktası sırasını, yörüngeyi, başarısızlık konumunu, politika/sahne sürümünü ve başlangıç seed'ini kaydet.
+- [ ] Başarı oranını örnek ve deneme sayısıyla raporla; ajan başarısızlığını imkânsızlık diye etiketleme.
 
-**BittiÄŸinde:** GerÃ§ek Ã¶ÄŸrenilmiÅŸ politika saklÄ± parkurlarda sÄ±nanmÄ±ÅŸ, baÅŸarÄ±sÄ±z geÃ§iÅŸ tekrar oynatÄ±lmÄ±ÅŸ ve dÃ¼zeltme sonrasÄ± karÅŸÄ±laÅŸtÄ±rÄ±labilir test yapÄ±lmÄ±ÅŸ olmalÄ±. BaÅŸarÄ± eÅŸiÄŸi pilot Ã¶lÃ§Ã¼mÃ¼nden sonra kararlaÅŸtÄ±rÄ±lmalÄ±.
+**Bittiğinde:** Gerçek öğrenilmiş politika saklı parkurlarda sınanmış, başarısız geçiş tekrar oynatılmış ve düzeltme sonrası karşılaştırılabilir test yapılmış olmalı. Başarı eşiği pilot ölçümünden sonra kararlaştırılmalı.
 
-### AÅŸama 6 â€” Kiro araÃ§ dÃ¶ngÃ¼sÃ¼ ve kullanÄ±cÄ± deneyimi (R-07)
+### Aşama 6 — Kiro araç döngüsü ve kullanıcı deneyimi (R-07)
 
-- [ ] `.kiro/specs/`, steering ve hÄ±zlÄ± doÄŸrulama hook'u oluÅŸtur; gerÃ§ek bir kusurun yakalandÄ±ÄŸÄ± izi sakla.
-- [ ] `inspect_world`: gerÃ§ek nesne, sÃ¼rÃ¼m, baÄŸÄ±mlÄ±lÄ±k ve override oku.
-- [ ] `apply_scene_patch`: doÄŸrulanmÄ±ÅŸ sÃ¼rÃ¼mlÃ¼ yamayÄ± Ã¶nizle/uygula; sonuÃ§ta etkilenen ve korunan nesneleri bildir.
-- [ ] `run_playtest`: gerÃ§ek RL testini baÅŸlat; uzun iÅŸlerde job ID, ilerleme, iptal ve sonuÃ§ sun.
-- [ ] Kiro'nun motor raporunu okuyup dÃ¼zeltme Ã¶nermesini gÃ¶ster; modelin yazdÄ±ÄŸÄ± baÅŸarÄ± metnini test sonucu kabul etme.
-- [ ] YÃ¼kleâ†’yorum dÃ¼zeltâ†’Ã¼retâ†’oynaâ†’Ã§izimi deÄŸiÅŸtirâ†’RL ile sÄ±naâ†’dÃ¼zelt akÄ±ÅŸÄ±nÄ± tek, anlaÅŸÄ±lÄ±r yÃ¼zeyde tamamla.
+- [ ] `.kiro/specs/`, steering ve hızlı doğrulama hook'u oluştur; gerçek bir kusurun yakalandığı izi sakla.
+- [ ] `inspect_world`: gerçek nesne, sürüm, bağımlılık ve override oku.
+- [ ] `apply_scene_patch`: doğrulanmış sürümlü yamayı önizle/uygula; sonuçta etkilenen ve korunan nesneleri bildir.
+- [ ] `run_playtest`: gerçek RL testini başlat; uzun işlerde job ID, ilerleme, iptal ve sonuç sun.
+- [ ] Kiro'nun motor raporunu okuyup düzeltme önermesini göster; modelin yazdığı başarı metnini test sonucu kabul etme.
+- [ ] Yükle→yorum düzelt→üret→oyna→çizimi değiştir→RL ile sına→düzelt akışını tek, anlaşılır yüzeyde tamamla.
 
-**BittiÄŸinde:** CanlÄ± araÃ§ Ã§aÄŸrÄ±sÄ± gerÃ§ek sahne ve gerÃ§ek test sonucu Ã¼zerinde Ã§alÄ±ÅŸmalÄ±; Ã¶zel ACP arayÃ¼zÃ¼ ancak ihtiyaÃ§ varsa eklenmeli.
+**Bittiğinde:** Canlı araç çağrısı gerçek sahne ve gerçek test sonucu üzerinde çalışmalı; özel ACP arayüzü ancak ihtiyaç varsa eklenmeli.
 
-### AÅŸama 7 â€” UÃ§tan uca kanÄ±t ve teslim (R-08)
+### Aşama 7 — Uçtan uca kanıt ve teslim (R-08)
 
-- [ ] AynÄ± dÄ±ÅŸ mekÃ¢nÄ±n ilk ve revize Ã§izimini gÃ¶ster; ev Ã§atÄ±sÄ±nÄ± elle deÄŸiÅŸtir.
-- [ ] Nehri geniÅŸlet; kÄ±sa kalan kÃ¶prÃ¼de RL denemesini kaydet. Fiziksel sonuca gÃ¶re dÃ¼ÅŸme/atlama/baÅŸarÄ±yÄ± raporla; Ã¶nceden yazÄ±lmÄ±ÅŸ baÅŸarÄ±sÄ±zlÄ±k oynatma.
-- [ ] KÃ¶prÃ¼yÃ¼ dÃ¼zelt; aynÄ± koÅŸullarda yeniden sÄ±na ve Ã§atÄ± korumasÄ±nÄ± gÃ¶ster.
-- [ ] AlgÄ±lama, Ã¼retim, revizyon ve RL sÃ¼relerini ayrÄ± Ã¶lÃ§; terminalde geÃ§en sÃ¼reyi gÃ¶ster. Bilinmeyen ETA'yÄ± tahmin diye sunma.
-- [ ] Temiz Windows ortamÄ±nda eriÅŸim/kurulum, Ã¶rnek aÃ§ma ve politika Ã§Ä±karÄ±mÄ±nÄ± doÄŸrula.
-- [ ] README, lisanslar, varlÄ±k/model kaynaklarÄ±, indirme adÄ±mlarÄ±, sÃ¼rÃ¼mler ve bilinen sÄ±nÄ±rlamalarÄ± yaz.
-- [ ] Ä°ngilizce Ã¼rÃ¼n aÃ§Ä±klamasÄ±, Kiro kullanÄ±m kanÄ±tÄ± ve Ã¼Ã§ dakikadan kÄ±sa gerÃ§ek uygulama videosunu hazÄ±rla.
-- [ ] GitHub, uygulama/test build ve video baÄŸlantÄ±larÄ±nÄ± doÄŸrula; jÃ¼ri eriÅŸimini deÄŸerlendirme sonuna kadar sÃ¼rdÃ¼r.
+- [ ] Aynı dış mekânın ilk ve revize çizimini göster; ev çatısını elle değiştir.
+- [ ] Nehri genişlet; kısa kalan köprüde RL denemesini kaydet. Fiziksel sonuca göre düşme/atlama/başarıyı raporla; önceden yazılmış başarısızlık oynatma.
+- [ ] Köprüyü düzelt; aynı koşullarda yeniden sına ve çatı korumasını göster.
+- [ ] Algılama, üretim, revizyon ve RL sürelerini ayrı ölç; terminalde geçen süreyi göster. Bilinmeyen ETA'yı tahmin diye sunma.
+- [ ] Temiz Windows ortamında erişim/kurulum, örnek açma ve politika çıkarımını doğrula.
+- [ ] README, lisanslar, varlık/model kaynakları, indirme adımları, sürümler ve bilinen sınırlamaları yaz.
+- [ ] İngilizce ürün açıklaması, Kiro kullanım kanıtı ve üç dakikadan kısa gerçek uygulama videosunu hazırla.
+- [ ] GitHub, uygulama/test build ve video bağlantılarını doğrula; jüri erişimini değerlendirme sonuna kadar sürdür.
 
-## 6. DoÄŸrulama
+## 6. Doğrulama
 
-Her aÅŸama iÃ§in girdi, beklenen davranÄ±ÅŸ, gerÃ§ek Ã§Ä±ktÄ± ve tekrar komutu birlikte saklanÄ±r. Ã–nceki aÅŸama baÅŸarÄ±sÄ± sonraki aÅŸama baÅŸarÄ±sÄ± sayÄ±lmaz: kutu Ã§Ä±karÄ±mÄ± geometri Ã¼retimi deÄŸildir; sahne Ã¼retimi RL deÄŸildir; tek eÄŸitim koÅŸusu genelleme deÄŸildir.
+Her aşama için girdi, beklenen davranış, gerçek çıktı ve tekrar komutu birlikte saklanır. Önceki aşama başarısı sonraki aşama başarısı sayılmaz: kutu çıkarımı geometri üretimi değildir; sahne üretimi RL değildir; tek eğitim koşusu genelleme değildir.
 
-## 7. Riskler ve Ã¶nlemler
+## 7. Riskler ve önlemler
 
-- Model ÅŸekli yanlÄ±ÅŸ okur â†’ PNG Ã¼zerinde gerÃ§ek/tahmin karÅŸÄ±laÅŸtÄ±rmasÄ±, desteklenen sÃ¶zlÃ¼k ve kullanÄ±cÄ± onayÄ±.
-- Kutular sÄ±nÄ±rlarÄ± temsil etmez â†’ poligon/spline Ã§Ä±karÄ±mÄ± ve geometri denetimi.
-- GPU belleÄŸi yetmez â†’ model/Unreal/eÄŸitim Ã¶lÃ§Ã¼mÃ¼ ve sÄ±ra ile Ã§alÄ±ÅŸtÄ±rma; kalite Ã¶lÃ§Ã¼lmeden model kÃ¼Ã§Ã¼ltmeyi baÅŸarÄ± sayma.
-- EÄŸitim yavaÅŸ veya baÅŸarÄ±sÄ±z â†’ ilk parkurda adÄ±m hÄ±zÄ±/Ã¶ÄŸrenme Ã¶lÃ§Ã¼mÃ¼; gÃ¶zlem/Ã¶dÃ¼l/reset hatasÄ±nÄ± bÃ¼yÃ¼k eÄŸitimden Ã¶nce Ã§Ã¶z.
-- Revizyon kullanÄ±cÄ± iÅŸini kaybettirir â†’ temel+override kaydÄ±, Ã§atÄ±ÅŸma ve undo; nesne etiketi tek baÅŸÄ±na yeterli sayÄ±lmaz.
-- EditÃ¶r aracÄ± paketlenemez â†’ daÄŸÄ±tÄ±m yolunu AÅŸama 1'de doÄŸrula.
+- Model şekli yanlış okur → PNG üzerinde gerçek/tahmin karşılaştırması, desteklenen sözlük ve kullanıcı onayı.
+- Kutular sınırları temsil etmez → poligon/spline çıkarımı ve geometri denetimi.
+- GPU belleği yetmez → model/Unreal/eğitim ölçümü ve sıra ile çalıştırma; kalite ölçülmeden model küçültmeyi başarı sayma.
+- Eğitim yavaş veya başarısız → ilk parkurda adım hızı/öğrenme ölçümü; gözlem/ödül/reset hatasını büyük eğitimden önce çöz.
+- Revizyon kullanıcı işini kaybettirir → temel+override kaydı, çatışma ve undo; nesne etiketi tek başına yeterli sayılmaz.
+- Editör aracı paketlenemez → dağıtım yolunu Aşama 1'de doğrula.
 
-## 8. Åimdiki ilk eylem
+## 8. Şimdiki ilk eylem
 
-`python -u experiments/ollama_sketch/run_probe.py` ile yerel Gemma'nÄ±n Ã¼Ã§ kontrollÃ¼ gÃ¶rÃ¼ntÃ¼deki gerÃ§ek Ã§Ä±ktÄ±sÄ±nÄ± incele. SonuÃ§: `experiments/ollama_sketch/RESULTS.md` ve `artifacts/`.
+`python -u experiments/ollama_sketch/run_probe.py` ile yerel Gemma'nın üç kontrollü görüntüdeki gerçek çıktısını incele. Sonuç: `experiments/ollama_sketch/RESULTS.md` ve `artifacts/`.
 
-## PlanÄ±n kÄ±sa eleÅŸtiri ve revizyon kaydÄ± (goal-plan-grill)
+## Planın kısa eleştiri ve revizyon kaydı (goal-plan-grill)
 
-**Ä°lk yaklaÅŸÄ±m:** GÃ¶rsel modelâ†’tam dÃ¼nyaâ†’revizyonâ†’en sonda RL. **Ä°lk eleÅŸtiri: FAIL.** RL ve paketleme uyumsuzluÄŸu Ã§ok geÃ§ ortaya Ã§Ä±kÄ±yor; kutu Ã§Ä±karÄ±mÄ± gerÃ§ek sahne gibi algÄ±lanabilir.
+**İlk yaklaşım:** Görsel model→tam dünya→revizyon→en sonda RL. **İlk eleştiri: FAIL.** RL ve paketleme uyumsuzluğu çok geç ortaya çıkıyor; kutu çıkarımı gerçek sahne gibi algılanabilir.
 
-**Revizyon:** Yerel gÃ¶rsel deneyin arkasÄ±na erken Unreal/RL/reset/checkpoint/daÄŸÄ±tÄ±m denemesi eklendi; geometri, Ã¶lÃ§ek, kimlik ve gÃ¶rsel kutular ayrÄ±ldÄ±. **Ä°kinci eleÅŸtiri: WEAK PASS.** EÄŸitim baÅŸarÄ±sÄ± ile yeni Ã§izime genelleme ve kullanÄ±cÄ± dÃ¼zenlemelerinin sahipliÄŸi hÃ¢lÃ¢ ayrÄ± kanÄ±t gerektiriyor.
+**Revizyon:** Yerel görsel deneyin arkasına erken Unreal/RL/reset/checkpoint/dağıtım denemesi eklendi; geometri, ölçek, kimlik ve görsel kutular ayrıldı. **İkinci eleştiri: WEAK PASS.** Eğitim başarısı ile yeni çizime genelleme ve kullanıcı düzenlemelerinin sahipliği hâlâ ayrı kanıt gerektiriyor.
 
-**Son revizyon:** SaklÄ± test parkurlarÄ±, tekrar koÅŸullarÄ±, ayrÄ± dekor/Ã¶zellik override testleri ve aÅŸama bitiÅŸ Ã¶lÃ§Ã¼tleri eklendi. **Son kapÄ±: APPROVED â€” bu bir yÃ¼rÃ¼tme sÄ±rasÄ± onayÄ±dÄ±r; henÃ¼z kurulmamÄ±ÅŸ sistemin baÅŸarÄ± veya sÃ¼re garantisi deÄŸildir.**
+**Son revizyon:** Saklı test parkurları, tekrar koşulları, ayrı dekor/özellik override testleri ve aşama bitiş ölçütleri eklendi. **Son kapı: APPROVED — bu bir yürütme sırası onayıdır; henüz kurulmamış sistemin başarı veya süre garantisi değildir.**
 
-Kaynaklar: [yarÄ±ÅŸma kurallarÄ±](https://kiroween.devpost.com/rules), [Ollama chat API](https://docs.ollama.com/api/chat), [Learning Agents](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/PluginIndex/LearningAgents), [Schola](https://gpuopen.com/amd-schola/). Odaâ€“kapÄ± raporundaki kapsam bu plana aktarÄ±lmadÄ±.
+Kaynaklar: [yarışma kuralları](https://kiroween.devpost.com/rules), [Ollama chat API](https://docs.ollama.com/api/chat), [Learning Agents](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/PluginIndex/LearningAgents), [Schola](https://gpuopen.com/amd-schola/). Oda–kapı raporundaki kapsam bu plana aktarılmadı.
 
-## KÄ±rmÄ±zÄ± rota / gerÃ§ek Unreal RL pilotu â€” 12 KasÄ±m 2026
+## Kırmızı rota / gerçek Unreal RL pilotu — 12 Kasım 2026
 
-- [x] KontrollÃ¼ kÄ±rmÄ±zÄ± Ã§izgi renk segmentasyonuyla Ã§Ä±karÄ±ldÄ±; aÃ§Ä±k 100 Ã— 75 metre Ã¶lÃ§eÄŸiyle sÄ±ralÄ± rota noktalarÄ±na dÃ¶nÃ¼ÅŸtÃ¼rÃ¼ldÃ¼. Dallanma/kopuk Ã§izgi reddi dahil 5 test geÃ§ti. GerÃ§ek kullanÄ±cÄ± Ã§izimi henÃ¼z sÄ±nanmadÄ±.
-- [x] Yerel TCP Ã¼zerinden Gymnasium â†’ gerÃ§ek Unreal CharacterMovement â†’ gÃ¶zlem â†’ reset dÃ¶ngÃ¼sÃ¼ kuruldu. Aksiyon baÅŸÄ±na tam 4 fizik karesi kontrol ediliyor; betik kontrolcÃ¼sÃ¼ RL diye sunulmuyor.
-- [x] PPO politikasÄ± 65.536 aksiyonda 143,186 saniyede eÄŸitildi (457,7 aksiyon/s). Checkpoint yeniden yÃ¼klenerek ayrÄ± denemelerde kullanÄ±ldÄ±.
-- [x] EÄŸitilmiÅŸ politika: normal kÃ¶prÃ¼ 10/10, dar kÃ¶prÃ¼ 10/10, yeni rota 10/10; kopuk kÃ¶prÃ¼ 0/10 ve 10 fiziksel dÃ¼ÅŸme. Tek eÄŸitim tohumu ve sÄ±nÄ±rlÄ± sahne ailesi; genel baÅŸarÄ±/geÃ§ilmezlik iddiasÄ± yok.
-- [x] Rastgele ve eÄŸitimsiz politika 0/10; basit rota kontrolcÃ¼sÃ¼ 10/10. Basit kontrolcÃ¼ Ã§izgiyi daha doÄŸru izledi: ortalama 0,031 m, PPO 0,462 m. Bu gÃ¶revde RL Ã¼stÃ¼nlÃ¼ÄŸÃ¼ gÃ¶sterilmedi.
-- [x] 70 deÄŸerlendirme bÃ¶lÃ¼mÃ¼ / 9.615 durum kaydÄ±, eÄŸitim eÄŸrisi, gerÃ§ekleÅŸen yollar ve HTML tekrar oynatÄ±mÄ± kaydedildi. BeÅŸ PNG incelendi; baÄŸlÄ± tarayÄ±cÄ± bulunmadÄ±ÄŸÄ±ndan gerÃ§ek tarayÄ±cÄ± gÃ¶rÃ¼nÃ¼mÃ¼ doÄŸrulanmadÄ±.
-- [x] Dengeli/gÃ¼venli/hÄ±zlÄ± Ã¶dÃ¼l profilleri yapÄ±landÄ±rÄ±ldÄ±; yalnÄ±z dengeli profil eÄŸitildi. Profil deÄŸiÅŸimi yeni eÄŸitim gerektiriyor.
-- [ ] KullanÄ±cÄ±nÄ±n rota Ã§izmesi/dÃ¼zeltmesi ve Ã¶dÃ¼l profili seÃ§mesi iÃ§in gerÃ§ek arayÃ¼z ekle; Ã§izgi onayÄ±nÄ± eÄŸitimden ayÄ±r.
-- [ ] DÃ¶nÃ¼ÅŸ/zÄ±plama, yerel engel algÄ±sÄ±, farklÄ± dÃ¼nyalar, Ã§oklu eÄŸitim tohumlarÄ±, baÅŸarÄ±sÄ±zlÄ±k teÅŸhisi ve eÄŸitim iptali desteÄŸini geniÅŸlet.
-- [ ] FarklÄ± zorluklarda basit kontrolcÃ¼ ile RL'yi karÅŸÄ±laÅŸtÄ±r; RL'nin ek deÄŸerini Ã¶lÃ§. PaketlenmiÅŸ uygulama ve canlÄ± 3D izleme henÃ¼z doÄŸrulanmadÄ±.
+- [x] Kontrollü kırmızı çizgi renk segmentasyonuyla çıkarıldı; açık 100 × 75 metre ölçeğiyle sıralı rota noktalarına dönüştürüldü. Dallanma/kopuk çizgi reddi dahil 5 test geçti. Gerçek kullanıcı çizimi henüz sınanmadı.
+- [x] Yerel TCP üzerinden Gymnasium → gerçek Unreal CharacterMovement → gözlem → reset döngüsü kuruldu. Aksiyon başına tam 4 fizik karesi kontrol ediliyor; betik kontrolcüsü RL diye sunulmuyor.
+- [x] PPO politikası 65.536 aksiyonda 143,186 saniyede eğitildi (457,7 aksiyon/s). Checkpoint yeniden yüklenerek ayrı denemelerde kullanıldı.
+- [x] Eğitilmiş politika: normal köprü 10/10, dar köprü 10/10, yeni rota 10/10; kopuk köprü 0/10 ve 10 fiziksel düşme. Tek eğitim tohumu ve sınırlı sahne ailesi; genel başarı/geçilmezlik iddiası yok.
+- [x] Rastgele ve eğitimsiz politika 0/10; basit rota kontrolcüsü 10/10. Basit kontrolcü çizgiyi daha doğru izledi: ortalama 0,031 m, PPO 0,462 m. Bu görevde RL üstünlüğü gösterilmedi.
+- [x] 70 değerlendirme bölümü / 9.615 durum kaydı, eğitim eğrisi, gerçekleşen yollar ve HTML tekrar oynatımı kaydedildi. Beş PNG incelendi; bağlı tarayıcı bulunmadığından gerçek tarayıcı görünümü doğrulanmadı.
+- [x] Dengeli/güvenli/hızlı ödül profilleri yapılandırıldı; yalnız dengeli profil eğitildi. Profil değişimi yeni eğitim gerektiriyor.
+- [ ] Kullanıcının rota çizmesi/düzeltmesi ve ödül profili seçmesi için gerçek arayüz ekle; çizgi onayını eğitimden ayır.
+- [ ] Dönüş/zıplama, yerel engel algısı, farklı dünyalar, çoklu eğitim tohumları, başarısızlık teşhisi ve eğitim iptali desteğini genişlet.
+- [ ] Farklı zorluklarda basit kontrolcü ile RL'yi karşılaştır; RL'nin ek değerini ölç. Paketlenmiş uygulama ve canlı 3D izleme henüz doğrulanmadı.
 
-Rapor: [KÄ±rmÄ±zÄ± rota RL HTML](../experiments/rl_path/RESULTS.html). Tekrar: [RL pilot README](../experiments/rl_path/README.md).
+Rapor: [Kırmızı rota RL HTML](../experiments/rl_path/RESULTS.html). Tekrar: [RL pilot README](../experiments/rl_path/README.md).
 
-## Rota Ã¼zerinde engel deneyi â€” 12 KasÄ±m 2026
+## Rota üzerinde engel deneyi — 12 Kasım 2026
 
-- [x] AynÄ± PPO checkpoint'i deÄŸiÅŸtirilmeden; aynÄ± kÄ±rmÄ±zÄ± rota ve eÅŸleÅŸtirilmiÅŸ baÅŸlangÄ±Ã§larla Ã¼Ã§ sahnede 90 deneme Ã§alÄ±ÅŸtÄ±rÄ±ldÄ±.
-- [x] Engel rota dÄ±ÅŸÄ±nda: PPO 10/10, basit rota kontrolcÃ¼sÃ¼ 10/10. Rota Ã¼zerindeki 2 m geniÅŸ engel: PPO 10/10, basit kontrolcÃ¼ 0/10. Engel 4 m geniÅŸletilince ikisi de 0/10.
-- [x] Engel geometrisini bilen, elle yazÄ±lmÄ±ÅŸ detour kontrolÃ¼ her iki engelde 10/10 tamamladÄ±; Ã¶zgÃ¼n sÄ±ralÄ± kontrol noktalarÄ± deÄŸiÅŸtirilmedi. Bu kontrol adil bir RL rakibi deÄŸil, fiziksel geÃ§iÅŸ olanaÄŸÄ±nÄ±n doÄŸrulamasÄ±dÄ±r.
-- [x] KÃ¼Ã§Ã¼k engelde PPO'nun X hareketinin durup Y hareketinin devam ettiÄŸi, yan yÃ¼z boyunca kayarak geÃ§tiÄŸi kaydedildi. Genel engel algÄ±sÄ±/kaÃ§Ä±nma Ã¶ÄŸrenildiÄŸi iddia edilmedi; politika engelli sahnede eÄŸitilmedi.
-- [x] 13.982 durum kaydÄ±, gerÃ§ek engel Ä±ÅŸÄ±n kimliÄŸi/mesafesi, gerÃ§ek kÃ¶prÃ¼ zemin kimliÄŸi ve Ã¶lÃ§Ã¼len simÃ¼lasyon zamanÄ± doÄŸrulandÄ±. Model hash'i deÄŸiÅŸmedi. Deney aÃ§Ä±lÄ±ÅŸ/kapanÄ±ÅŸ dahil 36,095 s, derleme ayrÄ±ca 7,99 s sÃ¼rdÃ¼.
-- [x] ÃœÃ§ Unreal otomasyon testi ve beÅŸ rota testi geÃ§ti. [HTML rapor](../experiments/rl_obstacle/RESULTS.html) ve Ã¼Ã§ PNG hazÄ±rlandÄ±.
-- [ ] Sonraki deneyde yatay engel sensÃ¶rlerini politika gÃ¶zlemine ekle; deÄŸiÅŸken engellerle eÄŸitim ve eÄŸitimde gÃ¶rÃ¼lmeyen konum/geniÅŸliklerde test yap. AynÄ± bilgiye eriÅŸen gerÃ§ek bir kaÃ§Ä±nma kontrolcÃ¼sÃ¼yle karÅŸÄ±laÅŸtÄ±r; dondurulmuÅŸ politikanÄ±n bu Ã¶lÃ§Ã¼mlerini koru.
+- [x] Aynı PPO checkpoint'i değiştirilmeden; aynı kırmızı rota ve eşleştirilmiş başlangıçlarla üç sahnede 90 deneme çalıştırıldı.
+- [x] Engel rota dışında: PPO 10/10, basit rota kontrolcüsü 10/10. Rota üzerindeki 2 m geniş engel: PPO 10/10, basit kontrolcü 0/10. Engel 4 m genişletilince ikisi de 0/10.
+- [x] Engel geometrisini bilen, elle yazılmış detour kontrolü her iki engelde 10/10 tamamladı; özgün sıralı kontrol noktaları değiştirilmedi. Bu kontrol adil bir RL rakibi değil, fiziksel geçiş olanağının doğrulamasıdır.
+- [x] Küçük engelde PPO'nun X hareketinin durup Y hareketinin devam ettiği, yan yüz boyunca kayarak geçtiği kaydedildi. Genel engel algısı/kaçınma öğrenildiği iddia edilmedi; politika engelli sahnede eğitilmedi.
+- [x] 13.982 durum kaydı, gerçek engel ışın kimliği/mesafesi, gerçek köprü zemin kimliği ve ölçülen simülasyon zamanı doğrulandı. Model hash'i değişmedi. Deney açılış/kapanış dahil 36,095 s, derleme ayrıca 7,99 s sürdü.
+- [x] Üç Unreal otomasyon testi ve beş rota testi geçti. [HTML rapor](../experiments/rl_obstacle/RESULTS.html) ve üç PNG hazırlandı.
+- [ ] Sonraki deneyde yatay engel sensörlerini politika gözlemine ekle; değişken engellerle eğitim ve eğitimde görülmeyen konum/genişliklerde test yap. Aynı bilgiye erişen gerçek bir kaçınma kontrolcüsüyle karşılaştır; dondurulmuş politikanın bu ölçümlerini koru.
 
-## Yatay sensÃ¶r + deÄŸiÅŸken engel eÄŸitimi â€” 12 KasÄ±m 2026
+## Yatay sensör + değişken engel eğitimi — 12 Kasım 2026
 
-- [x] GerÃ§ek Unreal karakterine 16 yÃ¶nde 6 m menzilli yatay Ä±ÅŸÄ±n sensÃ¶rÃ¼ eklendi; politika girdisi 15 â†’ 31 oldu. Eski politika dosyasÄ± korundu; yeni baÄŸlantÄ±lar baÅŸlangÄ±Ã§ta sÄ±fÄ±rdÄ± ve baÅŸlangÄ±Ã§ aksiyonlarÄ± eski modelle tam eÅŸleÅŸti.
-- [x] DeÄŸiÅŸken konum/geniÅŸlik/derinlik/Y kaymasÄ± iÃ§eren engellerle 131.072 ek PPO aksiyonu, 308,534 s iÃ§inde eÄŸitildi. 1.342 eÄŸitim bÃ¶lÃ¼mÃ¼ tamamlandÄ±; tek eÄŸitim tohumu 19.
-- [x] EÄŸitim Ã¶ncesinde kilitlenen beÅŸ yeni engel durumu ve rota dÄ±ÅŸÄ± kontrol Ã¼zerinde toplam 240 deneme Ã§alÄ±ÅŸtÄ±rÄ±ldÄ± (120,936 s). EÄŸitim sonrasÄ±nda saklÄ± sonuca gÃ¶re ek eÄŸitim/model seÃ§imi yapÄ±lmadÄ±.
-- [x] Kontrol hariÃ§: eski PPO 0/50, yeni sensÃ¶rlÃ¼ PPO 20/50, aynÄ± yeni model kÃ¶r sensÃ¶rlerle 10/50, aynÄ± sensÃ¶r bilgisine eriÅŸen basit kontrolcÃ¼ 50/50. Yeni konum ve Ã¼st Y kaymasÄ± geÃ§ildi; geniÅŸlik, birleÅŸik boyut/konum ve alt Y kaymasÄ± baÅŸarÄ±sÄ±z. Genel RL Ã¼stÃ¼nlÃ¼ÄŸÃ¼ iddia edilmiyor.
-- [x] 240 denemede eÅŸleÅŸtirilmiÅŸ baÅŸlangÄ±Ã§lar, Ã¶zgÃ¼n sÄ±ralÄ± rota hedefleri, gerÃ§ek kÃ¶prÃ¼ zemin temasÄ±, fizik kareleri ve Ã¶lÃ§Ã¼len zaman doÄŸrulandÄ±. Motor sensÃ¶rleri baÄŸÄ±msÄ±z Ä±ÅŸÄ±n/kutu kesiÅŸimiyle karÅŸÄ±laÅŸtÄ±rÄ±ldÄ±; en bÃ¼yÃ¼k fark yaklaÅŸÄ±k 0,00000461 m.
-- [x] DÃ¶rt sensÃ¶r testi, beÅŸ rota testi ve Ã¼Ã§ mevcut Unreal otomasyon testi geÃ§ti. [HTML rapor](../experiments/rl_sensor/RESULTS.html), sensÃ¶r taramasÄ±, eÄŸitim/test daÄŸÄ±lÄ±mÄ± ve gerÃ§ekleÅŸen yollarÄ±n PNG'leri kaydedildi.
-- [ ] Genel engelden kaÃ§Ä±nma baÅŸarÄ±sÄ± iÃ§in daha Ã§eÅŸitli eÄŸitim ve geÃ§ici rota sapmasÄ± davranÄ±ÅŸÄ±nÄ± incele. Bu koÅŸunun testleri artÄ±k gÃ¶rÃ¼lmÃ¼ÅŸ olduÄŸundan sonraki iterasyonda yeni, Ã¶nceden kilitlenen bir saklÄ± kÃ¼me oluÅŸtur; bu sonuÃ§larÄ± karÅŸÄ±laÅŸtÄ±rma olarak koru.
+- [x] Gerçek Unreal karakterine 16 yönde 6 m menzilli yatay ışın sensörü eklendi; politika girdisi 15 → 31 oldu. Eski politika dosyası korundu; yeni bağlantılar başlangıçta sıfırdı ve başlangıç aksiyonları eski modelle tam eşleşti.
+- [x] Değişken konum/genişlik/derinlik/Y kayması içeren engellerle 131.072 ek PPO aksiyonu, 308,534 s içinde eğitildi. 1.342 eğitim bölümü tamamlandı; tek eğitim tohumu 19.
+- [x] Eğitim öncesinde kilitlenen beş yeni engel durumu ve rota dışı kontrol üzerinde toplam 240 deneme çalıştırıldı (120,936 s). Eğitim sonrasında saklı sonuca göre ek eğitim/model seçimi yapılmadı.
+- [x] Kontrol hariç: eski PPO 0/50, yeni sensörlü PPO 20/50, aynı yeni model kör sensörlerle 10/50, aynı sensör bilgisine erişen basit kontrolcü 50/50. Yeni konum ve üst Y kayması geçildi; genişlik, birleşik boyut/konum ve alt Y kayması başarısız. Genel RL üstünlüğü iddia edilmiyor.
+- [x] 240 denemede eşleştirilmiş başlangıçlar, özgün sıralı rota hedefleri, gerçek köprü zemin teması, fizik kareleri ve ölçülen zaman doğrulandı. Motor sensörleri bağımsız ışın/kutu kesişimiyle karşılaştırıldı; en büyük fark yaklaşık 0,00000461 m.
+- [x] Dört sensör testi, beş rota testi ve üç mevcut Unreal otomasyon testi geçti. [HTML rapor](../experiments/rl_sensor/RESULTS.html), sensör taraması, eğitim/test dağılımı ve gerçekleşen yolların PNG'leri kaydedildi.
+- [ ] Genel engelden kaçınma başarısı için daha çeşitli eğitim ve geçici rota sapması davranışını incele. Bu koşunun testleri artık görülmüş olduğundan sonraki iterasyonda yeni, önceden kilitlenen bir saklı küme oluştur; bu sonuçları karşılaştırma olarak koru.
 
-KullanÄ±cÄ±nÄ±n kendi rotasÄ±nÄ± Ã§izmesi, istenen yolun sÄ±ralÄ± hedefler olarak verilmesiyle uyumlu. Bu turda fikir sorusuna yanÄ±t verildi; yeni Ã§izim arayÃ¼zÃ¼ eklenmedi.
+Kullanıcının kendi rotasını çizmesi, istenen yolun sıralı hedefler olarak verilmesiyle uyumlu. Bu turda fikir sorusuna yanıt verildi; yeni çizim arayüzü eklenmedi.
 
-## KullanÄ±cÄ±nÄ±n Ã§izdiÄŸi rotayÄ± arayÃ¼ze baÄŸlama â€” 12 KasÄ±m 2026
+## Kullanıcının çizdiği rotayı arayüze bağlama — 12 Kasım 2026
 
-- [x] AyrÄ± `apps/route_lab/` yerel uygulamasÄ± eklendi. Kalemin sÄ±ralÄ± noktalarÄ± doÄŸrudan metreye Ã§evriliyor; geri dÃ¶nÃ¼ÅŸ ve dÃ¶ngÃ¼ler iÃ§in gÃ¶rÃ¼ntÃ¼ modelinin koordinat tahminine ihtiyaÃ§ yok.
-- [x] Ã‡iz â†’ Ã¶nizle â†’ onayla â†’ gerÃ§ek Unreal testi â†’ hareketi oynat akÄ±ÅŸÄ± baÄŸlandÄ±. BaÅŸlangÄ±Ã§ tam kullanÄ±cÄ± noktasÄ±na konuyor; Ã¶nizlemedeki kontrol noktalarÄ± aynÄ± sÄ±rayla kullanÄ±lÄ±yor.
-- [x] Mevcut PPO, sensÃ¶rlÃ¼ kontrolcÃ¼ ve ikisini karÅŸÄ±laÅŸtÄ±rma seÃ§enekleri eklendi. EÄŸitim veya model dosyasÄ±na yazma yapÄ±lmÄ±yor.
-- [x] Ä°ptal, aynÄ± anda tek test, sayfa yenilenince teste/sonuca dÃ¶nme, canlÄ± terminal, sÃ¼re/ilerleme, JSON iÃ§e/dÄ±ÅŸa aktarÄ±mÄ± ve HTML/PNG sonuÃ§larÄ± eklendi. Her koÅŸu ayrÄ± kimlikle saklanÄ±yor.
-- [x] GerÃ§ek Chromium fare girdisiyle ileri ve ters iki Ã§izim sÄ±nandÄ±. Ä°leri rotada iki oyuncu baÅŸarÄ±lÄ±; ters rotada PPO sÃ¼re aÅŸÄ±mÄ±, kontrolcÃ¼ baÅŸarÄ±lÄ±. BaÅŸarÄ±sÄ±zlÄ±k kullanÄ±cÄ±ya aÃ§Ä±kÃ§a gÃ¶steriliyor.
-- [x] MasaÃ¼stÃ¼/mobil gÃ¶rÃ¼ntÃ¼, oynatÄ±m, iptal, bozuk dosya ve geciken Ã¶nizleme sÄ±nandÄ±; JavaScript hatasÄ± yok. Sekiz uygulama, dÃ¶rt sensÃ¶r, beÅŸ rota ve Ã¼Ã§ Unreal otomasyon testi geÃ§ti.
-- [x] Ã–nceden var olan 168 deney/kaynak/veri/model dosyasÄ± hash ile karÅŸÄ±laÅŸtÄ±rÄ±ldÄ±; deÄŸiÅŸiklik yok. Ä°lk HTML belgeleri de deÄŸiÅŸtirilmedi.
-- [ ] Genel dÃ¼nya boyutu/sahne seÃ§imi ve canlÄ± 3D viewport desteÄŸini daha sonra geniÅŸlet. Bu arayÃ¼z mevcut 100 Ã— 75 m sahnede Ã§alÄ±ÅŸÄ±r; Ã¶nceki Ã¶lÃ§ek deneyleri kendi akÄ±ÅŸlarÄ±nda korunur.
+- [x] Ayrı `apps/route_lab/` yerel uygulaması eklendi. Kalemin sıralı noktaları doğrudan metreye çevriliyor; geri dönüş ve döngüler için görüntü modelinin koordinat tahminine ihtiyaç yok.
+- [x] Çiz → önizle → onayla → gerçek Unreal testi → hareketi oynat akışı bağlandı. Başlangıç tam kullanıcı noktasına konuyor; önizlemedeki kontrol noktaları aynı sırayla kullanılıyor.
+- [x] Mevcut PPO, sensörlü kontrolcü ve ikisini karşılaştırma seçenekleri eklendi. Eğitim veya model dosyasına yazma yapılmıyor.
+- [x] İptal, aynı anda tek test, sayfa yenilenince teste/sonuca dönme, canlı terminal, süre/ilerleme, JSON içe/dışa aktarımı ve HTML/PNG sonuçları eklendi. Her koşu ayrı kimlikle saklanıyor.
+- [x] Gerçek Chromium fare girdisiyle ileri ve ters iki çizim sınandı. İleri rotada iki oyuncu başarılı; ters rotada PPO süre aşımı, kontrolcü başarılı. Başarısızlık kullanıcıya açıkça gösteriliyor.
+- [x] Masaüstü/mobil görüntü, oynatım, iptal, bozuk dosya ve geciken önizleme sınandı; JavaScript hatası yok. Sekiz uygulama, dört sensör, beş rota ve üç Unreal otomasyon testi geçti.
+- [x] Önceden var olan 168 deney/kaynak/veri/model dosyası hash ile karşılaştırıldı; değişiklik yok. İlk HTML belgeleri de değiştirilmedi.
+- [ ] Genel dünya boyutu/sahne seçimi ve canlı 3D viewport desteğini daha sonra genişlet. Bu arayüz mevcut 100 × 75 m sahnede çalışır; önceki ölçek deneyleri kendi akışlarında korunur.
 
-KullanÄ±m: [Rota AtÃ¶lyesi](../apps/route_lab/README.md). GÃ¶rsel doÄŸrulama: [HTML rapor](../apps/route_lab/VALIDATION.html).
+Kullanım: [Rota Atölyesi](../apps/route_lab/README.md). Görsel doğrulama: [HTML rapor](../apps/route_lab/VALIDATION.html).
 
-## KÃ¢ÄŸÄ±t fotoÄŸrafÄ±ndan kÄ±rmÄ±zÄ± rota â€” 13 KasÄ±m 2026
+## Kâğıt fotoğrafından kırmızı rota — 13 Kasım 2026
 
-- [x] Rota AtÃ¶lyesi'ne gerÃ§ek JPG/PNG/WebP dosya yÃ¼kleme baÄŸlandÄ±; EXIF yÃ¶nÃ¼ dÃ¼zeltiliyor. Harita Ã§erÃ§evesi otomatik bulunuyor veya dÃ¶rt kÃ¶ÅŸe kullanÄ±cÄ± tarafÄ±ndan seÃ§iliyor. Rastgele kÃ¢ÄŸÄ±t/rota bbox'Ä± dÃ¼nya sÄ±nÄ±rÄ± sayÄ±lmÄ±yor.
-- [x] Hizalama â†’ kÄ±rmÄ±zÄ± maske â†’ Ã§izgi iskeleti â†’ sÄ±ralÄ± koordinatlar â†’ mevcut Ã¶nizleme/Unreal testi zinciri eklendi. Kesin koordinatlar CV ile Ã§Ä±karÄ±lÄ±yor; LLM Ã§Ä±ktÄ±sÄ± diye sunulmuyor. YÃ¶n tahmin edilmiyor; soldaki uÃ§ A seÃ§ilip kullanÄ±cÄ±ya ters Ã§evirme sunuluyor.
-- [x] BeÅŸ kontrollÃ¼ Ã§izim sÄ±nandÄ±: dÃ¼z, kÄ±rÄ±k, sola geri dÃ¶nen, yumuÅŸak eÄŸri ve perspektif/gÃ¶lge/gÃ¼rÃ¼ltÃ¼ Ã¶rneÄŸi. Ortalama hatalar 0,545 / 0,272 / 0,071 / 0,631 / 0,916 piksel; son koÅŸuda Ã§Ä±karÄ±m 0,14â€“0,28 s. Ä°ki ayrÄ± kÄ±rmÄ±zÄ± Ã§izgi ve dallanma reddedildi; kapalÄ± halka da birim testinde reddediliyor.
-- [x] Gemma4:12b ayrÄ±ca iki hizalanmÄ±ÅŸ Ã¶rnekte denendi. Yolun genel ÅŸeklini buldu; ortalama hatalar 16,24 / 35,31 piksel oldu. Model Ã§aÄŸrÄ±larÄ± 26,70 s (25,19 s yÃ¼kleme dahil) ve 1,03 s sÃ¼rdÃ¼; sonunda model bellekten boÅŸaltÄ±ldÄ±.
-- [x] GerÃ§ek Chromium fotoÄŸraf yÃ¼klemesiyle Ã§Ä±karÄ±lan dÃ¶rt nokta yeniden Ã§izilmeden gerÃ§ek Unreal'a gÃ¶nderildi. PPO ve kontrolcÃ¼ kÃ¶prÃ¼yÃ¼ tamamladÄ±; ilk nokta [222,310] piksel â†’ [22,2;31,0] metre. Rota uzunluÄŸu baÄŸÄ±msÄ±z olarak 52,69 m doÄŸrulandÄ±.
-- [x] FotoÄŸraf kaynak hash'i ve nokta hash'i rota JSON'una baÄŸlandÄ±; her Ã§Ä±karÄ±m ayrÄ± ve deÄŸiÅŸmez klasÃ¶rde tutuluyor. Yeni kÄ±rpma eski testin fotoÄŸrafÄ±nÄ± deÄŸiÅŸtirmiyor. Dosya yÃ¼kleme/yÃ¶n Ã§evirme/mobil gÃ¶rÃ¼nÃ¼m/yenileme/manuel kÃ¶ÅŸe ve belirsizlik durumlarÄ± sÄ±nandÄ±.
-- [x] DoÄŸrulamada gÃ¶rÃ¼len rota uzunluÄŸu deÄŸiÅŸken Ã§akÄ±ÅŸmasÄ± ve Windows durum dosyasÄ± paylaÅŸÄ±m hatasÄ± dÃ¼zeltildi; regresyon testleri eklendi. FotoÄŸraf akÄ±ÅŸÄ± ve eski Ã§izim arayÃ¼zÃ¼ yeniden geÃ§ti. 14 uygulama ve mevcut 9 Python testi geÃ§ti; Ã¶nceki 156 deney/kaynak/model dosyasÄ± hash ile deÄŸiÅŸmeden doÄŸrulandÄ±.
-- [ ] GerÃ§ek insan Ã§izimleri ve telefon kamera fotoÄŸraflarÄ±yla ayrÄ± bir veri kÃ¼mesinde Ã¶lÃ§. Bu testte Ã¼retilen gÃ¶lge/perspektif Ã¶rneÄŸi gerÃ§ek kamera gÃ¶rÃ¼ntÃ¼sÃ¼ deÄŸildir.
-- [ ] FotoÄŸraf dÃ¼nya nesneleri/Ã¶lÃ§Ã¼ OCR akÄ±ÅŸÄ±nÄ± mevcut rota arayÃ¼zÃ¼ne ayrÄ±ca baÄŸla. Åu an fotoÄŸraftan yalnÄ±z rota Ã§Ä±karÄ±lÄ±yor ve mevcut 100 Ã— 75 m test dÃ¼nyasÄ±na eÅŸleniyor; telefon iÃ§in LAN/uzak sunucu eriÅŸimi aÃ§Ä±lmadÄ±.
+- [x] Rota Atölyesi'ne gerçek JPG/PNG/WebP dosya yükleme bağlandı; EXIF yönü düzeltiliyor. Harita çerçevesi otomatik bulunuyor veya dört köşe kullanıcı tarafından seçiliyor. Rastgele kâğıt/rota bbox'ı dünya sınırı sayılmıyor.
+- [x] Hizalama → kırmızı maske → çizgi iskeleti → sıralı koordinatlar → mevcut önizleme/Unreal testi zinciri eklendi. Kesin koordinatlar CV ile çıkarılıyor; LLM çıktısı diye sunulmuyor. Yön tahmin edilmiyor; soldaki uç A seçilip kullanıcıya ters çevirme sunuluyor.
+- [x] Beş kontrollü çizim sınandı: düz, kırık, sola geri dönen, yumuşak eğri ve perspektif/gölge/gürültü örneği. Ortalama hatalar 0,545 / 0,272 / 0,071 / 0,631 / 0,916 piksel; son koşuda çıkarım 0,14–0,28 s. İki ayrı kırmızı çizgi ve dallanma reddedildi; kapalı halka da birim testinde reddediliyor.
+- [x] Gemma4:12b ayrıca iki hizalanmış örnekte denendi. Yolun genel şeklini buldu; ortalama hatalar 16,24 / 35,31 piksel oldu. Model çağrıları 26,70 s (25,19 s yükleme dahil) ve 1,03 s sürdü; sonunda model bellekten boşaltıldı.
+- [x] Gerçek Chromium fotoğraf yüklemesiyle çıkarılan dört nokta yeniden çizilmeden gerçek Unreal'a gönderildi. PPO ve kontrolcü köprüyü tamamladı; ilk nokta [222,310] piksel → [22,2;31,0] metre. Rota uzunluğu bağımsız olarak 52,69 m doğrulandı.
+- [x] Fotoğraf kaynak hash'i ve nokta hash'i rota JSON'una bağlandı; her çıkarım ayrı ve değişmez klasörde tutuluyor. Yeni kırpma eski testin fotoğrafını değiştirmiyor. Dosya yükleme/yön çevirme/mobil görünüm/yenileme/manuel köşe ve belirsizlik durumları sınandı.
+- [x] Doğrulamada görülen rota uzunluğu değişken çakışması ve Windows durum dosyası paylaşım hatası düzeltildi; regresyon testleri eklendi. Fotoğraf akışı ve eski çizim arayüzü yeniden geçti. 14 uygulama ve mevcut 9 Python testi geçti; önceki 156 deney/kaynak/model dosyası hash ile değişmeden doğrulandı.
+- [ ] Gerçek insan çizimleri ve telefon kamera fotoğraflarıyla ayrı bir veri kümesinde ölç. Bu testte üretilen gölge/perspektif örneği gerçek kamera görüntüsü değildir.
+- [ ] Fotoğraf dünya nesneleri/ölçü OCR akışını mevcut rota arayüzüne ayrıca bağla. Şu an fotoğraftan yalnız rota çıkarılıyor ve mevcut 100 × 75 m test dünyasına eşleniyor; telefon için LAN/uzak sunucu erişimi açılmadı.
 
-[FotoÄŸraf rotasÄ± HTML raporu](../experiments/photo_path/RESULTS.html).
+[Fotoğraf rotası HTML raporu](../experiments/photo_path/RESULTS.html).
 
-## BirleÅŸik Ã§izim deneyi ve yarÄ±n devam â€” 13 KasÄ±m 2026
+## Birleşik çizim deneyi ve yarın devam — 13 Kasım 2026
 
-- [x] Tek imagegen gÃ¶rselinde nesneler, kÄ±rmÄ±zÄ± rota ve 50 Ã— 30 m Ã¶lÃ§Ã¼sÃ¼ birlikte Gemma4:12b'ye verildi. Tek ham JSON'da beÅŸ nesne tÃ¼rÃ¼, Ã¶lÃ§Ã¼ ve 12 rota noktasÄ± dÃ¶ndÃ¼. CV rotasÄ± 29 nokta / 55,50 m. Model rotasÄ± ile CV arasÄ±ndaki ortalama uzaklÄ±k 1,45 m; yol kutusu hatalÄ±. Kutular ve rota noktalarÄ± elle dÃ¼zeltilmedi.
-- [x] Girdi, ham kutular, yaklaÅŸÄ±k referanslar, metre dÃ¼zlemi, Ã¶lÃ§Ã¼ tablosu, ham/birleÅŸik JSON, prompt ve sÃ¼releri iÃ§eren [HTML rapor](../experiments/combined_scene_route/RESULTS.html) hazÄ±rlandÄ±. 22 doÄŸrulama geÃ§ti; Ollama modeli bellekten boÅŸaltÄ±ldÄ±.
-- [x] SÄ±nÄ±rlamalar kaydedildi: otomatik Ã§erÃ§eve bulma baÅŸarÄ±sÄ±z olduÄŸundan kÃ¶ÅŸeler elle iÅŸaretlendi; kahverengi parÃ§alarÄ± ayÄ±rmak iÃ§in deneyde kÄ±rmÄ±zÄ± filtresi daraltÄ±ldÄ±. Mevcut uygulama kodu deÄŸiÅŸmedi. Bu tur yalnÄ±z 2D Ã§Ä±karÄ±m; Unreal/RL Ã§alÄ±ÅŸtÄ±rÄ±lmadÄ±.
-- [ ] **KullanÄ±cÄ± kararÄ±: SAM 2 yerine SAM 3.1 yerelde indirilip denenecek.** Bu tur indirme/kurulum/Ã§Ä±karÄ±m yapÄ±lmadÄ±. Devamda Ã¶nce resmi model adÄ±, checkpoint, lisans ve yerel donanÄ±m gereksinimleri doÄŸrulanacak; farklÄ± modele sessizce geÃ§ilmeyecek.
-- [ ] SAM 3.1 ile nesne maskelerini Ã§Ä±karÄ±p mevcut Gemma kutularÄ±yla aynÄ± gÃ¶rselde karÅŸÄ±laÅŸtÄ±r. Maskelerden ev/kÃ¶prÃ¼ iÃ§in aÃ§Ä± ve boyut, orman iÃ§in Ã§okgen, nehir/yol iÃ§in kÄ±vrÄ±mlÄ± sÄ±nÄ±r Ã§Ä±karÄ±mÄ±nÄ± deÄŸerlendir. KÄ±rmÄ±zÄ± rota ve nesneler aynÄ± koordinat dÃ¼zleminde tek JSON'da korunacak.
-- [ ] Mevcut gÃ¶rsel ve eÄŸik kÃ¶prÃ¼/kÄ±vrÄ±mlÄ± yol iÃ§eren ikinci Ã¶rnekte ÅŸekil, konum, aÃ§Ä± ve sÃ¼releri Ã¶lÃ§; gerÃ§ek telefon fotoÄŸrafÄ± baÅŸarÄ±sÄ± olarak sunma. SAM 3.1'in bu Ã§izimlerde baÅŸarÄ±sÄ± henÃ¼z bilinmiyor.
+- [x] Tek imagegen görselinde nesneler, kırmızı rota ve 50 × 30 m ölçüsü birlikte Gemma4:12b'ye verildi. Tek ham JSON'da beş nesne türü, ölçü ve 12 rota noktası döndü. CV rotası 29 nokta / 55,50 m. Model rotası ile CV arasındaki ortalama uzaklık 1,45 m; yol kutusu hatalı. Kutular ve rota noktaları elle düzeltilmedi.
+- [x] Girdi, ham kutular, yaklaşık referanslar, metre düzlemi, ölçü tablosu, ham/birleşik JSON, prompt ve süreleri içeren [HTML rapor](../experiments/combined_scene_route/RESULTS.html) hazırlandı. 22 doğrulama geçti; Ollama modeli bellekten boşaltıldı.
+- [x] Sınırlamalar kaydedildi: otomatik çerçeve bulma başarısız olduğundan köşeler elle işaretlendi; kahverengi parçaları ayırmak için deneyde kırmızı filtresi daraltıldı. Mevcut uygulama kodu değişmedi. Bu tur yalnız 2D çıkarım; Unreal/RL çalıştırılmadı.
+- [ ] **Kullanıcı kararı: SAM 2 yerine SAM 3.1 yerelde indirilip denenecek.** Bu tur indirme/kurulum/çıkarım yapılmadı. Devamda önce resmi model adı, checkpoint, lisans ve yerel donanım gereksinimleri doğrulanacak; farklı modele sessizce geçilmeyecek.
+- [ ] SAM 3.1 ile nesne maskelerini çıkarıp mevcut Gemma kutularıyla aynı görselde karşılaştır. Maskelerden ev/köprü için açı ve boyut, orman için çokgen, nehir/yol için kıvrımlı sınır çıkarımını değerlendir. Kırmızı rota ve nesneler aynı koordinat düzleminde tek JSON'da korunacak.
+- [ ] Mevcut görsel ve eğik köprü/kıvrımlı yol içeren ikinci örnekte şekil, konum, açı ve süreleri ölç; gerçek telefon fotoğrafı başarısı olarak sunma. SAM 3.1'in bu çizimlerde başarısı henüz bilinmiyor.
 
-## Kiro Ã§alÄ±ÅŸma dÃ¼zeni ve SAM 3.1 kurulumu â€” 18 KasÄ±m 2026
+## Kiro çalışma düzeni ve SAM 3.1 kurulumu — 18 Kasım 2026
 
-- [x] `.kiro/steering/` (product, tech, structure, evidence-rules, scene-contract), `.kiro/hooks/` (sahne sÃ¶zleÅŸmesi, hÄ±zlÄ± Python testleri, tur sonu kanÄ±t kontrolÃ¼) ve `scripts/kiro_checks.py` eklendi. 12 sahne ve 35 Python testi geÃ§ti.
-- [x] `.kiro/specs/` altÄ±nda spec'ler: `scene-to-unreal`, `drawing-interpretation`, `rl-playtest`, `route-lab`, `sam31-segmentation`, `kiro-world-tools` (MCP). Gereksinim kimlikleri R-01â€¦R-11 ile baÄŸlÄ±.
-- [x] SAM 3.1 resmi kodu ve Python 3.12 + torch 2.10.0 cu128 ortamÄ± `D:\sketchworld_models\` altÄ±na kuruldu; GPU'da import ve CUDA doÄŸrulandÄ±. Checkpoint (`facebook/sam3.1`, gated) henÃ¼z indirilmedi: Hugging Face eriÅŸim onayÄ± ve geÃ§erli token gerekiyor.
-- [x] `apps/world_mcp/` MCP sunucusu: `inspect_world`, `apply_scene_patch` (Ã¶nizleme/uygula, beklenen revizyon, sÃ¶zleÅŸme doÄŸrulamasÄ±, tekrar gÃ¼venliÄŸi, elle dÃ¼zenleme Ã§atÄ±ÅŸmasÄ±), `record_manual_edit`, `revert_world`, `run_playtest`/`get_playtest`/`cancel_playtest`. 14 test geÃ§ti.
-- [x] Unreal `SketchRLComponent` artÄ±k doÄŸrulanmÄ±ÅŸ sahne JSON'unu doÄŸrudan alabiliyor (aynÄ± parser). Derleme ve 3 Unreal otomasyon testi geÃ§ti.
-- [x] Betikli MCP istemcisiyle gerÃ§ek Unreal dÃ¶ngÃ¼sÃ¼: temel sahnede iki kontrolcÃ¼ kÃ¶prÃ¼den geÃ§ti; nehir 12 â†’ 22 m olunca ikisi de x â‰ˆ 40,7 m'de dÃ¼ÅŸtÃ¼; kÃ¶prÃ¼ 18 â†’ 28 m olunca ikisi de geÃ§ti. Evin elle deÄŸiÅŸen malzemesi korundu. Her sahnede kontrolcÃ¼ baÅŸÄ±na tek koÅŸu; toplam 81,3 s. [Rapor](../experiments/mcp_bridge_loop/RESULTS.html)
-- [ ] AynÄ± dÃ¶ngÃ¼yÃ¼ Kiro agent'Ä± MCP Ã¼zerinden yÃ¼rÃ¼tsÃ¼n ve oturum kaydedilsin (Ã¶nce `.kiro/settings/mcp.json` kullanÄ±cÄ± tarafÄ±ndan eklenmeli).
-- [x] Ã‡izimden dÃ¼nya: ÅŸema v2 (orman, yol, yÃ¶n aÃ§Ä±sÄ±), Unreal'da aÄŸaÃ§/yol Ã¼retimi, CV Ã§Ä±karÄ±cÄ± (`apps/sketch_to_world/`), 5 birim testi. BirleÅŸik Ã§izim â†’ 6 nesne + 29 noktalÄ± rota â†’ MCP dÃ¼nyasÄ± â†’ gerÃ§ek Unreal: PPO ve referans kontrolcÃ¼ kÃ¶prÃ¼den geÃ§ti. GerÃ§ek Unreal gÃ¶rÃ¼ntÃ¼sÃ¼ alÄ±ndÄ±. [README](../experiments/drawing_to_world/README.md)
-- [x] Kiro agent'Ä± MCP araÃ§larÄ±nÄ± sohbetten kullandÄ±: nehir geniÅŸletme â†’ dÃ¼ÅŸme â†’ kÃ¶prÃ¼ uzatma â†’ geÃ§iÅŸ; elle dÃ¼zenleme korundu.
-- [ ] Perspektif kamera + `capture_view` MCP aracÄ±; kÄ±vrÄ±mlÄ± nehir/orman Ã§okgeni; ikinci Ã§izimden revizyon; SAM 3.1 karÅŸÄ±laÅŸtÄ±rmasÄ±; gerÃ§ek el Ã§izimi seti.
+- [x] `.kiro/steering/` (product, tech, structure, evidence-rules, scene-contract), `.kiro/hooks/` (sahne sözleşmesi, hızlı Python testleri, tur sonu kanıt kontrolü) ve `scripts/kiro_checks.py` eklendi. 12 sahne ve 35 Python testi geçti.
+- [x] `.kiro/specs/` altında spec'ler: `scene-to-unreal`, `drawing-interpretation`, `rl-playtest`, `route-lab`, `sam31-segmentation`, `kiro-world-tools` (MCP). Gereksinim kimlikleri R-01…R-11 ile bağlı.
+- [x] SAM 3.1 resmi kodu ve Python 3.12 + torch 2.10.0 cu128 ortamı `D:\sketchworld_models\` altına kuruldu; GPU'da import ve CUDA doğrulandı. Checkpoint (`facebook/sam3.1`, gated) henüz indirilmedi: Hugging Face erişim onayı ve geçerli token gerekiyor.
+- [x] `apps/world_mcp/` MCP sunucusu: `inspect_world`, `apply_scene_patch` (önizleme/uygula, beklenen revizyon, sözleşme doğrulaması, tekrar güvenliği, elle düzenleme çatışması), `record_manual_edit`, `revert_world`, `run_playtest`/`get_playtest`/`cancel_playtest`. 14 test geçti.
+- [x] Unreal `SketchRLComponent` artık doğrulanmış sahne JSON'unu doğrudan alabiliyor (aynı parser). Derleme ve 3 Unreal otomasyon testi geçti.
+- [x] Betikli MCP istemcisiyle gerçek Unreal döngüsü: temel sahnede iki kontrolcü köprüden geçti; nehir 12 → 22 m olunca ikisi de x ≈ 40,7 m'de düştü; köprü 18 → 28 m olunca ikisi de geçti. Evin elle değişen malzemesi korundu. Her sahnede kontrolcü başına tek koşu; toplam 81,3 s. [Rapor](../experiments/mcp_bridge_loop/RESULTS.html)
+- [ ] Aynı döngüyü Kiro agent'ı MCP üzerinden yürütsün ve oturum kaydedilsin (önce `.kiro/settings/mcp.json` kullanıcı tarafından eklenmeli).
+- [x] Çizimden dünya: şema v2 (orman, yol, yön açısı), Unreal'da ağaç/yol üretimi, CV çıkarıcı (`apps/sketch_to_world/`), 5 birim testi. Birleşik çizim → 6 nesne + 29 noktalı rota → MCP dünyası → gerçek Unreal: PPO ve referans kontrolcü köprüden geçti. Gerçek Unreal görüntüsü alındı. [README](../experiments/drawing_to_world/README.md)
+- [x] Kiro agent'ı MCP araçlarını sohbetten kullandı: nehir genişletme → düşme → köprü uzatma → geçiş; elle düzenleme korundu.
+- [ ] Perspektif kamera + `capture_view` MCP aracı; kıvrımlı nehir/orman çokgeni; ikinci çizimden revizyon; SAM 3.1 karşılaştırması; gerçek el çizimi seti.
 
-Devam noktasÄ±: `experiments/combined_scene_route/README.md`; mevcut ham yanÄ±tÄ± yeniden model Ã§alÄ±ÅŸtÄ±rmadan incelemek iÃ§in `python -u experiments/combined_scene_route/probe.py --analyze-only`.
+Devam noktası: `experiments/combined_scene_route/README.md`; mevcut ham yanıtı yeniden model çalıştırmadan incelemek için `python -u experiments/combined_scene_route/probe.py --analyze-only`.
 
-- [x] Gemma doÄŸruluÄŸu Ã¶lÃ§Ã¼ldÃ¼ (Ã§izim 2, tek koÅŸu): eski prompt IoU 0,53 â†’ Ä±zgara+yapÄ±landÄ±rÄ±lmÄ±ÅŸ 0,67; CV 0,83; **hibrit SAM 3.1 â†’ Gemma denetimi â†’ SAM kutu sorgusu 0,95**. Ã‡izilen aÄŸaÃ§lar artÄ±k Ã§izildiÄŸi yerde. [Rapor](../experiments/report_drawing_2/RAPOR.html)
+- [x] Gemma doğruluğu ölçüldü (çizim 2, tek koşu): eski prompt IoU 0,53 → ızgara+yapılandırılmış 0,67; CV 0,83; **hibrit SAM 3.1 → Gemma denetimi → SAM kutu sorgusu 0,95**. Çizilen ağaçlar artık çizildiği yerde. [Rapor](../experiments/report_drawing_2/RAPOR.html)
 
-- [x] RL rastgele Ã§izim dÃ¼nyalarÄ± (experiments/rl_worlds): 131.072 adÄ±m/312,8 s; kilitli 33 dÃ¼nyada Ã¼Ã§ kontrolcÃ¼ de aynÄ± (25/25 Ã§Ã¶zÃ¼lebilir, 3/3 Ã§izim, kÄ±sa kÃ¶prÃ¼de 2 baÅŸarÄ±/3 dÃ¼ÅŸme) â€” tavan etkisi. SÄ±radaki: zÄ±plama aksiyonu ve boÅŸluk dÃ¼nyalarÄ±, yeni kilitli test seti.
+- [x] RL rastgele çizim dünyaları (experiments/rl_worlds): 131.072 adım/312,8 s; kilitli 33 dünyada üç kontrolcü de aynı (25/25 çözülebilir, 3/3 çizim, kısa köprüde 2 başarı/3 düşme) — tavan etkisi. Sıradaki: zıplama aksiyonu ve boşluk dünyaları, yeni kilitli test seti.
 
-- [x] ZÄ±plama aksiyonu + boÅŸluklu kÃ¶prÃ¼ dÃ¼nyalarÄ±. Kilitli 30 dÃ¼nya: yÃ¼rÃ¼yen PPO boÅŸlukta 3/15, gÃ¶sterimsiz PPO 5/15 (hiÃ§ zÄ±plamadÄ±), taklit (BC) ve BC+PPO 15/15, elle yazÄ±lmÄ±ÅŸ zÄ±playan referans 15/15; geniÅŸ boÅŸlukta herkes 0/5. Property-based testler (4 Ã¶zellik Ã— 60 Ã¶rnek) eklendi.
+- [x] Zıplama aksiyonu + boşluklu köprü dünyaları. Kilitli 30 dünya: yürüyen PPO boşlukta 3/15, gösterimsiz PPO 5/15 (hiç zıplamadı), taklit (BC) ve BC+PPO 15/15, elle yazılmış zıplayan referans 15/15; geniş boşlukta herkes 0/5. Property-based testler (4 özellik × 60 örnek) eklendi.
 
-- [x] RL videosu (R-09, experiments/rl_video): gerÃ§ek Unreal'da render aÃ§Ä±k, karakteri takip eden kamera. AynÄ± donmuÅŸ PPO ve 1/30 s fizik adÄ±mÄ±. Ã‡izim 3 baÅŸarÄ± (14,93 s), drawing_rev_b r2 geniÅŸ nehir dÃ¼ÅŸme (3,73 s), r3 uzatÄ±lmÄ±ÅŸ kÃ¶prÃ¼ baÅŸarÄ± (10,0 s); her biri tek koÅŸu, seed 0, sonuÃ§lar headless playtest ile aynÄ±. SÄ±nÄ±r: render aÃ§Ä±kken UE 5.8.4 6 koÅŸunun 2'sinde RenderGraph assertion ile Ã§Ã¶ktÃ¼ (nedeni bilinmiyor); kayÄ±t aracÄ± aynÄ± koÅŸuyu tekrarlÄ±yor ve Ã§Ã¶kmeyi record.json'a yazÄ±yor.
-- [x] FotoÄŸraf girdisi: iÃ§ harita Ã§erÃ§evesi bulunuyor ve dÃ¼zeltiliyor. Ã‡it maskesinden renkli pikseller (Ã§atÄ± kenarÄ±) atÄ±lÄ±yor, Ã§it kesik Ã§izgi boyunca gri Ã§izgi parÃ§alarÄ±yla bÃ¼yÃ¼tÃ¼lÃ¼yor; L biÃ§imli Ã§it tek Ã§oklu Ã§izgi (3 nokta), yolun bÃ¶ldÃ¼ÄŸÃ¼ parÃ§alar birleÅŸiyor. Sentetik fotoÄŸrafta: ev 9,76 Ã— 11,04 m (fixture 10,0 Ã— 11,12), tek L Ã§it; eski koÅŸuda Ã§atÄ±da sahte Ã§it vardÄ± ve alt Ã§it 1,1 m'ydi. Tek koÅŸu; gerÃ§ek telefon fotoÄŸrafÄ± deÄŸil.
+- [x] RL videosu (R-09, experiments/rl_video): gerçek Unreal'da render açık, karakteri takip eden kamera. Aynı donmuş PPO ve 1/30 s fizik adımı. Çizim 3 başarı (14,93 s), drawing_rev_b r2 geniş nehir düşme (3,73 s), r3 uzatılmış köprü başarı (10,0 s); her biri tek koşu, seed 0, sonuçlar headless playtest ile aynı. Sınır: render açıkken UE 5.8.4 10 render koşusunun 2'sinde RenderGraph assertion ile çöktü (nedeni bilinmiyor); kayıt aracı aynı koşuyu tekrarlıyor ve çökmeyi record.json'a yazıyor.
+- [x] Fotoğraf girdisi: iç harita çerçevesi bulunuyor ve düzeltiliyor. Çit maskesinden renkli pikseller (çatı kenarı) atılıyor, çit kesik çizgi boyunca gri çizgi parçalarıyla büyütülüyor; L biçimli çit tek çoklu çizgi (3 nokta), yolun böldüğü parçalar birleşiyor. Sentetik fotoğrafta: ev 9,76 × 11,04 m (fixture 10,0 × 11,12), tek L çit; eski koşuda çatıda sahte çit vardı ve alt çit 1,1 m'ydi. Tek koşu; gerçek telefon fotoğrafı değil.
