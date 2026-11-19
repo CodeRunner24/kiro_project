@@ -4,6 +4,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import cv2
 
@@ -48,6 +49,38 @@ class HumanInTheLoopTest(unittest.TestCase):
         pipeline.STORE, pipeline.SESSIONS = self.saved
         (pipeline.SCENES / f"studio_{self.sess.id}.json").unlink(missing_ok=True)
         self.tmp.cleanup()
+
+    def test_play_world_notes_a_start_on_water(self):
+        """R-16: play_world logs that Unreal spawns at the bank when the route starts in the river (no game window is opened)."""
+        scene = pipeline._scene(self.sess)
+        river = next(e for e in scene["entities"] if e["type"] == "river")
+        scene["route_m"][0] = [river["center_m"][0], 3.0]  # in the channel, away from the bridge
+        pipeline._save_scene(self.sess, scene)
+        pipeline.create_world(self.sess)
+        # the play fixture goes to the temp folder: an open Unreal Editor may hold new files in Content/Scenes
+        with mock.patch.object(pipeline.subprocess, "Popen", return_value=mock.Mock(pid=4321)) as popen, \
+                mock.patch.object(pipeline, "SCENES", Path(self.tmp.name)):
+            self.assertEqual(pipeline.play_world(self.sess), 4321)
+        self.assertTrue((Path(self.tmp.name) / f"studio_{self.sess.id}_play.json").exists())
+        self.assertEqual(popen.call_args.args[0], pipeline.play_command(f"studio_{self.sess.id}_play"))
+        entry = self.sess.read_log()[-1]
+        self.assertEqual(entry["kind"], "play")
+        self.assertIn("oyuncu kıyıda başlar", entry["text"])
+        self.assertIn("water", entry["data"]["start_problem"])
+
+    def test_plan_revision_flags_a_shape_change(self):
+        """R-12/R-13: a straight river redrawn curved is listed in revision_plan.json 'reshaped' (the Studio gates the apply on it)
+        and the revision interpretation carries the reason."""
+        pipeline.create_world(self.sess)
+        path = Path(self.tmp.name) / "curved.png"
+        cv2.imwrite(str(path), painted(river_curve=True))
+        pipeline.plan_revision(self.sess, path, [50.0, 30.0], "cv")
+        reshaped = pipeline.revision_plan(self.sess)["reshaped"]
+        self.assertEqual([(m["old_id"], m["shape_change"]) for m in reshaped], [("river_1", "straight → curved")])
+        new = pipeline._scene(pipeline.Session(f"{self.sess.id}_rev"))
+        river = next(e for e in new["entities"] if e["id"] == reshaped[0]["new_extraction_id"])
+        self.assertTrue(river["needs_confirmation"])
+        self.assertIn("shape changed since the previous revision: straight → curved", river["confirmation_reason"])
 
     def test_choice_survives_revision(self):
         groups = {g["type"]: g for g in pipeline.variant_groups(self.scene)}

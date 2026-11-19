@@ -1,0 +1,806 @@
+{
+  "ok": false,
+  "checks": {
+    "english_labels": true,
+    "no_reflex_badge": true,
+    "center_at_least_900px": true,
+    "inspector_polyline_and_polygon": true,
+    "confirmation_clicked": true,
+    "variant_card_selected": true,
+    "render_image_loaded": true,
+    "render_scene_has_chosen_looks": true,
+    "badge_r1": true,
+    "editor_image_loaded": true,
+    "editor_verified": true,
+    "ambiguity_shown": true,
+    "choices_listed_as_kept": true,
+    "two_badges": true,
+    "tr_toggle": true,
+    "r28_light_background": true,
+    "r28_display_font_titles_only": false,
+    "r28_zap_on_active_step": false,
+    "r28_six_parts": false,
+    "r28_parts_lit_by_results": false,
+    "r28_height_playtest_en": false,
+    "r28_table_playtest_en": false,
+    "r28_height_final_en": false,
+    "r28_table_final_en": false,
+    "r28_height_final_tr": false,
+    "r28_table_final_tr": false,
+    "r28_variant_labels_one_line_en": false,
+    "r28_variant_labels_one_line_tr": false,
+    "r28_first_step_state": false,
+    "r28_contrast_aa": false
+  },
+  "page_errors": [],
+  "interpret_s": 1.5,
+  "center_px": 916,
+  "session": "a6e511f9dd",
+  "render_s": 24.6,
+  "render_scene_looks": {
+    "terrain_1": "autumn",
+    "forest_1": "pine"
+  },
+  "playtest_r1_s": 14.5,
+  "editor_reachable": true,
+  "editor_s": 1.5,
+  "editor_note": "Unreal Editor viewport capture (engine render) — r1 · verified=True · 0 missing, 0 extra · sync 0.181 s · sha256 5a6902506ee8",
+  "revision_s": 1.5,
+  "ambiguous_list": "No ambiguous matches.",
+  "kept": "Kept as your choices/edits: terrain_1.variant (user_choice), forest_1.variant (user_choice)",
+  "playtest_r2_s": 14.5,
+  "timeline": [
+    "r1  PPO crossed 10/10 · ref crossed 10/10",
+    "r2  PPO crossed 10/10 · ref crossed 10/10"
+  ],
+  "total_s": 89.3,
+  "measures": {
+    "empty_en": {
+      "page_height": 1566,
+      "body_bg": "rgb(246, 241, 230)",
+      "title_font": "\"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif",
+      "body_font": "\"--default-font-family\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "titles": {
+        "world": 927,
+        "playtest": 619,
+        "revise": 1203
+      },
+      "zap_on_active_step": false,
+      "parts": [],
+      "variant_labels": [],
+      "variant_card_px": null,
+      "viewport_h": 320,
+      "blank_empty_view": true,
+      "first_step": null
+    },
+    "empty_tr": {
+      "page_height": 1534,
+      "body_bg": "rgb(246, 241, 230)",
+      "title_font": "\"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif",
+      "body_font": "\"--default-font-family\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "titles": {
+        "world": 927,
+        "playtest": 619,
+        "revise": 1203
+      },
+      "zap_on_active_step": false,
+      "parts": [],
+      "variant_labels": [],
+      "variant_card_px": null,
+      "viewport_h": 320,
+      "blank_empty_view": true,
+      "first_step": null
+    },
+    "interpreted_en": {
+      "page_height": 1906,
+      "body_bg": "rgb(246, 241, 230)",
+      "title_font": "\"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif",
+      "body_font": "\"--default-font-family\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "titles": {
+        "world": 928,
+        "playtest": 619,
+        "revise": 1543
+      },
+      "zap_on_active_step": false,
+      "parts": [],
+      "variant_labels": [
+        [
+          "Lawn",
+          1
+        ],
+        [
+          "Flower meadow",
+          2
+        ],
+        [
+          "Dry grass",
+          1
+        ],
+        [
+          "Autumn",
+          1
+        ],
+        [
+          "Oak",
+          1
+        ],
+        [
+          "Pine",
+          1
+        ],
+        [
+          "Autumn",
+          1
+        ],
+        [
+          "Mixed",
+          1
+        ],
+        [
+          "Wood",
+          1
+        ],
+        [
+          "Stone",
+          1
+        ],
+        [
+          "Brick",
+          1
+        ],
+        [
+          "Wood",
+          1
+        ],
+        [
+          "Stone",
+          1
+        ],
+        [
+          "Dirt",
+          1
+        ],
+        [
+          "Cobblestone",
+          2
+        ]
+      ],
+      "variant_card_px": 64,
+      "viewport_h": 320,
+      "blank_empty_view": true,
+      "first_step": null
+    },
+    "playtest_en": {
+      "page_height": 2437,
+      "body_bg": "rgb(246, 241, 230)",
+      "title_font": "\"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif",
+      "body_font": "\"--default-font-family\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "titles": {
+        "world": 1458,
+        "playtest": 905,
+        "revise": 2063
+      },
+      "zap_on_active_step": false,
+      "parts": [],
+      "table": {
+        "clipped": false,
+        "container_w": 418,
+        "table_w": 418,
+        "jumps_visible": false,
+        "header_max_lines": 5,
+        "header_cells": [
+          "tester",
+          "success",
+          "successful-run time",
+          "fall point (last ground)",
+          "crossed bridge",
+          "jumps"
+        ]
+      },
+      "variant_labels": [
+        [
+          "Lawn",
+          1
+        ],
+        [
+          "Flower meadow",
+          2
+        ],
+        [
+          "Dry grass",
+          1
+        ],
+        [
+          "Autumn",
+          1
+        ],
+        [
+          "Oak",
+          1
+        ],
+        [
+          "Pine",
+          1
+        ],
+        [
+          "Autumn",
+          1
+        ],
+        [
+          "Mixed",
+          1
+        ],
+        [
+          "Wood",
+          1
+        ],
+        [
+          "Stone",
+          1
+        ],
+        [
+          "Brick",
+          1
+        ],
+        [
+          "Wood",
+          1
+        ],
+        [
+          "Stone",
+          1
+        ],
+        [
+          "Dirt",
+          1
+        ],
+        [
+          "Cobblestone",
+          2
+        ]
+      ],
+      "variant_card_px": 64,
+      "viewport_h": 622,
+      "blank_empty_view": false,
+      "first_step": null
+    },
+    "editor_en": {
+      "page_height": 2340,
+      "body_bg": "rgb(246, 241, 230)",
+      "title_font": "\"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif",
+      "body_font": "\"--default-font-family\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "titles": {
+        "world": 1361,
+        "playtest": 808,
+        "revise": 1966
+      },
+      "zap_on_active_step": false,
+      "parts": [],
+      "table": {
+        "clipped": false,
+        "container_w": 418,
+        "table_w": 418,
+        "jumps_visible": false,
+        "header_max_lines": 5,
+        "header_cells": [
+          "tester",
+          "success",
+          "successful-run time",
+          "fall point (last ground)",
+          "crossed bridge",
+          "jumps"
+        ]
+      },
+      "variant_labels": [
+        [
+          "Lawn",
+          1
+        ],
+        [
+          "Flower meadow",
+          2
+        ],
+        [
+          "Dry grass",
+          1
+        ],
+        [
+          "Autumn",
+          1
+        ],
+        [
+          "Oak",
+          1
+        ],
+        [
+          "Pine",
+          1
+        ],
+        [
+          "Autumn",
+          1
+        ],
+        [
+          "Mixed",
+          1
+        ],
+        [
+          "Wood",
+          1
+        ],
+        [
+          "Stone",
+          1
+        ],
+        [
+          "Brick",
+          1
+        ],
+        [
+          "Wood",
+          1
+        ],
+        [
+          "Stone",
+          1
+        ],
+        [
+          "Dirt",
+          1
+        ],
+        [
+          "Cobblestone",
+          2
+        ]
+      ],
+      "variant_card_px": 64,
+      "viewport_h": 525,
+      "blank_empty_view": false,
+      "first_step": null
+    },
+    "final_en": {
+      "page_height": 2340,
+      "body_bg": "rgb(246, 241, 230)",
+      "title_font": "\"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif",
+      "body_font": "\"--default-font-family\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "titles": {
+        "world": 1361,
+        "playtest": 808,
+        "revise": 1966
+      },
+      "zap_on_active_step": false,
+      "parts": [],
+      "table": {
+        "clipped": false,
+        "container_w": 418,
+        "table_w": 418,
+        "jumps_visible": false,
+        "header_max_lines": 5,
+        "header_cells": [
+          "tester",
+          "success",
+          "successful-run time",
+          "fall point (last ground)",
+          "crossed bridge",
+          "jumps"
+        ]
+      },
+      "variant_labels": [
+        [
+          "Lawn",
+          1
+        ],
+        [
+          "Flower meadow",
+          2
+        ],
+        [
+          "Dry grass",
+          1
+        ],
+        [
+          "Autumn",
+          1
+        ],
+        [
+          "Oak",
+          1
+        ],
+        [
+          "Pine",
+          1
+        ],
+        [
+          "Autumn",
+          1
+        ],
+        [
+          "Mixed",
+          1
+        ],
+        [
+          "Wood",
+          1
+        ],
+        [
+          "Stone",
+          1
+        ],
+        [
+          "Brick",
+          1
+        ],
+        [
+          "Wood",
+          1
+        ],
+        [
+          "Stone",
+          1
+        ],
+        [
+          "Dirt",
+          1
+        ],
+        [
+          "Cobblestone",
+          2
+        ]
+      ],
+      "variant_card_px": 64,
+      "viewport_h": 525,
+      "blank_empty_view": false,
+      "first_step": null
+    },
+    "final_tr": {
+      "page_height": 2361,
+      "body_bg": "rgb(246, 241, 230)",
+      "title_font": "\"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif",
+      "body_font": "\"--default-font-family\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "titles": {
+        "world": 1398,
+        "playtest": 808,
+        "revise": 1987
+      },
+      "zap_on_active_step": false,
+      "parts": [],
+      "table": {
+        "clipped": false,
+        "container_w": 418,
+        "table_w": 418,
+        "jumps_visible": false,
+        "header_max_lines": 5,
+        "header_cells": [
+          "kontrolcü",
+          "başarı",
+          "başarılı koşu süresi",
+          "düşme noktası (son zemin)",
+          "köprüden geçti",
+          "zıplama"
+        ]
+      },
+      "variant_labels": [
+        [
+          "Çimen",
+          1
+        ],
+        [
+          "Çiçekli çayır",
+          1
+        ],
+        [
+          "Kuru ot",
+          1
+        ],
+        [
+          "Sonbahar",
+          1
+        ],
+        [
+          "Meşe",
+          1
+        ],
+        [
+          "Çam",
+          1
+        ],
+        [
+          "Sonbahar",
+          1
+        ],
+        [
+          "Karışık",
+          1
+        ],
+        [
+          "Ahşap",
+          1
+        ],
+        [
+          "Taş",
+          1
+        ],
+        [
+          "Tuğla",
+          1
+        ],
+        [
+          "Ahşap",
+          1
+        ],
+        [
+          "Taş",
+          1
+        ],
+        [
+          "Toprak",
+          1
+        ],
+        [
+          "Arnavut kaldırımı",
+          2
+        ]
+      ],
+      "variant_card_px": 64,
+      "viewport_h": 525,
+      "blank_empty_view": false,
+      "first_step": null
+    }
+  },
+  "contrast": {
+    "empty_en": {
+      "checked": 63,
+      "failing": 24,
+      "worst": [
+        {
+          "text": "Gemma reads the scale note; geometry com",
+          "ratio": 2.12,
+          "need": 4.5,
+          "color": "rgb(106, 117, 109)",
+          "bg": "rgb(255,253,248)"
+        },
+        {
+          "text": "Optional: Gemma reads written notes such",
+          "ratio": 2.12,
+          "need": 4.5,
+          "color": "rgb(106, 117, 109)",
+          "bg": "rgb(255,253,248)"
+        },
+        {
+          "text": "A learned PPO tester and a hand-written ",
+          "ratio": 2.12,
+          "need": 4.5,
+          "color": "rgb(106, 117, 109)",
+          "bg": "rgb(255,253,248)"
+        },
+        {
+          "text": "Each tester walks 10 times; runs differ ",
+          "ratio": 2.12,
+          "need": 4.5,
+          "color": "rgb(106, 117, 109)",
+          "bg": "rgb(255,253,248)"
+        },
+        {
+          "text": "Your choices, then the validated scene b",
+          "ratio": 2.12,
+          "need": 4.5,
+          "color": "rgb(106, 117, 109)",
+          "bg": "rgb(255,253,248)"
+        },
+        {
+          "text": "Pick a look per type. Thumbnails are rea",
+          "ratio": 2.12,
+          "need": 4.5,
+          "color": "rgb(106, 117, 109)",
+          "bg": "rgb(255,253,248)"
+        },
+        {
+          "text": "Nothing to confirm.",
+          "ratio": 2.12,
+          "need": 4.5,
+          "color": "rgb(106, 117, 109)",
+          "bg": "rgb(255,253,248)"
+        },
+        {
+          "text": "Change the paper and upload again: only ",
+          "ratio": 2.12,
+          "need": 4.5,
+          "color": "rgb(106, 117, 109)",
+          "bg": "rgb(255,253,248)"
+        },
+        {
+          "text": "Then start the playtest again.",
+          "ratio": 2.12,
+          "need": 4.5,
+          "color": "rgb(106, 117, 109)",
+          "bg": "rgb(255,253,248)"
+        },
+        {
+          "text": "Gemma reads the note",
+          "ratio": 2.15,
+          "need": 4.5,
+          "color": "rgba(0, 101, 20, 0.835)",
+          "bg": "rgb(233,244,227)"
+        }
+      ]
+    },
+    "empty_tr": {
+      "checked": 63,
+      "failing": 24,
+      "worst": [
+        {
+          "text": "Gemma ölçü notunu okur; geometri CV ya d",
+          "ratio": 2.12,
+          "need": 4.5,
+          "color": "rgb(106, 117, 109)",
+          "bg": "rgb(255,253,248)"
+        },
+        {
+          "text": "İsteğe bağlı: Gemma ‘H 6 m’ gibi yazılı ",
+          "ratio": 2.12,
+          "need": 4.5,
+          "color": "rgb(106, 117, 109)",
+          "bg": "rgb(255,253,248)"
+        },
+        {
+          "text": "Öğrenilmiş PPO karakteri ve elle yazılmı",
+          "ratio": 2.12,
+          "need": 4.5,
+          "color": "rgb(106, 117, 109)",
+          "bg": "rgb(255,253,248)"
+        },
+        {
+          "text": "Her kontrolcü 10 kez yürür; koşular yaln",
+          "ratio": 2.12,
+          "need": 4.5,
+          "color": "rgb(106, 117, 109)",
+          "bg": "rgb(255,253,248)"
+        },
+        {
+          "text": "Önce seçimlerin; sonra doğrulanan sahne ",
+          "ratio": 2.12,
+          "need": 4.5,
+          "color": "rgb(106, 117, 109)",
+          "bg": "rgb(255,253,248)"
+        },
+        {
+          "text": "Her tür için bir görünüm seç. Küçük resi",
+          "ratio": 2.12,
+          "need": 4.5,
+          "color": "rgb(106, 117, 109)",
+          "bg": "rgb(255,253,248)"
+        },
+        {
+          "text": "Onaylanacak bir şey yok.",
+          "ratio": 2.12,
+          "need": 4.5,
+          "color": "rgb(106, 117, 109)",
+          "bg": "rgb(255,253,248)"
+        },
+        {
+          "text": "Kâğıtta değiştir, yeniden yükle: yalnız ",
+          "ratio": 2.12,
+          "need": 4.5,
+          "color": "rgb(106, 117, 109)",
+          "bg": "rgb(255,253,248)"
+        },
+        {
+          "text": "Sonra testi yeniden başlat.",
+          "ratio": 2.12,
+          "need": 4.5,
+          "color": "rgb(106, 117, 109)",
+          "bg": "rgb(255,253,248)"
+        },
+        {
+          "text": "Gemma okusun",
+          "ratio": 2.15,
+          "need": 4.5,
+          "color": "rgba(0, 101, 20, 0.835)",
+          "bg": "rgb(233,244,227)"
+        }
+      ]
+    },
+    "playtest_en": {
+      "checked": 177,
+      "failing": 4,
+      "worst": [
+        {
+          "text": "Interpret drawing",
+          "ratio": 3.03,
+          "need": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(70,167,88)"
+        },
+        {
+          "text": "Build world",
+          "ratio": 3.03,
+          "need": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(70,167,88)"
+        },
+        {
+          "text": "Start playtest",
+          "ratio": 3.5,
+          "need": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(62,155,79)"
+        },
+        {
+          "text": "lake",
+          "ratio": 4.4,
+          "need": 4.5,
+          "color": "rgb(106, 117, 109)",
+          "bg": "rgb(255,246,200)"
+        }
+      ]
+    },
+    "final_en": {
+      "checked": 191,
+      "failing": 4,
+      "worst": [
+        {
+          "text": "Interpret drawing",
+          "ratio": 3.03,
+          "need": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(70,167,88)"
+        },
+        {
+          "text": "Build world",
+          "ratio": 3.03,
+          "need": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(70,167,88)"
+        },
+        {
+          "text": "Start playtest",
+          "ratio": 3.5,
+          "need": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(62,155,79)"
+        },
+        {
+          "text": "lake",
+          "ratio": 4.4,
+          "need": 4.5,
+          "color": "rgb(106, 117, 109)",
+          "bg": "rgb(255,246,200)"
+        }
+      ]
+    },
+    "final_tr": {
+      "checked": 191,
+      "failing": 4,
+      "worst": [
+        {
+          "text": "Çizimi yorumla",
+          "ratio": 3.03,
+          "need": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(70,167,88)"
+        },
+        {
+          "text": "Testi başlat",
+          "ratio": 3.03,
+          "need": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(70,167,88)"
+        },
+        {
+          "text": "Dünyayı oluştur",
+          "ratio": 3.03,
+          "need": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(70,167,88)"
+        },
+        {
+          "text": "göl",
+          "ratio": 4.4,
+          "need": 4.5,
+          "color": "rgb(106, 117, 109)",
+          "bg": "rgb(255,246,200)"
+        }
+      ]
+    }
+  }
+}

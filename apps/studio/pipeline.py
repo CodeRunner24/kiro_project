@@ -622,7 +622,7 @@ def plan_revision(sess, img_path, world_m, mode):
         for m in reshaped:
             add_reason(by_id[m["new_extraction_id"]], f"shape changed since the previous revision: {m['shape_change']} (R-12/R-13)")
         sub.path("scene.json").write_text(json.dumps(new, indent=2, ensure_ascii=False), encoding="utf-8")
-    sess.path("revision_plan.json").write_text(json.dumps(dict(ops=ops, matches=matches, ambiguous=ambiguous, expected=old["scene_revision"],
+    sess.path("revision_plan.json").write_text(json.dumps(dict(ops=ops, matches=matches, ambiguous=ambiguous, reshaped=reshaped, expected=old["scene_revision"],
                                                                conflicts=prev.get("conflicts", []),
                                                                preserved=STORE.inspect(world_name(sess))["user_override_sources"]), indent=2),
                                                encoding="utf-8")

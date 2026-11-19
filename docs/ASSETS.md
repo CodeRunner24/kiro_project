@@ -53,5 +53,11 @@ to these paths.
 
 Imported but not referenced by the catalog: `bridge_wood`, `log_large` (Nature Kit), `building-type-a` (City Kit - Suburban).
 
+## Fonts (Studio, R-28)
+
+| File | Font | License | Source | Used for | SHA-256 (first 12) |
+|---|---|---|---|---|---|
+| `apps/studio/assets/fonts/GrenzeGotisch-wght.ttf` (193,492 bytes) | Grenze Gotisch (variable weight), Copyright 2020 The Grenze Gotisch Project Authors | SIL Open Font License 1.1, text in `apps/studio/assets/fonts/OFL-GrenzeGotisch.txt` | `github.com/google/fonts`, `ofl/grenzegotisch/GrenzeGotisch[wght].ttf` (main branch, downloaded 19 Nov 2026) | Studio app title and section titles only; body text, tables and numbers use the default UI font | 701b299d8dc0 |
+
 The Castle Kit models use the kit's `Textures/colormap.png` (imported next to each model). `Scripts/setup_visuals.py` binds it to the
 material instance's `BaseColorTexture`, because the glTF import had left it on a white placeholder.
