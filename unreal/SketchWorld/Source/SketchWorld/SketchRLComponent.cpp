@@ -1,4 +1,4 @@
-#include "SketchRLComponent.h"
+﻿#include "SketchRLComponent.h"
 #include "SketchWorldBuilder.h"
 #include "SketchEntity.h"
 #include "GameFramework/Character.h"
@@ -13,7 +13,6 @@
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "Misc/SecureHash.h"
-#include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "UnrealClient.h"
@@ -226,9 +225,9 @@ void USketchRLComponent::UpdateChase(ACharacter* C,float Dt)
 {
     auto* Cam=C->FindComponentByClass<UCameraComponent>();
     if (!Cam) return;
-    if (!Chase)
+    if (!bChaseReady)
     {
-        Chase=reinterpret_cast<ACameraActor*>(C);  // marker: body + camera set up once
+        bChaseReady=true;
         Cam->bUsePawnControlRotation=false; Cam->SetUsingAbsoluteLocation(true); Cam->SetUsingAbsoluteRotation(true); Cam->SetFieldOfView(75.f);
         // Visible tester body for recordings only (collision stays the character capsule).
         auto* Mat=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/SketchWorld/Materials/M_Roof.M_Roof"));

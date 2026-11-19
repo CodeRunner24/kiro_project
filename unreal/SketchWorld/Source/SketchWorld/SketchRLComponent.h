@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
 #include "SketchRLComponent.generated.h"
@@ -24,7 +24,7 @@ private:
     FString RecordDir;                 // -SketchRecordDir=: chase-camera frames for video (rendering builds only)
     int32 RecordIndex=0;
     FVector ChaseDir=FVector(1,0,0);
-    TObjectPtr<class ACameraActor> Chase=nullptr;
+    bool bChaseReady=false;           // recording body + camera set up once
     void UpdateChase(class ACharacter* C, float Dt);
     bool Exchange();
     void Fail(const TCHAR* Message);
