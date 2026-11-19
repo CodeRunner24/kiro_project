@@ -1,6 +1,6 @@
 # Requirements: Next phase (after the overnight workflow)
 
-Covers R-20 … R-25. Starts after the `sketch-world-overnight` workflow (R-12 … R-19) has finished. Context and the assessment these come from: `notes.md` in this folder (kept as written).
+Covers R-20 … R-27. Starts after the `sketch-world-overnight` workflow (R-12 … R-19) has finished. Context and the assessment these come from: `notes.md` in this folder (kept as written).
 
 ## Introduction
 
@@ -60,3 +60,25 @@ The overnight run builds curved rivers, outlines, identity matching, the game la
 
 #### Acceptance criteria
 1. The write-up SHALL name Sketch2Scene (arXiv 2408.04567) and state the difference: revisions that keep manual edits, a learned tester on every revision, and an agent that repairs the world through MCP, all local.
+
+## Requirement 26 — Blog post on dev.to (R-26, final days)
+
+**Context:** the Bonus Blog Prize goes to the 100 highest-scoring eligible submissions that include a public blog post about Kiro. The post must say it is written for the Kiroween 2026 hackathon and must be published during the submission period (before 4 Dec 2026, 14:00 PT = 5 Dec 01:00 Turkey time).
+
+#### Acceptance criteria
+1. A public post on dev.to SHALL state that it is written as part of the Kiroween 2026 hackathon and SHALL be published before the deadline. Its URL SHALL go into the Devpost submission form.
+2. The post SHALL be about Kiro: how specs, steering, hooks, MCP (our server and Unreal Editor's own), the custom agent and workflows were used, with concrete examples from this repo.
+3. Every number in the post SHALL match the README and trace to a run in the repo. The same evidence rules apply as for the README (nothing synthetic called real, no scripted controller called RL).
+
+## Requirement 27 — Recorded demo mode in the browser (R-27)
+
+**User story:** As a judge without Unreal 5.8 and a 16 GB GPU, I want to click through the product in my browser and see real results.
+
+**Context:** judges may score from the video and description alone, and most cannot install this project. This is the preferred answer to R-23's "functional application" question.
+
+#### Acceptance criteria
+1. A demo mode SHALL let a judge walk the full loop in a browser without Unreal, GPU, SAM or Ollama: drawing → interpretation → choices/confirmations → world → playtest → revision → fall → Kiro fix → re-test.
+2. Every step SHALL show artifacts from real recorded runs: renders, RL videos, playtest JSON, revision diffs, MCP session logs. No result SHALL be generated or invented for the demo.
+3. The UI SHALL label the mode clearly, e.g. "Recorded demo: results from real runs on <date>, run IDs shown", and SHALL show the run ID next to each result.
+4. It SHALL be reachable through a public URL (static hosting is acceptable) and SHALL be tested from a fresh browser session before submission. The URL SHALL go into the Devpost form.
+5. The README SHALL explain both modes: the recorded demo (anyone), and the full local install (Windows, UE 5.8.4, 16 GB GPU).
