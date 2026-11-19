@@ -120,8 +120,9 @@ python experiments/bridge_length_r20/report.py                           # RESUL
 
 The extra case `report_drawing_2_b_extended` is drawing 2-B's stage-B scene in a temp world store
 (`runtime/r20_store_after`) with `record_manual_edit("bridge_1", "size_m", [23.484, ...], source="user_choice",
-provenance=...)`; its effective scene is `scenes/draw_report_drawing_2_b_extended.json`. It stands for the user's
-choice; it is not a drawing.
+provenance=...)`; its effective scene is `scenes/draw_report_drawing_2_b_extended.json`. It is the extend
+proposal accepted by this script on the user's behalf (scripted acceptance: no person chose it); it is
+not a drawing.
 
 ## Finding (after; 1 run each, 0.05 m sampling)
 
@@ -145,7 +146,7 @@ choice; it is not a drawing.
 | fixture drawing_v3_a | `ad7eeb64fd5a45fd85ce31d9d219e458` | 10/10 runs, seed 0 | 10/10 runs, seed 0 |
 | fixture gap_bridge | `e0f9a219ab344638a483c03776c8f008` | 10/10 runs, seed 0 | 10/10 runs, seed 0 |
 | drawing 2-B stage-B scene (as drawn) | `b9447d5c39624012ad447662bf74d248` | 0/10 runs, seed 0 (10 falls) | 0/10 runs, seed 0 (10 falls) |
-| drawing 2-B with the user's extension | `bd2113d17ae641579cca6d5f01d8ad80` | 10/10 runs, seed 0 | 10/10 runs, seed 0 |
+| drawing 2-B, extend proposal accepted by `measure.py` (scripted) | `bd2113d17ae641579cca6d5f01d8ad80` | 10/10 runs, seed 0 | 10/10 runs, seed 0 |
 
 The fixtures give the same results as before (collision did not change). Drawing 2-B as drawn still falls: the fix
 never lengthens a bridge by itself. With the user's "extend to reach both banks" choice both controllers cross.

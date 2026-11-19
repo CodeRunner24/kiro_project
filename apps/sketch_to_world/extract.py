@@ -416,6 +416,11 @@ def flag_bridge_ends(ents):
     The bridge is never lengthened here; the proposal waits for the user's choice."""
     by_id = {e["id"]: e for e in ents}
     for c in bridge_checks(ents):
+        if not c["deck_across_river"]:  # deck runs along the river: no length proposal, the user has to confirm it
+            e = by_id[c["bridge"]]
+            add_reason(e, f"bridge_not_across_river: deck yaw {e.get('yaw_deg') or 0.0} deg runs along {c['river']}; "
+                          f"no length proposal")
+            continue
         if not c["end_short_of_bank"]:
             continue
         e = by_id[c["bridge"]]

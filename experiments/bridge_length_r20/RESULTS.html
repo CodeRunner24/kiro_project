@@ -279,8 +279,9 @@ Fikstürlerde bayrak çıkarım tarafından konur; fikstürler çıkarımdan ge�
 <td>3.697 / 2.917</td>
 <td>hayır</td>
 <td>hayır</td><td>9.616</td></tr></table>
-<h2>Kullanıcının seçimi: drawing 2-B "iki kıyıya uzat"</h2>
-<p>Çizilen boy 13.541 m; iki kıyıya en az 21.484 m; öneri 23.484 m
+<h2>Betikle kabul edilen öneri: drawing 2-B "iki kıyıya uzat"</h2>
+<p>Öneriyi bir kişi seçmedi: <code>measure.py</code> kullanıcı adına kabul etti (<code>record_manual_edit(..., source="user_choice")</code>). Oyun testindeki <code>drawing_2b_user_extended</code> durumu bu betik kabulüdür.
+Çizilen boy 13.541 m; iki kıyıya en az 21.484 m; öneri 23.484 m
 (pay 1.0 m × 2). Dünya deposunda <code>size_m</code> kullanıcı seçimi olarak kaydedildi (kaynaklar: {&#x27;bridge_1&#x27;: {&#x27;size_m&#x27;: &#x27;user_choice&#x27;}}; depo runtime/r20_store_after).
 Uzatma sonrası ön kontrol: batı 0.985 m, doğu 3.422 m karada, uç kısa: hayır
 (uç payı güverte ekseni boyunca ölçülür: x'te pay × |cos yaw|).</p>
@@ -294,6 +295,6 @@ Uzatma sonrası ön kontrol: batı 0.985 m, doğu 3.422 m karada, uç kısa: hay
 <li>Girdiler kodla çizilmiş sentetik görüntüler ve elle yazılmış fikstürlerdir; gerçek el çizimi ya da telefon fotoğrafı ölçülmedi.</li>
 <li>Her ölçüm tek çalıştırmadır; motor ölçümü NullRHI otomasyonunda, 0,05 m adımla, örgü sınır kutusunun üst yüzüyle yapıldı (CC0 modellerde yalnız sınır kutusu).</li>
 <li>Görünür uzunluk rota işaretlerini (çarpışmasız oyun katmanı) örtücü sayar; bunlar köprünün parçası değildir.</li>
-<li>Uzatılmış 2-B testi, depo dünyasının etkin sahnesidir; Studio arayüzündeki akış bu raporun parçası değildir, ayrı doğrulanır (apps/studio/validate_r20.py).</li>
+<li>Uzatılmış 2-B testi, depo dünyasının etkin sahnesidir; Studio arayüzündeki akış bu raporun parçası değildir, ayrı doğrulanır (apps/studio/validate_r20.py, düğmeye betik basar). İki yerde de uzatmayı bir kişi seçmedi.</li>
 <li>Oyun testleri tek tohumdur (tohum 0, 10 koşu); başka tohumlar ölçülmedi.</li></ul>
 </body></html>

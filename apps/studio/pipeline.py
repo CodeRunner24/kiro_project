@@ -47,8 +47,8 @@ REV_EXAMPLES = {"Kroki 2-B (nehir genişletildi)": EXAMPLES["Kroki 2-B (nehir ge
                 "Kroki v3-B (kodla çizildi)": ROOT / "experiments/drawing_v3/artifacts/drawing_v3_b.png"}
 # English button labels (the Turkish keys stay the identifiers; none of these is a real hand drawing or phone photo).
 EXAMPLE_EN = {"Kroki 1 (image generation)": "Drawing 1 (image-generated)",
-              "Kroki 2 (eğik köprü, 2 ev)": "Drawing 2 (tilted bridge, 2 houses; image-generated)",
-              "Kroki 2-B (nehir genişletildi)": "Drawing 2-B (wider river; image-generated)",
+              "Kroki 2 (eğik köprü, 2 ev)": "Drawing 2 (tilted bridge, 2 houses; code-drawn)",
+              "Kroki 2-B (nehir genişletildi)": "Drawing 2-B (wider river; code-drawn)",
               "Kroki 3 (lejant: kaya, göl, kule, çit, tepe)": "Drawing 3 (legend: rock, lake, tower, fence, hill; code-drawn)",
               "Kroki v3-A (kıvrımlı nehir, kodla çizildi)": "Drawing v3-A (curved river, code-drawn)",
               "Kroki v3-B (kodla çizildi)": "Drawing v3-B (code-drawn)"}
@@ -298,6 +298,8 @@ def extend_bridge(sess, bridge_id, built=False):
         c = next((x for x in w["bridge_checks"] if x["bridge"] == bridge_id), None)
         if c is None:
             raise DrawingError(f"{bridge_id} crosses no river; nothing to extend")
+        if c["proposed_length_m"] is None:
+            raise DrawingError(f"{bridge_id} is not across the river; no length to propose")
         b = next(e for e in w["entities"] if e["id"] == bridge_id)
         size = [c["proposed_length_m"], *b["size_m"][1:]]
         base_b = next(e for e in STORE.base(world)["entities"] if e["id"] == bridge_id)
@@ -309,6 +311,8 @@ def extend_bridge(sess, bridge_id, built=False):
         c = next((x for x in bridge_checks(scene["entities"]) if x["bridge"] == bridge_id), None)
         if b["type"] != "bridge" or c is None:
             raise DrawingError(f"{bridge_id} is not a bridge over a river; nothing to extend")
+        if c["proposed_length_m"] is None:
+            raise DrawingError(f"{bridge_id} is not across the river; no length to propose")
         prov = b.setdefault("provenance", {})
         old = prov.get("drawn_size_m", b["size_m"])[0]
         if "drawn_size_m" not in prov:
@@ -719,6 +723,8 @@ def apply_revision(sess, on_conflict="fail"):
 def suggest_bridge_fix(sess):
     w = STORE.inspect(world_name(sess))
     for c in w["bridge_checks"]:
+        if c["proposed_length_m"] is None:  # deck not across the river: no length fixes it
+            continue
         b = next(e for e in w["entities"] if e["id"] == c["bridge"])
         # R-20 rule: min_length_to_reach_both_banks_m + 2 x bank_margin_m (1.0 m)
         return [dict(op="update", id=b["id"], set=dict(size_m=[c["proposed_length_m"], *b["size_m"][1:]]))], c

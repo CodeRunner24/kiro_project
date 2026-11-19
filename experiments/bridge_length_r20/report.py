@@ -137,8 +137,9 @@ Fikstürlerde bayrak çıkarım tarafından konur; fikstürler çıkarımdan ge�
 <table><tr><th>durum</th><th>köprü</th><th>gerçek</th><th>çıkarılan (A)</th><th>sahne (B)</th><th>motor çarpışma</th><th>motor görünür</th><th>aynı düzlem</th>
 <th>karada görünür B/D</th><th>karada güverte B/D</th><th>üstünü örten (sonra)</th><th>ön kontrol karada B/D</th><th>uç kısa</th><th>bayrak</th><th>öneri</th></tr>
 {''.join(rows)}</table>
-<h2>Kullanıcının seçimi: drawing 2-B "iki kıyıya uzat"</h2>
-<p>Çizilen boy {esc(ext['provenance']['drawn_size_m'][0])} m; iki kıyıya en az {esc(ext['provenance']['min_length_to_reach_both_banks_m'])} m; öneri {esc(ext['provenance']['proposed_length_m'])} m
+<h2>Betikle kabul edilen öneri: drawing 2-B "iki kıyıya uzat"</h2>
+<p>Öneriyi bir kişi seçmedi: <code>measure.py</code> kullanıcı adına kabul etti (<code>record_manual_edit(..., source="user_choice")</code>). Oyun testindeki <code>drawing_2b_user_extended</code> durumu bu betik kabulüdür.
+Çizilen boy {esc(ext['provenance']['drawn_size_m'][0])} m; iki kıyıya en az {esc(ext['provenance']['min_length_to_reach_both_banks_m'])} m; öneri {esc(ext['provenance']['proposed_length_m'])} m
 (pay {esc(ext['provenance']['bank_margin_m'])} m × 2). Dünya deposunda <code>size_m</code> kullanıcı seçimi olarak kaydedildi (kaynaklar: {esc(ext['override_sources'])}; depo {esc(ext['store'])}).
 Uzatma sonrası ön kontrol: batı {esc(ext['inspect_bridge_checks'][0]['west_end_over_land_m'])} m, doğu {esc(ext['inspect_bridge_checks'][0]['east_end_over_land_m'])} m karada, uç kısa: {'evet' if ext['inspect_bridge_checks'][0]['end_short_of_bank'] else 'hayır'}
 (uç payı güverte ekseni boyunca ölçülür: x'te pay × |cos yaw|).</p>
@@ -152,7 +153,7 @@ Uzatma sonrası ön kontrol: batı {esc(ext['inspect_bridge_checks'][0]['west_en
 <li>Girdiler kodla çizilmiş sentetik görüntüler ve elle yazılmış fikstürlerdir; gerçek el çizimi ya da telefon fotoğrafı ölçülmedi.</li>
 <li>Her ölçüm tek çalıştırmadır; motor ölçümü NullRHI otomasyonunda, 0,05 m adımla, örgü sınır kutusunun üst yüzüyle yapıldı (CC0 modellerde yalnız sınır kutusu).</li>
 <li>Görünür uzunluk rota işaretlerini (çarpışmasız oyun katmanı) örtücü sayar; bunlar köprünün parçası değildir.</li>
-<li>Uzatılmış 2-B testi, depo dünyasının etkin sahnesidir; Studio arayüzündeki akış bu raporun parçası değildir, ayrı doğrulanır (apps/studio/validate_r20.py).</li>
+<li>Uzatılmış 2-B testi, depo dünyasının etkin sahnesidir; Studio arayüzündeki akış bu raporun parçası değildir, ayrı doğrulanır (apps/studio/validate_r20.py, düğmeye betik basar). İki yerde de uzatmayı bir kişi seçmedi.</li>
 <li>Oyun testleri tek tohumdur (tohum 0, 10 koşu); başka tohumlar ölçülmedi.</li></ul>
 </body></html>"""
     (HERE / "RESULTS.html").write_text(page, encoding="utf-8")

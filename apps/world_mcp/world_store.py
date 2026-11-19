@@ -26,6 +26,7 @@ UNSETTABLE = {"path_m", "width_m", "outline_m"}  # update.unset: curved -> strai
 OVERRIDABLE = {"material_type", "description", "variant", "size_m"}  # variant: R-19c user look choice; size_m: R-20 bridge user choice only
 OVERRIDE_SOURCES = ("manual_edit", "user_choice")
 BANK_MARGIN_M = 1.0  # R-20: each bridge end should rest at least this far over land (wider than the 0.8 m sand strip)
+MIN_ACROSS_COS = 0.3  # R-20: below this |cos yaw| (|yaw| > ~72.5 deg) the deck runs along the river: no length proposal
 
 import sys
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -130,6 +131,8 @@ def bridge_checks(entities):
     min_length_to_reach_both_banks_m and proposed_length_m = min + 2 x BANK_MARGIN_M are deck lengths (along the deck axis);
     end_short_of_bank is True when an end lies less than BANK_MARGIN_M over land along the deck axis, i.e. its x over land
     (west/east_end_over_land_m) is below BANK_MARGIN_M x |cos yaw| (R-20). A deck of proposed_length_m is never flagged.
+    When |cos yaw| < MIN_ACROSS_COS the deck is not across the river: deck_across_river is False, min/proposed are None
+    and end_short_of_bank is False (no length can fix it; the user has to confirm the bridge).
     Not physical proof (R-06); run_playtest gives the engine result.
     """
     rivers = [e for e in entities if e["type"] == "river"]
@@ -146,16 +149,18 @@ def bridge_checks(entities):
                 continue
             west = round((rx - hw) - west_x, 3)
             east = round(east_x - (rx + hw), 3)
-            min_len = round(2 * max(bx - (rx - hw), (rx + hw) - bx) / max(c, 1e-6), 3)
+            across = c >= MIN_ACROSS_COS
+            min_len = round(2 * max(bx - (rx - hw), (rx + hw) - bx) / c, 3) if across else None
             out.append(dict(bridge=b["id"], river=r["id"], bridge_length_m=bw, river_width_m=2 * hw,
                             west_end_over_land_m=west, east_end_over_land_m=east,
                             reaches_both_banks=west > 0 and east > 0,
+                            deck_across_river=across,
                             min_length_to_reach_both_banks_m=min_len,
                             bank_margin_m=BANK_MARGIN_M,
-                            proposed_length_m=round(min_len + 2 * BANK_MARGIN_M, 3),
+                            proposed_length_m=round(min_len + 2 * BANK_MARGIN_M, 3) if across else None,
                             # margin along the deck axis, like min/proposed (x over land = margin x |cos yaw|);
                             # 1 mm tolerance for the 3-decimal rounding, so a deck of proposed_length_m is not flagged
-                            end_short_of_bank=min(west, east) < BANK_MARGIN_M * c - 1e-3,
+                            end_short_of_bank=across and min(west, east) < BANK_MARGIN_M * c - 1e-3,
                             note="2D precheck only; use run_playtest for the physical result"))
     return out
 

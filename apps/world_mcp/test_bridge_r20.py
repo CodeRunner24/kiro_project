@@ -3,7 +3,7 @@ import math
 import tempfile
 import unittest
 
-from world_store import WorldStore, ToolError, bridge_checks, BANK_MARGIN_M
+from world_store import WorldStore, ToolError, bridge_checks, BANK_MARGIN_M, MIN_ACROSS_COS
 
 RIVER = dict(op="update", id="river_1", set=dict(size_m=[13.0, 75.0, 0.2]))
 
@@ -86,6 +86,22 @@ class BridgeRuleTests(unittest.TestCase):
         with self.assertRaises(ToolError):
             self.store.record_manual_edit("demo", "bridge_1", "size_m", "20", source="user_choice")
         self.assertEqual(self.store.inspect("demo")["user_override_provenance"], {})
+
+    def test_deck_along_the_river_gets_no_proposal(self):  # |cos yaw| < MIN_ACROSS_COS: no 1/cos blow-up near 90 deg
+        for yaw in (85.0, 90.0, -89.9):
+            with self.subTest(yaw=yaw):
+                along = [dict(op="update", id="bridge_1", set=dict(yaw_deg=yaw))]
+                c = self.store.patch("demo", 1, along, "preview")["bridge_checks_after"][0]
+                self.assertFalse(c["deck_across_river"])
+                self.assertIsNone(c["min_length_to_reach_both_banks_m"])
+                self.assertIsNone(c["proposed_length_m"])
+                self.assertFalse(c["end_short_of_bank"])
+                self.assertFalse(c["reaches_both_banks"])
+        steep = [dict(op="update", id="bridge_1", set=dict(yaw_deg=70.0))]  # |cos 70| = 0.342: still across
+        c = self.store.patch("demo", 1, steep, "preview")["bridge_checks_after"][0]
+        self.assertTrue(c["deck_across_river"])
+        self.assertAlmostEqual(c["min_length_to_reach_both_banks_m"], 12.0 / math.cos(math.radians(70)), places=2)
+        self.assertEqual(MIN_ACROSS_COS, 0.3)
 
     def test_bridge_checks_pure_function(self):
         ents = self.store.effective("demo")["entities"]

@@ -25,6 +25,9 @@ Per bridge and river: `west_end_over_land_m` / `east_end_over_land_m` (x distanc
 at the bridge row; the ends follow `yaw_deg`), `reaches_both_banks`, `min_length_to_reach_both_banks_m` (deck length),
 `bank_margin_m` (1.0), `proposed_length_m` = min + 2 × 1.0 m, and `end_short_of_bank` (an end less than 1.0 m over land
 along the deck). The extraction flags such a bridge `bridge_end_short_of_bank`; nothing lengthens it silently.
+When |cos yaw| < 0.3 (`MIN_ACROSS_COS`, |yaw| above about 72.5°) the deck runs along the river: `deck_across_river` is
+false, `min_length_to_reach_both_banks_m` and `proposed_length_m` are null, `end_short_of_bank` is false, and the
+extraction flags the bridge `bridge_not_across_river` for the user to confirm.
 `size_m` is overridable only on a bridge and only with `source="user_choice"` (the Studio's "Extend to reach both
 banks"; `WorldStore.record_manual_edit(..., provenance={...})`, else `ToolError`). Its provenance is stored in
 `worlds/<name>/override_provenance.json` and returned by `inspect_world` as `user_override_provenance`. A patch that sets

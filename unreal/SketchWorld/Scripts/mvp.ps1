@@ -10,6 +10,11 @@ New-Item -ItemType Directory -Path $validationDir -Force | Out-Null
 $timer = [Diagnostics.Stopwatch]::StartNew()
 $drawingsDir = [IO.Path]::GetFullPath((Join-Path $projectDir '..\..\experiments\sketch_revision\artifacts\unreal'))
 Write-Host "Action: $Action | Project: $projectFile"
+if ($Action -eq 'BridgeMeasure' -and ([string]::IsNullOrWhiteSpace($MeasureDir) -or -not (Test-Path -LiteralPath $MeasureDir -PathType Container))) {
+    # R-20: without a measurement folder the probe test only logs 'nothing measured' and would pass.
+    Write-Host "BridgeMeasure needs -MeasureDir <existing folder with *.json scenes>; got '$MeasureDir'"
+    exit 1
+}
 switch ($Action) {
     'Build' { & "$EngineRoot\Engine\Build\BatchFiles\Build.bat" SketchWorldEditor Win64 Development $projectFile -WaitMutex -NoHotReloadFromIDE }
     'Setup' { & "$EngineRoot\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" $projectFile -run=pythonscript "-script=$PSScriptRoot\setup_demo.py" -unattended -nop4 -NullRHI -nosound "-abslog=$validationDir\setup.log" }

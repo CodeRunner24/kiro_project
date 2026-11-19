@@ -23,7 +23,7 @@ SESSIONS = ROOT / "runtime/studio_sessions"
 sys.path.insert(0, str(ROOT / "apps/world_mcp"))
 from world_store import WorldStore  # noqa: E402  (the Studio's default store folder)
 
-EXAMPLE = "Drawing 2-B (wider river; image-generated)"
+EXAMPLE = "Drawing 2-B (wider river; code-drawn)"
 
 
 def wait_idle(page, timeout):

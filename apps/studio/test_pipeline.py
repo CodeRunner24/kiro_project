@@ -7,12 +7,13 @@ from pathlib import Path
 from unittest import mock
 
 import cv2
+import numpy as np
 
 import pipeline
 from world_store import WorldStore
 
 sys.path.insert(0, str(pipeline.ROOT / "apps/sketch_to_world"))
-from test_extract import painted  # noqa: E402
+from test_extract import painted, TAN, BROWN, RED  # noqa: E402
 
 
 class PlayCommandTest(unittest.TestCase):
@@ -173,6 +174,28 @@ class ExtendBridgeTest(unittest.TestCase):
         self.assertTrue(r["applied"] if ops else r["no_change"], r)
         eff = next(e for e in pipeline.STORE.effective(world)["entities"] if e["id"] == "bridge_1")
         self.assertEqual(eff["size_m"][0], check["proposed_length_m"])
+
+    def test_redrawn_bridge_length_conflicts_with_extension(self):
+        """A later drawing with a longer bridge (> 0.35 m) does not silently replace the size_m user choice."""
+        p = pipeline.extend_bridge(self.sess, "bridge_1")
+        pipeline.create_world(self.sess)
+        world = pipeline.world_name(self.sess)
+        drawn = next(e for e in pipeline.STORE.base(world)["entities"] if e["id"] == "bridge_1")["size_m"]
+        img = painted(river_half=130)  # same map, deck redrawn 280 px long instead of 240 px
+        cv2.fillPoly(img, [cv2.boxPoints(((500, 420), (280, 50), 0.0)).astype(np.int32)], TAN)
+        cv2.polylines(img, [np.array([[640, 420], [760, 420], [850, 300], [850, 215]])], False, BROWN, 22)
+        cv2.polylines(img, [np.array([[40, 650], [300, 430], [700, 430], [960, 650]])], False, RED, 6)
+        longer = Path(self.tmp.name) / "longer.png"
+        cv2.imwrite(str(longer), img)
+        ops, _ = pipeline.plan_revision(self.sess, longer, [50.0, 30.0], "cv")
+        (op,) = [o for o in ops if o.get("id") == "bridge_1"]
+        self.assertGreater(op["set"]["size_m"][0] - drawn[0], 0.35, op)
+        conflicts = pipeline.revision_plan(self.sess)["conflicts"]
+        self.assertIn(("bridge_1", "size_m"), [(c["entity"], c["property"]) for c in conflicts], conflicts)
+        r = pipeline.apply_revision(self.sess)
+        self.assertFalse(r["applied"], r)
+        eff = next(e for e in pipeline.STORE.effective(world)["entities"] if e["id"] == "bridge_1")
+        self.assertEqual(eff["size_m"][0], p)
 
     def test_extend_after_build_records_override(self):
         pipeline.create_world(self.sess)

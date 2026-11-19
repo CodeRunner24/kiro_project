@@ -99,6 +99,17 @@ class ExtractTests(unittest.TestCase):
         self.assertNotIn("bridge_end_short_of_bank", b.get("confirmation_reason", ""))
         self.assertNotIn("bridge_end_check", b.get("provenance", {}))
 
+    def test_deck_along_the_river_is_flagged_without_proposal(self):  # R-20: no 1/cos yaw proposal near 90 deg
+        from extract import flag_bridge_ends
+        river = dict(id="river_1", type="river", center_m=[25.0, 15.0, 0.0], size_m=[6.0, 30.0, 0.2])
+        b = dict(id="bridge_1", type="bridge", center_m=[25.0, 15.0, 0.0], size_m=[12.0, 3.0, 0.4], yaw_deg=85.0)
+        flag_bridge_ends([river, b])
+        self.assertTrue(b["needs_confirmation"])
+        self.assertTrue(b["confirmation_reason"].startswith("bridge_not_across_river"), b["confirmation_reason"])
+        self.assertNotIn("bridge_end_short_of_bank", b["confirmation_reason"])
+        self.assertNotIn("bridge_end_check", b.get("provenance", {}))
+        self.assertEqual(b["size_m"][0], 12.0)
+
     def test_hybrid_short_bridge_is_flagged(self):  # R-20, hybrid masks
         from extract import entities_from_masks
         river = np.zeros((750, 1000), np.uint8); river[:, 480:520] = 255   # 4 m wide (0.1 m/px)
