@@ -82,6 +82,32 @@ class ExtractTests(unittest.TestCase):
         self.assertEqual(len(b), 1)
         self.assertLess(b[0]["size_m"][0], next(x for x in s["entities"] if x["type"] == "river")["size_m"][0])
 
+    def test_short_bridge_is_flagged_with_proposal(self):  # R-20: flagged, never lengthened silently
+        from world_store import bridge_checks
+        s, _ = scene(painted(river_half=130))
+        b = next(x for x in s["entities"] if x["type"] == "bridge")
+        self.assertTrue(b["needs_confirmation"])
+        self.assertTrue(b["confirmation_reason"].startswith("bridge_end_short_of_bank"), b["confirmation_reason"])
+        (c,) = bridge_checks(s["entities"])
+        self.assertEqual(b["provenance"]["bridge_end_check"]["proposed_length_m"], c["proposed_length_m"])
+        self.assertIn(f"extend to reach both banks: {c['proposed_length_m']} m", b["confirmation_reason"])
+        self.assertLess(b["size_m"][0], c["proposed_length_m"])  # the drawn length is kept
+
+    def test_bridge_reaching_both_banks_is_not_flagged(self):  # R-20
+        s, _ = scene(painted())
+        b = next(x for x in s["entities"] if x["type"] == "bridge")
+        self.assertNotIn("bridge_end_short_of_bank", b.get("confirmation_reason", ""))
+        self.assertNotIn("bridge_end_check", b.get("provenance", {}))
+
+    def test_hybrid_short_bridge_is_flagged(self):  # R-20, hybrid masks
+        from extract import entities_from_masks
+        river = np.zeros((750, 1000), np.uint8); river[:, 480:520] = 255   # 4 m wide (0.1 m/px)
+        bridge = np.zeros((750, 1000), np.uint8); bridge[400:430, 475:525] = 255  # 5 m deck: 0.5 m over land per end
+        ents = entities_from_masks(dict(river=[river], bridge=[bridge]), (100, 75), (750, 1000))
+        (b,) = [e for e in ents if e["type"] == "bridge"]
+        self.assertIn("bridge_end_short_of_bank", b["confirmation_reason"])
+        self.assertTrue(b["needs_confirmation"])
+
     def test_missing_river_rejected(self):
         with self.assertRaises(DrawingError):
             scene(painted(river=False))

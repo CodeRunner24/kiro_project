@@ -1,0 +1,87 @@
+"""R-20 bridge rule: yaw-aware 2D precheck, bank margin, proposal, size_m user choice (no Unreal)."""
+import math
+import tempfile
+import unittest
+
+from world_store import WorldStore, ToolError, bridge_checks, BANK_MARGIN_M
+
+RIVER = dict(op="update", id="river_1", set=dict(size_m=[13.0, 75.0, 0.2]))
+
+
+def bridge(store, world="demo"):
+    return next(e for e in store.effective(world)["entities"] if e["id"] == "bridge_1")
+
+
+class BridgeRuleTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.store = WorldStore(self.tmp.name)
+        self.store.create("demo", "baseline")  # river 12 m wide at x 50, bridge 18 m at x 50
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_yaw_zero_values_unchanged_plus_new_fields(self):
+        c = self.store.inspect("demo")["bridge_checks"][0]
+        self.assertEqual((c["min_length_to_reach_both_banks_m"], c["west_end_over_land_m"], c["east_end_over_land_m"]),
+                         (12.0, 3.0, 3.0))
+        self.assertTrue(c["reaches_both_banks"])
+        self.assertEqual((c["bank_margin_m"], c["proposed_length_m"], c["end_short_of_bank"]), (1.0, 14.0, False))
+        self.assertEqual(BANK_MARGIN_M, 1.0)
+
+    def test_tilted_deck_ends_follow_yaw(self):
+        p = self.store.patch("demo", 1, [dict(op="update", id="bridge_1", set=dict(yaw_deg=10.0))], "preview")
+        c = p["bridge_checks_after"][0]
+        loss = 9.0 * (1 - math.cos(math.radians(10)))
+        self.assertAlmostEqual(c["west_end_over_land_m"], 3.0 - loss, places=3)
+        self.assertAlmostEqual(c["east_end_over_land_m"], 3.0 - loss, places=3)
+        self.assertAlmostEqual(c["min_length_to_reach_both_banks_m"], 12.0 / math.cos(math.radians(10)), places=3)
+        self.assertAlmostEqual(c["proposed_length_m"], c["min_length_to_reach_both_banks_m"] + 2.0, places=3)
+
+    def test_short_deck_on_curved_river_is_flagged(self):  # drawing_v3_a-like: deck 1 m longer than the local channel
+        self.store.create("v3", "drawing_v3_a")
+        b = bridge(self.store, "v3")
+        c0 = self.store.inspect("v3")["bridge_checks"][0]
+        self.assertFalse(c0["end_short_of_bank"])
+        short = [dict(op="update", id="bridge_1", set=dict(size_m=[7.0, *b["size_m"][1:]]))]
+        c = self.store.patch("v3", 1, short, "preview")["bridge_checks_after"][0]
+        self.assertTrue(c["end_short_of_bank"])
+        self.assertLess(min(c["west_end_over_land_m"], c["east_end_over_land_m"]), BANK_MARGIN_M)
+        self.assertEqual(c["proposed_length_m"], round(c["min_length_to_reach_both_banks_m"] + 2.0, 3))
+        self.assertEqual(c["min_length_to_reach_both_banks_m"], c0["min_length_to_reach_both_banks_m"])  # same center
+
+    def test_size_m_user_choice_survives_and_conflicts(self):
+        prov = dict(reason="bridge_end_short_of_bank", drawn_size_m=[18.0, 4.0, 0.4], proposed_length_m=20.0)
+        r = self.store.record_manual_edit("demo", "bridge_1", "size_m", [20, 4, 0.4], source="user_choice", provenance=prov)
+        self.assertEqual(r["value"], [20.0, 4.0, 0.4])
+        self.store.patch("demo", 1, [RIVER], "apply")  # unrelated patch
+        self.assertEqual(bridge(self.store)["size_m"], [20.0, 4.0, 0.4])
+        w = self.store.inspect("demo")
+        self.assertEqual(w["user_override_sources"], {"bridge_1": {"size_m": "user_choice"}})
+        self.assertEqual(w["user_override_provenance"], {"bridge_1": {"size_m": prov}})
+        self.assertEqual(w["bridge_checks"][0]["bridge_length_m"], 20.0)
+        other = [dict(op="update", id="bridge_1", set=dict(size_m=[16.0, 4.0, 0.4]))]
+        c = self.store.patch("demo", 2, other, "apply")
+        self.assertFalse(c["applied"])
+        self.assertEqual(c["conflicts"][0], dict(entity="bridge_1", property="size_m",
+                                                 user_value=[20.0, 4.0, 0.4], patch_value=[16.0, 4.0, 0.4]))
+        k = self.store.patch("demo", 2, other, "apply", on_conflict="keep_user")
+        self.assertTrue(k["applied"])
+        self.assertEqual(bridge(self.store)["size_m"], [20.0, 4.0, 0.4])
+
+    def test_size_m_only_as_bridge_user_choice(self):
+        for eid, source in (("bridge_1", "manual_edit"), ("house_1", "user_choice")):
+            with self.assertRaises(ToolError) as cm:
+                self.store.record_manual_edit("demo", eid, "size_m", [20.0, 4.0, 0.4], source=source)
+            self.assertIn("size_m can only be a user_choice on a bridge (R-20)", str(cm.exception))
+        with self.assertRaises(ToolError):
+            self.store.record_manual_edit("demo", "bridge_1", "size_m", "20", source="user_choice")
+        self.assertEqual(self.store.inspect("demo")["user_override_provenance"], {})
+
+    def test_bridge_checks_pure_function(self):
+        ents = self.store.effective("demo")["entities"]
+        self.assertEqual(bridge_checks(ents), self.store.inspect("demo")["bridge_checks"])
+
+
+if __name__ == "__main__":
+    unittest.main()

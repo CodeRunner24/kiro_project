@@ -124,5 +124,67 @@ class HumanInTheLoopTest(unittest.TestCase):
         self.assertEqual(pipeline.playtest_badge(dict(summary=[dict(ok, successes=3)]))[1], "timeout")
 
 
+class ExtendBridgeTest(unittest.TestCase):
+    """R-20: a bridge short of a bank is flagged; 'extend to reach both banks' is a size_m user choice (drawn length kept in
+    the base revision) that survives a revision with the same drawing. Synthetic painted map (river 260 px, deck 240 px)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.saved = pipeline.STORE, pipeline.SESSIONS
+        pipeline.STORE = WorldStore(os.path.join(self.tmp.name, "worlds"))
+        pipeline.SESSIONS = Path(self.tmp.name) / "sessions"
+        self.sess = pipeline.Session()
+        self.drawing = Path(self.tmp.name) / "short.png"
+        cv2.imwrite(str(self.drawing), painted(river_half=130))
+        cv2.imwrite(str(self.sess.path("drawing.png")), painted(river_half=130))
+        self.scene = pipeline.interpret(self.sess, self.sess.path("drawing.png"), [50.0, 30.0], "cv")
+
+    def tearDown(self):
+        pipeline.STORE, pipeline.SESSIONS = self.saved
+        (pipeline.SCENES / f"studio_{self.sess.id}.json").unlink(missing_ok=True)
+        self.tmp.cleanup()
+
+    def test_extend_is_a_user_choice_kept_across_revision(self):
+        (c,) = [x for x in pipeline.confirmations(self.scene) if x["id"] == "bridge_1"]
+        self.assertIn("bridge_end_short_of_bank", c["reason"])
+        drawn = next(e for e in self.scene["entities"] if e["id"] == "bridge_1")["size_m"]
+        (check,) = pipeline.bridge_checks(self.scene["entities"])
+        self.assertEqual(c["proposal_m"], check["proposed_length_m"])
+        self.assertEqual(pipeline.extend_bridge(self.sess, "bridge_1"), check["proposed_length_m"])
+        b = next(e for e in pipeline._scene(self.sess)["entities"] if e["id"] == "bridge_1")
+        self.assertEqual((b["size_m"][0], b["provenance"]["drawn_size_m"], b["needs_confirmation"]),
+                         (check["proposed_length_m"], drawn, False))
+        self.assertEqual(self.sess.read_log()[-1]["kind"], "choice")
+        pipeline.create_world(self.sess)
+        world = pipeline.world_name(self.sess)
+        base = next(e for e in pipeline.STORE.base(world)["entities"] if e["id"] == "bridge_1")
+        eff = next(e for e in pipeline.STORE.effective(world)["entities"] if e["id"] == "bridge_1")
+        self.assertEqual((base["size_m"], eff["size_m"][0]), (drawn, check["proposed_length_m"]))
+        w = pipeline.STORE.inspect(world)
+        self.assertEqual(w["user_override_sources"], {"bridge_1": {"size_m": "user_choice"}})
+        prov = w["user_override_provenance"]["bridge_1"]["size_m"]
+        self.assertEqual((prov["reason"], prov["drawn_size_m"], prov["proposed_length_m"]),
+                         ("bridge_end_short_of_bank", drawn, check["proposed_length_m"]))
+        self.assertFalse(w["bridge_checks"][0]["end_short_of_bank"])
+        ops, _ = pipeline.plan_revision(self.sess, self.drawing, [50.0, 30.0], "cv")  # same drawing again
+        self.assertFalse([o for o in ops if o.get("id") == "bridge_1"], ops)
+        self.assertEqual(pipeline.revision_plan(self.sess)["preserved"], {"bridge_1": {"size_m": "user_choice"}})
+        if ops:
+            self.assertTrue(pipeline.apply_revision(self.sess)["applied"])
+        eff = next(e for e in pipeline.STORE.effective(world)["entities"] if e["id"] == "bridge_1")
+        self.assertEqual(eff["size_m"][0], check["proposed_length_m"])
+
+    def test_extend_after_build_records_override(self):
+        pipeline.create_world(self.sess)
+        world = pipeline.world_name(self.sess)
+        p = pipeline.extend_bridge(self.sess, "bridge_1", built=True)
+        self.assertEqual(pipeline.STORE.override_sources(world), {"bridge_1": {"size_m": "user_choice"}})
+        self.assertEqual(pipeline.STORE.overrides(world)["bridge_1"]["size_m"][0], p)
+        self.assertEqual(pipeline.STORE.override_provenance(world)["bridge_1"]["size_m"]["revision"], 1)
+        ops, c = pipeline.suggest_bridge_fix(self.sess)
+        self.assertEqual(ops[0]["set"]["size_m"][0], c["proposed_length_m"])
+        self.assertEqual(c["proposed_length_m"], round(c["min_length_to_reach_both_banks_m"] + 2 * 1.0, 3))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -25,7 +25,7 @@ for p in ("apps/sketch_to_world", "apps/world_mcp", "apps/route_lab", "scripts")
 from extract import build_scene, entities_from_masks, extract, merge_semantics, scene_schema, DrawingError  # noqa: E402
 from revision import diff  # noqa: E402
 from legend import add_reason  # noqa: E402
-from world_store import WorldStore, ToolError, river_bank_polygon  # noqa: E402
+from world_store import WorldStore, ToolError, bridge_checks, river_bank_polygon  # noqa: E402
 from playtest import Playtests, start_problem  # noqa: E402
 from kiro_checks import validate_scene, VARIANTS, OUTLINE_TYPES  # noqa: E402
 
@@ -267,8 +267,66 @@ def select_overlay(sess, entity_id):
 # ---------- 2b. human in the loop (R-19c) ----------
 def confirmations(scene):
     """Entities the extraction flagged (R-19a) and the user has not confirmed yet: [(id, type, reason)]."""
-    return [dict(id=e["id"], type=e["type"], reason=e.get("confirmation_reason", "")) for e in scene["entities"]
-            if e.get("needs_confirmation")]
+    return [dict(id=e["id"], type=e["type"], reason=e.get("confirmation_reason", ""),
+                 proposal_m=_bridge_proposal(e)) for e in scene["entities"] if e.get("needs_confirmation")]
+
+
+def _bridge_proposal(e):
+    """R-20: proposed deck length (m) of a bridge flagged bridge_end_short_of_bank, else None."""
+    if e["type"] != "bridge" or "bridge_end_short_of_bank" not in e.get("confirmation_reason", ""):
+        return None
+    p = e.get("provenance", {}).get("bridge_end_check", {}).get("proposed_length_m")
+    return float(p) if p is not None else None
+
+
+def _extension_provenance(e, check, revision):
+    """Provenance stored with a size_m user choice (R-20)."""
+    prov = e.get("provenance", {})
+    return dict(reason="bridge_end_short_of_bank", drawn_size_m=prov.get("drawn_size_m", e["size_m"]),
+                proposed_length_m=check["proposed_length_m"],
+                min_length_to_reach_both_banks_m=check["min_length_to_reach_both_banks_m"],
+                bank_margin_m=check["bank_margin_m"], revision=revision)
+
+
+def extend_bridge(sess, bridge_id, built=False):
+    """'Extend to reach both banks' (R-20): the user's choice, never applied silently. Before the build the interpretation
+    gets the proposed length (drawn size kept in provenance) and create_world stores it as a size_m user_choice override;
+    after the build the override is recorded at once. Either way later drawing revisions do not silently overwrite it."""
+    if built:
+        world = world_name(sess)
+        w = STORE.inspect(world)
+        c = next((x for x in w["bridge_checks"] if x["bridge"] == bridge_id), None)
+        if c is None:
+            raise DrawingError(f"{bridge_id} crosses no river; nothing to extend")
+        b = next(e for e in w["entities"] if e["id"] == bridge_id)
+        size = [c["proposed_length_m"], *b["size_m"][1:]]
+        base_b = next(e for e in STORE.base(world)["entities"] if e["id"] == bridge_id)
+        prov = _extension_provenance(base_b, c, w["revision"])
+        STORE.record_manual_edit(world, bridge_id, "size_m", size, source="user_choice", provenance=prov)
+        old = b["size_m"][0]
+    else:
+        scene = _scene(sess); b = next(e for e in scene["entities"] if e["id"] == bridge_id)
+        c = next((x for x in bridge_checks(scene["entities"]) if x["bridge"] == bridge_id), None)
+        if b["type"] != "bridge" or c is None:
+            raise DrawingError(f"{bridge_id} is not a bridge over a river; nothing to extend")
+        prov = b.setdefault("provenance", {})
+        old = prov.get("drawn_size_m", b["size_m"])[0]
+        if "drawn_size_m" not in prov:
+            prov["drawn_size_m"] = list(b["size_m"])
+            prov["bridge_end_check"] = {k: c[k] for k in ("west_end_over_land_m", "east_end_over_land_m",
+                                                          "min_length_to_reach_both_banks_m", "bank_margin_m",
+                                                          "proposed_length_m", "river")}
+        b["size_m"] = [c["proposed_length_m"], *b["size_m"][1:]]
+        prov["size_m"] = "user_choice"
+        prov["length"] = (f"user_choice: extend to reach both banks (R-20): {old} -> {c['proposed_length_m']} m = "
+                          f"min {c['min_length_to_reach_both_banks_m']} + 2 x {c['bank_margin_m']} m")
+        b["needs_confirmation"] = False
+        _save_scene(sess, scene)
+    sess.log("choice", f"Kullanıcı seçimi: {bridge_id} iki kıyıya uzatıldı {old} → {c['proposed_length_m']} m "
+                       f"(en az {c['min_length_to_reach_both_banks_m']} m + 2 x {c['bank_margin_m']} m pay)"
+             + (" — dünyaya kullanıcı seçimi olarak kaydedildi" if built else ""),
+             bridge=bridge_id, drawn_m=old, proposed_m=c["proposed_length_m"])
+    return c["proposed_length_m"]
 
 
 def confirm_entity(sess, entity_id):
@@ -389,7 +447,12 @@ def world_name(sess):
 def create_world(sess):
     scene = json.loads(sess.path("scene.json").read_text(encoding="utf-8"))
     fixture = f"studio_{sess.id}"
-    (SCENES / f"{fixture}.json").write_text(json.dumps(scene, indent=2, ensure_ascii=False), encoding="utf-8")
+    extended = [e for e in scene["entities"] if e.get("provenance", {}).get("size_m") == "user_choice"]
+    base = json.loads(json.dumps(scene))
+    for e in base["entities"]:  # R-20: the base revision keeps the drawn length; the extension is the user's override
+        if e.get("provenance", {}).get("size_m") == "user_choice":
+            e["size_m"] = list(e["provenance"]["drawn_size_m"])
+    (SCENES / f"{fixture}.json").write_text(json.dumps(base, indent=2, ensure_ascii=False), encoding="utf-8")
     name = world_name(sess)
     if name in STORE.list():
         shutil.rmtree(Path(STORE.folder) / name)
@@ -397,6 +460,11 @@ def create_world(sess):
     chosen = [e for e in scene["entities"] if e.get("variant") and e.get("provenance", {}).get("variant") == "user_choice"]
     for e in chosen:  # R-19c: look choices become user overrides, kept across drawing revisions
         STORE.record_manual_edit(name, e["id"], "variant", e["variant"], source="user_choice")
+    for e in extended:  # R-20: 'extend to reach both banks' becomes a size_m user choice with provenance
+        check = dict(e["provenance"]["bridge_end_check"], proposed_length_m=e["size_m"][0])
+        STORE.record_manual_edit(name, e["id"], "size_m", e["size_m"], source="user_choice",
+                                 provenance=_extension_provenance(e, check, info["revision"]))
+    chosen = chosen + extended
     sess.path("timeline.json").unlink(missing_ok=True)
     unconfirmed = len(confirmations(scene))
     sess.log("world", f"Dünya oluşturuldu: {name} r{info['revision']}, {len(info['entities'])} nesne"
@@ -608,7 +676,7 @@ def record_video(sess):
 def plan_revision(sess, img_path, world_m, mode):
     sub = Session(f"{sess.id}_rev"); p, _ = load_drawing(sub, img_path)
     new = interpret(sub, p, world_m, mode)
-    old = STORE.effective(world_name(sess))
+    old = STORE.base(world_name(sess))  # drawing vs drawing: an unchanged drawn bridge keeps a size_m user choice (R-20)
     ops, matches = diff(old, new)
     prev = STORE.patch(world_name(sess), old["scene_revision"], ops, "preview") if ops else dict(updated=[], created=[], deleted=[])
     finite = lambda m: {**m, "margin": None if math.isinf(m["margin"]) else m["margin"]}  # strict JSON: no Infinity
@@ -648,7 +716,8 @@ def suggest_bridge_fix(sess):
     w = STORE.inspect(world_name(sess))
     for c in w["bridge_checks"]:
         b = next(e for e in w["entities"] if e["id"] == c["bridge"])
-        return [dict(op="update", id=b["id"], set=dict(size_m=[round(c["min_length_to_reach_both_banks_m"] + 5, 2), *b["size_m"][1:]]))], c
+        # R-20 rule: min_length_to_reach_both_banks_m + 2 x bank_margin_m (1.0 m)
+        return [dict(op="update", id=b["id"], set=dict(size_m=[c["proposed_length_m"], *b["size_m"][1:]]))], c
     return [], None
 
 

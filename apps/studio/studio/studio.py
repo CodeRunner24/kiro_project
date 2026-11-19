@@ -47,6 +47,7 @@ T = {
         choices="Your choices", choices_hint="Pick a look per type. Thumbnails are real Unreal captures of a test fixture.",
         standard="Standard", standard_after="The standard look can be restored only before the world is built.",
         confirm_title="Needs your confirmation", confirm_none="Nothing to confirm.", confirm_btn="Confirm", delete_btn="Delete",
+        extend_btn="Extend to reach both banks",
         change_type="change type", type_locked="type changes only before the world is built",
         unconfirmed=" unconfirmed item(s); you can still build.", build_btn="Build world", revision="revision",
         test_title="Playtest", test_sub="A learned PPO tester and a hand-written reference walk your red route in Unreal.",
@@ -107,6 +108,7 @@ T = {
         choices="Senin seçimlerin", choices_hint="Her tür için bir görünüm seç. Küçük resimler bir test sahnesinin gerçek Unreal görüntüleridir.",
         standard="Standart", standard_after="Standart görünüme yalnız dünya oluşturulmadan önce dönülebilir.",
         confirm_title="Onayın gerekiyor", confirm_none="Onaylanacak bir şey yok.", confirm_btn="Onayla", delete_btn="Sil",
+        extend_btn="İki kıyıya uzat",
         change_type="türü değiştir", type_locked="tür yalnız dünya oluşturulmadan önce değişir",
         unconfirmed=" onaylanmamış öğe; yine de oluşturabilirsin.", build_btn="Dünyayı oluştur", revision="revizyon",
         test_title="Gerçek fizik testi", test_sub="Öğrenilmiş PPO karakteri ve elle yazılmış referans, çizdiğin kırmızı rotayı Unreal'da yürür.",
@@ -297,7 +299,8 @@ class S(rx.State):
         self.choice_current = {g["type"]: g["current"] for g in groups}
         self.choice_ids = {g["type"]: ", ".join(g["ids"]) for g in groups}
         self.confirm_items = [dict(id=c["id"], type_en=TYPE["en"].get(c["type"], c["type"]), type_tr=TYPE["tr"].get(c["type"], c["type"]),
-                                   reason=c["reason"], changeable="1" if c["type"] in P.CHANGEABLE_TYPES and not built else "")
+                                   reason=c["reason"], changeable="1" if c["type"] in P.CHANGEABLE_TYPES and not built else "",
+                                   proposal="" if c["proposal_m"] is None else f"{c['proposal_m']:.2f}")
                               for c in P.confirmations(scene)]
         self._inspect(sess, scene)
 
@@ -480,6 +483,15 @@ class S(rx.State):
         sess = self._sess()
         try:
             P.confirm_entity(sess, eid); self._load_scene(sess)
+        except Exception as e:
+            self.error = str(e)
+        self._refresh(sess)
+
+    @rx.event
+    def extend(self, eid: str):  # R-20: 'extend to reach both banks', the user's choice
+        sess = self._sess()
+        try:
+            P.extend_bridge(sess, eid); self._load_scene(sess)
         except Exception as e:
             self.error = str(e)
         self._refresh(sess)
@@ -682,8 +694,9 @@ class S(rx.State):
     def suggest_fix(self):
         sess = self._sess(); ops, c = P.suggest_bridge_fix(sess)
         if ops:
-            self.fix_text = (f"{ops[0]['id']} → {ops[0]['set']['size_m'][0]:.1f} m (river {c['river_width_m']:.1f} m + 5 m)" if self.lang == "en" else
-                             f"Köprüyü {ops[0]['set']['size_m'][0]:.1f} m yap (nehir {c['river_width_m']:.1f} m + 5 m pay)")
+            n, m = ops[0]['set']['size_m'][0], c['min_length_to_reach_both_banks_m']  # R-20 rule: min + 2 x 1.0 m
+            self.fix_text = (f"{ops[0]['id']} -> {n:.1f} m (min {m:.1f} m to reach both banks + 2 x 1.0 m)" if self.lang == "en" else
+                             f"Köprüyü {n:.1f} m yap (iki kıyıya en az {m:.1f} m + 2 x 1,0 m pay)")
             self.fix_call = P.mcp_fix_call(sess, ops)
         else:
             self.fix_text = "No bridge" if self.lang == "en" else "Köprü yok"; self.fix_call = ""
@@ -905,6 +918,9 @@ def confirm_row(c):
                             rx.text(LV(c, "type_en", "type_tr"), size="1", color="var(--muted)"), spacing="2"),
                   rx.text(c["reason"], size="1", color="var(--warn)"), spacing="0", flex="1"),
         rx.button(L("confirm_btn"), on_click=S.confirm(c["id"]), size="1", variant="soft", id="confirm-" + c["id"]),
+        rx.cond(c["proposal"] != "",
+                rx.button(L("extend_btn"), " (", c["proposal"], " m)", on_click=S.extend(c["id"]), size="1", variant="soft",
+                          id="extend-" + c["id"], disabled=S.world_rev > 0)),
         rx.cond(c["changeable"] == "1",
                 rx.select(P.CHANGEABLE_TYPES, placeholder=L("change_type"), on_change=lambda v: S.change_type(c["id"], v), size="1"),
                 rx.tooltip(rx.button(L("change_type"), size="1", variant="outline", disabled=True), content=L("type_locked"))),

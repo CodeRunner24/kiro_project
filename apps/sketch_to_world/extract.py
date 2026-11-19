@@ -24,7 +24,9 @@ sys.path.insert(0, os.path.join(ROOT, "apps", "route_lab"))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from photo_path import thin, ordered_line  # noqa: E402  (shared skeleton + ordering)
 from kiro_checks import validate_scene  # noqa: E402
-from legend import confirmation_reasons, flag  # noqa: E402  (R-19a confirmation rules)
+from legend import add_reason, confirmation_reasons, flag  # noqa: E402  (R-19a confirmation rules)
+sys.path.append(os.path.join(ROOT, "apps", "world_mcp"))  # appended: local modules win on name clashes
+from world_store import BANK_MARGIN_M, bridge_checks  # noqa: E402  (one bridge rule, R-20)
 
 # HSV bands (OpenCV H 0..179). Measured on the combined drawing; see README for the sample points.
 BANDS = {
@@ -409,10 +411,29 @@ def flag_hybrid(ents, masks, shape, world_size_m, sources=None):
     return ents
 
 
+def flag_bridge_ends(ents):
+    """R-20: flag a bridge whose west or east end lies less than BANK_MARGIN_M over land (world_store.bridge_checks).
+    The bridge is never lengthened here; the proposal waits for the user's choice."""
+    by_id = {e["id"]: e for e in ents}
+    for c in bridge_checks(ents):
+        if not c["end_short_of_bank"]:
+            continue
+        e = by_id[c["bridge"]]
+        w, east, p = c["west_end_over_land_m"], c["east_end_over_land_m"], c["proposed_length_m"]
+        add_reason(e, f"bridge_end_short_of_bank: west end {w} m, east end {east} m over land "
+                      f"(margin {BANK_MARGIN_M} m); extend to reach both banks: {p} m")
+        e.setdefault("provenance", {})["bridge_end_check"] = dict(
+            west_end_over_land_m=w, east_end_over_land_m=east,
+            min_length_to_reach_both_banks_m=c["min_length_to_reach_both_banks_m"],
+            bank_margin_m=c["bank_margin_m"], proposed_length_m=p, river=c["river"])
+    return ents
+
+
 def build_scene(rectified_bgr, world_size_m, scale_source, model_objects=(), original_prompt="", source=None):
     ents, route, report = extract(rectified_bgr, world_size_m)
     merge_semantics(ents, list(model_objects))
     flag_cv(ents, report)
+    flag_bridge_ends(ents)
     scene = dict(schema_version=scene_schema(ents), scene_revision=1, base_revision=0, units="meters", world_size_m=list(world_size_m),
                  image_mapping=dict(image_size_px=report["image_size_px"], origin="top_left", image_x_to_world="X",
                                     image_y_to_world="Y", height_axis="Z", preserve_aspect_ratio=False),
@@ -535,4 +556,5 @@ def entities_from_masks(masks, world_size_m, shape, sources=None):
                          size_m=[round(max(max(xs) - min(xs), .5), 3), round(max(max(ys) - min(ys), .5), 3), .04], path_m=path,
                          width_m=max(.5, round(float(mk.sum() / 255 / max(L, 1)) * (sx + sy) / 2, 3)), material_type="mud", drawing_color="brown",
                          description="", provenance=dict(geometry=src + "; skeleton centerline")))
-    return flag_hybrid(ents, masks, shape, world_size_m, sources)
+    ents = flag_hybrid(ents, masks, shape, world_size_m, sources)
+    return flag_bridge_ends(ents)

@@ -23,8 +23,9 @@ NAME = re.compile(r"^[A-Za-z0-9_\-]{1,64}$")
 ENTITY_FIELDS = {"center_m", "size_m", "material_type", "description", "drawing_color",
                  "yaw_deg", "path_m", "width_m", "tree_points_m", "outline_m", "variant"}  # the rest is checked by validate_scene
 UNSETTABLE = {"path_m", "width_m", "outline_m"}  # update.unset: curved -> straight river, outline removed (R-12/R-13)
-OVERRIDABLE = {"material_type", "description", "variant"}  # variant: R-19c user look choice
+OVERRIDABLE = {"material_type", "description", "variant", "size_m"}  # variant: R-19c user look choice; size_m: R-20 bridge user choice only
 OVERRIDE_SOURCES = ("manual_edit", "user_choice")
+BANK_MARGIN_M = 1.0  # R-20: each bridge end should rest at least this far over land (wider than the 0.8 m sand strip)
 
 import sys
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -125,6 +126,9 @@ def bridge_checks(entities):
     """2D geometric precheck per bridge: does each end reach land past the river edge?
 
     Uses the local river center/width at the bridge's y for curved rivers (R-12).
+    The deck ends follow yaw_deg: end x = center x -/+ (L/2)|cos yaw| (R-20).
+    proposed_length_m = min_length_to_reach_both_banks_m + 2 x BANK_MARGIN_M; end_short_of_bank
+    is True when an end lies less than BANK_MARGIN_M over land (R-20).
     Not physical proof (R-06); run_playtest gives the engine result.
     """
     rivers = [e for e in entities if e["type"] == "river"]
@@ -132,17 +136,23 @@ def bridge_checks(entities):
     for b in (e for e in entities if e["type"] == "bridge"):
         bx, by = b["center_m"][:2]
         bw, bh = b["size_m"][:2]
+        c = abs(math.cos(math.radians(b.get("yaw_deg") or 0.0)))
+        west_x, east_x = bx - (bw / 2) * c, bx + (bw / 2) * c
         for r in rivers:
             ry, rh = r["center_m"][1], r["size_m"][1]
-            rx, rw = river_x_at(r, by), 2 * river_half_width(r)
+            rx, hw = river_x_at(r, by), river_half_width(r)
             if abs(by - ry) > (bh + rh) / 2:
                 continue
-            left_gap = (bx - bw / 2) - (rx - rw / 2)
-            right_gap = (rx + rw / 2) - (bx + bw / 2)
-            out.append(dict(bridge=b["id"], river=r["id"], bridge_length_m=bw, river_width_m=rw,
-                            west_end_over_land_m=round(-left_gap, 3), east_end_over_land_m=round(-right_gap, 3),
-                            reaches_both_banks=left_gap < 0 and right_gap < 0,
-                            min_length_to_reach_both_banks_m=round(rw + 2 * max(0.0, abs(bx - rx)), 3),
+            west = round((rx - hw) - west_x, 3)
+            east = round(east_x - (rx + hw), 3)
+            min_len = round(2 * max(bx - (rx - hw), (rx + hw) - bx) / max(c, 1e-6), 3)
+            out.append(dict(bridge=b["id"], river=r["id"], bridge_length_m=bw, river_width_m=2 * hw,
+                            west_end_over_land_m=west, east_end_over_land_m=east,
+                            reaches_both_banks=west > 0 and east > 0,
+                            min_length_to_reach_both_banks_m=min_len,
+                            bank_margin_m=BANK_MARGIN_M,
+                            proposed_length_m=round(min_len + 2 * BANK_MARGIN_M, 3),
+                            end_short_of_bank=min(west, east) < BANK_MARGIN_M,
                             note="2D precheck only; use run_playtest for the physical result"))
     return out
 
@@ -242,20 +252,38 @@ class WorldStore:
         deps = [dict(entity=e["id"], depends_on=r["id"], reason="terrain banks are cut by the river")
                 for e in scene["entities"] if e["type"] == "terrain" for r in scene["entities"] if r["type"] == "river"]
         return dict(world=world, revision=scene["scene_revision"], units="meters", world_size_m=scene["world_size_m"],
-                    entities=ents, user_overrides=ov, user_override_sources=self.override_sources(world), dependencies=deps, bridge_checks=bridge_checks(scene["entities"]),
+                    entities=ents, user_overrides=ov, user_override_sources=self.override_sources(world),
+                    user_override_provenance=self.override_provenance(world), dependencies=deps, bridge_checks=bridge_checks(scene["entities"]),
                     effective_scene_sha256=scene_sha256(scene), history=self.history(world)[-10:],
                     allowed_material_types=sorted(MATERIALS))
 
-    def record_manual_edit(self, world, entity_id, prop, value, source="manual_edit"):
+    def override_provenance(self, world):
+        """{entity: {property: provenance}} recorded with user choices, e.g. an R-20 bridge extension."""
+        path = os.path.join(self._dir(world), "override_provenance.json")
+        if not os.path.isfile(path):
+            return {}
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+
+    def record_manual_edit(self, world, entity_id, prop, value, source="manual_edit", provenance=None):
         """Store a user edit that later drawing patches must not silently overwrite (R-04).
-        source 'user_choice' marks a look variant picked in the Studio choice cards (R-19c); the conflict rule is the same."""
+        source 'user_choice' marks a look variant picked in the Studio choice cards (R-19c); the conflict rule is the same.
+        size_m is accepted only as a user_choice on a bridge ('extend to reach both banks', R-20); provenance is stored
+        in override_provenance.json."""
         if prop not in OVERRIDABLE:
             raise ToolError(f"Only {sorted(OVERRIDABLE)} can be manual overrides; geometry changes go through apply_scene_patch")
         if source not in OVERRIDE_SOURCES:
             raise ToolError(f"source must be one of {OVERRIDE_SOURCES}")
         base = self.base(world)
-        if entity_id not in {e["id"] for e in base["entities"]}:
+        by_id = {e["id"]: e for e in base["entities"]}
+        if entity_id not in by_id:
             raise ToolError(f"Unknown entity id {entity_id!r}")
+        if prop == "size_m":
+            if by_id[entity_id]["type"] != "bridge" or source != "user_choice":
+                raise ToolError("size_m can only be a user_choice on a bridge (R-20)")
+            value = _vec(value, 3, "size_m")
+        if provenance is not None and not isinstance(provenance, dict):
+            raise ToolError("provenance must be an object")
         if prop == "material_type" and value not in MATERIALS:
             raise ToolError(f"Unknown material_type {value!r}; allowed: {sorted(MATERIALS)}")
         if prop == "description" and (not isinstance(value, str) or len(value) > 2000):
@@ -276,6 +304,10 @@ class WorldStore:
                 src = json.load(f)
         src.setdefault(entity_id, {})[prop] = source
         write_json(src_path, src)
+        if provenance is not None:
+            prov = self.override_provenance(world)
+            prov.setdefault(entity_id, {})[prop] = provenance
+            write_json(os.path.join(self._dir(world), "override_provenance.json"), prov)
         return dict(world=world, entity_id=entity_id, property=prop, value=value, source=source, user_overrides=ov)
 
     def patch(self, world, expected_revision, operations, mode="preview", on_conflict="fail"):
