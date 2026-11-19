@@ -50,6 +50,12 @@ TArray<FSketchBridgeSample> ProbeBridge(UWorld* W,const FSketchEntityDefinition&
     const FVector2D Dir(FMath::Cos(Yaw),FMath::Sin(Yaw)), C0(Bridge.CenterM.X,Bridge.CenterM.Y);
     FCollisionQueryParams Ignore(TEXT("SketchBridgeProbe"),false);
     if (BridgeActor) Ignore.AddIgnoredActor(BridgeActor);
+    TArray<UPrimitiveComponent*> BridgeColliders;
+    if (BridgeActor)
+    {
+        TArray<UPrimitiveComponent*> All; BridgeActor->GetComponents<UPrimitiveComponent>(All);
+        for (auto* C:All) if (C && C->IsRegistered() && C->IsCollisionEnabled()) BridgeColliders.Add(C);
+    }
     const int32 N=FMath::FloorToInt(2*Half/StepM+1e-6);
     for (int32 I=0;I<=N;++I)
     {
@@ -60,6 +66,12 @@ TArray<FSketchBridgeSample> ProbeBridge(UWorld* W,const FSketchEntityDefinition&
         if (W->LineTraceSingleByChannel(Hit,Top,Bottom,ECC_Visibility)) Sm.Hit=EntityOf(Hit);
         FHitResult Hit2;
         if (W->LineTraceSingleByChannel(Hit2,Top,Bottom,ECC_Visibility,Ignore)) Sm.HitWithoutBridge=EntityOf(Hit2);
+        for (const UPrimitiveComponent* C:BridgeColliders)
+        {
+            FHitResult H3;
+            if (const_cast<UPrimitiveComponent*>(C)->LineTraceComponent(H3,Top,Bottom,FCollisionQueryParams(TEXT("SketchBridgeOnly"),false)))
+                if (!Sm.bBridgeOnlyHit || H3.ImpactPoint.Z/100.0>Sm.BridgeOnlyZ) { Sm.bBridgeOnlyHit=true; Sm.BridgeOnlyZ=H3.ImpactPoint.Z/100.0; }
+        }
         // Highest top face per owner at this point.
         TMap<FString,double> Best;
         for (const FPart& Part:Parts)

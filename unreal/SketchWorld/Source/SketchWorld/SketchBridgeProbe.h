@@ -11,6 +11,10 @@ struct FSketchBridgeSample
     double S = 0;
     FString Hit;               // source id of the entity hit by a down trace (ECC_Visibility); "" none; "actor:<name>" non-entity
     FString HitWithoutBridge;  // same trace ignoring the bridge actor
+    // Trace against the bridge actor's colliding components only (LineTraceComponent). Needed because the deck top
+    // and the terrain top can be coplanar, and then the shared trace may report either actor.
+    bool bBridgeOnlyHit = false;
+    double BridgeOnlyZ = 0;
     FString TopOwner, SecondOwner;  // owners of the two highest rendered static-mesh top faces (different owners)
     double TopZ = 0, SecondZ = 0;   // meters; NaN-free: owners are "" when nothing is there
 };

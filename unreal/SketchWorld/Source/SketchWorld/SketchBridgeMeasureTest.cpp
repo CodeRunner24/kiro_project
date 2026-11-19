@@ -72,6 +72,7 @@ bool FSketchBridgeMeasureTest::RunTest(const FString&)
                         auto O=MakeShared<FJsonObject>();
                         O->SetNumberField(TEXT("s"),R4(Sm.S));
                         O->SetStringField(TEXT("hit"),Sm.Hit); O->SetStringField(TEXT("hit_without_bridge"),Sm.HitWithoutBridge);
+                        O->SetBoolField(TEXT("bridge_only_hit"),Sm.bBridgeOnlyHit); O->SetNumberField(TEXT("bridge_only_z"),R4(Sm.BridgeOnlyZ));
                         O->SetStringField(TEXT("top_owner"),Sm.TopOwner); O->SetNumberField(TEXT("top_z"),R4(Sm.TopZ));
                         O->SetStringField(TEXT("second_owner"),Sm.SecondOwner); O->SetNumberField(TEXT("second_z"),R4(Sm.SecondZ));
                         Samples.Add(MakeShared<FJsonValueObject>(O));
