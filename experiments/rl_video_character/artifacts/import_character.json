@@ -1,0 +1,107 @@
+{
+  "source": "D:\\sketchworld_models\\assets\\kenney_mirror\\3d\\mini-characters\\character-male-a.glb",
+  "destination": "/Game/SketchWorld/Kenney/mini_character",
+  "imported_object_paths": [
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/body-mesh_Skeleton.body-mesh_Skeleton",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/body-mesh.body-mesh",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/body-mesh_PhysicsAsset.body-mesh_PhysicsAsset",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/head-mesh.head-mesh",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/head-mesh_PhysicsAsset.head-mesh_PhysicsAsset",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-astatic.character-male-astatic",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-aidle.character-male-aidle",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-awalk.character-male-awalk",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-asprint.character-male-asprint",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-ajump.character-male-ajump",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-afall.character-male-afall",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-acrouch.character-male-acrouch",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-asit.character-male-asit",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-adrive.character-male-adrive",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-adie.character-male-adie",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-apick-up.character-male-apick-up",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-aemote-yes.character-male-aemote-yes",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-aemote-no.character-male-aemote-no",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-aholding-right.character-male-aholding-right",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-aholding-left.character-male-aholding-left",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-aholding-both.character-male-aholding-both",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-aholding-right-shoot.character-male-aholding-right-shoot",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-aholding-left-shoot.character-male-aholding-left-shoot",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-aholding-both-shoot.character-male-aholding-both-shoot",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-aattack-melee-right.character-male-aattack-melee-right",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-aattack-melee-left.character-male-aattack-melee-left",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-aattack-kick-right.character-male-aattack-kick-right",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-aattack-kick-left.character-male-aattack-kick-left",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-ainteract-right.character-male-ainteract-right",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-ainteract-left.character-male-ainteract-left",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-awheelchair-sit.character-male-awheelchair-sit",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-awheelchair-look-left.character-male-awheelchair-look-left",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-awheelchair-look-right.character-male-awheelchair-look-right",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-awheelchair-move-forward.character-male-awheelchair-move-forward",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-awheelchair-move-back.character-male-awheelchair-move-back",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-awheelchair-move-left.character-male-awheelchair-move-left",
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-awheelchair-move-right.character-male-awheelchair-move-right"
+  ],
+  "assets": {
+    "MaterialInstanceConstant": [
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/Materials/colormap.colormap"
+    ],
+    "SkeletalMesh": [
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/body-mesh.body-mesh",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/head-mesh.head-mesh"
+    ],
+    "PhysicsAsset": [
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/body-mesh_PhysicsAsset.body-mesh_PhysicsAsset",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/head-mesh_PhysicsAsset.head-mesh_PhysicsAsset"
+    ],
+    "Skeleton": [
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/body-mesh_Skeleton.body-mesh_Skeleton"
+    ],
+    "AnimSequence": [
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-aattack-kick-left.character-male-aattack-kick-left",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-aattack-kick-right.character-male-aattack-kick-right",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-aattack-melee-left.character-male-aattack-melee-left",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-aattack-melee-right.character-male-aattack-melee-right",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-acrouch.character-male-acrouch",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-adie.character-male-adie",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-adrive.character-male-adrive",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-aemote-no.character-male-aemote-no",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-aemote-yes.character-male-aemote-yes",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-afall.character-male-afall",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-aholding-both-shoot.character-male-aholding-both-shoot",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-aholding-both.character-male-aholding-both",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-aholding-left-shoot.character-male-aholding-left-shoot",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-aholding-left.character-male-aholding-left",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-aholding-right-shoot.character-male-aholding-right-shoot",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-aholding-right.character-male-aholding-right",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-aidle.character-male-aidle",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-ainteract-left.character-male-ainteract-left",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-ainteract-right.character-male-ainteract-right",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-ajump.character-male-ajump",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-apick-up.character-male-apick-up",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-asit.character-male-asit",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-asprint.character-male-asprint",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-astatic.character-male-astatic",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-awalk.character-male-awalk",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-awheelchair-look-left.character-male-awheelchair-look-left",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-awheelchair-look-right.character-male-awheelchair-look-right",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-awheelchair-move-back.character-male-awheelchair-move-back",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-awheelchair-move-forward.character-male-awheelchair-move-forward",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-awheelchair-move-left.character-male-awheelchair-move-left",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-awheelchair-move-right.character-male-awheelchair-move-right",
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/character-male-awheelchair-sit.character-male-awheelchair-sit"
+    ],
+    "Texture2D": [
+      "/Game/SketchWorld/Kenney/mini_character/character-male-a/Textures/colormap.colormap"
+    ]
+  },
+  "bound_textures": {
+    "/Game/SketchWorld/Kenney/mini_character/character-male-a/Materials/colormap.colormap": "/Game/SketchWorld/Kenney/mini_character/character-male-a/Textures/colormap.colormap"
+  },
+  "counts": {
+    "MaterialInstanceConstant": 1,
+    "SkeletalMesh": 2,
+    "PhysicsAsset": 2,
+    "Skeleton": 1,
+    "AnimSequence": 32,
+    "Texture2D": 1
+  }
+}

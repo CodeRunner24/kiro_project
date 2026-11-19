@@ -1,0 +1,12 @@
+{
+  "world": "drawing_rev_b",
+  "revision": 2,
+  "controller": "ppo",
+  "result": "fall",
+  "simulation_s": 3.73,
+  "frames": 94,
+  "wall_s": 28.9,
+  "engine_crashes_before_success": [],
+  "video": "experiments\\rl_video_character\\artifacts\\revb_r2_wide_river\\revb_r2_wide_river.mp4",
+  "note": "rendered run for video; same frozen controller and physics step as the NullRHI playtests"
+}

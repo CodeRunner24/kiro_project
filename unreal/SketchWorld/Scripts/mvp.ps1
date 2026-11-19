@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('Build','Setup','Visuals','ImportAssets','Test','Play','Capture','Drawings')][string]$Action = 'Play',
+    [ValidateSet('Build','Setup','Visuals','ImportAssets','ImportCharacter','Test','Play','Capture','Drawings')][string]$Action = 'Play',
     [string]$EngineRoot = 'D:\epic\UE_5.8'
 )
 $projectDir = Split-Path -Parent $PSScriptRoot
@@ -13,6 +13,7 @@ switch ($Action) {
     'Build' { & "$EngineRoot\Engine\Build\BatchFiles\Build.bat" SketchWorldEditor Win64 Development $projectFile -WaitMutex -NoHotReloadFromIDE }
     'Setup' { & "$EngineRoot\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" $projectFile -run=pythonscript "-script=$PSScriptRoot\setup_demo.py" -unattended -nop4 -NullRHI -nosound "-abslog=$validationDir\setup.log" }
     'Visuals' { & "$EngineRoot\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" $projectFile -run=pythonscript "-script=$PSScriptRoot\setup_visuals.py" -unattended -nop4 -NullRHI -nosound "-abslog=$validationDir\visuals.log" }
+    'ImportCharacter' { & "$EngineRoot\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" $projectFile -run=pythonscript "-script=$PSScriptRoot\import_character.py" -unattended -nop4 -NullRHI -nosound "-abslog=$validationDir\import_character.log" }
     'ImportAssets' { & "$EngineRoot\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" $projectFile -run=pythonscript "-script=$PSScriptRoot\import_assets.py" -unattended -nop4 -NullRHI -nosound "-abslog=$validationDir\import_assets.log" }
     'Test' { & "$EngineRoot\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" $projectFile -unattended -nop4 -NullRHI -nosound '-ExecCmds=Automation RunTests SketchWorld.MVP' '-TestExit=Automation Test Queue Empty' "-ReportExportPath=$validationDir\Automation" "-abslog=$validationDir\tests.log" }
     'Play' { & "$EngineRoot\Engine\Binaries\Win64\UnrealEditor.exe" $projectFile /Game/SketchWorld/Maps/Demo -game -windowed -ResX=1280 -ResY=960 }

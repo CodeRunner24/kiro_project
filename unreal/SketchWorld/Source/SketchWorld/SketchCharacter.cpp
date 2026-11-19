@@ -2,7 +2,10 @@
 #include "SketchWorldBuilder.h"
 #include "SketchEntity.h"
 #include "SketchRLComponent.h"
+#include "SketchTesterVisual.h"
 #include "Camera/CameraComponent.h"
+#include "GameFramework/SpringArmComponent.h"
+#include "Misc/App.h"
 #include "Components/InputComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -31,6 +34,16 @@ void ASketchCharacter::BeginPlay()
     Super::BeginPlay();
     bWalkProbe=FParse::Param(FCommandLine::Get(),TEXT("SketchWalkProbe"));
     GetWorldTimerManager().SetTimerForNextTick(this,&ASketchCharacter::Respawn);
+    // Play mode (no RL bridge, rendering on): the animated mini-character with a third-person camera (R-16).
+    // RL runs (-SketchRLPort) keep the plain capsule; record mode attaches the visual in SketchRLComponent.
+    int32 Port=0; FParse::Value(FCommandLine::Get(),TEXT("SketchRLPort="),Port);
+    if (Port<=0 && FApp::CanEverRender() && USketchTesterVisual::Attach(this))
+    {
+        auto* Arm=NewObject<USpringArmComponent>(this); Arm->SetupAttachment(GetCapsuleComponent()); Arm->RegisterComponent();
+        Arm->TargetArmLength=520; Arm->SocketOffset=FVector(0,0,160); Arm->bUsePawnControlRotation=true; Arm->bDoCollisionTest=false;
+        Camera->AttachToComponent(Arm,FAttachmentTransformRules::SnapToTargetNotIncludingScale,USpringArmComponent::SocketName);
+        Camera->bUsePawnControlRotation=false; Camera->SetRelativeRotation(FRotator(-12,0,0));
+    }
 }
 void ASketchCharacter::Tick(float Delta)
 {

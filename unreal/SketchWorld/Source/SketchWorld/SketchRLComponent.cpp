@@ -1,6 +1,7 @@
 ﻿#include "SketchRLComponent.h"
 #include "SketchWorldBuilder.h"
 #include "SketchEntity.h"
+#include "SketchTesterVisual.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "EngineUtils.h"
@@ -229,16 +230,20 @@ void USketchRLComponent::UpdateChase(ACharacter* C,float Dt)
     {
         bChaseReady=true;
         Cam->bUsePawnControlRotation=false; Cam->SetUsingAbsoluteLocation(true); Cam->SetUsingAbsoluteRotation(true); Cam->SetFieldOfView(75.f);
-        // Visible tester body for recordings only (collision stays the character capsule).
-        auto* Mat=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/SketchWorld/Materials/M_Roof.M_Roof"));
-        auto Part=[&](const TCHAR* Mesh,FVector Loc,FVector Scale)
+        // Visible tester body for recordings only (collision stays the character capsule): the animated CC0
+        // mini-character (R-16); the old capsule-shaped body only if the character assets are not imported.
+        if (!USketchTesterVisual::Attach(C))
         {
-            auto* P=NewObject<UStaticMeshComponent>(C); P->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,Mesh));
-            P->SetupAttachment(C->GetRootComponent()); P->RegisterComponent(); P->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-            P->SetRelativeLocation(Loc); P->SetRelativeScale3D(Scale); if (Mat) P->SetMaterial(0,Mat);
-        };
-        Part(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"),FVector(0,0,-15),FVector(.55,.55,1.2));
-        Part(TEXT("/Engine/BasicShapes/Sphere.Sphere"),FVector(0,0,70),FVector(.42,.42,.42));
+            auto* Mat=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/SketchWorld/Materials/M_Roof.M_Roof"));
+            auto Part=[&](const TCHAR* Mesh,FVector Loc,FVector Scale)
+            {
+                auto* P=NewObject<UStaticMeshComponent>(C); P->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,Mesh));
+                P->SetupAttachment(C->GetRootComponent()); P->RegisterComponent(); P->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                P->SetRelativeLocation(Loc); P->SetRelativeScale3D(Scale); if (Mat) P->SetMaterial(0,Mat);
+            };
+            Part(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"),FVector(0,0,-15),FVector(.55,.55,1.2));
+            Part(TEXT("/Engine/BasicShapes/Sphere.Sphere"),FVector(0,0,70),FVector(.42,.42,.42));
+        }
         Cam->SetWorldLocation(C->GetActorLocation()+FVector(-650,0,330));
     }
     if (auto* PC=UGameplayStatics::GetPlayerController(this,0))
@@ -250,8 +255,10 @@ void USketchRLComponent::UpdateChase(ACharacter* C,float Dt)
     else if (RecordIndex%60==0) UE_LOG(LogTemp,Display,TEXT("SketchRecord no player controller"));
     const FVector V=C->GetVelocity()*FVector(1,1,0);
     if (V.Size()>50) ChaseDir=FMath::Lerp(ChaseDir,V.GetSafeNormal(),FMath::Clamp(Dt*2.5f,0.f,1.f)).GetSafeNormal();
-    const FVector Target=C->GetActorLocation()+FVector(0,0,60);
-    const FVector Eye=Target-ChaseDir*650+FVector(0,0,330);
+    // Visual only: when the tester falls into the river the camera stays above the bank and looks at the water
+    // surface where it went in, instead of following it below the terrain.
+    FVector Target=C->GetActorLocation()+FVector(0,0,60); Target.Z=FMath::Max(Target.Z,0.0);
+    FVector Eye=Target-ChaseDir*650+FVector(0,0,330); Eye.Z=FMath::Max(Eye.Z,330.0);
     Cam->SetWorldLocation(FMath::Lerp(Cam->GetComponentLocation(),Eye,FMath::Clamp(Dt*4.f,0.f,1.f)));
     Cam->SetWorldRotation((Target-Cam->GetComponentLocation()).Rotation());
     if (Frame%2==0)  // 15 frames per simulated second at -fps=30

@@ -32,6 +32,8 @@ to these paths.
 | `tower` | tower-square-base | Castle Kit | tower body (visual; collision is a box) | 996887e98957 |
 | `tower_roof` | tower-hexagon-roof | Castle Kit | tower roof | 6bd3fb7fd806 |
 
+| (tester visual) | character-male-a (skeletal: body-mesh + head-mesh, 32 animations; idle/walk/sprint/jump/fall/die used) | Mini Characters | visible RL tester in recordings and play mode, NoCollision (R-16); imported from the mirror by `Scripts/import_character.py` into `/Game/SketchWorld/Kenney/mini_character` | file `D:\sketchworld_models\assets\kenney_mirror\3d\mini-characters\character-male-a.glb`, 246,916 bytes, SHA-256 77572792bfe2 |
+
 Imported but not referenced by the catalog: `bridge_wood`, `log_large` (Nature Kit), `building-type-a` (City Kit - Suburban).
 
 The Castle Kit models use the kit's `Textures/colormap.png` (imported next to each model). `Scripts/setup_visuals.py` binds it to the
