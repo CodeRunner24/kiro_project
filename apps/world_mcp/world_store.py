@@ -127,8 +127,9 @@ def bridge_checks(entities):
 
     Uses the local river center/width at the bridge's y for curved rivers (R-12).
     The deck ends follow yaw_deg: end x = center x -/+ (L/2)|cos yaw| (R-20).
-    proposed_length_m = min_length_to_reach_both_banks_m + 2 x BANK_MARGIN_M; end_short_of_bank
-    is True when an end lies less than BANK_MARGIN_M over land (R-20).
+    min_length_to_reach_both_banks_m and proposed_length_m = min + 2 x BANK_MARGIN_M are deck lengths (along the deck axis);
+    end_short_of_bank is True when an end lies less than BANK_MARGIN_M over land along the deck axis, i.e. its x over land
+    (west/east_end_over_land_m) is below BANK_MARGIN_M x |cos yaw| (R-20). A deck of proposed_length_m is never flagged.
     Not physical proof (R-06); run_playtest gives the engine result.
     """
     rivers = [e for e in entities if e["type"] == "river"]
@@ -152,7 +153,9 @@ def bridge_checks(entities):
                             min_length_to_reach_both_banks_m=min_len,
                             bank_margin_m=BANK_MARGIN_M,
                             proposed_length_m=round(min_len + 2 * BANK_MARGIN_M, 3),
-                            end_short_of_bank=min(west, east) < BANK_MARGIN_M,
+                            # margin along the deck axis, like min/proposed (x over land = margin x |cos yaw|);
+                            # 1 mm tolerance for the 3-decimal rounding, so a deck of proposed_length_m is not flagged
+                            end_short_of_bank=min(west, east) < BANK_MARGIN_M * c - 1e-3,
                             note="2D precheck only; use run_playtest for the physical result"))
     return out
 

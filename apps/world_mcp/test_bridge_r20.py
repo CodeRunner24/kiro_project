@@ -38,6 +38,15 @@ class BridgeRuleTests(unittest.TestCase):
         self.assertAlmostEqual(c["min_length_to_reach_both_banks_m"], 12.0 / math.cos(math.radians(10)), places=3)
         self.assertAlmostEqual(c["proposed_length_m"], c["min_length_to_reach_both_banks_m"] + 2.0, places=3)
 
+    def test_tilted_deck_of_proposed_length_is_not_flagged(self):  # margin is along the deck axis, like the proposal
+        tilt = [dict(op="update", id="bridge_1", set=dict(yaw_deg=10.0, size_m=[10.0, 4.0, 0.4]))]
+        c = self.store.patch("demo", 1, tilt, "preview")["bridge_checks_after"][0]
+        self.assertTrue(c["end_short_of_bank"])
+        ext = [dict(op="update", id="bridge_1", set=dict(yaw_deg=10.0, size_m=[c["proposed_length_m"], 4.0, 0.4]))]
+        e = self.store.patch("demo", 1, ext, "preview")["bridge_checks_after"][0]
+        self.assertFalse(e["end_short_of_bank"])
+        self.assertAlmostEqual(e["west_end_over_land_m"], math.cos(math.radians(10)), places=2)  # 1.0 m along the deck
+
     def test_short_deck_on_curved_river_is_flagged(self):  # drawing_v3_a-like: deck 1 m longer than the local channel
         self.store.create("v3", "drawing_v3_a")
         b = bridge(self.store, "v3")
