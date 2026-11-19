@@ -1,0 +1,73 @@
+{
+  "name": "PCGToolset.PCGSpatialToolset",
+  "version": "1.0",
+  "description": "PCGSpatial Toolset",
+  "tools": [
+    {
+      "description": "Anlık bir PCG grafiğini belirtilen parametrelerle ateşle ve unut modunda çalıştırır.\n(Doğrudan çağrılmalı: Python bağlamı yürütme bağlamında çağrılamaz.)",
+      "name": "PCGToolset.PCGSpatialToolset.RunPCGInstantGraph",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph": {
+            "type": "object",
+            "title": "/Script/PCG.PCGGraph",
+            "description": "Yürütülecek PCG grafiği.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Grafiğe iletilecek anahtar-değer parametreleri."
+          }
+        },
+        "required": [
+          "graph",
+          "params"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "title": "PCGNodeExecutionMessage",
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string"
+                },
+                "severity": {
+                  "type": "string"
+                },
+                "reporterNode": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "message",
+                "severity",
+                "reporterNode"
+              ]
+            },
+            "description": "Grafiği çalıştırırken oluşturulan düğüm başına yürütme mesajlarının dizisi (sorunsuz başarı durumunda boş)."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    }
+  ]
+}

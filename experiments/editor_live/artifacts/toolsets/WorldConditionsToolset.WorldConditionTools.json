@@ -1,0 +1,142 @@
+{
+  "name": "WorldConditionsToolset.WorldConditionTools",
+  "version": "1.0",
+  "description": "WorldCondition (FWorldConditionQueryDefinition, FWorldConditionBase) yapılarını incele.",
+  "tools": [
+    {
+      "description": "Bir dünya koşulu sorgusunun okunabilir açıklamasını döndürür.",
+      "name": "WorldConditionsToolset.WorldConditionTools.GetQueryDescription",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "queryDefinition": {
+            "type": "object",
+            "title": "WorldConditionQueryDefinition",
+            "description": "Açıklanacak sorgu tanımı.",
+            "properties": {
+              "sharedDefinition": {
+                "title": "SharedStruct",
+                "description": "Dünya koşullarını başlatmak ve yürütmek için kullanılan tanım.\nInitialize() ile düzenleme sırasında düzenlenebilir koşullardan oluşturuldu.",
+                "type": "object"
+              },
+              "schemaClass": {
+                "type": "object",
+                "title": "Class@/Script/WorldConditions.WorldConditionSchema",
+                "description": "SharedDefinition içinde de depolanan tanım şeması.",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "editableConditions": {
+                "type": "array",
+                "items": {
+                  "title": "WorldConditionEditable",
+                  "type": "object",
+                  "properties": {
+                    "expressionDepth": {
+                      "type": "integer",
+                      "description": "İfadenin parantezini kontrol eden ifade derinliği."
+                    },
+                    "operator": {
+                      "type": "string",
+                      "title": "EWorldConditionOperator",
+                      "enum": [
+                        "And",
+                        "Or",
+                        "Copy"
+                      ],
+                      "description": "Koşulun sonuçlarının diğer koşullarla nasıl birleştirildiğini açıklayan işleç."
+                    },
+                    "bInvert": {
+                      "type": "boolean",
+                      "description": "IsTrue tarafından hesaplanan ifadelerin değerinin ters çevrilmesinin gerekli olup olmadığını kontrol eder."
+                    },
+                    "condition": {
+                      "type": "object",
+                      "title": "FInstancedStruct",
+                      "description": "Bir dünya koşulunun örneği.",
+                      "properties": {
+                        "_structType": {
+                          "type": "string",
+                          "description": "UScriptStruct path name for polymorphic type identification (e.g. /Script/Module.StructName)."
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "expressionDepth",
+                    "operator",
+                    "bInvert",
+                    "condition"
+                  ]
+                },
+                "description": "Düzenleme sırasında kullanılan, Initialize() aracılığıyla koşullara dönüştürülen koşullar.\nBunlar işlenmiş derlemeler için temizlenir ancak ara düzeltmeler için yine de kullanılabilir."
+              }
+            },
+            "required": [
+              "sharedDefinition",
+              "schemaClass",
+              "editableConditions"
+            ]
+          }
+        },
+        "required": [
+          "queryDefinition"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "description": "Sorgudaki tüm koşulların metin açıklaması."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Tek bir dünya koşulunun okunabilir açıklamasını döndürür.\nKoşul, FWorldConditionBase'den türetilmiş bir yapı içeren FInstancedStruct olarak geçirilmelidir.",
+      "name": "WorldConditionsToolset.WorldConditionTools.GetConditionDescription",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "condition": {
+            "type": "object",
+            "title": "FInstancedStruct",
+            "description": "Dünya koşulunu barındıran örneklenmiş yapı.",
+            "properties": {
+              "_structType": {
+                "type": "string",
+                "description": "UScriptStruct path name for polymorphic type identification (e.g. /Script/Module.StructName)."
+              }
+            }
+          }
+        },
+        "required": [
+          "condition"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "description": "Koşulun metin açıklaması veya geçersizse boş."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    }
+  ]
+}

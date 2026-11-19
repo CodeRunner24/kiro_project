@@ -1,0 +1,125 @@
+{
+  "name": "EditorToolset.LogsToolset",
+  "version": "1.0",
+  "description": "Unreal Engine çıktı günlüğünü okumak ve günlük kategorisi ayrıntısını kontrol etmek\niçin araçlar sağlar.",
+  "tools": [
+    {
+      "description": "Bir günlük kategorisi için ayrıntı seviyesini ayarlar.",
+      "name": "EditorToolset.LogsToolset.SetVerbosity",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "default": "LogsToolset"
+          },
+          "verbosity": {
+            "type": "string",
+            "description": "Ayrıntı seviyesi: \"NoLogging\", \"Fatal\", \"Error\", \"Warning\", \"Display\", \"Log\", \"Verbose\" veya \"VeryVerbose\" değerlerinden biri."
+          }
+        },
+        "required": [
+          "verbosity"
+        ]
+      }
+    },
+    {
+      "description": "Bir günlük kategorisi için geçerli ayrıntı seviyesini döndürür.",
+      "name": "EditorToolset.LogsToolset.GetVerbosity",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Günlük kategorisi adı, ör. \"LogTemp\".",
+            "default": "LogsToolset"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "description": "Ayrıntı seviyesini dize olarak döndürür: \"NoLogging\", \"Fatal\", \"Error\", \"Warning\", \"Display\", \"Log\", \"Verbose\" veya \"VeryVerbose\" değerlerinden biri. Kategori bulunamazsa kod hatası oluşturur."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Geçerli oturumun günlük dosyasından günlük girişlerini döndürür.",
+      "name": "EditorToolset.LogsToolset.GetLogEntries",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Boş değilse yalnızca bu günlük kategorisinden girişleri döndürür (ör. \"LogTemp\").",
+            "default": "LogsToolset"
+          },
+          "pattern": {
+            "type": "string",
+            "description": "Boş değilse yalnızca metni bu normal ifadeyle eşleşen girişleri döndürür."
+          },
+          "maxEntries": {
+            "type": "integer",
+            "description": "Günlüğün sonundan alınan, döndürülecek maksimum girdi sayısı. Sınır olmaması için 0 değerini geçir. Varsayılan değeri 1000'dir.",
+            "default": 1000
+          }
+        },
+        "required": [
+          "pattern"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Eşleşen günlük girişlerinin kronolojik sıralı listesi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Kayıtlı günlük kategorilerinin sıralanmış bir listesini döndürür.",
+      "name": "EditorToolset.LogsToolset.GetLogCategories",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filter": {
+            "type": "string",
+            "description": "Boş değilse yalnızca adı bu alt dizeyi içeren kategorileri döndürür."
+          }
+        },
+        "required": [
+          "filter"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Günlük kategorisi adlarının sıralanmış listesi (ör. [\"LogBlueprint\", \"LogTemp\"])."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    }
+  ]
+}

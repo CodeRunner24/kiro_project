@@ -1,0 +1,2692 @@
+{
+  "name": "UMGToolSet.UMGToolSet",
+  "version": "1.0",
+  "description": "Yapay zeka odaklı widget oluşturma ve ağaç işleme için UMG widget araç seti.\n\nÖNEMLİ İŞ AKIŞI - bu araç seti tarafından döndürülen her widget ve yuva için:\n  1. Kesin özellik adlarını bulmak için ObjectTools.list_properties(widget) fonksiyonunu çağır.\n  2. ObjectTools.get_properties(widget, [...]) fonksiyonunu bu tam adlarla çağır.\n  3. ObjectTools.set_properties(widget, {...}) fonksiyonunu bu tam adlarla çağır.\nÖzellik adları widget sınıfına göre değişir ve tahmin edilemez - list_properties gereklidir.\n1. adımın atlanması, set_properties’ın sessizce başarısız olmasına veya yanlış özellikler ayarlamasına neden olur.\n\nUObject işaretçilerini döndürür - ToolsetRegistry bunları otomatik olarak {\"refPath\": \"...\"} serileştirir.\nDöndürülen Widget, Yuva ve Üst Öğenin işaretçilerini doğrudan ObjectTools'a veya bu araç setine geri geçir.",
+  "tools": [
+    {
+      "description": "Belirtilen sınıfın yeni bir panel widget'ının içine bir veya daha fazla widget'ı sarar.\nYalnızca seçimdeki köke en yakın widget'lar sarmalanır; diğer seçilen widget'ların alt öğeleri,\nüst öğeleri sarmalanacağı için atlanır. Yeni oluşturulan her sarmalayıcı için bilgi döndürür.\n\nObjectTools.list_properties’ı set_properties çağrılmadan önce özellik adlarını keşfetmek\niçin döndürülen her Widget ve Yuva üzerinde kullan (doldurma, hizalama, bağlantı noktaları vb. panel sınıfına göre değişir).",
+      "name": "UMGToolSet.UMGToolSet.WrapWidgets",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "widgetBlueprint": {
+            "type": "object",
+            "title": "/Script/UMGEditor.WidgetBlueprint",
+            "description": "Değiştirilecek widget blueprint’i.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "widgets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "title": "/Script/UMG.Widget",
+              "properties": {
+                "refPath": {
+                  "type": "string",
+                  "description": "Yumuşak yol dizesi olarak depolanan referans."
+                }
+              },
+              "required": [
+                "refPath"
+              ]
+            },
+            "description": "Sarılacak widget’lar. Tümü WidgetBlueprint’in ağacında olmalıdır."
+          },
+          "wrapperClass": {
+            "type": "object",
+            "title": "Class@/Script/UMG.PanelWidget",
+            "description": "Sarılacak panel widget sınıfı (bir UPanelWidget alt sınıfı olmalıdır).",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "widgetBlueprint",
+          "widgets",
+          "wrapperClass"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "title": "UMGWidgetInfo",
+              "type": "object",
+              "properties": {
+                "widget": {
+                  "type": "object",
+                  "title": "/Script/UMG.Widget",
+                  "description": "Widget örneği. AddWidget'a üst öğe olarak geçir, özellikler için ObjectTools.",
+                  "properties": {
+                    "refPath": {
+                      "type": "string",
+                      "description": "Yumuşak yol dizesi olarak depolanan referans."
+                    }
+                  },
+                  "required": [
+                    "refPath"
+                  ]
+                },
+                "parent": {
+                  "type": "object",
+                  "title": "/Script/UMG.PanelWidget",
+                  "description": "Üst panel widget’ı. Bu, kök widget olduğunda veya bu widget adlandırılmış bir yuvada bulunduğunda nullptr olur (bunun yerine NamedSlotHost'u kontrol et).",
+                  "properties": {
+                    "refPath": {
+                      "type": "string",
+                      "description": "Yumuşak yol dizesi olarak depolanan referans."
+                    }
+                  },
+                  "required": [
+                    "refPath"
+                  ]
+                },
+                "slot": {
+                  "type": "object",
+                  "title": "/Script/UMG.PanelSlot",
+                  "description": "Bu widget için panel yuvası. Yuva özelliklerini (doldurma, hizalama, bağlantılar vb.) okumak/yazmak için ObjectTools’a ilet. Kök widget için nullptr.",
+                  "properties": {
+                    "refPath": {
+                      "type": "string",
+                      "description": "Yumuşak yol dizesi olarak depolanan referans."
+                    }
+                  },
+                  "required": [
+                    "refPath"
+                  ]
+                },
+                "namedSlotHost": {
+                  "type": "object",
+                  "title": "/Script/UMG.Widget",
+                  "description": "Adlandırılmış yuva ana bilgisayarı. Ayarlanırsa, bu widget adlandırılmış yuva içeriğidir; AddWidget yerine bu ana bilgisayarla SetNamedSlotContent’i kullan. Yuva adını bulmak için GetNamedSlots fonksiyonunu çağır.",
+                  "properties": {
+                    "refPath": {
+                      "type": "string",
+                      "description": "Yumuşak yol dizesi olarak depolanan referans."
+                    }
+                  },
+                  "required": [
+                    "refPath"
+                  ]
+                },
+                "widgetClassPath": {
+                  "type": "object",
+                  "title": "Class@/Script/CoreUObject.Object",
+                  "description": "Bu widget için sınıf yolu. Doğrudan AddWidget veya SetNamedSlotContent WidgetClass parametresine ilet.",
+                  "properties": {
+                    "refPath": {
+                      "type": "string",
+                      "description": "Yumuşak yol dizesi olarak depolanan referans."
+                    }
+                  },
+                  "required": [
+                    "refPath"
+                  ]
+                },
+                "widgetName": {
+                  "type": "string",
+                  "description": "Widget örnek adı."
+                },
+                "bIsVariable": {
+                  "type": "boolean",
+                  "description": "Bu widget'ın bir Blueprint değişkeni olarak açığa çıkarılıp çıkarılmadığını belirtir."
+                },
+                "bInherited": {
+                  "type": "boolean",
+                  "description": "Bu widget C++ üst sınıfından miras alınmışsa true."
+                },
+                "uIComponents": {
+                  "type": "array",
+                  "items": {
+                    "title": "UMGUIComponentInfo",
+                    "type": "object",
+                    "properties": {
+                      "component": {
+                        "type": "object",
+                        "title": "/Script/UMG.UIComponent",
+                        "description": "Bileşen arketip örneği. Özelliklerini okumak/yazmak için ObjectTools’u kullan.\n  1. ObjectTools.list_properties(Component) -> tam özellik adlarını al\n  2. ObjectTools.get_properties(Component, [names]) - > geçerli değerleri oku\n 3. ObjectTools.set_properties(Component, {name: value}) -> değerleri yaz",
+                        "properties": {
+                          "refPath": {
+                            "type": "string",
+                            "description": "Yumuşak yol dizesi olarak depolanan referans."
+                          }
+                        },
+                        "required": [
+                          "refPath"
+                        ]
+                      },
+                      "componentClassPath": {
+                        "type": "object",
+                        "title": "Class@/Script/CoreUObject.Object",
+                        "description": "Bu bileşen için sınıf yolu. ComponentClass olarak AddUIComponent, RemoveUIComponent veya MoveUIComponent’a doğrudan ilet.",
+                        "properties": {
+                          "refPath": {
+                            "type": "string",
+                            "description": "Yumuşak yol dizesi olarak depolanan referans."
+                          }
+                        },
+                        "required": [
+                          "refPath"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "component",
+                      "componentClassPath"
+                    ]
+                  },
+                  "description": "Bu widget’a görüntüleme sırasına göre eklenen kullanıcı arayüzü bileşenleri. ComponentClass girdilerini AddUIComponent / RemoveUIComponent / MoveUIComponent’a geri geçir."
+                }
+              },
+              "required": [
+                "widget",
+                "parent",
+                "slot",
+                "namedSlotHost",
+                "widgetClassPath",
+                "widgetName",
+                "bIsVariable",
+                "bInherited",
+                "uIComponents"
+              ]
+            }
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "bIsVariable işaretini ayarlar.",
+      "name": "UMGToolSet.UMGToolSet.ToggleWidgetAsVariable",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "widgetBlueprint": {
+            "type": "object",
+            "title": "/Script/UMGEditor.WidgetBlueprint",
+            "description": "Değiştirilecek widget blueprint’i.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "widget": {
+            "type": "object",
+            "title": "/Script/UMG.Widget",
+            "description": "Güncellenecek widget.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "bIsVariable": {
+            "type": "boolean",
+            "description": "Blueprint değişkeni olarak kullanıma sunmak için true, gizlemek için false."
+          }
+        },
+        "required": [
+          "widgetBlueprint",
+          "widget",
+          "bIsVariable"
+        ]
+      }
+    },
+    {
+      "description": "Adlandırılmış bir yuva için içerik ayarlar. Yuva işaretçisi dahil olmak üzere tam widget bilgisini döndürür.",
+      "name": "UMGToolSet.UMGToolSet.SetNamedSlotContent",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "widgetBlueprint": {
+            "type": "object",
+            "title": "/Script/UMGEditor.WidgetBlueprint",
+            "description": "Değiştirilecek widget blueprint’i.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "hostWidget": {
+            "type": "object",
+            "title": "/Script/UMG.Widget",
+            "description": "Adlandırılmış yuvaya sahip widget veya kök WidgetTree'yi hedeflemek için null.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "slotName": {
+            "type": "string",
+            "description": "Doldurulacak yuvanın adı (örn., \"content\", \"header\")."
+          },
+          "widgetClass": {
+            "type": "object",
+            "title": "Class@/Script/UMG.Widget",
+            "description": "Yuvaya yerleştirilecek widget sınıfı.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "widgetName": {
+            "type": "string",
+            "description": "Yeni widget örneği için ad."
+          }
+        },
+        "required": [
+          "widgetBlueprint",
+          "hostWidget",
+          "slotName",
+          "widgetClass",
+          "widgetName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "title": "UMGWidgetInfo",
+            "type": "object",
+            "properties": {
+              "widget": {
+                "type": "object",
+                "title": "/Script/UMG.Widget",
+                "description": "Widget örneği. AddWidget'a üst öğe olarak geçir, özellikler için ObjectTools.",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "parent": {
+                "type": "object",
+                "title": "/Script/UMG.PanelWidget",
+                "description": "Üst panel widget’ı. Bu, kök widget olduğunda veya bu widget adlandırılmış bir yuvada bulunduğunda nullptr olur (bunun yerine NamedSlotHost'u kontrol et).",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "slot": {
+                "type": "object",
+                "title": "/Script/UMG.PanelSlot",
+                "description": "Bu widget için panel yuvası. Yuva özelliklerini (doldurma, hizalama, bağlantılar vb.) okumak/yazmak için ObjectTools’a ilet. Kök widget için nullptr.",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "namedSlotHost": {
+                "type": "object",
+                "title": "/Script/UMG.Widget",
+                "description": "Adlandırılmış yuva ana bilgisayarı. Ayarlanırsa, bu widget adlandırılmış yuva içeriğidir; AddWidget yerine bu ana bilgisayarla SetNamedSlotContent’i kullan. Yuva adını bulmak için GetNamedSlots fonksiyonunu çağır.",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "widgetClassPath": {
+                "type": "object",
+                "title": "Class@/Script/CoreUObject.Object",
+                "description": "Bu widget için sınıf yolu. Doğrudan AddWidget veya SetNamedSlotContent WidgetClass parametresine ilet.",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "widgetName": {
+                "type": "string",
+                "description": "Widget örnek adı."
+              },
+              "bIsVariable": {
+                "type": "boolean",
+                "description": "Bu widget'ın bir Blueprint değişkeni olarak açığa çıkarılıp çıkarılmadığını belirtir."
+              },
+              "bInherited": {
+                "type": "boolean",
+                "description": "Bu widget C++ üst sınıfından miras alınmışsa true."
+              },
+              "uIComponents": {
+                "type": "array",
+                "items": {
+                  "title": "UMGUIComponentInfo",
+                  "type": "object",
+                  "properties": {
+                    "component": {
+                      "type": "object",
+                      "title": "/Script/UMG.UIComponent",
+                      "description": "Bileşen arketip örneği. Özelliklerini okumak/yazmak için ObjectTools’u kullan.\n  1. ObjectTools.list_properties(Component) -> tam özellik adlarını al\n  2. ObjectTools.get_properties(Component, [names]) - > geçerli değerleri oku\n 3. ObjectTools.set_properties(Component, {name: value}) -> değerleri yaz",
+                      "properties": {
+                        "refPath": {
+                          "type": "string",
+                          "description": "Yumuşak yol dizesi olarak depolanan referans."
+                        }
+                      },
+                      "required": [
+                        "refPath"
+                      ]
+                    },
+                    "componentClassPath": {
+                      "type": "object",
+                      "title": "Class@/Script/CoreUObject.Object",
+                      "description": "Bu bileşen için sınıf yolu. ComponentClass olarak AddUIComponent, RemoveUIComponent veya MoveUIComponent’a doğrudan ilet.",
+                      "properties": {
+                        "refPath": {
+                          "type": "string",
+                          "description": "Yumuşak yol dizesi olarak depolanan referans."
+                        }
+                      },
+                      "required": [
+                        "refPath"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "component",
+                    "componentClassPath"
+                  ]
+                },
+                "description": "Bu widget’a görüntüleme sırasına göre eklenen kullanıcı arayüzü bileşenleri. ComponentClass girdilerini AddUIComponent / RemoveUIComponent / MoveUIComponent’a geri geçir."
+              }
+            },
+            "required": [
+              "widget",
+              "parent",
+              "slot",
+              "namedSlotHost",
+              "widgetClassPath",
+              "widgetName",
+              "bIsVariable",
+              "bInherited",
+              "uIComponents"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Blueprint'in widget ağacındaki bir widget örneğini, farklı bir şablon widget sınıfından oluşturulmuş\nyeni bir örnekle değiştirir. Uyumlu bir tür/imza ile her iki sınıfta da bulunan üyeler için\nreferansları korur: bağlamalar, BP grafik değişkeni referansları, animasyon\nbağlamaları ve temsilci bağlamaları. Yeni sınıfta uyumlu bir karşılığı olmayan üyeler\ndöndürülen raporda listelenir; dış Blueprint’teki bu üyelere yapılan referanslar\nyalnız bırakılmış grafik düğümleri / sarkan bağlamalar haline gelir.",
+      "name": "UMGToolSet.UMGToolSet.ReplaceWidgetWithTemplate",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "widgetBlueprint": {
+            "type": "object",
+            "title": "/Script/UMGEditor.WidgetBlueprint",
+            "description": "Değiştirilecek widget'ı içeren widget blueprint’i.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "widgetToReplace": {
+            "type": "object",
+            "title": "/Script/UMG.Widget",
+            "description": "Değiştirilecek widget örneği (WidgetBlueprint’in ağacında olmalıdır).",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "templateClass": {
+            "type": "object",
+            "title": "Class@/Script/UMG.Widget",
+            "description": "Yerine geçecek öğenin oluşturulacağı widget sınıfı.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "widgetBlueprint",
+          "widgetToReplace",
+          "templateClass"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "title": "WidgetReplacementReport",
+            "description": "bSuccess bayrağının değiştirmenin gerçekleşip gerçekleşmediğini gösterdiği bir rapor döndürür, MissingReferencesWarning işlem gerektiren uyarıları açıklar ve Unmatched* dizileri, yeni sınıfta uyumlu bir karşılığı olmayan üyeleri listeler (*Referenced* alt kümeleri, Blueprint'in bugün gerçekten kullandığı alt kümelerdir).",
+            "type": "object",
+            "properties": {
+              "bSuccess": {
+                "type": "boolean",
+                "description": "Değiştirme işlemi gerçekleştirildiyse true değerini döndürür."
+              },
+              "missingReferencesWarning": {
+                "type": "string",
+                "description": "Yeni sınıftan eksik olan referans verilen özelliklerin/fonksiyonların listesi."
+              },
+              "unmatchedProperties": {
+                "type": "array",
+                "items": {
+                  "title": "WidgetUnmatchedMember",
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "Eski sınıftaki üyenin adı."
+                    },
+                    "reason": {
+                      "type": "string",
+                      "description": "Bu üyenin yeni sınıfta eşleştirilememe nedeni (eksik ad veya tür/imza uyuşmazlığı)."
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "reason"
+                  ]
+                },
+                "description": "Eski sınıfta olup yeni sınıfta eksik olan veya tür uyumsuzluğu bulunan Blueprint görünür özellikleri (üye başına nedenlerle birlikte)."
+              },
+              "unmatchedReferencedProperties": {
+                "type": "array",
+                "items": {
+                  "title": "WidgetUnmatchedMember",
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "Eski sınıftaki üyenin adı."
+                    },
+                    "reason": {
+                      "type": "string",
+                      "description": "Bu üyenin yeni sınıfta eşleştirilememe nedeni (eksik ad veya tür/imza uyuşmazlığı)."
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "reason"
+                  ]
+                },
+                "description": "Dış Blueprint'in bu widget aracılığıyla referans verdiği UnmatchedProperties alt kümesi (grafikler, bağlamalar, animasyon özellik parçaları)."
+              },
+              "unmatchedFunctions": {
+                "type": "array",
+                "items": {
+                  "title": "WidgetUnmatchedMember",
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "Eski sınıftaki üyenin adı."
+                    },
+                    "reason": {
+                      "type": "string",
+                      "description": "Bu üyenin yeni sınıfta eşleştirilememe nedeni (eksik ad veya tür/imza uyuşmazlığı)."
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "reason"
+                  ]
+                },
+                "description": "Eski sınıfta bulunan ancak yeni sınıfta eksik olan veya imza uyumsuzluğu olan BlueprintCallable / BlueprintEvent fonksiyonları ve çoklu yayın temsilcileri (üye başına nedenlerle birlikte)."
+              },
+              "unmatchedReferencedFunctions": {
+                "type": "array",
+                "items": {
+                  "title": "WidgetUnmatchedMember",
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "Eski sınıftaki üyenin adı."
+                    },
+                    "reason": {
+                      "type": "string",
+                      "description": "Bu üyenin yeni sınıfta eşleştirilememe nedeni (eksik ad veya tür/imza uyuşmazlığı)."
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "reason"
+                  ]
+                },
+                "description": "Dış Blueprint grafiklerinin şu anda bu widget aracılığıyla referans verdiği UnmatchedFunctions alt kümesi."
+              }
+            },
+            "required": [
+              "bSuccess",
+              "missingReferencesWarning",
+              "unmatchedProperties",
+              "unmatchedReferencedProperties",
+              "unmatchedFunctions",
+              "unmatchedReferencedFunctions"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir ana bilgisayar widget'ını, adlandırılmış yuvalarından birinin içeriğiyle değiştirir. Ana bilgisayar INamedSlotInterface’i uygulamalıdır.\n(örn., adlandırılmış yuvaları gösteren bir UUserWidget). Yuvanın içerik widget'ı,\nağaçta ana bilgisayarın yerini almak için yukarı taşınır.",
+      "name": "UMGToolSet.UMGToolSet.ReplaceWidgetWithNamedSlot",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "widgetBlueprint": {
+            "type": "object",
+            "title": "/Script/UMGEditor.WidgetBlueprint",
+            "description": "Ana widget'ı içeren widget blueprint'i.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "widgetToReplace": {
+            "type": "object",
+            "title": "/Script/UMG.Widget",
+            "description": "Değiştirilecek ana bilgisayar widget'ı.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "namedSlot": {
+            "type": "string",
+            "description": "İçeriği WidgetToReplace’i değiştiren yuva."
+          }
+        },
+        "required": [
+          "widgetBlueprint",
+          "widgetToReplace",
+          "namedSlot"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "başarılı olduğunda true, doğrulama başarısız olursa false değerini döndürür."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir panel widget’ını ilk alt öğesiyle değiştirir ve paneli ağaçtan kaldırır.\nDeğiştirilecek widget, yalnızca bir alt öğeye sahip bir UPanelWidget olmalıdır.",
+      "name": "UMGToolSet.UMGToolSet.ReplaceWidgetWithChild",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "widgetBlueprint": {
+            "type": "object",
+            "title": "/Script/UMGEditor.WidgetBlueprint",
+            "description": "Panel widget’ını içeren widget blueprint’i.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "widgetToReplace": {
+            "type": "object",
+            "title": "/Script/UMG.Widget",
+            "description": "İlk alt öğesiyle değiştirilecek panel widget'ı.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "widgetBlueprint",
+          "widgetToReplace"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "başarılı olduğunda true, doğrulama başarısız olursa false değerini döndürür."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir widget’ı yeniden adlandırır. Güncellenmiş widget bilgisini veya başarısızlık durumunda boş döndürür.",
+      "name": "UMGToolSet.UMGToolSet.RenameWidget",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "widgetBlueprint": {
+            "type": "object",
+            "title": "/Script/UMGEditor.WidgetBlueprint",
+            "description": "Değiştirilecek widget blueprint’i.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "widget": {
+            "type": "object",
+            "title": "/Script/UMG.Widget",
+            "description": "Yeniden adlandırılacak widget.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "newDisplayName": {
+            "type": "string",
+            "description": "Yeni görünen ad."
+          }
+        },
+        "required": [
+          "widgetBlueprint",
+          "widget",
+          "newDisplayName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "title": "UMGWidgetInfo",
+            "type": "object",
+            "properties": {
+              "widget": {
+                "type": "object",
+                "title": "/Script/UMG.Widget",
+                "description": "Widget örneği. AddWidget'a üst öğe olarak geçir, özellikler için ObjectTools.",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "parent": {
+                "type": "object",
+                "title": "/Script/UMG.PanelWidget",
+                "description": "Üst panel widget’ı. Bu, kök widget olduğunda veya bu widget adlandırılmış bir yuvada bulunduğunda nullptr olur (bunun yerine NamedSlotHost'u kontrol et).",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "slot": {
+                "type": "object",
+                "title": "/Script/UMG.PanelSlot",
+                "description": "Bu widget için panel yuvası. Yuva özelliklerini (doldurma, hizalama, bağlantılar vb.) okumak/yazmak için ObjectTools’a ilet. Kök widget için nullptr.",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "namedSlotHost": {
+                "type": "object",
+                "title": "/Script/UMG.Widget",
+                "description": "Adlandırılmış yuva ana bilgisayarı. Ayarlanırsa, bu widget adlandırılmış yuva içeriğidir; AddWidget yerine bu ana bilgisayarla SetNamedSlotContent’i kullan. Yuva adını bulmak için GetNamedSlots fonksiyonunu çağır.",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "widgetClassPath": {
+                "type": "object",
+                "title": "Class@/Script/CoreUObject.Object",
+                "description": "Bu widget için sınıf yolu. Doğrudan AddWidget veya SetNamedSlotContent WidgetClass parametresine ilet.",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "widgetName": {
+                "type": "string",
+                "description": "Widget örnek adı."
+              },
+              "bIsVariable": {
+                "type": "boolean",
+                "description": "Bu widget'ın bir Blueprint değişkeni olarak açığa çıkarılıp çıkarılmadığını belirtir."
+              },
+              "bInherited": {
+                "type": "boolean",
+                "description": "Bu widget C++ üst sınıfından miras alınmışsa true."
+              },
+              "uIComponents": {
+                "type": "array",
+                "items": {
+                  "title": "UMGUIComponentInfo",
+                  "type": "object",
+                  "properties": {
+                    "component": {
+                      "type": "object",
+                      "title": "/Script/UMG.UIComponent",
+                      "description": "Bileşen arketip örneği. Özelliklerini okumak/yazmak için ObjectTools’u kullan.\n  1. ObjectTools.list_properties(Component) -> tam özellik adlarını al\n  2. ObjectTools.get_properties(Component, [names]) - > geçerli değerleri oku\n 3. ObjectTools.set_properties(Component, {name: value}) -> değerleri yaz",
+                      "properties": {
+                        "refPath": {
+                          "type": "string",
+                          "description": "Yumuşak yol dizesi olarak depolanan referans."
+                        }
+                      },
+                      "required": [
+                        "refPath"
+                      ]
+                    },
+                    "componentClassPath": {
+                      "type": "object",
+                      "title": "Class@/Script/CoreUObject.Object",
+                      "description": "Bu bileşen için sınıf yolu. ComponentClass olarak AddUIComponent, RemoveUIComponent veya MoveUIComponent’a doğrudan ilet.",
+                      "properties": {
+                        "refPath": {
+                          "type": "string",
+                          "description": "Yumuşak yol dizesi olarak depolanan referans."
+                        }
+                      },
+                      "required": [
+                        "refPath"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "component",
+                    "componentClassPath"
+                  ]
+                },
+                "description": "Bu widget’a görüntüleme sırasına göre eklenen kullanıcı arayüzü bileşenleri. ComponentClass girdilerini AddUIComponent / RemoveUIComponent / MoveUIComponent’a geri geçir."
+              }
+            },
+            "required": [
+              "widget",
+              "parent",
+              "slot",
+              "namedSlotHost",
+              "widgetClassPath",
+              "widgetName",
+              "bIsVariable",
+              "bInherited",
+              "uIComponents"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir widget’ı ve alt öğelerini ağaçtan kaldırır.",
+      "name": "UMGToolSet.UMGToolSet.RemoveWidget",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "widgetBlueprint": {
+            "type": "object",
+            "title": "/Script/UMGEditor.WidgetBlueprint",
+            "description": "Değiştirilecek widget blueprint’i.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "widget": {
+            "type": "object",
+            "title": "/Script/UMG.Widget",
+            "description": "Kaldırılacak widget (alt öğeleriyle birlikte).",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "widgetBlueprint",
+          "widget"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Belirtilen sınıftan bir UI bileşenini adlandırılmış widget’tan kaldırır.",
+      "name": "UMGToolSet.UMGToolSet.RemoveUIComponent",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "widgetBlueprint": {
+            "type": "object",
+            "title": "/Script/UMGEditor.WidgetBlueprint",
+            "description": "Değiştirilecek widget blueprint’i.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "widgetName": {
+            "type": "string",
+            "description": "Bileşenin kaldırılacağı widget örneğinin adı."
+          },
+          "componentClass": {
+            "type": "object",
+            "title": "Class@/Script/UMG.UIComponent",
+            "description": "Kaldırılacak UIComponent alt sınıfı.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "widgetBlueprint",
+          "widgetName",
+          "componentClass"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "Bileşen kaldırıldıysa true, bulunamadıysa false değerini döndürür."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Belirtilen konumda bir widget'ı yeni bir üst panele taşır. Yeni yuva ile güncellenmiş widget bilgisini döndürür.",
+      "name": "UMGToolSet.UMGToolSet.MoveWidget",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "widgetBlueprint": {
+            "type": "object",
+            "title": "/Script/UMGEditor.WidgetBlueprint",
+            "description": "Değiştirilecek widget blueprint’i.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "widget": {
+            "type": "object",
+            "title": "/Script/UMG.Widget",
+            "description": "Taşınacak widget.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "newParent": {
+            "type": "object",
+            "title": "/Script/UMG.PanelWidget",
+            "description": "Hedef panel widget'ı.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "childIndex": {
+            "type": "integer",
+            "description": "Yeni üst öğenin alt öğe listesindeki konum (0 = ilk alt öğe). -1 (varsayılan) sona ekler.",
+            "default": -1
+          }
+        },
+        "required": [
+          "widgetBlueprint",
+          "widget",
+          "newParent"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "title": "UMGWidgetInfo",
+            "type": "object",
+            "properties": {
+              "widget": {
+                "type": "object",
+                "title": "/Script/UMG.Widget",
+                "description": "Widget örneği. AddWidget'a üst öğe olarak geçir, özellikler için ObjectTools.",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "parent": {
+                "type": "object",
+                "title": "/Script/UMG.PanelWidget",
+                "description": "Üst panel widget’ı. Bu, kök widget olduğunda veya bu widget adlandırılmış bir yuvada bulunduğunda nullptr olur (bunun yerine NamedSlotHost'u kontrol et).",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "slot": {
+                "type": "object",
+                "title": "/Script/UMG.PanelSlot",
+                "description": "Bu widget için panel yuvası. Yuva özelliklerini (doldurma, hizalama, bağlantılar vb.) okumak/yazmak için ObjectTools’a ilet. Kök widget için nullptr.",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "namedSlotHost": {
+                "type": "object",
+                "title": "/Script/UMG.Widget",
+                "description": "Adlandırılmış yuva ana bilgisayarı. Ayarlanırsa, bu widget adlandırılmış yuva içeriğidir; AddWidget yerine bu ana bilgisayarla SetNamedSlotContent’i kullan. Yuva adını bulmak için GetNamedSlots fonksiyonunu çağır.",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "widgetClassPath": {
+                "type": "object",
+                "title": "Class@/Script/CoreUObject.Object",
+                "description": "Bu widget için sınıf yolu. Doğrudan AddWidget veya SetNamedSlotContent WidgetClass parametresine ilet.",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "widgetName": {
+                "type": "string",
+                "description": "Widget örnek adı."
+              },
+              "bIsVariable": {
+                "type": "boolean",
+                "description": "Bu widget'ın bir Blueprint değişkeni olarak açığa çıkarılıp çıkarılmadığını belirtir."
+              },
+              "bInherited": {
+                "type": "boolean",
+                "description": "Bu widget C++ üst sınıfından miras alınmışsa true."
+              },
+              "uIComponents": {
+                "type": "array",
+                "items": {
+                  "title": "UMGUIComponentInfo",
+                  "type": "object",
+                  "properties": {
+                    "component": {
+                      "type": "object",
+                      "title": "/Script/UMG.UIComponent",
+                      "description": "Bileşen arketip örneği. Özelliklerini okumak/yazmak için ObjectTools’u kullan.\n  1. ObjectTools.list_properties(Component) -> tam özellik adlarını al\n  2. ObjectTools.get_properties(Component, [names]) - > geçerli değerleri oku\n 3. ObjectTools.set_properties(Component, {name: value}) -> değerleri yaz",
+                      "properties": {
+                        "refPath": {
+                          "type": "string",
+                          "description": "Yumuşak yol dizesi olarak depolanan referans."
+                        }
+                      },
+                      "required": [
+                        "refPath"
+                      ]
+                    },
+                    "componentClassPath": {
+                      "type": "object",
+                      "title": "Class@/Script/CoreUObject.Object",
+                      "description": "Bu bileşen için sınıf yolu. ComponentClass olarak AddUIComponent, RemoveUIComponent veya MoveUIComponent’a doğrudan ilet.",
+                      "properties": {
+                        "refPath": {
+                          "type": "string",
+                          "description": "Yumuşak yol dizesi olarak depolanan referans."
+                        }
+                      },
+                      "required": [
+                        "refPath"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "component",
+                    "componentClassPath"
+                  ]
+                },
+                "description": "Bu widget’a görüntüleme sırasına göre eklenen kullanıcı arayüzü bileşenleri. ComponentClass girdilerini AddUIComponent / RemoveUIComponent / MoveUIComponent’a geri geçir."
+              }
+            },
+            "required": [
+              "widget",
+              "parent",
+              "slot",
+              "namedSlotHost",
+              "widgetClassPath",
+              "widgetName",
+              "bIsVariable",
+              "bInherited",
+              "uIComponents"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Aynı widget üzerinde bir UI bileşenini başka bir bileşenin önüne veya arkasına taşır.",
+      "name": "UMGToolSet.UMGToolSet.MoveUIComponent",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "widgetBlueprint": {
+            "type": "object",
+            "title": "/Script/UMGEditor.WidgetBlueprint",
+            "description": "Değiştirilecek widget blueprint’i.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "widgetName": {
+            "type": "string",
+            "description": "Bileşeninin taşınacağı widget örneğinin adı."
+          },
+          "componentClassToMove": {
+            "type": "object",
+            "title": "Class@/Script/UMG.UIComponent",
+            "description": "Yeniden sıralanacak UIComponent alt sınıfı.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "relativeToComponentClass": {
+            "type": "object",
+            "title": "Class@/Script/UMG.UIComponent",
+            "description": "Göreceli olarak taşınacak UIComponent alt sınıfı.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "bMoveAfter": {
+            "type": "boolean",
+            "description": "RelativeToComponentClass'tan sonra yerleştirmek için true, önce yerleştirmek için false değerini döndürür."
+          }
+        },
+        "required": [
+          "widgetBlueprint",
+          "widgetName",
+          "componentClassToMove",
+          "relativeToComponentClass",
+          "bMoveAfter"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "Bileşen taşınmışsa true, bileşenlerden herhangi biri bulunamadıysa false değerini döndürür."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Mevcut widget sınıflarını listeler, isteğe bağlı olarak ad alt dizesine göre filtrelenir.",
+      "name": "UMGToolSet.UMGToolSet.ListWidgetClasses",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filter": {
+            "type": "string",
+            "description": "Sınıf adlarıyla eşleşecek filtre alt dizesi. Tüm sınıfları döndürmek için boş dize geçir."
+          }
+        },
+        "required": [
+          "filter"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "title": "UMGWidgetClassEntry",
+              "type": "object",
+              "properties": {
+                "widgetClass": {
+                  "type": "object",
+                  "title": "Class@/Script/UMG.Widget",
+                  "description": "Widget sınıfı.",
+                  "properties": {
+                    "refPath": {
+                      "type": "string",
+                      "description": "Yumuşak yol dizesi olarak depolanan referans."
+                    }
+                  },
+                  "required": [
+                    "refPath"
+                  ]
+                },
+                "bIsPanel": {
+                  "type": "boolean",
+                  "description": "Bu sınıfın bir panel olup olmadığını belirtir (alt öğeler içerebilir)."
+                },
+                "category": {
+                  "type": "string",
+                  "description": "Bu widget sınıfının kategorisi."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Widget'ın nasıl kullanıldığı ve ne zaman kullanılacağı hakkında daha fazla bilgi içerebilecek bu widget sınıfının açıklaması."
+                }
+              },
+              "required": [
+                "widgetClass",
+                "bIsPanel",
+                "category",
+                "description"
+              ]
+            }
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir içerik klasöründeki widget blueprint’lerini listeler.",
+      "name": "UMGToolSet.UMGToolSet.ListWidgetBlueprints",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "folderPath": {
+            "type": "string",
+            "description": "Aranacak içerik klasörü, örn. \"/Game/UI\". Yinelemeli olarak arar."
+          }
+        },
+        "required": [
+          "folderPath"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "title": "/Script/CoreUObject.Object",
+              "properties": {
+                "refPath": {
+                  "type": "string",
+                  "description": "Yumuşak yol dizesi olarak depolanan referans."
+                }
+              },
+              "required": [
+                "refPath"
+              ]
+            }
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Widget ağacının maksimum derinliğini döndürür. Derinlik: Alt öğesi olmayan kök = 0; kök + alt öğeler = 1; vb.",
+      "name": "UMGToolSet.UMGToolSet.GetWidgetTreeDepth",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "widgetBlueprint": {
+            "type": "object",
+            "title": "/Script/UMGEditor.WidgetBlueprint",
+            "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "startWidget": {
+            "type": "object",
+            "title": "/Script/UMG.Widget",
+            "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "widgetBlueprint"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "integer",
+            "description": "Derinliği int32 olarak döndürür; hata durumunda -1."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Blueprint bilgisini ve tüm widget'ları derinlik öncelikli sırada döndürür.\nHer bir üst öğe içindeki alt öğeler kendi panel yuvası sıralarındadır; bu, tasarımcıda gösterilen hiyerarşi sırasıdır.\nBilgi, ParentClass'ı (CreateWidgetBlueprint'e ilet) ve RootWidgetClass'ı içerir.\nObjectTools.list_properties’ı set_properties çağrılmadan önce özellik adlarını almak için döndürülen her Widget ve Yuvada kullan.",
+      "name": "UMGToolSet.UMGToolSet.GetWidgets",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "widgetBlueprint": {
+            "type": "object",
+            "title": "/Script/UMGEditor.WidgetBlueprint",
+            "description": "Widget blueprint öğesi (örn. \"/Game/UI/WBP_MyWidget\"), \"_C\" soneki hariç.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "widgetBlueprint"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "title": "UMGWidgetTreeInfo",
+            "type": "object",
+            "properties": {
+              "info": {
+                "title": "UMGWidgetBlueprintInfo",
+                "description": "Blueprint seviyesi bilgisi: üst sınıf, kök widget sınıfı, sayımlar.",
+                "type": "object",
+                "properties": {
+                  "parentClass": {
+                    "type": "object",
+                    "title": "Class@/Script/UMG.UserWidget",
+                    "description": "Bu widget blueprint’inin üst sınıfı. Doğrudan CreateWidgetBlueprint'in ParentClass parametresine ilet.",
+                    "properties": {
+                      "refPath": {
+                        "type": "string",
+                        "description": "Yumuşak yol dizesi olarak depolanan referans."
+                      }
+                    },
+                    "required": [
+                      "refPath"
+                    ]
+                  },
+                  "rootWidgetClass": {
+                    "type": "object",
+                    "title": "Class@/Script/UMG.Widget",
+                    "description": "Kök widget sınıfı.",
+                    "properties": {
+                      "refPath": {
+                        "type": "string",
+                        "description": "Yumuşak yol dizesi olarak depolanan referans."
+                      }
+                    },
+                    "required": [
+                      "refPath"
+                    ]
+                  },
+                  "widgetCount": {
+                    "type": "integer",
+                    "description": "Ağaçtaki toplam widget sayısı."
+                  },
+                  "inheritedWidgetCount": {
+                    "type": "integer",
+                    "description": "Devralınan widget’ların sayısı (C++ üst sınıfından)."
+                  },
+                  "namedSlotCount": {
+                    "type": "integer",
+                    "description": "Adlandırılmış yuva bağlamalarının sayısı."
+                  }
+                },
+                "required": [
+                  "parentClass",
+                  "rootWidgetClass",
+                  "widgetCount",
+                  "inheritedWidgetCount",
+                  "namedSlotCount"
+                ]
+              },
+              "widgets": {
+                "type": "array",
+                "items": {
+                  "title": "UMGWidgetInfo",
+                  "type": "object",
+                  "properties": {
+                    "widget": {
+                      "type": "object",
+                      "title": "/Script/UMG.Widget",
+                      "description": "Widget örneği. AddWidget'a üst öğe olarak geçir, özellikler için ObjectTools.",
+                      "properties": {
+                        "refPath": {
+                          "type": "string",
+                          "description": "Yumuşak yol dizesi olarak depolanan referans."
+                        }
+                      },
+                      "required": [
+                        "refPath"
+                      ]
+                    },
+                    "parent": {
+                      "type": "object",
+                      "title": "/Script/UMG.PanelWidget",
+                      "description": "Üst panel widget’ı. Bu, kök widget olduğunda veya bu widget adlandırılmış bir yuvada bulunduğunda nullptr olur (bunun yerine NamedSlotHost'u kontrol et).",
+                      "properties": {
+                        "refPath": {
+                          "type": "string",
+                          "description": "Yumuşak yol dizesi olarak depolanan referans."
+                        }
+                      },
+                      "required": [
+                        "refPath"
+                      ]
+                    },
+                    "slot": {
+                      "type": "object",
+                      "title": "/Script/UMG.PanelSlot",
+                      "description": "Bu widget için panel yuvası. Yuva özelliklerini (doldurma, hizalama, bağlantılar vb.) okumak/yazmak için ObjectTools’a ilet. Kök widget için nullptr.",
+                      "properties": {
+                        "refPath": {
+                          "type": "string",
+                          "description": "Yumuşak yol dizesi olarak depolanan referans."
+                        }
+                      },
+                      "required": [
+                        "refPath"
+                      ]
+                    },
+                    "namedSlotHost": {
+                      "type": "object",
+                      "title": "/Script/UMG.Widget",
+                      "description": "Adlandırılmış yuva ana bilgisayarı. Ayarlanırsa, bu widget adlandırılmış yuva içeriğidir; AddWidget yerine bu ana bilgisayarla SetNamedSlotContent’i kullan. Yuva adını bulmak için GetNamedSlots fonksiyonunu çağır.",
+                      "properties": {
+                        "refPath": {
+                          "type": "string",
+                          "description": "Yumuşak yol dizesi olarak depolanan referans."
+                        }
+                      },
+                      "required": [
+                        "refPath"
+                      ]
+                    },
+                    "widgetClassPath": {
+                      "type": "object",
+                      "title": "Class@/Script/CoreUObject.Object",
+                      "description": "Bu widget için sınıf yolu. Doğrudan AddWidget veya SetNamedSlotContent WidgetClass parametresine ilet.",
+                      "properties": {
+                        "refPath": {
+                          "type": "string",
+                          "description": "Yumuşak yol dizesi olarak depolanan referans."
+                        }
+                      },
+                      "required": [
+                        "refPath"
+                      ]
+                    },
+                    "widgetName": {
+                      "type": "string",
+                      "description": "Widget örnek adı."
+                    },
+                    "bIsVariable": {
+                      "type": "boolean",
+                      "description": "Bu widget'ın bir Blueprint değişkeni olarak açığa çıkarılıp çıkarılmadığını belirtir."
+                    },
+                    "bInherited": {
+                      "type": "boolean",
+                      "description": "Bu widget C++ üst sınıfından miras alınmışsa true."
+                    },
+                    "uIComponents": {
+                      "type": "array",
+                      "items": {
+                        "title": "UMGUIComponentInfo",
+                        "type": "object",
+                        "properties": {
+                          "component": {
+                            "type": "object",
+                            "title": "/Script/UMG.UIComponent",
+                            "description": "Bileşen arketip örneği. Özelliklerini okumak/yazmak için ObjectTools’u kullan.\n  1. ObjectTools.list_properties(Component) -> tam özellik adlarını al\n  2. ObjectTools.get_properties(Component, [names]) - > geçerli değerleri oku\n 3. ObjectTools.set_properties(Component, {name: value}) -> değerleri yaz",
+                            "properties": {
+                              "refPath": {
+                                "type": "string",
+                                "description": "Yumuşak yol dizesi olarak depolanan referans."
+                              }
+                            },
+                            "required": [
+                              "refPath"
+                            ]
+                          },
+                          "componentClassPath": {
+                            "type": "object",
+                            "title": "Class@/Script/CoreUObject.Object",
+                            "description": "Bu bileşen için sınıf yolu. ComponentClass olarak AddUIComponent, RemoveUIComponent veya MoveUIComponent’a doğrudan ilet.",
+                            "properties": {
+                              "refPath": {
+                                "type": "string",
+                                "description": "Yumuşak yol dizesi olarak depolanan referans."
+                              }
+                            },
+                            "required": [
+                              "refPath"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "component",
+                          "componentClassPath"
+                        ]
+                      },
+                      "description": "Bu widget’a görüntüleme sırasına göre eklenen kullanıcı arayüzü bileşenleri. ComponentClass girdilerini AddUIComponent / RemoveUIComponent / MoveUIComponent’a geri geçir."
+                    }
+                  },
+                  "required": [
+                    "widget",
+                    "parent",
+                    "slot",
+                    "namedSlotHost",
+                    "widgetClassPath",
+                    "widgetName",
+                    "bIsVariable",
+                    "bInherited",
+                    "uIComponents"
+                  ]
+                },
+                "description": "Tüm widget'lar derinlik öncelikli sırada. Üst işaretçi, hiyerarşiyi gösterir."
+              }
+            },
+            "required": [
+              "info",
+              "widgets"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Ağaçtaki her bir widget'ın tüm özelliklerinin boşaltması.\nHer satır: [N] Type Name  Prop:Value ...  slot:(SlotProp:Value ...)\nN, result.Widgets içindeki 0 tabanlı dizindir. Metin ayrıştırması olmadan widget referansını almak için result.Widgets[N] kullan.\n\nGetTaggedWidgetDescription ile aynı girinti formatı; widget başına daha zengin ayrıntı.",
+      "name": "UMGToolSet.UMGToolSet.GetWidgetDescription",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "widgetBlueprint": {
+            "type": "object",
+            "title": "/Script/UMGEditor.WidgetBlueprint",
+            "description": "WBP öğesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "startWidget": {
+            "type": "object",
+            "title": "/Script/UMG.Widget",
+            "description": "nullptr = Kökten tam ağaç.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ],
+            "default": null
+          },
+          "maxDepth": {
+            "type": "integer",
+            "description": "1 = sınır yok; 0 = yalnızca StartWidget; N = N bölüm.",
+            "default": -1
+          }
+        },
+        "required": [
+          "widgetBlueprint"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "title": "UMGWidgetDescriptionResult",
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string",
+                "description": "İnsan tarafından okunabilir ağaç. Her satırın başında [N] vardır, burada N, widget'lara yönelik 0 tabanlı dizindir."
+              },
+              "widgets": {
+                "type": "array",
+                "items": {
+                  "title": "UMGWidgetInfo",
+                  "type": "object",
+                  "properties": {
+                    "widget": {
+                      "type": "object",
+                      "title": "/Script/UMG.Widget",
+                      "description": "Widget örneği. AddWidget'a üst öğe olarak geçir, özellikler için ObjectTools.",
+                      "properties": {
+                        "refPath": {
+                          "type": "string",
+                          "description": "Yumuşak yol dizesi olarak depolanan referans."
+                        }
+                      },
+                      "required": [
+                        "refPath"
+                      ]
+                    },
+                    "parent": {
+                      "type": "object",
+                      "title": "/Script/UMG.PanelWidget",
+                      "description": "Üst panel widget’ı. Bu, kök widget olduğunda veya bu widget adlandırılmış bir yuvada bulunduğunda nullptr olur (bunun yerine NamedSlotHost'u kontrol et).",
+                      "properties": {
+                        "refPath": {
+                          "type": "string",
+                          "description": "Yumuşak yol dizesi olarak depolanan referans."
+                        }
+                      },
+                      "required": [
+                        "refPath"
+                      ]
+                    },
+                    "slot": {
+                      "type": "object",
+                      "title": "/Script/UMG.PanelSlot",
+                      "description": "Bu widget için panel yuvası. Yuva özelliklerini (doldurma, hizalama, bağlantılar vb.) okumak/yazmak için ObjectTools’a ilet. Kök widget için nullptr.",
+                      "properties": {
+                        "refPath": {
+                          "type": "string",
+                          "description": "Yumuşak yol dizesi olarak depolanan referans."
+                        }
+                      },
+                      "required": [
+                        "refPath"
+                      ]
+                    },
+                    "namedSlotHost": {
+                      "type": "object",
+                      "title": "/Script/UMG.Widget",
+                      "description": "Adlandırılmış yuva ana bilgisayarı. Ayarlanırsa, bu widget adlandırılmış yuva içeriğidir; AddWidget yerine bu ana bilgisayarla SetNamedSlotContent’i kullan. Yuva adını bulmak için GetNamedSlots fonksiyonunu çağır.",
+                      "properties": {
+                        "refPath": {
+                          "type": "string",
+                          "description": "Yumuşak yol dizesi olarak depolanan referans."
+                        }
+                      },
+                      "required": [
+                        "refPath"
+                      ]
+                    },
+                    "widgetClassPath": {
+                      "type": "object",
+                      "title": "Class@/Script/CoreUObject.Object",
+                      "description": "Bu widget için sınıf yolu. Doğrudan AddWidget veya SetNamedSlotContent WidgetClass parametresine ilet.",
+                      "properties": {
+                        "refPath": {
+                          "type": "string",
+                          "description": "Yumuşak yol dizesi olarak depolanan referans."
+                        }
+                      },
+                      "required": [
+                        "refPath"
+                      ]
+                    },
+                    "widgetName": {
+                      "type": "string",
+                      "description": "Widget örnek adı."
+                    },
+                    "bIsVariable": {
+                      "type": "boolean",
+                      "description": "Bu widget'ın bir Blueprint değişkeni olarak açığa çıkarılıp çıkarılmadığını belirtir."
+                    },
+                    "bInherited": {
+                      "type": "boolean",
+                      "description": "Bu widget C++ üst sınıfından miras alınmışsa true."
+                    },
+                    "uIComponents": {
+                      "type": "array",
+                      "items": {
+                        "title": "UMGUIComponentInfo",
+                        "type": "object",
+                        "properties": {
+                          "component": {
+                            "type": "object",
+                            "title": "/Script/UMG.UIComponent",
+                            "description": "Bileşen arketip örneği. Özelliklerini okumak/yazmak için ObjectTools’u kullan.\n  1. ObjectTools.list_properties(Component) -> tam özellik adlarını al\n  2. ObjectTools.get_properties(Component, [names]) - > geçerli değerleri oku\n 3. ObjectTools.set_properties(Component, {name: value}) -> değerleri yaz",
+                            "properties": {
+                              "refPath": {
+                                "type": "string",
+                                "description": "Yumuşak yol dizesi olarak depolanan referans."
+                              }
+                            },
+                            "required": [
+                              "refPath"
+                            ]
+                          },
+                          "componentClassPath": {
+                            "type": "object",
+                            "title": "Class@/Script/CoreUObject.Object",
+                            "description": "Bu bileşen için sınıf yolu. ComponentClass olarak AddUIComponent, RemoveUIComponent veya MoveUIComponent’a doğrudan ilet.",
+                            "properties": {
+                              "refPath": {
+                                "type": "string",
+                                "description": "Yumuşak yol dizesi olarak depolanan referans."
+                              }
+                            },
+                            "required": [
+                              "refPath"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "component",
+                          "componentClassPath"
+                        ]
+                      },
+                      "description": "Bu widget’a görüntüleme sırasına göre eklenen kullanıcı arayüzü bileşenleri. ComponentClass girdilerini AddUIComponent / RemoveUIComponent / MoveUIComponent’a geri geçir."
+                    }
+                  },
+                  "required": [
+                    "widget",
+                    "parent",
+                    "slot",
+                    "namedSlotHost",
+                    "widgetClassPath",
+                    "widgetName",
+                    "bIsVariable",
+                    "bInherited",
+                    "uIComponents"
+                  ]
+                },
+                "description": "Düz yürüme sırası listesi. result.Widgets[N], Açıklamadaki [N] satırına karşılık gelir. GetWidgets ile aynı girdiler."
+              }
+            },
+            "required": [
+              "description",
+              "widgets"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Tek bir widget sınıfı için Kategoriyi, Açıklamayı ve bir Panel olup olmadığını döndürür.\nListWidgetClasses ile aynı giriş başına veriler, ancak her UClass'ı taramadan\nçağırıcıların zaten sahip oldukları bir sınıfı sorgulamasına izin verir. WidgetClass null ise, boş bir girdi döndürür.\nAçıklama ve Kategoriden sınıf hakkında daha fazla bilgi almak için kullanılabilir.",
+      "name": "UMGToolSet.UMGToolSet.GetWidgetClassInfo",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "widgetClass": {
+            "type": "object",
+            "title": "Class@/Script/UMG.Widget",
+            "description": "İncelenecek widget sınıfı.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "widgetClass"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "title": "UMGWidgetClassEntry",
+            "type": "object",
+            "properties": {
+              "widgetClass": {
+                "type": "object",
+                "title": "Class@/Script/UMG.Widget",
+                "description": "Widget sınıfı.",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "bIsPanel": {
+                "type": "boolean",
+                "description": "Bu sınıfın bir panel olup olmadığını belirtir (alt öğeler içerebilir)."
+              },
+              "category": {
+                "type": "string",
+                "description": "Bu widget sınıfının kategorisi."
+              },
+              "description": {
+                "type": "string",
+                "description": "Widget'ın nasıl kullanıldığı ve ne zaman kullanılacağı hakkında daha fazla bilgi içerebilecek bu widget sınıfının açıklaması."
+              }
+            },
+            "required": [
+              "widgetClass",
+              "bIsPanel",
+              "category",
+              "description"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Ağaç hiyerarşisinden ayrı olarak adlandırılmış yuva bağlamalarını döndürür.",
+      "name": "UMGToolSet.UMGToolSet.GetNamedSlots",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "widgetBlueprint": {
+            "type": "object",
+            "title": "/Script/UMGEditor.WidgetBlueprint",
+            "description": "Sorgulanacak widget blueprint’i.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "widgetBlueprint"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "title": "UMGNamedSlotEntry",
+              "type": "object",
+              "properties": {
+                "slotName": {
+                  "type": "string",
+                  "description": "Yuva adı (ör. \"içerik\", \"başlık\")."
+                },
+                "hostWidget": {
+                  "type": "object",
+                  "title": "/Script/UMG.Widget",
+                  "description": "Yuvanın sahibi olan ana widget. nullptr = üst sınıftan devralındı.",
+                  "properties": {
+                    "refPath": {
+                      "type": "string",
+                      "description": "Yumuşak yol dizesi olarak depolanan referans."
+                    }
+                  },
+                  "required": [
+                    "refPath"
+                  ]
+                },
+                "contentWidget": {
+                  "type": "object",
+                  "title": "/Script/UMG.Widget",
+                  "description": "Yuvaya yerleştirilen kök widget.",
+                  "properties": {
+                    "refPath": {
+                      "type": "string",
+                      "description": "Yumuşak yol dizesi olarak depolanan referans."
+                    }
+                  },
+                  "required": [
+                    "refPath"
+                  ]
+                }
+              },
+              "required": [
+                "slotName",
+                "hostWidget",
+                "contentWidget"
+              ]
+            }
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Yeni bir Widget Blueprint öğesi oluşturur. Başarısızlık durumunda Blueprint veya nullptr döndürür.",
+      "name": "UMGToolSet.UMGToolSet.CreateWidgetBlueprint",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "folderPath": {
+            "type": "string",
+            "description": "İçerik klasörü yolu, örn. \"/Game/UI/Widgets\"."
+          },
+          "assetName": {
+            "type": "string",
+            "description": "Yeni Blueprint öğesi için ad."
+          },
+          "parentClass": {
+            "type": "object",
+            "title": "Class@/Script/UMG.UserWidget",
+            "description": "Üst UUserWidget sınıfı. Bunu kaynak Blueprint üzerindeki GetWidgets Bilgisi.ParentClass’tan al.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "folderPath",
+          "assetName",
+          "parentClass"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "object",
+            "title": "/Script/UMGEditor.WidgetBlueprint",
+            "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir widget blueprint'ini derler. Derleme başarısız olursa hata ayrıntılarıyla birlikte false döndürür.\nHatalar arasında eksik BindWidget bağlamaları, tür uyuşmazlıkları ve grafik hataları bulunur.\nTüm widget'lar ve özellikler ayarlandıktan sonra çağır. AssetTools.save_asset aracılığıyla ayrı kaydet.",
+      "name": "UMGToolSet.UMGToolSet.CompileWidgetBlueprint",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "widgetBlueprint": {
+            "type": "object",
+            "title": "/Script/UMGEditor.WidgetBlueprint",
+            "description": "Derlenecek widget blueprint’i.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "widgetBlueprint"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir widget'ın çok noktaya yayın temsilcisi olayına bağlı bir Blueprint olay işleyicisi grafik düğümü ekler,\n\nTipik olaylar: UButton::OnClicked / OnPressed / OnReleased / OnHovered / OnUnhovered,\nUCheckBox::OnCheckStateChanged, USlider::OnValueChanged. Eşleşen temsilci\nUPROPERTY, PropertyClass üzerinde (veya onun bir üst sınıfında) bulunmalıdır.\n\nÖnkoşullar:\n  - PropertyName Blueprint’te var olmalıdır.\n  - PropertyClass, temsilciyi bildiren widget'ın sınıfı (veya bir üst sınıf) olmalıdır.",
+      "name": "UMGToolSet.UMGToolSet.BindToEventProperty",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "widgetBlueprint": {
+            "type": "object",
+            "title": "/Script/UMGEditor.WidgetBlueprint",
+            "description": "Olay işleyicisine sahip olacak widget blueprint’i.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "eventName": {
+            "type": "string",
+            "description": "PropertyClass üzerindeki çoklu yayın temsilcisi UPROPERTY’nin adı (örn. \"OnClicked\")."
+          },
+          "propertyName": {
+            "type": "string",
+            "description": "Olaya sahip olan blueprint değişkeninin adı."
+          },
+          "propertyClass": {
+            "type": "object",
+            "title": "Class@/Script/CoreUObject.Object",
+            "description": "Temsilciyi bildiren sınıf, genellikle widget'ın sınıfı (örn. UButton::StaticClass()).",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "widgetBlueprint",
+          "eventName",
+          "propertyName",
+          "propertyClass"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Belirtilen konumda ağaca bir widget ekler. Yuva işaretçisi dahil olmak üzere tam widget bilgisini döndürür.\nParentWidget boş olduğunda ve kök yoksa yeni widget ağacın kökü olur.\nObjectTools.list_properties’ı set_properties’ı çağırmadan önce özellik adlarını almak için döndürülen widget ve yuvada kullan.",
+      "name": "UMGToolSet.UMGToolSet.AddWidget",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "widgetBlueprint": {
+            "type": "object",
+            "title": "/Script/UMGEditor.WidgetBlueprint",
+            "description": "Değiştirilecek widget blueprint’i.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "widgetClass": {
+            "type": "object",
+            "title": "Class@/Script/UMG.Widget",
+            "description": "Örneklenecek widget sınıfı.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "widgetDisplayName": {
+            "type": "string",
+            "description": "Yeni widget örneği için görünen ad."
+          },
+          "parentWidget": {
+            "type": "object",
+            "title": "/Script/UMG.Widget",
+            "description": "Eklenecek panel widget'ı. Kök öğeye eklemek için veya ağaç boşsa bu widget’ı kök öğe yapmak için null değerini geçir.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ],
+            "default": null
+          },
+          "childIndex": {
+            "type": "integer",
+            "description": "Üst öğenin alt öğe listesindeki konum (0 = ilk alt öğe). -1 (varsayılan) sona ekler.",
+            "default": -1
+          }
+        },
+        "required": [
+          "widgetBlueprint",
+          "widgetClass",
+          "widgetDisplayName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "title": "UMGWidgetInfo",
+            "type": "object",
+            "properties": {
+              "widget": {
+                "type": "object",
+                "title": "/Script/UMG.Widget",
+                "description": "Widget örneği. AddWidget'a üst öğe olarak geçir, özellikler için ObjectTools.",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "parent": {
+                "type": "object",
+                "title": "/Script/UMG.PanelWidget",
+                "description": "Üst panel widget’ı. Bu, kök widget olduğunda veya bu widget adlandırılmış bir yuvada bulunduğunda nullptr olur (bunun yerine NamedSlotHost'u kontrol et).",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "slot": {
+                "type": "object",
+                "title": "/Script/UMG.PanelSlot",
+                "description": "Bu widget için panel yuvası. Yuva özelliklerini (doldurma, hizalama, bağlantılar vb.) okumak/yazmak için ObjectTools’a ilet. Kök widget için nullptr.",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "namedSlotHost": {
+                "type": "object",
+                "title": "/Script/UMG.Widget",
+                "description": "Adlandırılmış yuva ana bilgisayarı. Ayarlanırsa, bu widget adlandırılmış yuva içeriğidir; AddWidget yerine bu ana bilgisayarla SetNamedSlotContent’i kullan. Yuva adını bulmak için GetNamedSlots fonksiyonunu çağır.",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "widgetClassPath": {
+                "type": "object",
+                "title": "Class@/Script/CoreUObject.Object",
+                "description": "Bu widget için sınıf yolu. Doğrudan AddWidget veya SetNamedSlotContent WidgetClass parametresine ilet.",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "widgetName": {
+                "type": "string",
+                "description": "Widget örnek adı."
+              },
+              "bIsVariable": {
+                "type": "boolean",
+                "description": "Bu widget'ın bir Blueprint değişkeni olarak açığa çıkarılıp çıkarılmadığını belirtir."
+              },
+              "bInherited": {
+                "type": "boolean",
+                "description": "Bu widget C++ üst sınıfından miras alınmışsa true."
+              },
+              "uIComponents": {
+                "type": "array",
+                "items": {
+                  "title": "UMGUIComponentInfo",
+                  "type": "object",
+                  "properties": {
+                    "component": {
+                      "type": "object",
+                      "title": "/Script/UMG.UIComponent",
+                      "description": "Bileşen arketip örneği. Özelliklerini okumak/yazmak için ObjectTools’u kullan.\n  1. ObjectTools.list_properties(Component) -> tam özellik adlarını al\n  2. ObjectTools.get_properties(Component, [names]) - > geçerli değerleri oku\n 3. ObjectTools.set_properties(Component, {name: value}) -> değerleri yaz",
+                      "properties": {
+                        "refPath": {
+                          "type": "string",
+                          "description": "Yumuşak yol dizesi olarak depolanan referans."
+                        }
+                      },
+                      "required": [
+                        "refPath"
+                      ]
+                    },
+                    "componentClassPath": {
+                      "type": "object",
+                      "title": "Class@/Script/CoreUObject.Object",
+                      "description": "Bu bileşen için sınıf yolu. ComponentClass olarak AddUIComponent, RemoveUIComponent veya MoveUIComponent’a doğrudan ilet.",
+                      "properties": {
+                        "refPath": {
+                          "type": "string",
+                          "description": "Yumuşak yol dizesi olarak depolanan referans."
+                        }
+                      },
+                      "required": [
+                        "refPath"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "component",
+                    "componentClassPath"
+                  ]
+                },
+                "description": "Bu widget’a görüntüleme sırasına göre eklenen kullanıcı arayüzü bileşenleri. ComponentClass girdilerini AddUIComponent / RemoveUIComponent / MoveUIComponent’a geri geçir."
+              }
+            },
+            "required": [
+              "widget",
+              "parent",
+              "slot",
+              "namedSlotHost",
+              "widgetClassPath",
+              "widgetName",
+              "bIsVariable",
+              "bInherited",
+              "uIComponents"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Belirtilen sınıfın bir UI bileşenini adlandırılmış widget'a ekler.",
+      "name": "UMGToolSet.UMGToolSet.AddUIComponent",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "widgetBlueprint": {
+            "type": "object",
+            "title": "/Script/UMGEditor.WidgetBlueprint",
+            "description": "Değiştirilecek widget blueprint’i.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "widgetName": {
+            "type": "string",
+            "description": "Bileşenin ekleneceği widget örneğinin adı."
+          },
+          "componentClass": {
+            "type": "object",
+            "title": "Class@/Script/UMG.UIComponent",
+            "description": "Eklenecek UIComponent alt sınıfı.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "widgetBlueprint",
+          "widgetName",
+          "componentClass"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "title": "UMGWidgetInfo",
+            "description": "Doldurulmuş UIComponents dizisi de dahil olmak üzere bileşenin eklendiği widget hakkında bilgi. Başarısızlık durumunda boş bir bilgi döndürür.",
+            "type": "object",
+            "properties": {
+              "widget": {
+                "type": "object",
+                "title": "/Script/UMG.Widget",
+                "description": "Widget örneği. AddWidget'a üst öğe olarak geçir, özellikler için ObjectTools.",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "parent": {
+                "type": "object",
+                "title": "/Script/UMG.PanelWidget",
+                "description": "Üst panel widget’ı. Bu, kök widget olduğunda veya bu widget adlandırılmış bir yuvada bulunduğunda nullptr olur (bunun yerine NamedSlotHost'u kontrol et).",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "slot": {
+                "type": "object",
+                "title": "/Script/UMG.PanelSlot",
+                "description": "Bu widget için panel yuvası. Yuva özelliklerini (doldurma, hizalama, bağlantılar vb.) okumak/yazmak için ObjectTools’a ilet. Kök widget için nullptr.",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "namedSlotHost": {
+                "type": "object",
+                "title": "/Script/UMG.Widget",
+                "description": "Adlandırılmış yuva ana bilgisayarı. Ayarlanırsa, bu widget adlandırılmış yuva içeriğidir; AddWidget yerine bu ana bilgisayarla SetNamedSlotContent’i kullan. Yuva adını bulmak için GetNamedSlots fonksiyonunu çağır.",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "widgetClassPath": {
+                "type": "object",
+                "title": "Class@/Script/CoreUObject.Object",
+                "description": "Bu widget için sınıf yolu. Doğrudan AddWidget veya SetNamedSlotContent WidgetClass parametresine ilet.",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "widgetName": {
+                "type": "string",
+                "description": "Widget örnek adı."
+              },
+              "bIsVariable": {
+                "type": "boolean",
+                "description": "Bu widget'ın bir Blueprint değişkeni olarak açığa çıkarılıp çıkarılmadığını belirtir."
+              },
+              "bInherited": {
+                "type": "boolean",
+                "description": "Bu widget C++ üst sınıfından miras alınmışsa true."
+              },
+              "uIComponents": {
+                "type": "array",
+                "items": {
+                  "title": "UMGUIComponentInfo",
+                  "type": "object",
+                  "properties": {
+                    "component": {
+                      "type": "object",
+                      "title": "/Script/UMG.UIComponent",
+                      "description": "Bileşen arketip örneği. Özelliklerini okumak/yazmak için ObjectTools’u kullan.\n  1. ObjectTools.list_properties(Component) -> tam özellik adlarını al\n  2. ObjectTools.get_properties(Component, [names]) - > geçerli değerleri oku\n 3. ObjectTools.set_properties(Component, {name: value}) -> değerleri yaz",
+                      "properties": {
+                        "refPath": {
+                          "type": "string",
+                          "description": "Yumuşak yol dizesi olarak depolanan referans."
+                        }
+                      },
+                      "required": [
+                        "refPath"
+                      ]
+                    },
+                    "componentClassPath": {
+                      "type": "object",
+                      "title": "Class@/Script/CoreUObject.Object",
+                      "description": "Bu bileşen için sınıf yolu. ComponentClass olarak AddUIComponent, RemoveUIComponent veya MoveUIComponent’a doğrudan ilet.",
+                      "properties": {
+                        "refPath": {
+                          "type": "string",
+                          "description": "Yumuşak yol dizesi olarak depolanan referans."
+                        }
+                      },
+                      "required": [
+                        "refPath"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "component",
+                    "componentClassPath"
+                  ]
+                },
+                "description": "Bu widget’a görüntüleme sırasına göre eklenen kullanıcı arayüzü bileşenleri. ComponentClass girdilerini AddUIComponent / RemoveUIComponent / MoveUIComponent’a geri geçir."
+              }
+            },
+            "required": [
+              "widget",
+              "parent",
+              "slot",
+              "namedSlotHost",
+              "widgetClassPath",
+              "widgetName",
+              "bIsVariable",
+              "bInherited",
+              "uIComponents"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    }
+  ]
+}

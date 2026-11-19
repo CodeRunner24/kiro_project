@@ -1,0 +1,1158 @@
+{
+  "name": "EditorToolset.EditorAppToolset",
+  "version": "1.0",
+  "description": "Unreal Editor durumunu sorgulamak ve değiştirmek için araçlar: Konsol değişkenleri, öğe görüntüleme,\naktör ve öğe seçimi, görünüm kamerası, içerik tarayıcısında gezinme ve Editörde Oyna\noturumu kontrolü.",
+  "tools": [
+    {
+      "description": "Bir dünya alanı konumunu editör görünüm penceresi kamerasına göre normalleştirilmiş ekran alanına dönüştürür.",
+      "name": "EditorToolset.EditorAppToolset.WorldPosToScreenCoords",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "position": {
+            "title": "Vector",
+            "description": "Dönüştürülecek dünya alanı konumu.",
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "z"
+            ]
+          }
+        },
+        "required": [
+          "position"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "title": "Vector2D",
+            "description": "Görünümdeyse konum için normalleştirilmiş ekran alanı koordinatları.",
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Şu anda yürütülen oynama oturumunu (PIE veya Simülasyon) durdurur.\nOynama oturumu çalışmıyorsa hata tetikler.",
+      "name": "EditorToolset.EditorAppToolset.StopPIE",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "description": "Always null",
+            "type": "null"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Geçerli bölümü kullanarak bir Editörde Oyna veya Editörde Simülasyon oturumu başlatır.\nMotor PostPIEStarted'ı (oturum tamamen başladı, BeginPlay çağrıldı)\ntetikledikten ve Options.WarmupSeconds süresi dolduktan sonra tamamlanır.\nBu, aracının durumu veya günlükleri denetlemesinden önce projeye özgü başlatmanın (hizmetler, kimlik doğrulama, eklenti\nısınması) gerçekleştirilmesi için zaman tanır.\nBir oynama oturumu zaten çalışıyorsa hata tetikler.",
+      "name": "EditorToolset.EditorAppToolset.StartPIE",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "options": {
+            "title": "PIESessionOptions",
+            "description": "Oturum yapılandırması: Editörde Oyna (PIE) veya Simülasyon, oynama modu, isteğe bağlı doğma dönüşümü geçersiz kılma, ısınma süresi. Bkz. FPIESessionOptions.",
+            "type": "object",
+            "properties": {
+              "bSimulate": {
+                "type": "boolean",
+                "description": "True ise Editörde Simülasyonu başlatır: dünya tikler ve yapay zekâ /\nfizik / alt sistemler çalışır, ancak hiçbir oyuncu piyonu ortaya çıkarılmaz veya ele geçirilmez. Başlatmayı,\notonom aracıları ve fizik durumunu oyuncu girdisinden bağımsız\nolarak gözlemlemek için kullanışlıdır.\nFalse ise (varsayılan) oyuncu piyonu ele geçirilmiş olarak standart PIE başlatır."
+              },
+              "playMode": {
+                "type": "string",
+                "title": "EPlayModeType",
+                "enum": [
+                  "PlayMode_InViewPort",
+                  "PlayMode_InEditorFloating",
+                  "PlayMode_InMobilePreview",
+                  "PlayMode_InTargetedMobilePreview",
+                  "PlayMode_InVulkanPreview",
+                  "PlayMode_InNewProcess",
+                  "PlayMode_InVR",
+                  "PlayMode_Simulate",
+                  "PlayMode_QuickLaunch",
+                  "PlayMode_Count"
+                ],
+                "description": "Editör oynama modu (görünüm penceresinde, yüzen pencerede vb.). İşlem dışı\nmodlar (NewProcess, MobilePreview, VR, QuickLaunch), bu araç temsilci tabanlı tamamlama takibi için\nişlem içi PIE gerektirdiğinden bir günlük uyarısıyla\nPlayMode_InViewPort’a düşürülür."
+              },
+              "startTransform": {
+                "description": "İsteğe bağlı çıkma geçersiz kılması. Ayarlanırsa, oyuncu piyonu (PIE) veya simülasyon\nreferansı (Simülasyon), bölümün PlayerStart / GameMode varsayılanı\nyerine bu dönüşümde ortaya çıkar. Editör görünüm penceresi kamerasında\nortaya çıkmak için geçerli editör kamerası özelliklerini al ve sonucu burada kullan.",
+                "type": "object",
+                "title": "ToolsetTransform",
+                "properties": {
+                  "location": {
+                    "description": "Dünya alanı konumu.",
+                    "title": "Vector",
+                    "type": "object",
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      },
+                      "z": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y",
+                      "z"
+                    ]
+                  },
+                  "rotation": {
+                    "description": "Dünya alanı dönüşü.",
+                    "title": "Rotator",
+                    "type": "object",
+                    "properties": {
+                      "pitch": {
+                        "type": "number",
+                        "description": "Y ekseni çevresindeki aralık (derece)."
+                      },
+                      "yaw": {
+                        "type": "number",
+                        "description": "Z ekseni çevresindeki sapma (derece)."
+                      },
+                      "roll": {
+                        "type": "number",
+                        "description": "X ekseni çevresindeki dönüş (derece)."
+                      }
+                    },
+                    "required": [
+                      "pitch",
+                      "yaw",
+                      "roll"
+                    ]
+                  },
+                  "scale": {
+                    "description": "Ölçek.",
+                    "title": "Vector",
+                    "type": "object",
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      },
+                      "z": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y",
+                      "z"
+                    ]
+                  }
+                }
+              },
+              "warmupSeconds": {
+                "type": "number",
+                "description": "Motor, PostPIEStarted (BeginPlay çağrıldı) tetikledikten sonra bu çağrı\ntamamlanmadan önce beklenecek saniye cinsinden süre. Aracının durumu veya günlükleri denetlemesinden\nönce projeye özgü başlatmanın (hizmetler, kimlik doğrulama,\neklenti ısınması) gerçekleştirilmesi için zaman tanımak için keşifsel yöntem. PIE başlar başlamaz tamamlanması için 0 değerini ilet."
+              }
+            },
+            "required": [
+              "bSimulate",
+              "playMode",
+              "warmupSeconds"
+            ]
+          }
+        },
+        "required": [
+          "options"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "description": "Always null",
+            "type": "null"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Aktif içerik tarayıcısını belirtilen klasör yoluna yönlendirir.",
+      "name": "EditorToolset.EditorAppToolset.SetContentBrowserPath",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Gezinilecek dahili yol, örn. \"/Game/Meshes\"."
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "description": "Bölüm görünüm penceresi kamerasının konumunu ve dönüşünü ayarlar.",
+      "name": "EditorToolset.EditorAppToolset.SetCameraTransform",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "transform": {
+            "type": "object",
+            "title": "ToolsetTransform",
+            "description": "Görünüm penceresi kamerasına uygulanacak dönüşüm.",
+            "properties": {
+              "location": {
+                "description": "Dünya alanı konumu.",
+                "title": "Vector",
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "z": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "z"
+                ]
+              },
+              "rotation": {
+                "description": "Dünya alanı dönüşü.",
+                "title": "Rotator",
+                "type": "object",
+                "properties": {
+                  "pitch": {
+                    "type": "number",
+                    "description": "Y ekseni çevresindeki aralık (derece)."
+                  },
+                  "yaw": {
+                    "type": "number",
+                    "description": "Z ekseni çevresindeki sapma (derece)."
+                  },
+                  "roll": {
+                    "type": "number",
+                    "description": "X ekseni çevresindeki dönüş (derece)."
+                  }
+                },
+                "required": [
+                  "pitch",
+                  "yaw",
+                  "roll"
+                ]
+              },
+              "scale": {
+                "description": "Ölçek.",
+                "title": "Vector",
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "z": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "z"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "transform"
+        ]
+      }
+    },
+    {
+      "description": "İçerik tarayıcısında belirtilen öğeleri seçer.\nİçerik tarayıcısı seçimi uyguladıktan sonra tamamlanır.",
+      "name": "EditorToolset.EditorAppToolset.SelectAssets",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "assetPaths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Seçilecek öğelerin paket yolları."
+          }
+        },
+        "required": [
+          "assetPaths"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "description": "Always null",
+            "type": "null"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Geçerli sahnedeki belirtilen aktörleri seçer.",
+      "name": "EditorToolset.EditorAppToolset.SelectActors",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "actors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "title": "/Script/Engine.Actor",
+              "properties": {
+                "refPath": {
+                  "type": "string",
+                  "description": "Yumuşak yol dizesi olarak depolanan referans."
+                }
+              },
+              "required": [
+                "refPath"
+              ]
+            },
+            "description": "Seçilecek aktörler."
+          }
+        },
+        "required": [
+          "actors"
+        ]
+      }
+    },
+    {
+      "description": "Belirtilen bir adı içeren tüm konsol değişkenlerini bulur.",
+      "name": "EditorToolset.EditorAppToolset.SearchCVars",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Aranacak kısmi veya tam ad."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Normalleştirilmiş görüntü alanı koordinatlarının belirli bir kümesinde en yakın katı objenin dünya konumunu bulur.",
+      "name": "EditorToolset.EditorAppToolset.ScreenCoordsToWorld",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "coords": {
+            "title": "Vector2D",
+            "description": "İzleme yapılacak normalleştirilmiş ekran alanı koordinatları.",
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y"
+            ]
+          },
+          "traceDistance": {
+            "type": "number",
+            "description": "Sahne içinde izlenecek maksimum mesafe.",
+            "default": 100000
+          }
+        },
+        "required": [
+          "coords"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "title": "Vector",
+            "description": "Kesişim noktasının dünya alanı koordinatları.",
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "z"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Belirtilen öğe için bir öğe editörü açar.",
+      "name": "EditorToolset.EditorAppToolset.OpenEditorForAsset",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "assetPath": {
+            "type": "string",
+            "description": "Açılacak öğenin yolu, ör. \"/Game/Meshes/SM_Cube\"."
+          }
+        },
+        "required": [
+          "assetPath"
+        ]
+      }
+    },
+    {
+      "description": "Bir Editörde Oyna (PIE) oturumunun şu anda çalışıp çalışmadığını döndürür.",
+      "name": "EditorToolset.EditorAppToolset.IsPIERunning",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "PIE aktifse true, aksi takdirde false."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Geçerli bölümde sınırları görünüm penceresi frustumuyla kesişen tüm aktörleri döndürür.",
+      "name": "EditorToolset.EditorAppToolset.GetVisibleActors",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "title": "/Script/Engine.Actor",
+              "properties": {
+                "refPath": {
+                  "type": "string",
+                  "description": "Yumuşak yol dizesi olarak depolanan referans."
+                }
+              },
+              "required": [
+                "refPath"
+              ]
+            },
+            "description": "En azından kısmen görünümde olan aktörler."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "İçerik tarayıcısında seçilen öğelerin listesini alır.",
+      "name": "EditorToolset.EditorAppToolset.GetSelectedAssets",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "İçerik tarayıcısında seçilen öğelerin paket yollarının listesi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bölüm editöründe o anda seçili olan aktörleri alır.",
+      "name": "EditorToolset.EditorAppToolset.GetSelectedActors",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "title": "/Script/Engine.Actor",
+              "properties": {
+                "refPath": {
+                  "type": "string",
+                  "description": "Yumuşak yol dizesi olarak depolanan referans."
+                }
+              },
+              "required": [
+                "refPath"
+              ]
+            },
+            "description": "O anda seçili olan aktörlerin listesi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "O anda öğe editörlerinde açık olan öğelerin listesini alır.",
+      "name": "EditorToolset.EditorAppToolset.GetOpenAssets",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Öğe editörlerinde açık olan öğelerin paket yollarının listesi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Aktif içerik tarayıcısının geçerli yolunu alır.",
+      "name": "EditorToolset.EditorAppToolset.GetContentBrowserPath",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "description": "İçerik tarayıcısında o anda gösterilen klasörün yolu."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bölüm görünüm penceresi kamerasının konumunu ve dönüşünü döndürür.",
+      "name": "EditorToolset.EditorAppToolset.GetCameraTransform",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "object",
+            "title": "ToolsetTransform",
+            "description": "Bölüm görünüm penceresi kamerası için dönüşüm.",
+            "properties": {
+              "location": {
+                "description": "Dünya alanı konumu.",
+                "title": "Vector",
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "z": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "z"
+                ]
+              },
+              "rotation": {
+                "description": "Dünya alanı dönüşü.",
+                "title": "Rotator",
+                "type": "object",
+                "properties": {
+                  "pitch": {
+                    "type": "number",
+                    "description": "Y ekseni çevresindeki aralık (derece)."
+                  },
+                  "yaw": {
+                    "type": "number",
+                    "description": "Z ekseni çevresindeki sapma (derece)."
+                  },
+                  "roll": {
+                    "type": "number",
+                    "description": "X ekseni çevresindeki dönüş (derece)."
+                  }
+                },
+                "required": [
+                  "pitch",
+                  "yaw",
+                  "roll"
+                ]
+              },
+              "scale": {
+                "description": "Ölçek.",
+                "title": "Vector",
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "z": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "z"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Belirtilen aktörlere odaklanmak için bölüm editörü kamerasını yeniden konumlandırır.\nEditörde Oyna aktifken çağrılamaz.",
+      "name": "EditorToolset.EditorAppToolset.FocusOnActors",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "actors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "title": "/Script/Engine.Actor",
+              "properties": {
+                "refPath": {
+                  "type": "string",
+                  "description": "Yumuşak yol dizesi olarak depolanan referans."
+                }
+              },
+              "required": [
+                "refPath"
+              ]
+            },
+            "description": "Bölüm kamerasının odaklanacağı aktörler."
+          }
+        },
+        "required": [
+          "actors"
+        ]
+      }
+    },
+    {
+      "description": "İsteğe bağlı ek açıklamalarla bölüm görünüm penceresini yakalar.\n\nAçıklama işlemesi, yansıtılmış bir 3D dünya alanı ızgarası artı ad +\nkonum etiketlerini görünür aktörler üzerine üst katman olarak işler. Izgara, yapılandırılabilir bir\nzemin düzlemi Z’de çizilir ve kamera aracılığıyla yansıtılır, kesişimlerde koordinat numaraları\nbulunur (metre cinsinden gösterilir). Etiketlenmiş her aktör, çakışmayı önlemek için\nyansıtılan ekran konumunda yerleştirilmiş bir bağlantı çizgili açıklama balonuyla bir artı işareti alır. Bu,\ngörme yeteneğine sahip bir aracının mekânsal farkındalık kazanmasını\nsağlar: Yerleştirmeyi yönlendirmek için ızgara koordinatlarını referans alabilir ve sahne içeriğini etikete göre tanımlayabilir.",
+      "name": "EditorToolset.EditorAppToolset.CaptureViewport",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "captureTransform": {
+            "description": "Yakalanacak isteğe bağlı poz. Ayarlanmamışsa görünüm penceresinin geçerli kamerasını kullanır.",
+            "type": "object",
+            "title": "ToolsetTransform",
+            "properties": {
+              "location": {
+                "description": "Dünya alanı konumu.",
+                "title": "Vector",
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "z": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "z"
+                ]
+              },
+              "rotation": {
+                "description": "Dünya alanı dönüşü.",
+                "title": "Rotator",
+                "type": "object",
+                "properties": {
+                  "pitch": {
+                    "type": "number",
+                    "description": "Y ekseni çevresindeki aralık (derece)."
+                  },
+                  "yaw": {
+                    "type": "number",
+                    "description": "Z ekseni çevresindeki sapma (derece)."
+                  },
+                  "roll": {
+                    "type": "number",
+                    "description": "X ekseni çevresindeki dönüş (derece)."
+                  }
+                },
+                "required": [
+                  "pitch",
+                  "yaw",
+                  "roll"
+                ]
+              },
+              "scale": {
+                "description": "Ölçek.",
+                "title": "Vector",
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "z": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "z"
+                ]
+              }
+            }
+          },
+          "annotations": {
+            "description": "İsteğe bağlı açıklama katmanı yapılandırması. Bunu yalnızca mekânsal eylemler gerçekleştirmek için bilgiye ihtiyacın olduğunda kullan.",
+            "title": "ViewportAnnotationConfig",
+            "type": "object",
+            "properties": {
+              "gridSpacing": {
+                "type": "number",
+                "description": "Izgara çizgileri arasındaki dünya alanı mesafesi (cm). Aktör etiketleri çizilmeye devam ederken ızgara katmanını devre dışı bırakmak için 0 değerini ilet."
+              },
+              "gridExtent": {
+                "type": "number",
+                "description": "Izgaranın her eksende başlangıç noktasından ne kadar mesafeye uzandığı (cm)."
+              },
+              "gridHeight": {
+                "type": "number",
+                "description": "Dünya alanındaki zemin düzlemi ızgarasının yüksekliği."
+              },
+              "maxLabelDistance": {
+                "type": "number",
+                "description": "Aktörleri ve ızgara koordinatlarını etiketlemek için maksimum mesafe (cm). Izgarayı çizerken aktör etiketlerini devre dışı bırakmak için 0 değerini ilet."
+              },
+              "classFilter": {
+                "type": "object",
+                "title": "Class@/Script/Engine.Actor",
+                "description": "Boş değer değilse yalnızca bu sınıftan (veya bir alt sınıftan) aktörler etiketlenir.",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "maxLabels": {
+                "type": "integer",
+                "description": "Çizilecek maksimum aktör etiketi sayısı. Kameraya en yakın olan kazanır. Çok fazla çizme, yoksa görüntü uyumsuz hale gelir."
+              }
+            },
+            "required": [
+              "gridSpacing",
+              "gridExtent",
+              "gridHeight",
+              "maxLabelDistance",
+              "classFilter",
+              "maxLabels"
+            ]
+          },
+          "bShowUI": {
+            "type": "boolean",
+            "description": "False ise (varsayılan) yakalanan görüntüde dönüştürme gizmoları ve seçim ana hatları gibi editör kullanıcı arayüzü katmanları gizlenir. Tam olarak ekranda ne varsa, gizmo’lar ve diğer her şey dahil yakalamak için true olarak ayarla.",
+            "default": false
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "title": "ViewportCapture",
+            "description": "Yakalanan görüntü ve ilişkili meta veri.",
+            "type": "object",
+            "properties": {
+              "image": {
+                "title": "ToolsetImage",
+                "description": "Yakalanan ekran görüntüsü (base64 olarak kodlanmış PNG). Başarısız olduğunda boşaltılır. Piksel boyutları, FToolsetImage aracılığıyla elde edilebilir.",
+                "type": "object",
+                "properties": {
+                  "mimeType": {
+                    "type": "string",
+                    "description": "Görselin kodlandığı format."
+                  },
+                  "data": {
+                    "type": "string",
+                    "description": "Base64 dizesi olarak kodlanmış görüntü verileri."
+                  }
+                },
+                "required": [
+                  "mimeType",
+                  "data"
+                ]
+              },
+              "cameraLocation": {
+                "title": "Vector",
+                "description": "Bölüm görünüm penceresi kamerasının konumu (dünya alanı, cm).",
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "z": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "z"
+                ]
+              },
+              "cameraRotation": {
+                "title": "Rotator",
+                "description": "Bölüm görünüm penceresi kamerasının dönüşü (dünya alanı).",
+                "type": "object",
+                "properties": {
+                  "pitch": {
+                    "type": "number",
+                    "description": "Y ekseni çevresindeki aralık (derece)."
+                  },
+                  "yaw": {
+                    "type": "number",
+                    "description": "Z ekseni çevresindeki sapma (derece)."
+                  },
+                  "roll": {
+                    "type": "number",
+                    "description": "X ekseni çevresindeki dönüş (derece)."
+                  }
+                },
+                "required": [
+                  "pitch",
+                  "yaw",
+                  "roll"
+                ]
+              },
+              "cameraFOV": {
+                "type": "number",
+                "description": "Bölüm görünüm penceresi kamerasının görüş alanı, derece cinsinden."
+              },
+              "grid": {
+                "title": "ViewportGrid",
+                "description": "Açıklama için kullanılan ızgara parametreleri. SpacingCm, ızgara devre dışı bırakıldığında sıfırdır.",
+                "type": "object",
+                "properties": {
+                  "spacingCm": {
+                    "type": "number",
+                    "description": "Izgara çizgileri arasındaki dünya alanı mesafesi (cm). Izgara devre dışı bırakıldıysa sıfır."
+                  },
+                  "extentCm": {
+                    "type": "number",
+                    "description": "Izgaranın her eksende başlangıç noktasından ne kadar mesafeye uzandığı (cm)."
+                  },
+                  "height": {
+                    "type": "number",
+                    "description": "Dünya alanındaki zemin düzlemi ızgarasının yüksekliği."
+                  }
+                },
+                "required": [
+                  "spacingCm",
+                  "extentCm",
+                  "height"
+                ]
+              },
+              "labeledActors": {
+                "type": "array",
+                "items": {
+                  "title": "ViewportLabel",
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "Aktörün kanonik, bölüm içinde benzersiz adı (AActor::GetName). Aktöre daha sonra referans vermek için bunu kullan."
+                    },
+                    "label": {
+                      "type": "string",
+                      "description": "Görüntünün üzerine çizilmiş etiketi göster (aktör etiketi + metre cinsinden konum). Benzersiz olduğu garanti edilmez."
+                    },
+                    "class": {
+                      "type": "object",
+                      "title": "Class@/Script/Engine.Actor",
+                      "description": "Aktörün sınıfı.",
+                      "properties": {
+                        "refPath": {
+                          "type": "string",
+                          "description": "Yumuşak yol dizesi olarak depolanan referans."
+                        }
+                      },
+                      "required": [
+                        "refPath"
+                      ]
+                    },
+                    "screenPosition": {
+                      "title": "IntPoint",
+                      "description": "Döndürülen görüntüde aktör kökeninin ekran alanı piksel konumu.",
+                      "type": "object",
+                      "properties": {
+                        "x": {
+                          "type": "integer"
+                        },
+                        "y": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y"
+                      ]
+                    },
+                    "worldLocation": {
+                      "title": "Vector",
+                      "description": "Aktör kökeninin dünya alanı konumu (cm).",
+                      "type": "object",
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        },
+                        "z": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y",
+                        "z"
+                      ]
+                    },
+                    "distanceCm": {
+                      "type": "number",
+                      "description": "Kameradan aktörün başlangıç noktasına mesafe (cm)."
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "label",
+                    "class",
+                    "screenPosition",
+                    "worldLocation",
+                    "distanceCm"
+                  ]
+                },
+                "description": "Resimde etiketlenmiş aktör başına bir giriş."
+              }
+            },
+            "required": [
+              "image",
+              "cameraLocation",
+              "cameraRotation",
+              "cameraFOV",
+              "grid",
+              "labeledActors"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Editör uygulamasının kullanıcının gördüğü şekliyle tamamının bir görüntüsünü yakalar.",
+      "name": "EditorToolset.EditorAppToolset.CaptureEditorImage",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "title": "ToolsetImage",
+            "description": "Editör pencerelerinin kullanıcı masaüstündeki haliyle bir görüntüsü.",
+            "type": "object",
+            "properties": {
+              "mimeType": {
+                "type": "string",
+                "description": "Görselin kodlandığı format."
+              },
+              "data": {
+                "type": "string",
+                "description": "Base64 dizesi olarak kodlanmış görüntü verileri."
+              }
+            },
+            "required": [
+              "mimeType",
+              "data"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Belirtilen öğe için bir önizleme resmi işler (örn. statik örgüler, iskelet örgüler,\niskeletler, animasyonlar, montajlar, materyaller, dokular).",
+      "name": "EditorToolset.EditorAppToolset.CaptureAssetImage",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "assetPath": {
+            "type": "string",
+            "description": "Öğenin yolu, ör. '/Game/Meshes/SM_Cube'."
+          }
+        },
+        "required": [
+          "assetPath"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "title": "ToolsetImage",
+            "description": "Öğenin görüntüsü.",
+            "type": "object",
+            "properties": {
+              "mimeType": {
+                "type": "string",
+                "description": "Görselin kodlandığı format."
+              },
+              "data": {
+                "type": "string",
+                "description": "Base64 dizesi olarak kodlanmış görüntü verileri."
+              }
+            },
+            "required": [
+              "mimeType",
+              "data"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    }
+  ]
+}

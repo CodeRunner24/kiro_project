@@ -1,0 +1,299 @@
+{
+  "name": "ConfigSettingsToolset.ConfigSettingsToolset",
+  "version": "1.0",
+  "description": "Yapılandırma ayarları bölümlerini listeleme, inceleme ve düzenleme araçları.",
+  "tools": [
+    {
+      "description": "Bir JSON objesinden bir ayarlar bölümünde bir veya daha fazla özellik ayarlar ve kaydeder.\nPropertiesJson, GetSectionPropertyValues tarafından döndürülen formatla aynı formatta özellik adlarını\nyeni değerlerle eşleştiren bir JSON objesi olmalıdır.\nBölüm mevcut değilse, düzenlenemiyorsa, ayarlar objesi yoksa,\nvarsayılan yapılandırma dosyası yazılabilir değilse veya herhangi bir özellik ayarlanamıyorsa hata tetikler.",
+      "name": "ConfigSettingsToolset.ConfigSettingsToolset.SetSectionProperties",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "containerName": {
+            "type": "string",
+            "description": "Kapsayıcının adı (örn. \"Proje\")."
+          },
+          "categoryName": {
+            "type": "string",
+            "description": "Kategorinin adı (örn. \"Motor\")."
+          },
+          "sectionName": {
+            "type": "string",
+            "description": "Bölümün adı (örn. \"Genel\")."
+          },
+          "propertiesJson": {
+            "type": "string",
+            "description": "Özellik adı ile yeni değer çiftlerini içeren JSON objesi."
+          }
+        },
+        "required": [
+          "containerName",
+          "categoryName",
+          "sectionName",
+          "propertiesJson"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "Tüm özellikler başarıyla ayarlandıysa true değerini döndürür."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Ayarları bir bölümde kaydeder.\nBölüm mevcut değilse veya kaydetme desteklenmiyorsa hata tetikler.",
+      "name": "ConfigSettingsToolset.ConfigSettingsToolset.SaveSection",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "containerName": {
+            "type": "string",
+            "description": "Kapsayıcının adı (örn. \"Proje\")."
+          },
+          "categoryName": {
+            "type": "string",
+            "description": "Kategorinin adı (örn. \"Motor\")."
+          },
+          "sectionName": {
+            "type": "string",
+            "description": "Bölümün adı (örn. \"Genel\")."
+          }
+        },
+        "required": [
+          "containerName",
+          "categoryName",
+          "sectionName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "Başarılı olduğunda true."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bölümdeki ayarları varsayılan değerlerine sıfırlar.\nBölüm mevcut değilse veya sıfırlama desteklenmiyorsa hata tetikler.",
+      "name": "ConfigSettingsToolset.ConfigSettingsToolset.ResetSectionToDefaults",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "containerName": {
+            "type": "string",
+            "description": "Kapsayıcının adı (örn. \"Proje\")."
+          },
+          "categoryName": {
+            "type": "string",
+            "description": "Kategorinin adı (örn. \"Motor\")."
+          },
+          "sectionName": {
+            "type": "string",
+            "description": "Bölümün adı (örn. \"Genel\")."
+          }
+        },
+        "required": [
+          "containerName",
+          "categoryName",
+          "sectionName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "Başarılı olduğunda true."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir ayar kategorisindeki tüm bölümlerin adlarını alfabetik olarak sıralanmış şekilde listeler.\nKapsayıcı veya kategori mevcut değilse bir hata tetikler.",
+      "name": "ConfigSettingsToolset.ConfigSettingsToolset.ListSections",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "containerName": {
+            "type": "string",
+            "description": "Kapsayıcının adı (örn. \"Proje\")."
+          },
+          "categoryName": {
+            "type": "string",
+            "description": "Kategorinin adı (örn. \"Motor\")."
+          }
+        },
+        "required": [
+          "containerName",
+          "categoryName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Bölüm adlarının sıralanmış dizisi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bilinen tüm ayar kapsayıcılarının adlarını alfabetik olarak sıralanmış şekilde listeler.\nGenel kapsayıcılar \"Editör\" ve \"Proje\"dir.",
+      "name": "ConfigSettingsToolset.ConfigSettingsToolset.ListContainers",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Kapsayıcı adlarının sıralanmış dizisi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir ayar kapsayıcısındaki tüm kategorilerin adlarını alfabetik olarak sıralanmış şekilde listeler.\nKapsayıcı yoksa hata tetikler.",
+      "name": "ConfigSettingsToolset.ConfigSettingsToolset.ListCategories",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "containerName": {
+            "type": "string",
+            "description": "Kapsayıcının adı (örn. \"Proje\")."
+          }
+        },
+        "required": [
+          "containerName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Sıralanmış kategori adları dizisi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Ayarlar bölümünün kullanıcının görebileceği özelliklerini açıklayan bir JSON şeması döndürür.\nŞema, her özellik adını türüne, açıklamasına ve kısıtlamalarına eşleştirir.\nBölüm mevcut değilse veya destekleyici bir ayar objesi yoksa hata tetikler\n(örn. özel bir widget kullanır).",
+      "name": "ConfigSettingsToolset.ConfigSettingsToolset.GetSectionSchema",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "containerName": {
+            "type": "string",
+            "description": "Kapsayıcının adı (örn. \"Proje\")."
+          },
+          "categoryName": {
+            "type": "string",
+            "description": "Kategorinin adı (örn. \"Motor\")."
+          },
+          "sectionName": {
+            "type": "string",
+            "description": "Bölümün adı (örn. \"Genel\")."
+          }
+        },
+        "required": [
+          "containerName",
+          "categoryName",
+          "sectionName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "description": "Bölümün özelliklerini açıklayan JSON şema dizesi veya başarısızlık durumunda boş dize."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Belirtilen özelliklerin geçerli değerlerini bir JSON objesi olarak döndürür.\nBölüm mevcut değilse, ayar objesi yoksa veya istenen herhangi\nbir özellik okunamıyorsa hata tetikler.",
+      "name": "ConfigSettingsToolset.ConfigSettingsToolset.GetSectionPropertyValues",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "containerName": {
+            "type": "string",
+            "description": "Kapsayıcının adı (örn. \"Proje\")."
+          },
+          "categoryName": {
+            "type": "string",
+            "description": "Kategorinin adı (örn. \"Motor\")."
+          },
+          "sectionName": {
+            "type": "string",
+            "description": "Bölümün adı (örn. \"Genel\")."
+          },
+          "propertyNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Okunacak özelliklerin adları."
+          }
+        },
+        "required": [
+          "containerName",
+          "categoryName",
+          "sectionName",
+          "propertyNames"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "description": "Özellik adlarını geçerli değerleriyle eşleştiren bir JSON objesi veya başarısızlık durumunda boş bir dize."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    }
+  ]
+}

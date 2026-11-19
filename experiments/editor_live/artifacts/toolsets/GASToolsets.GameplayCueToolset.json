@@ -1,0 +1,344 @@
+{
+  "name": "GASToolsets.GameplayCueToolset",
+  "version": "1.0",
+  "description": "Oynanış işaretlerini ve bildirim öğelerini incelemek, yürütmek ve yönetmek için araçlar sağlar.",
+  "tools": [
+    {
+      "description": "Projeden bir oynanış işareti etiketini kaldırır.\nBu, YALNIZCA kullanıcıdan açık bir talimat veya izin alındıktan sonra çağrılmalıdır.",
+      "name": "GASToolsets.GameplayCueToolset.RemoveCueTag",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cueTag": {
+            "type": "string",
+            "description": "Kaldırılacak tam nitelikli işaret etiketi (örn. \"GameplayCue.Character.Death\")."
+          }
+        },
+        "required": [
+          "cueTag"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "Etiket başarıyla kaldırıldıysa true."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Projeye kayıtlı oynanış işareti etiketlerini döndürür.",
+      "name": "GASToolsets.GameplayCueToolset.ListCues",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parentTag": {
+            "type": "string",
+            "description": "Boş değilse yalnızca bu etiketten türeyen işaretler döndürülür. Örneğin \"GameplayCue.Character\" geçirildiğinde bu ad alanı altındaki tüm işaretleri döndürür. \"GameplayCue\" kökü altındaki tüm etiketleri döndürmek için boş bir dize geçir."
+          }
+        },
+        "required": [
+          "parentTag"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Tam oynanış işareti etiket adlarının sıralanmış listesi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bildirim öğesi da dahil olmak üzere belirli bir oynanış işareti hakkında bilgi döndürür.",
+      "name": "GASToolsets.GameplayCueToolset.GetCueInfo",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cueTag": {
+            "type": "string",
+            "description": "Tam oynanış işareti etiketi, ör. \"GameplayCue.Character.Death\"."
+          }
+        },
+        "required": [
+          "cueTag"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "title": "GameplayCueInfo",
+            "description": "İşaretin bildirim öğesi yolu ve türü (\"Statik\", \"Aktör\" veya \"Yok\"). Etiket mevcut değilse bir kod hatası oluşturur.",
+            "type": "object",
+            "properties": {
+              "tag": {
+                "type": "string",
+                "description": "Tam nitelikli oynanış işareti etiketi (örn. \"GameplayCue.Character.Death\")."
+              },
+              "notifyAssetPath": {
+                "type": "string",
+                "description": "İlişkili GameplayCueNotify öğesine giden obje yolu.\nÖğe kayıt defterinde bu etiket için bildirim bulunamadıysa boş."
+              },
+              "notifyType": {
+                "type": "string",
+                "description": "Bildirim temel sınıfı: bildirim bulunamazsa \"Statik\", \"Aktör\" veya \"Yok\"."
+              }
+            },
+            "required": [
+              "tag",
+              "notifyAssetPath",
+              "notifyType"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Projede karşılık gelen bir GameplayCueNotify öğesi bulunmayan oynanış işareti etiketlerini döndürür.\nBildirim içermeyen etiketler, çalışma zamanında tetiklendiğinde görünür bir etki yaratmaz.",
+      "name": "GASToolsets.GameplayCueToolset.FindCueTagsWithoutNotifies",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "İlişkili bildirim öğeleri olmayan oynanış işareti etiket adlarının sıralanmış listesi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Projede öğe kayıt defteri aracılığıyla bulunan tüm GameplayCueNotify öğelerini döndürür.",
+      "name": "GASToolsets.GameplayCueToolset.FindCueNotifyAssets",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parentTag": {
+            "type": "string",
+            "description": "Boş değilse yalnızca işaret etiketi bu etiketten türeyen bildirimler döndürülür. Projedeki tüm bildirim öğelerini döndürmek için boş bir dize geçir."
+          }
+        },
+        "required": [
+          "parentTag"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "title": "GameplayCueNotifyInfo",
+              "type": "object",
+              "properties": {
+                "cueTag": {
+                  "type": "string",
+                  "description": "Bu bildirimin yanıt verdiği oyun ipucu etiketi."
+                },
+                "assetPath": {
+                  "type": "string",
+                  "description": "Öğenin tam obje yolu (ör. \"/Game/Effects/GCN_Death.GCN_Death\")."
+                },
+                "assetName": {
+                  "type": "string",
+                  "description": "Paket yolu olmadan öğe adı (örn. \"GCN_Death\")."
+                },
+                "notifyType": {
+                  "type": "string",
+                  "description": "UGameplayCueNotify_Static alt sınıfları için \"Statik\", AGameplayCueNotify_Actor alt sınıfları için \"Aktör\"."
+                }
+              },
+              "required": [
+                "cueTag",
+                "assetPath",
+                "assetName",
+                "notifyType"
+              ]
+            }
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Editörde o anda seçili olan aktör üzerinde çoğaltılmamış bir oynanış ipucunu yürütür.\nAğ çoğaltması olmadan ipucu efektlerinin önizlemesini görmek için kullanışlıdır.\nGörünür sonuçlar üretmek için bir Editörde Oyna (PIE) oturumu veya yapılandırılmış bir GameplayCueManager gerektirir.",
+      "name": "GASToolsets.GameplayCueToolset.ExecuteCueOnSelectedActor",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cueTag": {
+            "type": "string",
+            "description": "Yürütülecek işaretin tam etiketi, ör. \"GameplayCue.Character.Death\"."
+          },
+          "normalizedMagnitude": {
+            "type": "number",
+            "description": "İşarete iletilen normalleştirilmiş (0,0-1,0) bir büyüklük değeri."
+          },
+          "location": {
+            "title": "Vector",
+            "description": "İşarete iletilen dünya alanı konum parametresi.",
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "z"
+            ]
+          },
+          "normal": {
+            "title": "Vector",
+            "description": "İşarete iletilen dünya alanı yön parametresi.",
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "z"
+            ]
+          }
+        },
+        "required": [
+          "cueTag",
+          "normalizedMagnitude",
+          "location",
+          "normal"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "İşaret gönderildiyse true. Hiçbir aktör seçilmediyse veya etiket yoksa bir betik oluşturur."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Belirtilen içerik tarayıcısı konumunda yeni bir GameplayCueNotify Blueprint öğesi oluşturur.\nBu, YALNIZCA kullanıcıdan açık bir talimat veya izin alındıktan sonra çağrılmalıdır.",
+      "name": "GASToolsets.GameplayCueToolset.CreateCueNotifyAsset",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cueTag": {
+            "type": "string",
+            "description": "Bildirimin yanıtlaması gereken oynanış işareti etiketi. Etiket zaten mevcut olmalıdır; gerekirse önce AddCueTag ile oluştur."
+          },
+          "packagePath": {
+            "type": "string",
+            "description": "Öğenin içerik tarayıcısı klasörü, ör. \"/Game/Effects/Cues\"."
+          },
+          "assetName": {
+            "type": "string",
+            "description": "Yeni öğe için dosya adı, ör. \"GCN_CharacterDeath\"."
+          },
+          "bIsActor": {
+            "type": "boolean",
+            "description": "True ise bir GameplayCueNotify_Actor oluşturur (dünyada ortaya çıkarılan aktör). False ise bir GameplayCueNotify_Static oluşturur (anlık efekt, üretilen aktör yok)."
+          }
+        },
+        "required": [
+          "cueTag",
+          "packagePath",
+          "assetName",
+          "bIsActor"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "description": "Oluşturulan öğenin obje yolu veya başarısızlık durumunda boş bir dize."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Projeye yeni bir oynanış işareti etiketi ekler.\nBu, YALNIZCA kullanıcıdan açık bir talimat veya izin alındıktan sonra çağrılmalıdır.",
+      "name": "GASToolsets.GameplayCueToolset.AddCueTag",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cueTag": {
+            "type": "string",
+            "description": "Eklenecek tam nitelikli etiket. \"GameplayCue.\" ile başlamalıdır. (örn. \"GameplayCue.Character.Death\")."
+          },
+          "comment": {
+            "type": "string",
+            "description": "İşaretin amacını açıklayan isteğe bağlı geliştirici yorumu.",
+            "default": "/**\n\t * Adds a new gameplay cue tag to the project.\n\t * This should ONLY be called after getting explicit direction or permission from the user.\n\t * @param CueTag The fully-qualified tag to add. Must begin with \"GameplayCue.\"\n\t *   (e.g. \"GameplayCue.Character.Death\").\n\t * @param Comment An optional developer comment describing the cue's purpose.\n\t * @return True if the tag was added successfully.\n\t */"
+          }
+        },
+        "required": [
+          "cueTag"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "Etiket başarıyla eklendiyse true."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    }
+  ]
+}

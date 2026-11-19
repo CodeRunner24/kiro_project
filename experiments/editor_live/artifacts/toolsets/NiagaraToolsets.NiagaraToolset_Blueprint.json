@@ -1,0 +1,143 @@
+{
+  "name": "NiagaraToolsets.NiagaraToolset_Blueprint",
+  "version": "1.0",
+  "description": "Niagara ve blueprint entegrasyonu için Niagara araç takımı.\n\nNiagara sistemleri etrafında blueprint sarmalayıcıları oluşturmaya yönelik yardımcı programlar sağlayarak\nNiagara efektlerini yeniden kullanılabilir blueprint aktörleri olarak kullanıma açmayı kolaylaştırır.\n\nNiagara sistemlerinden blueprint temelli FX aktörleri oluşturman gerektiğinde bu araç takımını kullan.",
+  "tools": [
+    {
+      "description": "Bir Niagara sistemi etrafında bir Blueprint aktör sarmalayıcısı oluşturur.\nBelirtilen sistemi kullanmak üzere yapılandırılmış bir Niagara bileşenine sahip yeni bir Blueprint aktörü oluşturur.\n\nAdlandırma kuralı: NS_MyEffect -> B_MyEffect",
+      "name": "NiagaraToolsets.NiagaraToolset_Blueprint.ConstructNiagaraBPWrapperFromSystem",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "newAssetPath": {
+            "type": "string",
+            "description": "Yeni Blueprint öğesi için tam yol (sistem ile aynı dizini tercih et)."
+          },
+          "system": {
+            "type": "object",
+            "title": "/Script/Niagara.NiagaraSystem",
+            "description": "Blueprint'te sarmalanacak Niagara sistemi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "parentClass": {
+            "type": "object",
+            "title": "Class@/Script/CoreUObject.Object",
+            "description": "Blueprint için üst aktör sınıfı (örn. AAktör).",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "newAssetPath",
+          "system",
+          "parentClass"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "object",
+            "title": "/Script/Engine.Blueprint",
+            "description": "Yeni oluşturulan Blueprint aktörü öğesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir Niagara bileşeninden bir Blueprint aktör sarmalayıcısı oluşturur.\nBu, yeni bir Blueprint aktörü oluşturur ve tüm bileşen özellik değerlerini ve kullanıcı değişkeni geçersiz kılmalarını korur.\n\nAdlandırma kuralı: NS_MyEffect -> B_MyEffect",
+      "name": "NiagaraToolsets.NiagaraToolset_Blueprint.ConstructNiagaraBPWrapperFromComponent",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "newAssetPath": {
+            "type": "string",
+            "description": "Yeni Blueprint öğesi için tam yol (sistem ile aynı dizin tercih edilir)."
+          },
+          "component": {
+            "type": "object",
+            "title": "/Script/Niagara.NiagaraComponent",
+            "description": "Yapılandırılmış özellikleri ve geçersiz kılmalarıyla korunacak Niagara bileşeni.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "parentClass": {
+            "type": "object",
+            "title": "Class@/Script/CoreUObject.Object",
+            "description": "Blueprint için üst aktör sınıfı (örn. AAktör)",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "newAssetPath",
+          "component",
+          "parentClass"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "object",
+            "title": "/Script/Engine.Blueprint",
+            "description": "Yeni oluşturulan Blueprint aktör öğesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    }
+  ]
+}

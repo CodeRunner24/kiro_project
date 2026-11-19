@@ -1,0 +1,123 @@
+{
+  "name": "GASToolsets.AttributeSetToolset",
+  "version": "1.0",
+  "description": "AttributeSet sınıflarını ve bunların oynanış özniteliklerini keşfetmeye yönelik araçlar sağlar.",
+  "tools": [
+    {
+      "description": "Belirli bir AttributeSet sınıfında tanımlanan oynanış özniteliklerini döndürür.",
+      "name": "GASToolsets.AttributeSetToolset.ListAttributes",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "className": {
+            "type": "string",
+            "description": "Aranacak UClass adı, ör. \"UMyHealthSet\". Sınıf bulunamazsa veya bir AttributeSet alt sınıfı değilse bir kod hatası oluşturur."
+          }
+        },
+        "required": [
+          "className"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "title": "GameplayAttributeInfo",
+              "type": "object",
+              "properties": {
+                "attributeName": {
+                  "type": "string",
+                  "description": "Kısa öznitelik adı (ör. \"Can\")."
+                },
+                "fullName": {
+                  "type": "string",
+                  "description": "Ayarlanan sınıfı içeren tam öznitelik adı (ör. \"UMyHealthSet.Health\")."
+                },
+                "setClassName": {
+                  "type": "string",
+                  "description": "Bu özniteliğe sahip olan AttributeSet sınıfının adı (örn. \"UMyHealthSet\")."
+                }
+              },
+              "required": [
+                "attributeName",
+                "fullName",
+                "setClassName"
+              ]
+            },
+            "description": "Sınıfta tanımlanan öznitelik tanımlayıcılarının listesi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Projede bulunan tüm AttributeSet alt sınıflarını, öznitelikleri dahil olmak üzere döndürür.\nHem yerel C++ alt sınıflarını hem de öğe kayıt defteri aracılığıyla bulunan Blueprint alt sınıflarını kapsar.",
+      "name": "GASToolsets.AttributeSetToolset.FindAttributeSetClasses",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "title": "AttributeSetClassInfo",
+              "type": "object",
+              "properties": {
+                "className": {
+                  "type": "string",
+                  "description": "Öznitelik setinin UClass adı (ör., \"UMyHealthSet\")."
+                },
+                "assetPath": {
+                  "type": "string",
+                  "description": "Blueprint öğesine giden obje yolu veya yerel C++ sınıfları için boş."
+                },
+                "attributes": {
+                  "type": "array",
+                  "items": {
+                    "title": "GameplayAttributeInfo",
+                    "type": "object",
+                    "properties": {
+                      "attributeName": {
+                        "type": "string",
+                        "description": "Kısa öznitelik adı (ör. \"Can\")."
+                      },
+                      "fullName": {
+                        "type": "string",
+                        "description": "Ayarlanan sınıfı içeren tam öznitelik adı (ör. \"UMyHealthSet.Health\")."
+                      },
+                      "setClassName": {
+                        "type": "string",
+                        "description": "Bu özniteliğe sahip olan AttributeSet sınıfının adı (örn. \"UMyHealthSet\")."
+                      }
+                    },
+                    "required": [
+                      "attributeName",
+                      "fullName",
+                      "setClassName"
+                    ]
+                  },
+                  "description": "Bu kümede tanımlanan oynanış öznitelikleri."
+                }
+              },
+              "required": [
+                "className",
+                "assetPath",
+                "attributes"
+              ]
+            },
+            "description": "Sınıf adına göre sıralanmış bir öznitelik kümesi tanımlayıcıları listesi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    }
+  ]
+}
