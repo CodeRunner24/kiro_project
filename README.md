@@ -97,6 +97,24 @@ Full reports with embedded images (Turkish, open offline): overnight work [`expe
 
 See [`docs/KIRO.md`](docs/KIRO.md). Short version: 12 specs with requirement IDs R-01…R-19 (and the next phase R-20…R-27), 8 steering files (always, fileMatch and auto inclusion), 4 hooks (scene contract and unit tests on save, a C++ build reminder, evidence review on stop), a custom agent (Level Doctor), two MCP servers working together (our `sketch-world` server and Unreal Editor's own MCP server), and property-based tests for the world store. An overnight Kiro workflow built R-12…R-19 from a written plan, one requirement-tagged commit per step.
 
+## Try it
+
+There are two ways to see Sketch World.
+
+**1. Recorded demo in the browser (no Unreal, GPU, SAM or Ollama needed).** A static site in [`demo/`](demo/) walks the whole loop: Draw → Interpret → Confirm & choose → World → Playtest → Revise → Fall → Kiro fix → Re-test. It shows only real recorded artifacts from this repository (Unreal renders and editor captures, rendered RL videos, playtest JSON, revision diffs, Kiro MCP sessions). Every result chip carries its run ID (job ID, Studio session or world revision), its recorded date and a link to the raw file; every number is read from the artifact's JSON by a JSON pointer when the site is built, never typed by hand. A banner marks it as a recorded demo.
+
+- Public URL: **pending.** Enabling GitHub Pages on 2026-11-19 failed with `Your current plan does not support GitHub Pages for this repository. (HTTP 422)` because the repository is private. Remaining manual step for the owner: make the repository public (the submission needs a public repo anyway), then Settings → Pages → Source "GitHub Actions", then Actions → "Deploy recorded demo" → Run workflow (or `gh workflow run pages.yml`). Expected URL: https://coderunner24.github.io/kiro_project/
+- Local: build and open it with Python only:
+
+  ```powershell
+  python demo/build_demo.py --out demo/_site    # copies git-tracked artifacts, resolves every value, writes data.json
+  python -m http.server 8790 -d demo/_site       # then open http://127.0.0.1:8790/
+  ```
+
+  `python demo/validate_demo.py` checks it in a fresh headless Chromium session under the Pages sub-path (`/kiro_project/`) and writes screenshots and `validate_result.json` to [`demo/validation/`](demo/validation/).
+
+**2. Full local install (runs everything live).** Needs Windows 11, Unreal Engine 5.8.4, Visual Studio 2022 C++ and an RTX-class GPU with 16 GB VRAM (tested on an RTX 5070 Ti); Gemma (Ollama) and SAM 3.1 are optional. Follow [Run it](#run-it) below, then open the Studio on http://localhost:3017.
+
 ## Run it
 
 Tested on Windows 11, RTX 5070 Ti 16 GB, Python 3.11, Unreal Engine 5.8.4, Visual Studio 2022 C++.
@@ -123,6 +141,7 @@ Optional pieces:
 | `apps/sketch_to_world/` | Drawing interpretation: CV, hybrid SAM + Gemma, schema v2 |
 | `apps/world_mcp/` | MCP server: versioned world store and real playtests |
 | `apps/route_lab/` | Draw or upload a red route, run it in Unreal, replay |
+| `demo/` | Recorded browser demo (R-27): manifest, stdlib builder, static site sources, Chromium validation; deployed by `.github/workflows/pages.yml` |
 | `unreal/SketchWorld/` | UE 5.8 C++ project: scene parser, actors, `SketchRLComponent` |
 | `experiments/` | One folder per experiment with script, README, report and raw artifacts |
 | `.kiro/` | Specs, steering, hooks, MCP config |

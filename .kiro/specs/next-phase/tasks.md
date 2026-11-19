@@ -1,6 +1,6 @@
 # Tasks: Next phase
 
-R-20 and R-28 have tasks; R-21 … R-27 are planned in `requirements.md` and the todo.
+R-20, R-27 and R-28 have tasks; R-21 … R-26 are planned in `requirements.md` and the todo (the R-23 decision is recorded under R-27).
 
 ## R-20 Bridges come out too short
 
@@ -25,6 +25,29 @@ Experiment `experiments/bridge_length_r20/` (README, `RESULTS.html` in Turkish, 
   - _Requirements: 20.6_
   - Done. The Level Doctor custom agent has still not been run in an IDE session.
 - Limits: synthetic inputs only; one measurement run and one playtest seed per case; the drawing 2-B extension is one scene.
+
+## R-27 Recorded demo mode in the browser (answers R-23)
+
+Static site in `demo/`, built by `demo/build_demo.py` (stdlib only) from git-tracked recorded artifacts; nothing is copied into git, nothing is typed by hand. Validated on 19 Nov 2026 in a fresh headless Chromium session, one run.
+
+- [x] R-23 decision: a recorded browser demo, plus the public repo and the demo video. Reason: most judges do not have Unreal 5.8.4, a 16 GB GPU, the gated SAM 3.1 weights or Ollama, and a packaged Windows build would still need the GPU; a static site built only from recorded runs opens in any browser and keeps every number traceable to a raw file.
+  - _Requirements: 23.1_
+  - Open: 23.2 (test the chosen path from a fresh clone with the documented steps) is not done yet; the Chromium check below ran from this checkout.
+- [x] 1. `demo/manifest.json`: 9 steps (Draw, Interpret, Confirm & choose, World, Playtest, Revise, Fall, Kiro fix, Re-test) with 28 artifacts and 65 facts. Each fact is a JSON pointer into a recorded artifact; each artifact and fact has a run ID (job ID, Studio session, world revision or model id, read from the artifact where it holds one) and a recorded date (a timestamp inside the artifact, or the date of the commit that added the file as an upper bound). Labels say what each input is (code-drawn synthetic, not a hand drawing) and name ppo/ppo_jump as learned and reactive/reactive_jump as hand-written references, not RL. Notes say where a step uses another world: the Kiro IDE chat session on `kiro_demo_1` from the hand-authored baseline fixture; the Kiro workflow agent on drawing v3-A, not the Level Doctor; the drawing_rev_b r3 bridge lengthened by the scripted loop through the same WorldStore functions the MCP tools call.
+  - _Requirements: 27.1, 27.2_
+  - Done (`3d6335f`): `demo/test_build_demo.py` 10 tests (all paths tracked, every pointer resolves, run ID and date on every item, no result numbers in step text or notes, "not RL" next to every reactive controller, drawings labelled synthetic, temporary build with sha256 per file and relative URLs only). `demo` added to `scripts/kiro_checks.py` (`KIRO CHECKS: PASS`). Build: 9 steps, 28 artifacts, 65 facts, 51 files, 16.6 MB.
+- [x] 2. `demo/build_demo.py --out <dir>` fails on an untracked file, a file that differs from HEAD or a missing pointer; writes `data.json` (source commit, banner, dates, sha256, size and GitHub link per file) and copies the site, the Grenze Gotisch font and its OFL licence. `demo/src/` uses the Studio's light lab look (paper `#f7f3e8` with the 28 px grid, stitched cards with rivets, bolt on the active step, Grenze Gotisch on titles only): banner `#recorded-banner`, stepper, Prev/Next, click-to-zoom, result chips with `.runid` and a link to the raw file, a "Run it yourself" link.
+  - _Requirements: 27.2, 27.3_
+  - Done (`3d6335f`). Banner from the build: "Recorded demo: results from real runs on 2026-11-18 and 2026-11-19, run IDs shown".
+- [x] 3. `demo/validate_demo.py`: build, serve with `python -m http.server` on 127.0.0.1:8790 under `/kiro_project/` (the Pages sub-path), new Chromium browser and new context, click every step and Next/Prev, screenshots and `validate_result.json` in `demo/validation/`.
+  - _Requirements: 27.4_
+  - Done (`f91baf5`): 99/99 checks, 0 page errors, 0 console errors, 0 failed requests, 0 HTTP errors; 23 images loaded, 65 results each with a run ID, 2 videos served with HTTP 200 and the full byte size; `canPlayType('video/mp4; codecs="avc1.42E01E"')` = "probably" and both mp4 files played to 0.5 s at 1280 × 720 in this Chromium build. Chromium aborted each mp4 request after the full 200 response (`net::ERR_ABORTED`, 2), recorded separately in the result file. 7.9 s wall, Playwright Chromium 151.0.7922.34, viewport 1600 × 1000.
+- [ ] 4. Public URL through GitHub Pages: `.github/workflows/pages.yml` ("Deploy recorded demo": build with `demo/build_demo.py`, run the demo tests, configure-pages v6, upload-pages-artifact v5, deploy-pages v5; checkout v7 with full history, setup-python v7).
+  - _Requirements: 27.4_
+  - Workflow done (`38903a1`; the same build command exits 0 locally, the YAML parses). Enabling Pages failed on 2026-11-19: `gh api -X POST repos/CodeRunner24/kiro_project/pages -f build_type=workflow` → "Your current plan does not support GitHub Pages for this repository. (HTTP 422)". The repository is private; its visibility was not changed. The workflow runs on `workflow_dispatch` only until then. Remaining manual step for the owner: make the repository public (the submission needs it anyway), Settings → Pages → Source "GitHub Actions", run "Deploy recorded demo" (or `gh workflow run pages.yml`), then open https://coderunner24.github.io/kiro_project/ in a fresh browser and put the URL in the Devpost form.
+- [x] 5. README "Try it" with both modes (recorded demo with the pending URL step and the local build commands; full local install on Windows 11, UE 5.8.4, VS 2022, 16 GB GPU), repository map row `demo/`, `structure.md`, the todo and `product.md`.
+  - _Requirements: 27.5_
+- Limits: the demo shows recorded runs only, so it cannot interpret a new drawing; its inputs are code-drawn synthetic drawings and hand-written fixtures; the public URL is not live yet; the Chromium check is one run on this machine.
 
 ## R-28 Light "Frankenstein lab" Studio theme and layout fixes
 
