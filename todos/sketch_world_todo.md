@@ -371,3 +371,15 @@ Devam noktası: `experiments/combined_scene_route/README.md`; mevcut ham yanıt�
 - [x] Unreal: her seçenek farklı malzeme/model; 12 yeni CC0 model (`import_variants.py`). Otomasyon testi `SketchWorld.MVP.Variants`; Unreal testleri 7/7 geçti. Görüntüler ve grup kesitleri `experiments/variants/`.
 - [x] Kroki 3 yalnız görünüm seçenekleri + çarpışmasız eklemelerle (1 koşu, PPO deterministik, 15,1 s): PPO ve reaktif referans başarılı, 14,933 s, aynı zeminler — önceki sonuçla aynı.
 - [ ] Açık: çıkarım yeni türleri sahneye henüz yazmıyor (`legend.NEW_TYPES` öneri olarak kalıyor); Stüdyo seçim kartları (R-19c, FEAT-006). Ev seçenekleri yalnız duvar rengi; yeni nesnelerde `yaw_deg` yok. Fixture'lar elle yazıldı, çizimden çıkarılmadı.
+
+## Canlı Unreal Editor senkronu — 19 Kasım 2026 (R-15)
+
+- [x] C++ `ApplySceneJsonText` (revizyonu oluşturucunun revizyonuna göre yeniden temeller), `GetSyncSummary`, `ClearGenerated`. Editör seviyesinde üretilen aktörler `RF_Transient` ve `SketchEditorSync` etiketli; harita kaydedilse de içine yazılmaz. Yeni otomasyon testi `SketchWorld.MVP.EditorSync`; Unreal testleri 8/8, 0 hata (rapor 2026.11.19-12.09.42).
+- [x] Araç keşfi ham olarak kaydedildi (`experiments/editor_live/artifacts/toolsets/`, 52 araç seti, 18,1 s). UE 5.8'in hazır araçlarından hiçbiri aktör UFUNCTION'ı çağıramıyor: `ObjectTools` yalnız özellik okur/yazar, `ProgrammaticToolset` betikleri `unreal` içe aktaramaz. Proje kendi araç setini kaydediyor (`unreal/SketchWorld/Content/Python`, `SketchWorldTools`); çağrı yine C++ oluşturucudan geçiyor, ham aktör üretilmiyor. Steering: `.kiro/steering/unreal-editor.md`.
+- [x] `apps/world_mcp/editor_sync.py` + MCP araçları `sync_to_editor`, `capture_editor_view`. Doğrulama oluşturucuya güvenmiyor: `find_actors` + `get_label` sahne id'lerine eşit olmalı. Editör kapalıysa `error: editor_unavailable`. FakeEditor ile 5 yeni test; kiro_checks PASS (world_mcp 30 test).
+- [x] Kanıt (bir çalıştırma, `editor_live_2`, 27,6 s): r1 8 aktör oluşturdu, doğrulandı (3,44 s). drawing_v3 a → b revizyonundan sonra r2: 3 güncellendi (nehir, ev ve kıyıları nehre bağlı arazi), 5 değişmedi, 8 aktörün adı aynı kaldı (3,49 s). Editörde oynatma (PIE) senkron dünyayı oynadı. Görüntüler motorun görünüm penceresinden. Rapor: [RESULTS.html](../experiments/editor_live/RESULTS.html).
+- [x] İlk deneme bir hata buldu ve olduğu gibi saklandı (`attempt1_pie_played_baseline/`): PIE senkron dünya yerine `baseline.json` yüklüyordu. Düzeltildi; -game ve RL koşuları eskisi gibi baseline yükler.
+- [ ] Yeni araçlar bu oturumda Kiro ajanına görünmedi (IDE eski sunucu sürecini çalıştırıyor, `inspect_world` "Not connected" döndü). `sync_to_editor`/`capture_editor_view` betikli bir stdio MCP istemcisiyle çağrıldı; bu Kiro ajanı değildir. IDE'de MCP sunucusu yeniden başlatılınca Kiro oturumu tekrarlanmalı.
+- [ ] (ek) Editörde elle yapılan malzeme değişikliğini dünya deposuna çekme (`pull_editor_edits`).
+- Sınır: bir çalıştırma, tek dünya; senkron bir oyun testi değildir. Editörde elle yapılan değişiklikler depoya yazılmaz; aktörler geçici olduğu için editör kapanınca kaybolur.
+

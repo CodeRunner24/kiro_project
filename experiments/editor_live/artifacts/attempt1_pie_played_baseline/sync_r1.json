@@ -1,0 +1,62 @@
+{
+  "applied": {
+    "success": true,
+    "error": "",
+    "created": 8,
+    "updated": 0,
+    "unchanged": 0,
+    "removed": 0,
+    "revision": 1,
+    "entity_count": 8
+  },
+  "verified": true,
+  "missing": [],
+  "extra": [],
+  "summary": {
+    "revision": 1,
+    "entities": [
+      {
+        "id": "bridge_1",
+        "actor_name": "SketchEntity_2",
+        "label": "bridge_1"
+      },
+      {
+        "id": "forest_1",
+        "actor_name": "SketchEntity_5",
+        "label": "forest_1"
+      },
+      {
+        "id": "house_1",
+        "actor_name": "SketchEntity_3",
+        "label": "house_1"
+      },
+      {
+        "id": "house_2",
+        "actor_name": "SketchEntity_4",
+        "label": "house_2"
+      },
+      {
+        "id": "lake_1",
+        "actor_name": "SketchEntity_6",
+        "label": "lake_1"
+      },
+      {
+        "id": "river_1",
+        "actor_name": "SketchEntity_1",
+        "label": "river_1"
+      },
+      {
+        "id": "road_1",
+        "actor_name": "SketchEntity_7",
+        "label": "road_1"
+      },
+      {
+        "id": "terrain_1",
+        "actor_name": "SketchEntity_0",
+        "label": "terrain_1"
+      }
+    ]
+  },
+  "scene_revision": 1,
+  "wall_s": 3.449
+}

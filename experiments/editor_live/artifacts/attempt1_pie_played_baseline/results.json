@@ -1,0 +1,268 @@
+{
+  "world": "editor_live",
+  "fixture": "Content/Scenes/drawing_v3_a.json",
+  "ops": "experiments\\drawing_v3\\artifacts\\revision\\ops.json",
+  "started_utc": "2026-11-19T12:06:30Z",
+  "runs": 1,
+  "level": "/Game/SketchWorld/Maps/Demo",
+  "builder": {
+    "refPath": "/Game/SketchWorld/Maps/Demo.Demo:PersistentLevel.SketchWorldBuilder_0"
+  },
+  "clear_before": true,
+  "r1": {
+    "store_revision": 1,
+    "applied": {
+      "success": true,
+      "error": "",
+      "created": 8,
+      "updated": 0,
+      "unchanged": 0,
+      "removed": 0,
+      "revision": 1,
+      "entity_count": 8
+    },
+    "verified": true,
+    "missing": [],
+    "extra": [],
+    "wall_s": 3.449
+  },
+  "capture_r1_overview": {
+    "path": "C:\\Users\\atak6\\Downloads\\kiro_project\\experiments\\editor_live\\artifacts\\r1_overview.png",
+    "sha256": "410e52e497a0e57a9e653438aa5934896cf3f5608db9409b44decd2f942f9507",
+    "view": "overview",
+    "bytes": 1183841,
+    "mime": "image/png",
+    "camera_location": {
+      "x": 3000,
+      "y": 2000,
+      "z": 6000
+    },
+    "camera_rotation": {
+      "pitch": -90,
+      "yaw": -90,
+      "roll": 0
+    },
+    "camera_fov": 90
+  },
+  "capture_r1_perspective": {
+    "path": "C:\\Users\\atak6\\Downloads\\kiro_project\\experiments\\editor_live\\artifacts\\r1_perspective.png",
+    "sha256": "0368c576ca041dcb8a7f2585b99dd571ff57458b97986153a4a46dac33217652",
+    "view": "perspective",
+    "bytes": 1305648,
+    "mime": "image/png",
+    "camera_location": {
+      "x": 3000,
+      "y": 6200,
+      "z": 3720
+    },
+    "camera_rotation": {
+      "pitch": -40.21300087904999,
+      "yaw": -90,
+      "roll": -4.164940166733053e-15
+    },
+    "camera_fov": 90
+  },
+  "patch": {
+    "applied": true,
+    "new_revision": 2,
+    "updated": [
+      "river_1",
+      "house_1"
+    ],
+    "unchanged": [
+      "terrain_1",
+      "bridge_1",
+      "house_2",
+      "forest_1",
+      "lake_1",
+      "road_1"
+    ],
+    "wall_s": 0.01
+  },
+  "r2": {
+    "store_revision": 2,
+    "applied": {
+      "success": true,
+      "error": "",
+      "created": 0,
+      "updated": 3,
+      "unchanged": 5,
+      "removed": 0,
+      "revision": 2,
+      "entity_count": 8
+    },
+    "verified": true,
+    "missing": [],
+    "extra": [],
+    "wall_s": 3.473,
+    "expected_updated": [
+      "house_1",
+      "river_1",
+      "terrain_1"
+    ],
+    "expected_unchanged": [
+      "bridge_1",
+      "forest_1",
+      "house_2",
+      "lake_1",
+      "road_1"
+    ],
+    "counts_match": true,
+    "unchanged_actor_names_identical": true,
+    "all_actor_names_identical": true,
+    "actor_names_r1": {
+      "bridge_1": "SketchEntity_2",
+      "forest_1": "SketchEntity_5",
+      "house_1": "SketchEntity_3",
+      "house_2": "SketchEntity_4",
+      "lake_1": "SketchEntity_6",
+      "river_1": "SketchEntity_1",
+      "road_1": "SketchEntity_7",
+      "terrain_1": "SketchEntity_0"
+    },
+    "actor_names_r2": {
+      "bridge_1": "SketchEntity_2",
+      "forest_1": "SketchEntity_5",
+      "house_1": "SketchEntity_3",
+      "house_2": "SketchEntity_4",
+      "lake_1": "SketchEntity_6",
+      "river_1": "SketchEntity_1",
+      "road_1": "SketchEntity_7",
+      "terrain_1": "SketchEntity_0"
+    }
+  },
+  "capture_r2_overview": {
+    "path": "C:\\Users\\atak6\\Downloads\\kiro_project\\experiments\\editor_live\\artifacts\\r2_overview.png",
+    "sha256": "3dda7bd9ff52c9e79dc0d9de033da9ac30b17233f747c6c6aa324ba95c0bd8ec",
+    "view": "overview",
+    "bytes": 1175919,
+    "mime": "image/png",
+    "camera_location": {
+      "x": 3000,
+      "y": 2000,
+      "z": 6000
+    },
+    "camera_rotation": {
+      "pitch": -90,
+      "yaw": -90,
+      "roll": 0
+    },
+    "camera_fov": 90
+  },
+  "capture_r2_perspective": {
+    "path": "C:\\Users\\atak6\\Downloads\\kiro_project\\experiments\\editor_live\\artifacts\\r2_perspective.png",
+    "sha256": "4c6c2fb63c117ae4aca464726b3e877a6148f0a05ebed1797c185ddcf3e9c7c5",
+    "view": "perspective",
+    "bytes": 1302578,
+    "mime": "image/png",
+    "camera_location": {
+      "x": 3000,
+      "y": 6200,
+      "z": 3720
+    },
+    "camera_rotation": {
+      "pitch": -40.21300087904999,
+      "yaw": -90,
+      "roll": -4.164940166733053e-15
+    },
+    "camera_fov": 90
+  },
+  "pie": {
+    "start": {
+      "start_response": null,
+      "running": true
+    },
+    "capture_during_pie": {
+      "path": "C:\\Users\\atak6\\Downloads\\kiro_project\\experiments\\editor_live\\artifacts\\pie_perspective.png",
+      "sha256": "8676711b865f7ee1a966b90e5b9d6a99eb2d602521649e9eb555be08bc41fb95",
+      "view": "perspective",
+      "bytes": 1303030,
+      "mime": "image/png",
+      "camera_location": {
+        "x": 3000,
+        "y": 6200,
+        "z": 3720
+      },
+      "camera_rotation": {
+        "pitch": -40.21300087904999,
+        "yaw": -90,
+        "roll": -4.164940166733053e-15
+      },
+      "camera_fov": 90
+    },
+    "log": [
+      "[2026.11.19-12.06.32:610][299]LogTemp: Display: SketchWorld Scene r1 | 60x40 m | created 8 updated 0 unchanged 0 removed 0",
+      "[2026.11.19-12.06.37:340][314]LogTemp: Display: SketchWorld Scene r2 | 60x40 m | created 0 updated 3 unchanged 5 removed 0",
+      "[2026.11.19-12.06.42:738][330]LogTemp: Display: SketchWorld baseline input: [baseline.json]",
+      "[2026.11.19-12.06.42:749][330]LogTemp: Display: SketchWorld Scene r1 | 100x75 m | created 0 updated 4 unchanged 0 removed 4"
+    ],
+    "stop": {
+      "stop_response": null,
+      "running": false
+    }
+  },
+  "summary_after_pie": {
+    "revision": 2,
+    "entities": [
+      {
+        "id": "bridge_1",
+        "actor_name": "SketchEntity_2",
+        "label": "bridge_1"
+      },
+      {
+        "id": "forest_1",
+        "actor_name": "SketchEntity_5",
+        "label": "forest_1"
+      },
+      {
+        "id": "house_1",
+        "actor_name": "SketchEntity_3",
+        "label": "house_1"
+      },
+      {
+        "id": "house_2",
+        "actor_name": "SketchEntity_4",
+        "label": "house_2"
+      },
+      {
+        "id": "lake_1",
+        "actor_name": "SketchEntity_6",
+        "label": "lake_1"
+      },
+      {
+        "id": "river_1",
+        "actor_name": "SketchEntity_1",
+        "label": "river_1"
+      },
+      {
+        "id": "road_1",
+        "actor_name": "SketchEntity_7",
+        "label": "road_1"
+      },
+      {
+        "id": "terrain_1",
+        "actor_name": "SketchEntity_0",
+        "label": "terrain_1"
+      }
+    ]
+  },
+  "names_after_pie_identical": true,
+  "mcp_session": [
+    {
+      "tool": "inspect_world",
+      "is_error": false,
+      "wall_s": 0.014
+    },
+    {
+      "tool": "sync_to_editor",
+      "is_error": false,
+      "wall_s": 4.41
+    },
+    {
+      "tool": "capture_editor_view",
+      "is_error": false,
+      "wall_s": 0.847
+    }
+  ],
+  "total_s": 27.433
+}
