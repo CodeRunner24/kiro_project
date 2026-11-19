@@ -85,6 +85,14 @@ The same playtest's `engine.log` contains:
 Only one line appears: the goal is reported once per applied scene, and the second controller ran in the same scene without a
 re-apply.
 
+## "Play it yourself" launcher (step 14)
+
+`apps/studio/pipeline.play_world(sess)` writes the effective world to `Content/Scenes/studio_<id>_play.json` and starts a
+non-blocking `-game -windowed -ResX=1600 -ResY=900` Unreal window. One smoke run on 19 Nov 2026 with the existing world
+`studio_smoketest` (`artifacts/play_world_smoke.log`): the log shows the command line, `SketchWorld Scene r1 | 60x40 m | created 7`,
+and `SketchTester: mini-character attached (6 animations, scale 2.234)`. The window was closed after ~30 s with `CloseMainWindow`
+(`UGameEngine::Tick.ViewportClosed`). Nobody played it; walking to the goal by keyboard was not tested here.
+
 ## Limits
 
 - One render per world and one playtest run; no human play session was recorded here.
