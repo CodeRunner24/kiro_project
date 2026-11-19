@@ -41,6 +41,21 @@ Turkish report with embedded images: `RESULTS.html` (built by `make_report.py`).
 | After, drawing_3 | `artifacts/after_drawing_3/baseline_unreal.png` (25.8 s wall, `render.json`) |
 | After, drawing_v3_a | `artifacts/after_drawing_v3_a/baseline_unreal.png` (25.8 s wall) |
 | drawing_3 playtest after the look changes | `artifacts/playtest_after/` (`summary.json`, `result.json`, `engine.log`) |
+| After the review follow-up (sand banks, darker water, grey tower body, larger grass noise), drawing_3 / drawing_v3_a | `artifacts/after2_drawing_3/` (27.3 s wall), `artifacts/after2_drawing_v3_a/` (26.2 s) |
+| drawing_3 playtest after the follow-up | `artifacts/playtest_after2/` (job `0ca02cb75b7e41aa96ab8275773bd85a`, 15.0 s wall) |
+
+### Review follow-up (visual only)
+
+After an orchestrator review of the first after-renders: sand bank strips (0.8 m, NoCollision, new material `M_Sand`) along both
+river banks and along lake outlines, which also hide the stair-stepped slice edges of the curved river and the outline lake;
+darker water base colour; M_Grass noise scale 0.0015 → 0.0005 (larger patches); M_Stone changed to a mid grey (linear 0.11-0.12)
+and the tower body takes the catalog material again, because the Castle Kit colormap's light beige still read as white. The roof keeps
+the kit colormap. In these renders the animated mini-character stands on the start pad: the `-game` render has no RL port, so it is
+play mode (see `experiments/rl_video_character/README.md`). Visible limits that remain: the grass noise pattern is still visible at
+this distance, and the slice steps are covered by the strips, not removed.
+
+The follow-up playtest gave the same outcome again: ppo success 14.933 s, reactive success 14.933 s, both terrain_1 → bridge_1 →
+terrain_1, and its `engine.log` again contains `SketchGoal reached 15.17 s` (`[2026.11.19-11.07.29:701][471]`).
 
 Renders: `python experiments/playable_level/render.py <fixture> <label>` (the `apps/studio/pipeline.render` command line,
 1280 x 960, perspective view, one run each).
@@ -74,5 +89,5 @@ re-apply.
 
 - One render per world and one playtest run; no human play session was recorded here.
 - The outer ring uses the same grass material as the terrain, so the play-area edge is visible only through the dressing and objects.
-- The tower colormap is the Castle Kit's light stone; other tower materials use the flat catalog material.
+- After the follow-up the tower body uses the flat catalog material (no stone texture); only the roof shows the kit colormap.
 - No fog tuning; a lower camera may still see the sky line at the end of the 200 m ring.

@@ -208,7 +208,7 @@ bool FSketchGameLayerTest::RunTest(const FString&)
     TestEqual(TEXT("All dressing NoCollision"),Colliding,0);
     auto* River=Builder->FindEntity(TEXT("river_1")); auto* House=Builder->FindEntity(TEXT("house_1"));
     if (!River || !House) { AddError(TEXT("Missing river/house")); return false; }
-    TestEqual(TEXT("Straight river has one water-body part"),River->GetExtraCount(),1);
+    TestEqual(TEXT("Straight river: water body + two sand bank strips"),River->GetExtraCount(),3);
     TestEqual(TEXT("House has door, two windows, chimney"),House->GetExtraCount(),4);
     for (const auto* Part:{River,House}) for (const auto& C:Part->GetExtras()) if (!IsValid(C) || C->GetCollisionEnabled()!=ECollisionEnabled::NoCollision) ++Colliding;
     TestEqual(TEXT("Water body and house details NoCollision"),Colliding,0);

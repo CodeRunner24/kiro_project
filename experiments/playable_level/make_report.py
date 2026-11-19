@@ -13,8 +13,10 @@ def img(path, caption):
     p = Path(path)
     if not p.is_file():
         return f"<p><i>{html.escape(caption)}: dosya yok ({html.escape(str(p.relative_to(ROOT)))})</i></p>"
-    data = base64.b64encode(p.read_bytes()).decode()
-    return (f"<figure><img src='data:image/png;base64,{data}'><figcaption>{html.escape(caption)}<br><code>"
+    import cv2  # embed as a 960 px JPEG so the offline report stays small; the full PNGs stay in artifacts/
+    im = cv2.imread(str(p)); im = cv2.resize(im, (960, round(im.shape[0] * 960 / im.shape[1])))
+    data = base64.b64encode(cv2.imencode(".jpg", im, [cv2.IMWRITE_JPEG_QUALITY, 85])[1].tobytes()).decode()
+    return (f"<figure><img src='data:image/jpeg;base64,{data}'><figcaption>{html.escape(caption)}<br><code>"
             f"{html.escape(str(p.relative_to(ROOT)))}</code></figcaption></figure>")
 
 
@@ -33,6 +35,7 @@ def section_character():
 
 
 pt = json.loads((A / "playtest_after/summary.json").read_text(encoding="utf-8"))
+pt2 = json.loads((A / "playtest_after2/summary.json").read_text(encoding="utf-8"))
 rows = "".join(
     f"<tr><td>{html.escape(n['controller'])}</td><td>{html.escape(o['result'])}, {o['simulation_s']} s, {' → '.join(o['floor_sequence'])}</td>"
     f"<td>{html.escape(n['result'])}, {n['simulation_s']} s, {' → '.join(n['floor_sequence'])}</td></tr>"
@@ -63,6 +66,13 @@ Eklenen tüm görsel parçalar çarpışmasızdır (NoCollision); RL sensörleri
 {img(A / 'after_drawing_3/baseline_unreal.png', f"Sonra: kroki 3 ({walls.get('after_drawing_3')} s)")}
 {img(ROOT / 'experiments/drawing_v3/artifacts/render_r1/baseline_unreal.png', 'Önce: drawing_v3_a (aynı varlık geometrisi, kodla karşılaştırıldı)')}
 {img(A / 'after_drawing_v3_a/baseline_unreal.png', f"Sonra: drawing_v3_a ({walls.get('after_drawing_v3_a')} s)")}
+<h3>İnceleme sonrası düzeltmeler (yalnızca görsel)</h3>
+<p>Nehir kıyılarında ve göl kenarında 0,8 m kum şeritleri (eğri nehrin basamaklı kenarlarını da örter), daha koyu su, daha büyük çim lekeleri,
+orta gri taş (kule gövdesi artık beyaz görünmüyor). Başlangıç pedindeki karakter oyun modundaki animasyonlu Kenney karakteridir.
+Çim deseni bu mesafede hâlâ fark ediliyor.</p>
+{img(A / 'after2_drawing_3/baseline_unreal.png', f"Düzeltme sonrası: kroki 3 ({walls.get('after2_drawing_3')} s)")}
+{img(A / 'after2_drawing_v3_a/baseline_unreal.png', f"Düzeltme sonrası: drawing_v3_a ({walls.get('after2_drawing_v3_a')} s)")}
+<p>Düzeltme sonrası oyun testi (iş <code>{html.escape(pt2['job_id'])}</code>): {html.escape(', '.join(r['controller'] + ' ' + r['result'] + ' ' + str(r['simulation_s']) + ' s' for r in pt2['results']))}; aynı sonuç.</p>
 <p>drawing_v3_a kodla çizilmiş sentetik bir girdidir; gerçek el çizimi veya telefon fotoğrafı değildir.</p>
 <h2>Kroki 3 oyun testi: sonuç değişmedi</h2>
 <p>Bir çalıştırma, iki denetleyici (ppo = dondurulmuş RL politikası, deterministik; reactive = elle yazılmış referans, RL değil), iş <code>{html.escape(pt['job_id'])}</code>, {pt['wall_s']} s duvar saati.</p>

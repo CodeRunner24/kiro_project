@@ -92,6 +92,21 @@ UStaticMeshComponent* ASketchEntity::AddAsset(const TCHAR* Key,FVector Base,FVec
     Extra.Add(C); return C;
 }
 
+void ASketchEntity::AddStrip(const TArray<FVector2D>& Line,FVector2D OffsetM,bool bClosed)
+{
+    auto* Sand=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/SketchWorld/Materials/M_Sand.M_Sand"));  // Scripts/setup_visuals.py
+    if (!Sand) Sand=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/SketchWorld/Materials/M_Mud.M_Mud"));
+    const int32 N=Line.Num(); if (N<2) return;
+    // Lake strips sit just above the water surface (top z 0.06); river strips just above the terrain top (z 0).
+    const double Z=bClosed?0.068:0.006, Thick=0.012, Width=0.8;
+    for (int32 I=0;I<(bClosed?N:N-1);++I)
+    {
+        const FVector2D A=Line[I]+OffsetM, B=Line[(I+1)%N]+OffsetM, D=B-A; const double L=D.Size(); if (L<0.01) continue;
+        AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector((A.X+B.X)/2,(A.Y+B.Y)/2,Z),FVector(L+Width,Width,Thick),
+            FRotator(0,FMath::RadiansToDegrees(FMath::Atan2(D.Y,D.X)),0),false,Sand);
+    }
+}
+
 UStaticMeshComponent* ASketchEntity::AddPart(const TCHAR* Mesh,FVector Center,FVector Scale,FRotator Rotation,bool Collision,UMaterialInterface* Material)
 {
     auto* C=NewObject<UStaticMeshComponent>(this);
@@ -154,6 +169,11 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
             Box(Body,FVector(E.CenterM.X,E.CenterM.Y,-0.4),FVector(E.SizeM.X,E.SizeM.Y,0.2),false,Material);
             AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector(E.CenterM.X,E.CenterM.Y,-3.25),FVector(E.SizeM.X,E.SizeM.Y,5.5),FRotator::ZeroRotator,false,Material);
         }
+        // Sand bank strips (visual, NoCollision) centered on both bank lines; they also hide the stair-stepped
+        // edges of the curved-river terrain slices.
+        const TArray<FVector2D> Line=E.PathM.Num()>=2?E.PathM:TArray<FVector2D>{FVector2D(E.CenterM.X,0),FVector2D(E.CenterM.X,S.WorldSizeM.Y)};
+        const double Hw=E.PathM.Num()>=2?E.WidthM/2:E.SizeM.X/2;
+        for (const double Side:{-1.0,1.0}) AddStrip(Line,FVector2D(Side*Hw,0),false);
     }
     else if (E.Type==TEXT("house"))
     {
@@ -221,9 +241,9 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
         if (auto* Model=AddAsset(IsTower?TEXT("tower"):TEXT("rock"),FVector::ZeroVector,FVector(E.SizeM.X,E.SizeM.Y,BaseH),0,false))
         {
             Body->SetVisibility(false);
-            // A stone tower keeps the Castle Kit colormap (its BaseColorTexture is bound by Scripts/setup_visuals.py);
-            // other catalog materials replace it.
-            if (IsTower && E.Material!=TEXT("stone")) for (int32 M=0;M<Model->GetNumMaterials();++M) Model->SetMaterial(M,Material);
+            // The tower body takes the catalog material (M_Stone is a mid grey since setup_visuals.py; the kit colormap's
+            // light beige read as white). The roof keeps the Castle Kit colormap (bound by setup_visuals.py).
+            if (IsTower) for (int32 M=0;M<Model->GetNumMaterials();++M) Model->SetMaterial(M,Material);
             if (IsTower) AddAsset(TEXT("tower_roof"),FVector(0,0,BaseH),FVector(E.SizeM.X*1.1,E.SizeM.Y*1.1,E.SizeM.Z*0.35),0,false);
         }
     }
@@ -251,6 +271,7 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
                     AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector((X0+X1)/2,Y,0.75),FVector(X1-X0-0.8,Step*1.02,1.5),FRotator::ZeroRotator,true,Material)->SetVisibility(false);
             }
         }
+        AddStrip(E.OutlineM,FVector2D::ZeroVector,true);  // sand shore along the outline hides the slice steps (visual only)
     }
     else if (E.Type==TEXT("lake"))
     {
