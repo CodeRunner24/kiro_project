@@ -254,6 +254,25 @@ def render(sess, label):
     return dst
 
 
+def play_command(fixture):
+    """Command line (list, no shell) for a windowed -game session of a scene fixture. Only a bare fixture name is accepted."""
+    if not isinstance(fixture, str) or not re.fullmatch(r"[A-Za-z0-9_\-]{1,80}", fixture):
+        raise ValueError("fixture must be a bare scene name (letters, digits, _ or -)")
+    return [str(UE), str(PROJECT), "/Game/SketchWorld/Maps/Demo", "-game", "-windowed", "-ResX=1600", "-ResY=900",
+            f"-SketchBaseline={fixture}.json", f"-SketchRevision={fixture}.json"]
+
+
+def play_world(sess):
+    """'Play it yourself' (R-16): open the effective world in a non-blocking Unreal game window. Returns the pid."""
+    scene = STORE.effective(world_name(sess))
+    fixture = f"studio_{sess.id}_play"
+    # A fresh -game process starts at revision 0; present the effective world as r1/base 0 (same as render()).
+    (SCENES / f"{fixture}.json").write_text(json.dumps({**scene, "scene_revision": 1, "base_revision": 0}, ensure_ascii=False), encoding="utf-8")
+    proc = subprocess.Popen(play_command(fixture))
+    sess.log("play", "Oyun penceresi açıldı", pid=proc.pid, fixture=fixture)
+    return proc.pid
+
+
 # ---------- 4. playtest ----------
 def start_playtest(sess):
     scene = STORE.effective(world_name(sess)); base = json.loads(sess.path("scene.json").read_text(encoding="utf-8"))

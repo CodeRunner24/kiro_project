@@ -24,6 +24,7 @@ TEST_DIRS = [
     "apps/route_lab",
     "apps/world_mcp",
     "apps/sketch_to_world",
+    "apps/studio",  # test_pipeline.py: pipeline.py imports cv2 and the apps modules, not Reflex
     "experiments/imagegen_probe",
     "experiments/rl_path",
     "experiments/rl_sensor",
