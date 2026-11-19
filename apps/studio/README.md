@@ -4,11 +4,14 @@ One screen for the whole product (R-18): drawing → interpretation (Gemma scale
 
 ```powershell
 ./apps/studio/start.ps1               # http://localhost:3017
+python apps/studio/validate_ui5.py    # R-28: the ui4 walk-through plus theme/layout/contrast checks in EN and TR (STUDIO_VALIDATION_OUT, default validation/ui5/)
 python apps/studio/validate_ui4.py    # real Chromium walk-through of the one-screen Studio, screenshots apps/studio/validation/ui4_*.png
 python apps/studio/make_thumbnails.py # re-capture the variant card thumbnails (needs the SketchWorld editor open)
 ```
 
-Layout at a 1600 px wide window: left, the drawing with the extracted objects drawn over it and a clickable object list (the selected object is highlighted on the drawing and shown in the inspector); center (916 px), the world view with tabs for the Unreal render, the RL chase video, the Unreal Editor capture and the playtest map, followed by the step panels; right, the inspector (type, size in m, height for houses and towers, yaw, material, look, geometry, full provenance) and the notebook; bottom, the revision timeline r1…rN with one playtest badge each. A stepper at the top lights the current step.
+Look (R-28, user decision: a Frankenstein lab, but light, not dark): pale lab-paper background with a faint grid, lab-green accents, bolt grey and a little electric blue. The Frankenstein cues are decoration only: a stitched seam and four rivets on every card, a lightning bolt on the stepper's active step, and the display font Grenze Gotisch (SIL OFL 1.1, `assets/fonts/`) on the app title and section titles. Body text, tables and numbers use the plain UI font; every visible enabled text element passes WCAG AA contrast in `validate_ui5.py`. The header shows the parts the product is stitched from (CV, SAM 3.1, Gemma 4, Unreal 5.8, PPO, Kiro MCP); a part pulses blue while its step runs and turns green once it has produced a real result in this session (Kiro MCP: after a sync through the Unreal Editor's MCP server, which the Kiro agent also uses; the Studio does not run the Kiro agent).
+
+Layout at a 1600 px wide window: left, the drawing step, the drawing with the extracted objects drawn over it, the interpretation step and a clickable object list (the selected object is highlighted on the drawing and shown in the inspector); center (916 px), the world view with tabs for the Unreal render, the RL chase video, the Unreal Editor capture and the playtest map (a next-step hint while a tab is empty), then the World panel across the full width and Playtest | Revise side by side; the playtest table has one column per tester and one row per measure; clicking a stepper item scrolls to its panel; right, the inspector (type, size in m, height for houses and towers, yaw, material, look, geometry, full provenance) and the notebook; bottom, the revision timeline r1…rN with one playtest badge each. A stepper at the top lights the current step.
 
 What each control runs (all in `pipeline.py`, no Reflex):
 
@@ -20,7 +23,7 @@ What each control runs (all in `pipeline.py`, no Reflex):
 | Show in Unreal Editor | `editor_show` | `EditorSync.sync` + `capture` through Unreal's own MCP server (R-15). Disabled, with the reason, when the editor does not answer on :8001. A sync is not a playtest. |
 | Play it yourself | `play_world` | Non-blocking Unreal `-game` window. Not clicked by validate_ui4 (it would leave a window open). |
 | Tester | `start_playtest(controller=both | both_jump)` | Walking tester = `both`, jumping tester = `both_jump` (default, `STUDIO_CONTROLLER`); 10 seeded runs per controller. |
-| Revision | `plan_revision`, `apply_revision` | Ambiguous identity matches (R-14) are listed with cost and margin; "Apply patch" stays disabled until "I checked the matches" is ticked. Choices and edits kept by the patch are listed; a conflict offers "Apply, keep my edits". |
+| Revision | `plan_revision`, `apply_revision` | Ambiguous identity matches (R-14) are listed with cost and margin, and shape changes (R-12/R-13: river straight ↔ curved, outline added or removed; `revision_plan.json` `reshaped`) with the change; "Apply patch" stays disabled until "I checked the matches and shape changes" is ticked. Choices and edits kept by the patch are listed; a conflict offers "Apply, keep my edits". |
 | Suggest fix | `suggest_bridge_fix`, `mcp_fix_call` | Shows the same fix as a sketch-world `apply_scene_patch` call for the Kiro agent. The Studio does not run the agent. |
 
 Needs: Ollama for the Gemma buttons, the SAM env on D: for hybrid mode, the built Unreal project for render/playtest/video, the open SketchWorld editor for "Show in Unreal Editor". Session data lives in `runtime/` (git-ignored).
@@ -35,10 +38,26 @@ The older walk-throughs now click TR first and still pass (final UI code, one ru
 
 Earlier runs (old Turkish-only layout, kept for the record; their screenshots and `ui_text.txt`/`ui2_text.txt` were overwritten by the re-runs above and are restored unchanged from commit `87f53db` in `validation/before_ui4_87f53db/`, git blob hashes identical): 19 Nov 2026, Kroki 2 → CV 0.5 s → r1 → manual roof edit → both crossed → Kroki 2-B (river 6.78 → 18.72 m) → both fell → fix → both crossed; validate_ui2.py: Gemma read 'WORLD: 80 m x 60 m' (7.9 s), hybrid 56.2 s, 14 objects, render 37.5 s, both crossed.
 
+R-28 light lab theme (19 Nov 2026, `validate_ui5.py`, Chromium 1600 × 1000, Unreal Editor open, one run each). Before, on the unchanged UI of `dcf43f9` (session `a6e511f9dd`, `validation/r28_before_20261119/`): the 15 ui4 checks passed, 14 of the 15 R-28 checks failed. After (session `cd836e2fba`, `validation/r28_after_20261119/`): 30/30 checks, no page errors in EN or TR, 90.3 s; r1 and r2 PPO 10/10, reference 10/10 (both_jump, 10 runs, seed 0); editor sync verified.
+
+| Measure (1600 × 1000) | Before | After |
+|---|---|---|
+| Page height after the first playtest | 2,437 px | 1,923 px |
+| Top of the World / Revise panels after the first playtest | 1,458 / 2,063 px | 738 / 1,311 px |
+| Playtest table: "jumps" visible inside the panel | no | yes (no horizontal overflow) |
+| Playtest table header lines (most) | 5 (height-based count, includes cell padding; the screenshot shows 4) | 2 (counted from rendered line boxes) |
+| Variant labels on two lines | "Flower meadow", "Cobblestone" (EN), "Arnavut kaldırımı" (TR) | none (EN and TR) |
+| Variant thumbnail | 64 px | 72 px |
+| Empty world view | 320 px box with "Nothing here yet." | 126 px first-step hint naming the next action |
+| Text elements below WCAG AA (empty page / after revision r2) | 24 of 63 / 4 of 191 | 0 of 65 / 0 of 192 |
+| Title font, page background | Iowan Old Style fallback, `#f6f1e6` | Grenze Gotisch, `#f7f3e8` with a faint grid |
+
+Header parts at the end of the after run: CV, Unreal 5.8, PPO and Kiro MCP lit; SAM 3.1 and Gemma 4 not lit, because this flow uses Fast CV and never calls Gemma. The validator changed its line count method between the two runs (the before header count includes padding); the before screenshots `ui5_3_playtest_r1.png` and `ui5_1_choices.png` show the clipped "jumps" column and the split labels.
+
 ## Limits
 
 - Selection is linked from the object list (and the confirmation list) to the drawing highlight and the inspector; clicking on the drawing image itself opens the zoom, it does not select.
 - After a revision the left pane still shows the first drawing; the object list and inspector show the current world.
 - The "train on this level" option (MCP `train_on_level`) has no Studio button yet.
-- The ambiguous-match checkbox and the "Apply, keep my edits" path were not exercised in Chromium: the drawing v3 a → b revision has no ambiguous matches and no conflicts.
+- The ambiguous-match / shape-change checkbox and the "Apply, keep my edits" path were not exercised in Chromium: the drawing v3 a → b revision has no ambiguous matches, no shape change and no conflicts. The `reshaped` list is unit-tested in `test_pipeline.py` (straight → curved on a painted map); the Studio gate on it is not.
 - The square tower does not appear in the editor viewport captures (its shadow does), so both tower thumbnails are crops of the `-game` render.

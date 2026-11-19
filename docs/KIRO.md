@@ -22,7 +22,7 @@ The commit log shows the split: `779a3c8 Add Kiro steering, hooks and specs` is 
 | `scene-contract.md` | fileMatch on scene JSON, C++ sources, `kiro_checks.py` | The contract is long; it loads only when the files it governs are open |
 | `world-tools.md` | auto (by description) | How to use the MCP tools; loads when the user asks to change or playtest the world |
 | `unreal-editor.md` | fileMatch on `apps/world_mcp/unreal_editor.py`, `editor_sync.py`, `experiments/editor_live/**` | Which Unreal Editor MCP tool does what (found by recorded discovery), and the rules: transient actors, never save the map, close the editor gracefully before a C++ build |
-| `next-phase.md` | auto (by description) | The user's order of work after the overnight workflow (R-20…R-27) |
+| `next-phase.md` | auto (by description) | The user's order of work after the overnight workflow (R-20…R-28), including the light Studio theme decision |
 
 `evidence-rules.md` shaped the whole project. Because of it, the agent kept raw Gemma output next to `*.checked.json` derived files, wrote "one run, seed 0" next to numbers, and labelled the hand-written controller as a reference in every table.
 
@@ -43,7 +43,7 @@ Twelve specs in `.kiro/specs/`, each with `requirements.md` (EARS-style acceptan
 | `live-editor` | R-15 (builds on R-02, R-07) | 5 / 0 |
 | `playable-level` | R-16 (builds on R-02, R-05, R-06) | 4 / 1 |
 | `studio-experience` | R-18, R-19c (integrates R-14…R-17) | 5 / 0 |
-| `next-phase` | R-20…R-27 (after this work; notes kept as written) | 0 / 0 (no tasks yet) |
+| `next-phase` | R-20…R-28 (after this work; notes kept as written) | 5 / 0 (R-28 Studio theme; R-20…R-27 have no tasks yet) |
 
 Requirements trace to the product-level IDs R-01…R-19 in `todos/sketch_world_todo.md`; tests and commit messages use the same IDs. Finished tasks carry the measured result, open tasks stay open.
 
@@ -54,7 +54,7 @@ The `kiro-world-tools` spec asked for correctness properties of the world store 
 | Hook | Trigger | Action |
 |---|---|---|
 | Scene contract check | file save matching scene JSON, `SceneDefinition.cpp/.h`, `kiro_checks.py` | `python scripts/kiro_checks.py --scenes`: validates every scene and self-tests the validator |
-| Fast Python tests | file save matching `apps|experiments|scripts/**/*.py` | `python scripts/kiro_checks.py --tests`: 120 unit tests across 8 folders (67 before the overnight work) |
+| Fast Python tests | file save matching `apps|experiments|scripts/**/*.py` | `python scripts/kiro_checks.py --tests`: 130 unit tests across 8 folders after R-28 (67 before the overnight work) |
 | Unreal C++ build reminder (`cpp-build-reminder.json`) | file save under `unreal/SketchWorld/Source/**` (`.cpp`, `.h`, `.cs`) | Agent prompt: build and run the Unreal automation tests before committing, close the editor gracefully first, keep the Python scene mirror in sync |
 | Evidence claim review | agent stop | Agent prompt: re-read this turn's claims against `evidence-rules.md` and correct them |
 
@@ -82,13 +82,42 @@ Since 19 Nov the `sketch-world` server has 13 tools: the nine above plus `train_
 
 ## The overnight workflow (19 Nov 2026)
 
-The user asked Kiro to keep working through the night without questions. The work ran as a Kiro workflow:
+The user asked Kiro to keep working through the night without questions. The work ran as a Kiro workflow in which each role was a separate agent. Its task, context, plan, feature files, final review and verdict are copied into [`docs/kiro_workflow/sketch-world-overnight/`](kiro_workflow/sketch-world-overnight/) (the originals sit in the git-ignored `runtime/workflow/`).
 
-1. **Plan.** An orchestrator wrote `plan.md` with the decisions (scored against the judging criteria), the rules for every step (check commands, editor handling, evidence rules) and 24 numbered items grouped into six features, FEAT-001…FEAT-006. Each feature is a JSON file with its steps, acceptance criteria and verification commands.
-2. **Specs first.** FEAT-001 step 1 created the specs for R-12…R-18 and the C++ build-reminder hook; the user's mid-night request (richer drawing vocabulary, human in the loop) became R-19a/b/c in the same specs.
-3. **One coding agent per feature.** Each agent read the plan and the previous features' findings, made one commit per step with its requirement IDs and its check results in the message, and wrote its findings (commits, test counts, artifact paths, editor state, open items) back into the feature file for the next agent. Blocked or stretch items are recorded as open, not worked around.
-4. **Checks on every step.** `scripts/kiro_checks.py` on every commit; Unreal Build and the automation tests (3 → 8 tests) after every C++ change; real engine runs for every claim (renders, playtests, editor captures) and Chromium for the Studio.
-5. **Proof that old evidence was not touched.** `experiments/report_v3/hash_check.json` compares every file tracked under `experiments/` at the base commit with the working tree (0 mismatches) and checks that the diff only adds files in new experiment folders.
+| Stage | Agent | What it produced |
+|---|---|---|
+| 1. Create the workflow | workflow creator | `task.json` (the six features in order) and `context.json` (build and test commands, verification steps, environment rules: PowerShell 5 corrupts UTF-8 Turkish text, never stage `DefaultGame.ini`, close the editor only gracefully, leave other apps on ports 3000/8000 alone) |
+| 2. Plan | planner | `plan.md`: decisions scored against the five judging criteria, rules for every increment, 24 numbered items grouped into FEAT-001…FEAT-006, and a code digest with file and line pointers |
+| 3. Build | six feature coders, one per `features/FEAT-00x.json`, in order | one commit per step with requirement IDs and check results in the message; each coder wrote its findings (commits, test counts, artifact paths, editor state, open items) back into its feature file for the next coder |
+| 4. Fix and review loop | an independent semantic reviewer, plus a fix coder | the reviewer read `git diff 87f53db..HEAD` against the plan, the context, the feature files and the steering, and wrote `review.md` and `verdict.json`; the loop repeats until the verdict is APPROVED |
+| 5. Push | final step | a plain `git push origin main` after approval, never a force push |
+
+`git rev-list --count 87f53db..84221a4` gives 43 commits, from `35f2a6f` (12:14) to `84221a4` (19:39) on 19 Nov. The range includes three spec-only commits from the orchestrator (`001e948`, `05e047d`, `84221a4`: the next-phase requirements). The plan records two mid-run changes: the user's request for a richer drawing vocabulary and human-in-the-loop choices became R-19a/b/c, and FEAT-005 step 22 (the goal-only RL experiment) was replaced by "Playtest report v2" with the user's approval; that experiment stays open in the todo.
+
+Rules that held for every step: `scripts/kiro_checks.py` on every commit; Unreal Build and the automation tests after every C++ change (3 tests at the base, 10 after the review fixes); real engine runs for every claim (renders, playtests, editor captures) and Chromium for the Studio. `experiments/report_v3/hash_check.json` compares every file tracked under `experiments/` at the base commit with the working tree (0 mismatches) and checks that the diff only adds files in new experiment folders.
+
+### What the independent reviewer caught
+
+- **Pass 1: nine findings, verdict CHANGES_REQUESTED.** The blocking one: a drawing revision that turned a straight river into a curved one dropped the v3 fields (`path_m`, `width_m`) and did not raise `schema_version` to 3, so the redrawn curve never reached the world. The other eight, as listed in pass 2: the editor capture could be labelled with the wrong world, re-running `validate_ui4.py` had overwritten committed Studio evidence, the C++ parser had no negative tests for the new rules, the house-height note was listed as working although its one real Gemma run gave no suggestion, the "train on this level" gate had been decided on starts seen before training, a stale tool docstring, test and scene counts that drifted between documents, and an unchecked route-start spawn (a start on water or inside a house).
+- **The fixes:** `e9d3b7e` (shape changes through `update.set`/`update.unset` with a `shape_change` flag, schema raised to 3; the capture compares the engine's synced document with the world; spawn fallback to the bank; C++ negative tests) and `036fa2a` (a new start-seed measurement of "train on this level", which did not reproduce the gain; restored evidence with identical git blob hashes; honest current state).
+- **Pass 2: APPROVED with four low notes:** the seed-1 starts were called fresh although run 0 is the shared route start, `scene-contract.md` still said the pawn always spawns at the first route point, a shape change did not gate the Studio's "Apply patch", and two new pipeline paths had no unit test. All four were fixed afterwards in the R-28 Studio work (see the todo).
+
+The pass-2 run replaced the pass-1 `review.md` in `runtime/workflow/`, so the repo keeps pass 2's text. It lists the nine pass-1 issues and how each was closed ("Pass-1 issues and how each was closed"). A second pass only runs after a verdict other than APPROVED.
+
+### The custom agent: Level Doctor
+
+`.kiro/agents/level-doctor.md` defines a Kiro custom agent that works only through the `sketch-world` MCP tools. It may read files but never write them (`fs_write` is denied). Read-only tools (`inspect_world`, `run_playtest`, `get_playtest`, `capture_editor_view`, …) are allowed without asking; tools that change a world (`apply_scene_patch`, `revert_world`, `record_manual_edit`, `create_world`, `sync_to_editor`, `pull_editor_edits`, `train_on_level`) ask the user first. It loads `world-tools.md` and `evidence-rules.md` as resources. Its loop: inspect → 10-run playtest of the learned PPO tester and the hand-written reference → diagnose from the engine's fall points → preview the smallest patch (for a short bridge, at least `min_length_to_reach_both_banks_m`) → on a conflict with a manual edit, ask the user → re-test and report before/after. A session of this custom agent with the new tools has not been run yet. It needs the user in the IDE, because a workflow step cannot start a custom-agent chat.
+
+### Two MCP servers side by side
+
+`.kiro/settings/mcp.json` registers both servers for the Kiro agent:
+
+| Server | Transport | What it is |
+|---|---|---|
+| `sketch-world` | stdio, `python apps/world_mcp/server.py` | our product's server: 13 tools over the versioned world store, real Unreal playtests and the editor link |
+| `unreal-mcp` | streamable HTTP, `http://127.0.0.1:8001/mcp` | Unreal Editor 5.8's own MCP server from the engine's `ModelContextProtocol` plugin (enabled in `SketchWorld.uproject`), served only while the SketchWorld editor is open |
+
+The built-in editor toolsets cannot call an actor function, so the project registers its own toolset `SketchWorldTools` (`unreal/SketchWorld/Content/Python/sketch_world_toolset/tools.py`, loaded by `init_unreal.py`). Its tools `apply_scene_json`, `get_sync_summary`, `get_sync_document` and `clear_generated` call the builder UFUNCTIONs `ApplySceneJsonText`, `GetSyncSummary`, `GetEditorSyncDocument` and `ClearGenerated`. `sync_to_editor`, `capture_editor_view` and `pull_editor_edits` on our server use this toolset through `apps/world_mcp/editor_sync.py`. The agent can also call the editor's server directly (find actors, capture the viewport, start Play In Editor), guided by the `unreal-editor.md` steering file. The Studio's "Show in Unreal Editor" button runs the same `EditorSync` code.
 
 ## Memory across sessions
 

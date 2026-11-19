@@ -16,3 +16,4 @@ All non-UI logic stays in `apps/studio/pipeline.py` (testable); `studio/studio.p
 
 ## Testing
 - `validate_ui4.py` Chromium walk-through (EN), old scripts click TR first; pipeline unit tests in kiro_checks.
+- R-28 (look and layout, `.kiro/specs/next-phase/tasks.md`): `validate_ui5.py` runs the ui4 flow and measures the theme, layout and WCAG AA contrast in EN and TR.
