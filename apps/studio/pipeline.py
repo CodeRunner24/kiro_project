@@ -22,7 +22,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 for p in ("apps/sketch_to_world", "apps/world_mcp", "apps/route_lab", "scripts"):
     sys.path.insert(0, str(ROOT / p))
-from extract import build_scene, entities_from_masks, extract, merge_semantics, DrawingError  # noqa: E402
+from extract import build_scene, entities_from_masks, extract, merge_semantics, scene_schema, DrawingError  # noqa: E402
 from revision import diff  # noqa: E402
 from world_store import WorldStore, ToolError, river_bank_polygon  # noqa: E402
 from playtest import Playtests  # noqa: E402
@@ -151,7 +151,7 @@ def interpret(sess, img_path, world_m, mode, model_objects=()):
         ents = entities_from_masks(masks, world_m, img.shape)
         _, route, _ = extract(img, world_m)
         merge_semantics(ents, list(model_objects))
-        scene = dict(schema_version=2, scene_revision=1, base_revision=0, units="meters", world_size_m=list(world_m),
+        scene = dict(schema_version=scene_schema(ents), scene_revision=1, base_revision=0, units="meters", world_size_m=list(world_m),
                      scale_source="studio", original_prompt="", description="Studio: hybrid SAM 3.1 + Gemma", entities=ents, route_m=route)
         err = validate_scene(scene)
         if err:

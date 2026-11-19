@@ -1,4 +1,5 @@
-﻿"""Drawing -> validated scene JSON (schema_version 2). Spec: .kiro/specs/drawing-to-world/.
+﻿"""Drawing -> validated scene JSON (schema_version 2; 3 only for a curved river or outlines, R-12/R-13).
+Specs: .kiro/specs/drawing-to-world/, .kiro/specs/drawing-intelligence-v3/.
 
 Frankenstein split of responsibilities:
   * Gemma (raw record, never edited): object types, descriptions, material suggestions, written scale note.
@@ -103,6 +104,73 @@ def prune(skeleton, steps):
     return sk.astype(bool)
 
 
+CURVE_TOL_M = 1.0   # straight-box approximation error above this -> curved river path_m (schema 3, R-12)
+
+
+def river_from_spans(spans, h, sx, sy, world_size_m, src, straight_geometry):
+    """Per-row blue spans [(y, x0, x1) px] -> (river entity, report).
+
+    Straight approximation (schema 2 entity, unchanged) when its max error is <= CURVE_TOL_M; otherwise a
+    schema 3 river: centerline path_m from the per-row centers (median over 15 rows, every 10th row, simplified
+    at 0.3 m) with one constant width_m (median row width). `src` prefixes the curved provenance text."""
+    W, H = world_size_m
+    ys = np.array([y for y, _, _ in spans], float)
+    centers = np.array([(a + b) / 2 for _, a, b in spans]); widths = np.array([b - a for _, a, b in spans], float)
+    rc, rw = float(np.median(centers)), float(np.median(widths))
+    # Rows narrower than 0.9 x the median are partly covered (a tilted deck or a stroke painted over the water):
+    # their center is shifted, so they are left out of the straightness test and the centerline.
+    keep = widths >= 0.9 * rw
+    err_all = float(np.abs(centers - rc).max() + np.abs(widths - rw).max() / 2) * sx
+    err_m = round(float(np.abs(centers[keep] - rc).max() + np.abs(widths[keep] - rw).max() / 2) * sx, 2)
+    report = dict(rows_measured=len(spans), image_rows=h, center_px=round(rc, 1), width_px=round(rw, 1),
+                  center_wiggle_px=[round(float(centers.min() - rc), 1), round(float(centers.max() - rc), 1)],
+                  width_range_px=[int(widths.min()), int(widths.max())], width_range_m=[round(float(widths.min()) * sx, 3), round(float(widths.max()) * sx, 3)],
+                  rows_partly_covered=int((~keep).sum()), straight_approximation_max_error_all_rows_m=round(err_all, 2),
+                  straight_approximation_max_error_m=err_m)
+    if err_m <= CURVE_TOL_M:
+        return dict(id="river_1", type="river", center_m=[round(rc * sx, 3), H / 2, 0.0], size_m=[round(rw * sx, 3), H, 0.2],
+                    material_type="water", drawing_color="blue", description="",
+                    provenance=dict(geometry=straight_geometry)), report
+    ys, centers = ys[keep], centers[keep]
+    smooth = np.array([np.median(centers[max(0, i - 7):i + 8]) for i in range(len(centers))])
+    idx = sorted(set(range(0, len(ys), 10)) | {len(ys) - 1})
+    eps_px = 0.3 / ((sx + sy) / 2)
+    pts = np.stack([smooth[idx], ys[idx]], 1).astype(np.float32).reshape(-1, 1, 2)
+    poly = cv2.approxPolyDP(pts, eps_px, False).reshape(-1, 2).astype(float)
+    wd = round(rw * sx, 3)
+    lo, hi = wd / 2 + 0.05, W - wd / 2 - 0.05
+    path = []
+    for k, (x, y) in enumerate(poly):
+        ym = 0.0 if k == 0 else H if k == len(poly) - 1 else round(float(y) * sy, 3)
+        if path and ym <= path[-1][1]:
+            continue  # keep y strictly increasing
+        path.append([round(min(max(float(x) * sx, lo), hi), 3), ym])
+    if path[-1][1] < H:
+        path[-1][1] = H
+    xs = [p[0] for p in path]
+    x0, x1 = min(xs) - wd / 2, max(xs) + wd / 2
+    line_x = np.interp(ys * sy, [p[1] for p in path], xs)
+    report.update(curved=True, path_points=len(path), polyline_max_error_m=round(float(np.abs(centers * sx - line_x).max()), 3))
+    return dict(id="river_1", type="river", center_m=[round((x0 + x1) / 2, 3), H / 2, 0.0], size_m=[round(x1 - x0, 3), H, 0.2],
+                path_m=path, width_m=wd, material_type="water", drawing_color="blue", description="",
+                provenance=dict(geometry=src + "per-row centerline polyline, constant width (median)")), report
+
+
+def river_local_span_m(river, y_m):
+    """(left, right) river edge in meters at height y_m; same linear rule as world_store.river_x_at (R-12)."""
+    path = river.get("path_m")
+    if path and len(path) >= 2:
+        cx, hw = float(np.interp(y_m, [p[1] for p in path], [p[0] for p in path])), river["width_m"] / 2
+    else:
+        cx, hw = river["center_m"][0], river["size_m"][0] / 2
+    return cx - hw, cx + hw
+
+
+def scene_schema(ents):
+    """Lowest schema that holds the entities: 3 only when a v3 field (river path_m, outline_m) is used."""
+    return 3 if any(e.get("outline_m") or (e["type"] == "river" and e.get("path_m")) for e in ents) else 2
+
+
 def extract(rectified_bgr, world_size_m):
     """Return (entities, route_m, report). Coordinates in meters, X right, Y down, per-axis scale."""
     h, w = rectified_bgr.shape[:2]
@@ -124,16 +192,15 @@ def extract(rectified_bgr, world_size_m):
     covered = (spans[0][0] <= 0.03 * h, spans[-1][0] >= 0.97 * h)
     if not all(covered):
         raise DrawingError("Blue river does not reach both the top and bottom map edges")
-    centers = np.array([(a + b) / 2 for _, a, b in spans]); widths = np.array([b - a for _, a, b in spans])
-    rc, rw = float(np.median(centers)), float(np.median(widths))
-    ents.append(dict(id="river_1", type="river", center_m=[round(rc * sx, 3), world_size_m[1] / 2, 0.0],
-                     size_m=[round(rw * sx, 3), world_size_m[1], 0.2], material_type="water", drawing_color="blue",
-                     description="", provenance=dict(geometry="cv: median of per-row blue extents (straight approximation)")))
-    report["objects"]["river_1"] = dict(rows_measured=len(spans), center_px=round(rc, 1), width_px=round(rw, 1),
-                                        center_wiggle_px=[round(float(centers.min() - rc), 1), round(float(centers.max() - rc), 1)],
-                                        width_range_px=[int(widths.min()), int(widths.max())],
-                                        straight_approximation_max_error_m=round(float(np.abs(centers - rc).max() + np.abs(widths - rw).max() / 2) * sx, 2))
-    r_left, r_right = (rc - rw / 2), (rc + rw / 2)
+    river_e, report["objects"]["river_1"] = river_from_spans(spans, h, sx, sy, world_size_m, "cv: ",
+                                                             "cv: median of per-row blue extents (straight approximation)")
+    ents.append(river_e)
+
+    def on_river(c):
+        """Deck x-range overlaps the river's local span at the deck center row (curved rivers: R-12)."""
+        x0, y0, x1, y1 = bbox(c)
+        left, right = (v / sx for v in river_local_span_m(river_e, (y0 + y1) / 2 * sy))
+        return min(x1, right) - max(x0, left) > 0.5 * min(right - left, x1 - x0)
 
     # Bridge: tan component crossing the river columns. The red route is painted over it, so red counts as deck.
     # Opening removes the sparse light highlights of the crayon road next to the deck.
@@ -146,7 +213,6 @@ def extract(rectified_bgr, world_size_m):
     # A bridge is a deck that sits on the river. It does NOT have to reach both banks: a too-short bridge is exactly
     # the case the playtest must catch (found by the drawing-B revision run, where the old rule dropped the bridge).
     # The deck is painted over the water, so test the x-range overlap with the river band (not pixel overlap).
-    on_river = lambda c: min(bbox(c)[2], r_right) - max(bbox(c)[0], r_left) > 0.5 * min(rw, bbox(c)[2] - bbox(c)[0])
     bridges = [c for c in deck_candidates if on_river(c)]
     roofs = [c for c in deck_candidates if not on_river(c)]
     for i, c in enumerate(bridges, 1):
@@ -252,7 +318,7 @@ def merge_semantics(entities, model_objects):
 def build_scene(rectified_bgr, world_size_m, scale_source, model_objects=(), original_prompt="", source=None):
     ents, route, report = extract(rectified_bgr, world_size_m)
     merge_semantics(ents, list(model_objects))
-    scene = dict(schema_version=2, scene_revision=1, base_revision=0, units="meters", world_size_m=list(world_size_m),
+    scene = dict(schema_version=scene_schema(ents), scene_revision=1, base_revision=0, units="meters", world_size_m=list(world_size_m),
                  image_mapping=dict(image_size_px=report["image_size_px"], origin="top_left", image_x_to_world="X",
                                     image_y_to_world="Y", height_axis="Z", preserve_aspect_ratio=False),
                  scale_source=scale_source, original_prompt=original_prompt, source_image=source or {},
@@ -275,10 +341,7 @@ def entities_from_masks(masks, world_size_m, shape):
     spans = [(y, xs.min(), xs.max() + 1) for y in range(h) for xs in [np.nonzero(rv[y])[0]] if len(xs) > 10]
     if not spans or spans[0][0] > .05 * h or spans[-1][0] < .95 * h:
         raise DrawingError("Verified river does not cross the map top to bottom")
-    cs = np.array([(a + b) / 2 for _, a, b in spans]); ws = np.array([b - a for _, a, b in spans])
-    ents.append(dict(id="river_1", type="river", center_m=[round(float(np.median(cs)) * sx, 3), world_size_m[1] / 2, 0.0],
-                     size_m=[round(float(np.median(ws)) * sx, 3), world_size_m[1], 0.2], material_type="water", drawing_color="blue",
-                     description="", provenance=dict(geometry=src + "; median per-row extents (straight approximation)")))
+    ents.append(river_from_spans(spans, h, sx, sy, world_size_m, src + "; ", src + "; median per-row extents (straight approximation)")[0])
     for i, mk in enumerate(masks.get("bridge", []), 1):
         cnt = max(cv2.findContours(mk, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)
         (cx, cy), (a, b), ang = cv2.minAreaRect(cnt)

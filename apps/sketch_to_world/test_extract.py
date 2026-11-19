@@ -6,13 +6,20 @@ import cv2
 import numpy as np
 
 from extract import build_scene, DrawingError
+from kiro_checks import validate_scene
 
 PAPER, BLUE, GREEN, YELLOW, TAN, BROWN, RED = (235, 244, 250), (240, 150, 40), (60, 200, 110), (60, 220, 250), (130, 190, 250), (60, 110, 175), (40, 20, 230)
 
 
-def painted(bridge_angle=0.0, branched_road=False, river=True, river_half=60):
+# S-curve river centerline (px) for river_curve=True: vertical, diagonal, vertical (bridge row 420), diagonal, vertical.
+S_CURVE = [(380, 0), (380, 200), (500, 330), (500, 500), (620, 630), (620, 749)]
+
+
+def painted(bridge_angle=0.0, branched_road=False, river=True, river_half=60, river_curve=False):
     img = np.full((750, 1000, 3), PAPER, np.uint8)
-    if river:
+    if river and river_curve:
+        cv2.polylines(img, [np.array(S_CURVE)], False, BLUE, 120)   # 120 px = 6 m perpendicular width
+    elif river:
         cv2.rectangle(img, (500 - river_half, 0), (500 + river_half, 749), BLUE, -1)  # default 120 px wide, center 500
     cv2.ellipse(img, (160, 180), (110, 90), 0, 0, 360, GREEN, -1)
     cv2.rectangle(img, (800, 100), (900, 200), YELLOW, -1)
@@ -27,6 +34,16 @@ def painted(bridge_angle=0.0, branched_road=False, river=True, river_half=60):
 
 def scene(img):
     return build_scene(img, [50.0, 30.0], "user", [])
+
+
+def seg_dist(p, path):
+    """Distance from point p to the polyline path (meters)."""
+    best = math.inf
+    for a, b in zip(path, path[1:]):
+        a, b, q = np.array(a, float), np.array(b, float), np.array(p, float)
+        t = np.clip(np.dot(q - a, b - a) / max(np.dot(b - a, b - a), 1e-12), 0, 1)
+        best = min(best, float(np.linalg.norm(q - (a + t * (b - a)))))
+    return best
 
 
 class ExtractTests(unittest.TestCase):
@@ -62,6 +79,26 @@ class ExtractTests(unittest.TestCase):
     def test_branched_road_rejected(self):
         with self.assertRaises(DrawingError):
             scene(painted(branched_road=True))
+
+    def test_straight_river_stays_schema_2(self):  # R-12: lowest schema that holds the scene
+        s, _ = scene(painted())
+        self.assertEqual(s["schema_version"], 2)
+        self.assertNotIn("path_m", next(x for x in s["entities"] if x["type"] == "river"))
+
+    def test_curved_river_path(self):  # R-12
+        s, rep = scene(painted(river_curve=True))
+        e = {x["id"]: x for x in s["entities"]}
+        r = e["river_1"]
+        self.assertIn("path_m", r)
+        self.assertEqual(s["schema_version"], 3)
+        self.assertIsNone(validate_scene(s))
+        self.assertLess(abs(r["width_m"] - 6.0), 0.3)
+        self.assertIn("bridge_1", e)
+        sx, sy = 0.05, 0.04
+        true = [(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t) for (x0, y0), (x1, y1) in zip(S_CURVE, S_CURVE[1:]) for t in np.linspace(0, 1, 20)]
+        dists = [seg_dist((x * sx, y * sy), r["path_m"]) for x, y in true]
+        self.assertLess(float(np.mean(dists)), 0.5)
+        self.assertIn("polyline_max_error_m", rep["objects"]["river_1"])
 
     def test_provenance_marks_cv_geometry(self):
         s, _ = scene(painted())
