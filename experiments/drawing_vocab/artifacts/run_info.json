@@ -1,0 +1,34 @@
+{
+  "hybrid": {
+    "returncode": 0,
+    "wall_s": 48.6
+  },
+  "legend_read": {
+    "wall_s": 9.64,
+    "model": "gemma4:12b",
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 8192,
+      "num_predict": 1200
+    }
+  },
+  "ollama_stop_returncode": 0,
+  "ollama_ps_after": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL",
+  "models": {
+    "segmentation": "SAM 3.1 (checkpoint ref D:/sketchworld_models/sam31_checkpoint.json, confidence 0.5)",
+    "language": "gemma4:12b via Ollama, think=False, temperature 0, seed 42 (hybrid verify num_ctx 12288; legend read num_ctx 8192)"
+  },
+  "input": "code-drawn synthetic image (not a hand drawing or photo)",
+  "runs": 1,
+  "legend_sam_run1": {
+    "returncode": 0,
+    "wall_s": 23.3
+  },
+  "legend_sam": {
+    "returncode": 0,
+    "wall_s": 18.2,
+    "run": 2,
+    "change": "legend frame snapped to the drawn border; symbols paired with Gemma's entries by legend layout (assign_symbols)"
+  }
+}

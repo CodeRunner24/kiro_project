@@ -1,0 +1,1658 @@
+{
+  "input": "code-drawn synthetic image (not a hand drawing or photo)",
+  "contract_check_of_base_scene": "valid",
+  "entities": [
+    {
+      "id": "terrain_1",
+      "type": "terrain",
+      "center_m": [
+        30.0,
+        20.0,
+        0.0
+      ],
+      "size_m": [
+        60.0,
+        40.0,
+        1.0
+      ],
+      "material_type": "grass",
+      "drawing_color": "paper",
+      "description": "Ground covering the declared world.",
+      "provenance": {
+        "geometry": "declared world size"
+      },
+      "needs_confirmation": false,
+      "confirmation_reason": "",
+      "origin": "hybrid (SAM 3.1 + Gemma verify)"
+    },
+    {
+      "id": "river_1",
+      "type": "river",
+      "center_m": [
+        30.03,
+        20.0,
+        0.0
+      ],
+      "size_m": [
+        6.0,
+        40.0,
+        0.2
+      ],
+      "material_type": "water",
+      "drawing_color": "blue",
+      "description": "",
+      "provenance": {
+        "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; median per-row extents (straight approximation)"
+      },
+      "needs_confirmation": false,
+      "confirmation_reason": "",
+      "origin": "hybrid (SAM 3.1 + Gemma verify)"
+    },
+    {
+      "id": "bridge_1",
+      "type": "bridge",
+      "center_m": [
+        30.0,
+        20.0,
+        0.0
+      ],
+      "size_m": [
+        12.0,
+        2.987,
+        0.4
+      ],
+      "material_type": "wood",
+      "drawing_color": "tan",
+      "description": "",
+      "provenance": {
+        "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; min-area rectangle"
+      },
+      "needs_confirmation": false,
+      "confirmation_reason": "",
+      "origin": "hybrid (SAM 3.1 + Gemma verify)"
+    },
+    {
+      "id": "house_1",
+      "type": "house",
+      "center_m": [
+        45.0,
+        8.053,
+        0.0
+      ],
+      "size_m": [
+        5.52,
+        5.013,
+        3.0
+      ],
+      "material_type": "brick",
+      "drawing_color": "yellow",
+      "description": "",
+      "provenance": {
+        "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox incl. roof",
+        "height": "app default 3 m"
+      },
+      "needs_confirmation": true,
+      "confirmation_reason": "overlaps legend symbol campfire campfire_16 (box IoU 0.989): which is it?; overlaps legend symbol windmill windmill_9 (box IoU 1.0): which is it?",
+      "origin": "hybrid (SAM 3.1 + Gemma verify)"
+    },
+    {
+      "id": "forest_1",
+      "type": "forest",
+      "center_m": [
+        29.97,
+        21.707,
+        0.0
+      ],
+      "size_m": [
+        49.5,
+        34.773,
+        6.0
+      ],
+      "material_type": "grass",
+      "drawing_color": "green",
+      "description": "",
+      "provenance": {
+        "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; union of forest + tree masks",
+        "trees": "7 drawn trees placed at their mask centers"
+      },
+      "tree_points_m": [
+        [
+          6.003,
+          6.02
+        ],
+        [
+          37.982,
+          22.588
+        ],
+        [
+          12.002,
+          10.077
+        ],
+        [
+          22.022,
+          16.496
+        ],
+        [
+          7.981,
+          10.07
+        ],
+        [
+          10.017,
+          5.062
+        ],
+        [
+          13.99,
+          7.043
+        ]
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": "",
+      "origin": "hybrid (SAM 3.1 + Gemma verify)"
+    },
+    {
+      "id": "lake_1",
+      "type": "lake",
+      "center_m": [
+        20.01,
+        9.04,
+        0.0
+      ],
+      "size_m": [
+        1.38,
+        1.227,
+        0.2
+      ],
+      "material_type": "water",
+      "drawing_color": "",
+      "description": "",
+      "provenance": {
+        "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox",
+        "height": "app default"
+      },
+      "needs_confirmation": true,
+      "confirmation_reason": "tiny mask (421 px < 0.1% of the image)",
+      "origin": "hybrid (SAM 3.1 + Gemma verify)"
+    },
+    {
+      "id": "campfire_1",
+      "type": "campfire",
+      "center_m": [
+        10.08,
+        8.053,
+        0.0
+      ],
+      "size_m": [
+        14.04,
+        10.027,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_campfire_14.png)",
+        "label": "campfire"
+      },
+      "mask_area_px": 32217,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_2",
+      "type": "campfire",
+      "center_m": [
+        6.06,
+        6.16,
+        0.0
+      ],
+      "size_m": [
+        1.68,
+        1.76,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_campfire_8.png)",
+        "label": "campfire"
+      },
+      "mask_area_px": 667,
+      "needs_confirmation": true,
+      "confirmation_reason": "tiny mask (667 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_3",
+      "type": "campfire",
+      "center_m": [
+        8.01,
+        10.16,
+        0.0
+      ],
+      "size_m": [
+        1.74,
+        1.76,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_campfire_15.png)",
+        "label": "campfire"
+      },
+      "mask_area_px": 695,
+      "needs_confirmation": true,
+      "confirmation_reason": "tiny mask (695 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_4",
+      "type": "campfire",
+      "center_m": [
+        10.05,
+        5.173,
+        0.0
+      ],
+      "size_m": [
+        1.74,
+        1.813,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_campfire_3.png)",
+        "label": "campfire"
+      },
+      "mask_area_px": 703,
+      "needs_confirmation": true,
+      "confirmation_reason": "tiny mask (703 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_5",
+      "type": "campfire",
+      "center_m": [
+        12.03,
+        10.187,
+        0.0
+      ],
+      "size_m": [
+        1.74,
+        1.813,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_campfire_11.png)",
+        "label": "campfire"
+      },
+      "mask_area_px": 692,
+      "needs_confirmation": true,
+      "confirmation_reason": "tiny mask (692 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_6",
+      "type": "campfire",
+      "center_m": [
+        14.01,
+        7.173,
+        0.0
+      ],
+      "size_m": [
+        1.74,
+        1.76,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_campfire_10.png)",
+        "label": "campfire"
+      },
+      "mask_area_px": 679,
+      "needs_confirmation": true,
+      "confirmation_reason": "tiny mask (679 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_7",
+      "type": "campfire",
+      "center_m": [
+        20.01,
+        9.04,
+        0.0
+      ],
+      "size_m": [
+        2.7,
+        2.4,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_campfire_12.png)",
+        "label": "campfire"
+      },
+      "mask_area_px": 1593,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_8",
+      "type": "campfire",
+      "center_m": [
+        21.03,
+        27.013,
+        0.0
+      ],
+      "size_m": [
+        3.3,
+        2.4,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_campfire_5.png)",
+        "label": "campfire"
+      },
+      "mask_area_px": 1362,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_9",
+      "type": "campfire",
+      "center_m": [
+        22.53,
+        35.547,
+        0.0
+      ],
+      "size_m": [
+        2.58,
+        1.333,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_campfire_9.png)",
+        "label": "campfire"
+      },
+      "mask_area_px": 720,
+      "needs_confirmation": true,
+      "confirmation_reason": "tiny mask (720 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_10",
+      "type": "campfire",
+      "center_m": [
+        22.08,
+        16.747,
+        0.0
+      ],
+      "size_m": [
+        1.08,
+        2.027,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_campfire_2.png)",
+        "label": "campfire"
+      },
+      "mask_area_px": 360,
+      "needs_confirmation": true,
+      "confirmation_reason": "tiny mask (360 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_11",
+      "type": "campfire",
+      "center_m": [
+        24.54,
+        31.013,
+        0.0
+      ],
+      "size_m": [
+        3.24,
+        2.4,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_campfire_17.png)",
+        "label": "campfire"
+      },
+      "mask_area_px": 1347,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_12",
+      "type": "campfire",
+      "center_m": [
+        34.59,
+        37.707,
+        0.0
+      ],
+      "size_m": [
+        5.34,
+        2.88,
+        0.0
+      ],
+      "origin": "hybrid: Gemma 'missing' box -> SAM 3.1 box prompt",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (hybrid/final_campfire_1.png)",
+        "label": "campfire"
+      },
+      "mask_area_px": 3599,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_13",
+      "type": "campfire",
+      "center_m": [
+        45.0,
+        30.987,
+        0.0
+      ],
+      "size_m": [
+        16.2,
+        8.107,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_campfire_7.png)",
+        "label": "campfire"
+      },
+      "mask_area_px": 31964,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_14",
+      "type": "campfire",
+      "center_m": [
+        37.98,
+        22.853,
+        0.0
+      ],
+      "size_m": [
+        1.08,
+        2.08,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_campfire_13.png)",
+        "label": "campfire"
+      },
+      "mask_area_px": 362,
+      "needs_confirmation": true,
+      "confirmation_reason": "tiny mask (362 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_15",
+      "type": "campfire",
+      "center_m": [
+        40.02,
+        13.307,
+        0.0
+      ],
+      "size_m": [
+        3.36,
+        3.573,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_campfire_1.png)",
+        "label": "campfire"
+      },
+      "mask_area_px": 1155,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_16",
+      "type": "campfire",
+      "center_m": [
+        45.03,
+        8.053,
+        0.0
+      ],
+      "size_m": [
+        5.46,
+        5.013,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_campfire_6.png)",
+        "label": "campfire"
+      },
+      "mask_area_px": 7019,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal; overlaps house house_1 from the hybrid step (box IoU 0.989): which is it?"
+    },
+    {
+      "id": "campfire_17",
+      "type": "campfire",
+      "center_m": [
+        50.01,
+        22.853,
+        0.0
+      ],
+      "size_m": [
+        1.14,
+        1.973,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_campfire_4.png)",
+        "label": "campfire"
+      },
+      "mask_area_px": 371,
+      "needs_confirmation": true,
+      "confirmation_reason": "tiny mask (371 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_18",
+      "type": "campfire",
+      "center_m": [
+        55.98,
+        11.92,
+        0.0
+      ],
+      "size_m": [
+        2.64,
+        2.187,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_campfire_16.png)",
+        "label": "campfire"
+      },
+      "mask_area_px": 804,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "lamp_1",
+      "type": "lamp",
+      "center_m": [
+        20.01,
+        9.04,
+        0.0
+      ],
+      "size_m": [
+        2.7,
+        2.4,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_lamp_4.png)",
+        "label": "lamp"
+      },
+      "mask_area_px": 1605,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "lamp_2",
+      "type": "lamp",
+      "center_m": [
+        21.03,
+        27.013,
+        0.0
+      ],
+      "size_m": [
+        3.3,
+        2.4,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_lamp_3.png)",
+        "label": "lamp"
+      },
+      "mask_area_px": 1358,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "lamp_3",
+      "type": "lamp",
+      "center_m": [
+        22.05,
+        16.213,
+        0.0
+      ],
+      "size_m": [
+        1.02,
+        0.96,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_lamp_1.png)",
+        "label": "lamp"
+      },
+      "mask_area_px": 255,
+      "needs_confirmation": true,
+      "confirmation_reason": "tiny mask (255 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "lamp_4",
+      "type": "lamp",
+      "center_m": [
+        24.54,
+        31.013,
+        0.0
+      ],
+      "size_m": [
+        3.24,
+        2.4,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_lamp_6.png)",
+        "label": "lamp"
+      },
+      "mask_area_px": 1354,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "lamp_5",
+      "type": "lamp",
+      "center_m": [
+        36.93,
+        24.427,
+        0.0
+      ],
+      "size_m": [
+        3.9,
+        3.52,
+        0.0
+      ],
+      "origin": "hybrid: Gemma 'missing' box -> SAM 3.1 box prompt",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (hybrid/final_lamp_1.png)",
+        "label": "lamp"
+      },
+      "mask_area_px": 2940,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "lamp_6",
+      "type": "lamp",
+      "center_m": [
+        38.01,
+        22.293,
+        0.0
+      ],
+      "size_m": [
+        1.02,
+        0.96,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_lamp_5.png)",
+        "label": "lamp"
+      },
+      "mask_area_px": 247,
+      "needs_confirmation": true,
+      "confirmation_reason": "tiny mask (247 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "lamp_7",
+      "type": "lamp",
+      "center_m": [
+        44.13,
+        24.507,
+        0.0
+      ],
+      "size_m": [
+        6.3,
+        3.147,
+        0.0
+      ],
+      "origin": "hybrid: Gemma 'missing' box -> SAM 3.1 box prompt",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (hybrid/final_lamp_2.png)",
+        "label": "lamp"
+      },
+      "mask_area_px": 4101,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "lamp_8",
+      "type": "lamp",
+      "center_m": [
+        49.98,
+        22.32,
+        0.0
+      ],
+      "size_m": [
+        1.08,
+        0.907,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_lamp_2.png)",
+        "label": "lamp"
+      },
+      "mask_area_px": 253,
+      "needs_confirmation": true,
+      "confirmation_reason": "tiny mask (253 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "tent_1",
+      "type": "tent",
+      "center_m": [
+        21.03,
+        27.12,
+        0.0
+      ],
+      "size_m": [
+        2.94,
+        2.08,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_tent_6.png)",
+        "label": "tent"
+      },
+      "mask_area_px": 1039,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "tent_2",
+      "type": "tent",
+      "center_m": [
+        20.34,
+        27.333,
+        0.0
+      ],
+      "size_m": [
+        1.44,
+        1.547,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_tent_4.png)",
+        "label": "tent"
+      },
+      "mask_area_px": 433,
+      "needs_confirmation": true,
+      "confirmation_reason": "tiny mask (433 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "tent_3",
+      "type": "tent",
+      "center_m": [
+        21.66,
+        27.173,
+        0.0
+      ],
+      "size_m": [
+        1.44,
+        1.867,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_tent_2.png)",
+        "label": "tent"
+      },
+      "mask_area_px": 486,
+      "needs_confirmation": true,
+      "confirmation_reason": "tiny mask (486 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "tent_4",
+      "type": "tent",
+      "center_m": [
+        24.99,
+        30.107,
+        0.0
+      ],
+      "size_m": [
+        4.14,
+        4.107,
+        0.0
+      ],
+      "origin": "hybrid: Gemma 'missing' box -> SAM 3.1 box prompt",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (hybrid/final_tent_1.png)",
+        "label": "tent"
+      },
+      "mask_area_px": 4090,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "tent_5",
+      "type": "tent",
+      "center_m": [
+        23.79,
+        31.36,
+        0.0
+      ],
+      "size_m": [
+        1.38,
+        1.493,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_tent_1.png)",
+        "label": "tent"
+      },
+      "mask_area_px": 427,
+      "needs_confirmation": true,
+      "confirmation_reason": "tiny mask (427 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "tent_6",
+      "type": "tent",
+      "center_m": [
+        24.54,
+        31.12,
+        0.0
+      ],
+      "size_m": [
+        2.88,
+        1.973,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_tent_5.png)",
+        "label": "tent"
+      },
+      "mask_area_px": 993,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "tent_7",
+      "type": "tent",
+      "center_m": [
+        29.4,
+        33.467,
+        0.0
+      ],
+      "size_m": [
+        5.04,
+        4.64,
+        0.0
+      ],
+      "origin": "hybrid: Gemma 'missing' box -> SAM 3.1 box prompt",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (hybrid/final_tent_2.png)",
+        "label": "tent"
+      },
+      "mask_area_px": 5898,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "tent_8",
+      "type": "tent",
+      "center_m": [
+        45.03,
+        6.293,
+        0.0
+      ],
+      "size_m": [
+        5.58,
+        1.493,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_tent_3.png)",
+        "label": "tent"
+      },
+      "mask_area_px": 1413,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "unknown_1",
+      "type": "unknown",
+      "center_m": [
+        54.81,
+        13.6,
+        0.0
+      ],
+      "size_m": [
+        4.38,
+        3.413,
+        0.0
+      ],
+      "origin": "hybrid: Gemma 'missing' box -> SAM 3.1 box prompt",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (hybrid/final_shrine_1.png)",
+        "label": "shrine"
+      },
+      "mask_area_px": 3504,
+      "needs_confirmation": true,
+      "confirmation_reason": "legend label 'shrine' is unmapped"
+    },
+    {
+      "id": "well_1",
+      "type": "well",
+      "center_m": [
+        19.98,
+        9.04,
+        0.0
+      ],
+      "size_m": [
+        2.64,
+        2.4,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_well_3.png)",
+        "label": "well"
+      },
+      "mask_area_px": 1544,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "well_2",
+      "type": "well",
+      "center_m": [
+        21.03,
+        27.013,
+        0.0
+      ],
+      "size_m": [
+        3.3,
+        2.4,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_well_1.png)",
+        "label": "well"
+      },
+      "mask_area_px": 1358,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "well_3",
+      "type": "well",
+      "center_m": [
+        24.54,
+        31.013,
+        0.0
+      ],
+      "size_m": [
+        3.24,
+        2.4,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_well_2.png)",
+        "label": "well"
+      },
+      "mask_area_px": 1340,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "windmill_1",
+      "type": "windmill",
+      "center_m": [
+        20.01,
+        9.04,
+        0.0
+      ],
+      "size_m": [
+        2.7,
+        2.4,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_windmill_5.png)",
+        "label": "windmill"
+      },
+      "mask_area_px": 1606,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "windmill_2",
+      "type": "windmill",
+      "center_m": [
+        21.48,
+        14.213,
+        0.0
+      ],
+      "size_m": [
+        5.4,
+        3.68,
+        0.0
+      ],
+      "origin": "hybrid: Gemma 'missing' box -> SAM 3.1 box prompt",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (hybrid/final_windmill_1.png)",
+        "label": "windmill"
+      },
+      "mask_area_px": 4092,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "windmill_3",
+      "type": "windmill",
+      "center_m": [
+        21.03,
+        27.013,
+        0.0
+      ],
+      "size_m": [
+        3.3,
+        2.4,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_windmill_2.png)",
+        "label": "windmill"
+      },
+      "mask_area_px": 1359,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "windmill_4",
+      "type": "windmill",
+      "center_m": [
+        22.53,
+        35.547,
+        0.0
+      ],
+      "size_m": [
+        2.58,
+        1.333,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_windmill_9.png)",
+        "label": "windmill"
+      },
+      "mask_area_px": 720,
+      "needs_confirmation": true,
+      "confirmation_reason": "tiny mask (720 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "windmill_5",
+      "type": "windmill",
+      "center_m": [
+        22.05,
+        16.747,
+        0.0
+      ],
+      "size_m": [
+        1.02,
+        2.027,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_windmill_4.png)",
+        "label": "windmill"
+      },
+      "mask_area_px": 351,
+      "needs_confirmation": true,
+      "confirmation_reason": "tiny mask (351 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "windmill_6",
+      "type": "windmill",
+      "center_m": [
+        24.54,
+        31.013,
+        0.0
+      ],
+      "size_m": [
+        3.24,
+        2.4,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_windmill_7.png)",
+        "label": "windmill"
+      },
+      "mask_area_px": 1342,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "windmill_7",
+      "type": "windmill",
+      "center_m": [
+        38.01,
+        22.853,
+        0.0
+      ],
+      "size_m": [
+        1.02,
+        2.08,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_windmill_8.png)",
+        "label": "windmill"
+      },
+      "mask_area_px": 353,
+      "needs_confirmation": true,
+      "confirmation_reason": "tiny mask (353 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "windmill_8",
+      "type": "windmill",
+      "center_m": [
+        40.02,
+        13.333,
+        0.0
+      ],
+      "size_m": [
+        3.36,
+        3.627,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_windmill_1.png)",
+        "label": "windmill"
+      },
+      "mask_area_px": 1593,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "windmill_9",
+      "type": "windmill",
+      "center_m": [
+        45.0,
+        8.053,
+        0.0
+      ],
+      "size_m": [
+        5.52,
+        5.013,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_windmill_3.png)",
+        "label": "windmill"
+      },
+      "mask_area_px": 7028,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal; overlaps house house_1 from the hybrid step (box IoU 1.0): which is it?"
+    },
+    {
+      "id": "windmill_10",
+      "type": "windmill",
+      "center_m": [
+        55.98,
+        11.92,
+        0.0
+      ],
+      "size_m": [
+        2.64,
+        2.187,
+        0.0
+      ],
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "provenance": {
+        "geometry": "SAM 3.1 mask bbox (legend_sam/final_windmill_6.png)",
+        "label": "windmill"
+      },
+      "mask_area_px": 804,
+      "needs_confirmation": true,
+      "confirmation_reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    }
+  ],
+  "flagged": [
+    {
+      "id": "house_1",
+      "type": "house",
+      "origin": "hybrid (SAM 3.1 + Gemma verify)",
+      "reason": "overlaps legend symbol campfire campfire_16 (box IoU 0.989): which is it?; overlaps legend symbol windmill windmill_9 (box IoU 1.0): which is it?"
+    },
+    {
+      "id": "lake_1",
+      "type": "lake",
+      "origin": "hybrid (SAM 3.1 + Gemma verify)",
+      "reason": "tiny mask (421 px < 0.1% of the image)"
+    },
+    {
+      "id": "campfire_1",
+      "type": "campfire",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_2",
+      "type": "campfire",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "tiny mask (667 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_3",
+      "type": "campfire",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "tiny mask (695 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_4",
+      "type": "campfire",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "tiny mask (703 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_5",
+      "type": "campfire",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "tiny mask (692 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_6",
+      "type": "campfire",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "tiny mask (679 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_7",
+      "type": "campfire",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_8",
+      "type": "campfire",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_9",
+      "type": "campfire",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "tiny mask (720 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_10",
+      "type": "campfire",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "tiny mask (360 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_11",
+      "type": "campfire",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_12",
+      "type": "campfire",
+      "origin": "hybrid: Gemma 'missing' box -> SAM 3.1 box prompt",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_13",
+      "type": "campfire",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_14",
+      "type": "campfire",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "tiny mask (362 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_15",
+      "type": "campfire",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_16",
+      "type": "campfire",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal; overlaps house house_1 from the hybrid step (box IoU 0.989): which is it?"
+    },
+    {
+      "id": "campfire_17",
+      "type": "campfire",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "tiny mask (371 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "campfire_18",
+      "type": "campfire",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "lamp_1",
+      "type": "lamp",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "lamp_2",
+      "type": "lamp",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "lamp_3",
+      "type": "lamp",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "tiny mask (255 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "lamp_4",
+      "type": "lamp",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "lamp_5",
+      "type": "lamp",
+      "origin": "hybrid: Gemma 'missing' box -> SAM 3.1 box prompt",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "lamp_6",
+      "type": "lamp",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "tiny mask (247 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "lamp_7",
+      "type": "lamp",
+      "origin": "hybrid: Gemma 'missing' box -> SAM 3.1 box prompt",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "lamp_8",
+      "type": "lamp",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "tiny mask (253 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "tent_1",
+      "type": "tent",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "tent_2",
+      "type": "tent",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "tiny mask (433 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "tent_3",
+      "type": "tent",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "tiny mask (486 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "tent_4",
+      "type": "tent",
+      "origin": "hybrid: Gemma 'missing' box -> SAM 3.1 box prompt",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "tent_5",
+      "type": "tent",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "tiny mask (427 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "tent_6",
+      "type": "tent",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "tent_7",
+      "type": "tent",
+      "origin": "hybrid: Gemma 'missing' box -> SAM 3.1 box prompt",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "tent_8",
+      "type": "tent",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "unknown_1",
+      "type": "unknown",
+      "origin": "hybrid: Gemma 'missing' box -> SAM 3.1 box prompt",
+      "reason": "legend label 'shrine' is unmapped"
+    },
+    {
+      "id": "well_1",
+      "type": "well",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "well_2",
+      "type": "well",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "well_3",
+      "type": "well",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "windmill_1",
+      "type": "windmill",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "windmill_2",
+      "type": "windmill",
+      "origin": "hybrid: Gemma 'missing' box -> SAM 3.1 box prompt",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "windmill_3",
+      "type": "windmill",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "windmill_4",
+      "type": "windmill",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "tiny mask (720 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "windmill_5",
+      "type": "windmill",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "tiny mask (351 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "windmill_6",
+      "type": "windmill",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "windmill_7",
+      "type": "windmill",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "tiny mask (353 px < 0.1% of the image); type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "windmill_8",
+      "type": "windmill",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "id": "windmill_9",
+      "type": "windmill",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal; overlaps house house_1 from the hybrid step (box IoU 1.0): which is it?"
+    },
+    {
+      "id": "windmill_10",
+      "type": "windmill",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    }
+  ],
+  "questions": [
+    {
+      "label": "shrine",
+      "status": "unmapped",
+      "question": "The legend label 'shrine' is not in the vocabulary. What is it? Options: bridge, campfire, fence, field, forest, hill, house, lake, lamp, meadow, river, road, rock, sand, stall, tent, tower, watermill, well, windmill, or ignore.",
+      "options": [
+        "bridge",
+        "campfire",
+        "fence",
+        "field",
+        "forest",
+        "hill",
+        "house",
+        "lake",
+        "lamp",
+        "meadow",
+        "river",
+        "road",
+        "rock",
+        "sand",
+        "stall",
+        "tent",
+        "tower",
+        "watermill",
+        "well",
+        "windmill",
+        "ignore"
+      ]
+    }
+  ],
+  "legend": [
+    {
+      "label": "windmill",
+      "status": "mapped",
+      "type": "windmill",
+      "candidates": [],
+      "symbol_box_px": [
+        31,
+        590,
+        55,
+        617
+      ],
+      "symbol_box_how": "drawn symbol paired by legend layout (7 symbols, 7 entries)"
+    },
+    {
+      "label": "lamp",
+      "status": "mapped",
+      "type": "lamp",
+      "candidates": [],
+      "symbol_box_px": [
+        187,
+        596,
+        200,
+        609
+      ],
+      "symbol_box_how": "drawn symbol paired by legend layout (7 symbols, 7 entries)"
+    },
+    {
+      "label": "tent",
+      "status": "mapped",
+      "type": "tent",
+      "candidates": [],
+      "symbol_box_px": [
+        30,
+        638,
+        57,
+        660
+      ],
+      "symbol_box_how": "drawn symbol paired by legend layout (7 symbols, 7 entries)"
+    },
+    {
+      "label": "meadow",
+      "status": "mapped",
+      "type": "meadow",
+      "candidates": [],
+      "symbol_box_px": [
+        175,
+        632,
+        213,
+        663
+      ],
+      "symbol_box_how": "drawn symbol paired by legend layout (7 symbols, 7 entries)"
+    },
+    {
+      "label": "campfire",
+      "status": "mapped",
+      "type": "campfire",
+      "candidates": [],
+      "symbol_box_px": [
+        29,
+        673,
+        58,
+        692
+      ],
+      "symbol_box_how": "drawn symbol paired by legend layout (7 symbols, 7 entries)"
+    },
+    {
+      "label": "shrine",
+      "status": "unmapped",
+      "type": null,
+      "candidates": [],
+      "symbol_box_px": [
+        181,
+        670,
+        206,
+        693
+      ],
+      "symbol_box_how": "drawn symbol paired by legend layout (7 symbols, 7 entries)"
+    },
+    {
+      "label": "well",
+      "status": "mapped",
+      "type": "well",
+      "candidates": [],
+      "symbol_box_px": [
+        31,
+        706,
+        56,
+        731
+      ],
+      "symbol_box_how": "drawn symbol paired by legend layout (7 symbols, 7 entries)"
+    }
+  ]
+}

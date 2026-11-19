@@ -1,0 +1,117 @@
+{
+  "final_house_1.png": {
+    "source": "sam_text:house",
+    "proposed": "house",
+    "sam_score": 0.891,
+    "gemma_type": "house",
+    "iou_with_candidate": 1.0
+  },
+  "final_tree_1.png": {
+    "source": "sam_text:trees",
+    "proposed": "tree",
+    "sam_score": 0.848,
+    "gemma_type": "tree",
+    "iou_with_candidate": 1.0
+  },
+  "final_tree_2.png": {
+    "source": "sam_text:trees",
+    "proposed": "tree",
+    "sam_score": 0.574,
+    "gemma_type": "tree",
+    "iou_with_candidate": 1.0
+  },
+  "final_tree_3.png": {
+    "source": "sam_text:trees",
+    "proposed": "tree",
+    "sam_score": 0.84,
+    "gemma_type": "tree",
+    "iou_with_candidate": 1.0
+  },
+  "final_tree_4.png": {
+    "source": "sam_text:trees",
+    "proposed": "tree",
+    "sam_score": 0.629,
+    "gemma_type": "tree",
+    "iou_with_candidate": 1.0
+  },
+  "final_tree_5.png": {
+    "source": "sam_text:trees",
+    "proposed": "tree",
+    "sam_score": 0.828,
+    "gemma_type": "tree",
+    "iou_with_candidate": 1.0
+  },
+  "final_tree_6.png": {
+    "source": "sam_text:trees",
+    "proposed": "tree",
+    "sam_score": 0.848,
+    "gemma_type": "tree",
+    "iou_with_candidate": 1.0
+  },
+  "final_tree_7.png": {
+    "source": "sam_text:trees",
+    "proposed": "tree",
+    "sam_score": 0.844,
+    "gemma_type": "tree",
+    "iou_with_candidate": 1.0
+  },
+  "final_lake_1.png": {
+    "source": "sam_text:round blue lake",
+    "proposed": "lake",
+    "sam_score": 0.742,
+    "gemma_type": "lake",
+    "iou_with_candidate": 1.0
+  },
+  "final_bridge_1.png": {
+    "source": "cv:tan",
+    "proposed": "bridge?",
+    "sam_score": null,
+    "gemma_type": "bridge",
+    "iou_with_candidate": 1.0
+  },
+  "final_river_1.png": {
+    "source": "SAM box prompt from a Gemma 'missing' box",
+    "proposed": null,
+    "gemma_type": "river"
+  },
+  "final_windmill_1.png": {
+    "source": "SAM box prompt from a Gemma 'missing' box",
+    "proposed": null,
+    "gemma_type": "windmill"
+  },
+  "final_shrine_1.png": {
+    "source": "SAM box prompt from a Gemma 'missing' box",
+    "proposed": null,
+    "gemma_type": "shrine"
+  },
+  "final_tent_1.png": {
+    "source": "SAM box prompt from a Gemma 'missing' box",
+    "proposed": null,
+    "gemma_type": "tent"
+  },
+  "final_tent_2.png": {
+    "source": "SAM box prompt from a Gemma 'missing' box",
+    "proposed": null,
+    "gemma_type": "tent"
+  },
+  "final_campfire_1.png": {
+    "source": "SAM box prompt from a Gemma 'missing' box",
+    "proposed": null,
+    "gemma_type": "campfire"
+  },
+  "final_lamp_1.png": {
+    "source": "SAM box prompt from a Gemma 'missing' box",
+    "proposed": null,
+    "gemma_type": "lamp"
+  },
+  "final_lamp_2.png": {
+    "source": "SAM box prompt from a Gemma 'missing' box",
+    "proposed": null,
+    "gemma_type": "lamp"
+  },
+  "final_forest_1.png": {
+    "source": "SAM box prompt from a Gemma 'missing' box",
+    "proposed": null,
+    "gemma_type": "forest"
+  }
+}

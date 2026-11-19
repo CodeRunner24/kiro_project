@@ -84,6 +84,24 @@ class HybridFlagTests(unittest.TestCase):
         self.assertIn("without drawn trees", by["forest_1"]["confirmation_reason"])
 
 
+class LegendLayoutTests(unittest.TestCase):
+    def test_frame_snap_and_layout_pairing(self):
+        from legend import assign_symbols, legend_frame
+        img = np.full((750, 1000, 3), (235, 244, 250), np.uint8)
+        cv2.rectangle(img, (20, 500), (320, 730), (255, 255, 255), -1); cv2.rectangle(img, (20, 500), (320, 730), (30, 30, 30), 2)
+        cols = [(40, 140, 250), (200, 120, 30), (60, 220, 250), (170, 60, 140)]
+        centers = [(50, 560), (200, 560), (50, 660), (200, 660)]           # 2 x 2 legend, reading order
+        for (x, y), c in zip(centers, cols):
+            cv2.circle(img, (x, y), 12, c, -1)
+            cv2.putText(img, "label", (x + 25, y + 6), cv2.FONT_HERSHEY_SIMPLEX, .5, (30, 30, 30), 1, cv2.LINE_AA)
+        frame, how = legend_frame(img, [15, 560, 300, 740])                  # Gemma's box: shifted and cut
+        self.assertLess(max(abs(a - b) for a, b in zip(frame, [20, 500, 320, 730])), 3); self.assertIn("drawn frame", how)
+        gemma = [[30 + dx, 600 + dy, 60 + dx, 630 + dy] for dx, dy in ((0, 0), (120, 0), (0, 60), (120, 60))]  # right layout, wrong place/scale
+        got = assign_symbols(img, frame, gemma)
+        for (box, _), (x, y) in zip(got, centers):
+            self.assertLess(abs((box[0] + box[2]) / 2 - x) + abs((box[1] + box[3]) / 2 - y), 6)
+
+
 class SymbolBoxTests(unittest.TestCase):
     def test_snaps_to_coloured_symbol_not_text(self):
         img = np.full((750, 1000, 3), (235, 244, 250), np.uint8)

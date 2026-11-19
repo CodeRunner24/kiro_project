@@ -150,6 +150,60 @@ def read_legend(img_path, out_dir):
     return json.loads(content)
 
 
+def _box_iou(a, b):
+    ix = max(0.0, min(a[2], b[2]) - max(a[0], b[0])); iy = max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+    u = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - ix * iy
+    return ix * iy / u if u > 0 else 0.0
+
+
+def legend_frame(img, gemma_px):
+    """Snap Gemma's legend box to the drawn frame: the dark 4-corner contour with the best box IoU (>= 0.3). Else Gemma's box."""
+    dark = cv2.morphologyEx((cv2.cvtColor(img, cv2.COLOR_BGR2GRAY) < 90).astype(np.uint8) * 255, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
+    best, how = None, "gemma box (no drawn frame matched)"
+    for c in cv2.findContours(dark, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)[0]:
+        ap = cv2.approxPolyDP(c, .02 * cv2.arcLength(c, True), True)
+        x, y, w, h = cv2.boundingRect(ap)
+        if len(ap) == 4 and w * h > 2000 and w < .95 * img.shape[1]:
+            o = _box_iou([x, y, x + w, y + h], gemma_px)
+            if o >= .3 and (best is None or o > best[0]):
+                best = (o, [x, y, x + w, y + h])
+    return (best[1], f"drawn frame (box IoU {best[0]:.2f} with Gemma's box)") if best else (list(gemma_px), how)
+
+
+def symbol_components(img, legend_px):
+    """Coloured symbol blobs inside the legend (dark text ink and the frame excluded): list of px boxes."""
+    x0, y0, x1, y1 = [int(round(v)) for v in legend_px]
+    crop = img[y0:y1, x0:x1]
+    hsv = cv2.cvtColor(crop, cv2.COLOR_BGR2HSV)
+    paper = np.median(crop.reshape(-1, 3), 0)
+    ink = (hsv[..., 2] < 110) & (hsv[..., 1] < 80)
+    sym = ((np.abs(crop.astype(int) - paper).max(2) > 40) & ~ink).astype(np.uint8)
+    sym[:6], sym[-6:], sym[:, :6], sym[:, -6:] = 0, 0, 0, 0
+    sym = cv2.dilate(sym, np.ones((5, 5), np.uint8))
+    n, lab, st, cen = cv2.connectedComponentsWithStats(sym, 8)
+    sat = np.bincount(lab[hsv[..., 1] >= 80], minlength=n)   # anti-aliased gray text edges have no saturated pixels
+    return [[int(x0 + st[j, 0]), int(y0 + st[j, 1]), int(x0 + st[j, 0] + st[j, 2]), int(y0 + st[j, 1] + st[j, 3])] for j in range(1, n)
+            if st[j, 4] >= 30 and sat[j] >= 10]
+
+
+def assign_symbols(img, legend_px, gemma_boxes_px):
+    """Pair each Gemma legend entry with one drawn symbol. Gemma's boxes give the layout (which row/column), CV gives the
+    pixels: both sets of centers are normalised to their own extent, then matched one-to-one (linear_sum_assignment).
+    Returns a list of (box_px, how) per entry; None box when there are fewer symbols than entries."""
+    from scipy.optimize import linear_sum_assignment
+    comps = symbol_components(img, legend_px)
+    if not comps or not gemma_boxes_px:
+        return [(None, "no coloured symbol found")] * len(gemma_boxes_px)
+    norm = lambda cs: (lambda a: (a - a.min(0)) / np.where(np.ptp(a, 0) > 0, np.ptp(a, 0), 1))(np.array(cs, float))
+    gc = norm([((b[0] + b[2]) / 2, (b[1] + b[3]) / 2) for b in gemma_boxes_px])
+    cc = norm([((b[0] + b[2]) / 2, (b[1] + b[3]) / 2) for b in comps])
+    C = np.linalg.norm(gc[:, None] - cc[None], axis=2)
+    out = [(None, f"unpaired ({len(comps)} symbols for {len(gemma_boxes_px)} entries)")] * len(gemma_boxes_px)
+    for r, c in zip(*linear_sum_assignment(C)):
+        out[r] = (comps[c], f"drawn symbol paired by legend layout ({len(comps)} symbols, {len(gemma_boxes_px)} entries)")
+    return out
+
+
 def refine_symbol_box(img, legend_px, gemma_box_px):
     """Snap Gemma's symbol box to the drawn symbol: the coloured component inside the legend nearest to the box center.
     Pixels only (dark text ink and the legend border are excluded). Returns (box_px, how)."""
