@@ -1,0 +1,64 @@
+{
+  "input": "drawing_v3_note.png (code-drawn synthetic, not a hand drawing)",
+  "drawn_note": {
+    "text": "H 6 m",
+    "origin_px": [
+      868,
+      250
+    ]
+  },
+  "expected": {
+    "house_id": "house_1",
+    "height_m": 6.0
+  },
+  "model": "gemma4:12b",
+  "read_notes_wall_s": 11.3,
+  "runs": 1,
+  "notes_read": [
+    {
+      "text": "H 6 m",
+      "bbox": [
+        871,
+        388,
+        964,
+        431
+      ],
+      "parsed_height_m": 6.0
+    },
+    {
+      "text": "WORLD: 60 m x 40 m",
+      "bbox": [
+        624,
+        948,
+        984,
+        994
+      ],
+      "parsed_height_m": null
+    }
+  ],
+  "suggestions": [],
+  "matches_expected": false,
+  "scene_changed": false,
+  "ollama_stop_returncode": 0,
+  "ollama_ps_after": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL",
+  "analysis": {
+    "true_text_bbox_grid": [
+      868,
+      309,
+      953,
+      344
+    ],
+    "true_text_center_m": [
+      54.63,
+      13.06
+    ],
+    "model_box_center_m": [
+      55.05,
+      16.38
+    ],
+    "model_box_center_error_m": 3.35,
+    "model_box_center_to_house_1_m": 8.45,
+    "true_text_center_to_house_1_m": 5.1,
+    "outcome": "text read and parsed correctly (6.0 m), but the model's box is lower than the drawn text, so the nearest-house rule (<= 8 m) gave no suggestion. Not re-run or re-tuned after looking at this result."
+  }
+}

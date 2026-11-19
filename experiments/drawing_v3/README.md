@@ -68,6 +68,16 @@ at revision 0, and `ASketchWorldBuilder::ApplyJson` rejects a scene with revisio
 `apps/studio/pipeline.render` had the same problem for every Studio revision. Both now write the render
 copy as revision 1 / base 0 with the same entities.
 
+## House height from a written note (stretch, `notes_run.py`)
+
+`artifacts/drawing_v3_note.png` is drawing a with the code-drawn text `H 6 m` under house_1. One
+`notes.read_notes` call to gemma4:12b (temperature 0, seed 42, 11.3 s) read both notes exactly
+(`H 6 m`, `WORLD: 60 m x 40 m`); `parse_height` gave 6.0 m and ignored the world-size note. The model's box
+for `H 6 m` was centered 3.35 m below the drawn text, 8.45 m from house_1, so the nearest-house rule
+(≤ 8 m) made **no suggestion** (expected: house_1, 6 m). Raw output: `artifacts/notes/notes.gemma.json`;
+derived: `artifacts/notes/notes.checked.json`. Not re-run or re-tuned after looking at this result.
+The scene is never changed by this step; a suggestion needs user confirmation. `ollama ps` was empty afterwards.
+
 ## Limits
 
 - Clean synthetic colours only; no hand drawing or photo was measured here.
