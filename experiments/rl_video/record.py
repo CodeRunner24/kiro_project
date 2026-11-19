@@ -4,6 +4,7 @@ Same frozen policy and env as the playtests; only the engine runs with rendering
     python -u experiments/rl_video/record.py <world_name> <label> [ppo|reactive] [revision]
 """
 import json
+import os
 import subprocess
 import sys
 import time
@@ -76,7 +77,9 @@ def run_once(out, scene, route, ctrl):
 def main():
     world, label = sys.argv[1], sys.argv[2]; ctrl = sys.argv[3] if len(sys.argv) > 3 else "ppo"
     rev = int(sys.argv[4]) if len(sys.argv) > 4 else None  # optional older revision (read-only; overrides still applied)
-    out = HERE / "artifacts" / label; out.mkdir(parents=True, exist_ok=True)
+    # RL_VIDEO_OUT: callers like the studio keep their runs in their own runtime folder, not in this experiment's artifacts
+    out = Path(os.environ["RL_VIDEO_OUT"]) if os.environ.get("RL_VIDEO_OUT") else HERE / "artifacts" / label
+    out.mkdir(parents=True, exist_ok=True)
     store = WorldStore(); scene = store.base(world, rev)
     for e in scene["entities"]:
         e.update(store.overrides(world).get(e["id"], {}))
@@ -104,7 +107,7 @@ def main():
                     "-c:v", "libx264", "-crf", "20", str(mp4)], capture_output=True)
     res = dict(world=world, revision=rev or store.revision(world), controller=ctrl, result=info["result"], simulation_s=round(info["simulation_s"], 2),
                frames=len(frames), wall_s=round(time.time() - t, 1), engine_crashes_before_success=crashes,
-               video=str(mp4.relative_to(ROOT)) if mp4.exists() else None,
+               video=(str(mp4.relative_to(ROOT)) if mp4.is_relative_to(ROOT) else str(mp4)) if mp4.exists() else None,
                note="rendered run for video; same frozen controller and physics step as the NullRHI playtests")
     (out / "record.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
     print(json.dumps(res))

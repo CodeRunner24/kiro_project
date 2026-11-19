@@ -47,6 +47,8 @@ class S(rx.State):
     progress: int = 0
     results: list[dict[str, str]] = []
     plot: str = ""
+    video: str = ""
+    video_note: str = ""
     rev_overlay: str = ""
     rev_ops: list[str] = []
     fix_text: str = ""
@@ -75,7 +77,7 @@ class S(rx.State):
 
     def _reset_after_drawing(self):
         for k, v in dict(overlay="", entities=[], route_info="", world_rev=0, bridge_note="", render="", job="", phase="", progress=0,
-                         results=[], plot="", rev_overlay="", rev_ops=[], fix_text="", error="", scale_note="").items():
+                         results=[], plot="", video="", video_note="", rev_overlay="", rev_ops=[], fix_text="", error="", scale_note="").items():
             setattr(self, k, v)
 
     # ---------- 1. drawing ----------
@@ -225,6 +227,22 @@ class S(rx.State):
                 self.plot = publish(sess.id, st["files"]["plot"])
             else:
                 self.error = st.get("message", "test başarısız")
+            self.busy = ""; self._refresh(sess)
+
+    @rx.event(background=True)
+    async def record_video(self):
+        async with self:
+            self.busy = "video"; self.error = ""; sess = self._sess()
+        try:
+            mp4, info = await asyncio.to_thread(P.record_video, sess)
+            async with self:
+                self.video = publish(sess.id, mp4)
+                self.video_note = (f"r{info.get('revision')} · PPO · {info.get('result')} · {info.get('simulation_s')} s oyun süresi · "
+                                   f"{info.get('frames')} kare · tek koşu (seed 0)")
+        except Exception as e:
+            async with self:
+                self.error = str(e)
+        async with self:
             self.busy = ""; self._refresh(sess)
 
     # ---------- 5. revision ----------
@@ -390,6 +408,12 @@ def test_step():
                    rx.text("Köprü başarısı yalnız kara → köprü → karşı kara sırasıyla sayılır. Düşmek yolun imkânsız olduğunu kanıtlamaz.", size="1", color="var(--muted)", margin_top="8px"),
                    width="48%"),
             rx.box(figure(S.plot, "Kaydedilen hareket (kuşbakışı)"), flex="1"), spacing="4", align="start", width="100%")),
+        rx.hstack(busy_btn("Karakterin gözünden video (~45 s, pencere açılır)", S.record_video, "video", variant="soft", size="3",
+                           disabled=(S.world_rev == 0) | (S.busy != "")), spacing="4", align="center"),
+        rx.cond(S.video != "", rx.vstack(
+            rx.video(src=rx.get_upload_url(S.video), controls=True, muted=True, loop=True, playing=True, width="100%", height="auto",
+                     class_name="figure"),
+            rx.text("Gerçek Unreal, takip kamerası — ", S.video_note, size="1", color="var(--muted)"), spacing="1", width="100%")),
         spacing="4", width="100%"), enabled=S.world_rev > 0)
 
 

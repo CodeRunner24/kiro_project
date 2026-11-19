@@ -263,6 +263,24 @@ def playtest_status(job):
     return JOBS.status(job)
 
 
+def record_video(sess):
+    """Rendered Unreal run of the frozen PPO tester with a chase camera -> MP4 (experiments/rl_video/record.py).
+    Same policy and physics step as the playtest; opens an Unreal window for ~40 s."""
+    world = world_name(sess); rev = STORE.revision(world)
+    out = sess.path(f"video_r{rev}"); shutil.rmtree(out, ignore_errors=True)
+    t = time.perf_counter()
+    p = subprocess.run([sys.executable, "-u", str(ROOT / "experiments/rl_video/record.py"), world, f"studio_{sess.id}", "ppo", str(rev)],
+                       capture_output=True, text=True, timeout=900, env={**os.environ, "RL_VIDEO_OUT": str(out)})
+    rec = out / "record.json"
+    info = json.loads(rec.read_text(encoding="utf-8")) if rec.exists() else {}
+    mp4 = out / f"studio_{sess.id}.mp4"
+    if p.returncode or not mp4.exists():
+        raise RuntimeError("Video kaydı başarısız: " + (p.stdout + p.stderr)[-400:])
+    sess.log("video", f"RL videosu r{rev}: {info.get('result')} ({info.get('simulation_s')} s oyun, {info.get('frames')} kare, "
+             f"{round(time.perf_counter() - t, 1)} s)", file=str(mp4))
+    return mp4, info
+
+
 # ---------- 5. revision ----------
 def plan_revision(sess, img_path, world_m, mode):
     sub = Session(f"{sess.id}_rev"); p, _ = load_drawing(sub, img_path)
