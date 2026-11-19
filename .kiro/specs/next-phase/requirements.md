@@ -1,6 +1,6 @@
 # Requirements: Next phase (after the overnight workflow)
 
-Covers R-20 … R-27. Starts after the `sketch-world-overnight` workflow (R-12 … R-19) has finished. Context and the assessment these come from: `notes.md` in this folder (kept as written).
+Covers R-20 … R-28. Starts after the `sketch-world-overnight` workflow (R-12 … R-19) has finished. Context and the assessment these come from: `notes.md` in this folder (kept as written).
 
 ## Introduction
 
@@ -60,6 +60,19 @@ The overnight run builds curved rivers, outlines, identity matching, the game la
 
 #### Acceptance criteria
 1. The write-up SHALL name Sketch2Scene (arXiv 2408.04567) and state the difference: revisions that keep manual edits, a learned tester on every revision, and an agent that repairs the world through MCP, all local.
+
+## Requirement 28 — Light "Frankenstein lab" theme and layout fixes for Studio (R-28)
+
+**User story:** As a judge, I want the first screen to say "a monster stitched from parts" within seconds, while staying easy to read.
+
+**User decision (19 Nov 2026):** a Frankenstein theme, but **light, not dark**: a bright lab look, not a dark horror page. Starts after the overnight workflow has pushed (it touches the same Studio files).
+
+#### Acceptance criteria
+1. The Studio SHALL use a light palette (e.g. parchment/pale lab-paper background, lab-green accents, bolt-grey and a little electric blue), with Frankenstein cues used sparingly: stitched card borders, bolt/rivet details, a lightning motif on the stepper's active step, a display font for section titles only. Body text, tables and numbers SHALL stay plain and high-contrast (WCAG AA for text).
+2. The header SHALL show the chimera idea at a glance: each part (CV, SAM 3.1, Gemma, Unreal, PPO, Kiro MCP) as a stitched-on piece, lighting up when its step is running or has produced a real result.
+3. Layout fixes found on the 19 Nov validation screenshots: page height reduced so World and Revise are reachable without long scrolling; the playtest table does not cut columns ("jump") or wrap headers awkwardly; variant cards are larger with labels on one line ("Cobblestone"); the empty world view shows a helpful first-step state instead of a large blank area.
+4. No data or behaviour change: the same pipeline calls, the same labels for learned vs hand-written controllers and for synthetic inputs.
+5. Chromium validation (validate_ui4 or a successor) SHALL pass with no page errors, and before/after screenshots SHALL be saved; EN and TR both checked.
 
 ## Requirement 26 — Blog post on dev.to (R-26, final days)
 
