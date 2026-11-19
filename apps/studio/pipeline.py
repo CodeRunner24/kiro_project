@@ -45,6 +45,7 @@ EXAMPLES = {
 STORE = WorldStore()
 JOBS = Playtests()
 STUDIO_CONTROLLER = "both_jump"  # R-17 measured rule, see experiments/rl_product_jump/README.md
+STUDIO_RUNS, STUDIO_SEED = 10, 0  # R-17 report v2: 10 seeded start-jitter runs per controller
 
 
 class Session:
@@ -282,13 +283,29 @@ def start_playtest(sess):
         raise ToolError("Çizimde kırmızı rota bulunamadı")
     # R-17: both_jump (learned BC+PPO jump policy + hand-written jump reference); the rule and its numbers are in
     # experiments/rl_product_jump/README.md. MCP run_playtest keeps 'both' as its default.
-    job = JOBS.start(world_name(sess), scene["scene_revision"], scene, route, STUDIO_CONTROLLER)
-    sess.log("playtest", f"Gerçek Unreal testi başladı (r{scene['scene_revision']})", job=job)
+    job = JOBS.start(world_name(sess), scene["scene_revision"], scene, route, STUDIO_CONTROLLER, runs=STUDIO_RUNS, seed=STUDIO_SEED)
+    sess.log("playtest", f"Gerçek Unreal testi başladı (r{scene['scene_revision']}, {STUDIO_RUNS} koşu, seed {STUDIO_SEED})", job=job)
     return job
 
 
 def playtest_status(job):
     return JOBS.status(job)
+
+
+def playtest_cards(result):
+    """R-17 report v2: one result card per controller from result.json 'summary' (k/N, median time, fall points)."""
+    cards = []
+    for s in result.get("summary", []):
+        learned = s["controller"].startswith("ppo")
+        name = ("PPO (öğrenilmiş)" if learned else "Referans (elle yazılmış, RL değil)") + (" + zıplama" if s["controller"].endswith("_jump") else "")
+        t = s["success_sim_s"]
+        falls = "; ".join(f"({f['last_support_m'][0]:.1f}, {f['last_support_m'][1]:.1f})" + (f" → {f['fell_into']}" if f.get("fell_into") else "")
+                          for f in s["fall_points"] if f.get("last_support_m")) or "–"
+        cards.append(dict(controller=name, result="success" if s["successes"] == s["runs"] else "fall" if s["falls"] else "timeout",
+                          kn=f"{s['successes']}/{s['runs']} koşu, seed {result['metadata'].get('seed', 0)}",
+                          sim=f"medyan {t['median']:.1f} s ({t['min']:.1f}–{t['max']:.1f})" if t else "–",
+                          falls=falls, crossed=f"{s['bridge_crossed_runs']}/{s['runs']}", jumps=str(s["jumps"])))
+    return cards
 
 
 def record_video(sess):

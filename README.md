@@ -80,6 +80,8 @@ PPO alone never learned to jump. Behaviour cloning from 240 demonstrations of th
 
 **Live Unreal Editor sync** ([`experiments/editor_live/`](experiments/editor_live/README.md), one run, world from the code-drawn drawing v3 a, 60 m x 40 m): our MCP server drives Unreal Editor's own MCP server. Sync r1 created 8 actors in the open level, and the labels read back with `find_actors` matched the 8 entity ids (3.44 s). After the a → b revision (river 6 → 9 m, one house moved), sync r2 updated 3 (river, house, and the terrain whose banks follow the river) and left 5 unchanged; all 8 actors kept their names (3.49 s). Viewport captures come from the engine. Play In Editor started and played the synced world. A house material changed in the editor was pulled back as a manual edit (`pull_editor_edits`) and was still `M_Stone` in the editor after the next drawing revision (one run).
 
+**Jump-capable tester and multi-run playtest report** ([`experiments/rl_product_jump/`](experiments/rl_product_jump/README.md), [`experiments/playtest_report_v2/`](experiments/playtest_report_v2/README.md)): playtests accept `ppo_jump` (learned BC+PPO policy that can jump), `reactive_jump` (hand-written reference with a jump rule, not RL) and `both_jump`; `both` still means ppo + reactive. One deterministic run each on 4 drawing worlds: ppo and ppo_jump both succeeded everywhere, so Studio now uses `both_jump`. `run_playtest(runs=10, seed=0)` runs each controller from 10 starts (the route start plus 9 seeded starts within 0.5 m) and reports "k/N runs, seed s", sim-time median/min/max and fall points. Measured (10 runs per controller, seed 0, 63.3 s wall for 4 jobs): drawing_3 10/10 for both jump controllers; drawing_rev_b r2 (too-short bridge) ppo_jump 6/10 and reactive_jump 5/10 by jumping the missing ends, while the walking ppo and reactive were 0/10 and fell at the west bank; after the bridge fix (r3) 10/10; gap_bridge (1.6 m gap, code-written fixture) jump controllers 10/10, walking ppo 5/10, reactive 7/10.
+
 Full report with embedded images and videos (Turkish, opens offline): [`experiments/report_drawing_2/RAPOR.html`](experiments/report_drawing_2/RAPOR.html).
 
 ## How Kiro was used
@@ -121,6 +123,7 @@ Optional pieces:
 
 - Inputs so far are code-drawn maps and a synthetic photo, not real hand drawings or camera photos.
 - The learned tester matches the hand-written reference on gaps; it does not beat it yet.
+- Playtest k/N holds for one world, one route and 10 seeded starts; runs differ only by a start within 0.5 m (start yaw is not varied: the engine reset has no yaw, and controller inputs are in world axes). It is not a general success rate.
 - Rivers can curve (schema 3 `path_m`), but the centerline must be monotonic in y and the width is one constant (median); Unreal builds the banks as stepped slices. One river per map.
 - Forest and lake outlines have at most 64 points; a region that its bbox ellipse already fits (IoU ≥ 0.9) keeps the ellipse.
 - House height defaults to 3 m and is not measured from the drawing.

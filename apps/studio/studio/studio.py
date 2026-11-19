@@ -220,11 +220,7 @@ class S(rx.State):
                 break
         async with self:
             if st["phase"] == "completed":
-                self.results = [dict(controller=("PPO (öğrenilmiş)" if r["controller"].startswith("ppo") else "Referans (elle yazılmış, RL değil)")
-                                     + (" + zıplama" if r["controller"].endswith("_jump") else ""),
-                                     result=r["result"], sim=f"{r['simulation_s']:.1f} s", floors=" → ".join(r["floor_sequence"]) or "–",
-                                     crossed="evet" if any(c["crossed"] for c in r["bridge_crossings"]) else "hayır")
-                                for r in st["result"]["results"]]
+                self.results = P.playtest_cards(st["result"])
                 self.plot = publish(sess.id, st["files"]["plot"])
             else:
                 self.error = st.get("message", "test başarısız")
@@ -395,8 +391,8 @@ def world_step():
 
 
 def result_row(r):
-    return rx.table.row(rx.table.cell(r["controller"]), rx.table.cell(rx.text(r["result"], class_name="res-" + r["result"])), rx.table.cell(r["sim"]),
-                        rx.table.cell(r["floors"]), rx.table.cell(r["crossed"]))
+    return rx.table.row(rx.table.cell(r["controller"]), rx.table.cell(rx.text(r["kn"], class_name="res-" + r["result"])), rx.table.cell(r["sim"]),
+                        rx.table.cell(r["falls"]), rx.table.cell(r["crossed"]), rx.table.cell(r["jumps"]))
 
 
 def test_step():
@@ -404,9 +400,11 @@ def test_step():
         rx.hstack(busy_btn("Testi başlat", S.playtest, "playtest", size="3", disabled=(S.world_rev == 0) | (S.busy != "")),
                   rx.cond(S.busy == "playtest", rx.hstack(rx.text(S.phase, size="2"), rx.progress(value=S.progress, width="220px"), align="center")), spacing="4", align="center"),
         rx.cond(S.results.length() > 0, rx.hstack(
-            rx.box(rx.table.root(rx.table.header(rx.table.row(*[rx.table.column_header_cell(h) for h in ("kontrolcü", "sonuç", "oyun süresi", "zemin sırası", "köprüden geçti")])),
+            rx.box(rx.table.root(rx.table.header(rx.table.row(*[rx.table.column_header_cell(h) for h in ("kontrolcü", "başarı", "başarılı koşu süresi", "düşme noktası (son zemin)", "köprüden geçti", "zıplama")])),
                                  rx.table.body(rx.foreach(S.results, result_row)), variant="surface"),
-                   rx.text("Köprü başarısı yalnız kara → köprü → karşı kara sırasıyla sayılır. Düşmek yolun imkânsız olduğunu kanıtlamaz.", size="1", color="var(--muted)", margin_top="8px"),
+                   rx.text("Her kontrolcü 10 kez yürür; koşular yalnız başlangıçta (0,5 m içinde, seed'li) farklıdır. k/N bu dünya ve rota içindir, genel başarı oranı değildir. "
+                           "Haritadaki kırmızı X'ler düşmeden önceki son zemin noktasıdır. Köprü başarısı yalnız kara → köprü → karşı kara sırasıyla sayılır. "
+                           "Düşmek yolun imkânsız olduğunu kanıtlamaz.", size="1", color="var(--muted)", margin_top="8px"),
                    width="48%"),
             rx.box(figure(S.plot, "Kaydedilen hareket (kuşbakışı)"), flex="1"), spacing="4", align="start", width="100%")),
         rx.hstack(busy_btn("Karakterin gözünden video (~45 s, pencere açılır)", S.record_video, "video", variant="soft", size="3",

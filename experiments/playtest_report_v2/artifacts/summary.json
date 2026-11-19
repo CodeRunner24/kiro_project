@@ -1,0 +1,2357 @@
+{
+ "runs_per_controller": 10,
+ "seed": 0,
+ "controller": "both_jump",
+ "total_wall_s": 63.3,
+ "cases": [
+  {
+   "case": "drawing_3_r1",
+   "world": "drawing_3",
+   "revision": 1,
+   "job": "437f45779b054941964a3ff5c0f4c5d8",
+   "phase": "completed",
+   "wall_s": 12.567,
+   "policy_sha256": "16ff9d95b07fd58327645e2c789d9257b87e468e994a968da0dd641edc2faa86",
+   "jump_policy_sha256": "ce44405139e626591ae38836ef0f7d4c3d43fd27ce8ad064c88459b5b242c507",
+   "summary": [
+    {
+     "controller": "ppo_jump",
+     "controller_kind": "learned BC+PPO policy with jump (frozen)",
+     "runs": 10,
+     "successes": 10,
+     "falls": 0,
+     "timeouts": 0,
+     "success_rate": 1.0,
+     "label": "10/10 runs, seed 0",
+     "success_sim_s": {
+      "median": 15.2,
+      "min": 15.067,
+      "max": 15.2
+     },
+     "jumps": 0,
+     "bridge_crossed_runs": 10,
+     "fall_points": []
+    },
+    {
+     "controller": "reactive_jump",
+     "controller_kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+     "runs": 10,
+     "successes": 10,
+     "falls": 0,
+     "timeouts": 0,
+     "success_rate": 1.0,
+     "label": "10/10 runs, seed 0",
+     "success_sim_s": {
+      "median": 14.867,
+      "min": 14.8,
+      "max": 14.933
+     },
+     "jumps": 0,
+     "bridge_crossed_runs": 10,
+     "fall_points": []
+    }
+   ],
+   "runs": [
+    {
+     "controller": "ppo_jump",
+     "run": 0,
+     "seed": 0,
+     "jitter_m": [
+      0.0,
+      0.0
+     ],
+     "start_m": [
+      3.28,
+      30.4
+     ],
+     "result": "success",
+     "simulation_s": 15.2,
+     "jumps": 0,
+     "checkpoints_reached": 22,
+     "total_checkpoints": 22,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 1,
+     "seed": 0,
+     "jitter_m": [
+      -0.0495,
+      0.396
+     ],
+     "start_m": [
+      3.2305,
+      30.796
+     ],
+     "result": "success",
+     "simulation_s": 15.2,
+     "jumps": 0,
+     "checkpoints_reached": 22,
+     "total_checkpoints": 22,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 2,
+     "seed": 0,
+     "jitter_m": [
+      0.1007,
+      0.0105
+     ],
+     "start_m": [
+      3.3807,
+      30.4105
+     ],
+     "result": "success",
+     "simulation_s": 15.2,
+     "jumps": 0,
+     "checkpoints_reached": 22,
+     "total_checkpoints": 22,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 3,
+     "seed": 0,
+     "jitter_m": [
+      0.3848,
+      -0.235
+     ],
+     "start_m": [
+      3.6648,
+      30.165
+     ],
+     "result": "success",
+     "simulation_s": 15.067,
+     "jumps": 0,
+     "checkpoints_reached": 22,
+     "total_checkpoints": 22,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 4,
+     "seed": 0,
+     "jitter_m": [
+      -0.05,
+      -0.3862
+     ],
+     "start_m": [
+      3.23,
+      30.0138
+     ],
+     "result": "success",
+     "simulation_s": 15.2,
+     "jumps": 0,
+     "checkpoints_reached": 22,
+     "total_checkpoints": 22,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 5,
+     "seed": 0,
+     "jitter_m": [
+      0.3384,
+      -0.1463
+     ],
+     "start_m": [
+      3.6184,
+      30.2537
+     ],
+     "result": "success",
+     "simulation_s": 15.067,
+     "jumps": 0,
+     "checkpoints_reached": 22,
+     "total_checkpoints": 22,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 6,
+     "seed": 0,
+     "jitter_m": [
+      0.4516,
+      0.0078
+     ],
+     "start_m": [
+      3.7316,
+      30.4078
+     ],
+     "result": "success",
+     "simulation_s": 15.067,
+     "jumps": 0,
+     "checkpoints_reached": 22,
+     "total_checkpoints": 22,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 7,
+     "seed": 0,
+     "jitter_m": [
+      0.4527,
+      0.097
+     ],
+     "start_m": [
+      3.7327,
+      30.497
+     ],
+     "result": "success",
+     "simulation_s": 15.067,
+     "jumps": 0,
+     "checkpoints_reached": 22,
+     "total_checkpoints": 22,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 8,
+     "seed": 0,
+     "jitter_m": [
+      0.1923,
+      0.3813
+     ],
+     "start_m": [
+      3.4723,
+      30.7813
+     ],
+     "result": "success",
+     "simulation_s": 15.2,
+     "jumps": 0,
+     "checkpoints_reached": 22,
+     "total_checkpoints": 22,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 9,
+     "seed": 0,
+     "jitter_m": [
+      -0.4489,
+      -0.1197
+     ],
+     "start_m": [
+      2.8311,
+      30.2803
+     ],
+     "result": "success",
+     "simulation_s": 15.2,
+     "jumps": 0,
+     "checkpoints_reached": 22,
+     "total_checkpoints": 22,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 0,
+     "seed": 0,
+     "jitter_m": [
+      0.0,
+      0.0
+     ],
+     "start_m": [
+      3.28,
+      30.4
+     ],
+     "result": "success",
+     "simulation_s": 14.933,
+     "jumps": 0,
+     "checkpoints_reached": 22,
+     "total_checkpoints": 22,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 1,
+     "seed": 0,
+     "jitter_m": [
+      -0.0495,
+      0.396
+     ],
+     "start_m": [
+      3.2305,
+      30.796
+     ],
+     "result": "success",
+     "simulation_s": 14.933,
+     "jumps": 0,
+     "checkpoints_reached": 22,
+     "total_checkpoints": 22,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 2,
+     "seed": 0,
+     "jitter_m": [
+      0.1007,
+      0.0105
+     ],
+     "start_m": [
+      3.3807,
+      30.4105
+     ],
+     "result": "success",
+     "simulation_s": 14.933,
+     "jumps": 0,
+     "checkpoints_reached": 22,
+     "total_checkpoints": 22,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 3,
+     "seed": 0,
+     "jitter_m": [
+      0.3848,
+      -0.235
+     ],
+     "start_m": [
+      3.6648,
+      30.165
+     ],
+     "result": "success",
+     "simulation_s": 14.8,
+     "jumps": 0,
+     "checkpoints_reached": 22,
+     "total_checkpoints": 22,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 4,
+     "seed": 0,
+     "jitter_m": [
+      -0.05,
+      -0.3862
+     ],
+     "start_m": [
+      3.23,
+      30.0138
+     ],
+     "result": "success",
+     "simulation_s": 14.933,
+     "jumps": 0,
+     "checkpoints_reached": 22,
+     "total_checkpoints": 22,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 5,
+     "seed": 0,
+     "jitter_m": [
+      0.3384,
+      -0.1463
+     ],
+     "start_m": [
+      3.6184,
+      30.2537
+     ],
+     "result": "success",
+     "simulation_s": 14.8,
+     "jumps": 0,
+     "checkpoints_reached": 22,
+     "total_checkpoints": 22,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 6,
+     "seed": 0,
+     "jitter_m": [
+      0.4516,
+      0.0078
+     ],
+     "start_m": [
+      3.7316,
+      30.4078
+     ],
+     "result": "success",
+     "simulation_s": 14.8,
+     "jumps": 0,
+     "checkpoints_reached": 22,
+     "total_checkpoints": 22,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 7,
+     "seed": 0,
+     "jitter_m": [
+      0.4527,
+      0.097
+     ],
+     "start_m": [
+      3.7327,
+      30.497
+     ],
+     "result": "success",
+     "simulation_s": 14.8,
+     "jumps": 0,
+     "checkpoints_reached": 22,
+     "total_checkpoints": 22,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 8,
+     "seed": 0,
+     "jitter_m": [
+      0.1923,
+      0.3813
+     ],
+     "start_m": [
+      3.4723,
+      30.7813
+     ],
+     "result": "success",
+     "simulation_s": 14.8,
+     "jumps": 0,
+     "checkpoints_reached": 22,
+     "total_checkpoints": 22,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 9,
+     "seed": 0,
+     "jitter_m": [
+      -0.4489,
+      -0.1197
+     ],
+     "start_m": [
+      2.8311,
+      30.2803
+     ],
+     "result": "success",
+     "simulation_s": 14.933,
+     "jumps": 0,
+     "checkpoints_reached": 22,
+     "total_checkpoints": 22,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    }
+   ]
+  },
+  {
+   "case": "drawing_rev_b_r2",
+   "world": "drawing_rev_b",
+   "revision": 2,
+   "job": "db7f9b5deb644d6290c5066ee3e1e69c",
+   "phase": "completed",
+   "wall_s": 10.573,
+   "policy_sha256": "16ff9d95b07fd58327645e2c789d9257b87e468e994a968da0dd641edc2faa86",
+   "jump_policy_sha256": "ce44405139e626591ae38836ef0f7d4c3d43fd27ce8ad064c88459b5b242c507",
+   "summary": [
+    {
+     "controller": "ppo_jump",
+     "controller_kind": "learned BC+PPO policy with jump (frozen)",
+     "runs": 10,
+     "successes": 6,
+     "falls": 4,
+     "timeouts": 0,
+     "success_rate": 0.6,
+     "label": "6/10 runs, seed 0",
+     "success_sim_s": {
+      "median": 10.0,
+      "min": 10.0,
+      "max": 10.133
+     },
+     "jumps": 20,
+     "bridge_crossed_runs": 6,
+     "fall_points": [
+      {
+       "run": 1,
+       "last_support_m": [
+        30.604,
+        16.779
+       ],
+       "last_floor": "bridge_1",
+       "final_m": [
+        35.144,
+        17.948
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 3,
+       "last_support_m": [
+        30.531,
+        16.771
+       ],
+       "last_floor": "bridge_1",
+       "final_m": [
+        35.18,
+        17.938
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 6,
+       "last_support_m": [
+        30.534,
+        16.77
+       ],
+       "last_floor": "bridge_1",
+       "final_m": [
+        35.18,
+        17.939
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 7,
+       "last_support_m": [
+        30.512,
+        16.769
+       ],
+       "last_floor": "bridge_1",
+       "final_m": [
+        35.18,
+        17.937
+       ],
+       "fell_into": "river_1"
+      }
+     ]
+    },
+    {
+     "controller": "reactive_jump",
+     "controller_kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+     "runs": 10,
+     "successes": 5,
+     "falls": 5,
+     "timeouts": 0,
+     "success_rate": 0.5,
+     "label": "5/10 runs, seed 0",
+     "success_sim_s": {
+      "median": 10.0,
+      "min": 10.0,
+      "max": 10.0
+     },
+     "jumps": 20,
+     "bridge_crossed_runs": 5,
+     "fall_points": [
+      {
+       "run": 1,
+       "last_support_m": [
+        30.647,
+        16.764
+       ],
+       "last_floor": "bridge_1",
+       "final_m": [
+        34.978,
+        17.8
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 3,
+       "last_support_m": [
+        30.588,
+        16.754
+       ],
+       "last_floor": "bridge_1",
+       "final_m": [
+        35.114,
+        17.79
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 5,
+       "last_support_m": [
+        30.522,
+        16.745
+       ],
+       "last_floor": "bridge_1",
+       "final_m": [
+        35.18,
+        17.775
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 6,
+       "last_support_m": [
+        30.595,
+        16.755
+       ],
+       "last_floor": "bridge_1",
+       "final_m": [
+        35.094,
+        17.791
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 7,
+       "last_support_m": [
+        30.571,
+        16.752
+       ],
+       "last_floor": "bridge_1",
+       "final_m": [
+        35.165,
+        17.785
+       ],
+       "fell_into": "river_1"
+      }
+     ]
+    }
+   ],
+   "runs": [
+    {
+     "controller": "ppo_jump",
+     "run": 0,
+     "seed": 0,
+     "jitter_m": [
+      0.0,
+      0.0
+     ],
+     "start_m": [
+      2.46,
+      17.6
+     ],
+     "result": "success",
+     "simulation_s": 10.0,
+     "jumps": 2,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 1,
+     "seed": 0,
+     "jitter_m": [
+      -0.0495,
+      0.396
+     ],
+     "start_m": [
+      2.4105,
+      17.996
+     ],
+     "result": "fall",
+     "simulation_s": 7.067,
+     "jumps": 2,
+     "checkpoints_reached": 12,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       30.604,
+       16.779
+      ],
+      "last_floor": "bridge_1",
+      "final_m": [
+       35.144,
+       17.948
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 2,
+     "seed": 0,
+     "jitter_m": [
+      0.1007,
+      0.0105
+     ],
+     "start_m": [
+      2.5607,
+      17.6105
+     ],
+     "result": "success",
+     "simulation_s": 10.0,
+     "jumps": 2,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 3,
+     "seed": 0,
+     "jitter_m": [
+      0.3848,
+      -0.235
+     ],
+     "start_m": [
+      2.8448,
+      17.365
+     ],
+     "result": "fall",
+     "simulation_s": 6.933,
+     "jumps": 2,
+     "checkpoints_reached": 12,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       30.531,
+       16.771
+      ],
+      "last_floor": "bridge_1",
+      "final_m": [
+       35.18,
+       17.938
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 4,
+     "seed": 0,
+     "jitter_m": [
+      -0.05,
+      -0.3862
+     ],
+     "start_m": [
+      2.41,
+      17.2138
+     ],
+     "result": "success",
+     "simulation_s": 10.0,
+     "jumps": 2,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 5,
+     "seed": 0,
+     "jitter_m": [
+      0.3384,
+      -0.1463
+     ],
+     "start_m": [
+      2.7984,
+      17.4537
+     ],
+     "result": "success",
+     "simulation_s": 10.0,
+     "jumps": 2,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 6,
+     "seed": 0,
+     "jitter_m": [
+      0.4516,
+      0.0078
+     ],
+     "start_m": [
+      2.9116,
+      17.6078
+     ],
+     "result": "fall",
+     "simulation_s": 6.933,
+     "jumps": 2,
+     "checkpoints_reached": 12,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       30.534,
+       16.77
+      ],
+      "last_floor": "bridge_1",
+      "final_m": [
+       35.18,
+       17.939
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 7,
+     "seed": 0,
+     "jitter_m": [
+      0.4527,
+      0.097
+     ],
+     "start_m": [
+      2.9127,
+      17.697
+     ],
+     "result": "fall",
+     "simulation_s": 6.933,
+     "jumps": 2,
+     "checkpoints_reached": 12,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       30.512,
+       16.769
+      ],
+      "last_floor": "bridge_1",
+      "final_m": [
+       35.18,
+       17.937
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 8,
+     "seed": 0,
+     "jitter_m": [
+      0.1923,
+      0.3813
+     ],
+     "start_m": [
+      2.6523,
+      17.9813
+     ],
+     "result": "success",
+     "simulation_s": 10.0,
+     "jumps": 2,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 9,
+     "seed": 0,
+     "jitter_m": [
+      -0.4489,
+      -0.1197
+     ],
+     "start_m": [
+      2.0111,
+      17.4803
+     ],
+     "result": "success",
+     "simulation_s": 10.133,
+     "jumps": 2,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 0,
+     "seed": 0,
+     "jitter_m": [
+      0.0,
+      0.0
+     ],
+     "start_m": [
+      2.46,
+      17.6
+     ],
+     "result": "success",
+     "simulation_s": 10.0,
+     "jumps": 2,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 1,
+     "seed": 0,
+     "jitter_m": [
+      -0.0495,
+      0.396
+     ],
+     "start_m": [
+      2.4105,
+      17.996
+     ],
+     "result": "fall",
+     "simulation_s": 7.067,
+     "jumps": 2,
+     "checkpoints_reached": 12,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       30.647,
+       16.764
+      ],
+      "last_floor": "bridge_1",
+      "final_m": [
+       34.978,
+       17.8
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 2,
+     "seed": 0,
+     "jitter_m": [
+      0.1007,
+      0.0105
+     ],
+     "start_m": [
+      2.5607,
+      17.6105
+     ],
+     "result": "success",
+     "simulation_s": 10.0,
+     "jumps": 2,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 3,
+     "seed": 0,
+     "jitter_m": [
+      0.3848,
+      -0.235
+     ],
+     "start_m": [
+      2.8448,
+      17.365
+     ],
+     "result": "fall",
+     "simulation_s": 6.933,
+     "jumps": 2,
+     "checkpoints_reached": 12,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       30.588,
+       16.754
+      ],
+      "last_floor": "bridge_1",
+      "final_m": [
+       35.114,
+       17.79
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 4,
+     "seed": 0,
+     "jitter_m": [
+      -0.05,
+      -0.3862
+     ],
+     "start_m": [
+      2.41,
+      17.2138
+     ],
+     "result": "success",
+     "simulation_s": 10.0,
+     "jumps": 2,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 5,
+     "seed": 0,
+     "jitter_m": [
+      0.3384,
+      -0.1463
+     ],
+     "start_m": [
+      2.7984,
+      17.4537
+     ],
+     "result": "fall",
+     "simulation_s": 6.933,
+     "jumps": 2,
+     "checkpoints_reached": 12,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       30.522,
+       16.745
+      ],
+      "last_floor": "bridge_1",
+      "final_m": [
+       35.18,
+       17.775
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 6,
+     "seed": 0,
+     "jitter_m": [
+      0.4516,
+      0.0078
+     ],
+     "start_m": [
+      2.9116,
+      17.6078
+     ],
+     "result": "fall",
+     "simulation_s": 6.933,
+     "jumps": 2,
+     "checkpoints_reached": 12,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       30.595,
+       16.755
+      ],
+      "last_floor": "bridge_1",
+      "final_m": [
+       35.094,
+       17.791
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 7,
+     "seed": 0,
+     "jitter_m": [
+      0.4527,
+      0.097
+     ],
+     "start_m": [
+      2.9127,
+      17.697
+     ],
+     "result": "fall",
+     "simulation_s": 6.933,
+     "jumps": 2,
+     "checkpoints_reached": 12,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       30.571,
+       16.752
+      ],
+      "last_floor": "bridge_1",
+      "final_m": [
+       35.165,
+       17.785
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 8,
+     "seed": 0,
+     "jitter_m": [
+      0.1923,
+      0.3813
+     ],
+     "start_m": [
+      2.6523,
+      17.9813
+     ],
+     "result": "success",
+     "simulation_s": 10.0,
+     "jumps": 2,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 9,
+     "seed": 0,
+     "jitter_m": [
+      -0.4489,
+      -0.1197
+     ],
+     "start_m": [
+      2.0111,
+      17.4803
+     ],
+     "result": "success",
+     "simulation_s": 10.0,
+     "jumps": 2,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    }
+   ]
+  },
+  {
+   "case": "drawing_rev_b_r3",
+   "world": "drawing_rev_b",
+   "revision": 3,
+   "job": "bc13ea0addc646198101b477b041df22",
+   "phase": "completed",
+   "wall_s": 9.691,
+   "policy_sha256": "16ff9d95b07fd58327645e2c789d9257b87e468e994a968da0dd641edc2faa86",
+   "jump_policy_sha256": "ce44405139e626591ae38836ef0f7d4c3d43fd27ce8ad064c88459b5b242c507",
+   "summary": [
+    {
+     "controller": "ppo_jump",
+     "controller_kind": "learned BC+PPO policy with jump (frozen)",
+     "runs": 10,
+     "successes": 10,
+     "falls": 0,
+     "timeouts": 0,
+     "success_rate": 1.0,
+     "label": "10/10 runs, seed 0",
+     "success_sim_s": {
+      "median": 10.0,
+      "min": 9.867,
+      "max": 10.133
+     },
+     "jumps": 0,
+     "bridge_crossed_runs": 10,
+     "fall_points": []
+    },
+    {
+     "controller": "reactive_jump",
+     "controller_kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+     "runs": 10,
+     "successes": 10,
+     "falls": 0,
+     "timeouts": 0,
+     "success_rate": 1.0,
+     "label": "10/10 runs, seed 0",
+     "success_sim_s": {
+      "median": 9.867,
+      "min": 9.867,
+      "max": 10.0
+     },
+     "jumps": 0,
+     "bridge_crossed_runs": 10,
+     "fall_points": []
+    }
+   ],
+   "runs": [
+    {
+     "controller": "ppo_jump",
+     "run": 0,
+     "seed": 0,
+     "jitter_m": [
+      0.0,
+      0.0
+     ],
+     "start_m": [
+      2.46,
+      17.6
+     ],
+     "result": "success",
+     "simulation_s": 10.0,
+     "jumps": 0,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 1,
+     "seed": 0,
+     "jitter_m": [
+      -0.0495,
+      0.396
+     ],
+     "start_m": [
+      2.4105,
+      17.996
+     ],
+     "result": "success",
+     "simulation_s": 10.0,
+     "jumps": 0,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 2,
+     "seed": 0,
+     "jitter_m": [
+      0.1007,
+      0.0105
+     ],
+     "start_m": [
+      2.5607,
+      17.6105
+     ],
+     "result": "success",
+     "simulation_s": 10.0,
+     "jumps": 0,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 3,
+     "seed": 0,
+     "jitter_m": [
+      0.3848,
+      -0.235
+     ],
+     "start_m": [
+      2.8448,
+      17.365
+     ],
+     "result": "success",
+     "simulation_s": 9.867,
+     "jumps": 0,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 4,
+     "seed": 0,
+     "jitter_m": [
+      -0.05,
+      -0.3862
+     ],
+     "start_m": [
+      2.41,
+      17.2138
+     ],
+     "result": "success",
+     "simulation_s": 10.0,
+     "jumps": 0,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 5,
+     "seed": 0,
+     "jitter_m": [
+      0.3384,
+      -0.1463
+     ],
+     "start_m": [
+      2.7984,
+      17.4537
+     ],
+     "result": "success",
+     "simulation_s": 9.867,
+     "jumps": 0,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 6,
+     "seed": 0,
+     "jitter_m": [
+      0.4516,
+      0.0078
+     ],
+     "start_m": [
+      2.9116,
+      17.6078
+     ],
+     "result": "success",
+     "simulation_s": 9.867,
+     "jumps": 0,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 7,
+     "seed": 0,
+     "jitter_m": [
+      0.4527,
+      0.097
+     ],
+     "start_m": [
+      2.9127,
+      17.697
+     ],
+     "result": "success",
+     "simulation_s": 9.867,
+     "jumps": 0,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 8,
+     "seed": 0,
+     "jitter_m": [
+      0.1923,
+      0.3813
+     ],
+     "start_m": [
+      2.6523,
+      17.9813
+     ],
+     "result": "success",
+     "simulation_s": 10.0,
+     "jumps": 0,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 9,
+     "seed": 0,
+     "jitter_m": [
+      -0.4489,
+      -0.1197
+     ],
+     "start_m": [
+      2.0111,
+      17.4803
+     ],
+     "result": "success",
+     "simulation_s": 10.133,
+     "jumps": 0,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 0,
+     "seed": 0,
+     "jitter_m": [
+      0.0,
+      0.0
+     ],
+     "start_m": [
+      2.46,
+      17.6
+     ],
+     "result": "success",
+     "simulation_s": 10.0,
+     "jumps": 0,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 1,
+     "seed": 0,
+     "jitter_m": [
+      -0.0495,
+      0.396
+     ],
+     "start_m": [
+      2.4105,
+      17.996
+     ],
+     "result": "success",
+     "simulation_s": 10.0,
+     "jumps": 0,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 2,
+     "seed": 0,
+     "jitter_m": [
+      0.1007,
+      0.0105
+     ],
+     "start_m": [
+      2.5607,
+      17.6105
+     ],
+     "result": "success",
+     "simulation_s": 9.867,
+     "jumps": 0,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 3,
+     "seed": 0,
+     "jitter_m": [
+      0.3848,
+      -0.235
+     ],
+     "start_m": [
+      2.8448,
+      17.365
+     ],
+     "result": "success",
+     "simulation_s": 9.867,
+     "jumps": 0,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 4,
+     "seed": 0,
+     "jitter_m": [
+      -0.05,
+      -0.3862
+     ],
+     "start_m": [
+      2.41,
+      17.2138
+     ],
+     "result": "success",
+     "simulation_s": 10.0,
+     "jumps": 0,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 5,
+     "seed": 0,
+     "jitter_m": [
+      0.3384,
+      -0.1463
+     ],
+     "start_m": [
+      2.7984,
+      17.4537
+     ],
+     "result": "success",
+     "simulation_s": 9.867,
+     "jumps": 0,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 6,
+     "seed": 0,
+     "jitter_m": [
+      0.4516,
+      0.0078
+     ],
+     "start_m": [
+      2.9116,
+      17.6078
+     ],
+     "result": "success",
+     "simulation_s": 9.867,
+     "jumps": 0,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 7,
+     "seed": 0,
+     "jitter_m": [
+      0.4527,
+      0.097
+     ],
+     "start_m": [
+      2.9127,
+      17.697
+     ],
+     "result": "success",
+     "simulation_s": 9.867,
+     "jumps": 0,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 8,
+     "seed": 0,
+     "jitter_m": [
+      0.1923,
+      0.3813
+     ],
+     "start_m": [
+      2.6523,
+      17.9813
+     ],
+     "result": "success",
+     "simulation_s": 9.867,
+     "jumps": 0,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 9,
+     "seed": 0,
+     "jitter_m": [
+      -0.4489,
+      -0.1197
+     ],
+     "start_m": [
+      2.0111,
+      17.4803
+     ],
+     "result": "success",
+     "simulation_s": 10.0,
+     "jumps": 0,
+     "checkpoints_reached": 17,
+     "total_checkpoints": 17,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+     ],
+     "fall_point": null
+    }
+   ]
+  },
+  {
+   "case": "gap_bridge_r1",
+   "world": "gap_bridge",
+   "revision": 1,
+   "job": "c06482e0ce8946cd9d512a1177e6c696",
+   "phase": "completed",
+   "wall_s": 9.543,
+   "policy_sha256": "16ff9d95b07fd58327645e2c789d9257b87e468e994a968da0dd641edc2faa86",
+   "jump_policy_sha256": "ce44405139e626591ae38836ef0f7d4c3d43fd27ce8ad064c88459b5b242c507",
+   "summary": [
+    {
+     "controller": "ppo_jump",
+     "controller_kind": "learned BC+PPO policy with jump (frozen)",
+     "runs": 10,
+     "successes": 10,
+     "falls": 0,
+     "timeouts": 0,
+     "success_rate": 1.0,
+     "label": "10/10 runs, seed 0",
+     "success_sim_s": {
+      "median": 8.667,
+      "min": 8.667,
+      "max": 8.8
+     },
+     "jumps": 10,
+     "bridge_crossed_runs": 10,
+     "fall_points": []
+    },
+    {
+     "controller": "reactive_jump",
+     "controller_kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+     "runs": 10,
+     "successes": 10,
+     "falls": 0,
+     "timeouts": 0,
+     "success_rate": 1.0,
+     "label": "10/10 runs, seed 0",
+     "success_sim_s": {
+      "median": 8.667,
+      "min": 8.667,
+      "max": 8.8
+     },
+     "jumps": 10,
+     "bridge_crossed_runs": 10,
+     "fall_points": []
+    }
+   ],
+   "runs": [
+    {
+     "controller": "ppo_jump",
+     "run": 0,
+     "seed": 0,
+     "jitter_m": [
+      0.0,
+      0.0
+     ],
+     "start_m": [
+      8.0,
+      20.0
+     ],
+     "result": "success",
+     "simulation_s": 8.667,
+     "jumps": 1,
+     "checkpoints_reached": 11,
+     "total_checkpoints": 11,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 1,
+     "seed": 0,
+     "jitter_m": [
+      -0.0495,
+      0.396
+     ],
+     "start_m": [
+      7.9505,
+      20.396
+     ],
+     "result": "success",
+     "simulation_s": 8.8,
+     "jumps": 1,
+     "checkpoints_reached": 11,
+     "total_checkpoints": 11,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 2,
+     "seed": 0,
+     "jitter_m": [
+      0.1007,
+      0.0105
+     ],
+     "start_m": [
+      8.1007,
+      20.0105
+     ],
+     "result": "success",
+     "simulation_s": 8.667,
+     "jumps": 1,
+     "checkpoints_reached": 11,
+     "total_checkpoints": 11,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 3,
+     "seed": 0,
+     "jitter_m": [
+      0.3848,
+      -0.235
+     ],
+     "start_m": [
+      8.3848,
+      19.765
+     ],
+     "result": "success",
+     "simulation_s": 8.667,
+     "jumps": 1,
+     "checkpoints_reached": 11,
+     "total_checkpoints": 11,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 4,
+     "seed": 0,
+     "jitter_m": [
+      -0.05,
+      -0.3862
+     ],
+     "start_m": [
+      7.95,
+      19.6138
+     ],
+     "result": "success",
+     "simulation_s": 8.8,
+     "jumps": 1,
+     "checkpoints_reached": 11,
+     "total_checkpoints": 11,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 5,
+     "seed": 0,
+     "jitter_m": [
+      0.3384,
+      -0.1463
+     ],
+     "start_m": [
+      8.3384,
+      19.8537
+     ],
+     "result": "success",
+     "simulation_s": 8.667,
+     "jumps": 1,
+     "checkpoints_reached": 11,
+     "total_checkpoints": 11,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 6,
+     "seed": 0,
+     "jitter_m": [
+      0.4516,
+      0.0078
+     ],
+     "start_m": [
+      8.4516,
+      20.0078
+     ],
+     "result": "success",
+     "simulation_s": 8.667,
+     "jumps": 1,
+     "checkpoints_reached": 11,
+     "total_checkpoints": 11,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 7,
+     "seed": 0,
+     "jitter_m": [
+      0.4527,
+      0.097
+     ],
+     "start_m": [
+      8.4527,
+      20.097
+     ],
+     "result": "success",
+     "simulation_s": 8.667,
+     "jumps": 1,
+     "checkpoints_reached": 11,
+     "total_checkpoints": 11,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 8,
+     "seed": 0,
+     "jitter_m": [
+      0.1923,
+      0.3813
+     ],
+     "start_m": [
+      8.1923,
+      20.3813
+     ],
+     "result": "success",
+     "simulation_s": 8.667,
+     "jumps": 1,
+     "checkpoints_reached": 11,
+     "total_checkpoints": 11,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo_jump",
+     "run": 9,
+     "seed": 0,
+     "jitter_m": [
+      -0.4489,
+      -0.1197
+     ],
+     "start_m": [
+      7.5511,
+      19.8803
+     ],
+     "result": "success",
+     "simulation_s": 8.8,
+     "jumps": 1,
+     "checkpoints_reached": 11,
+     "total_checkpoints": 11,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 0,
+     "seed": 0,
+     "jitter_m": [
+      0.0,
+      0.0
+     ],
+     "start_m": [
+      8.0,
+      20.0
+     ],
+     "result": "success",
+     "simulation_s": 8.667,
+     "jumps": 1,
+     "checkpoints_reached": 11,
+     "total_checkpoints": 11,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 1,
+     "seed": 0,
+     "jitter_m": [
+      -0.0495,
+      0.396
+     ],
+     "start_m": [
+      7.9505,
+      20.396
+     ],
+     "result": "success",
+     "simulation_s": 8.8,
+     "jumps": 1,
+     "checkpoints_reached": 11,
+     "total_checkpoints": 11,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 2,
+     "seed": 0,
+     "jitter_m": [
+      0.1007,
+      0.0105
+     ],
+     "start_m": [
+      8.1007,
+      20.0105
+     ],
+     "result": "success",
+     "simulation_s": 8.667,
+     "jumps": 1,
+     "checkpoints_reached": 11,
+     "total_checkpoints": 11,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 3,
+     "seed": 0,
+     "jitter_m": [
+      0.3848,
+      -0.235
+     ],
+     "start_m": [
+      8.3848,
+      19.765
+     ],
+     "result": "success",
+     "simulation_s": 8.667,
+     "jumps": 1,
+     "checkpoints_reached": 11,
+     "total_checkpoints": 11,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 4,
+     "seed": 0,
+     "jitter_m": [
+      -0.05,
+      -0.3862
+     ],
+     "start_m": [
+      7.95,
+      19.6138
+     ],
+     "result": "success",
+     "simulation_s": 8.8,
+     "jumps": 1,
+     "checkpoints_reached": 11,
+     "total_checkpoints": 11,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 5,
+     "seed": 0,
+     "jitter_m": [
+      0.3384,
+      -0.1463
+     ],
+     "start_m": [
+      8.3384,
+      19.8537
+     ],
+     "result": "success",
+     "simulation_s": 8.667,
+     "jumps": 1,
+     "checkpoints_reached": 11,
+     "total_checkpoints": 11,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 6,
+     "seed": 0,
+     "jitter_m": [
+      0.4516,
+      0.0078
+     ],
+     "start_m": [
+      8.4516,
+      20.0078
+     ],
+     "result": "success",
+     "simulation_s": 8.667,
+     "jumps": 1,
+     "checkpoints_reached": 11,
+     "total_checkpoints": 11,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 7,
+     "seed": 0,
+     "jitter_m": [
+      0.4527,
+      0.097
+     ],
+     "start_m": [
+      8.4527,
+      20.097
+     ],
+     "result": "success",
+     "simulation_s": 8.667,
+     "jumps": 1,
+     "checkpoints_reached": 11,
+     "total_checkpoints": 11,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 8,
+     "seed": 0,
+     "jitter_m": [
+      0.1923,
+      0.3813
+     ],
+     "start_m": [
+      8.1923,
+      20.3813
+     ],
+     "result": "success",
+     "simulation_s": 8.667,
+     "jumps": 1,
+     "checkpoints_reached": 11,
+     "total_checkpoints": 11,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive_jump",
+     "run": 9,
+     "seed": 0,
+     "jitter_m": [
+      -0.4489,
+      -0.1197
+     ],
+     "start_m": [
+      7.5511,
+      19.8803
+     ],
+     "result": "success",
+     "simulation_s": 8.8,
+     "jumps": 1,
+     "checkpoints_reached": 11,
+     "total_checkpoints": 11,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    }
+   ]
+  }
+ ]
+}

@@ -72,20 +72,26 @@ def build_server(store=None, playtests=None, editor_sync=None):
         return store.revert(world, to_revision, expected_revision)
 
     @mcp.tool()
-    def run_playtest(world: str, route_m: list[list[float]], controller: str = "both") -> dict:
+    def run_playtest(world: str, route_m: list[list[float]], controller: str = "both", runs: int = 1, seed: int = 0) -> dict:
         """Start a real Unreal playtest of the current effective world along route_m ([[x,y],...] meters, ordered).
         controller: ppo (frozen learned policy, walks only) | reactive (hand-written reference, not RL) | both (ppo + reactive)
         | ppo_jump (frozen learned BC+PPO policy that can jump) | reactive_jump (hand-written reference with a jump rule,
         not RL) | both_jump (ppo_jump + reactive_jump). Results report jumps per controller.
-        Returns job_id immediately; poll get_playtest. Typical wall time 20-40 s."""
+        runs: 1..20 runs per controller (default 1). Run 0 starts at the route start; runs 1.. start at a seeded random
+        point within 0.5 m of it (numpy default_rng(seed)), so runs differ only by the start. Same frozen policies.
+        Returns job_id immediately; poll get_playtest. Typical wall time 10-40 s for runs=1, about 1-2 s more per run."""
         scene = store.effective(world)
-        job = playtests.start(world, scene["scene_revision"], scene, route_m, controller)
-        return dict(job_id=job, world=world, revision=scene["scene_revision"], message="started; poll get_playtest")
+        job = playtests.start(world, scene["scene_revision"], scene, route_m, controller, runs=runs, seed=seed)
+        return dict(job_id=job, world=world, revision=scene["scene_revision"], runs=runs, seed=seed,
+                    message="started; poll get_playtest")
 
     @mcp.tool()
     def get_playtest(job_id: str, include_trace: bool = False) -> dict:
-        """Status and, when completed, engine results per controller: success/fall/timeout, final position,
-        floor sequence, bridge entry->deck->exit crossing, hashes and file paths."""
+        """Status and, when completed, engine results: result.summary has one aggregate per controller (runs, successes,
+        falls, timeouts, label 'k/N runs, seed s', median/min/max sim time of successful runs, jumps, bridge_crossed_runs,
+        fall_points with the last support [x, y] m and the water entity fallen into); result.results has every run
+        (start, jitter, success/fall/timeout, floor sequence, bridge entry->deck->exit crossing). Hashes and file paths.
+        Report rates as 'k/N runs, seed s' for this world and route only, never as a general success rate."""
         return playtests.status(job_id, include_trace)
 
     @mcp.tool()

@@ -1,0 +1,143 @@
+{
+  "phase": "completed",
+  "message": "Playtest completed",
+  "created_at": 1795091772.5815873,
+  "elapsed_s": 13.31,
+  "progress": 1,
+  "summary": [
+    {
+      "controller": "ppo_jump",
+      "run": 0,
+      "result": "success",
+      "simulation_s": 10.0
+    },
+    {
+      "controller": "ppo_jump",
+      "run": 1,
+      "result": "fall",
+      "simulation_s": 7.067
+    },
+    {
+      "controller": "ppo_jump",
+      "run": 2,
+      "result": "success",
+      "simulation_s": 10.0
+    },
+    {
+      "controller": "ppo_jump",
+      "run": 3,
+      "result": "fall",
+      "simulation_s": 6.933
+    },
+    {
+      "controller": "ppo_jump",
+      "run": 4,
+      "result": "success",
+      "simulation_s": 10.0
+    },
+    {
+      "controller": "ppo_jump",
+      "run": 5,
+      "result": "success",
+      "simulation_s": 10.0
+    },
+    {
+      "controller": "ppo_jump",
+      "run": 6,
+      "result": "fall",
+      "simulation_s": 6.933
+    },
+    {
+      "controller": "ppo_jump",
+      "run": 7,
+      "result": "fall",
+      "simulation_s": 6.933
+    },
+    {
+      "controller": "ppo_jump",
+      "run": 8,
+      "result": "success",
+      "simulation_s": 10.0
+    },
+    {
+      "controller": "ppo_jump",
+      "run": 9,
+      "result": "success",
+      "simulation_s": 10.133
+    },
+    {
+      "controller": "reactive_jump",
+      "run": 0,
+      "result": "success",
+      "simulation_s": 10.0
+    },
+    {
+      "controller": "reactive_jump",
+      "run": 1,
+      "result": "fall",
+      "simulation_s": 7.067
+    },
+    {
+      "controller": "reactive_jump",
+      "run": 2,
+      "result": "success",
+      "simulation_s": 10.0
+    },
+    {
+      "controller": "reactive_jump",
+      "run": 3,
+      "result": "fall",
+      "simulation_s": 6.933
+    },
+    {
+      "controller": "reactive_jump",
+      "run": 4,
+      "result": "success",
+      "simulation_s": 10.0
+    },
+    {
+      "controller": "reactive_jump",
+      "run": 5,
+      "result": "fall",
+      "simulation_s": 6.933
+    },
+    {
+      "controller": "reactive_jump",
+      "run": 6,
+      "result": "fall",
+      "simulation_s": 6.933
+    },
+    {
+      "controller": "reactive_jump",
+      "run": 7,
+      "result": "fall",
+      "simulation_s": 6.933
+    },
+    {
+      "controller": "reactive_jump",
+      "run": 8,
+      "result": "success",
+      "simulation_s": 10.0
+    },
+    {
+      "controller": "reactive_jump",
+      "run": 9,
+      "result": "success",
+      "simulation_s": 10.0
+    }
+  ],
+  "aggregate": [
+    {
+      "controller": "ppo_jump",
+      "label": "6/10 runs, seed 0",
+      "falls": 4,
+      "timeouts": 0
+    },
+    {
+      "controller": "reactive_jump",
+      "label": "5/10 runs, seed 0",
+      "falls": 5,
+      "timeouts": 0
+    }
+  ]
+}

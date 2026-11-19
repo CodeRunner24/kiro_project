@@ -1,6 +1,7 @@
 """Fast tests (no Unreal). Requirement ids refer to .kiro/specs/kiro-world-tools/requirements.md."""
 import asyncio
 import json
+import math
 import os
 import sys
 import tempfile
@@ -13,6 +14,7 @@ from mcp.client.stdio import stdio_client
 from world_store import WorldStore, ToolError, fixture_path, bridge_checks
 from playtest import Playtests, validate_route
 import playtest_worker as worker
+import playtest_summary as summary
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RIVER = dict(op="update", id="river_1", set=dict(size_m=[22.0, 75.0, 0.2]))
@@ -198,6 +200,57 @@ class PlaytestTests(unittest.TestCase):
         self.assertEqual(worker.expand_controllers("reactive_jump"), ["reactive_jump"])
         self.assertEqual(set(worker.KINDS), {"ppo", "reactive", "ppo_jump", "reactive_jump"})
         self.assertIn("not RL", worker.KINDS["reactive_jump"])
+
+    def test_runs_one_is_the_old_playtest(self):  # R-17 report v2: backward compatibility
+        jobs = Playtests(os.path.join(self.tmp.name, "runs"))
+        route = [[22.2, 31.1], [38, 37.5], [61.9, 37.5], [71.9, 43.85]]
+        job = jobs.start("demo", 1, self.scene, route, "both", launch=False)
+        with open(os.path.join(jobs.path(job), "request.json"), encoding="utf-8") as f:
+            req = json.load(f)
+        self.assertEqual((req["runs"], req["seed"]), (1, 0))
+        self.assertEqual(req["run_plan"], [dict(run=0, seed=0, jitter_m=[0.0, 0.0], start_m=req["points_m"][0], draws=0)])
+        for bad in (0, 21, 2.0, True, "3"):
+            with self.assertRaises(ToolError, msg=repr(bad)):
+                jobs.start("demo", 1, self.scene, route, "both", launch=False, runs=bad)
+        with self.assertRaises(ToolError):
+            jobs.start("demo", 1, self.scene, route, "both", launch=False, seed=-1)
+
+    def test_start_jitter_is_seeded_and_bounded(self):  # R-17 report v2
+        start = [22.2, 31.1]
+        a, b = summary.plan_runs(start, 10, 7), summary.plan_runs(start, 10, 7)
+        self.assertEqual(a, b)
+        self.assertNotEqual(a, summary.plan_runs(start, 10, 8))
+        self.assertEqual(a[0]["start_m"], start)
+        self.assertEqual(len({tuple(p["start_m"]) for p in a}), 10)
+        for p in a:
+            self.assertLessEqual(math.dist(p["start_m"], start), summary.JITTER_RADIUS_M + 1e-3)
+            self.assertEqual(p["seed"], 7)
+        self.assertEqual(summary.plan_runs(start, 5, 7)[:5], a[:5])  # a prefix: more runs never change earlier starts
+        # invalid starts (e.g. water) are redrawn from the same generator
+        west = summary.plan_runs(start, 10, 7, problem=lambda p: "water" if p[0] > start[0] else None)
+        self.assertTrue(all(p["start_m"][0] <= start[0] for p in west))
+        with self.assertRaises(ValueError):
+            summary.plan_runs(start, 3, 7, problem=lambda p: "never")
+
+    def test_aggregate_math_and_fall_points(self):  # R-17 report v2
+        s = lambda x, f, g=True: dict(position=[x, 37.5, 0.9 if g else -0.8], grounded=g, floor_source_id=f)
+        fell = [s(30, "terrain_1"), s(44, "bridge_1"), s(45.5, "", False), s(46, "", False)]
+        self.assertEqual(summary.fall_point(fell, self.scene),
+                         dict(last_support_m=[44, 37.5], last_floor="bridge_1", final_m=[46, 37.5], fell_into="river_1"))
+        row = lambda c, i, res, t, j=0: dict(controller=c, controller_kind=c + " kind", run=i, result=res, simulation_s=t, jumps=j,
+                                            bridge_crossings=[dict(crossed=res == "success")],
+                                            fall_point=summary.fall_point(fell, self.scene) if res == "fall" else None)
+        rows = [row("ppo", 0, "success", 10.0), row("ppo", 1, "fall", 4.0), row("ppo", 2, "success", 12.0, 2),
+                row("ppo", 3, "timeout", 40.0), row("reactive", 0, "fall", 3.0)]
+        ppo, rx = summary.aggregate(rows, 5)
+        self.assertEqual((ppo["runs"], ppo["successes"], ppo["falls"], ppo["timeouts"]), (4, 2, 1, 1))
+        self.assertEqual(ppo["label"], "2/4 runs, seed 5")
+        self.assertEqual(ppo["success_rate"], 0.5)
+        self.assertEqual(ppo["success_sim_s"], dict(median=11.0, min=10.0, max=12.0))
+        self.assertEqual((ppo["jumps"], ppo["bridge_crossed_runs"]), (2, 2))
+        self.assertEqual([f["run"] for f in ppo["fall_points"]], [1])
+        self.assertEqual(ppo["fall_points"][0]["fell_into"], "river_1")
+        self.assertEqual((rx["label"], rx["success_sim_s"]), ("0/1 runs, seed 5", None))
 
     def test_reactive_jump_rule(self):  # R-17: copy of bc_jump.reactive_jump
         obs = np.zeros(31, dtype=np.float32); obs[0] = 1.0; obs[6] = 1.0; obs[7:15] = 1.0; obs[15:] = 1.0

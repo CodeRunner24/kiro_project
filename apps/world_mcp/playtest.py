@@ -3,7 +3,7 @@
 One job at a time (Unreal + policy share the GPU/CPU). Job folders: runs/<32-hex>/
   request.json  effective scene, route, controllers, hashes
   status.json   phase/progress written by the worker
-  result.json   per-controller outcome, floor sequence, bridge crossing, trace
+  result.json   summary (k/N per controller, fall points) + per-run outcome, floor sequence, bridge crossing, trace
   result.png    top-down plot, terminal.log, engine.log
 """
 import json
@@ -17,6 +17,7 @@ import time
 import uuid
 
 from world_store import ROOT, HERE, ToolError, write_json, scene_sha256, river_x_at, river_half_width
+from playtest_summary import plan_runs, MAX_RUNS, JITTER_RADIUS_M, YAW_NOTE
 
 TERMINAL = {"completed", "cancelled", "failed"}
 CONTROLLERS = ("ppo", "reactive", "both", "ppo_jump", "reactive_jump", "both_jump")
@@ -107,14 +108,22 @@ class Playtests:
             raise ToolError(f"Playtest {job_id} not found")
         return p
 
-    def start(self, world, revision, scene, route_m, controller, launch=True):
+    def start(self, world, revision, scene, route_m, controller, launch=True, runs=1, seed=0):
         if controller not in CONTROLLERS:
             raise ToolError(f"controller must be one of {CONTROLLERS}")
+        if isinstance(runs, bool) or not isinstance(runs, int) or not 1 <= runs <= MAX_RUNS:
+            raise ToolError(f"runs must be an integer 1..{MAX_RUNS}")
+        if isinstance(seed, bool) or not isinstance(seed, int) or not 0 <= seed <= 2**31 - 1:
+            raise ToolError("seed must be an integer 0..2147483647")
         if controller in ("ppo", "both") and not os.path.isfile(POLICY):
             raise ToolError("Trained sensor policy not found at experiments/rl_sensor/artifacts/policy.zip")
         if controller in ("ppo_jump", "both_jump") and not os.path.isfile(POLICY_JUMP):
             raise ToolError("Jump policy not found at experiments/rl_worlds/artifacts/jump_bc/policy_bc_ppo.zip")
         route = validate_route(route_m, scene)
+        try:  # R-17 report v2: run 0 at the drawn start, runs 1.. jittered inside 0.5 m (invalid starts redrawn)
+            run_plan = plan_runs(route["points_m"][0], runs, seed, lambda p: start_problem(p, scene))
+        except ValueError as error:
+            raise ToolError(f"Route start: {error}")
         with self.lock:
             if self.active and self.active[1].poll() is None:
                 # The worker writes "completed" just before it exits; give a finished job a moment to close.
@@ -131,7 +140,8 @@ class Playtests:
             os.makedirs(folder)
             write_json(os.path.join(folder, "request.json"), dict(
                 world=world, world_revision=revision, scene=scene, scene_sha256=scene_sha256(scene),
-                controller=controller, route_input_m=route_m, **route))
+                controller=controller, route_input_m=route_m, runs=runs, seed=seed, jitter_radius_m=JITTER_RADIUS_M,
+                yaw_jitter=YAW_NOTE, run_plan=run_plan, **route))
             write_json(os.path.join(folder, "status.json"), dict(phase="queued", message="queued", created_at=time.time(), progress=0))
             if not launch:
                 return job

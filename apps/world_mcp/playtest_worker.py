@@ -28,6 +28,7 @@ from matplotlib.patches import Rectangle, Ellipse, Polygon  # noqa: E402
 
 sys.path.insert(0, str(HERE))
 from world_store import write_json, river_x_at, river_bank_polygon  # noqa: E402
+from playtest_summary import aggregate, fall_point  # noqa: E402
 
 POLICY = ROOT / "experiments/rl_sensor/artifacts/policy.zip"
 POLICY_JUMP = ROOT / "experiments/rl_worlds/artifacts/jump_bc/policy_bc_ppo.zip"  # R-17: BC + PPO jump policy (frozen)
@@ -79,7 +80,9 @@ class InlineSceneEnv(SensorEnv):
         self.route = self.base_route.copy()
         self.waypoints = self.user_waypoints.copy()
         self.index = 1; self.steps = 0; self.episode_return = 0.0
-        self.deviations = []; self.trace = []; self.start = self.route[0].copy()
+        self.deviations = []; self.trace = []
+        # R-17 report v2: an optional jittered start (planned in playtest.plan_runs); default is the drawn start.
+        self.start = np.array((options or {}).get("start", self.route[0]), dtype=float)
         self.spec = dict(x=0, y=0, width=0, depth=0)
         self.state = self.transport.request(dict(op="reset", scene="inline", scene_json=self.scene_json,
                                                  x=float(self.start[0]), y=float(self.start[1])))
@@ -143,12 +146,24 @@ def plot(folder, scene, request, results):
                                    color=colors.get(e["type"], "#888"), zorder=1 if e["type"] == "river" else 2))
         ax.text(x, y, e["id"], ha="center", va="center", fontsize=8, zorder=5)
     ax.plot(*np.array(request["points_m"]).T, "--", color="#ce4f48", lw=3, label="requested route", zorder=3)
-    for r, color in zip(results, ["#205c89", "#7a4898"]):
-        p = np.array([s["position"] for s in r["trace"]])
-        ax.plot(*p[:, :2].T, color=color, lw=2, label=f"{r['controller']}: {r['result']}", zorder=4)
-        ax.scatter(*p[-1, :2], color=color, s=50, marker="x" if r["result"] == "fall" else "o", zorder=6)
+    names = list(dict.fromkeys(r["controller"] for r in results))
+    palette = dict(zip(names, ["#205c89", "#7a4898", "#2f7d4f", "#b0632a"]))
+    many = len(results) > len(names)
+    for c in names:
+        g = [r for r in results if r["controller"] == c]
+        k = sum(r["result"] == "success" for r in g)
+        label = f"{c}: {k}/{len(g)} success" if many else f"{c}: {g[0]['result']}"
+        for i, r in enumerate(g):
+            p = np.array([s["position"] for s in r["trace"]])
+            ax.plot(*p[:, :2].T, color=palette[c], lw=1.2 if many else 2, alpha=.45 if many else 1, label=label if i == 0 else None, zorder=4)
+            if r["result"] != "fall":
+                ax.scatter(*p[-1, :2], color=palette[c], s=30, marker="o", zorder=6)
+    falls = [r["fall_point"]["last_support_m"] for r in results if r.get("fall_point") and r["fall_point"]["last_support_m"]]
+    if falls:  # R-17 report v2: last support position before each fall
+        ax.scatter(*np.array(falls).T, color="#d62020", s=110, marker="x", linewidths=3, label=f"fall point ({len(falls)})", zorder=7)
+    runs = f", {len(results) // max(len(names), 1)} runs per controller, seed {request.get('seed', 0)}" if many else ""
     ax.set(xlim=(0, W), ylim=(H, 0), xlabel="X (m)", ylabel="Y (m)",
-           title=f"{request['world']} r{request['world_revision']} — recorded Unreal movement")
+           title=f"{request['world']} r{request['world_revision']} — recorded Unreal movement{runs}")
     ax.set_aspect("equal"); ax.legend(loc="lower right"); fig.tight_layout()
     fig.savefig(folder / "result.png", dpi=120); plt.close(fig)
 
@@ -180,8 +195,10 @@ def main(folder):
         transport = UnrealTransport(output_dir=folder); cancel()
         env = InlineSceneEnv(transport, np.array(req["points_m"]), np.array(req["waypoints_m"]), scene_json)
         flag = env.transport = JumpFlag(transport)
-        for k, controller in enumerate(controllers):
-            obs, _ = env.reset(seed=0); reactive = ReactiveSensor(); jumps = 0
+        plan = req.get("run_plan") or [dict(run=0, seed=0, jitter_m=[0.0, 0.0], start_m=req["points_m"][0], draws=0)]
+        trials = [(c, p) for c in controllers for p in plan]
+        for k, (controller, run) in enumerate(trials):
+            obs, _ = env.reset(seed=0, options=dict(start=run["start_m"])); reactive = ReactiveSensor(); jumps = 0
             while True:
                 cancel()
                 if controller == "ppo":
@@ -193,13 +210,16 @@ def main(folder):
                     flag.jump = 1.0 if a[2] > 0 else 0.0; jumps += int(a[2] > 0); action = a[:2]
                 obs, _, done, truncated, info = env.step(action)
                 if env.steps % 16 == 0 or done or truncated:
-                    status("running", f"{controller} walking", controller=controller, trial=k + 1, trials=len(controllers),
+                    status("running", f"{controller} walking (run {run['run'] + 1}/{len(plan)})", controller=controller,
+                           run=run["run"], trial=k + 1, trials=len(trials),
                            progress=round(env.index / (len(env.waypoints) - 1), 3), simulation_s=info["simulation_s"])
                 if done or truncated:
                     break
             last = env.trace[-1]["position"]
             flag.jump = None
             results.append(dict(controller=controller, controller_kind=KINDS[controller],
+                                run=run["run"], seed=run["seed"], jitter_m=run["jitter_m"], start_m=run["start_m"],
+                                fall_point=fall_point(env.trace, scene) if info["fell"] else None,
                                 result=info["result"], jumps=jumps, success=info["success"], fell=info["fell"],
                                 checkpoints_reached=info["checkpoints"], total_checkpoints=len(env.waypoints) - 1,
                                 simulation_s=round(info["simulation_s"], 3), actions=info["steps"],
@@ -216,11 +236,15 @@ def main(folder):
                     startup_s=None, physics="Unreal CharacterMovement, 4 × 1/30 s frames per action, NullRHI",
                     checkpoint_radius_m=1.25, limit="300 actions / 40 simulated s",
                     note="A failed run is evidence about this controller in this scene, not proof the route is impossible.")
+        meta.update(runs=len(plan), seed=req.get("seed", 0), jitter_radius_m=req.get("jitter_radius_m", 0.0),
+                    yaw_jitter=req.get("yaw_jitter"), rate_wording="report rates as 'k/N runs, seed s' for this world and route only")
+        summary = aggregate(results, meta["seed"])
         write_json(folder / "result.json", dict(metadata=meta, route=dict(points_m=req["points_m"], length_m=req["length_m"]),
-                                                results=results))
+                                                summary=summary, results=results))
         plot(folder, scene, req, results)
         status("completed", "Playtest completed", progress=1,
-               summary=[{k: r[k] for k in ("controller", "result", "simulation_s")} for r in results])
+               summary=[{k: r[k] for k in ("controller", "run", "result", "simulation_s")} for r in results],
+               aggregate=[{k: s[k] for k in ("controller", "label", "falls", "timeouts")} for s in summary])
     except Cancelled:
         status("cancelled", "Cancelled", progress=0)
     except Exception as error:

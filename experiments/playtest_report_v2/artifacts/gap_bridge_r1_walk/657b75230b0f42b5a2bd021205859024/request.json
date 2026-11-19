@@ -1,0 +1,331 @@
+{
+  "world": "gap_bridge",
+  "world_revision": 1,
+  "scene": {
+    "schema_version": 2,
+    "scene_revision": 1,
+    "base_revision": 0,
+    "units": "meters",
+    "world_size_m": [
+      60.0,
+      40.0
+    ],
+    "original_prompt": "",
+    "description": "R-17 jump fixture (code-written, not a drawing): a straight 10 m river and two bridge decks with a 1.6 m gap over the water (jump_rl.gap_world layout). The route crosses both decks.",
+    "entities": [
+      {
+        "id": "terrain_1",
+        "type": "terrain",
+        "center_m": [
+          30.0,
+          20.0,
+          0.0
+        ],
+        "size_m": [
+          60.0,
+          40.0,
+          1.0
+        ],
+        "material_type": "grass"
+      },
+      {
+        "id": "river_1",
+        "type": "river",
+        "center_m": [
+          30.0,
+          20.0,
+          0.0
+        ],
+        "size_m": [
+          10.0,
+          40.0,
+          0.2
+        ],
+        "material_type": "water"
+      },
+      {
+        "id": "bridge_1",
+        "type": "bridge",
+        "center_m": [
+          26.1,
+          20.0,
+          0.0
+        ],
+        "size_m": [
+          6.2,
+          3.0,
+          0.4
+        ],
+        "material_type": "wood",
+        "description": "West deck: 23.0..29.2 m"
+      },
+      {
+        "id": "bridge_2",
+        "type": "bridge",
+        "center_m": [
+          33.9,
+          20.0,
+          0.0
+        ],
+        "size_m": [
+          6.2,
+          3.0,
+          0.4
+        ],
+        "material_type": "wood",
+        "description": "East deck: 30.8..37.0 m (1.6 m gap after bridge_1)"
+      }
+    ],
+    "route_m": [
+      [
+        8.0,
+        20.0
+      ],
+      [
+        21.2,
+        20.0
+      ],
+      [
+        24.2,
+        20.0
+      ],
+      [
+        35.8,
+        20.0
+      ],
+      [
+        38.8,
+        20.0
+      ],
+      [
+        52.0,
+        20.0
+      ]
+    ]
+  },
+  "scene_sha256": "b658d939ad46d65e76d2a4831f1485afc7ad183b4fcdf1e96dd9694101a0d72b",
+  "controller": "both",
+  "route_input_m": [
+    [
+      8.0,
+      20.0
+    ],
+    [
+      21.2,
+      20.0
+    ],
+    [
+      24.2,
+      20.0
+    ],
+    [
+      35.8,
+      20.0
+    ],
+    [
+      38.8,
+      20.0
+    ],
+    [
+      52.0,
+      20.0
+    ]
+  ],
+  "runs": 10,
+  "seed": 0,
+  "jitter_radius_m": 0.5,
+  "yaw_jitter": "start yaw is not jittered: the engine reset command has no yaw field and every controller input (goal vectors, velocity, ground and wall rays) is in world axes, so facing does not enter the controllers",
+  "run_plan": [
+    {
+      "run": 0,
+      "seed": 0,
+      "jitter_m": [
+        0.0,
+        0.0
+      ],
+      "start_m": [
+        8.0,
+        20.0
+      ],
+      "draws": 0
+    },
+    {
+      "run": 1,
+      "seed": 0,
+      "jitter_m": [
+        -0.0495,
+        0.396
+      ],
+      "start_m": [
+        7.9505,
+        20.396
+      ],
+      "draws": 1
+    },
+    {
+      "run": 2,
+      "seed": 0,
+      "jitter_m": [
+        0.1007,
+        0.0105
+      ],
+      "start_m": [
+        8.1007,
+        20.0105
+      ],
+      "draws": 1
+    },
+    {
+      "run": 3,
+      "seed": 0,
+      "jitter_m": [
+        0.3848,
+        -0.235
+      ],
+      "start_m": [
+        8.3848,
+        19.765
+      ],
+      "draws": 1
+    },
+    {
+      "run": 4,
+      "seed": 0,
+      "jitter_m": [
+        -0.05,
+        -0.3862
+      ],
+      "start_m": [
+        7.95,
+        19.6138
+      ],
+      "draws": 1
+    },
+    {
+      "run": 5,
+      "seed": 0,
+      "jitter_m": [
+        0.3384,
+        -0.1463
+      ],
+      "start_m": [
+        8.3384,
+        19.8537
+      ],
+      "draws": 1
+    },
+    {
+      "run": 6,
+      "seed": 0,
+      "jitter_m": [
+        0.4516,
+        0.0078
+      ],
+      "start_m": [
+        8.4516,
+        20.0078
+      ],
+      "draws": 1
+    },
+    {
+      "run": 7,
+      "seed": 0,
+      "jitter_m": [
+        0.4527,
+        0.097
+      ],
+      "start_m": [
+        8.4527,
+        20.097
+      ],
+      "draws": 1
+    },
+    {
+      "run": 8,
+      "seed": 0,
+      "jitter_m": [
+        0.1923,
+        0.3813
+      ],
+      "start_m": [
+        8.1923,
+        20.3813
+      ],
+      "draws": 1
+    },
+    {
+      "run": 9,
+      "seed": 0,
+      "jitter_m": [
+        -0.4489,
+        -0.1197
+      ],
+      "start_m": [
+        7.5511,
+        19.8803
+      ],
+      "draws": 1
+    }
+  ],
+  "points_m": [
+    [
+      8.0,
+      20.0
+    ],
+    [
+      52.0,
+      20.0
+    ]
+  ],
+  "waypoints_m": [
+    [
+      8.0,
+      20.0
+    ],
+    [
+      12.0,
+      20.0
+    ],
+    [
+      16.0,
+      20.0
+    ],
+    [
+      20.0,
+      20.0
+    ],
+    [
+      24.0,
+      20.0
+    ],
+    [
+      28.0,
+      20.0
+    ],
+    [
+      32.0,
+      20.0
+    ],
+    [
+      36.0,
+      20.0
+    ],
+    [
+      40.0,
+      20.0
+    ],
+    [
+      44.0,
+      20.0
+    ],
+    [
+      48.0,
+      20.0
+    ],
+    [
+      52.0,
+      20.0
+    ]
+  ],
+  "length_m": 44.0
+}
