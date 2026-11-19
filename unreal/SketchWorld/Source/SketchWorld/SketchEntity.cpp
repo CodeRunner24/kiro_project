@@ -40,9 +40,69 @@ const TMap<FString,FString>& AssetCatalog()
         {TEXT("tower_roof"),TEXT("/Game/SketchWorld/Kenney/tower-hexagon-roof/StaticMeshes/tower-hexagon-roof.tower-hexagon-roof")},
         {TEXT("bush"),TEXT("/Game/SketchWorld/Kenney/plant_bush/StaticMeshes/plant_bush.plant_bush")},
         {TEXT("flower"),TEXT("/Game/SketchWorld/Kenney/flower_redA/StaticMeshes/flower_redA.flower_redA")},
-        {TEXT("rock_small"),TEXT("/Game/SketchWorld/Kenney/rock_smallA/StaticMeshes/rock_smallA.rock_smallA")}};
+        {TEXT("rock_small"),TEXT("/Game/SketchWorld/Kenney/rock_smallA/StaticMeshes/rock_smallA.rock_smallA")},
+        // R-19b variants and props (Scripts/import_variants.py, staged CC0 mirror)
+        {TEXT("tree_fall"),TEXT("/Game/SketchWorld/Kenney/tree_oak_fall/StaticMeshes/tree_oak_fall.tree_oak_fall")},
+        {TEXT("tree_fall_alt"),TEXT("/Game/SketchWorld/Kenney/tree_default_fall/StaticMeshes/tree_default_fall.tree_default_fall")},
+        {TEXT("flower_yellow"),TEXT("/Game/SketchWorld/Kenney/flower_yellowA/StaticMeshes/flower_yellowA.flower_yellowA")},
+        {TEXT("flower_purple"),TEXT("/Game/SketchWorld/Kenney/flower_purpleA/StaticMeshes/flower_purpleA.flower_purpleA")},
+        {TEXT("wheat"),TEXT("/Game/SketchWorld/Kenney/crops_wheatStageB/StaticMeshes/crops_wheatStageB.crops_wheatStageB")},
+        {TEXT("tower_hex"),TEXT("/Game/SketchWorld/Kenney/tower-hexagon-base/StaticMeshes/tower-hexagon-base.tower-hexagon-base")},
+        {TEXT("windmill"),TEXT("/Game/SketchWorld/Kenney/windmill/StaticMeshes/windmill.windmill")},
+        {TEXT("watermill"),TEXT("/Game/SketchWorld/Kenney/watermill/StaticMeshes/watermill.watermill")},
+        {TEXT("campfire"),TEXT("/Game/SketchWorld/Kenney/campfire_stones/StaticMeshes/campfire_stones.campfire_stones")},
+        {TEXT("tent"),TEXT("/Game/SketchWorld/Kenney/tent_detailedClosed/StaticMeshes/tent_detailedClosed.tent_detailedClosed")},
+        {TEXT("lamp"),TEXT("/Game/SketchWorld/Kenney/lantern/StaticMeshes/lantern.lantern")},
+        {TEXT("stall"),TEXT("/Game/SketchWorld/Kenney/stall-red/StaticMeshes/stall-red.stall-red")}};
     return C;
 }
+
+UMaterialInterface* NamedMaterial(const TCHAR* Name)
+{
+    return LoadObject<UMaterialInterface>(nullptr,*FString::Printf(TEXT("/Game/SketchWorld/Materials/%s.%s"),Name,Name));
+}
+
+// Horizontal scanline slices of a polygon: one rectangle per x-interval per slice (even-odd rule).
+TArray<FBox2D> ScanSlices(const TArray<FVector2D>& P,double MaxStep)
+{
+    TArray<FBox2D> Out; const FBox2D B(P); const double H=B.Max.Y-B.Min.Y; if (H<=0) return Out;
+    const int32 N=FMath::Max(1,FMath::CeilToInt(H/FMath::Clamp(H/80.0,0.25,MaxStep))); const double Step=H/N;
+    for (int32 I=0;I<N;++I)
+    {
+        const double Y=B.Min.Y+(I+0.5)*Step; TArray<double> Xs;
+        for (int32 K=0;K<P.Num();++K) { const FVector2D A=P[K], C=P[(K+1)%P.Num()]; if ((A.Y>Y)!=(C.Y>Y)) Xs.Add(A.X+(Y-A.Y)*(C.X-A.X)/(C.Y-A.Y)); }
+        Xs.Sort();
+        for (int32 K=0;K+1<Xs.Num();K+=2) Out.Add(FBox2D(FVector2D(Xs[K],Y-Step*0.51),FVector2D(Xs[K+1],Y+Step*0.51)));
+    }
+    return Out;
+}
+}
+
+UMaterialInterface* ASketchEntity::GroundMaterial(const FString& Variant)
+{
+    if (Variant==TEXT("lawn")) return NamedMaterial(TEXT("M_Lawn"));
+    if (Variant==TEXT("meadow_flowers")) return NamedMaterial(TEXT("M_Meadow"));
+    if (Variant==TEXT("dry_grass")) return NamedMaterial(TEXT("M_DryGrass"));
+    if (Variant==TEXT("autumn")) return NamedMaterial(TEXT("M_Autumn"));
+    return nullptr;
+}
+
+bool ASketchEntity::PropBlocks(const FString& Type)
+{
+    // R-19b collision rule: building-size props block walking with a simple box; small props are visual only.
+    return Type==TEXT("windmill") || Type==TEXT("watermill") || Type==TEXT("well") || Type==TEXT("tent") || Type==TEXT("stall");
+}
+
+UStaticMeshComponent* ASketchEntity::AddAssetFit(const TCHAR* Key,FVector Base,FVector MaxSize,double Yaw,bool Collision)
+{
+    UStaticMesh* Mesh=CatalogMesh(Key); if (!Mesh) return nullptr;
+    const FVector Ext=Mesh->GetBoundingBox().GetSize();
+    const double S=FMath::Min3(MaxSize.X*100/FMath::Max(Ext.X,1.),MaxSize.Y*100/FMath::Max(Ext.Y,1.),MaxSize.Z*100/FMath::Max(Ext.Z,1.));
+    return AddAsset(Key,Base,Ext/100.0*S,Yaw,Collision);  // uniform scale: keeps the model's proportions inside the box
+}
+
+namespace
+{
 
 // River center x at height y by linear interpolation along a centerline with increasing y.
 double RiverXAt(const TArray<FVector2D>& P,double Y)
@@ -126,6 +186,13 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
     SetActorLabel(E.Id);
 #endif
     SetActorLocation(FVector::ZeroVector); SetActorRotation(FRotator::ZeroRotator); SetActorScale3D(FVector::OneVector);
+    // R-19b variants that only swap a material; geometry and collision are unchanged.
+    if (UMaterialInterface* G=E.Type==TEXT("terrain")?GroundMaterial(E.Variant):nullptr) Material=G;
+    if ((E.Type==TEXT("house") || E.Type==TEXT("bridge")) && !E.Variant.IsEmpty())
+        if (UMaterialInterface* V=NamedMaterial(E.Variant==TEXT("wood")?TEXT("M_Wood"):E.Variant==TEXT("stone")?TEXT("M_Stone"):TEXT("M_Brick"))) Material=V;
+    if (E.Type==TEXT("bridge") && E.Variant==TEXT("stone")) TrunkMaterial=Material;  // stone railings
+    if (E.Type==TEXT("road") && !E.Variant.IsEmpty())
+        if (UMaterialInterface* V=NamedMaterial(E.Variant==TEXT("cobble")?TEXT("M_Cobble"):TEXT("M_Mud"))) Material=V;
     for (auto* C:{Body.Get(),Secondary.Get(),Roof.Get()}) { C->SetVisibility(false); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); }
     for (auto& C:Extra) if (IsValid(C)) C->DestroyComponent();
     Extra.Reset();
@@ -227,7 +294,10 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
             const double H=R.FRandRange(3.0,5.5), Crown=R.FRandRange(2.0,3.4);
             // Collision stays a simple trunk cylinder (RL sensors see the same obstacle); the visual is a CC0 model if imported.
             auto* Trunk=AddPart(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"),P+FVector(0,0,H/2),FVector(0.35,0.35,H),FRotator::ZeroRotator,true,TrunkMaterial?TrunkMaterial:Material);
-            if (AddAsset(R.FRand()<0.5?TEXT("tree"):TEXT("tree_alt"),P,FVector(Crown*1.25,Crown*1.25,H+Crown),R.FRandRange(0,360),false)) Trunk->SetVisibility(false);
+            const bool Pick=R.FRand()<0.5;  // drawn once per tree, so the default (mixed) look keeps its old random sequence
+            const TCHAR* Key=E.Variant==TEXT("oak")?TEXT("tree"):E.Variant==TEXT("pine")?TEXT("tree_alt"):
+                E.Variant==TEXT("autumn")?(Pick?TEXT("tree_fall"):TEXT("tree_fall_alt")):(Pick?TEXT("tree"):TEXT("tree_alt"));
+            if (AddAsset(Key,P,FVector(Crown*1.25,Crown*1.25,H+Crown),R.FRandRange(0,360),false)) Trunk->SetVisibility(false);
             else AddPart(TEXT("/Engine/BasicShapes/Sphere.Sphere"),P+FVector(0,0,H+Crown*0.3),FVector(Crown,Crown,Crown*0.9),FRotator::ZeroRotator,false,LeavesMaterial?LeavesMaterial:Material);
             ++I;
         }
@@ -238,7 +308,7 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
         Box(Body,FVector(0,0,E.SizeM.Z/2),E.SizeM,true,Material); // collision + fallback look
         const bool IsTower=E.Type==TEXT("tower");
         const double BaseH=IsTower?E.SizeM.Z*0.8:E.SizeM.Z;
-        if (auto* Model=AddAsset(IsTower?TEXT("tower"):TEXT("rock"),FVector::ZeroVector,FVector(E.SizeM.X,E.SizeM.Y,BaseH),0,false))
+        if (auto* Model=AddAsset(IsTower?(E.Variant==TEXT("hexagon")?TEXT("tower_hex"):TEXT("tower")):TEXT("rock"),FVector::ZeroVector,FVector(E.SizeM.X,E.SizeM.Y,BaseH),0,false))
         {
             Body->SetVisibility(false);
             // The tower body takes the catalog material (M_Stone is a mid grey since setup_visuals.py; the kit colormap's
@@ -279,6 +349,78 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
         AddPart(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"),FVector(E.CenterM.X,E.CenterM.Y,0.03),FVector(E.SizeM.X,E.SizeM.Y,0.06),FRotator::ZeroRotator,false,Material);
         auto* Shore=AddPart(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"),FVector(E.CenterM.X,E.CenterM.Y,0.75),FVector(E.SizeM.X*0.92,E.SizeM.Y*0.92,1.5),FRotator::ZeroRotator,true,Material);
         Shore->SetVisibility(false);
+    }
+    else if (E.Type==TEXT("meadow") || E.Type==TEXT("field") || E.Type==TEXT("sand"))
+    {
+        // R-19b ground region: a thin NoCollision layer on the terrain (walking collision stays the terrain), plus scatter.
+        TArray<FVector2D> Poly=E.OutlineM;
+        if (Poly.Num()<3)
+        {
+            const double X0=E.CenterM.X-E.SizeM.X/2, X1=E.CenterM.X+E.SizeM.X/2, Y0=E.CenterM.Y-E.SizeM.Y/2, Y1=E.CenterM.Y+E.SizeM.Y/2;
+            Poly={FVector2D(X0,Y0),FVector2D(X1,Y0),FVector2D(X1,Y1),FVector2D(X0,Y1)};
+        }
+        UMaterialInterface* RM=E.Type==TEXT("sand")?NamedMaterial(TEXT("M_Sand")):E.Type==TEXT("field")?NamedMaterial(TEXT("M_Field")):
+            GroundMaterial(E.Variant.IsEmpty()?FString(TEXT("meadow_flowers")):E.Variant);
+        for (const FBox2D& B:ScanSlices(Poly,0.5))
+            AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector(B.GetCenter().X,B.GetCenter().Y,0.01),FVector(B.GetSize().X,B.GetSize().Y,0.02),
+                FRotator::ZeroRotator,false,RM?RM:Material);
+        FRandomStream R(static_cast<int32>(GetTypeHash(E.Id)));
+        const FBox2D OB(Poly); const double Area=PolygonArea(Poly);
+        const bool Flowers=E.Type==TEXT("meadow") && (E.Variant.IsEmpty() || E.Variant==TEXT("meadow_flowers"));
+        const bool Wheat=E.Type==TEXT("field");
+        const int32 Count=Wheat?FMath::Clamp(FMath::RoundToInt(Area/1.2),6,200):Flowers?FMath::Clamp(FMath::RoundToInt(Area/2.5),6,150):0;
+        const TCHAR* FlowerKeys[]={TEXT("flower"),TEXT("flower_yellow"),TEXT("flower_purple")};
+        for (int32 I=0,Tries=0;I<Count && Tries<Count*20;++Tries)
+        {
+            const FVector2D Q(R.FRandRange(OB.Min.X,OB.Max.X),R.FRandRange(OB.Min.Y,OB.Max.Y));
+            const int32 K=R.RandRange(0,2); const double Yaw=R.FRandRange(0,360);
+            if (!PointInPolygon(Poly,Q)) continue;
+            ++I;
+            if (Wheat) AddAssetFit(TEXT("wheat"),FVector(Q.X,Q.Y,0.02),FVector(1.2,1.2,0.9),Yaw,false);
+            else AddAssetFit(FlowerKeys[K],FVector(Q.X,Q.Y,0.02),FVector(1,1,R.FRandRange(0.35,0.55)),Yaw,false);
+        }
+    }
+    else if (E.Type==TEXT("windmill") || E.Type==TEXT("watermill") || E.Type==TEXT("well") || E.Type==TEXT("campfire") ||
+             E.Type==TEXT("tent") || E.Type==TEXT("lamp") || E.Type==TEXT("stall"))
+    {
+        // R-19b point props. Collision rule (spec R-19b.7): PropBlocks types get the footprint box, the rest is visual only.
+        SetActorLocation(FVector(E.CenterM.X,E.CenterM.Y,0)*100.0);
+        const bool Blocks=PropBlocks(E.Type);
+        Box(Body,FVector(0,0,E.SizeM.Z/2),E.SizeM,Blocks,Material);  // collision (blocking props) and fallback look
+        if (E.Type==TEXT("well"))
+        {
+            // No well model in the staged kits: stone shaft, dark water, two posts and a small roof from primitives.
+            auto* Stone=NamedMaterial(TEXT("M_Stone")); auto* Water=NamedMaterial(TEXT("M_Water"));
+            const double D=FMath::Min(E.SizeM.X,E.SizeM.Y), Hs=FMath::Min(0.9,E.SizeM.Z*0.4);
+            AddPart(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"),FVector(0,0,Hs/2),FVector(D,D,Hs),FRotator::ZeroRotator,false,Stone?Stone:Material);
+            AddPart(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"),FVector(0,0,Hs+0.01),FVector(D*0.75,D*0.75,0.02),FRotator::ZeroRotator,false,Water?Water:Material);
+            for (const double Side:{-1.0,1.0})
+                AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector(Side*D*0.42,0,E.SizeM.Z*0.5),FVector(0.12,0.12,E.SizeM.Z),FRotator::ZeroRotator,false,TrunkMaterial?TrunkMaterial:Material);
+            AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector(0,0,E.SizeM.Z),FVector(D*1.05,D*0.8,0.12),FRotator(0,0,0),false,RoofMaterial);
+            Body->SetVisibility(false);
+        }
+        else if (E.Type==TEXT("windmill") || E.Type==TEXT("watermill"))
+        {
+            // The Fantasy Town models are only the rotor / water wheel (they mount on kit walls): add a primitive building.
+            const double D=FMath::Min(E.SizeM.X,E.SizeM.Y), Z=E.SizeM.Z;
+            if (E.Type==TEXT("windmill"))
+            {
+                AddPart(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"),FVector(0,0,Z*0.35),FVector(D*0.7,D*0.7,Z*0.7),FRotator::ZeroRotator,false,Material);
+                AddPart(TEXT("/Engine/BasicShapes/Cone.Cone"),FVector(0,0,Z*0.82),FVector(D*0.85,D*0.85,Z*0.25),FRotator::ZeroRotator,false,RoofMaterial);
+                const double Bd=FMath::Min(D*1.6,Z*1.2);  // rotor diameter; its hub sits at 72% of the height, facing +Y
+                AddAssetFit(TEXT("windmill"),FVector(0,D*0.4,Z*0.72-Bd/2),FVector(10,Bd,Bd),90,false);
+            }
+            else
+            {
+                AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector(-D*0.1,0,Z*0.3),FVector(D*0.7,D,Z*0.6),FRotator::ZeroRotator,false,Material);
+                AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector(-D*0.1,0,Z*0.65),FVector(D*0.8,D*1.1,Z*0.1),FRotator::ZeroRotator,false,RoofMaterial);
+                AddAssetFit(TEXT("watermill"),FVector(D*0.3+0.2,0,0),FVector(10,Z*0.8,Z*0.8),0,false);  // wheel on the +X wall
+            }
+            Body->SetVisibility(false);
+        }
+        else if (AddAssetFit(*E.Type,FVector::ZeroVector,E.SizeM,0,false)) Body->SetVisibility(false);
+        if (E.Type==TEXT("campfire"))  // visual flame
+            AddPart(TEXT("/Engine/BasicShapes/Cone.Cone"),FVector(0,0,0.3),FVector(0.35,0.35,0.6)*FMath::Min(1.0,FMath::Min(E.SizeM.X,E.SizeM.Y)),FRotator::ZeroRotator,false,NamedMaterial(TEXT("M_Flame")));
     }
     else if (E.Type==TEXT("hill"))
         AddPart(TEXT("/Engine/BasicShapes/Sphere.Sphere"),FVector(E.CenterM.X,E.CenterM.Y,0),FVector(E.SizeM.X,E.SizeM.Y,E.SizeM.Z*2),FRotator::ZeroRotator,true,Material);

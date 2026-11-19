@@ -22,7 +22,7 @@ bool ReadVector(const TSharedPtr<FJsonObject>& Obj, const TCHAR* Key, int32 Coun
 
 FString FSketchEntityDefinition::Signature() const
 {
-    FString S=Type+TEXT("|")+Material+TEXT("|")+CenterM.ToString()+TEXT("|")+SizeM.ToString()+FString::Printf(TEXT("|%.4f|%.3f"),YawDeg,WidthM);
+    FString S=Type+TEXT("|")+Material+TEXT("|")+Variant+TEXT("|")+CenterM.ToString()+TEXT("|")+SizeM.ToString()+FString::Printf(TEXT("|%.4f|%.3f"),YawDeg,WidthM);
     for (const auto& P:PathM) S+=P.ToString();
     for (const auto& P:TreePointsM) S+=TEXT("t")+P.ToString();
     for (const auto& P:OutlineM) S+=TEXT("o")+P.ToString();
@@ -57,7 +57,14 @@ bool FSketchSceneParser::Parse(const FString& Json, FSketchSceneDefinition& Out,
     const TArray<TSharedPtr<FJsonValue>>* Entities=nullptr;
     if (!Root->TryGetArrayField(TEXT("entities"),Entities) || Entities->Num()>100)
     { Error=TEXT("Require entities array with at most 100 entities"); return false; }
-    const TSet<FString> Types={TEXT("terrain"),TEXT("river"),TEXT("house"),TEXT("bridge"),TEXT("forest"),TEXT("road"),TEXT("rock"),TEXT("fence"),TEXT("lake"),TEXT("tower"),TEXT("hill")};
+    const TSet<FString> Types={TEXT("terrain"),TEXT("river"),TEXT("house"),TEXT("bridge"),TEXT("forest"),TEXT("road"),TEXT("rock"),TEXT("fence"),TEXT("lake"),TEXT("tower"),TEXT("hill"),
+        // R-19b: ground regions (visual layer on the terrain) and point props
+        TEXT("meadow"),TEXT("field"),TEXT("sand"),TEXT("windmill"),TEXT("watermill"),TEXT("well"),TEXT("campfire"),TEXT("tent"),TEXT("lamp"),TEXT("stall")};
+    // R-19b: fixed per-type look variants. Absent = default look.
+    const TArray<FString> Ground={TEXT("lawn"),TEXT("meadow_flowers"),TEXT("dry_grass"),TEXT("autumn")};
+    const TMap<FString,TArray<FString>> Variants={{TEXT("terrain"),Ground},{TEXT("meadow"),Ground},
+        {TEXT("forest"),{TEXT("oak"),TEXT("pine"),TEXT("autumn"),TEXT("mixed")}},{TEXT("house"),{TEXT("wood"),TEXT("stone"),TEXT("brick")}},
+        {TEXT("bridge"),{TEXT("wood"),TEXT("stone")}},{TEXT("road"),{TEXT("dirt"),TEXT("cobble")}},{TEXT("tower"),{TEXT("stone_square"),TEXT("hexagon")}}};
     const TSet<FString> Materials={TEXT("grass"),TEXT("water"),TEXT("brick"),TEXT("wood"),TEXT("mud"),TEXT("stone")};
     TSet<FString> Ids;
     int32 Terrains=0, Rivers=0;
@@ -145,9 +152,9 @@ bool FSketchSceneParser::Parse(const FString& Json, FSketchSceneDefinition& Out,
         if (Obj->HasField(TEXT("outline_m")))
         {
             // Schema 3 outline polygon (R-13) for forest and lake footprints.
-            const TCHAR* Msg=TEXT("outline_m only on forest/lake (schema_version 3): 3..64 [x, y] points inside the world");
+            const TCHAR* Msg=TEXT("outline_m only on forest/lake/meadow/field/sand (schema_version 3): 3..64 [x, y] points inside the world");
             const TArray<TSharedPtr<FJsonValue>>* Outline=nullptr;
-            if (!(E.Type==TEXT("forest") || E.Type==TEXT("lake")) || Version!=3 ||
+            if (!(E.Type==TEXT("forest") || E.Type==TEXT("lake") || E.Type==TEXT("meadow") || E.Type==TEXT("field") || E.Type==TEXT("sand")) || Version!=3 ||
                 !Obj->TryGetArrayField(TEXT("outline_m"),Outline) || Outline->Num()<3 || Outline->Num()>64)
             { Error=Msg; return false; }
             for (const auto& PV:*Outline)
@@ -158,6 +165,14 @@ bool FSketchSceneParser::Parse(const FString& Json, FSketchSceneDefinition& Out,
                 { Error=Msg; return false; }
                 E.OutlineM.Add(FVector2D(X,Y));
             }
+        }
+        if (Obj->HasField(TEXT("variant")))
+        {
+            const TArray<FString>* Allowed=Variants.Find(E.Type);
+            const TSharedPtr<FJsonValue> V=Obj->TryGetField(TEXT("variant"));
+            if (!Allowed || !V.IsValid() || V->Type!=EJson::String || !Allowed->Contains(V->AsString()))
+            { Error=FString::Printf(TEXT("variant for %s must be one of: %s"),*E.Type,Allowed?*FString::Join(*Allowed,TEXT(", ")):TEXT("none")); return false; }
+            E.Variant=V->AsString();
         }
         // The model cannot introduce filesystem paths or engine object references.
         if (Obj->HasField(TEXT("asset_path")) || Obj->HasField(TEXT("material_path")))

@@ -30,7 +30,13 @@ TEST_DIRS = [
     "experiments/rl_sensor",
     "experiments/sketch_revision",
 ]
-TYPES = {"terrain", "river", "house", "bridge", "forest", "road", "rock", "fence", "lake", "tower", "hill"}
+TYPES = {"terrain", "river", "house", "bridge", "forest", "road", "rock", "fence", "lake", "tower", "hill",
+         # R-19b: ground regions (visual layer on the terrain) and point props
+         "meadow", "field", "sand", "windmill", "watermill", "well", "campfire", "tent", "lamp", "stall"}
+_GROUND = ["lawn", "meadow_flowers", "dry_grass", "autumn"]
+VARIANTS = {"terrain": _GROUND, "meadow": _GROUND, "forest": ["oak", "pine", "autumn", "mixed"], "house": ["wood", "stone", "brick"],
+            "bridge": ["wood", "stone"], "road": ["dirt", "cobble"], "tower": ["stone_square", "hexagon"]}
+OUTLINE_TYPES = ("forest", "lake", "meadow", "field", "sand")
 MATERIALS = {"grass", "water", "brick", "wood", "mud", "stone"}
 EPS = 0.001
 
@@ -116,9 +122,13 @@ def validate_scene(s):
             return f"River path_m requires schema_version 3: 2..200 points from y=0 to y=world height with increasing y, width_m 0.5..200, land on both banks ({eid})"
         if "outline_m" in e:
             ol = e["outline_m"]
-            if e["type"] not in ("forest", "lake") or s.get("schema_version") != 3 or not isinstance(ol, list) or not 3 <= len(ol) <= 64 or not all(
+            if e["type"] not in OUTLINE_TYPES or s.get("schema_version") != 3 or not isinstance(ol, list) or not 3 <= len(ol) <= 64 or not all(
                     isinstance(p, list) and len(p) == 2 and _num(p[0]) and _num(p[1]) and 0 <= p[0] <= w[0] and 0 <= p[1] <= w[1] for p in ol):
-                return f"outline_m only on forest/lake (schema_version 3): 3..64 [x, y] points inside the world ({eid})"
+                return f"outline_m only on forest/lake/meadow/field/sand (schema_version 3): 3..64 [x, y] points inside the world ({eid})"
+        if "variant" in e:
+            allowed = VARIANTS.get(e["type"])
+            if not allowed or not isinstance(e["variant"], str) or e["variant"] not in allowed:
+                return f"variant for {e['type']} must be one of: {', '.join(allowed) if allowed else 'none'} ({eid})"
         if "asset_path" in e or "material_path" in e:
             return f"Asset paths are forbidden; use catalog material_type keys ({eid})"
         ids.add(eid)
@@ -176,6 +186,11 @@ def self_test(sample):
         "outline outside world": lambda s: (s.update(schema_version=3), s["entities"].append(forest_outline([[7, 7], [13, 7], [10, -1]]))),
         "route outside world": lambda s: s.update(route_m=[[1, 1], [s["world_size_m"][0] + 1, 1]]),
         "route single point": lambda s: s.update(route_m=[[1, 1]]),
+        "unknown variant": lambda s: next(e for e in s["entities"] if e["type"] == "house").update(variant="glass"),
+        "variant on rock": lambda s: s["entities"].append(dict(id="rock_v", type="rock", center_m=[10, 10, 0], size_m=[2, 2, 1], material_type="stone", variant="stone")),
+        "variant not a string": lambda s: next(e for e in s["entities"] if e["type"] == "terrain").update(variant=1),
+        "outline on windmill": lambda s: (s.update(schema_version=3), s["entities"].append(
+            dict(id="windmill_o", type="windmill", center_m=[10, 10, 0], size_m=[4, 4, 6], material_type="wood", outline_m=[[8, 8], [12, 8], [10, 12]]))),
     }
     return [name for name, fn in cases.items() if validate_scene(mutated(fn)) is None]
 

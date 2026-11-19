@@ -5,6 +5,7 @@
 struct FSketchEntityDefinition
 {
     FString Id, Type, Material, Description, DrawingColor;
+    FString Variant;              // R-19b: per-type look variant (empty = default look)
     FVector CenterM = FVector::ZeroVector;
     FVector SizeM = FVector::OneVector;
     double YawDeg = 0;            // house, bridge: rotation about Z (degrees, X toward Y)

@@ -1,0 +1,197 @@
+{
+  "tree_fall": {
+    "kit": "nature",
+    "model": "tree_oak_fall",
+    "source": "D:\\sketchworld_models\\assets\\kenney_mirror\\3d\\nature\\tree_oak_fall.glb",
+    "bytes": 14640,
+    "sha256": "43a258d17b5428d8ef525a19e30e667caeeb330b6f3cb367a07da12093ff97a1",
+    "static_meshes": [
+      "/Game/SketchWorld/Kenney/tree_oak_fall/StaticMeshes/tree_oak_fall"
+    ],
+    "size_cm": [
+      64.1,
+      74.0,
+      122.6
+    ]
+  },
+  "tree_fall_alt": {
+    "kit": "nature",
+    "model": "tree_default_fall",
+    "source": "D:\\sketchworld_models\\assets\\kenney_mirror\\3d\\nature\\tree_default_fall.glb",
+    "bytes": 16940,
+    "sha256": "f8e90ed7f7771644998a7c361302213af04350150b3ea0631e8384d26506efa2",
+    "static_meshes": [
+      "/Game/SketchWorld/Kenney/tree_default_fall/StaticMeshes/tree_default_fall"
+    ],
+    "size_cm": [
+      75.5,
+      65.4,
+      170.8
+    ]
+  },
+  "flower_yellow": {
+    "kit": "nature",
+    "model": "flower_yellowA",
+    "source": "D:\\sketchworld_models\\assets\\kenney_mirror\\3d\\nature\\flower_yellowA.glb",
+    "bytes": 7120,
+    "sha256": "8a3b08cd2ca411c21f9c581d5bda651d78b13c50cba45ad8fa0389398ead6d1d",
+    "static_meshes": [
+      "/Game/SketchWorld/Kenney/flower_yellowA/StaticMeshes/flower_yellowA"
+    ],
+    "size_cm": [
+      15.9,
+      18.1,
+      19.2
+    ]
+  },
+  "flower_purple": {
+    "kit": "nature",
+    "model": "flower_purpleA",
+    "source": "D:\\sketchworld_models\\assets\\kenney_mirror\\3d\\nature\\flower_purpleA.glb",
+    "bytes": 7112,
+    "sha256": "f6fc34c96a03420a74fe36d4c2d0ec88f15204fcad99cd1416c3c4ecb22e48c4",
+    "static_meshes": [
+      "/Game/SketchWorld/Kenney/flower_purpleA/StaticMeshes/flower_purpleA"
+    ],
+    "size_cm": [
+      15.9,
+      18.1,
+      24.2
+    ]
+  },
+  "wheat": {
+    "kit": "nature",
+    "model": "crops_wheatStageB",
+    "source": "D:\\sketchworld_models\\assets\\kenney_mirror\\3d\\nature\\crops_wheatStageB.glb",
+    "bytes": 30040,
+    "sha256": "589db4d6fe0bd7616c1f1c2f10a335704b2dad5d24638dc08a5b2e5334c68852",
+    "static_meshes": [
+      "/Game/SketchWorld/Kenney/crops_wheatStageB/StaticMeshes/crops_wheatStageB"
+    ],
+    "size_cm": [
+      54.0,
+      44.7,
+      53.5
+    ]
+  },
+  "campfire": {
+    "kit": "nature",
+    "model": "campfire_stones",
+    "source": "D:\\sketchworld_models\\assets\\kenney_mirror\\3d\\nature\\campfire_stones.glb",
+    "bytes": 17344,
+    "sha256": "54869db23243a3f4905bc00bd4cd93b1037b28556ab3ef93e7a893a093791e35",
+    "static_meshes": [
+      "/Game/SketchWorld/Kenney/campfire_stones/StaticMeshes/campfire_stones"
+    ],
+    "size_cm": [
+      54.1,
+      51.6,
+      7.8
+    ]
+  },
+  "tower_hex": {
+    "kit": "castle",
+    "model": "tower-hexagon-base",
+    "source": "D:\\sketchworld_models\\assets\\kenney_mirror\\3d\\castle\\tower-hexagon-base.glb",
+    "bytes": 8336,
+    "sha256": "1185110eb885e70652558465bfabd07b80bb09afaa7b4be0a2e309fd685982b9",
+    "static_meshes": [
+      "/Game/SketchWorld/Kenney/tower-hexagon-base/StaticMeshes/tower-hexagon-base"
+    ],
+    "size_cm": [
+      90.0,
+      77.9,
+      131.0
+    ],
+    "bound_colormap": [
+      "/Game/SketchWorld/Kenney/tower-hexagon-base/Materials/colormap"
+    ]
+  },
+  "windmill": {
+    "kit": "fantasy-town",
+    "model": "windmill",
+    "source": "D:\\sketchworld_models\\assets\\kenney_mirror\\3d\\fantasy-town\\windmill.glb",
+    "bytes": 71160,
+    "sha256": "72562df164f5fd36670521462da8f4161cf2c4c1c889799443f0fb44532ad5db",
+    "static_meshes": [
+      "/Game/SketchWorld/Kenney/windmill/StaticMeshes/windmill"
+    ],
+    "size_cm": [
+      47.1,
+      311.3,
+      311.3
+    ],
+    "bound_colormap": [
+      "/Game/SketchWorld/Kenney/windmill/Materials/colormap"
+    ]
+  },
+  "watermill": {
+    "kit": "fantasy-town",
+    "model": "watermill",
+    "source": "D:\\sketchworld_models\\assets\\kenney_mirror\\3d\\fantasy-town\\watermill.glb",
+    "bytes": 53856,
+    "sha256": "177e76c12f43845303638d1375c323675c3937b053b8762042fe19d3d7d27c5d",
+    "static_meshes": [
+      "/Game/SketchWorld/Kenney/watermill/StaticMeshes/watermill"
+    ],
+    "size_cm": [
+      85.0,
+      179.9,
+      179.9
+    ],
+    "bound_colormap": [
+      "/Game/SketchWorld/Kenney/watermill/Materials/colormap"
+    ]
+  },
+  "lamp": {
+    "kit": "fantasy-town",
+    "model": "lantern",
+    "source": "D:\\sketchworld_models\\assets\\kenney_mirror\\3d\\fantasy-town\\lantern.glb",
+    "bytes": 14984,
+    "sha256": "f270637e3083d6e84a30626ee05df2b09597a642985a7f5c3e4ab5bb1c7a8d55",
+    "static_meshes": [
+      "/Game/SketchWorld/Kenney/lantern/StaticMeshes/lantern"
+    ],
+    "size_cm": [
+      21.6,
+      22.4,
+      155.6
+    ],
+    "bound_colormap": [
+      "/Game/SketchWorld/Kenney/lantern/Materials/colormap"
+    ]
+  },
+  "stall": {
+    "kit": "fantasy-town",
+    "model": "stall-red",
+    "source": "D:\\sketchworld_models\\assets\\kenney_mirror\\3d\\fantasy-town\\stall-red.glb",
+    "bytes": 24304,
+    "sha256": "aa20a630f417032c46aaefbc779fd2b3355b451bf05d31acc36fd664146866b1",
+    "static_meshes": [
+      "/Game/SketchWorld/Kenney/stall-red/StaticMeshes/stall-red"
+    ],
+    "size_cm": [
+      100.0,
+      100.0,
+      123.7
+    ],
+    "bound_colormap": [
+      "/Game/SketchWorld/Kenney/stall-red/Materials/colormap"
+    ]
+  },
+  "tent": {
+    "kit": "nature",
+    "model": "tent_detailedClosed",
+    "source": "D:\\sketchworld_models\\assets\\kenney_mirror\\3d\\nature\\tent_detailedClosed.glb",
+    "bytes": 15460,
+    "sha256": "fe8a2f9033cc87f1ec01b6c18bae7c57b84e787b4b210328ed708a4a3f9bb994",
+    "static_meshes": [
+      "/Game/SketchWorld/Kenney/tent_detailedClosed/StaticMeshes/tent_detailedClosed"
+    ],
+    "size_cm": [
+      87.5,
+      63.6,
+      56.1
+    ]
+  }
+}

@@ -23,6 +23,8 @@ public:
     const TArray<TObjectPtr<UStaticMeshComponent>>& GetExtras() const { return Extra; }
     static bool PointInPolygon(const TArray<FVector2D>& Polygon, FVector2D Point);  // even-odd rule
     static UStaticMesh* CatalogMesh(const TCHAR* Key);  // application-owned CC0 catalog; nullptr if not imported
+    static UMaterialInterface* GroundMaterial(const FString& Variant);  // R-19b lawn/meadow_flowers/dry_grass/autumn; nullptr otherwise
+    static bool PropBlocks(const FString& Type);         // R-19b: windmill/watermill/well/tent/stall have box collision
 private:
     UPROPERTY() TObjectPtr<USceneComponent> SceneRoot;
     UPROPERTY() TObjectPtr<UStaticMeshComponent> Body;
@@ -31,6 +33,7 @@ private:
     UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Extra;
     void Box(UStaticMeshComponent* Component, FVector CenterM, FVector SizeM, bool bCollision, UMaterialInterface* Material);
     UStaticMeshComponent* AddAsset(const TCHAR* Key, FVector BaseCenterM, FVector SizeM, double YawDeg, bool bCollision);
+    UStaticMeshComponent* AddAssetFit(const TCHAR* Key, FVector BaseCenterM, FVector MaxSizeM, double YawDeg, bool bCollision);
     void AddStrip(const TArray<FVector2D>& LineM, FVector2D OffsetM, bool bClosed);  // NoCollision sand strip along a polyline
     UStaticMeshComponent* AddPart(const TCHAR* Mesh, FVector CenterM, FVector ScaleM, FRotator Rotation, bool bCollision, UMaterialInterface* Material);
 };

@@ -209,6 +209,9 @@ void ASketchWorldBuilder::BuildSurroundings(const FSketchSceneDefinition& S)
     Dressing.Reset();
     const double W=S.WorldSizeM.X, H=S.WorldSizeM.Y, Ring=200, Top=-0.02, Depth=6.5;
     auto* Grass=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/SketchWorld/Materials/M_Grass.M_Grass"));
+    const auto* Terrain=S.Entities.FindByPredicate([](const auto& E){return E.Type==TEXT("terrain");});
+    if (UMaterialInterface* G=ASketchEntity::GroundMaterial(Terrain->Variant)) Grass=G;  // R-19b: the ring matches the terrain variant
+    const bool FlowerTerrain=Terrain->Variant==TEXT("meadow_flowers");
     // Outer ground (R-16): a 200 m NoCollision ring just below the terrain top, so the map does not float in a void.
     const FVector Ctr[]={FVector(-Ring/2,H/2,0),FVector(W+Ring/2,H/2,0),FVector(W/2,-Ring/2,0),FVector(W/2,H+Ring/2,0)};
     const FVector Siz[]={FVector(Ring,H+2*Ring,Depth),FVector(Ring,H+2*Ring,Depth),FVector(W,Ring,Depth),FVector(W,Ring,Depth)};
@@ -260,7 +263,8 @@ void ASketchWorldBuilder::BuildSurroundings(const FSketchSceneDefinition& S)
         const int32 K=R.RandRange(0,2); const double Yaw=R.FRandRange(0,360), Hgt=R.FRandRange(Heights[K][0],Heights[K][1]);
         if (!Free(Q)) continue;
         ++I;
-        UStaticMesh* Mesh=ASketchEntity::CatalogMesh(Keys[K]);
+        const TCHAR* FlowerKeys[]={TEXT("flower"),TEXT("flower_yellow"),TEXT("flower_purple")};
+        UStaticMesh* Mesh=ASketchEntity::CatalogMesh(FlowerTerrain?FlowerKeys[K]:Keys[K]);
         if (!Mesh) continue;  // not imported: no dressing, the world stays valid
         const FBox B=Mesh->GetBoundingBox(); const double Sc=Hgt*100/FMath::Max(B.GetSize().Z,1.);
         const FRotator Rot(0,Yaw,0);

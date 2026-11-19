@@ -8,6 +8,11 @@
 #include "Materials/MaterialInterface.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
+#include "Engine/StaticMesh.h"
+#include "Dom/JsonObject.h"
+#include "Serialization/JsonReader.h"
+#include "Serialization/JsonSerializer.h"
+#include "Serialization/JsonWriter.h"
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSketchRevisionTest,"SketchWorld.MVP.ImportRevisionAndPreservation",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
 bool FSketchRevisionTest::RunTest(const FString&)
@@ -222,6 +227,84 @@ bool FSketchGameLayerTest::RunTest(const FString&)
     TestFalse(TEXT("Reported only once"),Builder->UpdateGoal(FVector(G.X*100,G.Y*100,100),14.0));
     auto Repeat=Builder->LoadScene(TEXT("drawing_combined.json"));
     TestEqual(TEXT("Repeat is a no-op"),Repeat.Unchanged,S.Entities.Num());
+    return true;
+}
+
+// R-19b: every variant value and every new type. Variants change the look only; props follow the per-type collision rule.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSketchVariantsTest,"SketchWorld.MVP.Variants",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FSketchVariantsTest::RunTest(const FString&)
+{
+    FString Json; FFileHelper::LoadFileToString(Json,*(FPaths::ProjectContentDir()/TEXT("Scenes/variants_v1.json")));
+    FSketchSceneDefinition S; FString Error;
+    TestTrue(TEXT("variants_v1 parses"),FSketchSceneParser::Parse(Json,S,Error));
+    FString Bad=Json; Bad.ReplaceInline(TEXT("\"variant\": \"brick\""),TEXT("\"variant\": \"glass\""));
+    TestFalse(TEXT("Unknown house variant rejected"),FSketchSceneParser::Parse(Bad,S,Error));
+    TestEqual(TEXT("Error lists the allowed values"),Error,FString(TEXT("variant for house must be one of: wood, stone, brick")));
+    Bad=Json; Bad.ReplaceInline(TEXT("\"type\": \"well\""),TEXT("\"type\": \"well\", \"variant\": \"stone\""));
+    TestFalse(TEXT("Variant on a type without variants rejected"),FSketchSceneParser::Parse(Bad,S,Error));
+    FSketchSceneParser::Parse(Json,S,Error);
+    UWorld* W=FAutomationEditorCommonUtils::CreateNewMap();
+    auto* Builder=W->SpawnActor<ASketchWorldBuilder>();
+    auto A=Builder->LoadScene(TEXT("variants_v1.json"));
+    TestTrue(TEXT("Scene loaded"),A.bSuccess); if (!A.bSuccess) { AddError(A.Error); return false; }
+    TestEqual(TEXT("All entities created"),A.Created,S.Entities.Num());
+    auto Mat=[](const TCHAR* N){ return LoadObject<UMaterialInterface>(nullptr,*FString::Printf(TEXT("/Game/SketchWorld/Materials/%s.%s"),N,N)); };
+    auto Get=[&](const TCHAR* Id){ ASketchEntity* E=Builder->FindEntity(Id); if (!E) AddError(FString::Printf(TEXT("missing %s"),Id)); return E; };
+    auto HasMesh=[](ASketchEntity* E,const TCHAR* Part){ for (const auto& C:E->GetExtras()) if (IsValid(C) && C->GetStaticMesh() && C->GetStaticMesh()->GetName().Contains(Part)) return true; return false; };
+    auto FirstExtraMat=[](ASketchEntity* E){ return E->GetExtraCount()>0?E->GetExtras()[0]->GetMaterial(0):nullptr; };
+    for (const TCHAR* Id:{TEXT("terrain_1"),TEXT("house_wood"),TEXT("house_stone"),TEXT("house_brick"),TEXT("bridge_wood"),TEXT("bridge_stone"),TEXT("forest_oak"),
+        TEXT("forest_pine"),TEXT("forest_autumn"),TEXT("forest_mixed"),TEXT("meadow_lawn"),TEXT("meadow_flowers"),TEXT("meadow_dry"),TEXT("meadow_autumn"),TEXT("field_1"),
+        TEXT("sand_1"),TEXT("road_dirt"),TEXT("road_cobble"),TEXT("tower_square"),TEXT("tower_hex"),TEXT("windmill_1"),TEXT("watermill_1"),TEXT("well_1"),
+        TEXT("campfire_1"),TEXT("tent_1"),TEXT("lamp_1"),TEXT("stall_1")}) if (!Get(Id)) return false;
+    // Look: each variant renders differently.
+    TestTrue(TEXT("Terrain meadow_flowers -> M_Meadow"),Get(TEXT("terrain_1"))->GetBody()->GetMaterial(0)==Mat(TEXT("M_Meadow")));
+    TestTrue(TEXT("House wood -> M_Wood"),Get(TEXT("house_wood"))->GetBody()->GetMaterial(0)==Mat(TEXT("M_Wood")));
+    TestTrue(TEXT("House stone -> M_Stone"),Get(TEXT("house_stone"))->GetBody()->GetMaterial(0)==Mat(TEXT("M_Stone")));
+    TestTrue(TEXT("House brick -> M_Brick"),Get(TEXT("house_brick"))->GetBody()->GetMaterial(0)==Mat(TEXT("M_Brick")));
+    TestTrue(TEXT("Bridge wood -> M_Wood"),Get(TEXT("bridge_wood"))->GetBody()->GetMaterial(0)==Mat(TEXT("M_Wood")));
+    TestTrue(TEXT("Bridge stone -> M_Stone"),Get(TEXT("bridge_stone"))->GetBody()->GetMaterial(0)==Mat(TEXT("M_Stone")));
+    TestTrue(TEXT("Road dirt -> M_Mud"),FirstExtraMat(Get(TEXT("road_dirt")))==Mat(TEXT("M_Mud")));
+    TestTrue(TEXT("Road cobble -> M_Cobble"),FirstExtraMat(Get(TEXT("road_cobble")))==Mat(TEXT("M_Cobble")));
+    TestTrue(TEXT("Tower stone_square uses the square base"),HasMesh(Get(TEXT("tower_square")),TEXT("square-base")));
+    TestTrue(TEXT("Tower hexagon uses the hexagon base"),HasMesh(Get(TEXT("tower_hex")),TEXT("hexagon-base")));
+    TestTrue(TEXT("Forest oak: oaks only"),HasMesh(Get(TEXT("forest_oak")),TEXT("tree_oak")) && !HasMesh(Get(TEXT("forest_oak")),TEXT("pine")));
+    TestTrue(TEXT("Forest pine: pines only"),HasMesh(Get(TEXT("forest_pine")),TEXT("pine")) && !HasMesh(Get(TEXT("forest_pine")),TEXT("tree_oak")));
+    TestTrue(TEXT("Forest autumn: fall trees"),HasMesh(Get(TEXT("forest_autumn")),TEXT("_fall")) && !HasMesh(Get(TEXT("forest_autumn")),TEXT("pine")));
+    TestTrue(TEXT("Forest mixed: oak and pine"),HasMesh(Get(TEXT("forest_mixed")),TEXT("tree_oak")) && HasMesh(Get(TEXT("forest_mixed")),TEXT("pine")));
+    TestTrue(TEXT("Meadow lawn -> M_Lawn"),FirstExtraMat(Get(TEXT("meadow_lawn")))==Mat(TEXT("M_Lawn")));
+    TestTrue(TEXT("Meadow flowers -> M_Meadow + flowers"),FirstExtraMat(Get(TEXT("meadow_flowers")))==Mat(TEXT("M_Meadow")) && HasMesh(Get(TEXT("meadow_flowers")),TEXT("flower")));
+    TestFalse(TEXT("Meadow lawn has no flowers"),HasMesh(Get(TEXT("meadow_lawn")),TEXT("flower")));
+    TestTrue(TEXT("Meadow dry_grass -> M_DryGrass"),FirstExtraMat(Get(TEXT("meadow_dry")))==Mat(TEXT("M_DryGrass")));
+    TestTrue(TEXT("Meadow autumn -> M_Autumn"),FirstExtraMat(Get(TEXT("meadow_autumn")))==Mat(TEXT("M_Autumn")));
+    TestTrue(TEXT("Field -> M_Field + wheat"),FirstExtraMat(Get(TEXT("field_1")))==Mat(TEXT("M_Field")) && HasMesh(Get(TEXT("field_1")),TEXT("wheat")));
+    TestTrue(TEXT("Sand -> M_Sand"),FirstExtraMat(Get(TEXT("sand_1")))==Mat(TEXT("M_Sand")));
+    for (const TCHAR* Id:{TEXT("windmill_1"),TEXT("watermill_1"),TEXT("campfire_1"),TEXT("tent_1"),TEXT("lamp_1"),TEXT("stall_1")})
+        TestTrue(FString::Printf(TEXT("%s uses its CC0 model"),Id),HasMesh(Get(Id),*FString(Id).LeftChop(2).Replace(TEXT("lamp"),TEXT("lantern")).Replace(TEXT("stall"),TEXT("stall-red")).Replace(TEXT("campfire"),TEXT("campfire_stones"))));
+    // Collision rule: blocking props hit at their center; small props and regions leave only the terrain.
+    auto HitId=[W](double X,double Y){ FHitResult H; if (!W->LineTraceSingleByChannel(H,FVector(X*100,Y*100,1500),FVector(X*100,Y*100,-2000),ECC_Visibility)) return FString();
+        const auto* E=Cast<ASketchEntity>(H.GetActor()); return E?E->SourceId:FString(TEXT("?")); };
+    for (const auto& E:S.Entities)
+    {
+        const bool Prop=ASketchEntity::PropBlocks(E.Type) || E.Type==TEXT("campfire") || E.Type==TEXT("lamp");
+        const bool Region=E.Type==TEXT("meadow") || E.Type==TEXT("field") || E.Type==TEXT("sand");
+        if (!Prop && !Region) continue;
+        const FString Expected=ASketchEntity::PropBlocks(E.Type)?E.Id:FString(TEXT("terrain_1"));
+        TestEqual(FString::Printf(TEXT("Downward trace at %s hits %s"),*E.Id,*Expected),HitId(E.CenterM.X,E.CenterM.Y),Expected);
+    }
+    // The remaining terrain variants, as revisions: only the terrain is updated.
+    TSharedPtr<FJsonObject> Root; FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json),Root);
+    int32 Rev=1;
+    for (const TCHAR* V:{TEXT("lawn"),TEXT("dry_grass"),TEXT("autumn")})
+    {
+        Root->GetArrayField(TEXT("entities"))[0]->AsObject()->SetStringField(TEXT("variant"),V);
+        Root->SetNumberField(TEXT("base_revision"),Rev); Root->SetNumberField(TEXT("scene_revision"),++Rev);
+        FString Doc; FJsonSerializer::Serialize(Root.ToSharedRef(),TJsonWriterFactory<>::Create(&Doc));
+        const auto R=Builder->ApplyJson(Doc);
+        TestTrue(FString::Printf(TEXT("Terrain %s revision applied"),V),R.bSuccess);
+        TestEqual(FString::Printf(TEXT("Terrain %s: only the terrain updated"),V),R.Updated,1);
+        TestTrue(FString::Printf(TEXT("Terrain %s material"),V),Get(TEXT("terrain_1"))->GetBody()->GetMaterial(0)==ASketchEntity::GroundMaterial(V));
+    }
+    TestEqual(TEXT("Entity count unchanged"),Builder->GetEntityCount(),S.Entities.Num());
     return true;
 }
 #endif

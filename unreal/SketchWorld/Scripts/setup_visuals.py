@@ -70,6 +70,25 @@ mel.connect_material_property(const3(sand, (0.42, 0.34, 0.20)), '', MP.MP_BASE_C
 mel.connect_material_property(const1(sand, 0.95), '', MP.MP_ROUGHNESS)
 save(sand)
 
+# R-19b variant materials (created if missing, flat colours; app-owned, never named by scene JSON).
+VARIANT_COLORS = {'M_Lawn': (0.07, 0.30, 0.04), 'M_Meadow': (0.20, 0.36, 0.07), 'M_DryGrass': (0.40, 0.33, 0.12),
+                  'M_Autumn': (0.38, 0.17, 0.04), 'M_Field': (0.50, 0.38, 0.10), 'M_Cobble': (0.07, 0.065, 0.06)}
+for name, rgb in VARIANT_COLORS.items():
+    path = f'{ROOT}/Materials/{name}'
+    m = unreal.load_asset(path) if unreal.EditorAssetLibrary.does_asset_exist(path) else \
+        unreal.AssetToolsHelpers.get_asset_tools().create_asset(name, f'{ROOT}/Materials', unreal.Material, unreal.MaterialFactoryNew())
+    mel.delete_all_material_expressions(m)
+    mel.connect_material_property(const3(m, rgb), '', MP.MP_BASE_COLOR)
+    mel.connect_material_property(const1(m, 0.9), '', MP.MP_ROUGHNESS)
+    save(m)
+flame_path = f'{ROOT}/Materials/M_Flame'
+flame = unreal.load_asset(flame_path) if unreal.EditorAssetLibrary.does_asset_exist(flame_path) else \
+    unreal.AssetToolsHelpers.get_asset_tools().create_asset('M_Flame', f'{ROOT}/Materials', unreal.Material, unreal.MaterialFactoryNew())
+mel.delete_all_material_expressions(flame)
+mel.connect_material_property(const3(flame, (1.0, 0.35, 0.05)), '', MP.MP_BASE_COLOR)
+mel.connect_material_property(const3(flame, (4.0, 1.2, 0.15), y=300), '', MP.MP_EMISSIVE_COLOR)
+save(flame)
+
 for kit_model in ('tower-square-base', 'tower-hexagon-roof'):
     mi = unreal.load_asset(f'{ROOT}/Kenney/{kit_model}/Materials/colormap')
     tex = unreal.load_asset(f'{ROOT}/Kenney/{kit_model}/Textures/colormap')

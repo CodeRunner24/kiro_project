@@ -74,6 +74,10 @@ PPO alone never learned to jump. Behaviour cloning from 240 demonstrations of th
 
 **Rendered RL videos** (same frozen policy, seed 0): [drawing 3 success](experiments/rl_video/artifacts/drawing3_ppo/drawing3_ppo.mp4), [wider river: fall](experiments/rl_video/artifacts/revb_r2_wide_river/revb_r2_wide_river.mp4), [longer bridge: success](experiments/rl_video/artifacts/revb_r3_bridge_fixed/revb_r3_bridge_fixed.mp4).
 
+**Playable level and world look** ([`experiments/playable_level/`](experiments/playable_level/README.md)): the drawn red route becomes a start pad, checkpoints every 8 m and a goal; the engine logged `SketchGoal reached 15.17 s` in a real drawing_3 playtest. Water fills the river gap, a 200 m ground ring removes the void, CC0 dressing and house details were added, all without collision: the drawing_3 playtest (one deterministic run, ~15 s wall) gave the same result as before, ppo and the hand-written reference both success in 14.933 s simulated over terrain → bridge → terrain. The RL tester is now an animated Kenney mini-character in recordings ([wide river: fall](experiments/rl_video_character/artifacts/revb_r2_wide_river/revb_r2_wide_river.mp4), [fixed bridge: success](experiments/rl_video_character/artifacts/revb_r3_bridge_fixed/revb_r3_bridge_fixed.mp4); same results as headless).
+
+**Look variants and new drawable types** ([`experiments/variants/`](experiments/variants/README.md), hand-written fixtures): meadow, field and sand regions; windmill, watermill, well, campfire, tent, lamp and stall props; per-type `variant` (e.g. a green area: lawn, flower meadow, dry grass or autumn). Unreal automation tests 7/7. drawing_3 with look-only variants: same playtest result (one deterministic run, 15.1 s wall).
+
 Full report with embedded images and videos (Turkish, opens offline): [`experiments/report_drawing_2/RAPOR.html`](experiments/report_drawing_2/RAPOR.html).
 
 ## How Kiro was used
@@ -118,6 +122,8 @@ Optional pieces:
 - Rivers can curve (schema 3 `path_m`), but the centerline must be monotonic in y and the width is one constant (median); Unreal builds the banks as stepped slices. One river per map.
 - Forest and lake outlines have at most 64 points; a region that its bbox ellipse already fits (IoU ≥ 0.9) keeps the ellipse.
 - House height defaults to 3 m and is not measured from the drawing.
+- The new region/prop types and `variant` are in the contract and in Unreal, but extraction does not emit them yet, and the Studio has no variant picker yet.
+- Curved river and outline lake edges are stepped slices; sand bank strips cover the steps on camera, they do not remove them.
 - With rendering on, UE 5.8.4 hit a RenderGraph assertion in 2 of 10 recorded runs (cause unknown); the recorder retries the same run. Headless playtests are not affected by this.
 
 ## Third-party components

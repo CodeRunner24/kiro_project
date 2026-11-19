@@ -34,6 +34,23 @@ to these paths.
 
 | (tester visual) | character-male-a (skeletal: body-mesh + head-mesh, 32 animations; idle/walk/sprint/jump/fall/die used) | Mini Characters | visible RL tester in recordings and play mode, NoCollision (R-16); imported from the mirror by `Scripts/import_character.py` into `/Game/SketchWorld/Kenney/mini_character` | file `D:\sketchworld_models\assets\kenney_mirror\3d\mini-characters\character-male-a.glb`, 246,916 bytes, SHA-256 77572792bfe2 |
 
+### R-19b variants and props (from the mirror, `Scripts/import_variants.py`; record `experiments/variants/artifacts/import_variants.json`)
+
+| Catalog key | Model | Kit (mirror folder) | Used for | SHA-256 (first 12) |
+|---|---|---|---|---|
+| `tree_fall` | tree_oak_fall | Nature Kit (`nature`) | forest variant autumn | 43a258d17b54 |
+| `tree_fall_alt` | tree_default_fall | Nature Kit | forest variant autumn | f8e90ed7f777 |
+| `flower_yellow` | flower_yellowA | Nature Kit | meadow_flowers scatter, NoCollision | 8a3b08cd2ca4 |
+| `flower_purple` | flower_purpleA | Nature Kit | meadow_flowers scatter, NoCollision | f6fc34c96a03 |
+| `wheat` | crops_wheatStageB | Nature Kit | field region scatter, NoCollision | 589db4d6fe0b |
+| `campfire` | campfire_stones | Nature Kit | campfire prop, NoCollision | 54869db23243 |
+| `tent` | tent_detailedClosed | Nature Kit | tent prop (collision is a box) | fe8a2f9033cc |
+| `tower_hex` | tower-hexagon-base | Castle Kit (`castle`) | tower variant hexagon | 1185110eb885 |
+| `windmill` | windmill (rotor only) | Fantasy Town Kit (`fantasy-town`) | windmill prop on a primitive building (collision is a box) | 72562df164f5 |
+| `watermill` | watermill (wheel only) | Fantasy Town Kit | watermill prop on a primitive building (collision is a box) | 177e76c12f43 |
+| `lamp` | lantern | Fantasy Town Kit | lamp prop, NoCollision | f270637e3083 |
+| `stall` | stall-red | Fantasy Town Kit | stall prop (collision is a box) | aa20a630f417 |
+
 Imported but not referenced by the catalog: `bridge_wood`, `log_large` (Nature Kit), `building-type-a` (City Kit - Suburban).
 
 The Castle Kit models use the kit's `Textures/colormap.png` (imported next to each model). `Scripts/setup_visuals.py` binds it to the

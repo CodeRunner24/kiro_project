@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 FIXTURES = os.path.join(ROOT, "unreal", "SketchWorld", "Content", "Scenes")
 NAME = re.compile(r"^[A-Za-z0-9_\-]{1,64}$")
 ENTITY_FIELDS = {"center_m", "size_m", "material_type", "description", "drawing_color",
-                 "yaw_deg", "path_m", "width_m", "tree_points_m", "outline_m"}  # the rest is checked by validate_scene
+                 "yaw_deg", "path_m", "width_m", "tree_points_m", "outline_m", "variant"}  # the rest is checked by validate_scene
 OVERRIDABLE = {"material_type", "description"}
 
 import sys

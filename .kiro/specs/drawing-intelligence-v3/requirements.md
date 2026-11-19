@@ -56,6 +56,12 @@ User request (19 Nov 2026): strengthen drawing → game, allow many more things 
 7. The spec SHALL record per type whether it blocks movement (building-size props get simple box collision; small props are NoCollision), because collision changes RL results.
 8. Unreal SHALL render each variant differently; an automation test SHALL cover every variant value and new type; a drawing_3 playtest SHALL show unchanged outcomes when only NoCollision variants change.
 
+**Decisions recorded for R-19b (implemented in FEAT-003):**
+- Collision rule (7): windmill, watermill, well, tent, stall block walking with one simple box over `size_m` (they are solid at a person's scale; RL wall rays see them). campfire and lamp are NoCollision (small or thin). meadow, field and sand are NoCollision layers 2 cm thick on the terrain; walking collision stays the terrain. Every `variant` changes materials or visual models only; collision is identical for all values.
+- `variant` and the new types are allowed in any schema version (they are not geometry fields); `outline_m` on meadow/field/sand needs schema 3 like on forest/lake. No `yaw_deg` on the new props yet.
+- An absent meadow `variant` renders like `meadow_flowers`. Field = wheat-coloured layer with Kenney wheat crops; sand = sand layer.
+- The staged kits have no well model: the well is built from primitives. The Fantasy Town windmill/watermill models are only the rotor and the water wheel, so a primitive building carries them.
+
 #### R-19c — Studio (FEAT-006)
 9. See `.kiro/specs/studio-experience/requirements.md`, Requirement 18, criteria 10–13.
 
