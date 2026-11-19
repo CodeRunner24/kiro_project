@@ -182,7 +182,7 @@ details{margin:8px 0}pre{background:#f6f8f9;border:1px solid #dfe6e9;padding:10p
 <p>Playtest'lerdeki aynı donmuş PPO politikası ve aynı 1/30 s fizik adımı; yalnız render açık ve kamera karakterin arkasında. Her video tek koşu (seed 0); sonuçlar aynı revizyonların headless playtest sonuçlarıyla aynı.</p>
 <table><tr><th>Video</th><th>Dünya / revizyon</th><th>Sonuç</th><th>Simülasyon</th></tr>{video_rows}</table>
 <div class="grid">{video_figs}</div>
-<p class="note">Render açıkken UE 5.8.4 6 koşunun 2'sinde RenderGraph assertion (<code>RenderGraphDefinitions.h:360</code>) ile çöktü; nedeni bilinmiyor, headless koşularda görülmedi. Kayıt aracı çökmeyi saklayıp aynı koşuyu tekrarlıyor. Ayrıntı: <code>experiments/rl_video/README.md</code>.</p>
+<p class="note">Render açıkken UE 5.8.4 19 Kasım'daki 10 render koşusunun 2'sinde RenderGraph assertion (<code>RenderGraphDefinitions.h:360</code>) ile çöktü; nedeni bilinmiyor, headless koşularda görülmedi. Kayıt aracı çökmeyi saklayıp aynı koşuyu tekrarlıyor. Ayrıntı: <code>experiments/rl_video/README.md</code>.</p>
 <h2>8. Testler ve Kiro kullanımı</h2>
 <ul><li>Repo'daki 16 sahne dosyası sözleşmeye göre doğrulanıyor; 67 Python testi + 3 Unreal otomasyon testi geçiyor (<code>python scripts/kiro_checks.py</code>, <code>mvp.ps1 Test</code>).</li>
 <li>Birim testi gerçek bir hata yakaladı: kırmızı rota köprüyü 1,2 m uzun ölçtürüyordu; düzeltildi. Çizim 2 ise eğik köprünün renginin sabit renk aralığının dışında kaldığını gösterdi; aralık genişletildi, iki çizim yeniden doğrulandı.</li>
