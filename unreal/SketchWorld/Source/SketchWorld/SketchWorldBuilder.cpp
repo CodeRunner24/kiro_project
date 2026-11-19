@@ -41,11 +41,12 @@ void ASketchWorldBuilder::BeginPlay()
 {
     FString View; bPerspectiveView=FParse::Value(FCommandLine::Get(),TEXT("SketchCaptureView="),View) && View==TEXT("perspective");
     Super::BeginPlay();
-    if (!EditorSyncDocument.IsEmpty())
+    const FString SyncedDoc=GetWorld()->WorldType==EWorldType::PIE?GetEditorSyncDocument():FString();
+    if (!SyncedDoc.IsEmpty())
     {
         // PIE copy of an editor-synced builder (R-15): play the synced world. Duplicated entities keep their ids.
         UE_LOG(LogTemp,Display,TEXT("SketchWorld PIE: applying the editor-synced scene"));
-        const FString Doc=EditorSyncDocument; ApplySceneJsonText(Doc);
+        ApplySceneJsonText(SyncedDoc);
     }
     else ApplyBaseline();
     FString CaptureDir;
@@ -101,6 +102,9 @@ void ASketchWorldBuilder::ResetToBaseline()
 
 namespace
 {
+// R-15: editor-synced documents per builder (key: path without PIE prefix). Process memory only.
+TMap<FString,FString>& SyncDocs() { static TMap<FString,FString> Docs; return Docs; }
+
 FString CondensedJson(const TSharedRef<FJsonObject>& O)
 {
     FString Out;
@@ -123,7 +127,7 @@ FString ASketchWorldBuilder::ApplySceneJsonText(const FString& Json)
         FString Doc;
         FJsonSerializer::Serialize(Root.ToSharedRef(),TJsonWriterFactory<>::Create(&Doc));
         R=ApplyJson(Doc);
-        if (R.bSuccess && bTransientSpawn) EditorSyncDocument=Doc;
+        if (R.bSuccess && bTransientSpawn) SyncDocs().Add(SyncKey(),Doc);
     }
     auto O=MakeShared<FJsonObject>();
     O->SetBoolField(TEXT("success"),R.bSuccess); O->SetStringField(TEXT("error"),R.Error);
@@ -162,8 +166,12 @@ void ASketchWorldBuilder::ClearGenerated()
     for (auto& C:Markers) if (IsValid(C)) C->DestroyComponent();
     for (auto& C:Dressing) if (IsValid(C)) C->DestroyComponent();
     Markers.Reset(); Dressing.Reset(); RouteM.Reset();
-    SceneRevision=0; LastDocument.Reset(); EditorSyncDocument.Reset();
+    SceneRevision=0; LastDocument.Reset();
+    if (GetWorld() && GetWorld()->WorldType==EWorldType::Editor) SyncDocs().Remove(SyncKey());
 }
+
+FString ASketchWorldBuilder::SyncKey() const { return UWorld::RemovePIEPrefix(GetPathName()); }
+FString ASketchWorldBuilder::GetEditorSyncDocument() const { return SyncDocs().FindRef(SyncKey()); }
 
 FSketchApplyResult ASketchWorldBuilder::ApplyJson(const FString& Json)
 {

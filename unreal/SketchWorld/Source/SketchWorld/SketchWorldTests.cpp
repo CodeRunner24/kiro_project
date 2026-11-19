@@ -331,8 +331,6 @@ bool FSketchEditorSyncTest::RunTest(const FString&)
     TestTrue(TEXT("Editor-world entity tagged SketchEditorSync"),Bridge->Tags.Contains(TEXT("SketchEditorSync")));
     TestTrue(TEXT("Builder markers/dressing are transient"),Builder->GetDressing().Num()>0 && Builder->GetDressing()[0]->HasAnyFlags(RF_Transient));
     TestTrue(TEXT("Synced document kept for Play In Editor"),Builder->GetEditorSyncDocument().Contains(TEXT("bridge_1")));
-    const FProperty* DocProp=ASketchWorldBuilder::StaticClass()->FindPropertyByName(TEXT("EditorSyncDocument"));
-    TestTrue(TEXT("Synced document is a Transient UPROPERTY (not saved in the map)"),DocProp && DocProp->HasAnyPropertyFlags(CPF_Transient));
     auto R2=ParseObj(Builder->ApplySceneJsonText(Baseline));
     TestTrue(TEXT("Same text again is not rejected as stale"),R2->GetBoolField(TEXT("success")));
     TestEqual(TEXT("Same text again: unchanged 4"),static_cast<int32>(R2->GetNumberField(TEXT("unchanged"))),4);
