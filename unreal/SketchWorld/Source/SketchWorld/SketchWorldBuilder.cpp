@@ -40,7 +40,14 @@ ASketchWorldBuilder::ASketchWorldBuilder()
 void ASketchWorldBuilder::BeginPlay()
 {
     FString View; bPerspectiveView=FParse::Value(FCommandLine::Get(),TEXT("SketchCaptureView="),View) && View==TEXT("perspective");
-    Super::BeginPlay(); ApplyBaseline();
+    Super::BeginPlay();
+    if (!EditorSyncDocument.IsEmpty())
+    {
+        // PIE copy of an editor-synced builder (R-15): play the synced world. Duplicated entities keep their ids.
+        UE_LOG(LogTemp,Display,TEXT("SketchWorld PIE: applying the editor-synced scene"));
+        const FString Doc=EditorSyncDocument; ApplySceneJsonText(Doc);
+    }
+    else ApplyBaseline();
     FString CaptureDir;
     if (FParse::Value(FCommandLine::Get(),TEXT("SketchCaptureDir="),CaptureDir))
     {
@@ -116,6 +123,7 @@ FString ASketchWorldBuilder::ApplySceneJsonText(const FString& Json)
         FString Doc;
         FJsonSerializer::Serialize(Root.ToSharedRef(),TJsonWriterFactory<>::Create(&Doc));
         R=ApplyJson(Doc);
+        if (R.bSuccess && bTransientSpawn) EditorSyncDocument=Doc;
     }
     auto O=MakeShared<FJsonObject>();
     O->SetBoolField(TEXT("success"),R.bSuccess); O->SetStringField(TEXT("error"),R.Error);
@@ -154,7 +162,7 @@ void ASketchWorldBuilder::ClearGenerated()
     for (auto& C:Markers) if (IsValid(C)) C->DestroyComponent();
     for (auto& C:Dressing) if (IsValid(C)) C->DestroyComponent();
     Markers.Reset(); Dressing.Reset(); RouteM.Reset();
-    SceneRevision=0; LastDocument.Reset();
+    SceneRevision=0; LastDocument.Reset(); EditorSyncDocument.Reset();
 }
 
 FSketchApplyResult ASketchWorldBuilder::ApplyJson(const FString& Json)

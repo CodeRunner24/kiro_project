@@ -30,6 +30,7 @@ public:
     ASketchEntity* FindEntity(const FString& Id) const;
     int32 GetEntityCount() const { return Entities.Num(); }
     int32 GetSceneRevision() const { return SceneRevision; }
+    const FString& GetEditorSyncDocument() const { return EditorSyncDocument; }
     FVector GetSpawnLocation() const { return SpawnLocation; }
     // Game layer (R-16): builder-owned, NoCollision route markers; not entities.
     const TArray<TObjectPtr<UStaticMeshComponent>>& GetMarkers() const { return Markers; }
@@ -49,6 +50,9 @@ private:
     // R-15: true while ApplyJson runs in an editor world; spawned entities and builder parts get RF_Transient,
     // so saving the map never bakes generated content.
     bool bTransientSpawn=false;
+    // R-15: last document applied by ApplySceneJsonText in an editor level. Transient: never saved in the map,
+    // but copied into the PIE world, so Play In Editor plays the synced world instead of baseline.json.
+    UPROPERTY(Transient) FString EditorSyncDocument;
     EObjectFlags PartFlags() const { return bTransientSpawn?RF_Transient:RF_NoFlags; }
     UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Dressing;  // outer ground ring + CC0 scatter (R-16), all NoCollision
     UStaticMeshComponent* AddMarker(const TCHAR* Mesh, FVector CenterM, FVector ScaleM, UMaterialInterface* Material);

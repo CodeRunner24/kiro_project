@@ -27,6 +27,9 @@ BUILDER_LABEL = "JSON World Builder"
 CHANNELS = ["ObjectTypeQuery1"]   # find_actors needs a non-empty list
 SYNC_TAG = "SketchEditorSync"
 VIEWS = ("overview", "perspective")
+# CaptureViewport requires an annotations config; grid and labels off = the plain engine render.
+NO_ANNOTATIONS = dict(gridSpacing=0, gridExtent=0, gridHeight=0, maxLabelDistance=0,
+                      classFilter=dict(refPath="/Script/SketchWorld.SketchEntity"), maxLabels=0)
 
 
 def editor_errors(fn):
@@ -120,7 +123,8 @@ class EditorSync:
         """Set the viewport camera, capture the engine-rendered viewport, save the PNG."""
         xform = camera_transform(world_size_m, view)
         self.editor.call(APP, "SetCameraTransform", transform=xform)
-        cap = self.editor.call(APP, "CaptureViewport", captureTransform=xform, bShowUI=False)
+        cap = self.editor.call(APP, "CaptureViewport", captureTransform=xform, bShowUI=False,
+                               annotations=NO_ANNOTATIONS)
         data = base64.b64decode(cap["image"]["data"])
         if not out_path:
             os.makedirs(self.capture_dir, exist_ok=True)

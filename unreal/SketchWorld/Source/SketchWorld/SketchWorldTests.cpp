@@ -330,6 +330,9 @@ bool FSketchEditorSyncTest::RunTest(const FString&)
     TestTrue(TEXT("Editor-world entity is transient"),Bridge->HasAnyFlags(RF_Transient));
     TestTrue(TEXT("Editor-world entity tagged SketchEditorSync"),Bridge->Tags.Contains(TEXT("SketchEditorSync")));
     TestTrue(TEXT("Builder markers/dressing are transient"),Builder->GetDressing().Num()>0 && Builder->GetDressing()[0]->HasAnyFlags(RF_Transient));
+    TestTrue(TEXT("Synced document kept for Play In Editor"),Builder->GetEditorSyncDocument().Contains(TEXT("bridge_1")));
+    const FProperty* DocProp=ASketchWorldBuilder::StaticClass()->FindPropertyByName(TEXT("EditorSyncDocument"));
+    TestTrue(TEXT("Synced document is a Transient UPROPERTY (not saved in the map)"),DocProp && DocProp->HasAnyPropertyFlags(CPF_Transient));
     auto R2=ParseObj(Builder->ApplySceneJsonText(Baseline));
     TestTrue(TEXT("Same text again is not rejected as stale"),R2->GetBoolField(TEXT("success")));
     TestEqual(TEXT("Same text again: unchanged 4"),static_cast<int32>(R2->GetNumberField(TEXT("unchanged"))),4);
@@ -364,6 +367,7 @@ bool FSketchEditorSyncTest::RunTest(const FString&)
     TestEqual(TEXT("ClearGenerated: revision 0"),Builder->GetSceneRevision(),0);
     TestFalse(TEXT("ClearGenerated destroyed the bridge actor"),IsValid(Bridge));
     TestEqual(TEXT("ClearGenerated: no dressing"),Builder->GetDressing().Num(),0);
+    TestTrue(TEXT("ClearGenerated: synced document reset"),Builder->GetEditorSyncDocument().IsEmpty());
     auto R4=ParseObj(Builder->ApplySceneJsonText(Baseline));
     TestEqual(TEXT("Sync after clear creates 4"),static_cast<int32>(R4->GetNumberField(TEXT("created"))),4);
     TestEqual(TEXT("Sync after clear restarts at revision 1"),static_cast<int32>(R4->GetNumberField(TEXT("revision"))),1);
