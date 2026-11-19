@@ -16,6 +16,7 @@ Python mirror used by hooks: `scripts/kiro_checks.py` → `validate_scene()`. Ch
 - v3 fields (schema 3 only):
   - `path_m` on river: 2..200 points from y=0 to y=world height with strictly increasing y, one constant `width_m` 0.5..200, land on both banks at every point. `center_m`/`size_m` stay the bounding box and enclose path + width. `path_m` is allowed only on road, fence or river.
   - `outline_m` on forest or lake: 3..64 finite [x, y] points inside the world.
+- Optional top-level `route_m` (any schema, R-16): absent or `[]`, or 2..500 finite [x, y] points inside the world. Unreal turns it into a start pad, checkpoints every 8 m and a goal beacon (all NoCollision, not entities); the pawn spawns at the first point.
 - The app maps `material_type` → catalog → real Unreal material. `asset_path` / `material_path` are forbidden; models never produce file paths.
 - Keep observed color (`drawing_color`) separate from requested material (`material_type`): brown is a color, mud is a material.
 - `original_prompt` is the user's unmodified prompt (may be empty). Model prompts and raw responses live in experiment artifacts, not here.

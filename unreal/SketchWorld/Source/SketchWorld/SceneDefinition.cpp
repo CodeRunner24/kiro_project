@@ -168,6 +168,22 @@ bool FSketchSceneParser::Parse(const FString& Json, FSketchSceneDefinition& Out,
         Terrains+=E.Type==TEXT("terrain"); Rivers+=E.Type==TEXT("river");
         S.Entities.Add(E);
     }
+    if (Root->HasField(TEXT("route_m")))
+    {
+        // Optional drawn route (R-16). Empty is valid: Studio scenes may carry route_m: [].
+        const TCHAR* Msg=TEXT("route_m must be 2..500 [x, y] points inside the world (or empty)");
+        const TArray<TSharedPtr<FJsonValue>>* Route=nullptr;
+        if (!Root->TryGetArrayField(TEXT("route_m"),Route) || Route->Num()==1 || Route->Num()>500)
+        { Error=Msg; return false; }
+        for (const auto& PV:*Route)
+        {
+            const TArray<TSharedPtr<FJsonValue>>* Pt=nullptr; double X,Y;
+            if (!PV->TryGetArray(Pt) || Pt->Num()!=2 || !(*Pt)[0]->TryGetNumber(X) || !(*Pt)[1]->TryGetNumber(Y) ||
+                !FMath::IsFinite(X) || !FMath::IsFinite(Y) || X<0 || Y<0 || X>World.X || Y>World.Y)
+            { Error=Msg; return false; }
+            S.RouteM.Add(FVector2D(X,Y));
+        }
+    }
     if (Terrains!=1 || Rivers!=1) { Error=TEXT("MVP requires one terrain and one straight river"); return false; }
     const auto& Terrain=*S.Entities.FindByPredicate([](const auto& E){return E.Type==TEXT("terrain");});
     const auto& River=*S.Entities.FindByPredicate([](const auto& E){return E.Type==TEXT("river");});

@@ -22,6 +22,7 @@ struct FSketchSceneDefinition
     FVector2D WorldSizeM = FVector2D::ZeroVector;
     FString OriginalPrompt, Description;
     TArray<FSketchEntityDefinition> Entities;
+    TArray<FVector2D> RouteM;     // optional drawn route (R-16): start pad, checkpoints, goal; empty = no game layer
 };
 
 struct FSketchApplyResult

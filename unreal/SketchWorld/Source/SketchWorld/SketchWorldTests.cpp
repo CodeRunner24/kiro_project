@@ -183,4 +183,33 @@ bool FSketchOutlineTest::RunTest(const FString&)
     TestEqual(TEXT("Repeat is a no-op"),Repeat.Unchanged,5);
     return true;
 }
+
+// R-16: the drawn route becomes a start pad, checkpoints and a goal. Markers are visual only and are not entities.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSketchGameLayerTest,"SketchWorld.MVP.GameLayer",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FSketchGameLayerTest::RunTest(const FString&)
+{
+    FString Json; FFileHelper::LoadFileToString(Json,*(FPaths::ProjectContentDir()/TEXT("Scenes/drawing_combined.json")));
+    FSketchSceneDefinition S; FString Error;
+    TestTrue(TEXT("Fixture with route_m parses"),FSketchSceneParser::Parse(Json,S,Error));
+    if (S.RouteM.Num()<2) { AddError(TEXT("drawing_combined.json has no route_m")); return false; }
+    UWorld* W=FAutomationEditorCommonUtils::CreateNewMap();
+    auto* Builder=W->SpawnActor<ASketchWorldBuilder>();
+    auto A=Builder->LoadScene(TEXT("drawing_combined.json"));
+    TestTrue(TEXT("Scene loaded"),A.bSuccess); if (!A.bSuccess) { AddError(A.Error); return false; }
+    TestEqual(TEXT("Entity count equals scene entities (markers are not entities)"),Builder->GetEntityCount(),S.Entities.Num());
+    TestEqual(TEXT("Created stat counts entities only"),A.Created,S.Entities.Num());
+    TestTrue(TEXT("Start pad, checkpoints and goal: more than 2 markers"),Builder->GetMarkers().Num()>2);
+    int32 Colliding=0;
+    for (const auto& M:Builder->GetMarkers()) if (!IsValid(M) || M->GetCollisionEnabled()!=ECollisionEnabled::NoCollision) ++Colliding;
+    TestEqual(TEXT("All markers NoCollision"),Colliding,0);
+    TestTrue(TEXT("Spawn at the first route point (cm, z 100)"),Builder->GetSpawnLocation().Equals(FVector(S.RouteM[0].X*100,S.RouteM[0].Y*100,100),0.01));
+    const FVector2D G=S.RouteM.Last();
+    TestFalse(TEXT("Far from the goal: not reached"),Builder->UpdateGoal(FVector(S.RouteM[0].X*100,S.RouteM[0].Y*100,100),10.0));
+    TestTrue(TEXT("At the goal: reached"),Builder->UpdateGoal(FVector(G.X*100+50,G.Y*100,100),13.5));
+    TestEqual(TEXT("Reach time measured from the first call"),Builder->GetGoalReachTimeS(),3.5);
+    TestFalse(TEXT("Reported only once"),Builder->UpdateGoal(FVector(G.X*100,G.Y*100,100),14.0));
+    auto Repeat=Builder->LoadScene(TEXT("drawing_combined.json"));
+    TestEqual(TEXT("Repeat is a no-op"),Repeat.Unchanged,S.Entities.Num());
+    return true;
+}
 #endif

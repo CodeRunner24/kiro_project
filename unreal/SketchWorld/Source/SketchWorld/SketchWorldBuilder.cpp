@@ -1,6 +1,9 @@
 #include "SketchWorldBuilder.h"
 #include "SketchEntity.h"
 #include "Components/BoxComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "GameFramework/Pawn.h"
 #include "Engine/Engine.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
@@ -19,6 +22,7 @@
 
 ASketchWorldBuilder::ASketchWorldBuilder()
 {
+    PrimaryActorTick.bCanEverTick=true;  // goal check of the game layer (R-16)
     SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("Root")));
     for (int32 I=0;I<4;++I)
     {
@@ -143,7 +147,8 @@ FSketchApplyResult ASketchWorldBuilder::ApplyJson(const FString& Json)
     const double X=S.WorldSizeM.X*100,Y=S.WorldSizeM.Y*100;
     double LeftBank=River->CenterM.X-River->SizeM.X/2;
     if (River->PathM.Num()>=2) { LeftBank=TNumericLimits<double>::Max(); for (const auto& P:River->PathM) LeftBank=FMath::Min(LeftBank,P.X-River->WidthM/2); }
-    SpawnLocation=FVector(LeftBank*50.0,Y/2,100);
+    SpawnLocation=S.RouteM.Num()>0?FVector(S.RouteM[0].X*100,S.RouteM[0].Y*100,100):FVector(LeftBank*50.0,Y/2,100);
+    BuildGameLayer(S);
     ConfigureCamera(S.WorldSizeM);
     const FVector Centers[]={FVector(-50,Y/2,250),FVector(X+50,Y/2,250),FVector(X/2,-50,250),FVector(X/2,Y+50,250)};
     for (int32 I=0;I<4;++I)
@@ -158,6 +163,63 @@ FSketchApplyResult ASketchWorldBuilder::ApplyJson(const FString& Json)
     UE_LOG(LogTemp,Display,TEXT("SketchWorld %s"),*Summary);
     if (GEngine) GEngine->AddOnScreenDebugMessage(-1,12,FColor::Green,Summary);
     return R;
+}
+
+UStaticMeshComponent* ASketchWorldBuilder::AddMarker(const TCHAR* Mesh,FVector CenterM,FVector ScaleM,UMaterialInterface* Material)
+{
+    auto* C=NewObject<UStaticMeshComponent>(this);
+    C->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,Mesh)); C->SetMobility(EComponentMobility::Movable);
+    C->SetCollisionEnabled(ECollisionEnabled::NoCollision);  // visual only: RL sensors and walking physics are unchanged
+    C->SetupAttachment(GetRootComponent()); C->RegisterComponent();
+    C->SetRelativeLocation(CenterM*100.0); C->SetRelativeScale3D(ScaleM); if (Material) C->SetMaterial(0,Material);
+    Markers.Add(C); return C;
+}
+
+void ASketchWorldBuilder::BuildGameLayer(const FSketchSceneDefinition& S)
+{
+    for (auto& C:Markers) if (IsValid(C)) C->DestroyComponent();
+    Markers.Reset(); RouteM=S.RouteM; bGoalReached=false; GoalStartS=-1; GoalReachTimeS=-1;
+    if (RouteM.Num()<2) return;
+    const auto Mat=[](const TCHAR* Name){ return LoadObject<UMaterialInterface>(nullptr,*FString::Printf(TEXT("/Game/SketchWorld/Materials/%s.%s"),Name,Name)); };
+    const TCHAR* Cyl=TEXT("/Engine/BasicShapes/Cylinder.Cylinder");
+    const FVector2D Start=RouteM[0], Goal=RouteM.Last();
+    AddMarker(Cyl,FVector(Start.X,Start.Y,0.05),FVector(2,2,0.1),Mat(TEXT("M_Grass")));  // start pad, 2 m
+    // Checkpoint posts every 8 m of route length (1.2 m tall).
+    auto* Wood=Mat(TEXT("M_Wood")); double Along=0, Next=8;
+    for (int32 I=0;I+1<RouteM.Num();++I)
+    {
+        const FVector2D A=RouteM[I], B=RouteM[I+1]; const double L=FVector2D::Distance(A,B);
+        while (L>0 && Next<=Along+L)
+        {
+            const FVector2D P=A+(B-A)*((Next-Along)/L);
+            if (FVector2D::Distance(P,Goal)>2) AddMarker(Cyl,FVector(P.X,P.Y,0.6),FVector(0.12,0.12,1.2),Wood);
+            Next+=8;
+        }
+        Along+=L;
+    }
+    auto* Beacon=Mat(TEXT("M_Roof"));
+    AddMarker(Cyl,FVector(Goal.X,Goal.Y,2),FVector(0.3,0.3,4),Beacon);
+    AddMarker(TEXT("/Engine/BasicShapes/Sphere.Sphere"),FVector(Goal.X,Goal.Y,4.3),FVector(0.8,0.8,0.8),Beacon);
+}
+
+bool ASketchWorldBuilder::UpdateGoal(const FVector& PawnLocationCm,double NowS)
+{
+    if (RouteM.Num()<2 || bGoalReached) return false;
+    if (GoalStartS<0) GoalStartS=NowS;
+    if (FVector2D::Distance(FVector2D(PawnLocationCm.X,PawnLocationCm.Y)/100.0,RouteM.Last())>1.5) return false;
+    bGoalReached=true; GoalReachTimeS=NowS-GoalStartS; return true;
+}
+
+void ASketchWorldBuilder::Tick(float DeltaSeconds)
+{
+    Super::Tick(DeltaSeconds);
+    if (RouteM.Num()<2) return;
+    if (const APawn* Pawn=UGameplayStatics::GetPlayerPawn(this,0))
+        if (UpdateGoal(Pawn->GetActorLocation(),GetWorld()->GetTimeSeconds()))
+        {
+            UE_LOG(LogTemp,Display,TEXT("SketchGoal reached %.2f s"),GoalReachTimeS);
+            if (GEngine) GEngine->AddOnScreenDebugMessage(-1,10,FColor::Yellow,FString::Printf(TEXT("Goal reached in %.2f s"),GoalReachTimeS));
+        }
 }
 
 void ASketchWorldBuilder::ConfigureCamera(const FVector2D& WorldSizeM)

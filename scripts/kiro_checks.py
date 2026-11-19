@@ -122,6 +122,11 @@ def validate_scene(s):
             return f"Asset paths are forbidden; use catalog material_type keys ({eid})"
         ids.add(eid)
         (terrain if e["type"] == "terrain" else river if e["type"] == "river" else []).append((c, z))
+    if "route_m" in s:
+        rt = s["route_m"]
+        if not isinstance(rt, list) or len(rt) == 1 or len(rt) > 500 or not all(
+                isinstance(p, list) and len(p) == 2 and _num(p[0]) and _num(p[1]) and 0 <= p[0] <= w[0] and 0 <= p[1] <= w[1] for p in rt):
+            return "route_m must be 2..500 [x, y] points inside the world (or empty)"
     if len(terrain) != 1 or len(river) != 1:
         return "MVP requires one terrain and one straight river"
     (tc, tz), (rc, rz) = terrain[0], river[0]
@@ -168,6 +173,8 @@ def self_test(sample):
         "outline in schema 2": lambda s: (s.update(schema_version=2), s["entities"].append(forest_outline([[7, 7], [13, 7], [10, 13]]))),
         "outline too short": lambda s: (s.update(schema_version=3), s["entities"].append(forest_outline([[7, 7], [13, 7]]))),
         "outline outside world": lambda s: (s.update(schema_version=3), s["entities"].append(forest_outline([[7, 7], [13, 7], [10, -1]]))),
+        "route outside world": lambda s: s.update(route_m=[[1, 1], [s["world_size_m"][0] + 1, 1]]),
+        "route single point": lambda s: s.update(route_m=[[1, 1]]),
     }
     return [name for name, fn in cases.items() if validate_scene(mutated(fn)) is None]
 
