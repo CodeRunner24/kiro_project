@@ -63,7 +63,7 @@ def build_server(store=None, playtests=None, editor_sync=None):
 
     @mcp.tool()
     def record_manual_edit(world: str, entity_id: str, property: str, value: str) -> dict:
-        """Record a manual user edit (material_type or description) that later patches must not silently overwrite."""
+        """Record a manual user edit (material_type, description or variant) that later patches must not silently overwrite."""
         return store.record_manual_edit(world, entity_id, property, value)
 
     @mcp.tool()

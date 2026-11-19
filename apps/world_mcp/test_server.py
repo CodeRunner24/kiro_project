@@ -94,6 +94,25 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(next(e for e in self.store.effective("demo")["entities"] if e["id"] == "house_1")["material_type"], "mud")
         self.assertEqual(self.store.overrides("demo"), {})
 
+    def test_user_choice_variant_survives_drawing_revision(self):  # R-19c: a chosen look is a user override
+        r = self.store.record_manual_edit("demo", "house_1", "variant", "stone", source="user_choice")
+        self.assertEqual(r["source"], "user_choice")
+        moved = [dict(op="update", id="house_1", set=dict(center_m=[40.0, 20.0, 0.0])), RIVER]  # a revision diff never sets variant
+        a = self.store.patch("demo", 1, moved, "apply")
+        self.assertTrue(a["applied"], a.get("reason"))
+        self.assertEqual(a["preserved_user_overrides"], {"house_1": {"variant": "stone"}})
+        house = next(e for e in self.store.effective("demo")["entities"] if e["id"] == "house_1")
+        self.assertEqual((house["variant"], house["center_m"]), ("stone", [40.0, 20.0, 0.0]))
+        self.assertEqual(self.store.inspect("demo")["user_override_sources"], {"house_1": {"variant": "user_choice"}})
+        other = [dict(op="update", id="house_1", set=dict(variant="wood"))]
+        c = self.store.patch("demo", 2, other, "apply")  # never silently overwritten: same conflict rule as R-04
+        self.assertFalse(c["applied"])
+        self.assertEqual(c["conflicts"][0], dict(entity="house_1", property="variant", user_value="stone", patch_value="wood"))
+        with self.assertRaises(ToolError):
+            self.store.record_manual_edit("demo", "house_1", "variant", "glass", source="user_choice")  # contract enum
+        with self.assertRaises(ToolError):
+            self.store.record_manual_edit("demo", "house_1", "variant", "wood", source="model")
+
     def test_revert_creates_new_revision(self):  # R-04.4
         self.store.patch("demo", 1, [RIVER], "apply")
         w = self.store.revert("demo", 1, 2)

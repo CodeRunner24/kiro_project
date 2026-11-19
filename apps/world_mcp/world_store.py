@@ -22,7 +22,8 @@ FIXTURES = os.path.join(ROOT, "unreal", "SketchWorld", "Content", "Scenes")
 NAME = re.compile(r"^[A-Za-z0-9_\-]{1,64}$")
 ENTITY_FIELDS = {"center_m", "size_m", "material_type", "description", "drawing_color",
                  "yaw_deg", "path_m", "width_m", "tree_points_m", "outline_m", "variant"}  # the rest is checked by validate_scene
-OVERRIDABLE = {"material_type", "description"}
+OVERRIDABLE = {"material_type", "description", "variant"}  # variant: R-19c user look choice
+OVERRIDE_SOURCES = ("manual_edit", "user_choice")
 
 import sys
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -176,6 +177,15 @@ class WorldStore:
         with open(path, encoding="utf-8") as f:
             return json.load(f)
 
+    def override_sources(self, world):
+        """{entity: {property: source}} for the current overrides, e.g. 'manual_edit' or 'user_choice' (R-19c)."""
+        path = os.path.join(self._dir(world), "override_sources.json")
+        src = {}
+        if os.path.isfile(path):
+            with open(path, encoding="utf-8") as f:
+                src = json.load(f)
+        return {e: {p: src.get(e, {}).get(p, "manual_edit") for p in props} for e, props in self.overrides(world).items()}
+
     def history(self, world):
         path = os.path.join(self._dir(world), "history.jsonl")
         if not os.path.isfile(path):
@@ -226,14 +236,17 @@ class WorldStore:
         deps = [dict(entity=e["id"], depends_on=r["id"], reason="terrain banks are cut by the river")
                 for e in scene["entities"] if e["type"] == "terrain" for r in scene["entities"] if r["type"] == "river"]
         return dict(world=world, revision=scene["scene_revision"], units="meters", world_size_m=scene["world_size_m"],
-                    entities=ents, user_overrides=ov, dependencies=deps, bridge_checks=bridge_checks(scene["entities"]),
+                    entities=ents, user_overrides=ov, user_override_sources=self.override_sources(world), dependencies=deps, bridge_checks=bridge_checks(scene["entities"]),
                     effective_scene_sha256=scene_sha256(scene), history=self.history(world)[-10:],
                     allowed_material_types=sorted(MATERIALS))
 
-    def record_manual_edit(self, world, entity_id, prop, value):
-        """Store a user edit that later drawing patches must not silently overwrite (R-04)."""
+    def record_manual_edit(self, world, entity_id, prop, value, source="manual_edit"):
+        """Store a user edit that later drawing patches must not silently overwrite (R-04).
+        source 'user_choice' marks a look variant picked in the Studio choice cards (R-19c); the conflict rule is the same."""
         if prop not in OVERRIDABLE:
             raise ToolError(f"Only {sorted(OVERRIDABLE)} can be manual overrides; geometry changes go through apply_scene_patch")
+        if source not in OVERRIDE_SOURCES:
+            raise ToolError(f"source must be one of {OVERRIDE_SOURCES}")
         base = self.base(world)
         if entity_id not in {e["id"] for e in base["entities"]}:
             raise ToolError(f"Unknown entity id {entity_id!r}")
@@ -250,7 +263,14 @@ class WorldStore:
         if err:
             raise ToolError(f"Override would violate the scene contract: {err}")
         write_json(os.path.join(self._dir(world), "overrides.json"), ov)
-        return dict(world=world, entity_id=entity_id, property=prop, value=value, user_overrides=ov)
+        src_path = os.path.join(self._dir(world), "override_sources.json")
+        src = {}
+        if os.path.isfile(src_path):
+            with open(src_path, encoding="utf-8") as f:
+                src = json.load(f)
+        src.setdefault(entity_id, {})[prop] = source
+        write_json(src_path, src)
+        return dict(world=world, entity_id=entity_id, property=prop, value=value, source=source, user_overrides=ov)
 
     def patch(self, world, expected_revision, operations, mode="preview", on_conflict="fail"):
         if mode not in ("preview", "apply"):
