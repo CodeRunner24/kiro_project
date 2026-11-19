@@ -292,9 +292,14 @@ def plan_revision(sess, img_path, world_m, mode):
     old = STORE.effective(world_name(sess))
     ops, matches = diff(old, new)
     prev = STORE.patch(world_name(sess), old["scene_revision"], ops, "preview") if ops else dict(updated=[], created=[], deleted=[])
-    sess.path("revision_plan.json").write_text(json.dumps(dict(ops=ops, matches=matches, expected=old["scene_revision"]), indent=2), encoding="utf-8")
+    finite = lambda m: {**m, "margin": None if math.isinf(m["margin"]) else m["margin"]}  # strict JSON: no Infinity
+    matches = [finite(m) for m in matches]
+    ambiguous = [m for m in matches if m["ambiguous"]]  # R-14: the user confirms these identities
+    sess.path("revision_plan.json").write_text(json.dumps(dict(ops=ops, matches=matches, ambiguous=ambiguous, expected=old["scene_revision"]), indent=2),
+                                               encoding="utf-8")
     shutil.copy(sub.path("overlay.png"), sess.path("revision_overlay.png"))
-    sess.log("revision", f"İkinci çizim karşılaştırıldı: {len(ops)} değişiklik", ops=ops)
+    amb = f"; belirsiz eşleşme: {', '.join(m['new_extraction_id'] + '→' + m['old_id'] for m in ambiguous)}" if ambiguous else ""
+    sess.log("revision", f"İkinci çizim karşılaştırıldı: {len(ops)} değişiklik{amb}", ops=ops, ambiguous=ambiguous)
     return ops, prev
 
 

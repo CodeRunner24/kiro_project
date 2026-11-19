@@ -40,5 +40,35 @@ class RevisionTests(unittest.TestCase):
         self.assertEqual(next(o for o in ops if o["op"] == "add")["entity"]["id"], "house_3")
 
 
+def houses(*centers):
+    return dict(entities=[dict(id="terrain_1", type="terrain", center_m=[30, 20, 0], size_m=[60, 40, 1])] +
+                [dict(id=f"house_{i}", type="house", center_m=[x, y, 0], size_m=[5, 5, 3]) for i, (x, y) in enumerate(centers, 1)])
+
+
+class OptimalMatchingTests(unittest.TestCase):  # R-14
+    def test_near_swap_keeps_identity(self):
+        # Nearest-first would give the first new house to house_2 (2.5 m) and then lose house_1 (9 m > gate).
+        old = houses((10, 10), (16, 10))
+        new = houses((13.5, 10), (19, 10))
+        ops, m = diff(old, new)
+        pairs = {x["new_extraction_id"]: x["old_id"] for x in m if x["type"] == "house"}
+        self.assertEqual(pairs, {"house_1": "house_1", "house_2": "house_2"})
+        self.assertEqual(sorted(o["op"] for o in ops), ["update", "update"])
+
+    def test_mirrored_houses_moved_to_middle_are_ambiguous(self):
+        old = houses((24, 20), (36, 20))
+        new = houses((29.5, 20), (30.5, 20))
+        _, m = diff(old, new)
+        hm = [x for x in m if x["type"] == "house"]
+        self.assertEqual(len(hm), 2)
+        self.assertTrue(all(x["ambiguous"] for x in hm))
+        self.assertEqual({x["old_id"] for x in hm}, {"house_1", "house_2"})
+
+    def test_clear_match_is_not_ambiguous(self):
+        _, m = diff(BASE, copy.deepcopy(BASE))
+        self.assertFalse(any(x["ambiguous"] for x in m))
+        self.assertTrue(all(x["margin"] == float("inf") for x in m if x["type"] in ("river", "bridge", "terrain")))
+
+
 if __name__ == "__main__":
     unittest.main()
