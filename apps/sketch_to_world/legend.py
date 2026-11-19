@@ -17,7 +17,7 @@ import numpy as np
 GEMMA = "gemma4:12b"
 OLLAMA = "http://127.0.0.1:11434"
 CONTRACT_TYPES = {"terrain", "river", "house", "bridge", "forest", "road", "rock", "fence", "lake", "tower", "hill"}
-NEW_TYPES = {"meadow", "field", "sand", "windmill", "watermill", "well", "campfire", "tent", "lamp", "stall"}   # R-19b, not in contract v3 yet
+NEW_TYPES = {"meadow", "field", "sand", "windmill", "watermill", "well", "campfire", "tent", "lamp", "stall"}   # R-19b contract types; extraction keeps them as proposals
 REGION_TYPES = {"meadow", "field", "sand", "forest", "lake", "hill"}
 TINY_MASK_FRACTION = 0.001      # a mask below 0.1 % of the image is too small to trust without the user
 
@@ -102,7 +102,7 @@ def confirmation_reasons(entity, mask_area_px=None, image_area_px=None, source=N
     if entity.get("type") == "forest" and drawn_trees == 0:
         r.append("green area without drawn trees: forest, meadow or lawn?")
     if entity.get("type") in NEW_TYPES:
-        r.append("type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal")
+        r.append("new legend type (R-19b): check type and position before building")
     if conflict:
         r.append(conflict)
     return r

@@ -1,0 +1,35 @@
+{
+  "phase": "completed",
+  "message": "Playtest completed",
+  "created_at": 1795102601.5750823,
+  "elapsed_s": 11.11,
+  "progress": 1,
+  "summary": [
+    {
+      "controller": "ppo_jump",
+      "run": 0,
+      "result": "success",
+      "simulation_s": 10.933
+    },
+    {
+      "controller": "reactive_jump",
+      "run": 0,
+      "result": "success",
+      "simulation_s": 10.933
+    }
+  ],
+  "aggregate": [
+    {
+      "controller": "ppo_jump",
+      "label": "1/1 runs, seed 0",
+      "falls": 0,
+      "timeouts": 0
+    },
+    {
+      "controller": "reactive_jump",
+      "label": "1/1 runs, seed 0",
+      "falls": 0,
+      "timeouts": 0
+    }
+  ]
+}
