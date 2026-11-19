@@ -64,6 +64,32 @@ def bbox(mask):
     return [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1]
 
 
+def dash_polyline(run, eps_px=8.0):
+    """One joined run of fence dashes (uint8 mask) -> polyline in px [(x, y), ...].
+    Dash centres are chained nearest-neighbour from an end and simplified (Douglas-Peucker), so a straight
+    dashed line gives 2 points and an L-shaped one 3. The end points are moved to the outer edge of the end dashes.
+    Fewer than 3 dashes (or one solid stroke): a single least-squares line, as before."""
+    n, lab, st, cen = cv2.connectedComponentsWithStats(run, 8)
+    cs = [cen[j] for j in range(1, n) if st[j, 4] >= 5]
+    ys, xs = np.nonzero(run); pts = np.stack([xs, ys], 1).astype(np.float32)
+    if len(cs) < 3:
+        vx, vy, x0, y0 = cv2.fitLine(pts, cv2.DIST_L2, 0, .01, .01).ravel()
+        proj = (pts[:, 0] - x0) * vx + (pts[:, 1] - y0) * vy; a, b = proj.min(), proj.max()
+        return [(x0 + vx * a, y0 + vy * a), (x0 + vx * b, y0 + vy * b)]
+    cs = np.array(cs, np.float32); mean = cs.mean(0)
+    order = [int(np.argmax(((cs - mean) ** 2).sum(1)))]; left = set(range(len(cs))) - set(order)
+    while left:
+        last = cs[order[-1]]; nxt = min(left, key=lambda i: float(((cs[i] - last) ** 2).sum())); order.append(nxt); left.remove(nxt)
+    chain = cs[order].reshape(-1, 1, 2)
+    poly = cv2.approxPolyDP(chain, eps_px, False).reshape(-1, 2).astype(float).tolist()
+    for end, inner in ((0, 1), (-1, -2)):  # extend each end to the farthest run pixel along the end segment
+        d = np.subtract(poly[end], poly[inner]); d = d / (np.linalg.norm(d) + 1e-9)
+        far = float(((pts - np.array(poly[end], np.float32)) @ d.astype(np.float32)).max())
+        if far > 0:
+            poly[end] = list(np.add(poly[end], d * far))
+    return [tuple(p) for p in poly]
+
+
 def prune(skeleton, steps):
     """Remove skeleton spurs shorter than `steps` px (thick strokes create them). Main ends shrink by `steps` px."""
     sk = skeleton.astype(np.uint8).copy()
@@ -288,18 +314,18 @@ def entities_from_masks(masks, world_size_m, shape):
                              provenance=dict(geometry=src + "; mask bbox", **({"height": "app default"} if typ != "hill" else {"height": "0.3 x footprint (app rule)"}))))
     fid = 0
     for mk in masks.get("fence", [])[:4]:
-        # Dashed lines: join dashes, then one straight segment per joined run (line fit + extreme projections).
+        # Dashed lines: join dashes into runs; per run, order the dash centres along the line and simplify to a polyline
+        # (a straight run gives 2 points, an L-shaped fence 3).
         joined = cv2.dilate(mk, np.ones((25, 25), np.uint8))
         n, lab, st, _ = cv2.connectedComponentsWithStats(joined, 8)
         for j in range(1, n):
-            ys, xs = np.nonzero((lab == j) & (mk > 0))
-            if len(xs) < 30:
+            run = ((lab == j) & (mk > 0)).astype(np.uint8)
+            if run.sum() < 30:
                 continue
-            pts = np.stack([xs, ys], 1).astype(np.float32); vx, vy, x0, y0 = cv2.fitLine(pts, cv2.DIST_L2, 0, .01, .01).ravel()
-            proj = (pts[:, 0] - x0) * vx + (pts[:, 1] - y0) * vy; a, b = proj.min(), proj.max()
-            path = [m(x0 + vx * a, y0 + vy * a), m(x0 + vx * b, y0 + vy * b)]; xs_m, ys_m = [q[0] for q in path], [q[1] for q in path]
-            same = lambda e: e["type"] == "fence" and min(np.hypot(*np.subtract(e["path_m"][0], path[0])) + np.hypot(*np.subtract(e["path_m"][1], path[1])),
-                                                          np.hypot(*np.subtract(e["path_m"][0], path[1])) + np.hypot(*np.subtract(e["path_m"][1], path[0]))) < 3.0
+            path_px = dash_polyline(run)
+            path = [m(x, y) for x, y in path_px]; xs_m, ys_m = [q[0] for q in path], [q[1] for q in path]
+            same = lambda e: e["type"] == "fence" and min(np.hypot(*np.subtract(e["path_m"][0], path[0])) + np.hypot(*np.subtract(e["path_m"][-1], path[-1])),
+                                                          np.hypot(*np.subtract(e["path_m"][0], path[-1])) + np.hypot(*np.subtract(e["path_m"][-1], path[0]))) < 3.0
             if any(same(e) for e in ents):
                 continue  # the same dashed line found by two candidates
             fid += 1
@@ -314,12 +340,14 @@ def entities_from_masks(masks, world_size_m, shape):
         for a in fences:
             for b in fences:
                 if a is b: continue
-                da = np.subtract(a["path_m"][1], a["path_m"][0]); db = np.subtract(b["path_m"][1], b["path_m"][0])
-                cosang = abs(np.dot(da, db)) / (np.linalg.norm(da) * np.linalg.norm(db) + 1e-9)
-                ends = [(i, j, np.hypot(*np.subtract(a["path_m"][i], b["path_m"][j]))) for i in (0, 1) for j in (0, 1)]
+                # orient both so that a ends and b starts at the closest pair of end points; compare the end segments
+                ends = [(i, j, np.hypot(*np.subtract(a["path_m"][i], b["path_m"][j]))) for i in (0, -1) for j in (0, -1)]
                 i, j, gap = min(ends, key=lambda q: q[2])
+                pa = a["path_m"][::-1] if i == 0 else list(a["path_m"]); pb = b["path_m"][::-1] if j == -1 else list(b["path_m"])
+                da = np.subtract(pa[-1], pa[-2]); db = np.subtract(pb[1], pb[0])
+                cosang = abs(np.dot(da, db)) / (np.linalg.norm(da) * np.linalg.norm(db) + 1e-9)
                 if cosang > .98 and gap < 4.0:
-                    pts = [a["path_m"][1 - i], b["path_m"][1 - j]]
+                    pts = pa[:-1] + pb[1:]  # the two facing end points lie on the same straight line; drop them
                     a["path_m"] = pts; xs, ys = [q[0] for q in pts], [q[1] for q in pts]
                     a["center_m"] = [round((min(xs) + max(xs)) / 2, 3), round((min(ys) + max(ys)) / 2, 3), 0.0]
                     a["size_m"] = [round(max(max(xs) - min(xs), .3), 3), round(max(max(ys) - min(ys), .3), 3), 1.0]

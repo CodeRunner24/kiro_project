@@ -69,6 +69,53 @@ class ExtractTests(unittest.TestCase):
             self.assertIn("geometry", e["provenance"])
             self.assertNotIn("asset_path", e)
 
+def dashes(points, dash=14, gap=10, thick=5):
+    """Gray dashed polyline mask (uint8) through the given px points."""
+    mk = np.zeros((750, 1000), np.uint8)
+    for (x0, y0), (x1, y1) in zip(points, points[1:]):
+        L = math.hypot(x1 - x0, y1 - y0); ux, uy = (x1 - x0) / L, (y1 - y0) / L; s = 0.0
+        while s < L:
+            e = min(s + dash, L)
+            cv2.line(mk, (int(x0 + ux * s), int(y0 + uy * s)), (int(x0 + ux * e), int(y0 + uy * e)), 255, thick)
+            s = e + gap
+    return mk
+
+
+class FencePolylineTests(unittest.TestCase):
+    def test_l_shaped_dashed_fence_is_one_polyline_with_corner(self):
+        from extract import entities_from_masks
+        river = np.zeros((750, 1000), np.uint8); river[:, 480:520] = 255
+        fence = dashes([(700, 100), (700, 330), (900, 330)])
+        ents = entities_from_masks(dict(river=[river], fence=[fence]), (100, 75), (750, 1000))
+        fences = [e for e in ents if e["type"] == "fence"]
+        self.assertEqual(len(fences), 1)
+        path = fences[0]["path_m"]
+        self.assertEqual(len(path), 3)
+        corner = min(path, key=lambda p: math.hypot(p[0] - 70, p[1] - 33))
+        self.assertLess(math.hypot(corner[0] - 70, corner[1] - 33), 1.0)
+        ends = sorted([path[0], path[-1]])
+        self.assertLess(math.hypot(ends[0][0] - 70, ends[0][1] - 10), 1.0)
+        self.assertLess(math.hypot(ends[1][0] - 90, ends[1][1] - 33), 1.0)
+
+    def test_l_fence_split_by_road_gap_is_merged(self):
+        from extract import entities_from_masks
+        river = np.zeros((750, 1000), np.uint8); river[:, 480:520] = 255
+        fence = np.maximum(dashes([(700, 100), (700, 330), (760, 330)]), dashes([(800, 330), (900, 330)]))  # 4 m gap (road)
+        ents = entities_from_masks(dict(river=[river], fence=[fence]), (100, 75), (750, 1000))
+        fences = [e for e in ents if e["type"] == "fence"]
+        self.assertEqual(len(fences), 1)
+        self.assertEqual(len(fences[0]["path_m"]), 3)
+        self.assertAlmostEqual(max(p[0] for p in fences[0]["path_m"]), 90.0, delta=1.0)
+
+    def test_straight_dashed_fence_stays_two_points(self):
+        from extract import entities_from_masks
+        river = np.zeros((750, 1000), np.uint8); river[:, 480:520] = 255
+        ents = entities_from_masks(dict(river=[river], fence=[dashes([(100, 600), (400, 600)])]), (100, 75), (750, 1000))
+        (f,) = [e for e in ents if e["type"] == "fence"]
+        self.assertEqual(len(f["path_m"]), 2)
+        self.assertAlmostEqual(abs(f["path_m"][1][0] - f["path_m"][0][0]), 30.0, delta=0.8)
+
 
 if __name__ == "__main__":
-    unittest.main(verbosity=2)
+    unittest.main()
+

@@ -28,3 +28,8 @@ apps/studio/.states/
 apps/studio/uploaded_files/
 apps/studio/sessions/
 runtime/
+
+# rendered RL video runs: raw frames and engine logs are large runtime data; mp4, contact sheet and record.json are kept
+experiments/rl_video/artifacts/*/frames/
+experiments/rl_video/artifacts/*/engine*.log
+experiments/rl_worlds/artifacts/**/engine*.log

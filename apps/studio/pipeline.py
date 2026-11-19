@@ -82,9 +82,27 @@ def load_drawing(sess, src_path, name="drawing"):
                 img = cv2.resize(img, (1000, 750)); note = "çerçeve bulunamadı; görselin tamamı kullanıldı"
         except Exception:
             img = cv2.resize(img, (1000, 750)); note = "çerçeve bulunamadı; görselin tamamı kullanıldı"
+    inner = inner_frame(img)
+    if inner is not None:
+        M = cv2.getPerspectiveTransform(np.float32(inner), np.float32([[0, 0], [999, 0], [999, 749], [0, 749]]))
+        img = cv2.warpPerspective(img, M, (1000, 750)); note += "; iç harita çerçevesi bulundu"
     out = sess.path(f"{name}.png"); cv2.imwrite(str(out), img)
     sess.log("drawing", f"Çizim yüklendi ({note})", file=out.name)
     return out, note
+
+
+def inner_frame(img):
+    """A drawn map border inside the paper: largest dark 4-corner contour covering 60-99.9% of the image (else None)."""
+    g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY); dark = cv2.morphologyEx((g < 90).astype(np.uint8) * 255, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    cnts, _ = cv2.findContours(dark, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE); A = img.shape[0] * img.shape[1]; best = None
+    for c in cnts:
+        ap = cv2.approxPolyDP(c, .02 * cv2.arcLength(c, True), True); a = cv2.contourArea(ap)
+        if len(ap) == 4 and .6 * A < a < .999 * A and (best is None or a > best[0]):
+            best = (a, ap.reshape(4, 2))
+    if best is None:
+        return None
+    q = best[1].astype(np.float32); s = q.sum(1); d = np.diff(q, axis=1).ravel()
+    return [q[s.argmin()], q[d.argmin()], q[s.argmax()], q[d.argmax()]]  # tl, tr, br, bl
 
 
 # ---------- 2. interpretation ----------

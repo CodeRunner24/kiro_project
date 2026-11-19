@@ -189,6 +189,34 @@ def run(image_path, out):
             if j is None: uniq.append(mk)
             else: uniq[j] = np.maximum(uniq[j], mk)
         kept[typ] = uniq
+    # Fence masks are gray dashes: drop coloured pixels (e.g. a roof edge SAM included), then grow along the dashed line
+    # with dash-sized gray pieces next to it (Gemma's box may end before the line does). Pixels only, no model coordinates.
+    if kept.get("fence"):
+        gray = ((hsv[..., 1] < 45) & (hsv[..., 2] > 60) & (hsv[..., 2] < 200)).astype(np.uint8) * 255
+        n, lab, st, _ = cv2.connectedComponentsWithStats(gray, 8)
+        cen = lambda j: (st[j, 0] + st[j, 2] / 2, st[j, 1] + st[j, 3] / 2)
+        dash = np.isin(lab, [j for j in range(1, n) if 15 <= st[j, 4] <= 900 and max(st[j, 2], st[j, 3]) >= 2 * min(st[j, 2], st[j, 3])
+                             and not (legend and legend[0] <= cen(j)[0] <= legend[2] and legend[1] <= cen(j)[1] <= legend[3])])
+        grown_log = []
+        for k, fm in enumerate(kept["fence"]):
+            fm = cv2.morphologyEx(fm & gray, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8)); before = int(fm.sum() // 255)
+            for _ in range(40):
+                near = cv2.dilate(fm, np.ones((31, 31), np.uint8)) > 0
+                add = np.isin(lab, np.unique(lab[near & dash & (fm == 0)]))
+                add &= ~cv2.dilate(np.maximum.reduce([m for t, ms in kept.items() if t != "fence" for m in ms] or [np.zeros_like(fm)]),
+                                   np.ones((5, 5), np.uint8)).astype(bool)
+                if not add.any():
+                    break
+                fm = np.maximum(fm, add.astype(np.uint8) * 255)
+            kept["fence"][k] = fm; grown_log.append(dict(px_before=before, px_after=int(fm.sum() // 255)))
+        kept["fence"] = [fm for fm in kept["fence"] if fm.sum() > 0]
+        if not kept["fence"]: kept.pop("fence")
+        log["fence_gray_and_grow"] = grown_log
+    # A house mask never includes a fence drawn around it.
+    if kept.get("house") and kept.get("fence"):
+        fence_zone = cv2.dilate(np.maximum.reduce(kept["fence"]), np.ones((9, 9), np.uint8))
+        kept["house"] = [cv2.morphologyEx(hm & ~fence_zone, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)) for hm in kept["house"]]
+        kept["house"] = [hm for hm in kept["house"] if hm.sum() > 0]
     # A "tower" mask that touches a house mask is that house's roof (deterministic merge).
     if kept.get("house") and kept.get("tower"):
         houses = [cv2.dilate(hm, np.ones((9, 9), np.uint8)) for hm in kept["house"]]; towers = []

@@ -13,6 +13,13 @@
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "Misc/SecureHash.h"
+#include "Camera/CameraActor.h"
+#include "Camera/CameraComponent.h"
+#include "Kismet/GameplayStatics.h"
+#include "UnrealClient.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "Materials/MaterialInterface.h"
 #include "Serialization/JsonWriter.h"
 
 USketchRLComponent::USketchRLComponent()
@@ -25,6 +32,7 @@ void USketchRLComponent::BeginPlay()
     Super::BeginPlay();
     FParse::Value(FCommandLine::Get(),TEXT("SketchRLPort="),Port);
     SetComponentTickEnabled(Port>0 && Port<=65535);
+    FParse::Value(FCommandLine::Get(),TEXT("SketchRecordDir="),RecordDir);
     if (Port>0) UE_LOG(LogTemp,Display,TEXT("SketchRL enabled: loopback:%d, 4 physics frames per action"),Port);
 }
 void USketchRLComponent::EndPlay(const EEndPlayReason::Type Reason)
@@ -41,6 +49,7 @@ void USketchRLComponent::Fail(const TCHAR* Message)
 void USketchRLComponent::TickComponent(float Dt,ELevelTick Type,FActorComponentTickFunction* Fn)
 {
     Super::TickComponent(Dt,Type,Fn); ++Frame; SimulationTime+=Dt;
+    if (!RecordDir.IsEmpty()) if (auto* Ch=Cast<ACharacter>(GetOwner())) UpdateChase(Ch,Dt);
     if (--Remaining<=0 && !Exchange()) return;
     if (auto* C=Cast<ACharacter>(GetOwner()))
         C->AddMovementInput(FVector(Action.X,Action.Y,0),1.0f);
@@ -211,4 +220,41 @@ bool USketchRLComponent::Exchange()
     }
     else { Fail(TEXT("Unknown trainer command")); return false; }
     return true;
+}
+
+void USketchRLComponent::UpdateChase(ACharacter* C,float Dt)
+{
+    auto* Cam=C->FindComponentByClass<UCameraComponent>();
+    if (!Cam) return;
+    if (!Chase)
+    {
+        Chase=reinterpret_cast<ACameraActor*>(C);  // marker: body + camera set up once
+        Cam->bUsePawnControlRotation=false; Cam->SetUsingAbsoluteLocation(true); Cam->SetUsingAbsoluteRotation(true); Cam->SetFieldOfView(75.f);
+        // Visible tester body for recordings only (collision stays the character capsule).
+        auto* Mat=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/SketchWorld/Materials/M_Roof.M_Roof"));
+        auto Part=[&](const TCHAR* Mesh,FVector Loc,FVector Scale)
+        {
+            auto* P=NewObject<UStaticMeshComponent>(C); P->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,Mesh));
+            P->SetupAttachment(C->GetRootComponent()); P->RegisterComponent(); P->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+            P->SetRelativeLocation(Loc); P->SetRelativeScale3D(Scale); if (Mat) P->SetMaterial(0,Mat);
+        };
+        Part(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"),FVector(0,0,-15),FVector(.55,.55,1.2));
+        Part(TEXT("/Engine/BasicShapes/Sphere.Sphere"),FVector(0,0,70),FVector(.42,.42,.42));
+        Cam->SetWorldLocation(C->GetActorLocation()+FVector(-650,0,330));
+    }
+    if (auto* PC=UGameplayStatics::GetPlayerController(this,0))
+    {
+        if (PC->GetViewTarget()!=C) { PC->bAutoManageActiveCameraTarget=false; PC->SetViewTarget(C); }
+        if (RecordIndex%60==0) UE_LOG(LogTemp,Display,TEXT("SketchRecord PC=%s pawn=%s view=%s owner=%s cam=%s"),*PC->GetName(),PC->GetPawn()?*PC->GetPawn()->GetName():TEXT("none"),
+            PC->GetViewTarget()?*PC->GetViewTarget()->GetName():TEXT("none"),*C->GetName(),*Cam->GetComponentLocation().ToString());
+    }
+    else if (RecordIndex%60==0) UE_LOG(LogTemp,Display,TEXT("SketchRecord no player controller"));
+    const FVector V=C->GetVelocity()*FVector(1,1,0);
+    if (V.Size()>50) ChaseDir=FMath::Lerp(ChaseDir,V.GetSafeNormal(),FMath::Clamp(Dt*2.5f,0.f,1.f)).GetSafeNormal();
+    const FVector Target=C->GetActorLocation()+FVector(0,0,60);
+    const FVector Eye=Target-ChaseDir*650+FVector(0,0,330);
+    Cam->SetWorldLocation(FMath::Lerp(Cam->GetComponentLocation(),Eye,FMath::Clamp(Dt*4.f,0.f,1.f)));
+    Cam->SetWorldRotation((Target-Cam->GetComponentLocation()).Rotation());
+    if (Frame%2==0)  // 15 frames per simulated second at -fps=30
+        FScreenshotRequest::RequestScreenshot(RecordDir/FString::Printf(TEXT("frame_%05d.png"),RecordIndex++),false,false);
 }

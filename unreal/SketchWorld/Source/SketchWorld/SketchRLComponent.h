@@ -21,6 +21,11 @@ private:
     double SimulationTime=0;
     FVector2D Action=FVector2D::ZeroVector;
     FString Scene=TEXT("baseline.json");
+    FString RecordDir;                 // -SketchRecordDir=: chase-camera frames for video (rendering builds only)
+    int32 RecordIndex=0;
+    FVector ChaseDir=FVector(1,0,0);
+    TObjectPtr<class ACameraActor> Chase=nullptr;
+    void UpdateChase(class ACharacter* C, float Dt);
     bool Exchange();
     void Fail(const TCHAR* Message);
 };
