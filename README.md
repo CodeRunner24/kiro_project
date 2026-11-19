@@ -70,7 +70,7 @@ PPO alone never learned to jump. Behaviour cloning from 240 demonstrations of th
 | Concave forest outline IoU | 0.912 | 0.044 (mask covered the paper around the forest) |
 | Kidney lake outline IoU | 0.887 | 0.596 |
 | Identity across revision a → b (river widened 6 → 9 m, one house moved 1.5 m) | 7/7 correct, 0 ambiguous, 0 adds/deletes | — |
-| Unreal playtest r1 / r2 (ppo and hand-written reactive, seed 0) | both 15/15 and bridge crossed in r1 and r2 | — |
+| Unreal playtest r1 / r2 (ppo and hand-written reactive, NullRHI, seed 0; 18.0 s / 15.1 s wall) | both 15/15 and bridge crossed in r1 and r2 | — |
 
 **Rendered RL videos** (same frozen policy, seed 0): [drawing 3 success](experiments/rl_video/artifacts/drawing3_ppo/drawing3_ppo.mp4), [wider river: fall](experiments/rl_video/artifacts/revb_r2_wide_river/revb_r2_wide_river.mp4), [longer bridge: success](experiments/rl_video/artifacts/revb_r3_bridge_fixed/revb_r3_bridge_fixed.mp4).
 
