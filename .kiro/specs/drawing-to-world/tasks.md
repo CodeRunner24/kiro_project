@@ -14,7 +14,7 @@
   - _Requirements: 4.2_
 - [x] 7. Unreal automation tests green after the yaw change (3/3; tests now read world location)
 - [ ] 8. Perspective / third-person capture camera and `capture_view` MCP tool
-- [ ] 9. Curved river and forest polygons (schema v3)
+- [ ] 9. Curved river and forest polygons (schema v3): contract, Unreal and playtest consumers done (see drawing-intelligence-v3 tasks 1-4); extraction open
 - [ ] 10. Revision from a second drawing (river widened in the drawing) → patch, RL fail, Kiro fix, RL pass
 - [x] 11. Hybrid geometry (`apps/sketch_to_world/hybrid.py`): SAM 3.1 drafts → Gemma verifies/rejects + lists missing → SAM box refine. Drawing 2 mean IoU: Gemma boxes 0.53, Gemma grid+structured 0.67, CV 0.83, hybrid 0.95 (one run each)
 - [x] 11b. Drawn tree positions (`tree_points_m`, C++ + Python contract); 4 drawn trees placed in Unreal

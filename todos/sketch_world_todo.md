@@ -332,3 +332,13 @@ Devam noktası: `experiments/combined_scene_route/README.md`; mevcut ham yanıt�
 - [x] Unreal Editor'ün kendi MCP sunucusu (UE 5.8 `ModelContextProtocol` + `AllToolsets`, yalnız Editor hedefi) SketchWorld'de açıldı; port 8001 (`Config/DefaultEditorPerProjectUserSettings.ini`), `.kiro/settings/mcp.json` içinde `unreal-mcp`. Kiro bağlandı: `get_current_level` → `/Game/SketchWorld/Maps/Demo`, `find_actors` 14 aktör döndü. Derleme ve 3/3 Unreal otomasyon testi eklentiler açıkken geçti.
 - [ ] Level Doctor agent'ını gerçek oturumda çalıştır, oturumu kaydet.
 - [ ] Gerçek el çizimi + telefon fotoğrafı (kullanıcı), sonra demo videosu ve Devpost metni.
+
+## Sahne sözleşmesi v3: kıvrımlı nehir ve sınır çokgenleri — 19 Kasım 2026 (R-12, R-13)
+
+- [x] Yeni spec'ler: `drawing-intelligence-v3` (R-12/13/14, R-19a/b), `live-editor` (R-15), `playable-level` (R-16), `studio-experience` (R-18, R-19c); `rl-playtest` içine R-17. `cpp-build-reminder` hook'u eklendi.
+- [x] Dünya deposu artık `revision.diff`'in ürettiği geometri alanlarını (`yaw_deg`, `path_m`, `width_m`, `tree_points_m`, `outline_m`) kabul ediyor; doğrulama yine sözleşmeden geçiyor (2 yeni test).
+- [x] Şema 3, C++ ayrıştırıcı ve Python aynasında aynı kurallar ve aynı mesajlarla: nehirde `path_m` + sabit `width_m` (y=0'dan dünya yüksekliğine artan y, iki kıyıda kara, bbox yolu kapsar); orman/gölde `outline_m` (3..64 nokta). 8 yeni self-test mutasyonu reddediliyor.
+- [x] Unreal: kıvrımlı nehirde arazi 160 dilim çiftinden kuruluyor (40 m dünya), su görseli çarpışmasız segment kutuları; L biçimli ormanda 17 gövde çokgen içinde; gölün girintisinde çarpıştırıcı yok. Unreal otomasyon testleri 5/5 geçti (`CurvedRiver`, `OutlinePolygons` yeni).
+- [x] Köprü ön kontrolü, başlangıç kontrolü, köprü geçiş tespiti, sonuç çizimi ve Stüdyo kaplaması yerel nehir merkezini/genişliğini kullanıyor (5 yeni test).
+- [x] Gerçek Unreal oyun testi (NullRHI, 1 koşu, sıfırlama tohumu 0, PPO deterministik, 15,0 s duvar süresi) elle yazılmış `curved_river` fixture'ında: dondurulmuş PPO 10/10 kontrol noktası, el yazımı reaktif referans 10/10; ikisi de terrain_1 → bridge_1 → terrain_1, köprü geçildi. Kanıt: `experiments/drawing_v3/artifacts/contract_check/`.
+- [ ] Sınır: nehir genişliği yol boyunca sabit; nehir yalnız yukarıdan aşağı (y'de monoton) akabiliyor; tek nehir. Dilimler basamaklı kıyı üretir (en fazla 0,25–2 m adım). Fixture'lar çizimden çıkarılmadı; çizimden kıvrımlı nehir/çokgen çıkarımı (FEAT-002) henüz yok.
