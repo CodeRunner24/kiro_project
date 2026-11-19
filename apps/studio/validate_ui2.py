@@ -26,6 +26,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(); page = b.new_page(viewport=dict(width=1600, height=1000))
     errors = []; page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto("http://localhost:3017", wait_until="networkidle"); time.sleep(2)
+    page.get_by_role("radio", name="TR", exact=True).click(); time.sleep(1)  # R-18: English is the default; these selectors are Turkish
     page.locator("input[type=file]").first.set_input_files(str(PHOTO)); time.sleep(1)
     page.get_by_role("button", name="Yükle", exact=True).click(); time.sleep(4)
     page.screenshot(path=str(OUT / "5_photo_uploaded.png"), full_page=True)

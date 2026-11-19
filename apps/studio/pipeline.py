@@ -27,7 +27,7 @@ from revision import diff  # noqa: E402
 from legend import add_reason  # noqa: E402
 from world_store import WorldStore, ToolError, river_bank_polygon  # noqa: E402
 from playtest import Playtests  # noqa: E402
-from kiro_checks import validate_scene  # noqa: E402
+from kiro_checks import validate_scene, VARIANTS, OUTLINE_TYPES  # noqa: E402
 
 SCENES = ROOT / "unreal/SketchWorld/Content/Scenes"
 SESSIONS = ROOT / "runtime/studio_sessions"   # outside the app dir: Reflex dev reload watches apps/studio
@@ -41,7 +41,22 @@ EXAMPLES = {
     "Kroki 2 (eğik köprü, 2 ev)": ROOT / "experiments/report_drawing_2/artifacts/drawing.png",
     "Kroki 2-B (nehir genişletildi)": ROOT / "experiments/report_drawing_2/artifacts/drawing_b.png",
     "Kroki 3 (lejant: kaya, göl, kule, çit, tepe)": ROOT / "experiments/drawing_3/artifacts/drawing.png",
+    "Kroki v3-A (kıvrımlı nehir, kodla çizildi)": ROOT / "experiments/drawing_v3/artifacts/drawing_v3_a.png",
 }
+REV_EXAMPLES = {"Kroki 2-B (nehir genişletildi)": EXAMPLES["Kroki 2-B (nehir genişletildi)"],
+                "Kroki v3-B (kodla çizildi)": ROOT / "experiments/drawing_v3/artifacts/drawing_v3_b.png"}
+# English button labels (the Turkish keys stay the identifiers; none of these is a real hand drawing or phone photo).
+EXAMPLE_EN = {"Kroki 1 (image generation)": "Drawing 1 (image-generated)",
+              "Kroki 2 (eğik köprü, 2 ev)": "Drawing 2 (tilted bridge, 2 houses; image-generated)",
+              "Kroki 2-B (nehir genişletildi)": "Drawing 2-B (wider river; image-generated)",
+              "Kroki 3 (lejant: kaya, göl, kule, çit, tepe)": "Drawing 3 (legend: rock, lake, tower, fence, hill; code-drawn)",
+              "Kroki v3-A (kıvrımlı nehir, kodla çizildi)": "Drawing v3-A (curved river, code-drawn)",
+              "Kroki v3-B (kodla çizildi)": "Drawing v3-B (code-drawn)"}
+VARIANT_THUMBS = HERE / "assets/variants"   # make_thumbnails.py: Unreal captures of the variants_v1 fixture
+# Types a flagged point/region entity may be changed to before the world is built (R-19c). Linear types and the
+# terrain keep their type: their geometry fields do not translate.
+CHANGEABLE_TYPES = ["forest", "meadow", "field", "sand", "lake", "house", "tower", "rock", "hill", "bridge",
+                    "windmill", "watermill", "well", "tent", "stall", "campfire", "lamp"]
 STORE = WorldStore()
 JOBS = Playtests()
 STUDIO_CONTROLLER = "both_jump"  # R-17 measured rule, see experiments/rl_product_jump/README.md
@@ -173,26 +188,40 @@ COLORS = dict(river=(200, 90, 20), bridge=(20, 20, 210), house=(150, 30, 160), f
               rock=(70, 70, 70), lake=(230, 140, 30), tower=(120, 40, 120), fence=(0, 170, 230), hill=(40, 90, 140))
 
 
-def overlay(img, scene, out):
+def _shape(ov, e, px, W, H, col, th):
+    if e["type"] in ("road", "fence"):
+        cv2.polylines(ov, [np.array([px(p) for p in e["path_m"]])], False, col, th + 2, cv2.LINE_AA)
+    elif e["type"] == "river" and river_bank_polygon(e):  # curved river: channel band of width_m (R-12)
+        cv2.polylines(ov, [np.array([px(p) for p in river_bank_polygon(e)])], True, col, th, cv2.LINE_AA)
+    elif e.get("outline_m"):  # schema 3 forest/lake polygon (R-13)
+        cv2.polylines(ov, [np.array([px(p) for p in e["outline_m"]])], True, col, th, cv2.LINE_AA)
+    else:
+        c = px(e["center_m"]); s = (e["size_m"][0] / W * ov.shape[1], e["size_m"][1] / H * ov.shape[0])
+        cv2.polylines(ov, [cv2.boxPoints(((c[0], c[1]), s, e.get("yaw_deg", 0))).astype(int)], True, col, th, cv2.LINE_AA)
+
+
+def overlay(img, scene, out, selected=None):
+    """Extracted entities over the drawing. selected: id drawn with a yellow halo (Studio inspector, R-18).
+    Entities with needs_confirmation (R-19a) get an orange halo and a '?' next to their id."""
     ov = img.copy(); W, H = scene["world_size_m"]
     px = lambda p: (int(p[0] / W * img.shape[1]), int(p[1] / H * img.shape[0]))
     for e in scene["entities"]:
         if e["type"] == "terrain":
             continue
+        if e.get("needs_confirmation"):
+            _shape(ov, e, px, W, H, (0, 140, 255), 9)
+        if e["id"] == selected:
+            _shape(ov, e, px, W, H, (0, 230, 255), 13)
+    for e in scene["entities"]:
+        if e["type"] == "terrain":
+            continue
         col = COLORS.get(e["type"], (0, 0, 0))
-        if e["type"] in ("road", "fence"):
-            cv2.polylines(ov, [np.array([px(p) for p in e["path_m"]])], False, col, 5, cv2.LINE_AA)
-        elif e["type"] == "river" and river_bank_polygon(e):  # curved river: channel band of width_m (R-12)
-            cv2.polylines(ov, [np.array([px(p) for p in river_bank_polygon(e)])], True, col, 3, cv2.LINE_AA)
-        elif e.get("outline_m"):  # schema 3 forest/lake polygon (R-13)
-            cv2.polylines(ov, [np.array([px(p) for p in e["outline_m"]])], True, col, 3, cv2.LINE_AA)
-        else:
-            c = px(e["center_m"]); s = (e["size_m"][0] / W * img.shape[1], e["size_m"][1] / H * img.shape[0])
-            cv2.polylines(ov, [cv2.boxPoints(((c[0], c[1]), s, e.get("yaw_deg", 0))).astype(int)], True, col, 3, cv2.LINE_AA)
+        _shape(ov, e, px, W, H, col, 3)
         for t in e.get("tree_points_m", []):
             cv2.drawMarker(ov, px(t), (20, 90, 20), cv2.MARKER_CROSS, 18, 3)
-        lab = px(e["center_m"]); cv2.putText(ov, e["id"], (lab[0] - 40, lab[1] - 8), cv2.FONT_HERSHEY_SIMPLEX, .6, (255, 255, 255), 4, cv2.LINE_AA)
-        cv2.putText(ov, e["id"], (lab[0] - 40, lab[1] - 8), cv2.FONT_HERSHEY_SIMPLEX, .6, col, 2, cv2.LINE_AA)
+        name = e["id"] + (" ?" if e.get("needs_confirmation") else "")
+        lab = px(e["center_m"]); cv2.putText(ov, name, (lab[0] - 40, lab[1] - 8), cv2.FONT_HERSHEY_SIMPLEX, .6, (255, 255, 255), 4, cv2.LINE_AA)
+        cv2.putText(ov, name, (lab[0] - 40, lab[1] - 8), cv2.FONT_HERSHEY_SIMPLEX, .6, col, 2, cv2.LINE_AA)
     if scene.get("route_m"):
         cv2.polylines(ov, [np.array([px(p) for p in scene["route_m"]])], False, (230, 0, 230), 3, cv2.LINE_AA)
     cv2.imwrite(str(out), ov)
@@ -216,6 +245,142 @@ def edit_entity(sess, entity_id, field, value):
     return scene
 
 
+def _scene(sess):
+    return json.loads(sess.path("scene.json").read_text(encoding="utf-8"))
+
+
+def _save_scene(sess, scene):
+    err = validate_scene(scene)
+    if err:
+        raise DrawingError(err)
+    sess.path("scene.json").write_text(json.dumps(scene, indent=2, ensure_ascii=False), encoding="utf-8")
+    overlay(cv2.imread(str(sess.path("drawing.png"))), scene, sess.path("overlay.png"))
+
+
+def select_overlay(sess, entity_id):
+    """Overlay with one entity highlighted (Studio linked selection, R-18). Returns the png path."""
+    out = sess.path("overlay_selected.png")
+    overlay(cv2.imread(str(sess.path("drawing.png"))), _scene(sess), out, entity_id)
+    return out
+
+
+# ---------- 2b. human in the loop (R-19c) ----------
+def confirmations(scene):
+    """Entities the extraction flagged (R-19a) and the user has not confirmed yet: [(id, type, reason)]."""
+    return [dict(id=e["id"], type=e["type"], reason=e.get("confirmation_reason", "")) for e in scene["entities"]
+            if e.get("needs_confirmation")]
+
+
+def confirm_entity(sess, entity_id):
+    scene = _scene(sess); e = next(x for x in scene["entities"] if x["id"] == entity_id)
+    e["needs_confirmation"] = False
+    e.setdefault("provenance", {})["confirmation"] = f"user confirmed ({e.get('confirmation_reason', '')})"
+    _save_scene(sess, scene)
+    sess.log("confirm", f"Kullanıcı onayladı: {entity_id} ({e['type']})")
+    return scene
+
+
+def change_type(sess, entity_id, new_type):
+    """User correction of a flagged point/region entity before the world exists. The entity gets the next free id of the
+    new type (no world identity exists yet); fields the new type does not allow are dropped; the contract re-validates."""
+    if new_type not in CHANGEABLE_TYPES:
+        raise DrawingError(f"type must be one of {CHANGEABLE_TYPES}")
+    scene = _scene(sess); e = next(x for x in scene["entities"] if x["id"] == entity_id)
+    if e["type"] not in CHANGEABLE_TYPES:
+        raise DrawingError(f"{e['type']} keeps its type (its geometry fields do not translate)")
+    old = e["type"]
+    taken = {x["id"] for x in scene["entities"]}; i = 1
+    while f"{new_type}_{i}" in taken:
+        i += 1
+    e.update(id=f"{new_type}_{i}", type=new_type, needs_confirmation=False)
+    if new_type != "forest":
+        e.pop("tree_points_m", None)
+    if new_type not in OUTLINE_TYPES:
+        e.pop("outline_m", None)
+    if new_type not in ("house", "bridge", "tower", "rock"):
+        e.pop("yaw_deg", None)
+    if e.get("variant") not in VARIANTS.get(new_type, []):
+        e.pop("variant", None)
+    if new_type == "hill":
+        e["size_m"][2] = min(e["size_m"][2], round(0.35 * min(e["size_m"][:2]), 2))
+    e.setdefault("provenance", {})["type"] = f"user changed type {old} -> {new_type} (was {entity_id})"
+    _save_scene(sess, scene)
+    sess.log("confirm", f"Kullanıcı türü değiştirdi: {entity_id} ({old}) → {e['id']} ({new_type})")
+    return e["id"]
+
+
+def variant_groups(scene):
+    """One choice group per type present that has look variants: type, entity ids, the current common variant ('' = standard)."""
+    out = []
+    for typ, options in VARIANTS.items():
+        ents = [e for e in scene["entities"] if e["type"] == typ]
+        if ents:
+            cur = {e.get("variant", "") for e in ents}
+            out.append(dict(type=typ, ids=[e["id"] for e in ents], options=list(options), current=cur.pop() if len(cur) == 1 else "mixed",
+                            user_choice=any(e.get("provenance", {}).get("variant") == "user_choice" for e in ents)))
+    return out
+
+
+def thumb_name(typ, variant):
+    return f"{'ground' if typ in ('terrain', 'meadow') else typ}_{variant}.png"
+
+
+def set_variant(sess, typ, variant, built=False):
+    """The user's look choice for every entity of a type (R-19c). Stored in the interpretation with provenance
+    'user_choice'; create_world turns it into a world-store override, and if the world exists it is recorded at once,
+    so later drawing revisions never silently overwrite it. variant '' = standard look (only before the world exists)."""
+    if variant and variant not in VARIANTS.get(typ, []):
+        raise DrawingError(f"variant for {typ} must be one of: {', '.join(VARIANTS.get(typ, [])) or 'none'}")
+    if built and not variant:
+        raise DrawingError("The standard look can be restored only before the world is built; pick a variant")
+    scene = _scene(sess); ids = []
+    for e in scene["entities"]:
+        if e["type"] == typ:
+            prov = e.setdefault("provenance", {})
+            if variant:
+                e["variant"] = variant; prov["variant"] = "user_choice"
+            else:
+                e.pop("variant", None); prov.pop("variant", None)
+            ids.append(e["id"])
+    _save_scene(sess, scene)
+    if built:
+        world = world_name(sess)
+        for e in STORE.effective(world)["entities"]:
+            if e["type"] == typ:
+                STORE.record_manual_edit(world, e["id"], "variant", variant, source="user_choice")
+    sess.log("choice", f"Kullanıcı seçimi: {typ} görünümü = {variant or 'standart'} ({', '.join(ids)})"
+             + (" — dünyaya kullanıcı seçimi olarak kaydedildi" if built else ""), type=typ, variant=variant, ids=ids)
+    return ids
+
+
+# ---------- 2c. written height notes (R-13 stretch, apps/sketch_to_world/notes.py) ----------
+def read_height_notes(sess):
+    """One Gemma call reads the written notes; code parses heights and picks the house within 8 m. Raw reply:
+    <session>/notes/notes.gemma.json (never edited); derived: notes.checked.json. Returns the suggestions."""
+    from notes import attach_heights, read_notes
+    out = sess.path("notes"); t = time.perf_counter()
+    notes = read_notes(sess.path("drawing.png"), out)
+    sugg = attach_heights(_scene(sess), notes)
+    (out / "notes.checked.json").write_text(json.dumps(dict(notes=notes, suggestions=sugg), indent=2, ensure_ascii=False), encoding="utf-8")
+    sess.log("notes", f"Gemma notları okudu ({round(time.perf_counter() - t, 1)} s): {len(notes)} not, {len(sugg)} yükseklik önerisi")
+    return sugg
+
+
+def height_suggestions(sess):
+    p = sess.path("notes") / "notes.checked.json"
+    return json.loads(p.read_text(encoding="utf-8"))["suggestions"] if p.exists() else []
+
+
+def confirm_height(sess, entity_id):
+    s = next(x for x in height_suggestions(sess) if x["house_id"] == entity_id)
+    scene = _scene(sess); e = next(x for x in scene["entities"] if x["id"] == entity_id)
+    e["size_m"][2] = s["height_m"]
+    e.setdefault("provenance", {})["height"] = f"user confirmed note '{s['note_text']}' ({s['source']})"
+    _save_scene(sess, scene)
+    sess.log("edit", f"Kullanıcı yüksekliği onayladı: {entity_id} = {s['height_m']} m (not '{s['note_text']}')")
+    return scene
+
+
 # ---------- 3. world ----------
 def world_name(sess):
     return f"studio_{sess.id}"
@@ -229,8 +394,14 @@ def create_world(sess):
     if name in STORE.list():
         shutil.rmtree(Path(STORE.folder) / name)
     info = STORE.create(name, fixture)
-    sess.log("world", f"Dünya oluşturuldu: {name} r{info['revision']}, {len(info['entities'])} nesne")
-    return info
+    chosen = [e for e in scene["entities"] if e.get("variant") and e.get("provenance", {}).get("variant") == "user_choice"]
+    for e in chosen:  # R-19c: look choices become user overrides, kept across drawing revisions
+        STORE.record_manual_edit(name, e["id"], "variant", e["variant"], source="user_choice")
+    sess.path("timeline.json").unlink(missing_ok=True)
+    unconfirmed = len(confirmations(scene))
+    sess.log("world", f"Dünya oluşturuldu: {name} r{info['revision']}, {len(info['entities'])} nesne"
+             + (f", {len(chosen)} kullanıcı seçimi" if chosen else "") + (f", {unconfirmed} onaylanmamış" if unconfirmed else ""))
+    return STORE.inspect(name) if chosen else info
 
 
 def render(sess, label):
@@ -254,6 +425,37 @@ def render(sess, label):
     dst = sess.path(f"render_{label}.png"); shutil.copy(png, dst)
     sess.log("render", f"Unreal görüntüsü ({round(time.perf_counter() - t, 1)} s)", file=dst.name)
     return dst
+
+
+def editor_status(timeout=3):
+    """(reachable, reason): is the SketchWorld Unreal Editor's own MCP server answering (R-15)?"""
+    from unreal_editor import UnrealEditor, EditorUnavailable
+    try:
+        UnrealEditor(timeout=timeout).call("editor_toolset.toolsets.scene.SceneTools", "get_current_level")
+        return True, ""
+    except EditorUnavailable:
+        return False, "Unreal Editor is closed (its MCP server on 127.0.0.1:8001 does not answer). Open unreal/SketchWorld/SketchWorld.uproject."
+    except Exception as e:  # editor answered but the tool failed
+        return False, f"Unreal Editor MCP error: {str(e)[:160]}"
+
+
+def editor_show(sess):
+    """'Show in Unreal Editor' (R-15): sync the effective world into the open editor level (stable ids, transient actors),
+    verify the actor labels, then capture the engine-rendered viewport. A sync is not a playtest."""
+    from editor_sync import EditorSync
+    scene = STORE.effective(world_name(sess)); sync = EditorSync()
+    r = sync.sync(scene)
+    if "error" in r:
+        raise RuntimeError(f"{r['error']}: {r['message']}")
+    out = sess.path(f"editor_r{scene['scene_revision']}_{int(time.time())}.png")
+    cap = sync.capture(scene["world_size_m"], "perspective", out_path=str(out))
+    if "error" in cap:
+        raise RuntimeError(f"{cap['error']}: {cap['message']}")
+    s = r.get("summary") or {}
+    sess.log("editor", f"Unreal Editor'e aktarıldı r{scene['scene_revision']}: doğrulandı={r['verified']}, "
+             f"eksik {len(r['missing'])}, fazla {len(r['extra'])}, {r['wall_s']} s; görüntü sha256 {cap['sha256'][:12]}",
+             verified=r["verified"], summary=s, capture=cap)
+    return out, r, cap
 
 
 def play_command(fixture):
@@ -283,14 +485,21 @@ def _route(sess):
     return route
 
 
-def start_playtest(sess, level_job=None):
-    """level_job (a finished train_on_level job for this revision) runs 'both_level': frozen ppo_jump vs the level copy."""
+TESTERS = ("both", "both_jump")  # R-18 tester choice: walking tester / jumping tester (each: learned PPO + hand-written reference)
+
+
+def start_playtest(sess, level_job=None, controller=None):
+    """level_job (a finished train_on_level job for this revision) runs 'both_level': frozen ppo_jump vs the level copy.
+    controller: 'both' (walking) or 'both_jump' (jumping); default STUDIO_CONTROLLER."""
     scene = STORE.effective(world_name(sess)); route = _route(sess)
+    controller = controller or STUDIO_CONTROLLER
+    if controller not in TESTERS:
+        raise ToolError(f"tester must be one of {TESTERS}")
     # R-17: both_jump (learned BC+PPO jump policy + hand-written jump reference); the rule and its numbers are in
     # experiments/rl_product_jump/README.md. MCP run_playtest keeps 'both' as its default.
-    job = JOBS.start(world_name(sess), scene["scene_revision"], scene, route, "both_level" if level_job else STUDIO_CONTROLLER,
+    job = JOBS.start(world_name(sess), scene["scene_revision"], scene, route, "both_level" if level_job else controller,
                      runs=STUDIO_RUNS, seed=STUDIO_SEED, level_job=level_job)
-    sess.log("playtest", f"Gerçek Unreal testi başladı (r{scene['scene_revision']}, {STUDIO_RUNS} koşu, seed {STUDIO_SEED})", job=job)
+    sess.log("playtest", f"Gerçek Unreal testi başladı (r{scene['scene_revision']}, {controller}, {STUDIO_RUNS} koşu, seed {STUDIO_SEED})", job=job)
     return job
 
 
@@ -307,22 +516,69 @@ def playtest_status(job):
     return JOBS.status(job)
 
 
-def playtest_cards(result):
+def playtest_cards(result, lang="tr"):
     """R-17 report v2: one result card per controller from result.json 'summary' (k/N, median time, fall points)."""
-    cards = []
+    tr = lang == "tr"; cards = []
     for s in result.get("summary", []):
         learned = s["controller"].startswith("ppo")
-        name = ("PPO (öğrenilmiş)" if learned else "Referans (elle yazılmış, RL değil)") + (" + zıplama" if "_jump" in s["controller"] else "")
+        if tr:
+            name = ("PPO (öğrenilmiş)" if learned else "Referans (elle yazılmış, RL değil)") + (" + zıplama" if "_jump" in s["controller"] else "")
+        else:
+            name = ("PPO (learned)" if learned else "Reference (hand-written, not RL)") + (" + jump" if "_jump" in s["controller"] else "")
         if s["controller"].endswith("_level"):
-            name += ", bu dünyada eğitildi (aynı dünyada eğitildi ve test edildi, genelleme değil)"
+            name += (", bu dünyada eğitildi (aynı dünyada eğitildi ve test edildi, genelleme değil)" if tr else
+                     ", trained on this world (trained and tested on the same world, not generalization)")
         t = s["success_sim_s"]
         falls = "; ".join(f"({f['last_support_m'][0]:.1f}, {f['last_support_m'][1]:.1f})" + (f" → {f['fell_into']}" if f.get("fell_into") else "")
                           for f in s["fall_points"] if f.get("last_support_m")) or "–"
+        median = "medyan" if tr else "median"
         cards.append(dict(controller=name, result="success" if s["successes"] == s["runs"] else "fall" if s["falls"] else "timeout",
-                          kn=f"{s['successes']}/{s['runs']} koşu, seed {result['metadata'].get('seed', 0)}",
-                          sim=f"medyan {t['median']:.1f} s ({t['min']:.1f}–{t['max']:.1f})" if t else "–",
+                          kn=f"{s['successes']}/{s['runs']} {'koşu' if tr else 'runs'}, seed {result['metadata'].get('seed', 0)}",
+                          sim=f"{median} {t['median']:.1f} s ({t['min']:.1f}–{t['max']:.1f})" if t else "–",
                           falls=falls, crossed=f"{s['bridge_crossed_runs']}/{s['runs']}", jumps=str(s["jumps"])))
     return cards
+
+
+def playtest_badge(result, lang="en"):
+    """Short timeline badge from result.json 'summary' (R-18): per controller crossed k/N, fell at x=…, or timeout.
+    'crossed' is used only when every run reached the goal; the x is the last grounded point of the first fall."""
+    tr = lang == "tr"; parts = []; worst = "success"
+    for s in result.get("summary", []):
+        who = "PPO" if s["controller"].startswith("ppo") else ("ref" if not tr else "referans")
+        kn = f"{s['successes']}/{s['runs']}"
+        if s["successes"] == s["runs"]:
+            parts.append(f"{who} {'geçti' if tr else 'crossed'} {kn}")
+        elif s["falls"]:
+            f = next((f for f in s["fall_points"] if f.get("last_support_m")), None)
+            at = f" x={f['last_support_m'][0]:.1f}" if f else ""
+            parts.append(f"{who} {kn}, {'düştü' if tr else 'fell at'}{at}"); worst = "fall"
+        else:
+            parts.append(f"{who} {kn}, {'zaman aşımı' if tr else 'timeout'}"); worst = "fall" if worst == "fall" else "timeout"
+    return " · ".join(parts), worst
+
+
+def record_timeline(sess, revision, job, result):
+    """Store one playtest per revision for the Studio timeline (the latest test of a revision wins)."""
+    p = sess.path("timeline.json"); items = json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
+    items = [x for x in items if x["revision"] != revision]
+    items.append(dict(revision=revision, job=job, summary=result.get("summary", []), metadata=dict(seed=result["metadata"].get("seed", 0))))
+    p.write_text(json.dumps(sorted(items, key=lambda x: x["revision"]), indent=2), encoding="utf-8")
+    return items
+
+
+def timeline(sess, lang="en"):
+    """[{revision, badge, cls, job}] for r1..rN of the session world; revisions without a playtest say so."""
+    p = sess.path("timeline.json"); items = {x["revision"]: x for x in (json.loads(p.read_text(encoding="utf-8")) if p.exists() else [])}
+    name = world_name(sess)
+    n = STORE.revision(name) if name in STORE.list() else 0
+    out = []
+    for r in range(1, n + 1):
+        if r in items:
+            text, cls = playtest_badge(items[r], lang)
+            out.append(dict(revision=f"r{r}", badge=text, cls=cls, job=items[r]["job"]))
+        else:
+            out.append(dict(revision=f"r{r}", badge="test yok" if lang == "tr" else "not tested", cls="none", job=""))
+    return out
 
 
 def record_video(sess):
@@ -358,12 +614,19 @@ def plan_revision(sess, img_path, world_m, mode):
         for m in ambiguous:
             add_reason(by_id[m["new_extraction_id"]], "ambiguous identity match with the previous revision (R-14)")
         sub.path("scene.json").write_text(json.dumps(new, indent=2, ensure_ascii=False), encoding="utf-8")
-    sess.path("revision_plan.json").write_text(json.dumps(dict(ops=ops, matches=matches, ambiguous=ambiguous, expected=old["scene_revision"]), indent=2),
+    sess.path("revision_plan.json").write_text(json.dumps(dict(ops=ops, matches=matches, ambiguous=ambiguous, expected=old["scene_revision"],
+                                                               conflicts=prev.get("conflicts", []),
+                                                               preserved=STORE.inspect(world_name(sess))["user_override_sources"]), indent=2),
                                                encoding="utf-8")
     shutil.copy(sub.path("overlay.png"), sess.path("revision_overlay.png"))
     amb = f"; belirsiz eşleşme: {', '.join(m['new_extraction_id'] + '→' + m['old_id'] for m in ambiguous)}" if ambiguous else ""
     sess.log("revision", f"İkinci çizim karşılaştırıldı: {len(ops)} değişiklik{amb}", ops=ops, ambiguous=ambiguous)
     return ops, prev
+
+
+def revision_plan(sess):
+    p = sess.path("revision_plan.json")
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
 def apply_revision(sess, on_conflict="fail"):
@@ -379,6 +642,12 @@ def suggest_bridge_fix(sess):
         b = next(e for e in w["entities"] if e["id"] == c["bridge"])
         return [dict(op="update", id=b["id"], set=dict(size_m=[round(c["min_length_to_reach_both_banks_m"] + 5, 2), *b["size_m"][1:]]))], c
     return [], None
+
+
+def mcp_fix_call(sess, ops):
+    """The same fix as a sketch-world MCP call, for the Kiro agent to run (the Studio cannot drive the agent)."""
+    return (f"apply_scene_patch(world=\"{world_name(sess)}\", expected_revision={STORE.revision(world_name(sess))}, "
+            f"operations={json.dumps(ops)}, mode=\"preview\")")
 
 
 def apply_ops(sess, ops):

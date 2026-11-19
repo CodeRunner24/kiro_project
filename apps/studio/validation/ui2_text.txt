@@ -8,11 +8,31 @@ CV
 Unreal 5.8
 PPO
 Kiro MCP
-1
+EN
+EN
+TR
+TR
+✓
 
-Çizim
+Çiz
 
-Kâğıt fotoğrafı yükle ya da hazır bir krokiyle başla.
+✓
+
+Yorumla
+
+✓
+
+Dünya
+
+✓
+
+Test
+
+5
+
+Geliştir
+
+Çiz
 
 Fotoğrafı buraya bırak
 
@@ -20,20 +40,94 @@ JPG / PNG · kırmızı kalemle rota, köşede “WORLD: 60 m x 40 m”
 
 Yükle
 
-ya da örnek:
+ya da örnek (hiçbiri gerçek el çizimi değil):
 
 Kroki 1 (image generation)
 Kroki 2 (eğik köprü, 2 ev)
 Kroki 2-B (nehir genişletildi)
 Kroki 3 (lejant: kaya, göl, kule, çit, tepe)
+Kroki v3-A (kıvrımlı nehir, kodla çizildi)
 
-kâğıt çerçevesi bulundu ve düzeltildi
+Sistemin gördüğü: çizgiler nesneler, pembe çizgi kırmızı rota
 
-2
+Nesneler
+
+İncelemek için bir nesneye tıkla; ‘?’ = onayın gerekiyor.
+
+terrain_1
+
+zemin
+
+river_1
+
+nehir
+
+bridge_1
+
+köprü
+
+house_1
+
+ev
+
+forest_1
+
+orman
+
+rock_1
+
+kaya
+
+rock_2
+
+kaya
+
+rock_3
+
+kaya
+
+lake_1
+
+göl
+
+tower_1
+
+kule
+
+hill_1
+
+tepe
+
+fence_1
+
+çit
+
+road_1
+
+yol
+
+Unreal görüntüsü
+Unreal görüntüsü
+RL videosu
+RL videosu
+Editör görüntüsü
+Editör görüntüsü
+Test haritası
+Test haritası
+
+Unreal'da göster (~30 s, pencere açılır)
+
+Unreal Editor'de göster
+
+Kendin oyna
+
+Karakterin gözünden video (~45 s, pencere açılır)
+
+Unreal Engine 5.8 — motorun kendi görüntüsü (perspektif)
 
 Yorum
 
-Gemma ölçü notunu okur; geometri CV ya da SAM 3.1 + Gemma denetimiyle çıkar. Yanlışı burada düzelt.
+Gemma ölçü notunu okur; geometri CV ya da SAM 3.1 + Gemma denetimiyle çıkar.
 
 Dünya ölçüsü (m)
 
@@ -52,217 +146,120 @@ Hibrit SAM 3.1 + Gemma · ~40 s
 
 Çizimi yorumla
 
-Sistemin gördüğü: kutular nesneler, pembe çizgi kırmızı rota (9 nokta)
+Yükseklik notlarını oku (Gemma)
 
-id	tür	boyut	açı	malzeme	ağaç	kaynak	
+İsteğe bağlı: Gemma ‘H 6 m’ gibi yazılı notları okur; sayıyı kod çıkarır; sen onaylarsın.
 
+Gerçek fizik testi
 
-river_1
+Öğrenilmiş PPO karakteri ve elle yazılmış referans, çizdiğin kırmızı rotayı Unreal'da yürür.
 
-	nehir	7.2 × 60.0 m	0.0°	
-water
-	
+Test karakteri
 
-	
+Yürüyen karakter
+Yürüyen karakter
+Zıplayan karakter
+Zıplayan karakter
 
-hybrid: SAM 3.1 / CV candidate, verified by Gemma; median pe
+Testi başlat
 
-	
+kontrolcü	başarı	başarılı koşu süresi	düşme noktası (son zemin)	köprüden geçti	zıplama
+PPO (öğrenilmiş) + zıplama	
 
+10/10 koşu, seed 0
 
+	medyan 15.2 s (15.2–15.3)	–	10/10	0
+Referans (elle yazılmış, RL değil) + zıplama	
 
-bridge_1
+10/10 koşu, seed 0
 
-	köprü	14.8 × 3.0 m	-6.0°	
-wood
-	
+	medyan 14.9 s (14.8–15.1)	–	10/10	0
 
-	
-
-hybrid: SAM 3.1 / CV candidate, verified by Gemma; min-area
-
-	
-
-
-
-house_1
-
-	ev	10.0 × 11.1 m	0.0°	
-brick
-	
-
-	
-
-hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox
-
-	
-
-
-
-forest_1
-
-	orman	15.4 × 11.8 m	0.0°	
-grass
-	
-
-5
-
-	
-
-hybrid: SAM 3.1 / CV candidate, verified by Gemma; union of
-
-	
-
-
-
-rock_1
-
-	kaya	5.1 × 5.0 m	0.0°	
-stone
-	
-
-	
-
-hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox
-
-	
-
-
-
-rock_2
-
-	kaya	3.6 × 4.1 m	0.0°	
-stone
-	
-
-	
-
-hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox
-
-	
-
-
-
-rock_3
-
-	kaya	3.8 × 3.8 m	0.0°	
-stone
-	
-
-	
-
-hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox
-
-	
-
-
-
-lake_1
-
-	göl	15.4 × 11.5 m	0.0°	
-water
-	
-
-	
-
-hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox
-
-	
-
-
-
-tower_1
-
-	kule	5.7 × 8.3 m	0.0°	
-stone
-	
-
-	
-
-hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox
-
-	
-
-
-
-hill_1
-
-	tepe	17.2 × 13.2 m	0.0°	
-grass
-	
-
-	
-
-hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox
-
-	
-
-
-
-fence_1
-
-	çit	1.0 × 15.9 m	0.0°	
-wood
-	
-
-	
-
-hybrid: SAM 3.1 / CV candidate, verified by Gemma; dashes jo
-
-	
-
-
-
-fence_2
-
-	çit	2.8 × 2.3 m	0.0°	
-wood
-	
-
-	
-
-hybrid: SAM 3.1 / CV candidate, verified by Gemma; dashes jo
-
-	
-
-
-
-fence_3
-
-	çit	1.1 × 0.3 m	0.0°	
-wood
-	
-
-	
-
-hybrid: SAM 3.1 / CV candidate, verified by Gemma; dashes jo
-
-	
-
-
-
-road_1
-
-	yol	22.1 × 8.6 m	0.0°	
-mud
-	
-
-	
-
-hybrid: SAM 3.1 / CV candidate, verified by Gemma; skeleton
-
-	
-3
+Her kontrolcü 10 kez yürür; koşular yalnız başlangıçta (0,5 m içinde, seed'li) farklıdır. k/N bu dünya ve rota içindir, genel başarı oranı değildir. Haritadaki kırmızı X'ler düşmeden önceki son zemin noktasıdır. Köprü başarısı yalnız kara → köprü → karşı kara sırasıyla sayılır. Düşmek yolun imkânsız olduğunu kanıtlamaz.
 
 Dünya
 
-Onaylanan sahne doğrulanır, sürümlü dünyaya dönüşür ve gerçek Unreal'da açılır.
+Önce seçimlerin; sonra doğrulanan sahne sürümlü dünyaya dönüşür.
+
+Senin seçimlerin
+
+Her tür için bir görünüm seç. Küçük resimler bir test sahnesinin gerçek Unreal görüntüleridir.
+
+Zemin
+
+terrain_1
+
+Standart
+
+Çimen
+
+Çiçekli çayır
+
+Kuru ot
+
+Sonbahar
+
+Orman
+
+forest_1
+
+Standart
+
+Meşe
+
+Çam
+
+Sonbahar
+
+Karışık
+
+Ev
+
+house_1
+
+Standart
+
+Ahşap
+
+Taş
+
+Tuğla
+
+Köprü
+
+bridge_1
+
+Standart
+
+Ahşap
+
+Taş
+
+Yol
+
+road_1
+
+Standart
+
+Toprak
+
+Arnavut kaldırımı
+
+Kule
+
+tower_1
+
+Standart
+
+Kare taş
+
+Altıgen
+
+Onayın gerekiyor
+
+Onaylanacak bir şey yok.
 
 Dünyayı oluştur
-
-Unreal'da göster (~30 s, pencere açılır)
-
-Elle düzenle: ev çatısı/malzeme = taş
 
 revizyon
 
@@ -270,81 +267,71 @@ r1
 
 bridge_1: 14.8 m köprü, 7.2 m nehir — iki kıyıya ulaşıyor (2D ön kontrol)
 
-Unreal Engine 5.8 — motorun kendi görüntüsü (perspektif)
-
-4
-
-Gerçek fizik testi
-
-Öğrenilmiş PPO karakteri ve elle yazılmış referans, çizdiğin kırmızı rotayı Unreal'da yürür.
-
-Testi başlat
-
-kontrolcü	sonuç	oyun süresi	zemin sırası	köprüden geçti
-PPO (öğrenilmiş)	
-
-success
-
-	15.1 s	terrain_1 → bridge_1 → terrain_1	evet
-Referans (elle yazılmış)	
-
-success
-
-	14.9 s	terrain_1 → bridge_1 → terrain_1	evet
-
-Köprü başarısı yalnız kara → köprü → karşı kara sırasıyla sayılır. Düşmek yolun imkânsız olduğunu kanıtlamaz.
-
-Kaydedilen hareket (kuşbakışı)
-
-5
-
 Çizerek geliştir
 
-Kâğıtta değiştir, yeniden yükle: yalnız değişen nesneler güncellenir, elle düzenlemelerin korunur.
+Kâğıtta değiştir, yeniden yükle: yalnız değişen nesneler güncellenir, düzenlemelerin ve seçimlerin korunur.
 
 İkinci çizimi bırak
 
 Karşılaştır
-Örnek: Kroki 2-B
+Örnek: Kroki 2-B (nehir genişletildi)
+Örnek: Kroki v3-B (kodla çizildi)
+
+Test düşerse:
+
+Düzeltme öner
+Öneriyi uygula
+
+Sonra testi yeniden başlat.
+
+Nesne
+
+Soldan bir nesne seç.
+
+Elle düzenle: ev çatısı/malzeme = taş
 
 Laboratuvar defteri
 
 Her adım gerçek çıktısıyla kaydedilir.
 
-03:46:46
+17:56:47
 
 playtest
 
-Gerçek Unreal testi başladı (r1)
+Gerçek Unreal testi başladı (r1, both_jump, 10 koşu, seed 0)
 
-03:46:46
+17:56:47
 
 render
 
-Unreal görüntüsü (37.5 s)
+Unreal görüntüsü (30.5 s)
 
-03:46:06
+17:56:14
 
 world
 
-Dünya oluşturuldu: studio_41dcfb5b92 r1, 15 nesne
+Dünya oluşturuldu: studio_0b11b6d815 r1, 13 nesne
 
-03:46:06
+17:56:13
 
 interpret
 
-Hibrit çıkarım 56.2 s: 14 nesne, rota 9 nokta
+Hibrit çıkarım 67.7 s: 12 nesne, rota 9 nokta
 
-03:45:08
+17:55:04
 
 gemma
 
-Gemma 7.9 s: ölçü notu 'WORLD: 80 m x 60 m', 5 nesne
+Gemma 28.9 s: ölçü notu 'WORLD: 80 m x 60 m', 5 nesne
 
-03:44:56
+17:54:31
 
 drawing
 
-Çizim yüklendi (kâğıt çerçevesi bulundu ve düzeltildi)
+Çizim yüklendi (kâğıt çerçevesi bulundu ve düzeltildi; iç harita çerçevesi bulundu)
 
-Built with Reflex
+Revizyon zaman çizelgesi
+
+r1
+
+PPO geçti 10/10 · referans geçti 10/10

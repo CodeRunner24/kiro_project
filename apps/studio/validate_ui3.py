@@ -26,6 +26,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(); page = b.new_page(viewport=dict(width=1600, height=1000))
     errors = []; page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto("http://localhost:3017", wait_until="networkidle"); time.sleep(2)
+    page.get_by_role("radio", name="TR", exact=True).click(); time.sleep(1)  # R-18: English is the default; these selectors are Turkish
     page.locator("button", has_text="Kroki 2 (eğik köprü").first.click(); time.sleep(3)
     page.get_by_role("button", name="Çizimi yorumla").click(); wait_idle(page, 120)
     page.get_by_role("button", name="Dünyayı oluştur").click(); time.sleep(2)

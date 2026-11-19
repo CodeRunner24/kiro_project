@@ -1,13 +1,42 @@
 ﻿# Sketch World Studio
 
-One screen for the whole product: drawing → interpretation (Gemma scale note, CV or hybrid SAM 3.1 + Gemma geometry, user corrections) → versioned world → real Unreal render → real RL playtest (frozen PPO + hand-written reference) → second drawing → patch → fix → re-test. A lab notebook on the right logs every real step.
+One screen for the whole product (R-18): drawing → interpretation (Gemma scale note, CV or hybrid SAM 3.1 + Gemma geometry) → your choices and confirmations (R-19c) → versioned world → real Unreal render, live Unreal Editor view, "Play it yourself" → real RL playtest (learned PPO + hand-written reference, walking or jumping tester) → second drawing → patch → fix → re-test. English by default, with an EN/TR toggle in the header. The lab notebook on the right logs every real step (its entries are in Turkish).
 
 ```powershell
-./apps/studio/start.ps1        # http://localhost:3017
-python apps/studio/validate_ui.py   # real Chromium walk-through, screenshots in apps/studio/validation/
+./apps/studio/start.ps1               # http://localhost:3017
+python apps/studio/validate_ui4.py    # real Chromium walk-through of the one-screen Studio, screenshots apps/studio/validation/ui4_*.png
+python apps/studio/make_thumbnails.py # re-capture the variant card thumbnails (needs the SketchWorld editor open)
 ```
-Backend logic is `pipeline.py` (no Reflex), reusing `apps/sketch_to_world`, `apps/world_mcp` and the Unreal/RL code. Session data lives in `runtime/` (git-ignored). Needs: Ollama for "Gemma okusun", the SAM env on D: for hybrid mode, built Unreal project for render/playtest.
 
-Validated 19 Nov 2026 (one run): Kroki 2 → CV interpretation 0.5 s → world r1 → manual roof edit → playtest both controllers crossed → Kroki 2-B revision (river 6.78 → 18.72 m) → playtest both fell → suggested bridge fix → playtest both crossed. No page errors.
+Layout at a 1600 px wide window: left, the drawing with the extracted objects drawn over it and a clickable object list (the selected object is highlighted on the drawing and shown in the inspector); center (916 px), the world view with tabs for the Unreal render, the RL chase video, the Unreal Editor capture and the playtest map, followed by the step panels; right, the inspector (type, size in m, height for houses and towers, yaw, material, look, geometry, full provenance) and the notebook; bottom, the revision timeline r1…rN with one playtest badge each. A stepper at the top lights the current step.
 
-Validated 19 Nov 2026 (validate_ui2.py, one run, synthetic phone-style photo of drawing 3 — not a real photo): upload → paper frame found and rectified → Gemma read 'WORLD: 80 m x 60 m' (7.9 s) → hybrid SAM 3.1 + Gemma 56.2 s, 14 objects → world → Unreal render 37.5 s → playtest: PPO and reference both crossed the bridge. No page errors.
+What each control runs (all in `pipeline.py`, no Reflex):
+
+| Control | Code | Notes |
+|---|---|---|
+| Your choices (variant cards) | `set_variant` | Thumbnails are Unreal Editor viewport captures of the hand-written fixture `variants_v1.json` (two tower cards are crops of its `-game` render); `assets/variants/thumbnails.json` has the camera and sha256 of each. Before the build the choice is written into the interpretation with provenance `user_choice`; `create_world` and choices made after the build record it as a world-store override (`record_manual_edit(..., source="user_choice")`), so drawing revisions never silently overwrite it. "Standard" (no variant) is only possible before the build. |
+| Needs your confirmation | `confirmations`, `confirm_entity`, `change_type`, `edit_entity(delete)` | The R-19a flags from extraction, highlighted in orange with a "?" on the drawing. Type change and delete only before the build. Build world stays enabled and shows the unconfirmed count. |
+| Read height notes (Gemma) | `read_height_notes`, `confirm_height` | Raw Gemma reply in the session folder (`notes/notes.gemma.json`), derived `notes.checked.json`; the inspector offers "Confirm suggested height" only when a suggestion exists. Not exercised by validate_ui4. |
+| Show in Unreal Editor | `editor_show` | `EditorSync.sync` + `capture` through Unreal's own MCP server (R-15). Disabled, with the reason, when the editor does not answer on :8001. A sync is not a playtest. |
+| Play it yourself | `play_world` | Non-blocking Unreal `-game` window. Not clicked by validate_ui4 (it would leave a window open). |
+| Tester | `start_playtest(controller=both | both_jump)` | Walking tester = `both`, jumping tester = `both_jump` (default, `STUDIO_CONTROLLER`); 10 seeded runs per controller. |
+| Revision | `plan_revision`, `apply_revision` | Ambiguous identity matches (R-14) are listed with cost and margin; "Apply patch" stays disabled until "I checked the matches" is ticked. Choices and edits kept by the patch are listed; a conflict offers "Apply, keep my edits". |
+| Suggest fix | `suggest_bridge_fix`, `mcp_fix_call` | Shows the same fix as a sketch-world `apply_scene_patch` call for the Kiro agent. The Studio does not run the agent. |
+
+Needs: Ollama for the Gemma buttons, the SAM env on D: for hybrid mode, the built Unreal project for render/playtest/video, the open SketchWorld editor for "Show in Unreal Editor". Session data lives in `runtime/` (git-ignored).
+
+## Validation runs
+
+Validated 19 Nov 2026, `validate_ui4.py`, one run (session `7f926d6be5`), Chromium 1600 × 1000 against the restarted Studio, Unreal Editor open: 15/15 checks, no page errors, 87.3 s in the browser (render 23.6 s, each playtest 15.6 s until the page was idle, editor sync 0.185 s); the printed dict is saved as `validation/ui4_result.json`. Two earlier runs also passed all checks: one with an older flat choice-card layout (107.1 s) and one on the final UI before the script saved the extra `ui4_1a_flagged.png` screenshot and the JSON (85.7 s). Flow: drawing v3-A (code-drawn, not a real hand drawing) → CV interpretation → inspector shows "curved river: centerline polyline, 10 points, width 6.00 m (schema 3)" and the lake "outline polygon, 11 points" → forest_1 flagged "green area without drawn trees: forest, meadow or lawn?" → Confirm → terrain card Autumn → Build world → forest card Pine after the build (recorded as `user_choice` override) → real Unreal render (the render fixture carries terrain_1 autumn and forest_1 pine; screenshot `ui4_2_render.png`) → playtest r1 (both_jump, 10 runs, seed 0): PPO 10/10, reference 10/10 → Show in Unreal Editor: verified, 0 missing, 0 extra → revision with drawing v3-B: "No ambiguous matches", kept "terrain_1.variant (user_choice), forest_1.variant (user_choice)" → apply → playtest r2: PPO 10/10, reference 10/10 → timeline shows r1 and r2 badges → TR toggle shows the Turkish labels. Timings of each step are in `ui4_result.json`.
+
+The older walk-throughs now click TR first and still pass (final UI code, one run each right after the 85.7 s run, exit 0, no page errors): `validate_ui.py` 63.1 s (drawing 2 → r1 both crossed 10/10 → drawing 2-B r2: PPO 0/10, fell at x = 13.6; reference 0/10, fell at x = 13.7 → suggested fix → r3 both 10/10, from `validation/ui_text.txt`); `validate_ui3.py` 57.0 s (RL chase video loads); `validate_ui2.py` 160.3 s (synthetic phone-style photo, Gemma, hybrid, render, playtest).
+
+Earlier runs (old Turkish-only layout, kept for the record): 19 Nov 2026, Kroki 2 → CV 0.5 s → r1 → manual roof edit → both crossed → Kroki 2-B (river 6.78 → 18.72 m) → both fell → fix → both crossed; validate_ui2.py: Gemma read 'WORLD: 80 m x 60 m' (7.9 s), hybrid 56.2 s, 14 objects, render 37.5 s, both crossed.
+
+## Limits
+
+- Selection is linked from the object list (and the confirmation list) to the drawing highlight and the inspector; clicking on the drawing image itself opens the zoom, it does not select.
+- After a revision the left pane still shows the first drawing; the object list and inspector show the current world.
+- The "train on this level" option (MCP `train_on_level`) has no Studio button yet.
+- The ambiguous-match checkbox and the "Apply, keep my edits" path were not exercised in Chromium: the drawing v3 a → b revision has no ambiguous matches and no conflicts.
+- The square tower does not appear in the editor viewport captures (its shadow does), so both tower thumbnails are crops of the `-game` render.

@@ -8,11 +8,31 @@ CV
 Unreal 5.8
 PPO
 Kiro MCP
-1
+EN
+EN
+TR
+TR
+✓
 
-Çizim
+Çiz
 
-Kâğıt fotoğrafı yükle ya da hazır bir krokiyle başla.
+✓
+
+Yorumla
+
+✓
+
+Dünya
+
+✓
+
+Test
+
+5
+
+Geliştir
+
+Çiz
 
 Fotoğrafı buraya bırak
 
@@ -20,19 +40,70 @@ JPG / PNG · kırmızı kalemle rota, köşede “WORLD: 60 m x 40 m”
 
 Yükle
 
-ya da örnek:
+ya da örnek (hiçbiri gerçek el çizimi değil):
 
 Kroki 1 (image generation)
 Kroki 2 (eğik köprü, 2 ev)
 Kroki 2-B (nehir genişletildi)
+Kroki 3 (lejant: kaya, göl, kule, çit, tepe)
+Kroki v3-A (kıvrımlı nehir, kodla çizildi)
 
-harita çerçevesi doğrudan kullanıldı
+Sistemin gördüğü: çizgiler nesneler, pembe çizgi kırmızı rota
 
-2
+Nesneler
+
+İncelemek için bir nesneye tıkla; ‘?’ = onayın gerekiyor.
+
+terrain_1
+
+zemin
+
+river_1
+
+nehir
+
+bridge_1
+
+köprü
+
+house_1
+
+ev
+
+house_2
+
+ev
+
+forest_1
+
+orman
+
+road_1
+
+yol
+
+Unreal görüntüsü
+Unreal görüntüsü
+RL videosu
+RL videosu
+Editör görüntüsü
+Editör görüntüsü
+Test haritası
+Test haritası
+
+Unreal'da göster (~30 s, pencere açılır)
+
+Unreal Editor'de göster
+
+Kendin oyna
+
+Karakterin gözünden video (~45 s, pencere açılır)
+
+Kaydedilen hareket (kuşbakışı)
 
 Yorum
 
-Gemma ölçü notunu okur; geometri CV ya da SAM 3.1 + Gemma denetimiyle çıkar. Yanlışı burada düzelt.
+Gemma ölçü notunu okur; geometri CV ya da SAM 3.1 + Gemma denetimiyle çıkar.
 
 Dünya ölçüsü (m)
 
@@ -49,224 +120,214 @@ Hibrit SAM 3.1 + Gemma · ~40 s
 
 Çizimi yorumla
 
-Sistemin gördüğü: kutular nesneler, pembe çizgi kırmızı rota (8 nokta)
+Yükseklik notlarını oku (Gemma)
 
-id	tür	boyut	açı	malzeme	ağaç	kaynak	
-
-
-river_1
-
-	nehir	6.8 × 40.0 m	0.0°	
-water
-	
-
-	
-
-cv: median of per-row blue extents (straight approximation)
-
-	
-
-
-
-bridge_1
-
-	köprü	13.5 × 2.3 m	10.0°	
-wood
-	
-
-	
-
-cv: min-area rectangle of tan deck crossing the river
-
-	
-
-
-
-house_1
-
-	ev	5.8 × 6.8 m	0.0°	
-brick
-	
-
-	
-
-cv: bbox of yellow walls + roof; footprint from an elevation
-
-	
-
-
-
-house_2
-
-	ev	5.8 × 6.8 m	0.0°	
-brick
-	
-
-	
-
-cv: bbox of yellow walls + roof; footprint from an elevation
-
-	
-
-
-
-forest_1
-
-	orman	16.0 × 12.1 m	0.0°	
-grass
-	
-
-0
-
-	
-
-cv: bbox of green region; trees placed by seeded density in
-
-	
-
-
-
-road_1
-
-	yol	12.6 × 6.3 m	0.0°	
-mud
-	
-
-	
-
-cv: skeleton centerline of brown stroke, width = area / leng
-
-	
-3
-
-Dünya
-
-Onaylanan sahne doğrulanır, sürümlü dünyaya dönüşür ve gerçek Unreal'da açılır.
-
-Dünyayı oluştur
-
-Unreal'da göster (~30 s, pencere açılır)
-
-Elle düzenle: ev çatısı/malzeme = taş
-
-revizyon
-
-r3
-
-bridge_1: 24.5 m köprü, 18.7 m nehir — iki kıyıya ulaşıyor (2D ön kontrol)
-
-4
+İsteğe bağlı: Gemma ‘H 6 m’ gibi yazılı notları okur; sayıyı kod çıkarır; sen onaylarsın.
 
 Gerçek fizik testi
 
 Öğrenilmiş PPO karakteri ve elle yazılmış referans, çizdiğin kırmızı rotayı Unreal'da yürür.
 
+Test karakteri
+
+Yürüyen karakter
+Yürüyen karakter
+Zıplayan karakter
+Zıplayan karakter
+
 Testi başlat
 
-kontrolcü	sonuç	oyun süresi	zemin sırası	köprüden geçti
-PPO (öğrenilmiş)	
+kontrolcü	başarı	başarılı koşu süresi	düşme noktası (son zemin)	köprüden geçti	zıplama
+PPO (öğrenilmiş) + zıplama	
 
-success
+10/10 koşu, seed 0
 
-	10.0 s	terrain_1 → bridge_1 → terrain_1	evet
-Referans (elle yazılmış)	
+	medyan 10.0 s (9.9–10.1)	–	10/10	0
+Referans (elle yazılmış, RL değil) + zıplama	
 
-success
+10/10 koşu, seed 0
 
-	10.0 s	terrain_1 → bridge_1 → terrain_1	evet
+	medyan 9.9 s (9.9–10.0)	–	10/10	0
 
-Köprü başarısı yalnız kara → köprü → karşı kara sırasıyla sayılır. Düşmek yolun imkânsız olduğunu kanıtlamaz.
+Her kontrolcü 10 kez yürür; koşular yalnız başlangıçta (0,5 m içinde, seed'li) farklıdır. k/N bu dünya ve rota içindir, genel başarı oranı değildir. Haritadaki kırmızı X'ler düşmeden önceki son zemin noktasıdır. Köprü başarısı yalnız kara → köprü → karşı kara sırasıyla sayılır. Düşmek yolun imkânsız olduğunu kanıtlamaz.
 
-Kaydedilen hareket (kuşbakışı)
+Dünya
 
-5
+Önce seçimlerin; sonra doğrulanan sahne sürümlü dünyaya dönüşür.
+
+Senin seçimlerin
+
+Her tür için bir görünüm seç. Küçük resimler bir test sahnesinin gerçek Unreal görüntüleridir.
+
+Zemin
+
+terrain_1
+
+Standart
+
+Çimen
+
+Çiçekli çayır
+
+Kuru ot
+
+Sonbahar
+
+Orman
+
+forest_1
+
+Standart
+
+Meşe
+
+Çam
+
+Sonbahar
+
+Karışık
+
+Ev
+
+house_1, house_2
+
+Standart
+
+Ahşap
+
+Taş
+
+Tuğla
+
+Köprü
+
+bridge_1
+
+Standart
+
+Ahşap
+
+Taş
+
+Yol
+
+road_1
+
+Standart
+
+Toprak
+
+Arnavut kaldırımı
+
+Onayın gerekiyor
+
+Onaylanacak bir şey yok.
+
+Dünyayı oluştur
+
+revizyon
+
+r3
+
+bridge_1: 26.2 m köprü, 18.7 m nehir — iki kıyıya ulaşıyor (2D ön kontrol)
 
 Çizerek geliştir
 
-Kâğıtta değiştir, yeniden yükle: yalnız değişen nesneler güncellenir, elle düzenlemelerin korunur.
+Kâğıtta değiştir, yeniden yükle: yalnız değişen nesneler güncellenir, düzenlemelerin ve seçimlerin korunur.
 
 İkinci çizimi bırak
 
 Karşılaştır
-Örnek: Kroki 2-B
-
-İkinci çizimin yorumu
-
-Bulunan değişiklikler
-
-• river_1: size_m → [18.72, 40.0, 0.2]
-
-Yamayı uygula
+Örnek: Kroki 2-B (nehir genişletildi)
+Örnek: Kroki v3-B (kodla çizildi)
 
 Test düşerse:
 
 Düzeltme öner
 Öneriyi uygula
 
-Sonra 4. adımda testi yeniden çalıştır.
+Sonra testi yeniden başlat.
+
+Nesne
+
+Soldan bir nesne seç.
+
+Elle düzenle: ev çatısı/malzeme = taş
 
 Laboratuvar defteri
 
 Her adım gerçek çıktısıyla kaydedilir.
 
-02:46:50
+17:53:11
 
 playtest
 
-Gerçek Unreal testi başladı (r3)
+Gerçek Unreal testi başladı (r3, both_jump, 10 koşu, seed 0)
 
-02:46:49
+17:53:10
 
 patch
 
 Düzeltme uygulandı → r3
 
-02:46:33
+17:52:54
 
 playtest
 
-Gerçek Unreal testi başladı (r2)
+Gerçek Unreal testi başladı (r2, both_jump, 10 koşu, seed 0)
 
-02:46:32
+17:52:53
 
 revision
 
 Yama uygulandı → r2
 
-02:46:32
+17:52:52
 
 revision
 
 İkinci çizim karşılaştırıldı: 1 değişiklik
 
-02:46:11
+17:52:35
 
 playtest
 
-Gerçek Unreal testi başladı (r1)
+Gerçek Unreal testi başladı (r1, both_jump, 10 koşu, seed 0)
 
-02:46:10
+17:52:34
 
 manual
 
 Elle düzenleme: house_1 malzeme = stone (yamalarda korunur)
 
-02:46:08
+17:52:33
 
 world
 
-Dünya oluşturuldu: studio_520e3341c9 r1, 7 nesne
+Dünya oluşturuldu: studio_5a8e800ca4 r1, 7 nesne
 
-02:46:08
+17:52:32
 
 interpret
 
 CV çıkarım 0.5 s: 6 nesne, rota 8 nokta
 
-02:46:05
+17:52:30
 
 drawing
 
-Çizim yüklendi (harita çerçevesi doğrudan kullanıldı)
+Çizim yüklendi (harita çerçevesi doğrudan kullanıldı; iç harita çerçevesi bulundu)
 
-Built with Reflex
+Revizyon zaman çizelgesi
+
+r1
+
+PPO geçti 10/10 · referans geçti 10/10
+
+r2
+
+PPO 0/10, düştü x=13.6 · referans 0/10, düştü x=13.7
+
+r3
+
+PPO geçti 10/10 · referans geçti 10/10
