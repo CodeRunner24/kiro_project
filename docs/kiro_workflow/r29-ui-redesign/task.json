@@ -1,0 +1,7 @@
+{
+  "task_id": "task-r29-frankenstein-ui",
+  "task_description": "R-29: implement the user's chosen design concept M (concept B's friendly Frankenstein monster whose body parts are the pipeline status + concept A's light tiled lab with copper-pipe step bulbs + concept C's crossing-meter gauge) in Sketch World Studio (apps/studio, Reflex) and in the recorded browser demo (demo/): one step on screen at a time, one primary action, big media, a plain-language result sentence in the monster's speech bubble, details in a closed 'Lab notes' expander. No pipeline behaviour or data change, every evidence label kept, EN/TR in the Studio, OFL fonts with licenses in docs/ASSETS.md, R-29 recorded in .kiro/specs/next-phase with real validation results. Plan: runtime/r29_ui_redesign/plan.md.",
+  "status": "pending",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004"],
+  "blocked_reason": null
+}

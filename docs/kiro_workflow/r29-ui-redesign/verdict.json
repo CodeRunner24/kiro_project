@@ -1,0 +1,42 @@
+{
+  "verdict": "APPROVED",
+  "summary": "R-29 implements the user's concept M (B's monster with body parts as status, A's light tiled lab with copper-pipe step bulbs, C's crossing meter with k/N lines, no dark wall) in the Studio and the recorded demo. Both show one step at a time with a plain sentence in the speech bubble, one green primary button and a closed Lab notes expander. The after screenshots (ui6_0_start, ui6_b1_result_r2, ui6_b2_fix, ui6_b3_result_r3, demo 01_draw, 07_fall, 09_retest) closely match m_1_start, m_2_result and m_3_fix. Recorded evidence: validate_ui6 34/34 EN+TR with fall, fix and re-test (r2 0/10 + 0/10, r3 10/10 + 10/10, both_jump, seed 0); validate_r20 12/12; validate_demo 202/202; 0 page errors in all three. The evidence rules hold: pipeline.py has added lines only, experiments/ is untouched, DefaultGame.ini is unstaged, the labels (learned PPO vs hand-written reference not RL, synthetic, Recorded demo banner, run IDs, 2D precheck, the Studio not running the Kiro agent) are kept or moved behind Lab notes, and the Studio fix button is worded 'Fix my bridge', not Kiro's. No blocking issue. The low findings cover a doc overclaim about one primary per screen, raw patch text on the revise screen, a truncated 'code-drawn' label, a mood/bubble mismatch after clicking the Draw bulb, the secondary tool-button row on result screens, and the revise screens' page height, which the validator does not assert.",
+  "findings": [
+    {
+      "severity": "low",
+      "file": ".kiro/specs/next-phase/tasks.md",
+      "issue": "R-29 task 3 (and the todo R-29 section, 'ekran başına tam bir ana düğme') says each screen has exactly one visible primary button, but ui6_result.json measured primary_count 0 on start_en, start_tr and revise_a_empty, and validate_ui6 expects 0 there. Compared with m_1_start.png, the first screen also has no 'Bring it to life' lever.",
+      "fix": "Reword to 'at most one primary button; none until a drawing or revision example is chosen' in tasks.md and the todo, or pre-select an example so the start screen shows the primary as in the mockup."
+    },
+    {
+      "severity": "low",
+      "file": "apps/studio/studio/studio.py",
+      "issue": "The revise screen ('Changes found' card, ui6_7_revise.png) shows raw patch data on the main screen: 'river_1: center_m → [27.39, 20.0, 0.0], size_m → [21.54, 40.0, 0.2], path_m → …' and 'terrain_1.variant (user_choice)'. That is the kind of technical text the brief asked to hide behind the expander.",
+      "fix": "Show one plain sentence on the main screen (e.g. 'river_1 changed shape and width; your 2 look choices are kept') and move the raw ops and the #preserved list into Lab notes; update validate_ui6 'choices_listed_as_kept' to read them there."
+    },
+    {
+      "severity": "low",
+      "file": "apps/studio/assets/studio.css",
+      "issue": "'.excard b, .excard span' use nowrap + ellipsis, so the start screen shows 'tilted bridge, 2 houses; code-dra…' and 'legend: rock, lake, tower, fence, …'. The 'code-drawn' synthetic label of Drawing 2 and Drawing 3 is cut off visually (it remains in aria-label and in the general 'none is a real hand drawing' line).",
+      "fix": "Put the input kind first in the detail line (e.g. 'code-drawn · tilted bridge, 2 houses') or allow the second line to wrap."
+    },
+    {
+      "severity": "low",
+      "file": "apps/studio/studio/studio.py",
+      "issue": "_mood() ignores view_draw: after clicking the Draw bulb with a tested world (state draw_b_back), the monster is mood-happy with bolts while the bubble shows the sleeping draw text 'Zzz… Give me a map and pull the switch.'",
+      "fix": "Return 'asleep' (or 'awake') from _mood() when view_draw is true, and add draw_b_back to the monster consistency check."
+    },
+    {
+      "severity": "low",
+      "file": "apps/studio/studio/studio.py",
+      "issue": "Every test/result screen shows a 'Playtest map' view pill and four secondary buttons under the media (Render in Unreal, Show in Unreal Editor, Play it yourself, Video). The mockups m_2_result and m_3_fix have none there, and the user's complaint was that the interface is far too complicated.",
+      "fix": "Keep 'Play it yourself' and move Render, Editor sync and Video into Lab notes or behind one 'More views' link."
+    },
+    {
+      "severity": "low",
+      "file": "apps/studio/validate_ui6.py",
+      "issue": "revise_a_empty and revise_a are recorded with fit=False, so r29_fits_one_screen does not assert the 1000 px limit on the revise screens (they measured 1000 px in this run, but a regression would pass).",
+      "fix": "Measure the revise states with fit=True (the default)."
+    }
+  ]
+}
