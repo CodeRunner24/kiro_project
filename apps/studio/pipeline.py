@@ -634,6 +634,73 @@ def playtest_badge(result, lang="en"):
     return " · ".join(parts), worst
 
 
+def playtest_verdict(result, entities, lang="en"):
+    """R-29 plain-language result for the monster's speech bubble and the crossing meter, from result.json 'summary'.
+    The meter shows the learned tester (first 'ppo*' controller). Pure: no file or store access."""
+    tr = lang == "tr"; summary = result.get("summary", [])
+    learned = next((s for s in summary if s["controller"].startswith("ppo")), summary[0] if summary else None)
+    lines = []
+    for s in summary:
+        c = s["controller"]
+        mode = ("zıplayarak" if tr else "with jumps") if "_jump" in c else ("yürüyerek" if tr else "walking")
+        if c.startswith("ppo"):
+            label = f"{mode}, öğrenilmiş karakter (PPO)" if tr else f"{mode}, learned tester (PPO)"
+        else:
+            label = f"{mode}, elle yazılmış referans, RL değil" if tr else f"{mode}, hand-written reference, not RL"
+        if c.endswith("_level"):
+            label += (", bu dünyada eğitildi (aynı dünyada eğitildi ve test edildi, genelleme değil)" if tr else
+                      ", trained on this world (trained and tested on the same world, not generalization)")
+        lines.append(dict(label=label, kn=f"{s['successes']}/{s['runs']}",
+                          cls="success" if s["successes"] == s["runs"] else "fall" if s["falls"] else "timeout"))
+    k, n = (learned["successes"], learned["runs"]) if learned else (0, 0)
+    all_success = bool(summary) and all(s["successes"] == s["runs"] for s in summary)
+    learned_fail = k < n
+    crossed = f"{n} koşudan {k} tanesi karşıya geçti." if tr else f"{k} of {n} runs crossed."
+    if all_success:
+        lead = "Yaşıyor!" if tr else "It's alive!"
+        if len(summary) > 1:
+            sentence = (f"İki karakter için de {n} koşudan {k} tanesi karşıya geçti." if tr else
+                        f"{k} of {n} runs crossed, for both testers.")
+        else:
+            sentence = crossed
+    elif learned_fail and learned["falls"] > 0:
+        f = next((f for f in learned["fall_points"] if f.get("fell_into")), None)
+        kind = next((e.get("type") for e in entities if f and e.get("id") == f["fell_into"]), None)
+        if kind in ("river", "lake"):
+            lead = "Karakter suya düştü." if tr else f"The tester fell into the {kind}."
+        else:
+            lead = "Karakter düştü." if tr else "The tester fell."
+        sentence = crossed
+    elif learned_fail:
+        lead = "Karakter hedefe zamanında ulaşamadı." if tr else "The tester did not reach the goal in time."
+        sentence = crossed
+    else:
+        other = next(s for s in summary if s["successes"] < s["runs"])
+        k2, n2 = other["successes"], other["runs"]
+        lead = "Öğrenilmiş karakter geçti." if tr else "The learned tester crossed."
+        sentence = (f"{n} koşudan {k} tanesi geçti; elle yazılmış referans (RL değil) {n2} koşudan {k2} tanesini geçti." if tr else
+                    f"{k} of {n} runs crossed; the hand-written reference (not RL) crossed {k2} of {n2}.")
+    meta = result.get("metadata", {})
+    return dict(lead=lead, sentence=sentence, k=k, n=n, seed=meta.get("seed", 0), jitter_m=meta.get("jitter_radius_m"),
+                all_success=all_success, learned_fail=learned_fail, lines=lines)
+
+
+def bridge_sketch(check):
+    """R-29 to-scale bridge sketch for one bridge_checks entry: river and deck positions in % of a span
+    max(bridge, river) * 1.4. Pure; None when there is no check."""
+    if check is None:
+        return None
+    bridge, river = check["bridge_length_m"], check["river_width_m"]
+    span = max(bridge, river) * 1.4
+    river_left = (span - river) / 2
+    deck_left = river_left - check["west_end_over_land_m"]
+    deck_right = river_left + river + check["east_end_over_land_m"]
+    pct = lambda v: round(min(100.0, max(0.0, v / span * 100)), 2)  # noqa: E731
+    return dict(river_left=pct(river_left), river_width=pct(river), deck_left=pct(deck_left),
+                deck_width=pct(deck_right - deck_left), ok=bool(check["reaches_both_banks"]),
+                bridge_m=round(bridge, 1), river_m=round(river, 1))
+
+
 def record_timeline(sess, revision, job, result):
     """Store one playtest per revision for the Studio timeline (the latest test of a revision wins)."""
     p = sess.path("timeline.json"); items = json.loads(p.read_text(encoding="utf-8")) if p.exists() else []

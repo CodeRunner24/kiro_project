@@ -209,5 +209,65 @@ class ExtendBridgeTest(unittest.TestCase):
         self.assertEqual(c["proposed_length_m"], round(c["min_length_to_reach_both_banks_m"] + 2 * 1.0, 3))
 
 
+class VerdictTest(unittest.TestCase):
+    """R-29: plain-language playtest verdict (monster bubble, crossing meter) and the to-scale bridge sketch."""
+    META = dict(seed=0, jitter_radius_m=0.5)
+
+    @staticmethod
+    def entry(controller, successes, falls, fell_into=None, runs=10):
+        pts = [dict(last_support_m=[13.6, 20.0], fell_into=fell_into)] if falls else []
+        return dict(controller=controller, runs=runs, successes=successes, falls=falls, fall_points=pts)
+
+    def test_walking_fall_into_river(self):
+        result = dict(summary=[self.entry("ppo", 0, 10, "river_1"), self.entry("reactive", 0, 10, "river_1")], metadata=self.META)
+        ents = [dict(id="river_1", type="river")]
+        v = pipeline.playtest_verdict(result, ents, "en")
+        self.assertEqual(v["lead"], "The tester fell into the river.")
+        self.assertEqual(v["sentence"], "0 of 10 runs crossed.")
+        self.assertEqual((v["k"], v["n"], v["seed"], v["jitter_m"]), (0, 10, 0, 0.5))
+        self.assertTrue(v["learned_fail"]); self.assertFalse(v["all_success"])
+        self.assertEqual([l["label"] for l in v["lines"]],
+                         ["walking, learned tester (PPO)", "walking, hand-written reference, not RL"])
+        self.assertEqual([l["kn"] for l in v["lines"]], ["0/10", "0/10"])
+        self.assertEqual(v["lines"][0]["cls"], "fall")
+        tr = pipeline.playtest_verdict(result, ents, "tr")
+        self.assertEqual(tr["lead"], "Karakter suya düştü.")
+        self.assertEqual(tr["lines"][1]["label"], "yürüyerek, elle yazılmış referans, RL değil")
+
+    def test_all_crossed_with_jumps(self):
+        result = dict(summary=[self.entry("ppo_jump", 10, 0), self.entry("reactive_jump", 10, 0)], metadata=self.META)
+        v = pipeline.playtest_verdict(result, [], "en")
+        self.assertEqual(v["lead"], "It's alive!")
+        self.assertEqual(v["sentence"], "10 of 10 runs crossed, for both testers.")
+        self.assertTrue(v["all_success"]); self.assertFalse(v["learned_fail"])
+        self.assertTrue(all(l["label"].startswith("with jumps") for l in v["lines"]))
+        self.assertEqual(pipeline.playtest_verdict(result, [], "tr")["lead"], "Yaşıyor!")
+
+    def test_learned_crossed_reference_not(self):
+        result = dict(summary=[self.entry("ppo", 10, 0), self.entry("reactive", 6, 4, "river_1")], metadata=self.META)
+        v = pipeline.playtest_verdict(result, [], "en")
+        self.assertEqual(v["lead"], "The learned tester crossed.")
+        self.assertIn("crossed 6 of 10", v["sentence"])
+
+    def test_level_copy_label(self):
+        result = dict(summary=[self.entry("ppo_jump", 9, 1), self.entry("ppo_level", 9, 1)], metadata=self.META)
+        v = pipeline.playtest_verdict(result, [], "en")
+        self.assertIn("not generalization", v["lines"][1]["label"])
+        self.assertEqual(v["lead"], "The tester fell.")
+
+    def test_bridge_sketch(self):
+        r2 = pipeline.bridge_sketch(dict(bridge_length_m=13.541, river_width_m=18.72, west_end_over_land_m=-2.199,
+                                         east_end_over_land_m=-2.979, reaches_both_banks=False))
+        self.assertGreater(r2["deck_left"], r2["river_left"])
+        self.assertLess(r2["deck_left"] + r2["deck_width"], r2["river_left"] + r2["river_width"])
+        self.assertFalse(r2["ok"]); self.assertEqual((r2["bridge_m"], r2["river_m"]), (13.5, 18.7))
+        r3 = pipeline.bridge_sketch(dict(bridge_length_m=24.5, river_width_m=18.72, west_end_over_land_m=3.28,
+                                         east_end_over_land_m=2.5, reaches_both_banks=True))
+        self.assertLess(r3["deck_left"], r3["river_left"])
+        self.assertGreater(r3["deck_left"] + r3["deck_width"], r3["river_left"] + r3["river_width"])
+        self.assertTrue(r3["ok"])
+        self.assertIsNone(pipeline.bridge_sketch(None))
+
+
 if __name__ == "__main__":
     unittest.main()

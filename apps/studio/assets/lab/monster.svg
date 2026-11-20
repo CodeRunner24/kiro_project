@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="monster" viewBox="0 0 420 860" aria-hidden="true">
+<!-- R-29 concept M monster (ported from docs/design/ui_concepts_r29/make_mockups.py monster()). Parts = technologies:
+     hand = your drawing, eyes = computer vision, brain = Gemma 4 + SAM 3.1, heart = Unreal Engine 5.8,
+     legs = PPO tester, arms = Kiro MCP tools. CSS on .monster-wrap picks the face (mood-*) and lights the parts. -->
+<g class="part brain"><ellipse cx="210" cy="80" rx="72" ry="52" fill="rgba(220,240,255,.75)" stroke="#8AA0B0" stroke-width="4"/>
+<g transform="translate(210 88) scale(2.2)"><path d="M-18 4 C-25 -10 -10 -22 0 -15 C10 -22 25 -10 18 4 C22 15 7 20 0 13 C-7 20 -22 15 -18 4 Z" fill="#F2A7C3" stroke="#8A3B5C" stroke-width="3"/><path d="M0 -14 V12 M-10 -6 Q-4 0 -10 6 M10 -6 Q4 0 10 6" stroke="#8A3B5C" stroke-width="2.5" fill="none"/></g>
+<rect x="136" y="118" width="148" height="14" rx="5" fill="#C9A44A" stroke="#7D6326" stroke-width="3"/></g>
+<rect x="150" y="300" width="30" height="18" rx="4" fill="#A7B1BC" stroke="#2B2B2B" stroke-width="4"/>
+<rect x="240" y="300" width="30" height="18" rx="4" fill="#A7B1BC" stroke="#2B2B2B" stroke-width="4"/>
+<path d="M120 330 H300 L290 604 H130 Z" fill="#6E7F91" stroke="#2E3640" stroke-width="5" stroke-linejoin="round"/>
+<path d="M180 330 L210 392 L240 330 Z" fill="#E6DFD0" stroke="#2E3640" stroke-width="4"/>
+<path d="M150 520 H270 M160 512 V528 M180 512 V528 M200 512 V528 M220 512 V528 M240 512 V528 M260 512 V528" stroke="#2E3640" stroke-width="3"/>
+<g class="part heart"><circle cx="176" cy="430" r="34" fill="rgba(255,190,180,.55)"/><g transform="translate(176 430) scale(1.5)"><path d="M0 16 C-26 -2 -16 -22 0 -9 C16 -22 26 -2 0 16 Z" fill="#E0524F" stroke="#7A1F1D" stroke-width="3"/></g></g>
+<path d="M128 350 L72 462 L62 560" stroke="#6E7F91" stroke-width="44" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="part hand"><circle cx="60" cy="584" r="24" fill="#8CC152" stroke="#23301F" stroke-width="4"/>
+<g transform="translate(64 640) rotate(-6)"><rect x="-58" y="-38" width="116" height="84" rx="4" fill="#FBF6EA" stroke="#5A4A3A" stroke-width="3"/>
+<path d="M-8 -38 Q6 0 -4 46" stroke="#3A8DDE" stroke-width="14" fill="none"/><rect x="-22" y="-10" width="34" height="10" fill="#C98B4F" transform="rotate(-8)"/>
+<path d="M-54 -2 L-20 -8 L20 0 L50 22" stroke="#D64541" stroke-width="4" fill="none"/><circle cx="-36" cy="26" r="11" fill="#5DAA4A"/></g></g>
+<g class="part arms"><path d="M292 350 L350 452 L362 540" stroke="#6E7F91" stroke-width="44" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="364" cy="562" r="24" fill="#8CC152" stroke="#23301F" stroke-width="4"/>
+<path d="M372 548 L398 500 A16 16 0 1 1 414 518 L388 566 Z" fill="#A7B1BC" stroke="#2B2B2B" stroke-width="4"/></g>
+<g class="part legs"><rect x="150" y="604" width="52" height="180" fill="#3B4A63" stroke="#1D2533" stroke-width="4"/>
+<rect x="218" y="604" width="52" height="180" fill="#3B4A63" stroke="#1D2533" stroke-width="4"/>
+<rect x="136" y="780" width="72" height="36" rx="12" fill="#2B2B2B"/><rect x="212" y="780" width="72" height="36" rx="12" fill="#2B2B2B"/></g>
+<path d="M140 148 H280 V264 Q280 300 246 300 H174 Q140 300 140 264 Z" fill="#8CC152" stroke="#23301F" stroke-width="5"/>
+<path d="M132 120 H288 V160 L274 176 L260 160 L246 178 L232 160 L218 178 L204 160 L190 178 L176 160 L162 178 L148 160 L132 172 Z" fill="#2F3A2C" stroke="#1E261C" stroke-width="5" stroke-linejoin="round"/>
+<path d="M166 196 H254 M176 188 V204 M194 188 V204 M212 188 V204 M230 188 V204 M248 188 V204" stroke="#23301F" stroke-width="4"/>
+<g class="face face-asleep"><g class="part eyes"><path d="M164 226 Q180 238 196 226 M224 226 Q240 238 256 226" stroke="#23301F" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<ellipse cx="210" cy="276" rx="9" ry="7" fill="#23301F"/></g>
+<g class="face face-awake"><g class="part eyes"><circle cx="180" cy="225" r="17" fill="#fff" stroke="#23301F" stroke-width="4"/><circle cx="183" cy="228" r="8" fill="#23301F"/>
+<circle cx="240" cy="225" r="17" fill="#fff" stroke="#23301F" stroke-width="4"/><circle cx="237" cy="228" r="8" fill="#23301F"/></g>
+<path d="M184 274 L200 278 L220 274 L236 278" stroke="#23301F" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<g class="face face-worried"><g class="part eyes"><circle cx="180" cy="225" r="17" fill="#fff" stroke="#23301F" stroke-width="4"/><circle cx="183" cy="228" r="8" fill="#23301F"/>
+<circle cx="240" cy="225" r="17" fill="#fff" stroke="#23301F" stroke-width="4"/><circle cx="237" cy="228" r="8" fill="#23301F"/></g>
+<path d="M182 284 Q210 266 238 284" stroke="#23301F" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<g class="face face-happy"><g class="part eyes"><circle cx="180" cy="225" r="17" fill="#fff" stroke="#23301F" stroke-width="4"/><circle cx="183" cy="228" r="8" fill="#23301F"/>
+<circle cx="240" cy="225" r="17" fill="#fff" stroke="#23301F" stroke-width="4"/><circle cx="237" cy="228" r="8" fill="#23301F"/></g>
+<path d="M178 266 Q210 300 242 266 Z" stroke="#23301F" stroke-width="5" fill="#fff" stroke-linejoin="round"/></g>
+<g class="zz"><text x="300" y="150" font-size="34" font-weight="700" fill="#7B5EA7">z</text>
+<text x="324" y="120" font-size="26" font-weight="700" fill="#7B5EA7">z</text></g>
+<g class="bolts" fill="#FFD23F" stroke="#5a4500" stroke-width="2" stroke-linejoin="round">
+<path transform="translate(40 40)" d="M26 0 L4 42 H18 L10 76 L38 28 H23 L32 0 Z"/>
+<path transform="translate(330 250)" d="M26 0 L4 42 H18 L10 76 L38 28 H23 L32 0 Z"/>
+<path transform="translate(70 430)" d="M26 0 L4 42 H18 L10 76 L38 28 H23 L32 0 Z"/></g>
+</svg>
