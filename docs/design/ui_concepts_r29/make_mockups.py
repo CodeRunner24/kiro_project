@@ -458,7 +458,7 @@ def c_header(active):
             f'{lang()}<div class="contrast">Contrast option: darker</div></header>')
 
 
-def gauge(k, n, label, color):
+def gauge(k, n, label, color, w=338):
     import math
     ang = math.pi * (1 - k / n)
     cx, cy, r = 130, 130, 104
@@ -468,7 +468,7 @@ def gauge(k, n, label, color):
         a = math.pi * (1 - i / n)
         ticks += (f'<line x1="{cx + 92*math.cos(a):.1f}" y1="{cy - 92*math.sin(a):.1f}" x2="{cx + 106*math.cos(a):.1f}" '
                   f'y2="{cy - 106*math.sin(a):.1f}" stroke="#1F2630" stroke-width="3"/>')
-    return (f'<svg class="gauge" width="338" height="218" viewBox="0 0 260 168">'
+    return (f'<svg class="gauge" width="{w}" height="{int(w * 168 / 260)}" viewBox="0 0 260 168">'
             f'<path d="M{cx-r} {cy} A{r} {r} 0 0 1 {cx+r} {cy}" fill="none" stroke="#D9D2C0" stroke-width="18"/>'
             f'<path d="M{cx-r} {cy} A{r} {r} 0 0 1 {cx} {cy-r}" fill="none" stroke="#F2A49B" stroke-width="18"/>'
             f'<path d="M{cx} {cy-r} A{r} {r} 0 0 1 {cx+r} {cy}" fill="none" stroke="#B9E59A" stroke-width="18"/>'
@@ -526,6 +526,60 @@ def c_fix():
     return page("c.css", body, "Concept C: fix and re-test")
 
 
+# ================================================================= Concept M: the user's mix (B monster + A lab + C gauge)
+def m_left(state, states, bolts=False):
+    cls = " ".join(f"{k}-{v}" for k, v in states.items())
+    sparks = (bolt("#FFE14D", 34, (40, 40)) + bolt("#FFE14D", 44, (330, 250)) + bolt("#FFE14D", 30, (70, 430))) if bolts else ""
+    return f'<aside class="m-left b-left {cls}"><div class="body-wrap">{monster(state)}{b_tags(states)}{sparks}</div></aside>'
+
+
+def m_page(active, left, main, title):
+    return page("m.css", f'{a_header(active)}<div class="m-root">{left}<main class="m-main">{main}</main></div>', title)
+
+
+def m_kn(k_ppo, k_ref, what):
+    return (f'<div class="kn"><span class="num">{k_ppo[0]}/{k_ppo[1]}</span><span>{what}, learned tester (PPO)</span>'
+            f'<span class="num">{k_ref[0]}/{k_ref[1]}</span><span>{what}, hand-written reference, not RL</span></div>')
+
+
+def m_start():
+    ex = "".join(f'<div class="bx {"sel" if s else ""}"><img src="{src}"><b>{n}</b><span>{t}</span></div>'
+                 for src, n, t, s in [(IMG["drawing"], "Drawing 2", "code-drawn", True), (IMG["ex_v3a"], "Drawing v3-A", "code-drawn", False),
+                                      (IMG["ex_1"], "Drawing 1", "image-generated", False)])
+    main = ('<div class="bubble"><b>Zzz\u2026</b> Give me a map and pull the switch.</div>'
+            '<div class="b-start"><div class="paper">'
+            f'<span class="tape t1"></span><span class="tape t2"></span><img src="{IMG["drawing"]}"><span class="ptag2">{SYNTH}</span></div>'
+            f'<div class="b-side"><button class="upload">\u2191 Upload a photo of your map</button><p class="or">or pick an example '
+            f'(none is a real hand drawing)</p>{ex}</div></div>'
+            f'<div class="b-action"><button class="primary">{bolt("#FFE14D", 22)} Bring it to life</button>'
+            '<span>The eyes and brain read the drawing, then the heart builds the world in Unreal Engine.</span></div>')
+    return m_page(0, m_left("asleep", {"hand": "now"}), main, "Mix: start")
+
+
+def m_result():
+    states = {"hand": "on", "eyes": "on", "brain": "on", "heart": "on", "legs": "fail"}
+    main = (f'<div class="bubble fail"><b>{FALL_H}</b> {FALL_N}</div>'
+            f'<div class="b-grid"><div class="vid"><img src="{IMG["r2_frame"]}"><span class="play">\u25b6</span><p>{V2_CAP}</p></div>'
+            f'<div class="why">{gauge(D["walk_ppo"][0], D["walk_ppo"][1], "CROSSING METER", "#D64541", w=250)}'
+            f'{m_kn(D["walk_ppo"], D["walk_ref"], "walking")}'
+            f'<h3>Why</h3><p>{WHY}</p>{bridge_r2(w=350, h=104)}<p class="small">{JUMPS}</p></div></div>'
+            f'<div class="b-action"><button class="primary">{bolt("#FFE14D", 22)} Kiro, fix my bridge</button>{details(DETAILS_FALL)}</div>')
+    return m_page(2, m_left("worried", states), main, "Mix: result")
+
+
+def m_fix():
+    states = {"hand": "on", "eyes": "on", "brain": "on", "heart": "on", "legs": "on", "arms": "now"}
+    main = (f'<div class="bubble ok">{bolt("#FFD23F", 24)}<em>It\'s alive!</em> {ALIVE_N}</div>'
+            f'<div class="b-grid"><div class="vid"><img src="{IMG["r3_frame"]}"><span class="play">\u25b6</span><p>{V3_CAP}</p></div>'
+            f'<div class="why">{gauge(D["r3_jump_ppo"][0], D["r3_jump_ppo"][1], "CROSSING METER", "#2E8B3E", w=250)}'
+            f'{m_kn(D["r3_jump_ppo"], D["r3_jump_ref"], "with jumps")}'
+            f'<h3>Kiro\'s fix</h3><p>{FIX_LINE}</p>'
+            f'<div class="ba"><div><small>before</small>{bridge_r2(w=170, h=84)}</div><div><small>after</small>{bridge_r3(w=170, h=84)}</div></div>'
+            f'<p class="small">{ALIVE_SUB}</p><p class="honest">{FIX_HONEST}</p></div></div>'
+            f'<div class="b-action"><button class="primary">Draw the next version</button>{details(DETAILS_FIX)}</div>')
+    return m_page(3, m_left("happy", states, bolts=True), main, "Mix: fix and re-test")
+
+
 CONCEPTS = [
     dict(key="a", name="A \u00b7 The Lab Bench", tone="light",
          palette="tiled lab wall #EEF2E6 (grid #DCE3D2), ink #24322A, monster green #5DA94A / #2F6B2A, copper pipe #B8662E, "
@@ -574,6 +628,23 @@ COMMON = ("All three concepts share the same simplification: one step on screen 
           "at the top and run IDs inside the expander.")
 
 
+CHOICE = ("User's choice: a MIX of all three. (1) Concept B's monster as the main element: the big friendly Frankenstein "
+          "monster on the left whose body parts are the progress/status (sleeping at start, legs red and worried face when the "
+          "test fails, all parts lit and smiling after Kiro's fix), result text in the monster's speech bubble. (2) Concept A's "
+          "light lab background and setting (light tiled lab, copper pipe step bulbs or equivalent light step indicator, light "
+          "palette; not dark). (3) Concept C's crossing meter gauge (0/10 \u2192 10/10 needle) for the playtest result, shown "
+          "with the k/N text. Keep the shared simplifications (one step, one primary action, big video, plain sentence, Lab "
+          "notes expander with run IDs/seed). Do NOT use C's dark slate wall. Apply this to both the Studio and the recorded "
+          "demo. Proceed to Phase 2.")
+MIX_TEXT = ("Light tiled lab wall from A with A's white header, copper pipe and four step bulbs (Draw, Bring to life, Test, "
+            "Fix). B's monster fills the left 450 px column on every screen; its parts are the status (grey = not run, green = "
+            "done, yellow glow = running, red glow = failed); asleep at start, worried with red legs on the fall, grinning with "
+            "every part lit and lightning bolts after the fix. The right column shows one step: the monster's speech bubble "
+            "(Patrick Hand) with the plain result, a big brass-framed replay, one white card with C's crossing meter (needle at "
+            "k of N) plus the k/N lines for the learned tester and the hand-written reference, the Why/fix text and the to-scale "
+            "bridge sketch, then one green primary button and the Lab notes expander. No dark wall anywhere.")
+
+
 def write_docs():
     rows = []
     md = ["# R-29 UI concepts (Frankenstein lab redesign)", "",
@@ -588,6 +659,12 @@ def write_docs():
         imgs = "".join(f'<figure><img src="{s}" loading="lazy"><figcaption>{s}</figcaption></figure>' for s in shots)
         rows.append(f'<section><h2>{c["name"]}</h2><p>{c["text"]}</p><p class="m"><b>Palette:</b> {c["palette"]}<br>'
                     f'<b>Fonts:</b> {c["fonts"]}</p><div class="g">{imgs}</div></section>')
+    md += ["## Chosen: M · Mix (B's monster + A's light lab + C's crossing meter)", "",
+           "User's answer (relayed by the parent session, 19 Nov 2026):", "", "> " + CHOICE, "",
+           MIX_TEXT, "", "- Screens: `m_1_start.png`, `m_2_result.png`, `m_3_fix.png` (stylesheet `m.css`)", ""]
+    rows.insert(0, f'<section><h2>Chosen: M · Mix</h2><blockquote>{CHOICE}</blockquote><p>{MIX_TEXT}</p><div class="g">'
+                + "".join(f'<figure><img src="{s}"><figcaption>{s}</figcaption></figure>'
+                          for s in ("m_1_start.png", "m_2_result.png", "m_3_fix.png")) + "</div></section>")
     md += ["## Fonts", "", "All fonts are from github.com/google/fonts (`ofl/`), SIL Open Font License 1.1; license texts are in "
            "`fonts/OFL-*.txt`. Download script: `fetch_fonts.py`.", ""]
     (HERE / "README.md").write_text("\n".join(md), encoding="utf-8")
@@ -606,6 +683,7 @@ SCREENS = {
     "a_1_start": a_start, "a_2_result": a_result, "a_3_fix": a_fix,
     "b_1_start": b_start, "b_2_result": b_result, "b_3_fix": b_fix,
     "c_1_start": c_start, "c_2_result": c_result, "c_3_fix": c_fix,
+    "m_1_start": m_start, "m_2_result": m_result, "m_3_fix": m_fix,
 }
 
 

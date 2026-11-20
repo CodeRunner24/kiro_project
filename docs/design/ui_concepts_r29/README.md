@@ -31,6 +31,16 @@ The contrast option, labelled as such on every screen: a stormy tower lab at nig
 - Fonts: Metal Mania (title and "It's alive!", SIL OFL 1.1), Atkinson Hyperlegible (UI, SIL OFL 1.1)
 - Screens: `c_1_start.png`, `c_2_result.png`, `c_3_fix.png`
 
+## Chosen: M · Mix (B's monster + A's light lab + C's crossing meter)
+
+User's answer (relayed by the parent session, 19 Nov 2026):
+
+> User's choice: a MIX of all three. (1) Concept B's monster as the main element: the big friendly Frankenstein monster on the left whose body parts are the progress/status (sleeping at start, legs red and worried face when the test fails, all parts lit and smiling after Kiro's fix), result text in the monster's speech bubble. (2) Concept A's light lab background and setting (light tiled lab, copper pipe step bulbs or equivalent light step indicator, light palette; not dark). (3) Concept C's crossing meter gauge (0/10 → 10/10 needle) for the playtest result, shown with the k/N text. Keep the shared simplifications (one step, one primary action, big video, plain sentence, Lab notes expander with run IDs/seed). Do NOT use C's dark slate wall. Apply this to both the Studio and the recorded demo. Proceed to Phase 2.
+
+Light tiled lab wall from A with A's white header, copper pipe and four step bulbs (Draw, Bring to life, Test, Fix). B's monster fills the left 450 px column on every screen; its parts are the status (grey = not run, green = done, yellow glow = running, red glow = failed); asleep at start, worried with red legs on the fall, grinning with every part lit and lightning bolts after the fix. The right column shows one step: the monster's speech bubble (Patrick Hand) with the plain result, a big brass-framed replay, one white card with C's crossing meter (needle at k of N) plus the k/N lines for the learned tester and the hand-written reference, the Why/fix text and the to-scale bridge sketch, then one green primary button and the Lab notes expander. No dark wall anywhere.
+
+- Screens: `m_1_start.png`, `m_2_result.png`, `m_3_fix.png` (stylesheet `m.css`)
+
 ## Fonts
 
 All fonts are from github.com/google/fonts (`ofl/`), SIL Open Font License 1.1; license texts are in `fonts/OFL-*.txt`. Download script: `fetch_fonts.py`.
