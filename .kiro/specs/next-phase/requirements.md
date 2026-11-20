@@ -1,6 +1,6 @@
 # Requirements: Next phase (after the overnight workflow)
 
-Covers R-20 … R-28. Starts after the `sketch-world-overnight` workflow (R-12 … R-19) has finished. Context and the assessment these come from: `notes.md` in this folder (kept as written).
+Covers R-20 … R-29. Starts after the `sketch-world-overnight` workflow (R-12 … R-19) has finished. Context and the assessment these come from: `notes.md` in this folder (kept as written).
 
 ## Introduction
 
@@ -95,3 +95,21 @@ The overnight run builds curved rivers, outlines, identity matching, the game la
 3. The UI SHALL label the mode clearly, e.g. "Recorded demo: results from real runs on <date>, run IDs shown", and SHALL show the run ID next to each result.
 4. It SHALL be reachable through a public URL (static hosting is acceptable) and SHALL be tested from a fresh browser session before submission. The URL SHALL go into the Devpost form.
 5. The README SHALL explain both modes: the recorded demo (anyone), and the full local install (Windows, UE 5.8.4, 16 GB GPU).
+
+## Requirement 29 — Frankenstein "monster lab" interface for Studio and the recorded demo (R-29)
+
+**User story:** As a judge, I want the app to look like Frankenstein's lab at first glance and to be simple: one step at a time, one button, a plain answer.
+
+**User decisions:**
+- 19 Nov 2026 feedback on the R-28 Studio: it does not look like Frankenstein, and the interface is far too complicated. The earlier decision stays: light, not dark.
+- Phase 1 choice (quoted in `docs/design/ui_concepts_r29/README.md`, section "Chosen"): mix **M** of the three concepts: B's big friendly monster whose body parts show the status, with the result in its speech bubble; A's light tiled lab with the copper pipe and step bulbs; C's crossing meter (needle from 0/10 to 10/10) with the k/N text; not C's dark slate wall. Apply it to both the Studio and the recorded demo. Mockups: `docs/design/ui_concepts_r29/m_1_start.png`, `m_2_result.png`, `m_3_fix.png`.
+
+#### Acceptance criteria
+1. Look: a light tiled lab wall (`#EEF2E6`), a white header with a copper pipe and four step bulbs (Draw / Bring to life / Test / Fix), and the monster whose body parts are the six technologies (hand = your drawing, eyes = computer vision, brain = Gemma 4 + SAM 3.1, heart = Unreal Engine 5.8, legs = PPO tester, arms = Kiro MCP tools) and show their status (grey = not run, green = done, yellow = running, red = the last test failed). Creepster SHALL be used only for the title and "It's alive!", Fredoka for the UI text and numbers, Patrick Hand for the speech bubble. Text SHALL meet WCAG AA.
+2. Simplicity: one step on screen at a time with one primary action; no disabled button on the main screen except the R-14/R-12 "Apply patch" gate; each screen fits 1600 × 1000 with the Lab notes closed; the result is a plain sentence in the monster's bubble; technical details (run IDs, seed, jitter, tables, inspector, timeline, advanced controls) are in a "Lab notes" expander that is closed by default.
+3. The playtest result SHALL show the crossing meter (needle at k of N of the learned tester) with the k/N text and one line per tester: learned tester (PPO) and hand-written reference, not RL.
+4. The recorded demo SHALL use the same design: its nine recorded steps grouped under the four bulbs, the "Recorded demo" banner always visible, run IDs, recorded dates and JSON pointers in the Lab notes, and every shown value read from a JSON pointer into a git-tracked recorded artifact.
+5. No pipeline behaviour or data change (additive pure helpers only). Every evidence label SHALL be kept: learned PPO vs hand-written reference "not RL"; synthetic inputs labelled synthetic, not hand drawings; the "Recorded demo" banner and run IDs; the Studio does not run the Kiro agent; the bridge check is a 2D precheck; k/N applies to this world and route only.
+6. The Studio SHALL keep EN/TR; the demo stays English, as in R-27.
+7. Fonts and images SHALL be free (OFL/CC0 or drawn in this repository), with licences listed in `docs/ASSETS.md`.
+8. `apps/studio/validate_ui6.py` (EN and TR, including fall → fix → re-test) and `demo/validate_demo.py` SHALL pass with no page errors, and after screenshots SHALL be saved.

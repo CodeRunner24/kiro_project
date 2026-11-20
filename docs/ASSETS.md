@@ -53,11 +53,19 @@ to these paths.
 
 Imported but not referenced by the catalog: `bridge_wood`, `log_large` (Nature Kit), `building-type-a` (City Kit - Suburban).
 
-## Fonts (Studio, R-28)
+## Fonts (Studio and recorded demo, R-29)
 
 | File | Font | License | Source | Used for | SHA-256 (first 12) |
 |---|---|---|---|---|---|
-| `apps/studio/assets/fonts/GrenzeGotisch-wght.ttf` (193,492 bytes) | Grenze Gotisch (variable weight), Copyright 2020 The Grenze Gotisch Project Authors | SIL Open Font License 1.1, text in `apps/studio/assets/fonts/OFL-GrenzeGotisch.txt` | `github.com/google/fonts`, `ofl/grenzegotisch/GrenzeGotisch[wght].ttf` (main branch, downloaded 19 Nov 2026) | Studio app title and section titles only; body text, tables and numbers use the default UI font | 701b299d8dc0 |
+| `apps/studio/assets/fonts/Creepster-Regular.ttf` (62,724 bytes) | Creepster, Copyright (c) 2011, Font Diner, Inc | SIL Open Font License 1.1, text in `apps/studio/assets/fonts/OFL-Creepster.txt` | `github.com/google/fonts`, `ofl/creepster` (downloaded by `docs/design/ui_concepts_r29/fetch_fonts.py`, commit `dcb2539`, 20 Nov 2026) | app title and "It's alive!" only | 402aeb734586 |
+| `apps/studio/assets/fonts/Fredoka-wdth-wght.ttf` (159,184 bytes) | Fredoka (variable width and weight), Copyright 2016 The Fredoka Project Authors | SIL Open Font License 1.1, text in `apps/studio/assets/fonts/OFL-Fredoka.txt` | `github.com/google/fonts`, `ofl/fredoka` (same script and commit) | all UI text and numbers | 2ba02e68b152 |
+| `apps/studio/assets/fonts/PatrickHand-Regular.ttf` (214,772 bytes) | Patrick Hand, Copyright (c) 2010-2012 Patrick Wagesreiter | SIL Open Font License 1.1, text in `apps/studio/assets/fonts/OFL-PatrickHand.txt` | `github.com/google/fonts`, `ofl/patrickhand` (same script and commit) | the monster's speech bubble only | 0f173b3e6cb6 |
+
+The recorded demo copies these three fonts and their licence texts at build time (`demo/build_demo.py`). Grenze Gotisch, the R-28 title font, was removed in R-29 (`7653c39`).
+
+## Own drawings (R-29)
+
+`apps/studio/assets/lab/monster.svg`, `head.svg`, `bolt.svg` and `gauge_dial.svg` are drawn in SVG in this repository (ported from `docs/design/ui_concepts_r29/make_mockups.py`); they contain no third-party art. The recorded demo copies them at build time.
 
 The Castle Kit models use the kit's `Textures/colormap.png` (imported next to each model). `Scripts/setup_visuals.py` binds it to the
 material instance's `BaseColorTexture`, because the glTF import had left it on a white placeholder.
