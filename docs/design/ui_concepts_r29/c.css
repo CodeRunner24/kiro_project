@@ -1,0 +1,76 @@
+/* Concept C: Storm Tower control panel. CONTRAST OPTION (darker wall, light panels).
+   Fonts: Metal Mania (title), Atkinson Hyperlegible (UI), both SIL OFL 1.1. */
+@font-face{font-family:'Metal Mania';src:url(fonts/MetalMania-Regular.ttf)}
+@font-face{font-family:Atkinson;src:url(fonts/AtkinsonHyperlegible-Regular.ttf)}
+@font-face{font-family:Atkinson;src:url(fonts/AtkinsonHyperlegible-Bold.ttf);font-weight:700}
+:root{--wall:#2E3846;--wall2:#3D4A5C;--panel:#ECE6D6;--ink:#1F2630;--muted:#5B6472;--volt:#6FE7FF;--green:#9BE15D;--green-d:#3E7A22;
+  --copper:#D08C4A;--red:#D64541;--amber:#FFC94D}
+*{box-sizing:border-box;margin:0}
+html,body{width:1600px;height:1000px;overflow:hidden}
+body{font-family:Atkinson,sans-serif;color:var(--ink);position:relative;
+  background:radial-gradient(ellipse at 50% -10%,#6A7A90 0,#46556A 35%,#2E3846 100%)}
+.storm{position:absolute;inset:0;pointer-events:none;z-index:0}
+.storm .bolt{position:absolute;opacity:.85;filter:drop-shadow(0 0 14px #6FE7FF)}
+.storm.bright .bolt{filter:drop-shadow(0 0 18px #FFF3A0)}
+.c-head{position:relative;z-index:1;height:96px;display:flex;align-items:center;gap:36px;padding:0 32px}
+.c-brand{display:flex;align-items:center;gap:14px;width:420px}
+.c-brand h1{font-family:'Metal Mania';font-weight:400;font-size:50px;color:var(--green);text-shadow:0 0 16px rgba(155,225,93,.55);line-height:1}
+.lamps{display:flex;gap:10px;background:linear-gradient(#D6B06A,#9C7434);padding:8px 14px;border-radius:14px;border:3px solid #5E441A}
+.lamp{display:flex;align-items:center;gap:8px;color:#2B1F0A;font-weight:700;font-size:16px;letter-spacing:1px;text-transform:uppercase;padding:2px 10px}
+.lamp i{width:20px;height:20px;border-radius:50%;background:#6B6458;border:2px solid #2B1F0A}
+.lamp.done i{background:var(--green);box-shadow:0 0 10px var(--green)}
+.lamp.now i{background:var(--amber);box-shadow:0 0 14px 5px var(--amber)}
+.lang{margin-left:auto;display:flex;border:2px solid #8A96A8;border-radius:999px;overflow:hidden;font-weight:700;font-size:14px}
+.lang b,.lang span{padding:6px 14px}
+.lang b{background:var(--green);color:var(--ink)}
+.lang span{color:#DDE3EA}
+.contrast{position:absolute;right:32px;top:74px;font-size:12px;font-weight:700;color:var(--ink);background:var(--amber);padding:2px 10px;border-radius:999px}
+.c-main{position:relative;z-index:1;height:904px;padding:8px 32px 30px;display:grid;gap:24px}
+.panel{background:var(--panel);border-radius:18px;border:4px solid #A79F8A;box-shadow:0 8px 0 #1C232C;padding:20px;min-height:0}
+.panel h2{font-size:20px;text-transform:uppercase;letter-spacing:2px}
+.start{grid-template-columns:300px 1fr 320px}
+.upload{font-family:inherit;font-size:17px;font-weight:700;padding:14px;border-radius:12px;border:3px solid var(--ink);background:#fff;width:100%;margin-top:14px}
+.or{font-size:13px;color:var(--muted);margin:14px 0 8px;font-weight:700}
+.cx{display:grid;grid-template-columns:96px 1fr;grid-template-rows:auto auto;column-gap:10px;padding:8px;border-radius:12px;border:2px solid transparent;margin-bottom:6px}
+.cx img{grid-row:1/3;width:96px;height:72px;object-fit:cover;border-radius:8px;border:2px solid #A79F8A}
+.cx b{align-self:end;font-size:15px}
+.cx span{font-size:12px;color:var(--muted);font-weight:700}
+.cx.sel{border-color:var(--green-d);background:#E1EED2}
+.slab{position:relative;display:flex;flex-direction:column;gap:14px}
+.slab img{width:100%;flex:1;min-height:0;object-fit:contain;background:#D8D1BE;border-radius:10px;border:3px solid #A79F8A}
+.tag{position:absolute;right:36px;bottom:36px;background:#FFF7D6;border:2px solid #C9A44A;border-radius:8px;padding:4px 10px;font-size:13px;font-weight:700}
+.console{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.primary{font-family:inherit;font-size:22px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#fff;
+  background:linear-gradient(#5DAA3A,#3E7A22);border:3px solid #1F3A10;border-radius:14px;padding:16px 18px;
+  box-shadow:0 6px 0 #1F3A10,0 0 24px rgba(155,225,93,.55);display:inline-flex;align-items:center;gap:10px;width:100%;justify-content:center}
+.hint{font-size:14px;color:var(--muted)}
+.result{grid-template-columns:1fr 520px}
+.monitor{position:relative;background:#1F2630;border:8px solid var(--copper);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:10px;
+  box-shadow:0 8px 0 #1C232C,0 0 30px rgba(111,231,255,.25)}
+.monitor img{width:100%;height:776px;object-fit:cover;border-radius:12px}
+.monitor p{color:#DDE3EA;font-size:14px}
+.sparks{display:flex;gap:18px;align-items:flex-end;height:64px;filter:drop-shadow(0 0 8px rgba(255,201,77,.9))}
+.play{position:absolute;left:50%;top:402px;transform:translate(-50%,-50%);width:96px;height:96px;border-radius:50%;background:rgba(236,230,214,.9);
+  display:grid;place-items:center;font-size:40px;padding-left:8px;color:var(--ink)}
+.alive{position:absolute;left:50%;transform:translateX(-50%);top:40px;padding:4px 40px;border-radius:20px;text-align:center;z-index:2;
+  font-family:'Metal Mania';font-size:84px;color:var(--green);background:rgba(31,38,48,.72);
+  text-shadow:0 0 22px rgba(255,243,160,.85),0 4px 0 #1F3A10;white-space:nowrap}
+.verdict{align-items:stretch;text-align:left;gap:10px}
+.verdict .gauge{align-self:center}
+.verdict h2{font-size:32px;text-transform:none;letter-spacing:0;line-height:1.1;color:#A92E26}
+.verdict.ok h2{color:var(--green-d)}
+.verdict p{font-size:16px}
+.big{font-size:22px!important;font-weight:700}
+.why{background:#F7F3E8;border:2px solid #CFC6B0;border-radius:12px;padding:10px 12px}
+.why p{font-size:15px;margin-bottom:6px}
+.small{font-size:14px!important;color:var(--muted)}
+.honest{font-size:12px!important;color:var(--muted);font-style:italic}
+.verdict .primary{margin-top:auto}
+.ba{display:flex;gap:12px}
+.ba small{display:block;font-weight:700;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.details{border-top:2px solid #CFC6B0;padding-top:10px;font-size:14px;font-weight:700;color:var(--muted)}
+.details summary{list-style:none}
+.details summary::-webkit-details-marker{display:none}
+.chev{display:inline-block;width:22px;height:22px;border-radius:50%;background:#CFC6B0;text-align:center;line-height:22px;color:var(--ink);margin-right:4px}
+.bridge-svg text{font-family:Atkinson,sans-serif}
+.mock-foot{position:absolute;right:10px;bottom:3px;font-size:10px;color:rgba(255,255,255,.6);z-index:9;font-family:sans-serif}
