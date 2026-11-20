@@ -5,6 +5,8 @@ Drawing 2-B (synthetic, not a hand drawing) -> Fast CV -> "Needs your confirmati
 bridge_end_short_of_bank -> "Extend to reach both banks (P m)" -> Build world -> inspector shows P, notebook has the
 user-choice entry, world store: base keeps the drawn length, override size_m (user_choice) with provenance ->
 Revise with the same 2-B example -> "Kept as your choices/edits" lists bridge_1.size_m -> Apply patch -> extension kept.
+R-29: drives the four-step monster lab ("Bring it to life", "Build the world"; the geometry method, objects, inspector,
+notebook and the pre-test "Draw the next version" link sit in Lab notes). Same checks and JSON fields as before.
 Screenshots + r20_result.json: STUDIO_VALIDATION_OUT, default apps/studio/validation/r20_<yyyymmdd>/.
 Exit 0 only when every check passes and the page has no errors. No Unreal run is needed.
 """
@@ -35,6 +37,13 @@ def wait_idle(page, timeout):
     raise TimeoutError("still busy")
 
 
+def notes(page, open_):
+    """R-29: open or close the Lab notes expander."""
+    tog = page.locator("#lab-notes-toggle")
+    if (tog.get_attribute("aria-expanded") == "true") != open_:
+        tog.click(); time.sleep(1.2)
+
+
 def bridge(scene):
     return next(e for e in scene["entities"] if e["id"] == "bridge_1")
 
@@ -46,9 +55,11 @@ with sync_playwright() as p:
     info["browser"] = b.version
     t0 = time.time()
     page.goto("http://localhost:3017", wait_until="networkidle"); time.sleep(3)
-    page.get_by_role("button", name=EXAMPLE, exact=True).click(); time.sleep(3)
+    page.get_by_role("button", name=EXAMPLE, exact=True).click(); time.sleep(3)  # R-29: the example card's accessible name
+    notes(page, True)  # R-29: the geometry method sits in Lab notes
     page.get_by_text("Fast CV", exact=False).first.click(); time.sleep(0.5)
-    page.get_by_role("button", name="Interpret drawing").click(); info["interpret_s"] = wait_idle(page, 120)
+    notes(page, False)
+    page.get_by_role("button", name="Bring it to life", exact=True).click(); info["interpret_s"] = wait_idle(page, 120)
     sess = max((d for d in SESSIONS.iterdir() if d.is_dir() and not d.name.endswith("_rev")), key=lambda d: d.stat().st_mtime)
     info["session"] = sess.name
     scene = json.loads((sess / "scene.json").read_text(encoding="utf-8"))
@@ -70,7 +81,7 @@ with sync_playwright() as p:
                                             and bb["provenance"].get("drawn_size_m") == drawn and page.locator("#extend-bridge_1").count() == 0)
     page.screenshot(path=str(OUT / "r20_2_extended.png"), full_page=True)
 
-    page.get_by_role("button", name="Build world").click(); info["build_s"] = wait_idle(page, 120)
+    page.get_by_role("button", name="Build the world", exact=True).click(); info["build_s"] = wait_idle(page, 120)
     store, world = WorldStore(), f"studio_{sess.name}"
     w = store.inspect(world)
     base_b, eff_b = bridge(store.base(world)), bridge(store.effective(world))
@@ -80,6 +91,7 @@ with sync_playwright() as p:
     checks["store_base_keeps_drawn_length"] = base_b["size_m"] == drawn
     checks["store_override_is_user_choice"] = (eff_b["size_m"][0] == proposal and w["user_override_sources"].get("bridge_1") == {"size_m": "user_choice"}
                                                and prov.get("reason") == "bridge_end_short_of_bank" and prov.get("proposed_length_m") == proposal)
+    notes(page, True)  # R-29: objects, inspector and notebook sit in Lab notes
     page.locator("#ent-bridge_1").click(); time.sleep(1.5)
     insp = page.locator("#inspector").inner_text(); info["inspector_text"] = insp
     checks["inspector_shows_proposal"] = f"{proposal:.1f} ×" in insp
@@ -87,6 +99,7 @@ with sync_playwright() as p:
     checks["notebook_has_choice"] = "bridge_1 iki kıyıya uzatıldı" in body
     page.screenshot(path=str(OUT / "r20_3_built.png"), full_page=True)
 
+    page.locator("#revise-link").click(); time.sleep(1.5)  # R-29: "Draw the next version" in Lab notes (before a playtest)
     page.get_by_role("button", name="Example: " + EXAMPLE, exact=True).click(); info["revision_s"] = wait_idle(page, 300)
     if page.locator("#matches-checked").count():
         page.locator("#matches-checked").click(); time.sleep(1)
@@ -97,7 +110,7 @@ with sync_playwright() as p:
     checks["kept_list_has_bridge_size"] = "bridge_1.size_m (user_choice)" in kept
     checks["revision_does_not_touch_bridge"] = not any(o.get("id") == "bridge_1" for o in plan["ops"])
     page.screenshot(path=str(OUT / "r20_4_revision.png"), full_page=True)
-    page.get_by_role("button", name="Apply patch").click(); info["apply_s"] = wait_idle(page, 60)
+    page.get_by_role("button", name="Apply patch", exact=True).click(); info["apply_s"] = wait_idle(page, 60)
     eff_b = bridge(store.effective(world)); info["effective_size_after_revision_m"] = eff_b["size_m"]
     info["revision_after"] = store.revision(world)
     checks["extension_kept_after_revision"] = eff_b["size_m"][0] == proposal and store.override_sources(world).get("bridge_1") == {"size_m": "user_choice"}
