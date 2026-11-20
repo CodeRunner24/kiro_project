@@ -14,11 +14,18 @@
     {"id": "mcp", "label": "Kiro MCP", "tip": "sketch-world MCP tools called by Kiro agents"}
   ],
   "controller_note": "ppo / ppo_jump: learned policy (frozen). reactive / reactive_jump: hand-written reference, not RL.",
+  "stages": [
+    {"id": "draw", "title": "Draw", "steps": ["draw"]},
+    {"id": "life", "title": "Bring to life", "steps": ["interpret", "confirm", "world"]},
+    {"id": "test", "title": "Test", "steps": ["playtest", "revise", "fall"]},
+    {"id": "fix", "title": "Fix", "steps": ["fix", "retest"]}
+  ],
   "steps": [
     {
       "id": "draw",
       "title": "Draw",
       "parts": [],
+      "bubble": {"lead": "Zzz…", "text": "Give me a map and pull the switch. This map was drawn by code, not by hand.", "values": {}},
       "text": "The input is a top-down map: river, tilted wooden bridge, two houses, a forest, a road, a red route and a written world-size note in the corner. This drawing was made by code, so it is a synthetic input, not a hand drawing or a phone photo.",
       "notes": ["No real hand drawing or phone photo has been measured yet; that is an open item in the project plan."],
       "artifacts": [
@@ -37,6 +44,10 @@
       "id": "interpret",
       "title": "Interpret",
       "parts": ["cv", "sam", "gemma"],
+      "bubble": {"lead": "I can see it!", "text": "My eyes found {entities} objects, and Gemma read the note “{note}”.",
+        "values": {
+          "entities": {"file": "experiments/report_drawing_2/artifacts/scene.json", "pointer": "/entities", "format": "count"},
+          "note": {"file": "experiments/report_drawing_2/artifacts/gemma.parsed.json", "pointer": "/dimension_text", "format": "text"}}},
       "text": "Classical computer vision measures the geometry, SAM 3.1 gives masks for the hybrid path, and the local Gemma 4 model reads the labels and the written size note. Code turns the pixels into meters and writes a scene JSON that the Unreal C++ parser accepts.",
       "notes": ["The model's text is never a test result: Gemma's raw answer is kept unchanged next to the parsed file, and geometry comes from code measurements."],
       "artifacts": [
@@ -71,12 +82,19 @@
       "id": "confirm",
       "title": "Confirm & choose",
       "parts": ["cv"],
+      "bubble": {"lead": "Before I build, I ask you.", "text": "The bridge does not reach both banks. Proposed length: {proposed}, stored as {stored}.",
+        "values": {
+          "proposed": {"file": "apps/studio/validation/r20_iter2_20261119/r20_result.json", "pointer": "/bridge_end_check/proposed_length_m", "format": "m"},
+          "stored": {"file": "apps/studio/validation/r20_iter2_20261119/r20_result.json", "pointer": "/override_sources/bridge_1/size_m", "format": "text"}}},
       "text": "The Studio lists what needs the user's confirmation and offers a look per object type. A bridge whose ends do not rest on both banks is flagged and never lengthened silently: the user can press 'Extend to reach both banks', and that choice is stored as a user override that survives later revisions.",
       "notes": [
-        "The first two screenshots come from a Studio validation run on drawing v3-A, a code-drawn synthetic drawing.",
+        "The first screenshot comes from the R-29 Studio validation run on drawing v3-A, a code-drawn synthetic drawing; the next two come from the earlier R-28 Studio validation run on the same drawing.",
         "The flag and extend screenshots come from the R-20 Studio validation run on drawing 2-B, a code-drawn synthetic drawing (the revised version of drawing 2). The validation script pressed the extend button; no person chose it."
       ],
       "artifacts": [
+        {"path": "apps/studio/validation/r29_after_20261120/ui6_2_life.png", "kind": "image", "label": "Studio (R-29): 'Needs your confirmation' on the Bring to life step (drawing v3-A, synthetic)",
+         "run_id": {"file": "apps/studio/validation/r29_after_20261120/ui6_result.json", "template": "Studio session {/session}"},
+         "recorded": {"file": "apps/studio/validation/r29_after_20261120/ui6_result.json", "pointer": "/date"}},
         {"path": "apps/studio/validation/r28_after_20261119/ui5_1a_flagged.png", "kind": "image", "label": "Studio: 'Needs your confirmation' list (drawing v3-A, synthetic)",
          "run_id": {"file": "apps/studio/validation/r28_after_20261119/ui5_result.json", "template": "Studio session {/session}"}, "recorded": "commit"},
         {"path": "apps/studio/validation/r28_after_20261119/ui5_1_choices.png", "kind": "image", "label": "Studio: 'Your choices' look cards (drawing v3-A, synthetic)",
@@ -115,6 +133,10 @@
       "id": "world",
       "title": "World",
       "parts": ["unreal"],
+      "bubble": {"lead": "My heart beats!", "text": "Unreal built the world. The editor sync created {created} actors; labels match the IDs: {verified}.",
+        "values": {
+          "created": {"file": "experiments/editor_live/artifacts/sync_r1.json", "pointer": "/applied/created", "format": "number"},
+          "verified": {"file": "experiments/editor_live/artifacts/sync_r1.json", "pointer": "/verified", "format": "bool"}}},
       "text": "Unreal Engine 5.8 C++ builds the scene JSON into actors in meters with stable IDs. The same scene can be pushed live into the open Unreal Editor through Unreal's own MCP server, and the editor labels are checked against the entity IDs.",
       "notes": ["The editor capture shows drawing v3-A (code-drawn synthetic) synced into the open Unreal Editor, not drawing 2."],
       "artifacts": [
@@ -143,6 +165,10 @@
       "id": "playtest",
       "title": "Playtest",
       "parts": ["unreal", "ppo"],
+      "bubble": {"lead": "First walk on the first world.", "text": "Learned tester (PPO): {ppo}. Hand-written reference, not RL: {ref}.",
+        "values": {
+          "ppo": {"file": "experiments/report_drawing_2/artifacts/playtest/result.json", "pointer": "/results/0/result", "format": "text"},
+          "ref": {"file": "experiments/report_drawing_2/artifacts/playtest/result.json", "pointer": "/results/1/result", "format": "text"}}},
       "text": "Two testers walk the drawn route in the real Unreal CharacterMovement physics: the frozen PPO policy (learned) and a hand-written reactive reference controller (reactive: hand-written reference, not RL). A bridge counts only when a tester goes from land to the deck and off on the other bank.",
       "notes": ["This older playtest format ran one run per controller without start jitter; later playtests report k out of N runs with a seed.", "A success is evidence about these controllers on this world and route only."],
       "artifacts": [
@@ -168,6 +194,11 @@
       "id": "revise",
       "title": "Revise",
       "parts": ["cv", "mcp"],
+      "bubble": {"lead": "You drew a wider river.", "text": "River {before} → {after}. Does my old bridge still reach both banks? 2D precheck: {reaches}.",
+        "values": {
+          "before": {"file": "experiments/report_drawing_2/artifacts/revision_b/loop.json", "pointer": "/3/result/updated/0/changes/size_m/before/0", "format": "m"},
+          "after": {"file": "experiments/report_drawing_2/artifacts/revision_b.json", "pointer": "/operations/0/set/size_m/0", "format": "m"},
+          "reaches": {"file": "experiments/report_drawing_2/artifacts/revision_b/loop.json", "pointer": "/3/result/bridge_checks_after/0/reaches_both_banks", "format": "bool"}}},
       "text": "The user draws a second version with a much wider river (drawing 2-B, synthetic). The revision diff matches objects by type and position, keeps their IDs, and turns the change into one update operation. The user's manual edit (house_1 roof material) is kept.",
       "notes": ["The world after this revision is called drawing_rev_b, revision 2. The 2D bridge precheck already reports that the old deck no longer reaches both banks; the physical answer comes from the playtest."],
       "artifacts": [
@@ -199,6 +230,28 @@
       "id": "fall",
       "title": "Fall",
       "parts": ["unreal", "ppo"],
+      "bubble": {"lead": "The tester fell into the river.", "text": "{k} of {n} walking runs crossed.",
+        "values": {
+          "k": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/result.json", "pointer": "/summary/0/successes", "format": "number"},
+          "n": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/result.json", "pointer": "/summary/0/runs", "format": "number"}}},
+      "gauge": {"lines": [
+        {"label": "walking, learned tester (PPO)", "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/result.json",
+         "k": "/summary/0/successes", "n": "/summary/0/runs", "controller": "/summary/0/controller",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"},
+         "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/status.json", "pointer": "/created_at"}},
+        {"label": "walking, hand-written reference, not RL", "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/result.json",
+         "k": "/summary/1/successes", "n": "/summary/1/runs", "controller": "/summary/1/controller",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"},
+         "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/status.json", "pointer": "/created_at"}},
+        {"label": "with jumps, learned tester (PPO)", "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json",
+         "k": "/summary/0/successes", "n": "/summary/0/runs", "controller": "/summary/0/controller",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"},
+         "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/status.json", "pointer": "/created_at"}},
+        {"label": "with jumps, hand-written reference, not RL", "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json",
+         "k": "/summary/1/successes", "n": "/summary/1/runs", "controller": "/summary/1/controller",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"},
+         "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/status.json", "pointer": "/created_at"}}
+      ]},
       "text": "On the revised world the river is wider than the old deck. Walking, the testers step off the bank into the river before they reach the deck: the recorded last floor before each walking fall is the bank terrain. The video is a rendered run of the same walking PPO tester (learned policy). With jumping, the testers reach the deck: some runs fall off its far end into the river and others cross; the k out of N counts are in the recorded results. All multi-run playtests use seeded start jitter.",
       "notes": ["reactive and reactive_jump are hand-written reference controllers, not RL.", "A failed run is evidence about these controllers on this world and route, not proof that the route is impossible."],
       "artifacts": [
@@ -260,6 +313,10 @@
       "id": "fix",
       "title": "Kiro fix",
       "parts": ["mcp", "unreal", "ppo"],
+      "bubble": {"lead": "Kiro, fix my bridge!", "text": "In the Kiro IDE chat an agent lengthened the bridge of a hand-written test world to {len} with one MCP patch. Then the learned tester: {res}.",
+        "values": {
+          "len": {"file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/history.jsonl", "pointer": "/2/operations/0/set/size_m/0", "format": "m"},
+          "res": {"file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/r3_longer_bridge.result.json", "pointer": "/results/0/result", "format": "text"}}},
       "text": "Kiro agents call the sketch-world MCP tools: inspect the world, preview and apply a scene patch, sync it to the editor, capture the viewport and start a playtest. In the Kiro IDE chat an agent widened a river, saw both testers fall, lengthened the bridge with a patch and saw both cross.",
       "notes": [
         "Kiro agent in the Kiro IDE chat, 18 Nov 2026, world kiro_demo_1 from the hand-authored baseline fixture, not drawing 2.",
@@ -321,6 +378,20 @@
       "id": "retest",
       "title": "Re-test",
       "parts": ["unreal", "ppo"],
+      "bubble": {"lead": "It's alive!", "text": "{k} of {n} runs crossed with jumps, learned tester (PPO).",
+        "values": {
+          "k": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/result.json", "pointer": "/summary/0/successes", "format": "number"},
+          "n": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/result.json", "pointer": "/summary/0/runs", "format": "number"}}},
+      "gauge": {"lines": [
+        {"label": "with jumps, learned tester (PPO)", "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/result.json",
+         "k": "/summary/0/successes", "n": "/summary/0/runs", "controller": "/summary/0/controller",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"},
+         "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/status.json", "pointer": "/created_at"}},
+        {"label": "with jumps, hand-written reference, not RL", "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/result.json",
+         "k": "/summary/1/successes", "n": "/summary/1/runs", "controller": "/summary/1/controller",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"},
+         "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/status.json", "pointer": "/created_at"}}
+      ]},
       "text": "After the bridge is lengthened, the same frozen testers cross: land, deck, the other bank. The video is the rendered PPO tester (learned policy) on revision 3. The last plot is the R-20 check: drawing 2-B with the 'extend to reach both banks' proposal, accepted by a script on the user's behalf (no person chose it), playtested in Unreal.",
       "notes": ["reactive_jump is a hand-written reference controller, not RL.", "A success is evidence about these controllers on this world and route only, not a general success rate."],
       "artifacts": [

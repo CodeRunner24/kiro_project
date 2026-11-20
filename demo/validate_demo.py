@@ -1,10 +1,12 @@
-"""R-27: check the recorded demo in a fresh headless Chromium session, served locally under the Pages sub-path.
+"""R-27/R-29: check the recorded demo in a fresh headless Chromium session, served locally under the Pages sub-path.
 
     python demo/validate_demo.py
 
 Builds into runtime/demo_serve/kiro_project, serves runtime/demo_serve with python -m http.server on 127.0.0.1:8790
 (another free port if 8790 is busy; never 3000/8000/3017/8017/8001), opens /kiro_project/ in a new browser and a new
 context (no storage), clicks every step and Next, and writes screenshots + validate_result.json to demo/validation/.
+R-29 adds the monster-lab checks: four bulbs, the bubble and crossing meter equal data.json, the monster state, one
+visible primary action, Lab notes closed by default and holding every result chip, one screen at 1600x1000, WCAG AA.
 Exit 0 only if every check passes and there are no page errors, console errors or failed requests.
 """
 import datetime
@@ -38,6 +40,67 @@ PLAY = """async (k) => {
     v.pause();
     const out = {duration_s: v.duration, width: v.videoWidth, height: v.videoHeight, played_to_s: v.currentTime};
     v.currentTime = 0; return out; }"""
+# R-29 per-step state of the monster-lab page
+STATE = """() => {
+  const vis = e => e && e.checkVisibility({checkOpacity: true, checkVisibilityCSS: true});
+  const g = document.getElementById('gauge');
+  return {
+    bulbs_now: Array.from(document.querySelectorAll('.bulb.now')).map(b => b.id),
+    bubble: document.getElementById('bubble').textContent.replace(/\\s+/g, ' ').trim(),
+    gauge: g ? {k: g.dataset.k, n: g.dataset.n, gnum: g.querySelector('.gnum').textContent} : null,
+    kn: Array.from(document.querySelectorAll('#kn .num')).map(n => [n.textContent, n.nextElementSibling.textContent]),
+    monster: document.getElementById('monster').className,
+    tags: Object.fromEntries(Array.from(document.querySelectorAll('.ptag')).map(t => [t.id, t.className])),
+    primaries: Array.from(document.querySelectorAll('.primary')).filter(vis).map(b => b.id),
+    notes_expanded: document.getElementById('lab-notes-toggle').getAttribute('aria-expanded'),
+    notes_hidden: document.getElementById('lab-notes-body').hidden,
+    results_outside_notes: Array.from(document.querySelectorAll('#panel .result')).filter(r => !r.closest('#lab-notes-body')).length,
+    thumbs: document.querySelectorAll('#thumbs .thumb').length,
+    thumbs_visible: vis(document.getElementById('thumbs')) || false,
+    img_srcs: Array.from(document.querySelectorAll('#panel img')).map(i => i.getAttribute('src')),
+    scroll_height: document.documentElement.scrollHeight,
+  };
+}"""
+
+# WCAG 2.x contrast (copied from apps/studio/validate_ui5.py)
+CONTRAST = r"""
+(() => {
+  const parse = c => {
+    let m = c.match(/rgba?\(([^)]+)\)/);
+    if (m) { const p = m[1].split(/[\s,\/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; }
+    m = c.match(/color\((?:srgb|display-p3)\s+([^)]+)\)/);
+    if (m) { const p = m[1].split(/[\s\/]+/).filter(Boolean).map(Number); return [p[0] * 255, p[1] * 255, p[2] * 255, p.length > 3 ? p[3] : 1]; }
+    return [0, 0, 0, 0];
+  };
+  const blend = (top, under) => { const a = top[3]; return [0, 1, 2].map(i => top[i] * a + under[i] * (1 - a)).concat(1); };
+  const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+                     return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+  const background = el => {
+    const layers = [];
+    for (let e = el; e; e = e.parentElement) { const c = parse(getComputedStyle(e).backgroundColor); if (c[3] > 0) { layers.push(c); if (c[3] >= 1) break; } }
+    let out = [255, 255, 255, 1];
+    for (let i = layers.length - 1; i >= 0; i--) out = blend(layers[i], out);
+    return out;
+  };
+  const opacity = el => { let o = 1; for (let e = el; e; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity); return o; };
+  const fails = []; let n = 0;
+  for (const el of document.body.querySelectorAll('*')) {
+    if (!Array.from(el.childNodes).some(t => t.nodeType === 3 && t.textContent.trim())) continue;
+    if (['SCRIPT', 'STYLE', 'NOSCRIPT', 'OPTION'].includes(el.tagName)) continue;
+    if (el.closest('[disabled], [data-disabled], [aria-disabled="true"], [aria-hidden="true"]')) continue;
+    if (!el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
+    const r = el.getBoundingClientRect(); if (r.width < 1 || r.height < 1) continue;
+    const s = getComputedStyle(el); const bg = background(el);
+    const fg = blend(blend(parse(s.color), bg), bg); const o = opacity(el); const eff = [0, 1, 2].map(i => fg[i] * o + bg[i] * (1 - o));
+    const L1 = lum(eff), L2 = lum(bg); const ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
+    const size = parseFloat(s.fontSize), bold = parseInt(s.fontWeight) >= 700;
+    const need = size >= 24 || (size >= 18.66 && bold) ? 3 : 4.5; n++;
+    if (ratio < need) fails.push({ text: el.textContent.trim().slice(0, 40), ratio: Math.round(ratio * 100) / 100, need, color: s.color, bg: 'rgb(' + bg.slice(0, 3).map(Math.round).join(',') + ')' });
+  }
+  fails.sort((a, b) => a.ratio - b.ratio);
+  return { checked: n, failing: fails.length, worst: fails.slice(0, 10) };
+})()
+"""
 
 
 def free_port(preferred=8790):
@@ -51,6 +114,18 @@ def free_port(preferred=8790):
             except OSError:
                 continue
     raise SystemExit("no free port in 8790..8819")
+
+
+def norm(s):
+    return " ".join(s.split())
+
+
+def expected_mood(step):
+    if step["id"] == "draw":
+        return "asleep"
+    if "gauge" not in step:
+        return "awake"
+    return "happy" if all(l["k"] == l["n"] for l in step["gauge"]["lines"]) else "worried"
 
 
 def main():
@@ -71,6 +146,7 @@ def main():
         old.unlink()
     checks, steps_out = {}, []
     page_errors, console_errors, failed_requests, bad_responses = [], [], [], []
+    stage_of = {sid: st["id"] for st in data["stages"] for sid in st["steps"]}
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch()
@@ -82,16 +158,22 @@ def main():
             page.on("response", lambda r: bad_responses.append({"url": r.url, "status": r.status}) if r.status >= 400 else None)
             page.goto(base, wait_until="networkidle")
             page.wait_for_selector("body[data-ready='1']", timeout=15000)
+            page.evaluate("document.fonts.ready.then(() => true)")
             banner = page.inner_text("#recorded-banner")
             checks["banner_starts_with_recorded_demo"] = banner.startswith("Recorded demo")
             checks["banner_matches_data"] = banner == data["banner"]
             ids = [s["id"] for s in data["steps"]]
             checks["stepper_has_all_steps"] = page.locator(".stepitem").count() == len(ids) == 9
+            checks["four_bulbs"] = all(page.locator(f"#bulb-{b}").count() == 1 for b in ("draw", "life", "test", "fix")) \
+                and page.locator(".bulb").count() == 4
             checks["run_it_link"] = page.get_attribute("#run-it", "href") == data["run_it_url"]
-            checks["light_paper_background"] = page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(247, 243, 232)"
-            checks["display_font_on_title"] = "Grenze Gotisch" in page.evaluate("getComputedStyle(document.querySelector('.apptitle')).fontFamily")
-            checks["display_font_loaded"] = page.evaluate("document.fonts.check('20px \"Grenze Gotisch\"')")
-            checks["body_font_plain"] = "Grenze" not in page.evaluate("getComputedStyle(document.querySelector('.steptext')).fontFamily")
+            checks["wall_background"] = page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(238, 242, 230)"
+            checks["display_font_on_title"] = "Creepster" in page.evaluate("getComputedStyle(document.querySelector('.apptitle')).fontFamily")
+            fonts = page.evaluate("document.fonts.ready.then(() => ['Creepster', 'Fredoka', 'Patrick Hand'].map("
+                                  "f => document.fonts.check('20px \"' + f + '\"')))")
+            checks["display_font_loaded"] = all(fonts)
+            checks["body_font_plain"] = "Fredoka" in page.evaluate("getComputedStyle(document.querySelector('.steptext')).fontFamily") \
+                and "Patrick Hand" in page.evaluate("getComputedStyle(document.querySelector('.bubble')).fontFamily")
             for n, (sid, step) in enumerate(zip(ids, data["steps"]), 1):
                 page.click(f"#step-{sid}")
                 page.wait_for_function(f"document.getElementById('panel').dataset.step === '{sid}'")
@@ -103,6 +185,8 @@ def main():
                 videos = page.evaluate("Array.from(document.querySelectorAll('#panel video')).map(v => [v.querySelector('source').getAttribute('src'),"
                                        f" v.canPlayType('{H264}'), v.getAttribute('poster') || '', v.getAttribute('preload'), v.controls])")
                 active = page.evaluate("Array.from(document.querySelectorAll('.stepitem.current')).map(b => b.id)")
+                st = page.evaluate(STATE)
+                aa = page.evaluate(CONTRAST)
                 video_checks = []
                 for k, (src, can_play, poster, preload, controls) in enumerate(videos):
                     r = context.request.get(base + src)
@@ -115,9 +199,18 @@ def main():
                                          "playback": playback})
                 shot = OUT / f"{n:02d}_{sid}.png"
                 page.screenshot(path=str(shot), full_page=True)
+                mood = expected_mood(step)
+                g = step.get("gauge")
+                classes = st["monster"].split()
+                monster_ok = f"mood-{mood}" in classes
+                if sid == "draw":
+                    monster_ok = monster_ok and st["tags"]["part-hand"] == "ptag now"
+                if sid == "fall":
+                    monster_ok = monster_ok and st["tags"]["part-legs"] == "ptag fail" and "legs-fail" in classes
                 s_checks = {
                     "active_is_this_step": active == [f"step-{sid}"],
-                    "images_present": len(imgs) == sum(a["kind"] == "image" for a in step["artifacts"]),
+                    "bulb_is_stage": st["bulbs_now"] == [f"bulb-{stage_of[sid]}"],
+                    "images_present": all(a["url"] in st["img_srcs"] for a in step["artifacts"] if a["kind"] == "image"),
                     "images_loaded": all(w > 0 for _, w in imgs),
                     "results_present": len(results) == len(step["facts"]) > 0,
                     "every_result_has_run_id": all(rid for rid, _, _ in results),
@@ -133,9 +226,34 @@ def main():
                     "videos_have_poster_and_controls": all(v["poster"] and v["controls"] and v["preload"] == "metadata" for v in video_checks),
                     "videos_decode_when_supported": all(v["playback"] is None or (v["playback"]["played_to_s"] >= 0.5 and v["playback"]["width"] > 0)
                                                         for v in video_checks),
+                    "bubble_matches_data": st["bubble"] == norm(step["bubble"]["lead"] + " " + step["bubble"]["text"]),
+                    "gauge_matches_data": (st["gauge"] is None and not st["kn"]) if not g else (
+                        st["gauge"] == {"k": str(g["lines"][0]["k"]), "n": str(g["lines"][0]["n"]),
+                                        "gnum": f"{g['lines'][0]['k']} of {g['lines'][0]['n']}"}
+                        and st["kn"] == [[f"{l['k']}/{l['n']}", l["label"]] for l in g["lines"]]),
+                    "monster_state": monster_ok,
+                    "one_primary_visible": len(st["primaries"]) == 1,
+                    "lab_notes_closed": st["notes_expanded"] == "false" and st["notes_hidden"] is True,
+                    "results_in_lab_notes": st["results_outside_notes"] == 0,
+                    "thumbs_cover_artifacts": (st["thumbs"] == len(step["artifacts"]) and st["thumbs_visible"]) if len(step["artifacts"]) > 1
+                    else not st["thumbs_visible"],
+                    "fits_one_screen": st["scroll_height"] <= 1000,
+                    "contrast_aa": aa["failing"] == 0,
                 }
+                extra = {}
+                if sid == "fall":
+                    page.click("#lab-notes-toggle")
+                    page.wait_for_selector("#lab-notes-body:not([hidden])")
+                    chips = page.evaluate("Array.from(document.querySelectorAll('#lab-notes-body .result')).map(r => r.checkVisibility())")
+                    s_checks["lab_notes_open_shows_every_chip"] = len(chips) == len(step["facts"]) and all(chips)
+                    extra["contrast_lab_notes_open"] = page.evaluate(CONTRAST)
+                    s_checks["contrast_aa_lab_notes_open"] = extra["contrast_lab_notes_open"]["failing"] == 0
+                    page.screenshot(path=str(OUT / "07b_fall_lab_notes.png"), full_page=True)
+                    page.click("#lab-notes-toggle")
+                    s_checks["lab_notes_close_again"] = page.evaluate("document.getElementById('lab-notes-body').hidden")
                 steps_out.append({"n": n, "step": sid, "screenshot": shot.name, "images": len(imgs), "results": len(results),
-                                  "videos": video_checks, "checks": s_checks})
+                                  "videos": video_checks, "state": {k: v for k, v in st.items() if k != "img_srcs"},
+                                  "contrast": aa, **extra, "checks": s_checks})
                 for key, v in s_checks.items():
                     checks[f"{sid}.{key}"] = v
             # Next button walk from the first step
@@ -145,12 +263,13 @@ def main():
                 page.click("#next")
                 seen.append(page.evaluate("document.getElementById('panel').dataset.step"))
             checks["next_walks_all_steps_in_order"] = seen == ids
-            checks["next_disabled_on_last_step"] = page.is_disabled("#next")
+            checks["next_hidden_and_run_it_primary_on_last_step"] = (not page.is_visible("#next")) and page.is_visible("#run-it-primary") \
+                and page.get_attribute("#run-it-primary", "href") == data["run_it_url"]
             page.click("#prev")
             checks["prev_goes_back"] = page.evaluate("document.getElementById('panel').dataset.step") == ids[-2]
-            # zoom on click
+            # zoom on click of the big image
             page.click(f"#step-{ids[0]}")
-            page.click("#panel img")
+            page.click("#media img")
             checks["image_zoom_opens"] = page.is_visible("#zoom")
             page.click("#zoom")
             checks["image_zoom_closes"] = not page.is_visible("#zoom")
@@ -179,7 +298,7 @@ def main():
     ok = all(checks.values())
     h264 = sorted({v["can_play_h264"] for s in steps_out for v in s["videos"]})
     result = {
-        "requirement": "R-27", "ok": ok, "date": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "requirement": "R-27, R-29", "ok": ok, "date": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "url": base, "port": port, "browser": f"Playwright Chromium {version} (headless, new browser + new context, no storage)",
         "viewport": [1600, 1000], "built_from_commit": data["generated_from_commit"], "banner": data["banner"],
         "checks_passed": sum(checks.values()), "checks_total": len(checks), "checks": checks,

@@ -21,7 +21,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DEMO = ROOT / "demo"
 MANIFEST = DEMO / "manifest.json"
 SRC_FILES = ("index.html", "demo.css", "demo.js")
-FONT_FILES = ("GrenzeGotisch-wght.ttf", "OFL-GrenzeGotisch.txt")
+# R-29: the shared monster-lab design (apps/studio/assets/lab/) and its OFL fonts, the same files the Studio serves
+LAB = ROOT / "apps" / "studio" / "assets" / "lab"
+FONT_FILES = ("Creepster-Regular.ttf", "OFL-Creepster.txt", "Fredoka-wdth-wght.ttf", "OFL-Fredoka.txt",
+              "PatrickHand-Regular.ttf", "OFL-PatrickHand.txt")
+MONSTER_PLACEHOLDER = "<!--@monster-->"
+PLACEHOLDER = re.compile(r"\{(\w+)\}")
 TURKEY = datetime.timezone(datetime.timedelta(hours=3))  # project dates are Turkey time (UTC+3, no DST)
 
 
@@ -51,11 +56,79 @@ def manifest_files(m):
                 files.append(a["poster"])
         for f in step["facts"]:
             files.append(f["file"])
-        for item in step["artifacts"] + step["facts"]:
+        for v in step.get("bubble", {}).get("values", {}).values():
+            files.append(v["file"])
+        lines = step.get("gauge", {}).get("lines", [])
+        for line in lines:
+            files.append(line["file"])
+        for item in step["artifacts"] + step["facts"] + lines:
             for key in ("run_id", "recorded"):
                 if isinstance(item.get(key), dict):
                     files.append(item[key]["file"])
     return sorted(set(files))
+
+
+def check_stages(m):
+    """R-29: the four header bulbs group the recorded steps; every step belongs to exactly one stage, in manifest order."""
+    stages = m.get("stages")
+    if not isinstance(stages, list) or not stages:
+        raise BuildError("manifest has no stages")
+    ids = [s["id"] for s in stages]
+    if len(set(ids)) != len(ids):
+        raise BuildError(f"stage ids are not unique: {ids}")
+    grouped = [sid for s in stages for sid in s["steps"]]
+    order = [s["id"] for s in m["steps"]]
+    if grouped != order:
+        raise BuildError(f"stages must list every step exactly once in manifest order: {grouped} != {order}")
+    return stages
+
+
+def bubble(step, cache, where, info=None):
+    """The monster's speech bubble: typed lead + text whose {name} placeholders are read from artifacts by JSON pointer."""
+    b = step.get("bubble")
+    if not isinstance(b, dict) or not b.get("lead") or not b.get("text"):
+        raise BuildError(f"{where}: bubble needs lead and text")
+    values = b.get("values", {})
+    names = PLACEHOLDER.findall(b["text"])
+    if sorted(set(names)) != sorted(values):
+        raise BuildError(f"{where}: bubble placeholders {sorted(set(names))} do not match values {sorted(values)}")
+    out = {}
+    for name, v in values.items():
+        w = f"{where} bubble {name} ({v['file']}#{v['pointer']})"
+        out[name] = {"name": name, "value": fmt(resolve(read_doc(v["file"], cache), v["pointer"], w), v["format"], w),
+                     "file": v["file"], "pointer": v["pointer"]}
+        if info is not None:
+            out[name]["github"] = info[v["file"]]["github"]
+    text = PLACEHOLDER.sub(lambda mt: out[mt.group(1)]["value"], b["text"])
+    return {"lead": b["lead"], "text": text, "values": [out[n] for n in values]}
+
+
+def gauge(step, cache, info, where):
+    """Crossing meter lines: k and N read from a recorded playtest job; the label must say learned or 'not RL'."""
+    g = step.get("gauge")
+    if g is None:
+        return None
+    lines = []
+    for i, line in enumerate(g.get("lines", [])):
+        w = f"{where} gauge line {i} ({line['file']})"
+        doc = read_doc(line["file"], cache)
+        k, n = resolve(doc, line["k"], w), resolve(doc, line["n"], w)
+        ctrl = resolve(doc, line["controller"], w)
+        if not all(isinstance(v, int) and not isinstance(v, bool) for v in (k, n)) or n <= 0 or not 0 <= k <= n:
+            raise BuildError(f"{w}: k/N must be integers with 0 <= k <= N, N > 0 (got {k!r}/{n!r})")
+        if not isinstance(ctrl, str):
+            raise BuildError(f"{w}: controller must be text, got {ctrl!r}")
+        if ctrl.startswith("ppo") and "learned" not in line["label"]:
+            raise BuildError(f"{w}: a ppo controller line must say 'learned': {line['label']!r}")
+        if not ctrl.startswith("ppo") and "not RL" not in line["label"]:
+            raise BuildError(f"{w}: a reference controller line must say 'not RL': {line['label']!r}")
+        idn = ident(line, cache, w)
+        lines.append({"label": line["label"], "k": k, "n": n, "controller": ctrl, "file": line["file"],
+                      "github": info[line["file"]]["github"], "run_id": idn["text"], "id_kind": idn["kind"],
+                      "recorded": recorded(line["recorded"], line["file"], cache, w)})
+    if not lines:
+        raise BuildError(f"{where}: gauge without lines")
+    return {"lines": lines}
 
 
 def ident(item, cache, where):
@@ -207,6 +280,10 @@ def sha256(path):
 
 def build(out, manifest_path=MANIFEST):
     m = load_manifest(manifest_path)
+    stages = check_stages(m)
+    index_html = (DEMO / "src" / "index.html").read_text(encoding="utf-8")
+    if MONSTER_PLACEHOLDER not in index_html:
+        raise BuildError(f"demo/src/index.html has no {MONSTER_PLACEHOLDER} placeholder")
     files = manifest_files(m)
     check_tracked(files)
     out = pathlib.Path(out).resolve()
@@ -246,6 +323,12 @@ def build(out, manifest_path=MANIFEST):
                                "github": info[f["file"]]["github"], "url": info[f["file"]]["url"], "run_id": idn["text"], "id_kind": idn["kind"],
                                "recorded": rec})
             dates[rec["kind"]].add(rec["date"])
+        s["bubble"] = bubble(step, cache, f"step {step['id']}", info)
+        g = gauge(step, cache, info, f"step {step['id']}")
+        if g:
+            s["gauge"] = g
+            for line in g["lines"]:
+                dates[line["recorded"]["kind"]].add(line["recorded"]["date"])
         steps.append(s)
     join = lambda ds: ds[0] if len(ds) == 1 else ", ".join(ds[:-1]) + " and " + ds[-1]
     run_dates, commit_dates = sorted(dates["artifact"]), sorted(dates["commit"])
@@ -256,11 +339,21 @@ def build(out, manifest_path=MANIFEST):
         "repo_url": m["repo_url"], "run_it_url": m["run_it_url"], "parts": m["parts"], "controller_note": m["controller_note"],
         "generated_from_commit": commit,
         "files": {p: {k: v for k, v in info[p].items() if k != "url"} for p in files},
+        "stages": [{"id": st["id"], "title": st["title"], "steps": list(st["steps"])} for st in stages],
         "steps": steps,
     }
     (out / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     for name in SRC_FILES:
-        shutil.copyfile(DEMO / "src" / name, out / name)
+        if name != "index.html":
+            shutil.copyfile(DEMO / "src" / name, out / name)
+    # the monster is inline SVG so lab.css can light single parts; it is a static file of this repo, not data
+    # (inline SVG in HTML needs no xmlns; dropping it keeps the page free of absolute URLs)
+    monster = (LAB / "monster.svg").read_text(encoding="utf-8").replace(' xmlns="http://www.w3.org/2000/svg"', "", 1)
+    (out / "index.html").write_text(index_html.replace(MONSTER_PLACEHOLDER, monster), encoding="utf-8")
+    (out / "lab").mkdir()
+    for p in sorted(LAB.iterdir()):
+        if p.is_file():
+            shutil.copyfile(p, out / "lab" / p.name)
     (out / "fonts").mkdir()
     for name in FONT_FILES:
         shutil.copyfile(ROOT / "apps" / "studio" / "assets" / "fonts" / name, out / "fonts" / name)
