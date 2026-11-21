@@ -1,0 +1,16 @@
+{
+  "forest_1": {
+    "variant": {
+      "reason": "legend row 'haunted' (Kiroween theme)",
+      "gemma_haunted_proposed": true,
+      "applied_by": "experiments/kiroween_theme/run.py on the user's behalf"
+    }
+  },
+  "terrain_1": {
+    "variant": {
+      "reason": "legend row 'haunted' (Kiroween theme)",
+      "gemma_haunted_proposed": true,
+      "applied_by": "experiments/kiroween_theme/run.py on the user's behalf"
+    }
+  }
+}

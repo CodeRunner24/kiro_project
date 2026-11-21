@@ -1,0 +1,98 @@
+{
+  "day": {
+    "job": "1fd5b6f881e14ca7a899b9c8beb0f49e",
+    "phase": "completed",
+    "message": "Playtest completed",
+    "wall_s": 20.0,
+    "scene_sha256": "2d96d8d02286dcd5890912cb41e7db76d5f51ea03fa4ab85dc94528f64876ca3",
+    "controller": "both_jump",
+    "runs": 10,
+    "seed": 0,
+    "summary": [
+      {
+        "controller": "ppo_jump",
+        "controller_kind": "learned BC+PPO policy with jump (frozen)",
+        "runs": 10,
+        "successes": 10,
+        "falls": 0,
+        "timeouts": 0,
+        "success_rate": 1.0,
+        "label": "10/10 runs, seed 0",
+        "success_sim_s": {
+          "median": 10.0,
+          "min": 9.867,
+          "max": 10.0
+        },
+        "jumps": 0,
+        "bridge_crossed_runs": 10,
+        "fall_points": []
+      },
+      {
+        "controller": "reactive_jump",
+        "controller_kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+        "runs": 10,
+        "successes": 10,
+        "falls": 0,
+        "timeouts": 0,
+        "success_rate": 1.0,
+        "label": "10/10 runs, seed 0",
+        "success_sim_s": {
+          "median": 9.867,
+          "min": 9.867,
+          "max": 10.0
+        },
+        "jumps": 0,
+        "bridge_crossed_runs": 10,
+        "fall_points": []
+      }
+    ]
+  },
+  "night_haunted": {
+    "job": "9ce6d81a744a4031bca2335c967d9d5a",
+    "phase": "completed",
+    "message": "Playtest completed",
+    "wall_s": 20.1,
+    "scene_sha256": "cd41faf12cf400ac7c8894c5ef0bd023de9211a04f0dc74619df8e7da77739a6",
+    "controller": "both_jump",
+    "runs": 10,
+    "seed": 0,
+    "summary": [
+      {
+        "controller": "ppo_jump",
+        "controller_kind": "learned BC+PPO policy with jump (frozen)",
+        "runs": 10,
+        "successes": 10,
+        "falls": 0,
+        "timeouts": 0,
+        "success_rate": 1.0,
+        "label": "10/10 runs, seed 0",
+        "success_sim_s": {
+          "median": 10.0,
+          "min": 9.867,
+          "max": 10.0
+        },
+        "jumps": 0,
+        "bridge_crossed_runs": 10,
+        "fall_points": []
+      },
+      {
+        "controller": "reactive_jump",
+        "controller_kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+        "runs": 10,
+        "successes": 10,
+        "falls": 0,
+        "timeouts": 0,
+        "success_rate": 1.0,
+        "label": "10/10 runs, seed 0",
+        "success_sim_s": {
+          "median": 9.867,
+          "min": 9.867,
+          "max": 10.0
+        },
+        "jumps": 0,
+        "bridge_crossed_runs": 10,
+        "fall_points": []
+      }
+    ]
+  }
+}

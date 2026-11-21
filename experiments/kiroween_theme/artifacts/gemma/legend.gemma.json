@@ -1,0 +1,14 @@
+{
+  "model": "gemma4:12b",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 1200
+  },
+  "think": false,
+  "prompt": "Overhead outdoor sketch with a labelled 0..1000 grid (x right, y down). Find the LEGEND box. For EVERY legend row return the label text exactly as written and a tight grid box around that row's symbol (the drawing next to the text, not the text). Return JSON only: {\"legend_bbox\": [xmin, ymin, xmax, ymax] or null, \"entries\": [{\"label\": \"...\", \"symbol_bbox\": [xmin, ymin, xmax, ymax]}]}",
+  "image": "legend.input.png",
+  "content": "{\"legend_bbox\": [21, 313, 313, 433], \"entries\": [{\"label\": \"haunted\", \"symbol_bbox\": [33, 383, 74, 425]}]}",
+  "wall_s": 21.99
+}

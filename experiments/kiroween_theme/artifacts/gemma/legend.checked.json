@@ -1,0 +1,50 @@
+{
+  "derived_from": "gemma/legend.gemma.json (raw, unedited)",
+  "rule": "legend.map_label (fixed synonym/theme table)",
+  "error": null,
+  "wall_s": 22.25,
+  "entries": [
+    {
+      "label": "haunted",
+      "symbol_bbox_grid": [
+        33,
+        383,
+        74,
+        425
+      ],
+      "map": {
+        "label": "haunted",
+        "normalized": "haunted",
+        "status": "theme",
+        "type": null,
+        "candidates": [],
+        "question": null,
+        "theme": {
+          "variant": "haunted",
+          "types": [
+            "forest",
+            "terrain",
+            "meadow"
+          ]
+        },
+        "match": "exact"
+      }
+    }
+  ],
+  "theme_proposals": [
+    {
+      "variant": "haunted",
+      "types": [
+        "forest",
+        "terrain",
+        "meadow"
+      ]
+    }
+  ],
+  "haunted_proposed": true,
+  "ollama_stop": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "\u001b[?2026h\u001b[?25l\u001b[1G\u001b[K\u001b[?25h\u001b[?2026l\u001b[?25l\u001b[2K\u001b[1G\u001b[?25h"
+  }
+}

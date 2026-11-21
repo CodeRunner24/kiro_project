@@ -1,0 +1,1832 @@
+{
+  "ok": false,
+  "date": "2026-11-21 16:40:55",
+  "session": "dac9d06476",
+  "session_fix": "b4cc189e5a",
+  "checks": {
+    "no_reflex_badge": true,
+    "r29_synthetic_tag": true,
+    "inspector_polyline_and_polygon": true,
+    "confirmation_clicked": true,
+    "r32_haunted_card_en": true,
+    "r32_haunted_card_tr": true,
+    "r32_zap_on_build": true,
+    "r32_alive_en": true,
+    "r32_alive_tr": true,
+    "variant_card_selected": true,
+    "render_image_loaded": true,
+    "render_scene_has_chosen_looks": true,
+    "r32_zap_gone_after_test": true,
+    "badge_r1": true,
+    "ambiguity_shown": true,
+    "choices_listed_as_kept": true,
+    "two_badges": true,
+    "tr_toggle": true,
+    "fix_screen_reached": true,
+    "fix_retest_done": true,
+    "r29_wall_background": true,
+    "r29_title_creepster": true,
+    "r29_body_fredoka": true,
+    "r29_bubble_patrick_hand": true,
+    "r29_fonts_loaded": true,
+    "r29_creepster_only_title_and_alive": true,
+    "r29_one_primary_per_screen": true,
+    "r29_no_disabled_buttons_main": true,
+    "r29_fits_one_screen": false,
+    "r29_lab_notes_closed_by_default": true,
+    "r29_bulb_matches_screen": true,
+    "r29_monster_start": true,
+    "r29_eyes_lit_after_cv": true,
+    "r29_monster_consistent": true,
+    "r29_gauge_matches_text": true,
+    "r29_labels_learned_and_reference": true,
+    "r29_arms_only_after_mcp": true,
+    "r29_contrast_aa": true
+  },
+  "page_errors": [],
+  "outcomes": {
+    "session": [
+      {
+        "revision": "r1",
+        "job": "77b78981f5c14402a36b4396f81b1228",
+        "seed": 0,
+        "testers": [
+          {
+            "controller": "ppo_jump",
+            "kn": "10/10",
+            "falls": 0,
+            "fall_points": [],
+            "success_sim_s": {
+              "median": 10.933,
+              "min": 10.8,
+              "max": 11.067
+            }
+          },
+          {
+            "controller": "reactive_jump",
+            "kn": "10/10",
+            "falls": 0,
+            "fall_points": [],
+            "success_sim_s": {
+              "median": 10.933,
+              "min": 10.8,
+              "max": 11.067
+            }
+          }
+        ]
+      },
+      {
+        "revision": "r2",
+        "job": "134d807e931348eaa587bb67f370eed0",
+        "seed": 0,
+        "testers": [
+          {
+            "controller": "ppo_jump",
+            "kn": "10/10",
+            "falls": 0,
+            "fall_points": [],
+            "success_sim_s": {
+              "median": 10.933,
+              "min": 10.8,
+              "max": 11.067
+            }
+          },
+          {
+            "controller": "reactive_jump",
+            "kn": "10/10",
+            "falls": 0,
+            "fall_points": [],
+            "success_sim_s": {
+              "median": 10.933,
+              "min": 10.8,
+              "max": 11.067
+            }
+          }
+        ]
+      }
+    ],
+    "session_fix": [
+      {
+        "revision": "r1",
+        "job": "d8806f13033d4587b34d167bccd88dc1",
+        "seed": 0,
+        "testers": [
+          {
+            "controller": "ppo_jump",
+            "kn": "10/10",
+            "falls": 0,
+            "fall_points": [],
+            "success_sim_s": {
+              "median": 10.0,
+              "min": 9.867,
+              "max": 10.0
+            }
+          },
+          {
+            "controller": "reactive_jump",
+            "kn": "10/10",
+            "falls": 0,
+            "fall_points": [],
+            "success_sim_s": {
+              "median": 9.867,
+              "min": 9.867,
+              "max": 10.0
+            }
+          }
+        ]
+      },
+      {
+        "revision": "r2",
+        "job": "d6a3652f6b9542389dd405de78371134",
+        "seed": 0,
+        "testers": [
+          {
+            "controller": "ppo_jump",
+            "kn": "0/10",
+            "falls": 10,
+            "fall_points": [
+              [
+                13.63,
+                15.093
+              ],
+              [
+                13.471,
+                15.117
+              ],
+              [
+                13.723,
+                15.084
+              ],
+              [
+                14.055,
+                15.031
+              ],
+              [
+                13.671,
+                15.081
+              ],
+              [
+                13.99,
+                15.037
+              ],
+              [
+                13.399,
+                15.116
+              ],
+              [
+                14.037,
+                15.042
+              ],
+              [
+                13.707,
+                15.097
+              ],
+              [
+                13.882,
+                15.054
+              ]
+            ],
+            "success_sim_s": null
+          },
+          {
+            "controller": "reactive_jump",
+            "kn": "0/10",
+            "falls": 10,
+            "fall_points": [
+              [
+                13.656,
+                15.13
+              ],
+              [
+                13.498,
+                15.16
+              ],
+              [
+                13.75,
+                15.115
+              ],
+              [
+                13.421,
+                15.174
+              ],
+              [
+                13.683,
+                15.125
+              ],
+              [
+                14.014,
+                15.067
+              ],
+              [
+                13.428,
+                15.173
+              ],
+              [
+                13.404,
+                15.177
+              ],
+              [
+                13.729,
+                15.117
+              ],
+              [
+                13.907,
+                15.085
+              ]
+            ],
+            "success_sim_s": null
+          }
+        ]
+      },
+      {
+        "revision": "r3",
+        "job": "2526f831e8154a1baa16058785da9a64",
+        "seed": 0,
+        "testers": [
+          {
+            "controller": "ppo_jump",
+            "kn": "10/10",
+            "falls": 0,
+            "fall_points": [],
+            "success_sim_s": {
+              "median": 10.0,
+              "min": 9.867,
+              "max": 10.133
+            }
+          },
+          {
+            "controller": "reactive_jump",
+            "kn": "10/10",
+            "falls": 0,
+            "fall_points": [],
+            "success_sim_s": {
+              "median": 9.867,
+              "min": 9.867,
+              "max": 10.0
+            }
+          }
+        ]
+      }
+    ],
+    "shown": {
+      "result_a1": {
+        "bubble": "It's alive! 10 of 10 runs crossed, for both testers.",
+        "kn": [
+          [
+            "10/10",
+            "with jumps, learned tester (PPO)"
+          ],
+          [
+            "10/10",
+            "with jumps, hand-written reference, not RL"
+          ]
+        ],
+        "gauge": {
+          "k": "10",
+          "n": "10",
+          "num": "10 of 10",
+          "ok": true
+        }
+      },
+      "result_a2": {
+        "bubble": "It's alive! 10 of 10 runs crossed, for both testers.",
+        "kn": [
+          [
+            "10/10",
+            "with jumps, learned tester (PPO)"
+          ],
+          [
+            "10/10",
+            "with jumps, hand-written reference, not RL"
+          ]
+        ],
+        "gauge": {
+          "k": "10",
+          "n": "10",
+          "num": "10 of 10",
+          "ok": true
+        }
+      },
+      "result_a2_tr": {
+        "bubble": "Yaşıyor! İki karakter için de 10 koşudan 10 tanesi karşıya geçti.",
+        "kn": [
+          [
+            "10/10",
+            "zıplayarak, öğrenilmiş karakter (PPO)"
+          ],
+          [
+            "10/10",
+            "zıplayarak, elle yazılmış referans, RL değil"
+          ]
+        ],
+        "gauge": {
+          "k": "10",
+          "n": "10",
+          "num": "10 koşudan 10",
+          "ok": true
+        }
+      },
+      "result_b1": {
+        "bubble": "It's alive! 10 of 10 runs crossed, for both testers.",
+        "kn": [
+          [
+            "10/10",
+            "with jumps, learned tester (PPO)"
+          ],
+          [
+            "10/10",
+            "with jumps, hand-written reference, not RL"
+          ]
+        ],
+        "gauge": {
+          "k": "10",
+          "n": "10",
+          "num": "10 of 10",
+          "ok": true
+        }
+      },
+      "result_b2": {
+        "bubble": "The tester fell into the river. 0 of 10 runs crossed.",
+        "kn": [
+          [
+            "0/10",
+            "with jumps, learned tester (PPO)"
+          ],
+          [
+            "0/10",
+            "with jumps, hand-written reference, not RL"
+          ]
+        ],
+        "gauge": {
+          "k": "0",
+          "n": "10",
+          "num": "0 of 10",
+          "ok": false
+        }
+      },
+      "result_b2_tr": {
+        "bubble": "Karakter suya düştü. 10 koşudan 0 tanesi karşıya geçti.",
+        "kn": [
+          [
+            "0/10",
+            "zıplayarak, öğrenilmiş karakter (PPO)"
+          ],
+          [
+            "0/10",
+            "zıplayarak, elle yazılmış referans, RL değil"
+          ]
+        ],
+        "gauge": {
+          "k": "0",
+          "n": "10",
+          "num": "10 koşudan 0",
+          "ok": false
+        }
+      },
+      "result_b3": {
+        "bubble": "It's alive! 10 of 10 runs crossed, for both testers.",
+        "kn": [
+          [
+            "10/10",
+            "with jumps, learned tester (PPO)"
+          ],
+          [
+            "10/10",
+            "with jumps, hand-written reference, not RL"
+          ]
+        ],
+        "gauge": {
+          "k": "10",
+          "n": "10",
+          "num": "10 of 10",
+          "ok": true
+        }
+      },
+      "result_b3_tr": {
+        "bubble": "Yaşıyor! İki karakter için de 10 koşudan 10 tanesi karşıya geçti.",
+        "kn": [
+          [
+            "10/10",
+            "zıplayarak, öğrenilmiş karakter (PPO)"
+          ],
+          [
+            "10/10",
+            "zıplayarak, elle yazılmış referans, RL değil"
+          ]
+        ],
+        "gauge": {
+          "k": "10",
+          "n": "10",
+          "num": "10 koşudan 10",
+          "ok": true
+        }
+      }
+    }
+  },
+  "measures": {
+    "start_en": {
+      "screen": "draw",
+      "stage": 0,
+      "page_height": 1000,
+      "body_bg": "rgb(238, 242, 230)",
+      "wall_bg": "rgb(238, 242, 230)",
+      "title_font": "Creepster, cursive",
+      "body_font": "Fredoka, sans-serif",
+      "primary_font": null,
+      "bubble_font": "\"Patrick Hand\", cursive",
+      "bubble_text": "Zzz… Give me a map and pull the switch.",
+      "bubble_class": "rt-Box bubble",
+      "creepster_texts": [
+        "Sketch World"
+      ],
+      "bulbs": [
+        "now",
+        "todo",
+        "todo",
+        "todo"
+      ],
+      "monster": "rt-Box monster-wrap mood-asleep hand-now eyes-off brain-off heart-off legs-off arms-off",
+      "tags": {
+        "brain": "off",
+        "eyes": "off",
+        "heart": "off",
+        "hand": "now",
+        "arms": "off",
+        "legs": "off"
+      },
+      "notes_open": false,
+      "notes_toggle": {
+        "expanded": "false",
+        "text": "▸ Lab notes: world size, scale note, Fast CV or Hybrid, notebook"
+      },
+      "primary_count": 0,
+      "primary_text": [],
+      "disabled_main": [],
+      "gauge": null,
+      "kn": null,
+      "fonts_loaded": [
+        "Creepster",
+        "Fredoka",
+        "Patrick Hand"
+      ],
+      "drawing_tag": null
+    },
+    "start_tr": {
+      "screen": "draw",
+      "stage": 0,
+      "page_height": 1000,
+      "body_bg": "rgb(238, 242, 230)",
+      "wall_bg": "rgb(238, 242, 230)",
+      "title_font": "Creepster, cursive",
+      "body_font": "Fredoka, sans-serif",
+      "primary_font": null,
+      "bubble_font": "\"Patrick Hand\", cursive",
+      "bubble_text": "Zzz… Bana bir harita ver ve şalteri indir.",
+      "bubble_class": "rt-Box bubble",
+      "creepster_texts": [
+        "Sketch World"
+      ],
+      "bulbs": [
+        "now",
+        "todo",
+        "todo",
+        "todo"
+      ],
+      "monster": "rt-Box monster-wrap mood-asleep hand-now eyes-off brain-off heart-off legs-off arms-off",
+      "tags": {
+        "brain": "off",
+        "eyes": "off",
+        "heart": "off",
+        "hand": "now",
+        "arms": "off",
+        "legs": "off"
+      },
+      "notes_open": false,
+      "notes_toggle": {
+        "expanded": "false",
+        "text": "▸ Laboratuvar notları: dünya ölçüsü, ölçü notu, Hızlı CV ya da Hibrit, defter"
+      },
+      "primary_count": 0,
+      "primary_text": [],
+      "disabled_main": [],
+      "gauge": null,
+      "kn": null,
+      "fonts_loaded": [
+        "Creepster",
+        "Fredoka",
+        "Patrick Hand"
+      ],
+      "drawing_tag": null
+    },
+    "draw_a": {
+      "screen": "draw",
+      "stage": 0,
+      "page_height": 1000,
+      "body_bg": "rgb(238, 242, 230)",
+      "wall_bg": "rgb(238, 242, 230)",
+      "title_font": "Creepster, cursive",
+      "body_font": "Fredoka, sans-serif",
+      "primary_font": "Fredoka, sans-serif",
+      "bubble_font": "\"Patrick Hand\", cursive",
+      "bubble_text": "Zzz… Give me a map and pull the switch.",
+      "bubble_class": "rt-Box bubble",
+      "creepster_texts": [
+        "Sketch World"
+      ],
+      "bulbs": [
+        "now",
+        "todo",
+        "todo",
+        "todo"
+      ],
+      "monster": "rt-Box monster-wrap mood-asleep hand-on eyes-off brain-off heart-off legs-off arms-off",
+      "tags": {
+        "brain": "off",
+        "eyes": "off",
+        "heart": "off",
+        "hand": "on",
+        "arms": "off",
+        "legs": "off"
+      },
+      "notes_open": false,
+      "notes_toggle": {
+        "expanded": "false",
+        "text": "▸ Lab notes: world size, scale note, Fast CV or Hybrid, notebook"
+      },
+      "primary_count": 1,
+      "primary_text": [
+        "Bring it to life"
+      ],
+      "disabled_main": [],
+      "gauge": null,
+      "kn": null,
+      "fonts_loaded": [
+        "Creepster",
+        "Fredoka",
+        "Patrick Hand"
+      ],
+      "drawing_tag": "Code-drawn example, not a hand drawing"
+    },
+    "life_a": {
+      "screen": "life",
+      "stage": 1,
+      "page_height": 1000,
+      "body_bg": "rgb(238, 242, 230)",
+      "wall_bg": "rgb(238, 242, 230)",
+      "title_font": "Creepster, cursive",
+      "body_font": "Fredoka, sans-serif",
+      "primary_font": "Fredoka, sans-serif",
+      "bubble_font": "\"Patrick Hand\", cursive",
+      "bubble_text": "I can see it! 8 objects and a red route. Check what I am unsure about, then build the world.",
+      "bubble_class": "rt-Box bubble",
+      "creepster_texts": [
+        "Sketch World"
+      ],
+      "bulbs": [
+        "done",
+        "now",
+        "todo",
+        "todo"
+      ],
+      "monster": "rt-Box monster-wrap mood-awake hand-on eyes-on brain-off heart-off legs-off arms-off",
+      "tags": {
+        "brain": "off",
+        "eyes": "on",
+        "heart": "off",
+        "hand": "on",
+        "arms": "off",
+        "legs": "off"
+      },
+      "notes_open": false,
+      "notes_toggle": {
+        "expanded": "false",
+        "text": "▸ Lab notes: your look choices, objects and inspector, height notes, notebook"
+      },
+      "primary_count": 1,
+      "primary_text": [
+        "Build the world"
+      ],
+      "disabled_main": [],
+      "gauge": null,
+      "kn": null,
+      "fonts_loaded": [
+        "Creepster",
+        "Fredoka",
+        "Patrick Hand"
+      ],
+      "drawing_tag": null
+    },
+    "test_a1": {
+      "screen": "test",
+      "stage": 2,
+      "page_height": 1035,
+      "body_bg": "rgb(238, 242, 230)",
+      "wall_bg": "rgb(238, 242, 230)",
+      "title_font": "Creepster, cursive",
+      "body_font": "Fredoka, sans-serif",
+      "primary_font": "Fredoka, sans-serif",
+      "bubble_font": "\"Patrick Hand\", cursive",
+      "bubble_text": "It's alive! World r1 is ready. Pull the switch: my legs walk your red route in Unreal Engine.",
+      "bubble_class": "rt-Box bubble zapped",
+      "creepster_texts": [
+        "Sketch World",
+        "It's alive!"
+      ],
+      "bulbs": [
+        "done",
+        "done",
+        "now",
+        "todo"
+      ],
+      "monster": "rt-Box monster-wrap mood-awake hand-on eyes-on brain-off heart-off legs-off arms-off",
+      "tags": {
+        "brain": "off",
+        "eyes": "on",
+        "heart": "off",
+        "hand": "on",
+        "arms": "off",
+        "legs": "off"
+      },
+      "notes_open": false,
+      "notes_toggle": {
+        "expanded": "false",
+        "text": "▸ Lab notes: tester choice, looks, objects and inspector, timeline, notebook"
+      },
+      "primary_count": 1,
+      "primary_text": [
+        "Start playtest"
+      ],
+      "disabled_main": [],
+      "gauge": null,
+      "kn": null,
+      "fonts_loaded": [
+        "Creepster",
+        "Fredoka",
+        "Patrick Hand"
+      ],
+      "drawing_tag": null
+    },
+    "test_a1_render": {
+      "screen": "test",
+      "stage": 2,
+      "page_height": 1036,
+      "body_bg": "rgb(238, 242, 230)",
+      "wall_bg": "rgb(238, 242, 230)",
+      "title_font": "Creepster, cursive",
+      "body_font": "Fredoka, sans-serif",
+      "primary_font": "Fredoka, sans-serif",
+      "bubble_font": "\"Patrick Hand\", cursive",
+      "bubble_text": "It's alive! World r1 is ready. Pull the switch: my legs walk your red route in Unreal Engine.",
+      "bubble_class": "rt-Box bubble zapped",
+      "creepster_texts": [
+        "Sketch World",
+        "It's alive!"
+      ],
+      "bulbs": [
+        "done",
+        "done",
+        "now",
+        "todo"
+      ],
+      "monster": "rt-Box monster-wrap mood-awake hand-on eyes-on brain-off heart-on legs-off arms-off",
+      "tags": {
+        "brain": "off",
+        "eyes": "on",
+        "heart": "on",
+        "hand": "on",
+        "arms": "off",
+        "legs": "off"
+      },
+      "notes_open": false,
+      "notes_toggle": {
+        "expanded": "false",
+        "text": "▸ Lab notes: tester choice, looks, objects and inspector, timeline, notebook"
+      },
+      "primary_count": 1,
+      "primary_text": [
+        "Start playtest"
+      ],
+      "disabled_main": [],
+      "gauge": null,
+      "kn": null,
+      "fonts_loaded": [
+        "Creepster",
+        "Fredoka",
+        "Patrick Hand"
+      ],
+      "drawing_tag": null
+    },
+    "result_a1": {
+      "screen": "result",
+      "stage": 2,
+      "page_height": 1000,
+      "body_bg": "rgb(238, 242, 230)",
+      "wall_bg": "rgb(238, 242, 230)",
+      "title_font": "Creepster, cursive",
+      "body_font": "Fredoka, sans-serif",
+      "primary_font": "Fredoka, sans-serif",
+      "bubble_font": "\"Patrick Hand\", cursive",
+      "bubble_text": "It's alive! 10 of 10 runs crossed, for both testers.",
+      "bubble_class": "rt-Box bubble ok",
+      "creepster_texts": [
+        "Sketch World",
+        "It's alive!"
+      ],
+      "bulbs": [
+        "done",
+        "done",
+        "now",
+        "todo"
+      ],
+      "monster": "rt-Box monster-wrap mood-happy hand-on eyes-on brain-off heart-on legs-on arms-off",
+      "tags": {
+        "brain": "off",
+        "eyes": "on",
+        "heart": "on",
+        "hand": "on",
+        "arms": "off",
+        "legs": "on"
+      },
+      "notes_open": false,
+      "notes_toggle": {
+        "expanded": "false",
+        "text": "▸ Lab notes: job 77b78981, seed 0, 0.5 m start jitter, fall points, full results, timeline"
+      },
+      "primary_count": 1,
+      "primary_text": [
+        "Draw the next version"
+      ],
+      "disabled_main": [],
+      "gauge": {
+        "k": "10",
+        "n": "10",
+        "num": "10 of 10",
+        "ok": true
+      },
+      "kn": [
+        [
+          "10/10",
+          "with jumps, learned tester (PPO)"
+        ],
+        [
+          "10/10",
+          "with jumps, hand-written reference, not RL"
+        ]
+      ],
+      "fonts_loaded": [
+        "Creepster",
+        "Fredoka",
+        "Patrick Hand"
+      ],
+      "drawing_tag": null
+    },
+    "revise_a_empty": {
+      "screen": "revise",
+      "stage": 2,
+      "page_height": 1000,
+      "body_bg": "rgb(238, 242, 230)",
+      "wall_bg": "rgb(238, 242, 230)",
+      "title_font": "Creepster, cursive",
+      "body_font": "Fredoka, sans-serif",
+      "primary_font": null,
+      "bubble_font": "\"Patrick Hand\", cursive",
+      "bubble_text": "Draw the next version. Change the paper and upload it again. Only changed objects update; your edits and choices stay.",
+      "bubble_class": "rt-Box bubble ok",
+      "creepster_texts": [
+        "Sketch World"
+      ],
+      "bulbs": [
+        "done",
+        "done",
+        "now",
+        "todo"
+      ],
+      "monster": "rt-Box monster-wrap mood-happy hand-on eyes-on brain-off heart-on legs-on arms-off",
+      "tags": {
+        "brain": "off",
+        "eyes": "on",
+        "heart": "on",
+        "hand": "on",
+        "arms": "off",
+        "legs": "on"
+      },
+      "notes_open": false,
+      "notes_toggle": {
+        "expanded": "false",
+        "text": "▸ Lab notes: match costs, notebook"
+      },
+      "primary_count": 0,
+      "primary_text": [],
+      "disabled_main": [],
+      "gauge": null,
+      "kn": null,
+      "fonts_loaded": [
+        "Creepster",
+        "Fredoka",
+        "Patrick Hand"
+      ],
+      "drawing_tag": null
+    },
+    "revise_a": {
+      "screen": "revise",
+      "stage": 2,
+      "page_height": 1000,
+      "body_bg": "rgb(238, 242, 230)",
+      "wall_bg": "rgb(238, 242, 230)",
+      "title_font": "Creepster, cursive",
+      "body_font": "Fredoka, sans-serif",
+      "primary_font": "Fredoka, sans-serif",
+      "bubble_font": "\"Patrick Hand\", cursive",
+      "bubble_text": "Draw the next version. Change the paper and upload it again. Only changed objects update; your edits and choices stay.",
+      "bubble_class": "rt-Box bubble ok",
+      "creepster_texts": [
+        "Sketch World"
+      ],
+      "bulbs": [
+        "done",
+        "done",
+        "now",
+        "todo"
+      ],
+      "monster": "rt-Box monster-wrap mood-happy hand-on eyes-on brain-off heart-on legs-on arms-off",
+      "tags": {
+        "brain": "off",
+        "eyes": "on",
+        "heart": "on",
+        "hand": "on",
+        "arms": "off",
+        "legs": "on"
+      },
+      "notes_open": false,
+      "notes_toggle": {
+        "expanded": "false",
+        "text": "▸ Lab notes: match costs, notebook"
+      },
+      "primary_count": 1,
+      "primary_text": [
+        "Apply patch"
+      ],
+      "disabled_main": [],
+      "gauge": null,
+      "kn": null,
+      "fonts_loaded": [
+        "Creepster",
+        "Fredoka",
+        "Patrick Hand"
+      ],
+      "drawing_tag": null
+    },
+    "test_a2": {
+      "screen": "test",
+      "stage": 2,
+      "page_height": 1026,
+      "body_bg": "rgb(238, 242, 230)",
+      "wall_bg": "rgb(238, 242, 230)",
+      "title_font": "Creepster, cursive",
+      "body_font": "Fredoka, sans-serif",
+      "primary_font": "Fredoka, sans-serif",
+      "bubble_font": "\"Patrick Hand\", cursive",
+      "bubble_text": "Ready to walk! World r2 is ready. Pull the switch: my legs walk your red route in Unreal Engine.",
+      "bubble_class": "rt-Box bubble",
+      "creepster_texts": [
+        "Sketch World"
+      ],
+      "bulbs": [
+        "done",
+        "done",
+        "now",
+        "todo"
+      ],
+      "monster": "rt-Box monster-wrap mood-awake hand-on eyes-on brain-off heart-on legs-off arms-off",
+      "tags": {
+        "brain": "off",
+        "eyes": "on",
+        "heart": "on",
+        "hand": "on",
+        "arms": "off",
+        "legs": "off"
+      },
+      "notes_open": false,
+      "notes_toggle": {
+        "expanded": "false",
+        "text": "▸ Lab notes: tester choice, looks, objects and inspector, timeline, notebook"
+      },
+      "primary_count": 1,
+      "primary_text": [
+        "Start playtest"
+      ],
+      "disabled_main": [],
+      "gauge": null,
+      "kn": null,
+      "fonts_loaded": [
+        "Creepster",
+        "Fredoka",
+        "Patrick Hand"
+      ],
+      "drawing_tag": null
+    },
+    "result_a2": {
+      "screen": "result",
+      "stage": 2,
+      "page_height": 1000,
+      "body_bg": "rgb(238, 242, 230)",
+      "wall_bg": "rgb(238, 242, 230)",
+      "title_font": "Creepster, cursive",
+      "body_font": "Fredoka, sans-serif",
+      "primary_font": "Fredoka, sans-serif",
+      "bubble_font": "\"Patrick Hand\", cursive",
+      "bubble_text": "It's alive! 10 of 10 runs crossed, for both testers.",
+      "bubble_class": "rt-Box bubble ok",
+      "creepster_texts": [
+        "Sketch World",
+        "It's alive!"
+      ],
+      "bulbs": [
+        "done",
+        "done",
+        "now",
+        "todo"
+      ],
+      "monster": "rt-Box monster-wrap mood-happy hand-on eyes-on brain-off heart-on legs-on arms-off",
+      "tags": {
+        "brain": "off",
+        "eyes": "on",
+        "heart": "on",
+        "hand": "on",
+        "arms": "off",
+        "legs": "on"
+      },
+      "notes_open": false,
+      "notes_toggle": {
+        "expanded": "false",
+        "text": "▸ Lab notes: job 134d807e, seed 0, 0.5 m start jitter, fall points, full results, timeline"
+      },
+      "primary_count": 1,
+      "primary_text": [
+        "Draw the next version"
+      ],
+      "disabled_main": [],
+      "gauge": {
+        "k": "10",
+        "n": "10",
+        "num": "10 of 10",
+        "ok": true
+      },
+      "kn": [
+        [
+          "10/10",
+          "with jumps, learned tester (PPO)"
+        ],
+        [
+          "10/10",
+          "with jumps, hand-written reference, not RL"
+        ]
+      ],
+      "fonts_loaded": [
+        "Creepster",
+        "Fredoka",
+        "Patrick Hand"
+      ],
+      "drawing_tag": null
+    },
+    "result_a2_tr": {
+      "screen": "result",
+      "stage": 2,
+      "page_height": 1000,
+      "body_bg": "rgb(238, 242, 230)",
+      "wall_bg": "rgb(238, 242, 230)",
+      "title_font": "Creepster, cursive",
+      "body_font": "Fredoka, sans-serif",
+      "primary_font": "Fredoka, sans-serif",
+      "bubble_font": "\"Patrick Hand\", cursive",
+      "bubble_text": "Yaşıyor! İki karakter için de 10 koşudan 10 tanesi karşıya geçti.",
+      "bubble_class": "rt-Box bubble ok",
+      "creepster_texts": [
+        "Sketch World",
+        "Yaşıyor!"
+      ],
+      "bulbs": [
+        "done",
+        "done",
+        "now",
+        "todo"
+      ],
+      "monster": "rt-Box monster-wrap mood-happy hand-on eyes-on brain-off heart-on legs-on arms-off",
+      "tags": {
+        "brain": "off",
+        "eyes": "on",
+        "heart": "on",
+        "hand": "on",
+        "arms": "off",
+        "legs": "on"
+      },
+      "notes_open": false,
+      "notes_toggle": {
+        "expanded": "false",
+        "text": "▸ Laboratuvar notları: iş 134d807e, seed 0, 0.5 m başlangıç sapması, düşme noktaları, tüm sonuçlar, zaman çizelgesi"
+      },
+      "primary_count": 1,
+      "primary_text": [
+        "Sonraki sürümü çiz"
+      ],
+      "disabled_main": [],
+      "gauge": {
+        "k": "10",
+        "n": "10",
+        "num": "10 koşudan 10",
+        "ok": true
+      },
+      "kn": [
+        [
+          "10/10",
+          "zıplayarak, öğrenilmiş karakter (PPO)"
+        ],
+        [
+          "10/10",
+          "zıplayarak, elle yazılmış referans, RL değil"
+        ]
+      ],
+      "fonts_loaded": [
+        "Creepster",
+        "Fredoka",
+        "Patrick Hand"
+      ],
+      "drawing_tag": null
+    },
+    "draw_b_back": {
+      "screen": "draw",
+      "stage": 0,
+      "page_height": 1000,
+      "body_bg": "rgb(238, 242, 230)",
+      "wall_bg": "rgb(238, 242, 230)",
+      "title_font": "Creepster, cursive",
+      "body_font": "Fredoka, sans-serif",
+      "primary_font": "Fredoka, sans-serif",
+      "bubble_font": "\"Patrick Hand\", cursive",
+      "bubble_text": "Zzz… Give me a map and pull the switch.",
+      "bubble_class": "rt-Box bubble ok",
+      "creepster_texts": [
+        "Sketch World"
+      ],
+      "bulbs": [
+        "now",
+        "todo",
+        "todo",
+        "todo"
+      ],
+      "monster": "rt-Box monster-wrap mood-happy hand-on eyes-on brain-off heart-on legs-on arms-off",
+      "tags": {
+        "brain": "off",
+        "eyes": "on",
+        "heart": "on",
+        "hand": "on",
+        "arms": "off",
+        "legs": "on"
+      },
+      "notes_open": false,
+      "notes_toggle": {
+        "expanded": "false",
+        "text": "▸ Lab notes: world size, scale note, Fast CV or Hybrid, notebook"
+      },
+      "primary_count": 1,
+      "primary_text": [
+        "Bring it to life"
+      ],
+      "disabled_main": [],
+      "gauge": null,
+      "kn": null,
+      "fonts_loaded": [
+        "Creepster",
+        "Fredoka",
+        "Patrick Hand"
+      ],
+      "drawing_tag": "Code-drawn example, not a hand drawing"
+    },
+    "draw_b": {
+      "screen": "draw",
+      "stage": 0,
+      "page_height": 1000,
+      "body_bg": "rgb(238, 242, 230)",
+      "wall_bg": "rgb(238, 242, 230)",
+      "title_font": "Creepster, cursive",
+      "body_font": "Fredoka, sans-serif",
+      "primary_font": "Fredoka, sans-serif",
+      "bubble_font": "\"Patrick Hand\", cursive",
+      "bubble_text": "Zzz… Give me a map and pull the switch.",
+      "bubble_class": "rt-Box bubble",
+      "creepster_texts": [
+        "Sketch World"
+      ],
+      "bulbs": [
+        "now",
+        "todo",
+        "todo",
+        "todo"
+      ],
+      "monster": "rt-Box monster-wrap mood-asleep hand-on eyes-off brain-off heart-off legs-off arms-off",
+      "tags": {
+        "brain": "off",
+        "eyes": "off",
+        "heart": "off",
+        "hand": "on",
+        "arms": "off",
+        "legs": "off"
+      },
+      "notes_open": false,
+      "notes_toggle": {
+        "expanded": "false",
+        "text": "▸ Lab notes: world size, scale note, Fast CV or Hybrid, notebook"
+      },
+      "primary_count": 1,
+      "primary_text": [
+        "Bring it to life"
+      ],
+      "disabled_main": [],
+      "gauge": null,
+      "kn": null,
+      "fonts_loaded": [
+        "Creepster",
+        "Fredoka",
+        "Patrick Hand"
+      ],
+      "drawing_tag": "Code-drawn example, not a hand drawing"
+    },
+    "life_b": {
+      "screen": "life",
+      "stage": 1,
+      "page_height": 1000,
+      "body_bg": "rgb(238, 242, 230)",
+      "wall_bg": "rgb(238, 242, 230)",
+      "title_font": "Creepster, cursive",
+      "body_font": "Fredoka, sans-serif",
+      "primary_font": "Fredoka, sans-serif",
+      "bubble_font": "\"Patrick Hand\", cursive",
+      "bubble_text": "I can see it! 7 objects and a red route. Check what I am unsure about, then build the world.",
+      "bubble_class": "rt-Box bubble",
+      "creepster_texts": [
+        "Sketch World"
+      ],
+      "bulbs": [
+        "done",
+        "now",
+        "todo",
+        "todo"
+      ],
+      "monster": "rt-Box monster-wrap mood-awake hand-on eyes-on brain-off heart-off legs-off arms-off",
+      "tags": {
+        "brain": "off",
+        "eyes": "on",
+        "heart": "off",
+        "hand": "on",
+        "arms": "off",
+        "legs": "off"
+      },
+      "notes_open": false,
+      "notes_toggle": {
+        "expanded": "false",
+        "text": "▸ Lab notes: your look choices, objects and inspector, height notes, notebook"
+      },
+      "primary_count": 1,
+      "primary_text": [
+        "Build the world"
+      ],
+      "disabled_main": [],
+      "gauge": null,
+      "kn": null,
+      "fonts_loaded": [
+        "Creepster",
+        "Fredoka",
+        "Patrick Hand"
+      ],
+      "drawing_tag": null
+    },
+    "test_b1": {
+      "screen": "test",
+      "stage": 2,
+      "page_height": 1035,
+      "body_bg": "rgb(238, 242, 230)",
+      "wall_bg": "rgb(238, 242, 230)",
+      "title_font": "Creepster, cursive",
+      "body_font": "Fredoka, sans-serif",
+      "primary_font": "Fredoka, sans-serif",
+      "bubble_font": "\"Patrick Hand\", cursive",
+      "bubble_text": "It's alive! World r1 is ready. Pull the switch: my legs walk your red route in Unreal Engine.",
+      "bubble_class": "rt-Box bubble zapped",
+      "creepster_texts": [
+        "Sketch World",
+        "It's alive!"
+      ],
+      "bulbs": [
+        "done",
+        "done",
+        "now",
+        "todo"
+      ],
+      "monster": "rt-Box monster-wrap mood-awake hand-on eyes-on brain-off heart-off legs-off arms-off",
+      "tags": {
+        "brain": "off",
+        "eyes": "on",
+        "heart": "off",
+        "hand": "on",
+        "arms": "off",
+        "legs": "off"
+      },
+      "notes_open": false,
+      "notes_toggle": {
+        "expanded": "false",
+        "text": "▸ Lab notes: tester choice, looks, objects and inspector, timeline, notebook"
+      },
+      "primary_count": 1,
+      "primary_text": [
+        "Start playtest"
+      ],
+      "disabled_main": [],
+      "gauge": null,
+      "kn": null,
+      "fonts_loaded": [
+        "Creepster",
+        "Fredoka",
+        "Patrick Hand"
+      ],
+      "drawing_tag": null
+    },
+    "result_b1": {
+      "screen": "result",
+      "stage": 2,
+      "page_height": 1000,
+      "body_bg": "rgb(238, 242, 230)",
+      "wall_bg": "rgb(238, 242, 230)",
+      "title_font": "Creepster, cursive",
+      "body_font": "Fredoka, sans-serif",
+      "primary_font": "Fredoka, sans-serif",
+      "bubble_font": "\"Patrick Hand\", cursive",
+      "bubble_text": "It's alive! 10 of 10 runs crossed, for both testers.",
+      "bubble_class": "rt-Box bubble ok",
+      "creepster_texts": [
+        "Sketch World",
+        "It's alive!"
+      ],
+      "bulbs": [
+        "done",
+        "done",
+        "now",
+        "todo"
+      ],
+      "monster": "rt-Box monster-wrap mood-happy hand-on eyes-on brain-off heart-on legs-on arms-off",
+      "tags": {
+        "brain": "off",
+        "eyes": "on",
+        "heart": "on",
+        "hand": "on",
+        "arms": "off",
+        "legs": "on"
+      },
+      "notes_open": false,
+      "notes_toggle": {
+        "expanded": "false",
+        "text": "▸ Lab notes: job d8806f13, seed 0, 0.5 m start jitter, fall points, full results, timeline"
+      },
+      "primary_count": 1,
+      "primary_text": [
+        "Draw the next version"
+      ],
+      "disabled_main": [],
+      "gauge": {
+        "k": "10",
+        "n": "10",
+        "num": "10 of 10",
+        "ok": true
+      },
+      "kn": [
+        [
+          "10/10",
+          "with jumps, learned tester (PPO)"
+        ],
+        [
+          "10/10",
+          "with jumps, hand-written reference, not RL"
+        ]
+      ],
+      "fonts_loaded": [
+        "Creepster",
+        "Fredoka",
+        "Patrick Hand"
+      ],
+      "drawing_tag": null
+    },
+    "result_b2": {
+      "screen": "result",
+      "stage": 2,
+      "page_height": 1000,
+      "body_bg": "rgb(238, 242, 230)",
+      "wall_bg": "rgb(238, 242, 230)",
+      "title_font": "Creepster, cursive",
+      "body_font": "Fredoka, sans-serif",
+      "primary_font": "Fredoka, sans-serif",
+      "bubble_font": "\"Patrick Hand\", cursive",
+      "bubble_text": "The tester fell into the river. 0 of 10 runs crossed.",
+      "bubble_class": "rt-Box bubble fail",
+      "creepster_texts": [
+        "Sketch World"
+      ],
+      "bulbs": [
+        "done",
+        "done",
+        "now",
+        "todo"
+      ],
+      "monster": "rt-Box monster-wrap mood-worried hand-on eyes-on brain-off heart-on legs-fail arms-off",
+      "tags": {
+        "brain": "off",
+        "eyes": "on",
+        "heart": "on",
+        "hand": "on",
+        "arms": "off",
+        "legs": "fail"
+      },
+      "notes_open": false,
+      "notes_toggle": {
+        "expanded": "false",
+        "text": "▸ Lab notes: job d6a3652f, seed 0, 0.5 m start jitter, fall points, full results, timeline"
+      },
+      "primary_count": 1,
+      "primary_text": [
+        "Fix my bridge"
+      ],
+      "disabled_main": [],
+      "gauge": {
+        "k": "0",
+        "n": "10",
+        "num": "0 of 10",
+        "ok": false
+      },
+      "kn": [
+        [
+          "0/10",
+          "with jumps, learned tester (PPO)"
+        ],
+        [
+          "0/10",
+          "with jumps, hand-written reference, not RL"
+        ]
+      ],
+      "fonts_loaded": [
+        "Creepster",
+        "Fredoka",
+        "Patrick Hand"
+      ],
+      "drawing_tag": null
+    },
+    "result_b2_tr": {
+      "screen": "result",
+      "stage": 2,
+      "page_height": 1000,
+      "body_bg": "rgb(238, 242, 230)",
+      "wall_bg": "rgb(238, 242, 230)",
+      "title_font": "Creepster, cursive",
+      "body_font": "Fredoka, sans-serif",
+      "primary_font": "Fredoka, sans-serif",
+      "bubble_font": "\"Patrick Hand\", cursive",
+      "bubble_text": "Karakter suya düştü. 10 koşudan 0 tanesi karşıya geçti.",
+      "bubble_class": "rt-Box bubble fail",
+      "creepster_texts": [
+        "Sketch World"
+      ],
+      "bulbs": [
+        "done",
+        "done",
+        "now",
+        "todo"
+      ],
+      "monster": "rt-Box monster-wrap mood-worried hand-on eyes-on brain-off heart-on legs-fail arms-off",
+      "tags": {
+        "brain": "off",
+        "eyes": "on",
+        "heart": "on",
+        "hand": "on",
+        "arms": "off",
+        "legs": "fail"
+      },
+      "notes_open": false,
+      "notes_toggle": {
+        "expanded": "false",
+        "text": "▸ Laboratuvar notları: iş d6a3652f, seed 0, 0.5 m başlangıç sapması, düşme noktaları, tüm sonuçlar, zaman çizelgesi"
+      },
+      "primary_count": 1,
+      "primary_text": [
+        "Köprümü düzelt"
+      ],
+      "disabled_main": [],
+      "gauge": {
+        "k": "0",
+        "n": "10",
+        "num": "10 koşudan 0",
+        "ok": false
+      },
+      "kn": [
+        [
+          "0/10",
+          "zıplayarak, öğrenilmiş karakter (PPO)"
+        ],
+        [
+          "0/10",
+          "zıplayarak, elle yazılmış referans, RL değil"
+        ]
+      ],
+      "fonts_loaded": [
+        "Creepster",
+        "Fredoka",
+        "Patrick Hand"
+      ],
+      "drawing_tag": null
+    },
+    "fix_b": {
+      "screen": "fix",
+      "stage": 3,
+      "page_height": 1000,
+      "body_bg": "rgb(238, 242, 230)",
+      "wall_bg": "rgb(238, 242, 230)",
+      "title_font": "Creepster, cursive",
+      "body_font": "Fredoka, sans-serif",
+      "primary_font": "Fredoka, sans-serif",
+      "bubble_font": "\"Patrick Hand\", cursive",
+      "bubble_text": "I can fix it. Make the bridge 23.5 m long so both ends rest on land.",
+      "bubble_class": "rt-Box bubble fail",
+      "creepster_texts": [
+        "Sketch World"
+      ],
+      "bulbs": [
+        "done",
+        "done",
+        "done",
+        "now"
+      ],
+      "monster": "rt-Box monster-wrap mood-worried hand-on eyes-on brain-off heart-on legs-fail arms-off",
+      "tags": {
+        "brain": "off",
+        "eyes": "on",
+        "heart": "on",
+        "hand": "on",
+        "arms": "off",
+        "legs": "fail"
+      },
+      "notes_open": false,
+      "notes_toggle": {
+        "expanded": "false",
+        "text": "▸ Lab notes: the same fix as a sketch-world MCP call for Kiro, notebook"
+      },
+      "primary_count": 1,
+      "primary_text": [
+        "Apply the fix"
+      ],
+      "disabled_main": [],
+      "gauge": null,
+      "kn": null,
+      "fonts_loaded": [
+        "Creepster",
+        "Fredoka",
+        "Patrick Hand"
+      ],
+      "drawing_tag": null
+    },
+    "test_b3": {
+      "screen": "test",
+      "stage": 3,
+      "page_height": 1000,
+      "body_bg": "rgb(238, 242, 230)",
+      "wall_bg": "rgb(238, 242, 230)",
+      "title_font": "Creepster, cursive",
+      "body_font": "Fredoka, sans-serif",
+      "primary_font": "Fredoka, sans-serif",
+      "bubble_font": "\"Patrick Hand\", cursive",
+      "bubble_text": "Bridge fixed. Version r3: the bridge is now 23.5 m. Test it again.",
+      "bubble_class": "rt-Box bubble",
+      "creepster_texts": [
+        "Sketch World"
+      ],
+      "bulbs": [
+        "done",
+        "done",
+        "done",
+        "now"
+      ],
+      "monster": "rt-Box monster-wrap mood-awake hand-on eyes-on brain-off heart-off legs-off arms-off",
+      "tags": {
+        "brain": "off",
+        "eyes": "on",
+        "heart": "off",
+        "hand": "on",
+        "arms": "off",
+        "legs": "off"
+      },
+      "notes_open": false,
+      "notes_toggle": {
+        "expanded": "false",
+        "text": "▸ Lab notes: tester choice, looks, objects and inspector, timeline, notebook"
+      },
+      "primary_count": 1,
+      "primary_text": [
+        "Test again"
+      ],
+      "disabled_main": [],
+      "gauge": null,
+      "kn": null,
+      "fonts_loaded": [
+        "Consolas (Custom)",
+        "Creepster",
+        "Fredoka",
+        "Patrick Hand"
+      ],
+      "drawing_tag": null
+    },
+    "result_b3": {
+      "screen": "result",
+      "stage": 3,
+      "page_height": 1000,
+      "body_bg": "rgb(238, 242, 230)",
+      "wall_bg": "rgb(238, 242, 230)",
+      "title_font": "Creepster, cursive",
+      "body_font": "Fredoka, sans-serif",
+      "primary_font": "Fredoka, sans-serif",
+      "bubble_font": "\"Patrick Hand\", cursive",
+      "bubble_text": "It's alive! 10 of 10 runs crossed, for both testers.",
+      "bubble_class": "rt-Box bubble ok",
+      "creepster_texts": [
+        "Sketch World",
+        "It's alive!"
+      ],
+      "bulbs": [
+        "done",
+        "done",
+        "done",
+        "now"
+      ],
+      "monster": "rt-Box monster-wrap mood-happy hand-on eyes-on brain-off heart-on legs-on arms-off",
+      "tags": {
+        "brain": "off",
+        "eyes": "on",
+        "heart": "on",
+        "hand": "on",
+        "arms": "off",
+        "legs": "on"
+      },
+      "notes_open": false,
+      "notes_toggle": {
+        "expanded": "false",
+        "text": "▸ Lab notes: job 2526f831, seed 0, 0.5 m start jitter, fall points, full results, timeline"
+      },
+      "primary_count": 1,
+      "primary_text": [
+        "Draw the next version"
+      ],
+      "disabled_main": [],
+      "gauge": {
+        "k": "10",
+        "n": "10",
+        "num": "10 of 10",
+        "ok": true
+      },
+      "kn": [
+        [
+          "10/10",
+          "with jumps, learned tester (PPO)"
+        ],
+        [
+          "10/10",
+          "with jumps, hand-written reference, not RL"
+        ]
+      ],
+      "fonts_loaded": [
+        "Consolas (Custom)",
+        "Creepster",
+        "Fredoka",
+        "Patrick Hand"
+      ],
+      "drawing_tag": null
+    },
+    "result_b3_tr": {
+      "screen": "result",
+      "stage": 3,
+      "page_height": 1000,
+      "body_bg": "rgb(238, 242, 230)",
+      "wall_bg": "rgb(238, 242, 230)",
+      "title_font": "Creepster, cursive",
+      "body_font": "Fredoka, sans-serif",
+      "primary_font": "Fredoka, sans-serif",
+      "bubble_font": "\"Patrick Hand\", cursive",
+      "bubble_text": "Yaşıyor! İki karakter için de 10 koşudan 10 tanesi karşıya geçti.",
+      "bubble_class": "rt-Box bubble ok",
+      "creepster_texts": [
+        "Sketch World",
+        "Yaşıyor!"
+      ],
+      "bulbs": [
+        "done",
+        "done",
+        "done",
+        "now"
+      ],
+      "monster": "rt-Box monster-wrap mood-happy hand-on eyes-on brain-off heart-on legs-on arms-off",
+      "tags": {
+        "brain": "off",
+        "eyes": "on",
+        "heart": "on",
+        "hand": "on",
+        "arms": "off",
+        "legs": "on"
+      },
+      "notes_open": false,
+      "notes_toggle": {
+        "expanded": "false",
+        "text": "▸ Laboratuvar notları: iş 2526f831, seed 0, 0.5 m başlangıç sapması, düşme noktaları, tüm sonuçlar, zaman çizelgesi"
+      },
+      "primary_count": 1,
+      "primary_text": [
+        "Sonraki sürümü çiz"
+      ],
+      "disabled_main": [],
+      "gauge": {
+        "k": "10",
+        "n": "10",
+        "num": "10 koşudan 10",
+        "ok": true
+      },
+      "kn": [
+        [
+          "10/10",
+          "zıplayarak, öğrenilmiş karakter (PPO)"
+        ],
+        [
+          "10/10",
+          "zıplayarak, elle yazılmış referans, RL değil"
+        ]
+      ],
+      "fonts_loaded": [
+        "Consolas (Custom)",
+        "Creepster",
+        "Fredoka",
+        "Patrick Hand"
+      ],
+      "drawing_tag": null
+    }
+  },
+  "contrast": {
+    "start_en": {
+      "checked": 42,
+      "failing": 0,
+      "worst": []
+    },
+    "start_tr": {
+      "checked": 42,
+      "failing": 0,
+      "worst": []
+    },
+    "draw_a": {
+      "checked": 43,
+      "failing": 0,
+      "worst": []
+    },
+    "life_a": {
+      "checked": 38,
+      "failing": 0,
+      "worst": []
+    },
+    "life_notes_open": {
+      "checked": 119,
+      "failing": 0,
+      "worst": []
+    },
+    "test_a1": {
+      "checked": 41,
+      "failing": 0,
+      "worst": []
+    },
+    "test_a1_render": {
+      "checked": 42,
+      "failing": 0,
+      "worst": []
+    },
+    "result_a1": {
+      "checked": 43,
+      "failing": 0,
+      "worst": []
+    },
+    "revise_a_empty": {
+      "checked": 34,
+      "failing": 0,
+      "worst": []
+    },
+    "revise_a": {
+      "checked": 38,
+      "failing": 0,
+      "worst": []
+    },
+    "test_a2": {
+      "checked": 42,
+      "failing": 0,
+      "worst": []
+    },
+    "result_a2": {
+      "checked": 43,
+      "failing": 0,
+      "worst": []
+    },
+    "result_a2_tr": {
+      "checked": 43,
+      "failing": 0,
+      "worst": []
+    },
+    "draw_b_back": {
+      "checked": 44,
+      "failing": 0,
+      "worst": []
+    },
+    "draw_b": {
+      "checked": 43,
+      "failing": 0,
+      "worst": []
+    },
+    "life_b": {
+      "checked": 32,
+      "failing": 0,
+      "worst": []
+    },
+    "test_b1": {
+      "checked": 41,
+      "failing": 0,
+      "worst": []
+    },
+    "result_b1": {
+      "checked": 42,
+      "failing": 0,
+      "worst": []
+    },
+    "result_b2": {
+      "checked": 48,
+      "failing": 0,
+      "worst": []
+    },
+    "result_b2_tr": {
+      "checked": 48,
+      "failing": 0,
+      "worst": []
+    },
+    "fix_b": {
+      "checked": 36,
+      "failing": 0,
+      "worst": []
+    },
+    "test_b3": {
+      "checked": 48,
+      "failing": 0,
+      "worst": []
+    },
+    "result_b3": {
+      "checked": 54,
+      "failing": 0,
+      "worst": []
+    },
+    "result_b3_tr": {
+      "checked": 54,
+      "failing": 0,
+      "worst": []
+    }
+  },
+  "info": {
+    "browser": "151.0.7922.34",
+    "interpret_s": 1.5,
+    "r32_zap": {
+      "dur": 1.1,
+      "count": "1",
+      "pe": "none"
+    },
+    "session": "dac9d06476",
+    "render_s": 26.6,
+    "render_scene_looks": {
+      "terrain_1": "autumn",
+      "forest_1": "pine"
+    },
+    "playtest_a_r1_s": 15.5,
+    "editor_reachable": false,
+    "editor_reason": "Show in Unreal Editor: Unreal Editor is closed (its MCP server on 127.0.0.1:8001 does not answer). Open unreal/SketchWorld/SketchWorld.uproject.",
+    "revision_a_s": 1.5,
+    "ambiguous_list": "No ambiguous matches.",
+    "kept": "Kept as your choices/edits: terrain_1.variant (user_choice), forest_1.variant (user_choice)",
+    "playtest_a_r2_s": 15.5,
+    "timeline_a": [
+      "r1  PPO crossed 10/10 · ref crossed 10/10",
+      "r2  PPO crossed 10/10 · ref crossed 10/10"
+    ],
+    "interpret_b_s": 1.5,
+    "session_fix": "b4cc189e5a",
+    "playtest_b_r1_s": 15.5,
+    "revision_b_s": 1.5,
+    "playtest_b_r2_s": 12.5,
+    "part_b_r2_learned_fell": true,
+    "mcp_call": "apply_scene_patch(world=\"studio_b4cc189e5a\", expected_revision=2, operations=[{\"op\": \"update\", \"id\": \"bridge_1\", \"set\": {\"size_m\": [23.484, 2.28, 0.4]}}], mode=\"preview\")",
+    "fix_text": "bridge_1 -> 23.5 m (min 21.5 m to reach both banks + 2 x 1.0 m)",
+    "playtest_b_r3_s": 15.5,
+    "total_s": 191.3
+  },
+  "input_note": "Drawings v3-A, v3-B, 2 and 2-B are code-drawn synthetic inputs, not hand drawings or phone photos"
+}

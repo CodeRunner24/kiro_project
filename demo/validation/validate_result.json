@@ -1,15 +1,15 @@
 {
  "requirement": "R-27, R-29",
  "ok": true,
- "date": "2026-11-20 08:00:35",
- "url": "http://127.0.0.1:8791/kiro_project/",
- "port": 8791,
+ "date": "2026-11-21 16:47:41",
+ "url": "http://127.0.0.1:8790/kiro_project/",
+ "port": 8790,
  "browser": "Playwright Chromium 151.0.7922.34 (headless, new browser + new context, no storage)",
  "viewport": [
   1600,
   1000
  ],
- "built_from_commit": "7653c3920ad5083c79c9d2f7130091393c43b0cf",
+ "built_from_commit": "3488434940d6ce65337c3a3f6a60e35bd8f1cb70",
  "banner": "Recorded demo: results from real runs, run IDs shown. Timestamps inside the run files: 2026-11-18, 2026-11-19 and 2026-11-20. Files without one were recorded on or before the date of the commit that added them (2026-11-19).",
  "checks_passed": 202,
  "checks_total": 202,
@@ -614,7 +614,7 @@
       "duration_s": 6.266667,
       "width": 1280,
       "height": 720,
-      "played_to_s": 0.521101
+      "played_to_s": 0.533364
      }
     }
    ],
@@ -782,7 +782,7 @@
       "duration_s": 12.533333,
       "width": 1280,
       "height": 720,
-      "played_to_s": 0.529345
+      "played_to_s": 0.535317
      }
     }
    ],
@@ -860,13 +860,13 @@
  "http_errors": [],
  "media_requests_aborted_by_browser": [
   {
-   "url": "http://127.0.0.1:8791/kiro_project/a/experiments/rl_video_character/artifacts/revb_r2_wide_river/revb_r2_wide_river.mp4",
+   "url": "http://127.0.0.1:8790/kiro_project/a/experiments/rl_video_character/artifacts/revb_r2_wide_river/revb_r2_wide_river.mp4",
    "error": "net::ERR_ABORTED"
   },
   {
-   "url": "http://127.0.0.1:8791/kiro_project/a/experiments/rl_video_character/artifacts/revb_r3_bridge_fixed/revb_r3_bridge_fixed.mp4",
+   "url": "http://127.0.0.1:8790/kiro_project/a/experiments/rl_video_character/artifacts/revb_r3_bridge_fixed/revb_r3_bridge_fixed.mp4",
    "error": "net::ERR_ABORTED"
   }
  ],
- "wall_s": 7.8
+ "wall_s": 8.0
 }

@@ -1,0 +1,25 @@
+{
+  "wall_s": 0.579,
+  "time_of_day": "night",
+  "theme_provenance": {
+    "rule": "cv: yellow component with convex hull >= 0.8 x its enclosing circle area is a moon",
+    "bbox_px": [
+      54,
+      49,
+      137,
+      132
+    ],
+    "roundness": 0.98
+  },
+  "entities": [
+    "bridge_1",
+    "forest_1",
+    "house_1",
+    "house_2",
+    "river_1",
+    "road_1",
+    "terrain_1"
+  ],
+  "houses": 2,
+  "route_points": 8
+}
