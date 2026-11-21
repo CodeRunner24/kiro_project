@@ -8,7 +8,7 @@ Frankenstein split of responsibilities:
 
 Supported drawing language (palette of the combined test drawing): blue river crossing the map top to bottom
 (straight or curved), blue lake (a blue region that does not reach a map edge), green forest blob,
-yellow house (+ tan roof), tan bridge over the river, brown road, red route.
+yellow house (+ tan roof), tan bridge over the river, brown road, red route, round yellow moon (night, R-32).
 Anything else is reported as unsupported, never guessed.
 """
 import math
@@ -39,6 +39,7 @@ BANDS = {
 RED = [((0, 150, 120), (6, 255, 255)), ((170, 150, 120), (179, 255, 255))]
 HOUSE_HEIGHT_M = 3.0          # application default; a top-down drawing gives no height
 BRIDGE_THICKNESS_M = 0.4
+MOON_ROUNDNESS = 0.8          # R-32: convex hull area / enclosing circle area of a drawn moon
 
 
 class DrawingError(ValueError):
@@ -278,8 +279,23 @@ def extract(rectified_bgr, world_size_m):
         report["objects"][f"bridge_{i}"] = dict(bbox_px=bbox(c), center_px=[round(cx, 1), round(cy, 1)], length_px=round(length, 1),
                                                 width_px=round(width, 1), angle_deg=round(yaw, 2))
 
+    # R-32 moon: a round yellow blob (convex hull >= MOON_ROUNDNESS x its enclosing circle) is a moon, not a house.
+    # A square scores pi/2 ~ 0.64, a disc ~1.0. The moon turns the world to night.
+    yellow = components(close(band(hsv, "house"), 7), 800)
+    houses = []
+    for c in yellow:
+        cnt = max(cv2.findContours(c, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)
+        (_, _), rad = cv2.minEnclosingCircle(cnt)
+        roundness = cv2.contourArea(cv2.convexHull(cnt)) / max(math.pi * rad * rad, 1e-6)
+        if roundness >= MOON_ROUNDNESS and "theme" not in report:
+            report["theme"] = dict(time_of_day="night", theme_provenance=dict(
+                rule=f"cv: yellow component with convex hull >= {MOON_ROUNDNESS} x its enclosing circle area is a moon",
+                bbox_px=bbox(c), roundness=round(roundness, 3)))
+        else:
+            houses.append(c)
+
     # Houses: yellow walls, merged with an adjacent tan roof (the icon is drawn in elevation).
-    for i, c in enumerate(components(close(band(hsv, "house"), 7), 800), 1):
+    for i, c in enumerate(houses, 1):
         x0, y0, x1, y1 = bbox(c)
         for r in roofs:
             rx0, ry0, rx1, ry1 = bbox(r)
@@ -444,6 +460,8 @@ def build_scene(rectified_bgr, world_size_m, scale_source, model_objects=(), ori
                                     image_y_to_world="Y", height_axis="Z", preserve_aspect_ratio=False),
                  scale_source=scale_source, original_prompt=original_prompt, source_image=source or {},
                  description="Generated from a drawing: CV geometry, model semantics.", entities=ents, route_m=route)
+    if "theme" in report:  # R-32: a drawn moon
+        scene.update(report["theme"])
     err = validate_scene(scene)
     if err:
         raise DrawingError(f"Generated scene violates the contract: {err}")

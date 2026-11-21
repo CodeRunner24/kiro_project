@@ -71,6 +71,20 @@ class ExtractTests(unittest.TestCase):
         self.assertGreater(len(s["route_m"]), 3)
         self.assertLess(s["route_m"][0][0], s["route_m"][-1][0])                    # left end first
 
+    def test_round_yellow_disc_is_a_moon(self):  # R-32
+        img = painted(); cv2.circle(img, (300, 620), 40, YELLOW, -1)
+        s, _ = scene(img)
+        self.assertEqual(s["time_of_day"], "night")
+        self.assertEqual(len([e for e in s["entities"] if e["type"] == "house"]), 1)
+        self.assertIn("bbox_px", s["theme_provenance"])
+        self.assertIsNone(validate_scene(s))
+
+    def test_yellow_square_stays_a_house(self):  # R-32: a square scores ~0.64 < 0.8
+        img = painted(); cv2.rectangle(img, (260, 580), (340, 660), YELLOW, -1)
+        s, _ = scene(img)
+        self.assertNotIn("time_of_day", s)
+        self.assertEqual(len([e for e in s["entities"] if e["type"] == "house"]), 2)
+
     def test_tilted_bridge_yaw(self):
         s, _ = scene(painted(bridge_angle=12))
         b = next(x for x in s["entities"] if x["type"] == "bridge")

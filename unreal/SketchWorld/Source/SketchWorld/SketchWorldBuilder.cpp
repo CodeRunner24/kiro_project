@@ -25,6 +25,12 @@
 #include "Serialization/JsonSerializer.h"
 #include "Serialization/JsonWriter.h"
 #include "Policies/CondensedJsonPrintPolicy.h"
+#include "Engine/DirectionalLight.h"
+#include "Engine/SkyLight.h"
+#include "Engine/ExponentialHeightFog.h"
+#include "Components/LightComponent.h"
+#include "Components/SkyLightComponent.h"
+#include "Components/ExponentialHeightFogComponent.h"
 
 ASketchWorldBuilder::ASketchWorldBuilder()
 {
@@ -171,7 +177,43 @@ void ASketchWorldBuilder::ClearGenerated()
     for (auto& C:Dressing) if (IsValid(C)) C->DestroyComponent();
     Markers.Reset(); Dressing.Reset(); RouteM.Reset();
     SceneRevision=0; LastDocument.Reset();
+    ApplyTimeOfDay(false);  // R-32: never leave the level's lights at night
     if (GetWorld() && GetWorld()->WorldType==EWorldType::Editor) SyncDocs().Remove(SyncKey());
+}
+
+void ASketchWorldBuilder::ApplyTimeOfDay(bool bNightMode)
+{
+    // R-32: lights and fog only (no collision). The level's day values are stored at the first switch to night and
+    // restored on a day scene, so day stays exactly as the level was set up (Scripts/setup_demo.py).
+    UWorld* W=GetWorld();
+    if (!W || bNightMode==bNight) return;
+    if (bNightMode)
+    {
+        DayLights.Reset(); DaySkies.Reset(); DayFogs.Reset();
+        for (TActorIterator<ADirectionalLight> It(W);It;++It) if (ULightComponent* C=It->GetLightComponent())
+        {
+            DayLights.Add({C,C->Intensity,C->GetLightColor()});
+            C->SetIntensity(C->Intensity*0.12f); C->SetLightColor(FLinearColor(0.55f,0.68f,1.0f));  // cold, dim moonlight
+        }
+        for (TActorIterator<ASkyLight> It(W);It;++It) if (USkyLightComponent* C=It->GetLightComponent())
+        {
+            DaySkies.Add({C,C->Intensity});
+            C->SetIntensity(C->Intensity*0.2f); C->RecaptureSky();
+        }
+        for (TActorIterator<AExponentialHeightFog> It(W);It;++It) if (UExponentialHeightFogComponent* C=It->GetComponent())
+        {
+            DayFogs.Add({C,C->FogDensity,C->FogInscatteringLuminance});
+            C->SetFogDensity(FMath::Max(C->FogDensity*4.0f,0.06f)); C->SetFogInscatteringColor(FLinearColor(0.02f,0.03f,0.06f));
+        }
+    }
+    else
+    {
+        for (const auto& L:DayLights) if (L.Light.IsValid()) { L.Light->SetIntensity(L.Intensity); L.Light->SetLightColor(L.Color); }
+        for (const auto& S:DaySkies) if (S.Sky.IsValid()) { S.Sky->SetIntensity(S.Intensity); S.Sky->RecaptureSky(); }
+        for (const auto& F:DayFogs) if (F.Fog.IsValid()) { F.Fog->SetFogDensity(F.Density); F.Fog->SetFogInscatteringColor(F.Inscattering); }
+    }
+    bNight=bNightMode;
+    UE_LOG(LogTemp,Display,TEXT("SketchWorld time_of_day %s (%d directional, %d sky, %d fog)"),bNight?TEXT("night"):TEXT("day"),DayLights.Num(),DaySkies.Num(),DayFogs.Num());
 }
 
 bool ASketchWorldBuilder::IsBlockedStart(const FSketchSceneDefinition& S, const FVector2D& P)
@@ -274,6 +316,7 @@ FSketchApplyResult ASketchWorldBuilder::ApplyJson(const FString& Json)
     SpawnLocation=bRouteSpawn?FVector(S.RouteM[0].X*100,S.RouteM[0].Y*100,100):FVector(LeftBank*50.0,Y/2,100);
     BuildGameLayer(S);
     BuildSurroundings(S);
+    ApplyTimeOfDay(S.TimeOfDay==TEXT("night"));  // R-32
     ConfigureCamera(S.WorldSizeM);
     const FVector Centers[]={FVector(-50,Y/2,250),FVector(X+50,Y/2,250),FVector(X/2,-50,250),FVector(X/2,Y+50,250)};
     for (int32 I=0;I<4;++I)
@@ -336,6 +379,7 @@ void ASketchWorldBuilder::BuildSurroundings(const FSketchSceneDefinition& S)
     const auto* Terrain=S.Entities.FindByPredicate([](const auto& E){return E.Type==TEXT("terrain");});
     if (UMaterialInterface* G=ASketchEntity::GroundMaterial(Terrain->Variant)) Grass=G;  // R-19b: the ring matches the terrain variant
     const bool FlowerTerrain=Terrain->Variant==TEXT("meadow_flowers");
+    const bool HauntedTerrain=Terrain->Variant==TEXT("haunted");  // R-32: gravestones, candles, pumpkins instead of bushes/flowers/rocks
     // Outer ground (R-16): a 200 m NoCollision ring just below the terrain top, so the map does not float in a void.
     const FVector Ctr[]={FVector(-Ring/2,H/2,0),FVector(W+Ring/2,H/2,0),FVector(W/2,-Ring/2,0),FVector(W/2,H+Ring/2,0)};
     const FVector Siz[]={FVector(Ring,H+2*Ring,Depth),FVector(Ring,H+2*Ring,Depth),FVector(W,Ring,Depth),FVector(W,Ring,Depth)};
@@ -388,7 +432,7 @@ void ASketchWorldBuilder::BuildSurroundings(const FSketchSceneDefinition& S)
         if (!Free(Q)) continue;
         ++I;
         const TCHAR* FlowerKeys[]={TEXT("flower"),TEXT("flower_yellow"),TEXT("flower_purple")};
-        UStaticMesh* Mesh=ASketchEntity::CatalogMesh(FlowerTerrain?FlowerKeys[K]:Keys[K]);
+        UStaticMesh* Mesh=ASketchEntity::CatalogMesh(HauntedTerrain?ASketchEntity::HauntedPropKey(K,I):FlowerTerrain?FlowerKeys[K]:Keys[K]);
         if (!Mesh) continue;  // not imported: no dressing, the world stays valid
         const FBox B=Mesh->GetBoundingBox(); const double Sc=Hgt*100/FMath::Max(B.GetSize().Z,1.);
         const FRotator Rot(0,Yaw,0);

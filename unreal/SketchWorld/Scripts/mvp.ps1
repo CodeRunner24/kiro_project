@@ -1,7 +1,10 @@
 param(
     [ValidateSet('Build','Setup','Visuals','ImportAssets','ImportCharacter','ImportVariants','GhostMaterial','Test','Play','Capture','Drawings','BridgeMeasure')][string]$Action = 'Play',
     [string]$EngineRoot = 'D:\epic\UE_5.8',
-    [string]$MeasureDir = ''
+    [string]$MeasureDir = '',
+    # ImportVariants (R-32): model set 'variants' (default) or 'graveyard', and the JSON report path (default Validation\import_variants.json)
+    [ValidateSet('variants','graveyard')][string]$ImportSet = 'variants',
+    [string]$ImportOut = ''
 )
 $projectDir = Split-Path -Parent $PSScriptRoot
 $projectFile = Join-Path $projectDir 'SketchWorld.uproject'
@@ -21,7 +24,7 @@ switch ($Action) {
     'Visuals' { & "$EngineRoot\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" $projectFile -run=pythonscript "-script=$PSScriptRoot\setup_visuals.py" -unattended -nop4 -NullRHI -nosound "-abslog=$validationDir\visuals.log" }
     'ImportCharacter' { & "$EngineRoot\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" $projectFile -run=pythonscript "-script=$PSScriptRoot\import_character.py" -unattended -nop4 -NullRHI -nosound "-abslog=$validationDir\import_character.log" }
     'GhostMaterial' { & "$EngineRoot\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" $projectFile -run=pythonscript "-script=$PSScriptRoot\make_ghost_material.py" -unattended -nop4 -NullRHI -nosound "-abslog=$validationDir\ghost_material.log" }
-    'ImportVariants' { & "$EngineRoot\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" $projectFile -run=pythonscript "-script=$PSScriptRoot\import_variants.py" -unattended -nop4 -NullRHI -nosound "-abslog=$validationDir\import_variants.log" }
+    'ImportVariants' { $env:SKETCH_IMPORT_SET = $ImportSet; $env:SKETCH_IMPORT_OUT = $ImportOut; & "$EngineRoot\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" $projectFile -run=pythonscript "-script=$PSScriptRoot\import_variants.py" -unattended -nop4 -NullRHI -nosound "-abslog=$validationDir\import_variants.log" }
     'ImportAssets' { & "$EngineRoot\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" $projectFile -run=pythonscript "-script=$PSScriptRoot\import_assets.py" -unattended -nop4 -NullRHI -nosound "-abslog=$validationDir\import_assets.log" }
     'Test' { & "$EngineRoot\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" $projectFile -unattended -nop4 -NullRHI -nosound '-ExecCmds=Automation RunTests SketchWorld.MVP' '-TestExit=Automation Test Queue Empty' "-ReportExportPath=$validationDir\Automation" "-abslog=$validationDir\tests.log" }
     'BridgeMeasure' { & "$EngineRoot\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" $projectFile -unattended -nop4 -NullRHI -nosound '-ExecCmds=Automation RunTests SketchWorld.R20' '-TestExit=Automation Test Queue Empty' "-SketchBridgeMeasureDir=$MeasureDir" "-ReportExportPath=$validationDir\AutomationR20" "-abslog=$validationDir\bridge_measure.log" }

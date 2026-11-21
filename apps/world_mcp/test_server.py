@@ -75,6 +75,20 @@ class StoreTests(unittest.TestCase):
                                            material_type="stone", asset_path="/Game/Evil"))]
         self.assertIn("Asset paths", self.store.patch("demo", 1, path, "apply")["contract_error"])
 
+    def test_world_op_sets_time_of_day(self):  # R-32
+        night = [dict(op="world", set=dict(time_of_day="night"))]
+        p = self.store.patch("demo", 1, night, "apply")
+        self.assertTrue(p["applied"])
+        self.assertEqual(p["world_changes"], {"time_of_day": dict(before="day", after="night")})
+        self.assertEqual(self.store.inspect("demo")["time_of_day"], "night")
+        self.assertEqual(self.store.effective("demo")["time_of_day"], "night")
+        self.assertTrue(self.store.patch("demo", 2, night, "apply")["no_change"])
+        bad = self.store.patch("demo", 2, [dict(op="world", set=dict(time_of_day="dusk"))], "apply")
+        self.assertFalse(bad["applied"])
+        self.assertEqual(bad["contract_error"], "time_of_day must be day or night")
+        with self.assertRaises(ToolError):
+            self.store.patch("demo", 2, [dict(op="world", set=dict(world_size_m=[10, 10]))], "apply")
+
     def test_manual_edit_survives_unrelated_patch(self):  # Req 2.4 (R-04)
         self.store.record_manual_edit("demo", "house_1", "material_type", "stone")
         self.store.patch("demo", 1, [RIVER], "apply")

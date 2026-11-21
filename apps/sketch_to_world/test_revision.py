@@ -104,5 +104,16 @@ class ShapeChangeTests(unittest.TestCase):  # R-12/R-13: v3 shape fields present
         self.assertFalse(any("shape_change" in x for x in m))
 
 
+class TimeOfDayTests(unittest.TestCase):  # R-32
+    def test_moon_drawn_sets_night(self):
+        new = dict(copy.deepcopy(BASE), time_of_day="night")
+        self.assertEqual(diff(BASE, new)[0], [dict(op="world", set=dict(time_of_day="night"))])
+
+    def test_moon_removed_sets_day_and_absent_equals_day(self):
+        night = dict(copy.deepcopy(BASE), time_of_day="night")
+        self.assertEqual(diff(night, BASE)[0], [dict(op="world", set=dict(time_of_day="day"))])
+        self.assertEqual(diff(BASE, dict(copy.deepcopy(BASE), time_of_day="day"))[0], [])
+
+
 if __name__ == "__main__":
     unittest.main()

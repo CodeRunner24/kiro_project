@@ -2,6 +2,9 @@
 Run: UnrealEditor-Cmd <uproject> -run=pythonscript -script=<this file>   (mvp.ps1 -Action ImportVariants)
 Source: staged mirror D:\\sketchworld_models\\assets\\kenney_mirror\\3d (shorepine/kenney @3694c687, CC0 License.txt per kit).
 Kit models that use Textures/colormap.png get that texture bound to BaseColorTexture (the glTF import leaves a white placeholder).
+R-32: env SKETCH_IMPORT_SET=graveyard imports the Graveyard Kit models of the 'haunted' variant instead (and creates the
+M_Haunted ground material); env SKETCH_IMPORT_OUT sets the JSON report path (default Validation/import_variants.json).
+mvp.ps1 sets both from -ImportSet / -ImportOut.
 """
 import hashlib
 import json
@@ -18,17 +21,29 @@ MODELS = {  # catalog key -> kit/model (keys match AssetCatalog() in SketchEntit
     "windmill": "fantasy-town/windmill", "watermill": "fantasy-town/watermill", "lamp": "fantasy-town/lantern",
     "stall": "fantasy-town/stall-red", "tent": "nature/tent_detailedClosed",  # survival/tent rendered as a bare frame
 }
+GRAVEYARD = {  # R-32 haunted variant (Kenney Graveyard Kit, CC0)
+    "tree_haunted": "graveyard/pine-crooked", "tree_haunted_alt": "graveyard/pine-fall-crooked",
+    "pumpkin": "graveyard/pumpkin", "pumpkin_carved": "graveyard/pumpkin-carved",
+    "gravestone": "graveyard/gravestone-round", "gravestone_cross": "graveyard/gravestone-cross",
+    "lantern_candle": "graveyard/lantern-candle",
+}
+HAUNTED_RGB = (0.035, 0.05, 0.03)  # M_Haunted: dark desaturated grass
+SET = os.environ.get("SKETCH_IMPORT_SET") or "variants"
+if SET not in ("variants", "graveyard"):
+    raise RuntimeError(f"SKETCH_IMPORT_SET must be variants or graveyard, got {SET!r}")
+SELECTED = GRAVEYARD if SET == "graveyard" else MODELS
+OUT = os.environ.get("SKETCH_IMPORT_OUT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Validation", "import_variants.json")
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 mel = unreal.MaterialEditingLibrary
 tasks = []
-for key, rel in MODELS.items():
+for key, rel in SELECTED.items():
     t = unreal.AssetImportTask()
     t.filename = os.path.join(MIRROR, rel.replace("/", os.sep) + ".glb"); t.destination_path = DST
     t.automated = True; t.save = True; t.replace_existing = True
     tasks.append(t)
 tools.import_asset_tasks(tasks)
 report = {}
-for key, rel in MODELS.items():
+for key, rel in SELECTED.items():
     model = rel.split("/")[1]; folder = f"{DST}/{model}"; src = os.path.join(MIRROR, rel.replace("/", os.sep) + ".glb")
     assets = unreal.EditorAssetLibrary.list_assets(folder, recursive=True, include_folder=False)
     meshes = [p for p in assets if isinstance(unreal.load_asset(p), unreal.StaticMesh)]
@@ -47,6 +62,20 @@ for key, rel in MODELS.items():
                 info.setdefault("bound_colormap", []).append(p.split(".")[0])
     report[key] = info
     unreal.log(f"SKETCH_VARIANTS {key} {json.dumps(info)}")
-out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Validation", "import_variants.json")
-open(out, "w", encoding="utf-8").write(json.dumps(report, indent=2))
-unreal.log("SKETCH_VARIANTS DONE " + str(sum(1 for v in report.values() if v["static_meshes"])) + "/" + str(len(report)))
+if SET == "graveyard":  # same flat-colour pattern as the R-19b variant materials in setup_visuals.py
+    path = "/Game/SketchWorld/Materials/M_Haunted"
+    m = unreal.load_asset(path) if unreal.EditorAssetLibrary.does_asset_exist(path) else \
+        tools.create_asset("M_Haunted", "/Game/SketchWorld/Materials", unreal.Material, unreal.MaterialFactoryNew())
+    mel.delete_all_material_expressions(m)
+    c3 = mel.create_material_expression(m, unreal.MaterialExpressionConstant3Vector, -400, 0)
+    c3.set_editor_property("constant", unreal.LinearColor(*HAUNTED_RGB, 1.0))
+    c1 = mel.create_material_expression(m, unreal.MaterialExpressionConstant, -400, 200)
+    c1.set_editor_property("r", 0.95)
+    mel.connect_material_property(c3, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    mel.connect_material_property(c1, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    mel.recompile_material(m)
+    report["M_Haunted"] = dict(material=path, base_color_linear=list(HAUNTED_RGB), roughness=0.95,
+                               saved=bool(unreal.EditorAssetLibrary.save_loaded_asset(m)))
+os.makedirs(os.path.dirname(os.path.abspath(OUT)), exist_ok=True)
+open(OUT, "w", encoding="utf-8").write(json.dumps(dict(set=SET, models=report) if SET == "graveyard" else report, indent=2))
+unreal.log("SKETCH_VARIANTS DONE " + str(sum(1 for v in report.values() if v.get("static_meshes"))) + "/" + str(len(SELECTED)))

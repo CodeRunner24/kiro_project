@@ -61,9 +61,10 @@ bool FSketchSceneParser::Parse(const FString& Json, FSketchSceneDefinition& Out,
         // R-19b: ground regions (visual layer on the terrain) and point props
         TEXT("meadow"),TEXT("field"),TEXT("sand"),TEXT("windmill"),TEXT("watermill"),TEXT("well"),TEXT("campfire"),TEXT("tent"),TEXT("lamp"),TEXT("stall")};
     // R-19b: fixed per-type look variants. Absent = default look.
-    const TArray<FString> Ground={TEXT("lawn"),TEXT("meadow_flowers"),TEXT("dry_grass"),TEXT("autumn")};
+    // R-32: 'haunted' (Kiroween) on terrain/meadow and forest.
+    const TArray<FString> Ground={TEXT("lawn"),TEXT("meadow_flowers"),TEXT("dry_grass"),TEXT("autumn"),TEXT("haunted")};
     const TMap<FString,TArray<FString>> Variants={{TEXT("terrain"),Ground},{TEXT("meadow"),Ground},
-        {TEXT("forest"),{TEXT("oak"),TEXT("pine"),TEXT("autumn"),TEXT("mixed")}},{TEXT("house"),{TEXT("wood"),TEXT("stone"),TEXT("brick")}},
+        {TEXT("forest"),{TEXT("oak"),TEXT("pine"),TEXT("autumn"),TEXT("mixed"),TEXT("haunted")}},{TEXT("house"),{TEXT("wood"),TEXT("stone"),TEXT("brick")}},
         {TEXT("bridge"),{TEXT("wood"),TEXT("stone")}},{TEXT("road"),{TEXT("dirt"),TEXT("cobble")}},{TEXT("tower"),{TEXT("stone_square"),TEXT("hexagon")}}};
     const TSet<FString> Materials={TEXT("grass"),TEXT("water"),TEXT("brick"),TEXT("wood"),TEXT("mud"),TEXT("stone")};
     TSet<FString> Ids;
@@ -198,6 +199,14 @@ bool FSketchSceneParser::Parse(const FString& Json, FSketchSceneDefinition& Out,
             { Error=Msg; return false; }
             S.RouteM.Add(FVector2D(X,Y));
         }
+    }
+    if (Root->HasField(TEXT("time_of_day")))
+    {
+        // Optional top-level time of day (R-32): absent = day. Lighting only, never collision.
+        const TSharedPtr<FJsonValue> T=Root->TryGetField(TEXT("time_of_day"));
+        if (!T.IsValid() || T->Type!=EJson::String || !(T->AsString()==TEXT("day") || T->AsString()==TEXT("night")))
+        { Error=TEXT("time_of_day must be day or night"); return false; }
+        S.TimeOfDay=T->AsString();
     }
     if (Terrains!=1 || Rivers!=1) { Error=TEXT("MVP requires one terrain and one straight river"); return false; }
     const auto& Terrain=*S.Entities.FindByPredicate([](const auto& E){return E.Type==TEXT("terrain");});

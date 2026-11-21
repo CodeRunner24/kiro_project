@@ -336,6 +336,13 @@
     action(i);
     notes(st);
     setNotes(false);
+    // R-32: one lightning flash when the world step (the world is generated) is shown; CSS in lab.css (.zap)
+    var oldZap = document.getElementById("zap");
+    if (oldZap) oldZap.remove();
+    if (st.id === "world") {
+      var z = el("div", "zap"); z.id = "zap"; z.setAttribute("aria-hidden", "true");
+      document.body.appendChild(z);
+    }
     if (location.hash !== "#" + st.id) history.replaceState(null, "", "#" + st.id);
     window.scrollTo(0, 0);
   }

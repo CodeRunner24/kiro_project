@@ -34,8 +34,8 @@ TEST_DIRS = [
 TYPES = {"terrain", "river", "house", "bridge", "forest", "road", "rock", "fence", "lake", "tower", "hill",
          # R-19b: ground regions (visual layer on the terrain) and point props
          "meadow", "field", "sand", "windmill", "watermill", "well", "campfire", "tent", "lamp", "stall"}
-_GROUND = ["lawn", "meadow_flowers", "dry_grass", "autumn"]
-VARIANTS = {"terrain": _GROUND, "meadow": _GROUND, "forest": ["oak", "pine", "autumn", "mixed"], "house": ["wood", "stone", "brick"],
+_GROUND = ["lawn", "meadow_flowers", "dry_grass", "autumn", "haunted"]  # R-32: haunted
+VARIANTS = {"terrain": _GROUND, "meadow": _GROUND, "forest": ["oak", "pine", "autumn", "mixed", "haunted"], "house": ["wood", "stone", "brick"],
             "bridge": ["wood", "stone"], "road": ["dirt", "cobble"], "tower": ["stone_square", "hexagon"]}
 OUTLINE_TYPES = ("forest", "lake", "meadow", "field", "sand")
 MATERIALS = {"grass", "water", "brick", "wood", "mud", "stone"}
@@ -139,6 +139,8 @@ def validate_scene(s):
         if not isinstance(rt, list) or len(rt) == 1 or len(rt) > 500 or not all(
                 isinstance(p, list) and len(p) == 2 and _num(p[0]) and _num(p[1]) and 0 <= p[0] <= w[0] and 0 <= p[1] <= w[1] for p in rt):
             return "route_m must be 2..500 [x, y] points inside the world (or empty)"
+    if "time_of_day" in s and s["time_of_day"] not in ("day", "night"):
+        return "time_of_day must be day or night"
     if len(terrain) != 1 or len(river) != 1:
         return "MVP requires one terrain and one straight river"
     (tc, tz), (rc, rz) = terrain[0], river[0]
@@ -190,6 +192,8 @@ def self_test(sample):
         "unknown variant": lambda s: next(e for e in s["entities"] if e["type"] == "house").update(variant="glass"),
         "variant on rock": lambda s: s["entities"].append(dict(id="rock_v", type="rock", center_m=[10, 10, 0], size_m=[2, 2, 1], material_type="stone", variant="stone")),
         "variant not a string": lambda s: next(e for e in s["entities"] if e["type"] == "terrain").update(variant=1),
+        "bad time_of_day": lambda s: s.update(time_of_day="dusk"),
+        "haunted on house": lambda s: next(e for e in s["entities"] if e["type"] == "house").update(variant="haunted"),
         "outline on windmill": lambda s: (s.update(schema_version=3), s["entities"].append(
             dict(id="windmill_o", type="windmill", center_m=[10, 10, 0], size_m=[4, 4, 6], material_type="wood", outline_m=[[8, 8], [12, 8], [10, 12]]))),
     }

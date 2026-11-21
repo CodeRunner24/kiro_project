@@ -16,6 +16,10 @@
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
 #include "Serialization/JsonWriter.h"
+#include "Engine/DirectionalLight.h"
+#include "Engine/ExponentialHeightFog.h"
+#include "Components/LightComponent.h"
+#include "Components/ExponentialHeightFogComponent.h"
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSketchRevisionTest,"SketchWorld.MVP.ImportRevisionAndPreservation",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
 bool FSketchRevisionTest::RunTest(const FString&)
@@ -552,6 +556,88 @@ bool FSketchGhostReplayTest::RunTest(const FString&)
     TestEqual(TEXT("All ghost meshes NoCollision"),Colliding,0);
     TestFalse(TEXT("Non-decreasing t is required"),G->LoadJsonText(TEXT("{\"ghosts\":[{\"samples\":[[1,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,1]]}]}"),Error));
     TestFalse(TEXT("Empty ghosts rejected"),G->LoadJsonText(TEXT("{\"ghosts\":[]}"),Error));
+    return true;
+}
+
+namespace
+{
+// Re-serialize a scene document as the next revision (R-32 tests).
+FString NextRevision(const TSharedPtr<FJsonObject>& Root,int32& Rev)
+{
+    Root->SetNumberField(TEXT("base_revision"),Rev); Root->SetNumberField(TEXT("scene_revision"),++Rev);
+    FString Doc; FJsonSerializer::Serialize(Root.ToSharedRef(),TJsonWriterFactory<>::Create(&Doc)); return Doc;
+}
+}
+
+// R-32: time_of_day night dims the level's lights and thickens the fog; a day revision restores them. No collision change.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSketchTimeOfDayTest,"SketchWorld.MVP.TimeOfDay",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FSketchTimeOfDayTest::RunTest(const FString&)
+{
+    FString Json; FFileHelper::LoadFileToString(Json,*(FPaths::ProjectContentDir()/TEXT("Scenes/baseline.json")));
+    TSharedPtr<FJsonObject> Root; FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json),Root);
+    FSketchSceneDefinition S; FString Error; int32 Rev=0;
+    Root->SetStringField(TEXT("time_of_day"),TEXT("dusk"));
+    TestFalse(TEXT("time_of_day dusk rejected"),FSketchSceneParser::Parse(NextRevision(Root,Rev),S,Error));
+    TestEqual(TEXT("time_of_day error message"),Error,FString(TEXT("time_of_day must be day or night")));
+    UWorld* W=FAutomationEditorCommonUtils::CreateNewMap();
+    auto* Fog=W->SpawnActor<AExponentialHeightFog>(); auto* Sun=W->SpawnActor<ADirectionalLight>();
+    auto* Builder=W->SpawnActor<ASketchWorldBuilder>();
+    TestTrue(TEXT("Baseline (day) loaded"),Builder->LoadScene(TEXT("baseline.json")).bSuccess);
+    Rev=Builder->GetSceneRevision();
+    const float DayFog=Fog->GetComponent()->FogDensity, DaySun=Sun->GetLightComponent()->Intensity;
+    FHitResult Hit;
+    const bool DayBridgeHit=W->LineTraceSingleByChannel(Hit,FVector(5000,3750,1000),FVector(5000,3750,-2000),ECC_Visibility);
+    Root->SetStringField(TEXT("time_of_day"),TEXT("night"));
+    const auto N=Builder->ApplyJson(NextRevision(Root,Rev));
+    TestTrue(TEXT("Night revision applied"),N.bSuccess); TestTrue(TEXT("Builder is at night"),Builder->IsNight());
+    TestEqual(TEXT("Night changes no entity"),N.Updated+N.Created+N.Removed,0);
+    TestTrue(TEXT("Night fog density > day"),Fog->GetComponent()->FogDensity>DayFog);
+    TestTrue(TEXT("Night directional light dimmer than day"),Sun->GetLightComponent()->Intensity<DaySun);
+    TestEqual(TEXT("Bridge collision unchanged at night"),W->LineTraceSingleByChannel(Hit,FVector(5000,3750,1000),FVector(5000,3750,-2000),ECC_Visibility),DayBridgeHit);
+    TestFalse(TEXT("River gap unchanged at night"),W->LineTraceSingleByChannel(Hit,FVector(5000,1000,1000),FVector(5000,1000,-2000),ECC_Visibility));
+    Root->RemoveField(TEXT("time_of_day"));  // absent = day
+    TestTrue(TEXT("Day revision applied"),Builder->ApplyJson(NextRevision(Root,Rev)).bSuccess);
+    TestFalse(TEXT("Builder is at day"),Builder->IsNight());
+    TestEqual(TEXT("Day fog density restored"),Fog->GetComponent()->FogDensity,DayFog);
+    TestEqual(TEXT("Day light intensity restored"),Sun->GetLightComponent()->Intensity,DaySun);
+    return true;
+}
+
+// R-32: haunted forest/terrain/meadow swap models and materials only; the blocking collision stays the same.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSketchHauntedTest,"SketchWorld.MVP.HauntedVariant",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FSketchHauntedTest::RunTest(const FString&)
+{
+    FString Json; FFileHelper::LoadFileToString(Json,*(FPaths::ProjectContentDir()/TEXT("Scenes/variants_v1.json")));
+    TSharedPtr<FJsonObject> Root; FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json),Root);
+    UWorld* W=FAutomationEditorCommonUtils::CreateNewMap();
+    auto* Builder=W->SpawnActor<ASketchWorldBuilder>();
+    TestTrue(TEXT("variants_v1 loaded"),Builder->LoadScene(TEXT("variants_v1.json")).bSuccess);
+    int32 Rev=Builder->GetSceneRevision();
+    auto Blocking=[](ASketchEntity* E){ int32 N=0; for (const auto& C:E->GetExtras()) if (IsValid(C) && C->GetCollisionEnabled()!=ECollisionEnabled::NoCollision) ++N; return N; };
+    auto HasMesh=[](const TArray<TObjectPtr<UStaticMeshComponent>>& Parts,const TCHAR* Part){ for (const auto& C:Parts) if (IsValid(C) && C->GetStaticMesh() && C->GetStaticMesh()->GetName().Contains(Part)) return true; return false; };
+    ASketchEntity* Forest=Builder->FindEntity(TEXT("forest_oak"));
+    if (!Forest) { AddError(TEXT("missing forest_oak")); return false; }
+    const int32 OakBlocking=Blocking(Forest);
+    for (const auto& V:Root->GetArrayField(TEXT("entities")))
+    {
+        const FString Id=V->AsObject()->GetStringField(TEXT("id"));
+        if (Id==TEXT("forest_oak") || Id==TEXT("terrain_1") || Id==TEXT("meadow_lawn")) V->AsObject()->SetStringField(TEXT("variant"),TEXT("haunted"));
+    }
+    const auto R=Builder->ApplyJson(NextRevision(Root,Rev));
+    TestTrue(TEXT("Haunted revision applied"),R.bSuccess); if (!R.bSuccess) { AddError(R.Error); return false; }
+    TestTrue(TEXT("Forest identity kept"),Builder->FindEntity(TEXT("forest_oak"))==Forest);
+    TestEqual(TEXT("Haunted forest blocking-collision count equals the oak forest"),Blocking(Forest),OakBlocking);
+    TestTrue(TEXT("Haunted forest uses crooked pines"),HasMesh(Forest->GetExtras(),TEXT("crooked")) && !HasMesh(Forest->GetExtras(),TEXT("tree_oak")));
+    auto* Haunted=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/SketchWorld/Materials/M_Haunted.M_Haunted"));
+    TestNotNull(TEXT("M_Haunted exists"),Haunted);
+    TestTrue(TEXT("Terrain haunted -> M_Haunted"),Builder->FindEntity(TEXT("terrain_1"))->GetBody()->GetMaterial(0)==Haunted);
+    ASketchEntity* Meadow=Builder->FindEntity(TEXT("meadow_lawn"));
+    TestEqual(TEXT("Haunted meadow has no blocking parts"),Blocking(Meadow),0);
+    TestTrue(TEXT("Haunted meadow scatters graveyard props"),HasMesh(Meadow->GetExtras(),TEXT("gravestone")) || HasMesh(Meadow->GetExtras(),TEXT("pumpkin")) || HasMesh(Meadow->GetExtras(),TEXT("lantern-candle")));
+    TestTrue(TEXT("Haunted terrain dressing uses graveyard props"),HasMesh(Builder->GetDressing(),TEXT("gravestone")) && HasMesh(Builder->GetDressing(),TEXT("pumpkin")));
+    int32 Colliding=0;
+    for (const auto& M:Builder->GetDressing()) if (!IsValid(M) || M->GetCollisionEnabled()!=ECollisionEnabled::NoCollision) ++Colliding;
+    TestEqual(TEXT("All haunted dressing NoCollision"),Colliding,0);
     return true;
 }
 #endif

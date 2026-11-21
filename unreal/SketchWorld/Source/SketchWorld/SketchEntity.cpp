@@ -53,7 +53,15 @@ const TMap<FString,FString>& AssetCatalog()
         {TEXT("campfire"),TEXT("/Game/SketchWorld/Kenney/campfire_stones/StaticMeshes/campfire_stones.campfire_stones")},
         {TEXT("tent"),TEXT("/Game/SketchWorld/Kenney/tent_detailedClosed/StaticMeshes/tent_detailedClosed.tent_detailedClosed")},
         {TEXT("lamp"),TEXT("/Game/SketchWorld/Kenney/lantern/StaticMeshes/lantern.lantern")},
-        {TEXT("stall"),TEXT("/Game/SketchWorld/Kenney/stall-red/StaticMeshes/stall-red.stall-red")}};
+        {TEXT("stall"),TEXT("/Game/SketchWorld/Kenney/stall-red/StaticMeshes/stall-red.stall-red")},
+        // R-32 haunted variant (Graveyard Kit; import_variants.py with SKETCH_IMPORT_SET=graveyard)
+        {TEXT("tree_haunted"),TEXT("/Game/SketchWorld/Kenney/pine-crooked/StaticMeshes/pine-crooked.pine-crooked")},
+        {TEXT("tree_haunted_alt"),TEXT("/Game/SketchWorld/Kenney/pine-fall-crooked/StaticMeshes/pine-fall-crooked.pine-fall-crooked")},
+        {TEXT("pumpkin"),TEXT("/Game/SketchWorld/Kenney/pumpkin/StaticMeshes/pumpkin.pumpkin")},
+        {TEXT("pumpkin_carved"),TEXT("/Game/SketchWorld/Kenney/pumpkin-carved/StaticMeshes/pumpkin-carved.pumpkin-carved")},
+        {TEXT("gravestone"),TEXT("/Game/SketchWorld/Kenney/gravestone-round/StaticMeshes/gravestone-round.gravestone-round")},
+        {TEXT("gravestone_cross"),TEXT("/Game/SketchWorld/Kenney/gravestone-cross/StaticMeshes/gravestone-cross.gravestone-cross")},
+        {TEXT("lantern_candle"),TEXT("/Game/SketchWorld/Kenney/lantern-candle/StaticMeshes/lantern-candle.lantern-candle")}};
     return C;
 }
 
@@ -84,7 +92,16 @@ UMaterialInterface* ASketchEntity::GroundMaterial(const FString& Variant)
     if (Variant==TEXT("meadow_flowers")) return NamedMaterial(TEXT("M_Meadow"));
     if (Variant==TEXT("dry_grass")) return NamedMaterial(TEXT("M_DryGrass"));
     if (Variant==TEXT("autumn")) return NamedMaterial(TEXT("M_Autumn"));
+    if (Variant==TEXT("haunted")) return NamedMaterial(TEXT("M_Haunted"));  // R-32
     return nullptr;
+}
+
+const TCHAR* ASketchEntity::HauntedPropKey(int32 Kind,int32 Index)
+{
+    // R-32 haunted dressing (visual only): 0 gravestone, 1 candle lantern, 2 pumpkin; odd indices take the alternative model.
+    if (Kind==0) return Index%2?TEXT("gravestone_cross"):TEXT("gravestone");
+    if (Kind==1) return TEXT("lantern_candle");
+    return Index%2?TEXT("pumpkin_carved"):TEXT("pumpkin");
 }
 
 bool ASketchEntity::PropBlocks(const FString& Type)
@@ -300,7 +317,8 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
             auto* Trunk=AddPart(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"),P+FVector(0,0,H/2),FVector(0.35,0.35,H),FRotator::ZeroRotator,true,TrunkMaterial?TrunkMaterial:Material);
             const bool Pick=R.FRand()<0.5;  // drawn once per tree, so the default (mixed) look keeps its old random sequence
             const TCHAR* Key=E.Variant==TEXT("oak")?TEXT("tree"):E.Variant==TEXT("pine")?TEXT("tree_alt"):
-                E.Variant==TEXT("autumn")?(Pick?TEXT("tree_fall"):TEXT("tree_fall_alt")):(Pick?TEXT("tree"):TEXT("tree_alt"));
+                E.Variant==TEXT("autumn")?(Pick?TEXT("tree_fall"):TEXT("tree_fall_alt")):
+                E.Variant==TEXT("haunted")?(Pick?TEXT("tree_haunted"):TEXT("tree_haunted_alt")):(Pick?TEXT("tree"):TEXT("tree_alt"));  // R-32
             if (AddAsset(Key,P,FVector(Crown*1.25,Crown*1.25,H+Crown),R.FRandRange(0,360),false)) Trunk->SetVisibility(false);
             else AddPart(TEXT("/Engine/BasicShapes/Sphere.Sphere"),P+FVector(0,0,H+Crown*0.3),FVector(Crown,Crown,Crown*0.9),FRotator::ZeroRotator,false,LeavesMaterial?LeavesMaterial:Material);
             ++I;
@@ -372,7 +390,9 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
         const FBox2D OB(Poly); const double Area=PolygonArea(Poly);
         const bool Flowers=E.Type==TEXT("meadow") && (E.Variant.IsEmpty() || E.Variant==TEXT("meadow_flowers"));
         const bool Wheat=E.Type==TEXT("field");
-        const int32 Count=Wheat?FMath::Clamp(FMath::RoundToInt(Area/1.2),6,200):Flowers?FMath::Clamp(FMath::RoundToInt(Area/2.5),6,150):0;
+        const bool Haunted=E.Type==TEXT("meadow") && E.Variant==TEXT("haunted");  // R-32: gravestones, candles, pumpkins
+        const int32 Count=Wheat?FMath::Clamp(FMath::RoundToInt(Area/1.2),6,200):Flowers?FMath::Clamp(FMath::RoundToInt(Area/2.5),6,150):
+            Haunted?FMath::Clamp(FMath::RoundToInt(Area/6.0),4,60):0;
         const TCHAR* FlowerKeys[]={TEXT("flower"),TEXT("flower_yellow"),TEXT("flower_purple")};
         for (int32 I=0,Tries=0;I<Count && Tries<Count*20;++Tries)
         {
@@ -381,6 +401,7 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
             if (!PointInPolygon(Poly,Q)) continue;
             ++I;
             if (Wheat) AddAssetFit(TEXT("wheat"),FVector(Q.X,Q.Y,0.02),FVector(1.2,1.2,0.9),Yaw,false);
+            else if (Haunted) AddAssetFit(HauntedPropKey(K,I),FVector(Q.X,Q.Y,0.02),FVector(1.2,1.2,K==0?1.1:K==1?0.5:0.6),Yaw,false);
             else AddAssetFit(FlowerKeys[K],FVector(Q.X,Q.Y,0.02),FVector(1,1,R.FRandRange(0.35,0.55)),Yaw,false);
         }
     }

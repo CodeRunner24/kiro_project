@@ -41,6 +41,9 @@ public:
     // True exactly once, when the pawn is within 1.5 m (XY) of the route goal; stores the time since the first call.
     bool UpdateGoal(const FVector& PawnLocationCm, double NowS);
     double GetGoalReachTimeS() const { return GoalReachTimeS; }
+    // R-32: night = dim cold moonlight, low sky light, denser fog on the level's lights; day restores the stored values.
+    void ApplyTimeOfDay(bool bNightMode);
+    bool IsNight() const { return bNight; }
     virtual void Tick(float DeltaSeconds) override;
 protected:
     virtual void BeginPlay() override;
@@ -51,6 +54,12 @@ private:
     TArray<FVector2D> RouteM;
     double GoalStartS=-1, GoalReachTimeS=-1;
     bool bGoalReached=false;
+    // R-32 day values of the level's lights, stored at the first switch to night.
+    bool bNight=false;
+    struct FDayLight { TWeakObjectPtr<class ULightComponent> Light; float Intensity; FLinearColor Color; };
+    struct FDaySky { TWeakObjectPtr<class USkyLightComponent> Sky; float Intensity; };
+    struct FDayFog { TWeakObjectPtr<class UExponentialHeightFogComponent> Fog; float Density; FLinearColor Inscattering; };
+    TArray<FDayLight> DayLights; TArray<FDaySky> DaySkies; TArray<FDayFog> DayFogs;
     // R-15: true while ApplyJson runs in an editor world; spawned entities and builder parts get RF_Transient,
     // so saving the map never bakes generated content.
     bool bTransientSpawn=false;

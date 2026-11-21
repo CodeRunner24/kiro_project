@@ -29,9 +29,11 @@ TYPE = {
 }
 VARIANT_LABEL = {
     "en": dict(lawn="Lawn", meadow_flowers="Flower meadow", dry_grass="Dry grass", autumn="Autumn", oak="Oak", pine="Pine", mixed="Mixed",
-               wood="Wood", stone="Stone", brick="Brick", dirt="Dirt", cobble="Cobblestone", stone_square="Square stone", hexagon="Hexagonal"),
+               wood="Wood", stone="Stone", brick="Brick", dirt="Dirt", cobble="Cobblestone", stone_square="Square stone", hexagon="Hexagonal",
+               haunted="Haunted"),
     "tr": dict(lawn="Çimen", meadow_flowers="Çiçekli çayır", dry_grass="Kuru ot", autumn="Sonbahar", oak="Meşe", pine="Çam", mixed="Karışık",
-               wood="Ahşap", stone="Taş", brick="Tuğla", dirt="Toprak", cobble="Arnavut kaldırımı", stone_square="Kare taş", hexagon="Altıgen"),
+               wood="Ahşap", stone="Taş", brick="Tuğla", dirt="Toprak", cobble="Arnavut kaldırımı", stone_square="Kare taş", hexagon="Altıgen",
+               haunted="Perili"),
 }
 T = {
     "en": dict(
@@ -43,6 +45,7 @@ T = {
         b_draw_lead="Zzz…", b_draw="Give me a map and pull the switch.",
         b_life_lead="I can see it!", b_life_a=" objects and a red route. Check what I am unsure about, then build the world.",
         b_life_noroute=" objects, but no red route.",
+        b_alive="It's alive!", night_line="Night: a moon was drawn.",
         b_test_lead="Ready to walk!", b_test_a="World r", b_test_b=" is ready. Pull the switch: my legs walk your red route in Unreal Engine.",
         b_fixed_lead="Bridge fixed.", b_fixed_a="Version r", b_fixed_b=": the bridge is now ", b_fixed_c=" m. Test it again.",
         b_fix_lead="I can fix it.", b_fix_a="Make the bridge ", b_fix_b=" m long so both ends rest on land.",
@@ -126,6 +129,7 @@ T = {
         b_draw_lead="Zzz…", b_draw="Bana bir harita ver ve şalteri indir.",
         b_life_lead="Görüyorum!", b_life_a=" nesne ve bir kırmızı rota. Emin olmadıklarıma bak, sonra dünyayı kur.",
         b_life_noroute=" nesne var ama kırmızı rota yok.",
+        b_alive="Yaşıyor!", night_line="Gece: bir ay çizilmiş.",
         b_test_lead="Yürümeye hazırım!", b_test_a="Dünya r", b_test_b=" hazır. Şalteri indir: bacaklarım kırmızı rotanı Unreal Engine'de yürüsün.",
         b_fixed_lead="Köprü düzeltildi.", b_fixed_a="Sürüm r", b_fixed_b=": köprü artık ", b_fixed_c=" m. Yeniden test et.",
         b_fix_lead="Bunu düzeltebilirim.", b_fix_a="Köprüyü ", b_fix_b=" m yap; iki ucu da karaya otursun.",
@@ -302,6 +306,8 @@ class S(rx.State):
     jitter: str = ""
     sketch: dict[str, str] = {}
     sketch_before: dict[str, str] = {}
+    zap: bool = False      # R-32: the world was just built -> one lightning flash and "It's alive!"
+    night: bool = False    # R-32: time_of_day night
     fix_ready: bool = False
     fix_m: str = ""
 
@@ -428,6 +434,7 @@ class S(rx.State):
                               flag="?" if e.get("needs_confirmation") else "") for e in world["entities"]]
         r = scene.get("route_m") or []
         self.route_info = f"{len(r)}" if r else "0"
+        self.night = world.get("time_of_day") == "night"  # R-32: a drawn moon (or a 'night' revision)
         self.overlay = publish(sess.id, sess.path("overlay.png"))
         built = self.world_rev > 0
         groups = P.variant_groups(scene)
@@ -469,7 +476,8 @@ class S(rx.State):
                          error="", scale_note="", view_tab="render", interp_mode="", notes_read=False,
                          revising=False, view_draw=False, notes_open=False, fixed_rev=0, example_name="", drawing_kind="",
                          verdict_en={}, verdict_tr={}, lines_en=[], lines_tr=[], gauge_k=0, gauge_n=0, all_success=False,
-                         learned_fail=False, seed="", jitter="", sketch={}, sketch_before={}, fix_ready=False, fix_m="").items():
+                         learned_fail=False, seed="", jitter="", sketch={}, sketch_before={}, fix_ready=False, fix_m="",
+                         zap=False, night=False).items():
             setattr(self, k, v)
 
     def _bridge(self, info):
@@ -714,6 +722,7 @@ class S(rx.State):
             self.results_en = []; self.results_tr = []; self.plot = ""; self.render = ""; self.editor_img = ""
             self.notes_open = False
             self._load_scene(sess)
+            self.zap = True
         except Exception as e:
             self.error = str(e)
         self._refresh(sess)
@@ -778,6 +787,7 @@ class S(rx.State):
     async def playtest(self):
         async with self:
             self.busy = "playtest"; self.error = ""; self.results_en = []; self.results_tr = []; self.plot = ""; sess = self._sess()
+            self.zap = False
             rev = self.world_rev
             try:
                 self.job = P.start_playtest(sess, controller=self.tester)
@@ -1072,12 +1082,14 @@ def bubble():
         ("life", rx.fragment(lead("b_life_lead"), rx.el.span(S.entities.length(), rx.cond(S.route_info != "0", L("b_life_a"), L("b_life_noroute"))))),
         ("test", rx.cond(S.stage == 3,
                          rx.fragment(lead("b_fixed_lead"), rx.el.span(L("b_fixed_a"), S.world_rev, L("b_fixed_b"), S.sketch["bridge_m"], L("b_fixed_c"))),
-                         rx.fragment(lead("b_test_lead"), rx.el.span(L("b_test_a"), S.world_rev, L("b_test_b"))))),
+                         rx.fragment(rx.cond(S.zap, rx.fragment(rx.el.span(L("b_alive"), class_name="lead alive", id="alive"), " "), lead("b_test_lead")),
+                                     rx.el.span(L("b_test_a"), S.world_rev, L("b_test_b"))))),
         ("result", rx.fragment(verdict, rx.el.span(rx.cond(tr, S.verdict_tr["sentence"], S.verdict_en["sentence"])))),
         ("fix", rx.fragment(lead("b_fix_lead"), rx.el.span(L("b_fix_a"), S.fix_m, L("b_fix_b")))),
         ("revise", rx.fragment(lead("b_rev_lead"), rx.el.span(L("b_rev")))),
         rx.fragment(lead("b_draw_lead"), rx.el.span(L("b_draw"))))
-    return rx.box(body, class_name=rx.match(S.mood, ("worried", "bubble fail"), ("happy", "bubble ok"), "bubble"), id="bubble")
+    return rx.box(body, class_name=rx.cond(S.zap & (S.screen == "test"), "bubble zapped",  # R-32: "It's alive!" keeps one screen
+                                           rx.match(S.mood, ("worried", "bubble fail"), ("happy", "bubble ok"), "bubble")), id="bubble")
 
 
 # ----- action row + Lab notes -----
@@ -1265,6 +1277,7 @@ def life_screen():
                    rx.cond(S.confirm_items.length() == 0, rx.el.p(L("confirm_none"), class_name="muted"),
                            rx.box(rx.foreach(S.confirm_items, confirm_row), id="confirmations", class_name="confirmlist")),
                    rx.cond(S.unconfirmed > 0, rx.el.p(S.unconfirmed, L("unconfirmed"), class_name="warn small", id="unconfirmed")),
+                   rx.cond(S.night, rx.el.p(L("night_line"), class_name="small", id="night-line")),  # R-32
                    class_name="card sidecard"),
             class_name="b-grid"),
         action(primary(L("btn_build"), S.build_world, "build"), hint("hint_life"), summary=L("ln_life")),
@@ -1422,6 +1435,7 @@ def zoom_dialog():
 def main():
     return rx.el.main(
         rx.cond(S.error != "", rx.callout(S.error, icon="triangle_alert", color_scheme="red", margin_bottom="10px")),
+        rx.cond(S.zap & (S.screen == "test"), rx.box(class_name="zap", id="zap", custom_attrs={"aria-hidden": "true"})),  # R-32 lightning
         bubble(),
         rx.match(S.screen, ("life", life_screen()), ("test", test_screen()), ("result", test_screen()), ("fix", fix_screen()),
                  ("revise", revise_screen()), draw_screen()),

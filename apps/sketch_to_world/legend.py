@@ -54,6 +54,13 @@ AMBIGUOUS = {
 }
 
 
+# R-32 Kiroween theme labels: not entity types but scene settings. A label with one of these words is a theme proposal.
+_NIGHT = dict(time_of_day="night")
+_HAUNTED = dict(variant="haunted", types=["forest", "terrain", "meadow"])
+THEMES = {"night": _NIGHT, "moon": _NIGHT, "full moon": _NIGHT, "gece": _NIGHT, "dolunay": _NIGHT,
+          "haunted": _HAUNTED, "spooky": _HAUNTED, "perili": _HAUNTED}
+
+
 def normalize(text):
     t = (text or "").replace("İ", "i").lower()
     t = re.sub(r"[^\w\s]", " ", t)
@@ -64,6 +71,10 @@ def map_label(label):
     """Legend label -> dict(label, normalized, status mapped|ambiguous|unmapped, type, candidates, question)."""
     n = normalize(label)
     out = dict(label=label, normalized=n, status="unmapped", type=None, candidates=[], question=None)
+    theme = THEMES.get(n) or next((THEMES[w] for w in n.split() if w in THEMES), None)
+    if theme:  # R-32: 'haunted forest' -> haunted variant, 'night' -> time_of_day night
+        out.update(status="theme", theme=dict(theme), match="exact" if n in THEMES else "word")
+        return out
     if n in SYNONYMS:
         out.update(status="mapped", type=SYNONYMS[n], match="exact")
         return out

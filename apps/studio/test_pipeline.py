@@ -85,7 +85,7 @@ class HumanInTheLoopTest(unittest.TestCase):
 
     def test_choice_survives_revision(self):
         groups = {g["type"]: g for g in pipeline.variant_groups(self.scene)}
-        self.assertEqual(groups["terrain"]["options"], ["lawn", "meadow_flowers", "dry_grass", "autumn"])
+        self.assertEqual(groups["terrain"]["options"], ["lawn", "meadow_flowers", "dry_grass", "autumn", "haunted"])  # R-32 haunted
         self.assertEqual(groups["terrain"]["current"], "")
         pipeline.set_variant(self.sess, "terrain", "autumn")
         pipeline.create_world(self.sess)

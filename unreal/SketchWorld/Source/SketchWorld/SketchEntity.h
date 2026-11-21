@@ -23,8 +23,9 @@ public:
     const TArray<TObjectPtr<UStaticMeshComponent>>& GetExtras() const { return Extra; }
     static bool PointInPolygon(const TArray<FVector2D>& Polygon, FVector2D Point);  // even-odd rule
     static UStaticMesh* CatalogMesh(const TCHAR* Key);  // application-owned CC0 catalog; nullptr if not imported
-    static UMaterialInterface* GroundMaterial(const FString& Variant);  // R-19b lawn/meadow_flowers/dry_grass/autumn; nullptr otherwise
+    static UMaterialInterface* GroundMaterial(const FString& Variant);  // R-19b lawn/meadow_flowers/dry_grass/autumn, R-32 haunted; nullptr otherwise
     static bool PropBlocks(const FString& Type);         // R-19b: windmill/watermill/well/tent/stall have box collision
+    static const TCHAR* HauntedPropKey(int32 Kind, int32 Index);  // R-32: 0 gravestone, 1 candle lantern, 2 pumpkin (catalog key)
 private:
     UPROPERTY() TObjectPtr<USceneComponent> SceneRoot;
     UPROPERTY() TObjectPtr<UStaticMeshComponent> Body;

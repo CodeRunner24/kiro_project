@@ -11,6 +11,8 @@ R-29 checks per screen (Lab notes closed): one visible primary button, no visibl
 except the R-14/R-12 "Apply patch" gate, page height <= 1000 px, light wall #EEF2E6, Creepster title, Fredoka UI,
 Patrick Hand bubble, bulb = screen, monster mood/part states consistent with the shown results, crossing meter
 data-k/data-n = the first k/N line = its number, the learned/reference labels, the synthetic-input tag, WCAG AA contrast.
+R-32 checks: 'Haunted'/'Perili' choice cards for terrain and forest, one lightning flash (#zap, <= 1.2 s, once, no
+pointer events) and "It's alive!"/"Yaşıyor!" in Creepster after "Build the world", the flash gone after the playtest.
 Playtest outcomes (k/N, seeds, fall points, timings) are recorded in ui6_result.json and never asserted.
 Screenshots + ui6_result.json: the folder in STUDIO_VALIDATION_OUT, default apps/studio/validation/ui6/.
 Exit 0 only when every check passes and the page has no errors. Needs the built Unreal project and the app on :3017.
@@ -183,9 +185,25 @@ with sync_playwright() as p:
     notes(page, True)
     page.locator(f"#card-terrain-{TERRAIN_LOOK}").click(); time.sleep(1.5)
     terrain_sel = "selected" in (page.locator(f"#card-terrain-{TERRAIN_LOOK}").get_attribute("class") or "")
+    # R-32: the haunted look is a choice card for terrain and forest (EN + TR labels)
+    haunted_en = [page.locator(f"#card-{t}-haunted").inner_text() if page.locator(f"#card-{t}-haunted").count() else "" for t in ("terrain", "forest")]
+    lang(page, "tr")
+    haunted_tr = [page.locator(f"#card-{t}-haunted").inner_text() if page.locator(f"#card-{t}-haunted").count() else "" for t in ("terrain", "forest")]
+    lang(page, "en")
+    checks["r32_haunted_card_en"] = all("Haunted" in x for x in haunted_en)
+    checks["r32_haunted_card_tr"] = all("Perili" in x for x in haunted_tr)
     notes(page, False)
 
-    button(page, "Build the world").click(); time.sleep(2)
+    button(page, "Build the world").click(); time.sleep(0.5)
+    # R-32: one lightning flash (<= 1.2 s) and "It's alive!" in Creepster once the world is built
+    zap = page.evaluate("(() => { const z = document.getElementById('zap'); if (!z) return null; const s = getComputedStyle(z);"
+                        " return {dur: parseFloat(s.animationDuration), count: s.animationIterationCount, pe: s.pointerEvents}; })()")
+    info["r32_zap"] = zap
+    checks["r32_zap_on_build"] = bool(zap) and zap["dur"] <= 1.2 and zap["count"] == "1" and zap["pe"] == "none"
+    alive_font = page.evaluate("(() => { const a = document.getElementById('alive'); return a ? getComputedStyle(a).fontFamily : ''; })()")
+    checks["r32_alive_en"] = "It's alive!" in page.locator("#bubble").inner_text() and "Creepster" in alive_font
+    lang(page, "tr"); checks["r32_alive_tr"] = "Yaşıyor!" in page.locator("#bubble").inner_text(); lang(page, "en")
+    time.sleep(1.5)
     state("test_a1", shot="ui6_3_test.png")
     notes(page, True)
     page.locator(f"#card-forest-{FOREST_LOOK}").click(); time.sleep(1.5)
@@ -204,6 +222,7 @@ with sync_playwright() as p:
 
     button(page, "Start playtest").click(); time.sleep(3); info["playtest_a_r1_s"] = wait_idle(page, 900)
     state("result_a1", shot="ui6_5_result_r1.png")
+    checks["r32_zap_gone_after_test"] = page.locator("#zap").count() == 0  # the flash is shown once per built world
     notes(page, True)
     tl = page.locator("#timeline").inner_text()
     checks["badge_r1"] = "r1" in tl and any(w in tl for w in ("crossed", "fell at", "timeout"))

@@ -24,6 +24,7 @@ struct FSketchSceneDefinition
     FString OriginalPrompt, Description;
     TArray<FSketchEntityDefinition> Entities;
     TArray<FVector2D> RouteM;     // optional drawn route (R-16): start pad, checkpoints, goal; empty = no game layer
+    FString TimeOfDay;            // R-32: "day" | "night"; empty = day
 };
 
 struct FSketchApplyResult

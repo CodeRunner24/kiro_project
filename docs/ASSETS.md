@@ -51,6 +51,22 @@ to these paths.
 | `lamp` | lantern | Fantasy Town Kit | lamp prop, NoCollision | f270637e3083 |
 | `stall` | stall-red | Fantasy Town Kit | stall prop (collision is a box) | aa20a630f417 |
 
+### R-32 haunted variant (Graveyard Kit from the mirror, `Scripts/import_variants.py` with `mvp.ps1 -Action ImportVariants -ImportSet graveyard`; record `experiments/kiroween_theme/artifacts/import_graveyard.json`)
+
+All CC0 1.0 (Kenney Graveyard Kit, mirror folder `graveyard`). The kit colormap is bound to `BaseColorTexture` on import.
+
+| Catalog key | Model | Used for | Bytes | SHA-256 |
+|---|---|---|---|---|
+| `tree_haunted` | pine-crooked | forest variant haunted (collision stays the trunk cylinder) | 35,944 | 3080ca745df311d59cbe445a31da6cadfd7aa5f14e4846015f310746a6c23fe1 |
+| `tree_haunted_alt` | pine-fall-crooked | forest variant haunted | 35,960 | 299d2ceb57f8ca20048b955e4e2aa509ea16b1403dd2f178db9396dec5221760 |
+| `pumpkin` | pumpkin | haunted terrain/meadow scatter, NoCollision | 35,344 | 547006d57b262c30dd471cf70a813965a48c12959b38fe75a9914dbd07124fd6 |
+| `pumpkin_carved` | pumpkin-carved | haunted terrain/meadow scatter, NoCollision | 46,164 | 391f55e283d8b1e8e02425a865238c285636909ef6e8bb32794136d13f881e18 |
+| `gravestone` | gravestone-round | haunted terrain/meadow scatter, NoCollision | 16,832 | 20574c84e41990d7143cdb1201d8318e875a326fe605512a7c82bac3086c8db0 |
+| `gravestone_cross` | gravestone-cross | haunted terrain/meadow scatter, NoCollision | 20,584 | ef49164a4ca545cb2bb491f592d63b1611f6f8f640db77db62f9651ec33fb849 |
+| `lantern_candle` | lantern-candle | haunted terrain/meadow scatter, NoCollision | 22,124 | c78da0717e38ea019617a39a2ad263c54ecc3b0efbdcd3da124db6550657e90e |
+
+The haunted ground material `M_Haunted` (flat dark desaturated green, own work) is created by the same import run.
+
 Imported but not referenced by the catalog: `bridge_wood`, `log_large` (Nature Kit), `building-type-a` (City Kit - Suburban).
 
 ## Fonts (Studio and recorded demo, R-29)

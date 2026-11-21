@@ -33,6 +33,16 @@ class MapLabelTests(unittest.TestCase):
             self.assertTrue(m["question"])
         self.assertEqual(map_label("tent and well")["status"], "ambiguous")   # two types in one label
 
+    def test_theme_labels(self):  # R-32
+        for label in ("Night", "moon", "GECE"):
+            m = map_label(label)
+            self.assertEqual((m["status"], m["theme"]), ("theme", dict(time_of_day="night")), label)
+        for label in ("haunted", "Spooky forest", "perili orman"):
+            m = map_label(label)
+            self.assertEqual((m["status"], m["theme"]["variant"]), ("theme", "haunted"), label)
+            self.assertIn("forest", m["theme"]["types"])
+            self.assertIn("terrain", m["theme"]["types"])
+
 
 class ConfirmationTests(unittest.TestCase):
     def test_trusted_entity_has_no_reason(self):

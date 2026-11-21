@@ -95,6 +95,9 @@ def diff(old_scene, new_scene):
     for o in old:
         if o["id"] not in used and o["type"] != "terrain":
             ops.append(dict(op="delete", id=o["id"]))
+    tod = new_scene.get("time_of_day", "day")  # R-32: absent = day
+    if tod != old_scene.get("time_of_day", "day"):
+        ops.append(dict(op="world", set=dict(time_of_day=tod)))
     return ops, matches
 
 

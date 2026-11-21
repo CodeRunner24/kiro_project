@@ -315,7 +315,7 @@ class WorldStore:
         deps = [dict(entity=e["id"], depends_on=r["id"], reason="terrain banks are cut by the river")
                 for e in scene["entities"] if e["type"] == "terrain" for r in scene["entities"] if r["type"] == "river"]
         return dict(world=world, revision=scene["scene_revision"], units="meters", world_size_m=scene["world_size_m"],
-                    entities=ents, user_overrides=ov, user_override_sources=self.override_sources(world),
+                    time_of_day=scene.get("time_of_day", "day"), entities=ents, user_overrides=ov, user_override_sources=self.override_sources(world),
                     user_override_provenance=self.override_provenance(world), placed_entities=self.placed(world), dependencies=deps, bridge_checks=bridge_checks(scene["entities"]),
                     effective_scene_sha256=scene_sha256(scene), history=self.history(world)[-10:],
                     allowed_material_types=sorted(MATERIALS))
@@ -390,8 +390,14 @@ class WorldStore:
         conflicts = []
         placed_ids = {p["entity"]["id"] for p in self.placed(world)}
         for i, op in enumerate(operations):
-            if not isinstance(op, dict) or op.get("op") not in ("add", "update", "delete"):
-                raise ToolError(f"operations[{i}]: op must be add, update or delete")
+            if not isinstance(op, dict) or op.get("op") not in ("add", "update", "delete", "world"):
+                raise ToolError(f"operations[{i}]: op must be add, update, delete or world")
+            if op["op"] == "world":  # R-32: scene-level settings; only time_of_day
+                ws = op.get("set")
+                if not isinstance(ws, dict) or set(ws) != {"time_of_day"}:
+                    raise ToolError(f"operations[{i}]: world.set must be exactly {{'time_of_day': 'day' | 'night'}}")
+                new["time_of_day"] = ws["time_of_day"]
+                continue
             pid = (op.get("entity") or {}).get("id") if op["op"] == "add" and isinstance(op.get("entity"), dict) else op.get("id")
             if pid in placed_ids:
                 raise ToolError(f"{pid} was placed by the user; drawing patches cannot add, change or delete it (R-30)")
@@ -446,10 +452,12 @@ class WorldStore:
                                                        for k in ENTITY_FIELDS if old_ids[e["id"]].get(k) != e.get(k)})
                              for e in new["entities"] if e["id"] in old_ids and old_ids[e["id"]] != e])
         diff["unchanged"] = [e["id"] for e in new["entities"] if e["id"] in old_ids and old_ids[e["id"]] == e]
+        tod_before, tod_after = old.get("time_of_day", "day"), new.get("time_of_day", "day")
+        diff["world_changes"] = {"time_of_day": dict(before=tod_before, after=tod_after)} if tod_before != tod_after else {}
         effective = copy.deepcopy(new)
         for e in effective["entities"]:
             e.update(ov.get(e["id"], {}))
-        no_change = not (diff["created"] or diff["deleted"] or diff["updated"])
+        no_change = not (diff["created"] or diff["deleted"] or diff["updated"] or diff["world_changes"])
         result = dict(world=world, mode=mode, base_revision=current, conflicts=conflicts, on_conflict=on_conflict,
                       contract_error=err, no_change=no_change, **diff,
                       schema_version=dict(before=old["schema_version"], after=new["schema_version"]),

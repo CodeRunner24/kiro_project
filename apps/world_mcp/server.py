@@ -55,7 +55,8 @@ def build_server(store=None, playtests=None, editor_sync=None):
         """Preview or apply a validated, versioned patch.
         operations: {"op":"update","id":ID,"set":{center_m|size_m|material_type|description|drawing_color|
                     yaw_deg|path_m|width_m|tree_points_m|outline_m|variant},"unset":[path_m|width_m|outline_m]},
-                    {"op":"add","entity":{...full entity...}}, {"op":"delete","id":ID}.
+                    {"op":"add","entity":{...full entity...}}, {"op":"delete","id":ID},
+                    {"op":"world","set":{"time_of_day":"day"|"night"}} (R-32: night lighting and fog only, no collision).
         unset removes a shape field (curved river -> straight, outline removed). A river path_m or an outline_m raises
         the world to schema_version 3 (returned as schema_version before/after).
         expected_revision must equal the current revision. Contract violations apply nothing.
