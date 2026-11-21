@@ -1,5 +1,6 @@
 #include "SketchWorldBuilder.h"
 #include "SketchEntity.h"
+#include "SketchGhostReplay.h"
 #include "Components/BoxComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
@@ -39,7 +40,9 @@ ASketchWorldBuilder::ASketchWorldBuilder()
 
 void ASketchWorldBuilder::BeginPlay()
 {
-    FString View; bPerspectiveView=FParse::Value(FCommandLine::Get(),TEXT("SketchCaptureView="),View) && View==TEXT("perspective");
+    FString View, GhostPath;
+    const bool bGhosts=FParse::Value(FCommandLine::Get(),TEXT("SketchGhosts="),GhostPath);  // R-31: ghost replays use the perspective view
+    bPerspectiveView=bGhosts || (FParse::Value(FCommandLine::Get(),TEXT("SketchCaptureView="),View) && View==TEXT("perspective"));
     Super::BeginPlay();
     const FString SyncedDoc=GetWorld()->WorldType==EWorldType::PIE?GetEditorSyncDocument():FString();
     if (!SyncedDoc.IsEmpty())
@@ -49,6 +52,7 @@ void ASketchWorldBuilder::BeginPlay()
         ApplySceneJsonText(SyncedDoc);
     }
     else ApplyBaseline();
+    if (bGhosts) ASketchGhostReplay::SpawnFromFile(GetWorld(),GhostPath);
     FString CaptureDir;
     if (FParse::Value(FCommandLine::Get(),TEXT("SketchCaptureDir="),CaptureDir))
     {

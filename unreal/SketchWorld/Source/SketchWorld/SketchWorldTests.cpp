@@ -4,6 +4,8 @@
 #include "SketchWorldBuilder.h"
 #include "SketchEntity.h"
 #include "SketchBridgeProbe.h"
+#include "SketchGhostReplay.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/World.h"
 #include "Materials/MaterialInterface.h"
@@ -522,6 +524,34 @@ bool FSketchBridgeDeckEndsTest::RunTest(const FString&)
     if (!Gap) { AddError(TEXT("gap_bridge.json: missing bridge_1")); return false; }
     const FSketchBridgeSample* P=Nearest(ProbeBridge(W,*Gap,0.05,0.0),Gap->SizeM.X/2-0.25);
     TestTrue(TEXT("gap_bridge bridge_1 east end is over the water gap (no terrain under it)"),P && P->HitWithoutBridge.IsEmpty());
+    return true;
+}
+
+// R-31: ghost replay of recorded traces. Interpolation between samples, one mesh pair per ghost, all visual only.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSketchGhostReplayTest,"SketchWorld.MVP.GhostReplay",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FSketchGhostReplayTest::RunTest(const FString&)
+{
+    const FString Json=TEXT("{\"start_delay_s\":1,\"ghosts\":["
+        "{\"label\":\"run0\",\"learned\":true,\"result\":\"success\",\"samples\":[[0,2,10,0.9,1,0,0,1],[1,4,10,0.9,3,0,0,1]]},"
+        "{\"label\":\"run1\",\"learned\":true,\"result\":\"fall\",\"samples\":[[0,2,11,0.9,0,0,0,1],[0.5,3,11,0.4,2,0,-4,0],[1,3.5,11,-1,1,0,-6,0]]},"
+        "{\"label\":\"ref0\",\"learned\":false,\"result\":\"success\",\"samples\":[[0,5,12,0.9,0,0,0,1]]}]}");
+    UWorld* W=FAutomationEditorCommonUtils::CreateNewMap();
+    auto* G=W->SpawnActor<ASketchGhostReplay>();
+    FString Error;
+    TestTrue(TEXT("Ghost JSON loads"),G->LoadJsonText(Json,Error));
+    TestEqual(TEXT("Ghost count = JSON count"),G->GetGhostCount(),3);
+    FSketchGhostSample S;
+    TestTrue(TEXT("Interpolates"),ASketchGhostReplay::Interpolate(G->GetTracks()[0].Samples,0.5,S));
+    TestTrue(TEXT("Mid-sample position (m)"),S.PosM.Equals(FVector(3,10,0.9),1e-6));
+    TestTrue(TEXT("Mid-sample velocity (m/s)"),S.VelMS.Equals(FVector(2,0,0),1e-6));
+    TestTrue(TEXT("After the last sample: clamped to it"),ASketchGhostReplay::Interpolate(G->GetTracks()[1].Samples,9,S) && S.PosM.Equals(FVector(3.5,11,-1),1e-6) && !S.bGrounded);
+    TestEqual(TEXT("One body mesh per ghost"),G->GetBodyCount(),3);
+    TestTrue(TEXT("Body and head per ghost"),G->GetMeshes().Num()>=3);
+    int32 Colliding=0;
+    for (const auto& M:G->GetMeshes()) if (!IsValid(M) || M->GetCollisionEnabled()!=ECollisionEnabled::NoCollision) ++Colliding;
+    TestEqual(TEXT("All ghost meshes NoCollision"),Colliding,0);
+    TestFalse(TEXT("Non-decreasing t is required"),G->LoadJsonText(TEXT("{\"ghosts\":[{\"samples\":[[1,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,1]]}]}"),Error));
+    TestFalse(TEXT("Empty ghosts rejected"),G->LoadJsonText(TEXT("{\"ghosts\":[]}"),Error));
     return true;
 }
 #endif

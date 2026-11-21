@@ -10,7 +10,23 @@ namespace
 {
 const TCHAR* MiniCharacterDir=TEXT("/Game/SketchWorld/Kenney/mini_character/character-male-a/SkeletalMeshes/");  // Scripts/import_character.py
 constexpr double TargetHeightCm=150;  // capsule is 176 cm tall; the chibi model reads better slightly smaller
-constexpr float MeshYawOffset=-90;    // the imported glTF faces +Y; rotate so it faces +X (the movement direction at yaw 0)
+}
+
+bool USketchTesterVisual::LoadAssets(FSketchTesterAssets& Out)
+{
+    auto Load=[](const FString& Name){ return LoadObject<USkeletalMesh>(nullptr,*(FString(MiniCharacterDir)+Name+TEXT(".")+Name)); };
+    Out.Body=Load(TEXT("body-mesh")); Out.Head=Load(TEXT("head-mesh"));
+    if (!Out.Body) return false;
+    Out.Anims.Reset();
+    for (const TCHAR* N:{TEXT("idle"),TEXT("walk"),TEXT("sprint"),TEXT("jump"),TEXT("fall"),TEXT("die")})
+    {
+        const FString A=FString(TEXT("character-male-a"))+N;
+        if (auto* Seq=LoadObject<UAnimSequence>(nullptr,*(FString(MiniCharacterDir)+A+TEXT(".")+A))) Out.Anims.Add(FName(N),Seq);
+    }
+    // Whole-model height from the body and head bounds (both share one skeleton, origin at the feet).
+    FBox B=Out.Body->GetBounds().GetBox(); if (Out.Head) B+=Out.Head->GetBounds().GetBox();
+    Out.Scale=TargetHeightCm/FMath::Max(B.Max.Z-B.Min.Z,1.0); Out.MinZ=B.Min.Z;
+    return true;
 }
 
 USketchTesterVisual::USketchTesterVisual()
@@ -22,18 +38,12 @@ USketchTesterVisual::USketchTesterVisual()
 USketchTesterVisual* USketchTesterVisual::Attach(ACharacter* C)
 {
     if (!C) return nullptr;
-    auto Load=[](const FString& Name){ return LoadObject<USkeletalMesh>(nullptr,*(FString(MiniCharacterDir)+Name+TEXT(".")+Name)); };
-    USkeletalMesh* BodyMesh=Load(TEXT("body-mesh")); USkeletalMesh* HeadMesh=Load(TEXT("head-mesh"));
-    if (!BodyMesh) { UE_LOG(LogTemp,Warning,TEXT("SketchTester: mini-character not imported; keeping the capsule body")); return nullptr; }
+    FSketchTesterAssets Assets;
+    if (!LoadAssets(Assets)) { UE_LOG(LogTemp,Warning,TEXT("SketchTester: mini-character not imported; keeping the capsule body")); return nullptr; }
+    USkeletalMesh* BodyMesh=Assets.Body; USkeletalMesh* HeadMesh=Assets.Head;
     auto* V=NewObject<USketchTesterVisual>(C); V->RegisterComponent();
-    for (const TCHAR* N:{TEXT("idle"),TEXT("walk"),TEXT("sprint"),TEXT("jump"),TEXT("fall"),TEXT("die")})
-    {
-        const FString A=FString(TEXT("character-male-a"))+N;
-        if (auto* Seq=LoadObject<UAnimSequence>(nullptr,*(FString(MiniCharacterDir)+A+TEXT(".")+A))) V->Anims.Add(FName(N),Seq);
-    }
-    // Whole-model height from the body and head bounds (both share one skeleton, origin at the feet).
-    FBox B=BodyMesh->GetBounds().GetBox(); if (HeadMesh) B+=HeadMesh->GetBounds().GetBox();
-    const double Scale=TargetHeightCm/FMath::Max(B.Max.Z-B.Min.Z,1.0);
+    V->Anims=Assets.Anims;
+    const double Scale=Assets.Scale, MinZ=Assets.MinZ;
     const double HalfHeight=C->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
     auto Make=[&](USkeletalMesh* Mesh)
     {
@@ -41,7 +51,7 @@ USketchTesterVisual* USketchTesterVisual::Attach(ACharacter* C)
         S->SetupAttachment(C->GetRootComponent()); S->RegisterComponent();
         S->SetCollisionEnabled(ECollisionEnabled::NoCollision); S->SetGenerateOverlapEvents(false);
         S->SetUsingAbsoluteRotation(true);  // facing follows the velocity, not the (fixed) capsule rotation
-        S->SetRelativeLocation(FVector(0,0,-HalfHeight-B.Min.Z*Scale)); S->SetRelativeScale3D(FVector(Scale));
+        S->SetRelativeLocation(FVector(0,0,-HalfHeight-MinZ*Scale)); S->SetRelativeScale3D(FVector(Scale));
         S->SetWorldRotation(FRotator(0,MeshYawOffset,0));
         return S;
     };
