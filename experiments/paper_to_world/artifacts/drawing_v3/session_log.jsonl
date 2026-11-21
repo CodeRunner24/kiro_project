@@ -1,0 +1,9 @@
+{"t": 1795264044.36, "kind": "drawing", "text": "Çizim yüklendi (harita çerçevesi doğrudan kullanıldı)", "data": {"file": "drawing.png"}}
+{"t": 1795264044.89, "kind": "interpret", "text": "CV çıkarım 0.5 s: 7 nesne, rota 3 nokta", "data": {"wall_s": 0.5, "mode": "cv"}}
+{"t": 1795264044.9, "kind": "world", "text": "Dünya oluşturuldu: studio_p2w_drawing_v3 r1, 8 nesne, 1 onaylanmamış", "data": {}}
+{"t": 1795264044.95, "kind": "playtest", "text": "Gerçek Unreal testi başladı (r1, both_jump, 10 koşu, seed 0)", "data": {"job": "5c23a87279454c0786817269f8671277"}}
+{"t": 1795264088.94, "kind": "render", "text": "Unreal görüntüsü (25.9 s)", "data": {"file": "render_r1.png"}}
+{"t": 1795264089.49, "kind": "revision", "text": "İkinci çizim karşılaştırıldı: 2 değişiklik", "data": {"ops": [{"op": "update", "id": "river_1", "set": {"center_m": [27.39, 20.0, 0.0], "size_m": [21.54, 40.0, 0.2], "path_m": [[25.65, 0.0], [21.6, 5.867], [21.12, 10.133], [21.78, 12.267], [23.4, 14.933], [31.14, 23.467], [33.66, 28.267], [33.66, 33.973], [32.22, 37.173], [30.24, 40.0]], "width_m": 9.0}}, {"op": "update", "id": "house_1", "set": {"center_m": [54.03, 9.547, 0.0]}}], "ambiguous": []}}
+{"t": 1795264089.5, "kind": "revision", "text": "Yama uygulandı → r2", "data": {"result": {"applied": true, "reason": null, "conflicts": []}}}
+{"t": 1795264089.56, "kind": "playtest", "text": "Gerçek Unreal testi başladı (r2, both_jump, 10 koşu, seed 0)", "data": {"job": "b7140d71b0c448eeb5ae53e7be7837c9"}}
+{"t": 1795264133.56, "kind": "render", "text": "Unreal görüntüsü (25.9 s)", "data": {"file": "render_r2.png"}}

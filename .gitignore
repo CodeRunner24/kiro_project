@@ -43,6 +43,9 @@ experiments/playtest_report_v2/artifacts/**/engine*.log
 unreal/SketchWorld/Content/Scenes/studio_*.json
 apps/studio/debug_frame.py
 experiments/hybrid_d2.log
+# R-30 paper photos of the user stay local; only the instructions are committed
+experiments/paper_to_world/inbox/*
+!experiments/paper_to_world/inbox/README.md
 # R-27 recorded demo build output (built from tracked artifacts; never committed)
 demo/_site/
 _site/

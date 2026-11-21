@@ -93,3 +93,37 @@ Measured with `apps/studio/validate_ui6.py`, `apps/studio/validate_r20.py` and `
   - _Requirements: 29.7_
   - Done: font rows match the files in `apps/studio/assets/fonts/` (sha256 first 12 computed with Python); `python scripts/kiro_checks.py` KIRO CHECKS: PASS; `git diff --stat ec3fa9a -- experiments/` empty.
 - Limits: one validation run each on this machine; all inputs are code-drawn synthetic drawings (no hand drawing or phone photo); the running (yellow) state is not in a screenshot; the brain (Gemma 4 + SAM 3.1) stays grey in every Studio run because the flow uses Fast CV and no Gemma call; the arms light only after an Unreal Editor MCP sync, so they stay grey in part B, and the "all parts lit" monster of the mockup is not reached in any run (the brain stays grey); the Studio computes and applies the bridge fix itself and does not run the Kiro agent (the MCP call for Kiro is shown in the Lab notes); in the recorded demo the drawing_rev_b r3 fix was applied by the scripted loop; the demo is English only; `ui6_result.json` records no exercised R-14/R-12 ambiguity or shape-change gate (part A showed "No ambiguous matches.").
+## R-30 Paper to world
+- [ ] 1. `WorldStore.place_entity` + `placed.json`, `effective()`/`inspect()` carry placed entities, patches on placed ids rejected.
+  - _Requirements: 30.1, 30.2_
+- [ ] 2. MCP tool `place_entity`; Level Doctor `ask` list; `world-tools.md`.
+  - _Requirements: 30.3_
+- [ ] 3. `apps/world_mcp/test_place_entity.py`.
+  - _Requirements: 30.6_
+- [ ] 4. `experiments/paper_to_world/run.py` (`--inbox`, `--code-drawn`), `make_report.py`, README, RESULTS.html, `inbox/README.md`; one code-drawn run.
+  - _Requirements: 30.4, 30.5_
+## R-31 Ghost runners and training time-lapse
+- [ ] 1. `ASketchGhostReplay` + `-SketchGhosts`, ghost material, automation test `SketchWorld.MVP.GhostReplay`.
+  - _Requirements: 31.1_
+- [ ] 2. `experiments/ghost_runners/` r2/r3 replays with sha256 check and captions.
+  - _Requirements: 31.2, 31.4_
+- [ ] 3. `experiments/training_timelapse/` checkpoints, 10 runs each, rendered time-lapse.
+  - _Requirements: 31.3, 31.4_
+## R-32 Kiroween theme
+- [ ] 1. Contract `time_of_day` + variant `haunted` in both parsers, revision op `world`, store.
+  - _Requirements: 32.1_
+- [ ] 2. Moon detection and legend synonyms.
+  - _Requirements: 32.2_
+- [ ] 3. Graveyard Kit import, haunted dressing, night lighting, automation test.
+  - _Requirements: 32.3_
+- [ ] 4. Lightning + "It's alive!" in Studio and demo; experiment `experiments/kiroween_theme/`.
+  - _Requirements: 32.4, 32.5_
+## R-33 Race the tester
+- [ ] 1. `-SketchRace`, `RaceWinner` test, `pipeline.race_world`, Studio button, smoke run.
+  - _Requirements: 33.1, 33.2_
+## R-34 Kiro fixes it
+- [ ] 1. Kiro IDE session through sketch-world MCP with user approval; `session.jsonl`, README/RESULTS.html, `docs/LEVEL_DOCTOR_SESSION.md`.
+  - _Requirements: 34.1, 34.2_
+## R-35 Submission packaging
+- [ ] 1. LICENSE, `docs/DEVPOST.md`, `docs/KIRO.md`, README, todo, product steering, `docs/USER_TODO.md`.
+  - _Requirements: 35.1, 35.2, 35.3_

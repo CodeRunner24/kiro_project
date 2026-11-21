@@ -113,3 +113,44 @@ The overnight run builds curved rivers, outlines, identity matching, the game la
 6. The Studio SHALL keep EN/TR; the demo stays English, as in R-27.
 7. Fonts and images SHALL be free (OFL/CC0 or drawn in this repository), with licences listed in `docs/ASSETS.md`.
 8. `apps/studio/validate_ui6.py` (EN and TR, including fall → fix → re-test) and `demo/validate_demo.py` SHALL pass with no page errors, and after screenshots SHALL be saved.
+## Requirement 30 — Paper to world: one command from paper photos to a tested world, hand-placed tree kept (R-30)
+**User story:** As a user, I want to draw a map on paper, photograph it, get a tested Unreal world, redraw the same paper and see the world change while the tree I placed by hand stays.
+**User decisions:** 21 Nov 2026: the final push builds paper-to-world first; real photos come from the user (U1), until then the runner uses the code-drawn pairs. Links R-21, R-03, R-04.
+#### Acceptance criteria
+1. `WorldStore.place_entity(world, type, center_m, variant, size_m)` SHALL store a user-placed tree (`forest` with `tree_points_m=[[x, y]]`, 3 × 3 × 6 m by default) or rock in `placed.json` with `source: manual_add` and provenance (time, tool or script). `effective()` SHALL append it; `base()` and `revision.diff` SHALL never include it, so a drawing revision cannot delete it.
+2. A point on water, in a house or outside the playable area (`playtest.start_problem`), an id clash or a contract violation SHALL be rejected with a ToolError; `apply_scene_patch` ops on a placed id SHALL be rejected ("placed by the user").
+3. The MCP tool `place_entity(world, type, center_m, variant)` SHALL exist, be in the Level Doctor's `ask` list and be documented in `.kiro/steering/world-tools.md`.
+4. `python -u experiments/paper_to_world/run.py --code-drawn` SHALL run each pair v1 → world → placed tree → playtest (both_jump, 10 runs, seed 0) → Unreal render → v2 → diff + apply → tree check in the effective scene and the render fixture → playtest → render, and write `run.json` (input sha256, job IDs, k/N per controller, seed, wall times, `tree_survived`). A failure SHALL be recorded, not hidden.
+5. `--inbox` SHALL read `inbox/<name>/v1.*`, `v2.*`, `info.json`; an empty inbox or a missing `world_m` SHALL stop with instructions, never with a guessed world size. Code-drawn inputs SHALL be labelled "code-drawn, not a hand drawing or photo".
+6. `cd apps/world_mcp; python -m unittest discover -p "test_*.py"` SHALL pass with tests for: tree survives a river-widening patch and a revert, tree on water rejected, patch on a placed id rejected, MCP tool listed. `python scripts/kiro_checks.py` SHALL pass.
+## Requirement 31 — Ghost runners and training time-lapse (R-31)
+**User story:** As a judge, I want to see the RL tester's recorded runs at once and how the jump was learned, so "10/10" becomes visible.
+#### Acceptance criteria
+1. `ASketchGhostReplay` SHALL replay recorded playtest traces (`-SketchGhosts=<json>`) as NoCollision translucent mini-characters, log `SketchGhost <label> <result> at <t>`, and be covered by the automation test `SketchWorld.MVP.GhostReplay`; `mvp.ps1 Build` and `Test` SHALL pass.
+2. Replays SHALL refuse to render unless the rebuilt scene's sha256 equals the recorded `metadata.scene_sha256`; the r2 replay log SHALL show the recorded falls and r3 the recorded successes; captions SHALL say "Replay of N recorded runs, job <id>", not new runs.
+3. The training time-lapse SHALL use real checkpoints with 10 NullRHI runs each (seed 0) and label that the jump was learned by behaviour cloning of the hand-written reference, then PPO.
+4. Both mp4 files SHALL exist with ffprobe duration > 0; README and RESULTS.html SHALL give job IDs, seeds, wall times and frame counts.
+## Requirement 32 — Kiroween theme: night, haunted, "It's alive!" (R-32)
+**User story:** As a judge, I want a drawn moon to turn the world to night and "haunted" to bring spooky trees and pumpkins, with a lightning flash when the world comes alive.
+#### Acceptance criteria
+1. Optional `time_of_day` `day|night` and variant `haunted` (terrain/meadow, forest) SHALL be in both parsers with the same rule order and messages and negative self-test cases.
+2. A moon (round yellow component) SHALL become `time_of_day: night` with provenance; legend labels night/moon/gece and haunted/spooky/perili SHALL map on the hybrid path only.
+3. Unreal night SHALL dim the sun, lower the sky light and raise fog, and day SHALL restore them; haunted SHALL keep the collision of the normal forest (automation test).
+4. Studio and demo SHALL show a lightning flash (≤ 1.2 s, off with `prefers-reduced-motion`) and "It's alive!" when the world is built; `validate_ui6.py` SHALL pass with 0 page errors.
+5. The playtest k/N of the night+haunted world SHALL equal the day world's for the same scene (both_jump, 10 runs, seed 0).
+## Requirement 33 — Race the tester (R-33)
+**User story:** As a player, I want to race the trained tester's recorded run in "Play it yourself".
+#### Acceptance criteria
+1. With `-SketchRace` the ghost of the learned `ppo_jump` run 0 of the current revision SHALL start at the player's first movement input; the log SHALL contain `SketchRace player=<s|dnf> ghost=<s|fell> winner=<player|tester|none>`; `RaceWinner` SHALL have an automation test.
+2. The Studio button "Race the tester" SHALL appear only when the current revision has a playtest; the smoke run with `-SketchWalkProbe` SHALL be labelled "scripted walk probe, not a person".
+## Requirement 34 — Kiro fixes it: a real Kiro IDE session following Level Doctor (R-34)
+**User story:** As a judge, I want to see Kiro inspect a failing world, propose the fix, ask, apply and re-test through the sketch-world MCP tools.
+#### Acceptance criteria
+1. `experiments/kiro_level_doctor/artifacts/session.jsonl` SHALL hold every call and response: inspect → playtest (fall, k/10) → preview → user approval → apply → playtest (k/10) with job IDs.
+2. The fix SHALL be applied only after the user's approval; the label SHALL say "Kiro IDE workflow agent following the Level Doctor instructions"; `docs/LEVEL_DOCTOR_SESSION.md` SHALL give the chat script for the user's recording.
+## Requirement 35 — Submission packaging (R-35)
+**User story:** As the owner, I want the repository ready to submit: correct licence, Devpost text, Kiro write-up and consistent numbers.
+#### Acceptance criteria
+1. LICENSE SHALL be the standard MIT text (third-party notes moved to README); GitHub SHALL then detect MIT.
+2. `docs/DEVPOST.md`, `docs/KIRO.md` and README SHALL quote the same test counts from one fresh `python scripts/kiro_checks.py` run, with measured numbers, run IDs and honest limits.
+3. `docs/USER_TODO.md` SHALL list what only the user can do (paper photos, Level Doctor recording, race recording, video, making the repo public).

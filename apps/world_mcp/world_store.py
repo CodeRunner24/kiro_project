@@ -4,8 +4,9 @@ A world is a folder:  worlds/<name>/
   rev_0001.json ...   generated base scene per revision (schema_version 1, validated)
   overrides.json      user edits: {entity_id: {property: value}} that win over the base
   history.jsonl       one line per revision: source, operations, counts, time
+  placed.json         entities the user placed by hand (R-30), never part of a base revision
 
-effective scene = base revision + user overrides. It is what Unreal receives.
+effective scene = base revision + user overrides + placed entities. It is what Unreal receives.
 """
 import copy
 import hashlib
@@ -27,6 +28,11 @@ OVERRIDABLE = {"material_type", "description", "variant", "size_m"}  # variant: 
 OVERRIDE_SOURCES = ("manual_edit", "user_choice")
 BANK_MARGIN_M = 1.0  # R-20: each bridge end should rest at least this far over land (wider than the 0.8 m sand strip)
 MIN_ACROSS_COS = 0.3  # R-20: below this |cos yaw| (|yaw| > ~72.5 deg) the deck runs along the river: no length proposal
+# R-30: entities the user places by hand (one tree, a rock). Stored in placed.json, appended by effective(); drawing
+# revisions (base + revision.diff) never see them, so a redrawn paper cannot delete them.
+PLACEABLE = {"forest": dict(size_m=[3.0, 3.0, 6.0], material_type="grass"),
+             "rock": dict(size_m=[2.0, 2.0, 1.5], material_type="stone")}
+PLACE_SOURCES = ("manual_add",)
 
 import sys
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -222,7 +228,56 @@ class WorldStore:
         ov = self.overrides(world)
         for e in scene["entities"]:
             e.update(ov.get(e["id"], {}))
+        scene["entities"].extend(copy.deepcopy(p["entity"]) for p in self.placed(world))  # R-30
         return scene
+
+    def placed(self, world):
+        """[{entity, source, provenance}] placed by the user (R-30); kept across drawing revisions and reverts."""
+        path = os.path.join(self._dir(world), "placed.json")
+        if not os.path.isfile(path):
+            return []
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+
+    def place_entity(self, world, type, center_m, variant=None, size_m=None, source="manual_add", provenance=None):
+        """R-30: place one tree (type forest, tree_points_m=[[x, y]]) or a rock by hand. Rejected on water, in a house,
+        outside the playable area (playtest.start_problem) or when the effective scene would break the contract."""
+        from playtest import start_problem  # playtest imports this module
+        if type not in PLACEABLE:
+            raise ToolError(f"type must be one of {sorted(PLACEABLE)}")
+        if source not in PLACE_SOURCES:
+            raise ToolError(f"source must be one of {PLACE_SOURCES}")
+        if provenance is not None and not isinstance(provenance, dict):
+            raise ToolError("provenance must be an object")
+        if not isinstance(center_m, list) or len(center_m) not in (2, 3):
+            raise ToolError("center_m must be [x, y] or [x, y, z] meters")
+        x, y = _vec(center_m[:2], 2, "center_m")
+        size = _vec(size_m, 3, "size_m") if size_m is not None else list(PLACEABLE[type]["size_m"])
+        scene = self.effective(world)
+        problem = start_problem([x, y], scene)
+        if problem:
+            raise ToolError(f"Cannot place a {type} at [{x}, {y}]: {problem.replace('start', 'point')}")
+        ids = {e["id"] for e in scene["entities"]}
+        n = 1
+        while f"placed_{type}_{n}" in ids:
+            n += 1
+        ent = dict(id=f"placed_{type}_{n}", type=type, center_m=[x, y, 0.0], size_m=size,
+                   material_type=PLACEABLE[type]["material_type"], description=f"Placed by the user ({source})")
+        if type == "forest":
+            ent["tree_points_m"] = [[x, y]]
+        if variant is not None:
+            ent["variant"] = variant
+        if ent["id"] in ids:
+            raise ToolError(f"Entity id {ent['id']!r} already exists")
+        scene["entities"].append(ent)
+        err = validate_scene(scene)
+        if err:
+            raise ToolError(f"Placed entity would violate the scene contract: {err}")
+        items = self.placed(world)
+        items.append(dict(entity=ent, source=source,
+                          provenance=dict(time=round(time.time(), 3), **(provenance or {}))))
+        write_json(os.path.join(self._dir(world), "placed.json"), items)
+        return ent
 
     # ---------- writing ----------
     def _commit(self, world, scene, entry):
@@ -261,7 +316,7 @@ class WorldStore:
                 for e in scene["entities"] if e["type"] == "terrain" for r in scene["entities"] if r["type"] == "river"]
         return dict(world=world, revision=scene["scene_revision"], units="meters", world_size_m=scene["world_size_m"],
                     entities=ents, user_overrides=ov, user_override_sources=self.override_sources(world),
-                    user_override_provenance=self.override_provenance(world), dependencies=deps, bridge_checks=bridge_checks(scene["entities"]),
+                    user_override_provenance=self.override_provenance(world), placed_entities=self.placed(world), dependencies=deps, bridge_checks=bridge_checks(scene["entities"]),
                     effective_scene_sha256=scene_sha256(scene), history=self.history(world)[-10:],
                     allowed_material_types=sorted(MATERIALS))
 
@@ -333,9 +388,13 @@ class WorldStore:
         by_id = {e["id"]: e for e in new["entities"]}
         ov = copy.deepcopy(self.overrides(world))
         conflicts = []
+        placed_ids = {p["entity"]["id"] for p in self.placed(world)}
         for i, op in enumerate(operations):
             if not isinstance(op, dict) or op.get("op") not in ("add", "update", "delete"):
                 raise ToolError(f"operations[{i}]: op must be add, update or delete")
+            pid = (op.get("entity") or {}).get("id") if op["op"] == "add" and isinstance(op.get("entity"), dict) else op.get("id")
+            if pid in placed_ids:
+                raise ToolError(f"{pid} was placed by the user; drawing patches cannot add, change or delete it (R-30)")
             if op["op"] == "add":
                 ent = op.get("entity")
                 if not isinstance(ent, dict) or ent.get("id") in by_id:

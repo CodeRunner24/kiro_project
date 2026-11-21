@@ -1,0 +1,161 @@
+{
+  "pair": "drawing_v3",
+  "input_label": "code-drawn, not a hand drawing or photo",
+  "real_photo": false,
+  "world_m": [
+    60.0,
+    40.0
+  ],
+  "world_m_source": "experiments/drawing_v3/artifacts/cv_a/scene.json",
+  "mode": "cv (Fast CV)",
+  "inputs": {
+    "v1": {
+      "source": "experiments\\drawing_v3\\artifacts\\drawing_v3_a.png",
+      "sha256": "f2462949f86d17f2d886160aaba07d10ed439a95ffc4337fb9065174331cf06b",
+      "copy": "input_v1.png"
+    },
+    "v2": {
+      "source": "experiments\\drawing_v3\\artifacts\\drawing_v3_b.png",
+      "sha256": "a253494e00ef47c477b787ef888e3917bb19aae4341583dd014c09dea84ba5b2",
+      "copy": "input_v2.png"
+    }
+  },
+  "started": "2026-11-21 15:27:24",
+  "steps": {
+    "world_r1": {
+      "frame_note": "harita çerçevesi doğrudan kullanıldı",
+      "revision": 1,
+      "entities": 8,
+      "labels": [
+        "bridge_1:bridge",
+        "forest_1:forest",
+        "house_1:house",
+        "house_2:house",
+        "lake_1:lake",
+        "river_1:river",
+        "road_1:road",
+        "terrain_1:terrain"
+      ],
+      "route_points": 3,
+      "wall_s": 0.6
+    },
+    "playtest_r1": {
+      "job_id": "5c23a87279454c0786817269f8671277",
+      "phase": "completed",
+      "message": "Playtest completed",
+      "wall_s": 18.1,
+      "controller": "both_jump",
+      "runs_per_controller": 10,
+      "seed": 0,
+      "summary": [
+        {
+          "controller": "ppo_jump",
+          "successes": 10,
+          "runs": 10,
+          "falls": 0,
+          "label": "10/10 runs, seed 0"
+        },
+        {
+          "controller": "reactive_jump",
+          "successes": 10,
+          "runs": 10,
+          "falls": 0,
+          "label": "10/10 runs, seed 0"
+        }
+      ],
+      "scene_sha256": "ae5c788fb4b10799cb9b313d78e093db3a4fb436473c0ddb075872b297f3e173",
+      "files": [
+        "result.json",
+        "result.png",
+        "status.json",
+        "terminal.log"
+      ]
+    },
+    "render_r1": {
+      "png": "render_r1.png",
+      "scene": "render_r1_scene.json",
+      "wall_s": 25.9,
+      "tree_in_render_scene": true
+    },
+    "revision": {
+      "ops": 2,
+      "ambiguous": 0,
+      "reshaped": 0,
+      "conflicts": 0,
+      "applied": true,
+      "no_change": false,
+      "reason": null,
+      "new_revision": 2,
+      "gate_note": null,
+      "labels": [
+        "bridge_1:bridge",
+        "forest_1:forest",
+        "house_1:house",
+        "house_2:house",
+        "lake_1:lake",
+        "river_1:river",
+        "road_1:road",
+        "terrain_1:terrain"
+      ],
+      "wall_s": 0.6
+    },
+    "playtest_r2": {
+      "job_id": "b7140d71b0c448eeb5ae53e7be7837c9",
+      "phase": "completed",
+      "message": "Playtest completed",
+      "wall_s": 18.1,
+      "controller": "both_jump",
+      "runs_per_controller": 10,
+      "seed": 0,
+      "summary": [
+        {
+          "controller": "ppo_jump",
+          "successes": 10,
+          "runs": 10,
+          "falls": 0,
+          "label": "10/10 runs, seed 0"
+        },
+        {
+          "controller": "reactive_jump",
+          "successes": 10,
+          "runs": 10,
+          "falls": 0,
+          "label": "10/10 runs, seed 0"
+        }
+      ],
+      "scene_sha256": "ee0f87ea607864dfb3471da648400c7d7eab10de4e6bb128748ffa5642682f4a",
+      "files": [
+        "result.json",
+        "result.png",
+        "status.json",
+        "terminal.log"
+      ]
+    },
+    "render_r2": {
+      "png": "render_r2.png",
+      "scene": "render_r2_scene.json",
+      "wall_s": 25.9,
+      "tree_in_render_scene": true
+    }
+  },
+  "errors": [],
+  "tree": {
+    "id": "placed_forest_1",
+    "center_m": [
+      54.03,
+      13.06,
+      0.0
+    ],
+    "size_m": [
+      3.0,
+      3.0,
+      6.0
+    ],
+    "placed_by": "script on the user's behalf (experiments/paper_to_world/run.py)",
+    "rule": "next to house_1: first house by id; candidates right, left, below, above its footprint at half size + 2.5 m; first point that passes playtest.start_problem, is >= 3 m from the route and outside every other entity's box (+0.5 m)"
+  },
+  "tree_in_effective_r2": true,
+  "tree_in_base_r2": false,
+  "tree_survived": true,
+  "wall_s": 89.2
+}

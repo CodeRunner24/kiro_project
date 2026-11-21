@@ -69,6 +69,16 @@ def build_server(store=None, playtests=None, editor_sync=None):
         return store.record_manual_edit(world, entity_id, property, value)
 
     @mcp.tool()
+    def place_entity(world: str, type: str, center_m: list[float], variant: str | None = None) -> dict:
+        """Place one entity by hand (R-30): type 'forest' = one tree at center_m [x, y] (3 x 3 x 6 m; variant
+        oak|pine|autumn|mixed) or 'rock'. Stored as a user addition (source manual_add): drawing revisions and reverts
+        keep it, and patches cannot change it. Rejected on water, in a house or outside the playable area.
+        Returns the inspect_world result with 'placed' (the new entity) and placed_entities."""
+        ent = store.place_entity(world, type, center_m, variant=variant, source="manual_add",
+                                 provenance=dict(tool="mcp:place_entity"))
+        return dict(placed=ent, **store.inspect(world))
+
+    @mcp.tool()
     def revert_world(world: str, to_revision: int, expected_revision: int) -> dict:
         """Undo: create a new revision equal to an earlier one. History is kept."""
         return store.revert(world, to_revision, expected_revision)
