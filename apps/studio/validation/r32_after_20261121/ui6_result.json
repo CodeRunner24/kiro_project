@@ -1,8 +1,8 @@
 {
-  "ok": false,
-  "date": "2026-11-21 16:40:55",
-  "session": "dac9d06476",
-  "session_fix": "b4cc189e5a",
+  "ok": true,
+  "date": "2026-11-21 17:06:39",
+  "session": "994d183d3e",
+  "session_fix": "2bfed222ff",
   "checks": {
     "no_reflex_badge": true,
     "r29_synthetic_tag": true,
@@ -18,6 +18,8 @@
     "render_scene_has_chosen_looks": true,
     "r32_zap_gone_after_test": true,
     "badge_r1": true,
+    "editor_image_loaded": true,
+    "editor_verified": true,
     "ambiguity_shown": true,
     "choices_listed_as_kept": true,
     "two_badges": true,
@@ -32,7 +34,7 @@
     "r29_creepster_only_title_and_alive": true,
     "r29_one_primary_per_screen": true,
     "r29_no_disabled_buttons_main": true,
-    "r29_fits_one_screen": false,
+    "r29_fits_one_screen": true,
     "r29_lab_notes_closed_by_default": true,
     "r29_bulb_matches_screen": true,
     "r29_monster_start": true,
@@ -48,7 +50,7 @@
     "session": [
       {
         "revision": "r1",
-        "job": "77b78981f5c14402a36b4396f81b1228",
+        "job": "418bfc206cc2497091a9bc2d4cff9223",
         "seed": 0,
         "testers": [
           {
@@ -77,7 +79,7 @@
       },
       {
         "revision": "r2",
-        "job": "134d807e931348eaa587bb67f370eed0",
+        "job": "d3d1556532ad4134853db5ab8390873b",
         "seed": 0,
         "testers": [
           {
@@ -108,7 +110,7 @@
     "session_fix": [
       {
         "revision": "r1",
-        "job": "d8806f13033d4587b34d167bccd88dc1",
+        "job": "d3cabbcaaf6f4b428edce2fe47a85e6b",
         "seed": 0,
         "testers": [
           {
@@ -137,7 +139,7 @@
       },
       {
         "revision": "r2",
-        "job": "d6a3652f6b9542389dd405de78371134",
+        "job": "67086d563bc64247b8ae4963767dfba4",
         "seed": 0,
         "testers": [
           {
@@ -240,7 +242,7 @@
       },
       {
         "revision": "r3",
-        "job": "2526f831e8154a1baa16058785da9a64",
+        "job": "ccee63db77474ea1a3d9b9e1e2c99e87",
         "seed": 0,
         "testers": [
           {
@@ -270,6 +272,25 @@
     ],
     "shown": {
       "result_a1": {
+        "bubble": "It's alive! 10 of 10 runs crossed, for both testers.",
+        "kn": [
+          [
+            "10/10",
+            "with jumps, learned tester (PPO)"
+          ],
+          [
+            "10/10",
+            "with jumps, hand-written reference, not RL"
+          ]
+        ],
+        "gauge": {
+          "k": "10",
+          "n": "10",
+          "num": "10 of 10",
+          "ok": true
+        }
+      },
+      "result_a1_editor": {
         "bubble": "It's alive! 10 of 10 runs crossed, for both testers.",
         "kn": [
           [
@@ -619,7 +640,7 @@
     "test_a1": {
       "screen": "test",
       "stage": 2,
-      "page_height": 1035,
+      "page_height": 1000,
       "body_bg": "rgb(238, 242, 230)",
       "wall_bg": "rgb(238, 242, 230)",
       "title_font": "Creepster, cursive",
@@ -669,7 +690,7 @@
     "test_a1_render": {
       "screen": "test",
       "stage": 2,
-      "page_height": 1036,
+      "page_height": 1000,
       "body_bg": "rgb(238, 242, 230)",
       "wall_bg": "rgb(238, 242, 230)",
       "title_font": "Creepster, cursive",
@@ -750,7 +771,71 @@
       "notes_open": false,
       "notes_toggle": {
         "expanded": "false",
-        "text": "▸ Lab notes: job 77b78981, seed 0, 0.5 m start jitter, fall points, full results, timeline"
+        "text": "▸ Lab notes: job 418bfc20, seed 0, 0.5 m start jitter, fall points, full results, timeline"
+      },
+      "primary_count": 1,
+      "primary_text": [
+        "Draw the next version"
+      ],
+      "disabled_main": [],
+      "gauge": {
+        "k": "10",
+        "n": "10",
+        "num": "10 of 10",
+        "ok": true
+      },
+      "kn": [
+        [
+          "10/10",
+          "with jumps, learned tester (PPO)"
+        ],
+        [
+          "10/10",
+          "with jumps, hand-written reference, not RL"
+        ]
+      ],
+      "fonts_loaded": [
+        "Creepster",
+        "Fredoka",
+        "Patrick Hand"
+      ],
+      "drawing_tag": null
+    },
+    "result_a1_editor": {
+      "screen": "result",
+      "stage": 2,
+      "page_height": 1000,
+      "body_bg": "rgb(238, 242, 230)",
+      "wall_bg": "rgb(238, 242, 230)",
+      "title_font": "Creepster, cursive",
+      "body_font": "Fredoka, sans-serif",
+      "primary_font": "Fredoka, sans-serif",
+      "bubble_font": "\"Patrick Hand\", cursive",
+      "bubble_text": "It's alive! 10 of 10 runs crossed, for both testers.",
+      "bubble_class": "rt-Box bubble ok",
+      "creepster_texts": [
+        "Sketch World",
+        "It's alive!"
+      ],
+      "bulbs": [
+        "done",
+        "done",
+        "now",
+        "todo"
+      ],
+      "monster": "rt-Box monster-wrap mood-happy hand-on eyes-on brain-off heart-on legs-on arms-on",
+      "tags": {
+        "brain": "off",
+        "eyes": "on",
+        "heart": "on",
+        "hand": "on",
+        "arms": "on",
+        "legs": "on"
+      },
+      "notes_open": false,
+      "notes_toggle": {
+        "expanded": "false",
+        "text": "▸ Lab notes: job 418bfc20, seed 0, 0.5 m start jitter, fall points, full results, timeline"
       },
       "primary_count": 1,
       "primary_text": [
@@ -801,13 +886,13 @@
         "now",
         "todo"
       ],
-      "monster": "rt-Box monster-wrap mood-happy hand-on eyes-on brain-off heart-on legs-on arms-off",
+      "monster": "rt-Box monster-wrap mood-happy hand-on eyes-on brain-off heart-on legs-on arms-on",
       "tags": {
         "brain": "off",
         "eyes": "on",
         "heart": "on",
         "hand": "on",
-        "arms": "off",
+        "arms": "on",
         "legs": "on"
       },
       "notes_open": false,
@@ -848,13 +933,13 @@
         "now",
         "todo"
       ],
-      "monster": "rt-Box monster-wrap mood-happy hand-on eyes-on brain-off heart-on legs-on arms-off",
+      "monster": "rt-Box monster-wrap mood-happy hand-on eyes-on brain-off heart-on legs-on arms-on",
       "tags": {
         "brain": "off",
         "eyes": "on",
         "heart": "on",
         "hand": "on",
-        "arms": "off",
+        "arms": "on",
         "legs": "on"
       },
       "notes_open": false,
@@ -879,7 +964,7 @@
     "test_a2": {
       "screen": "test",
       "stage": 2,
-      "page_height": 1026,
+      "page_height": 1000,
       "body_bg": "rgb(238, 242, 230)",
       "wall_bg": "rgb(238, 242, 230)",
       "title_font": "Creepster, cursive",
@@ -897,13 +982,13 @@
         "now",
         "todo"
       ],
-      "monster": "rt-Box monster-wrap mood-awake hand-on eyes-on brain-off heart-on legs-off arms-off",
+      "monster": "rt-Box monster-wrap mood-awake hand-on eyes-on brain-off heart-on legs-off arms-on",
       "tags": {
         "brain": "off",
         "eyes": "on",
         "heart": "on",
         "hand": "on",
-        "arms": "off",
+        "arms": "on",
         "legs": "off"
       },
       "notes_open": false,
@@ -947,19 +1032,19 @@
         "now",
         "todo"
       ],
-      "monster": "rt-Box monster-wrap mood-happy hand-on eyes-on brain-off heart-on legs-on arms-off",
+      "monster": "rt-Box monster-wrap mood-happy hand-on eyes-on brain-off heart-on legs-on arms-on",
       "tags": {
         "brain": "off",
         "eyes": "on",
         "heart": "on",
         "hand": "on",
-        "arms": "off",
+        "arms": "on",
         "legs": "on"
       },
       "notes_open": false,
       "notes_toggle": {
         "expanded": "false",
-        "text": "▸ Lab notes: job 134d807e, seed 0, 0.5 m start jitter, fall points, full results, timeline"
+        "text": "▸ Lab notes: job d3d15565, seed 0, 0.5 m start jitter, fall points, full results, timeline"
       },
       "primary_count": 1,
       "primary_text": [
@@ -1011,19 +1096,19 @@
         "now",
         "todo"
       ],
-      "monster": "rt-Box monster-wrap mood-happy hand-on eyes-on brain-off heart-on legs-on arms-off",
+      "monster": "rt-Box monster-wrap mood-happy hand-on eyes-on brain-off heart-on legs-on arms-on",
       "tags": {
         "brain": "off",
         "eyes": "on",
         "heart": "on",
         "hand": "on",
-        "arms": "off",
+        "arms": "on",
         "legs": "on"
       },
       "notes_open": false,
       "notes_toggle": {
         "expanded": "false",
-        "text": "▸ Laboratuvar notları: iş 134d807e, seed 0, 0.5 m başlangıç sapması, düşme noktaları, tüm sonuçlar, zaman çizelgesi"
+        "text": "▸ Laboratuvar notları: iş d3d15565, seed 0, 0.5 m başlangıç sapması, düşme noktaları, tüm sonuçlar, zaman çizelgesi"
       },
       "primary_count": 1,
       "primary_text": [
@@ -1074,13 +1159,13 @@
         "todo",
         "todo"
       ],
-      "monster": "rt-Box monster-wrap mood-happy hand-on eyes-on brain-off heart-on legs-on arms-off",
+      "monster": "rt-Box monster-wrap mood-happy hand-on eyes-on brain-off heart-on legs-on arms-on",
       "tags": {
         "brain": "off",
         "eyes": "on",
         "heart": "on",
         "hand": "on",
-        "arms": "off",
+        "arms": "on",
         "legs": "on"
       },
       "notes_open": false,
@@ -1203,7 +1288,7 @@
     "test_b1": {
       "screen": "test",
       "stage": 2,
-      "page_height": 1035,
+      "page_height": 1000,
       "body_bg": "rgb(238, 242, 230)",
       "wall_bg": "rgb(238, 242, 230)",
       "title_font": "Creepster, cursive",
@@ -1284,7 +1369,7 @@
       "notes_open": false,
       "notes_toggle": {
         "expanded": "false",
-        "text": "▸ Lab notes: job d8806f13, seed 0, 0.5 m start jitter, fall points, full results, timeline"
+        "text": "▸ Lab notes: job d3cabbca, seed 0, 0.5 m start jitter, fall points, full results, timeline"
       },
       "primary_count": 1,
       "primary_text": [
@@ -1347,7 +1432,7 @@
       "notes_open": false,
       "notes_toggle": {
         "expanded": "false",
-        "text": "▸ Lab notes: job d6a3652f, seed 0, 0.5 m start jitter, fall points, full results, timeline"
+        "text": "▸ Lab notes: job 67086d56, seed 0, 0.5 m start jitter, fall points, full results, timeline"
       },
       "primary_count": 1,
       "primary_text": [
@@ -1410,7 +1495,7 @@
       "notes_open": false,
       "notes_toggle": {
         "expanded": "false",
-        "text": "▸ Laboratuvar notları: iş d6a3652f, seed 0, 0.5 m başlangıç sapması, düşme noktaları, tüm sonuçlar, zaman çizelgesi"
+        "text": "▸ Laboratuvar notları: iş 67086d56, seed 0, 0.5 m başlangıç sapması, düşme noktaları, tüm sonuçlar, zaman çizelgesi"
       },
       "primary_count": 1,
       "primary_text": [
@@ -1573,7 +1658,7 @@
       "notes_open": false,
       "notes_toggle": {
         "expanded": "false",
-        "text": "▸ Lab notes: job 2526f831, seed 0, 0.5 m start jitter, fall points, full results, timeline"
+        "text": "▸ Lab notes: job ccee63db, seed 0, 0.5 m start jitter, fall points, full results, timeline"
       },
       "primary_count": 1,
       "primary_text": [
@@ -1638,7 +1723,7 @@
       "notes_open": false,
       "notes_toggle": {
         "expanded": "false",
-        "text": "▸ Laboratuvar notları: iş 2526f831, seed 0, 0.5 m başlangıç sapması, düşme noktaları, tüm sonuçlar, zaman çizelgesi"
+        "text": "▸ Laboratuvar notları: iş ccee63db, seed 0, 0.5 m başlangıç sapması, düşme noktaları, tüm sonuçlar, zaman çizelgesi"
       },
       "primary_count": 1,
       "primary_text": [
@@ -1697,16 +1782,21 @@
       "worst": []
     },
     "test_a1": {
-      "checked": 41,
+      "checked": 40,
       "failing": 0,
       "worst": []
     },
     "test_a1_render": {
-      "checked": 42,
+      "checked": 41,
       "failing": 0,
       "worst": []
     },
     "result_a1": {
+      "checked": 42,
+      "failing": 0,
+      "worst": []
+    },
+    "result_a1_editor": {
       "checked": 43,
       "failing": 0,
       "worst": []
@@ -1752,22 +1842,22 @@
       "worst": []
     },
     "test_b1": {
-      "checked": 41,
+      "checked": 40,
       "failing": 0,
       "worst": []
     },
     "result_b1": {
-      "checked": 42,
+      "checked": 41,
       "failing": 0,
       "worst": []
     },
     "result_b2": {
-      "checked": 48,
+      "checked": 47,
       "failing": 0,
       "worst": []
     },
     "result_b2_tr": {
-      "checked": 48,
+      "checked": 47,
       "failing": 0,
       "worst": []
     },
@@ -1777,17 +1867,17 @@
       "worst": []
     },
     "test_b3": {
-      "checked": 48,
+      "checked": 47,
       "failing": 0,
       "worst": []
     },
     "result_b3": {
-      "checked": 54,
+      "checked": 53,
       "failing": 0,
       "worst": []
     },
     "result_b3_tr": {
-      "checked": 54,
+      "checked": 53,
       "failing": 0,
       "worst": []
     }
@@ -1800,15 +1890,16 @@
       "count": "1",
       "pe": "none"
     },
-    "session": "dac9d06476",
-    "render_s": 26.6,
+    "session": "994d183d3e",
+    "render_s": 23.6,
     "render_scene_looks": {
       "terrain_1": "autumn",
       "forest_1": "pine"
     },
     "playtest_a_r1_s": 15.5,
-    "editor_reachable": false,
-    "editor_reason": "Show in Unreal Editor: Unreal Editor is closed (its MCP server on 127.0.0.1:8001 does not answer). Open unreal/SketchWorld/SketchWorld.uproject.",
+    "editor_reachable": true,
+    "editor_s": 1.5,
+    "editor_note": "Unreal Editor viewport capture (engine render) — r1 · verified=True · 0 missing, 0 extra · sync 0.52 s · sha256 bc24291214a7",
     "revision_a_s": 1.5,
     "ambiguous_list": "No ambiguous matches.",
     "kept": "Kept as your choices/edits: terrain_1.variant (user_choice), forest_1.variant (user_choice)",
@@ -1818,15 +1909,15 @@
       "r2  PPO crossed 10/10 · ref crossed 10/10"
     ],
     "interpret_b_s": 1.5,
-    "session_fix": "b4cc189e5a",
+    "session_fix": "2bfed222ff",
     "playtest_b_r1_s": 15.5,
     "revision_b_s": 1.5,
-    "playtest_b_r2_s": 12.5,
+    "playtest_b_r2_s": 9.5,
     "part_b_r2_learned_fell": true,
-    "mcp_call": "apply_scene_patch(world=\"studio_b4cc189e5a\", expected_revision=2, operations=[{\"op\": \"update\", \"id\": \"bridge_1\", \"set\": {\"size_m\": [23.484, 2.28, 0.4]}}], mode=\"preview\")",
+    "mcp_call": "apply_scene_patch(world=\"studio_2bfed222ff\", expected_revision=2, operations=[{\"op\": \"update\", \"id\": \"bridge_1\", \"set\": {\"size_m\": [23.484, 2.28, 0.4]}}], mode=\"preview\")",
     "fix_text": "bridge_1 -> 23.5 m (min 21.5 m to reach both banks + 2 x 1.0 m)",
-    "playtest_b_r3_s": 15.5,
-    "total_s": 191.3
+    "playtest_b_r3_s": 12.5,
+    "total_s": 186.1
   },
   "input_note": "Drawings v3-A, v3-B, 2 and 2-B are code-drawn synthetic inputs, not hand drawings or phone photos"
 }
