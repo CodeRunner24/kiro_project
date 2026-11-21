@@ -1,0 +1,1 @@
+walk-only PPO, untrained, 0 steps: 6/10 crossed, seed 0

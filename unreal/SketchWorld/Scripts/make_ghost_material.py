@@ -1,6 +1,6 @@
 """Create the translucent ghost material for the R-31 ghost replays: /Game/SketchWorld/Materials/M_Ghost.
 Run: UnrealEditor-Cmd <uproject> -run=pythonscript -script=<this file>   (mvp.ps1 -Action GhostMaterial)
-Vector parameter 'Tint' (base colour, 0.6 x as emissive glow), scalar parameter 'Opacity' (default 0.45).
+Vector parameter 'Tint' (base colour Tint^2.5, 0.35 x that as emissive glow), scalar parameter 'Opacity' (default 0.45).
 """
 import json
 import os
@@ -22,10 +22,14 @@ tint.set_editor_property("default_value", unreal.LinearColor(0.55, 0.95, 1.0, 1.
 opacity = mel.create_material_expression(m, unreal.MaterialExpressionScalarParameter, -700, 300)
 opacity.set_editor_property("parameter_name", "Opacity")
 opacity.set_editor_property("default_value", 0.45)
+# Tint^2.5 deepens pale tints, so ghosts read as coloured, not white, in bright sunlight.
+deep = mel.create_material_expression(m, unreal.MaterialExpressionPower, -500, 0)
+deep.set_editor_property("const_exponent", 2.5)
+mel.connect_material_expressions(tint, "", deep, "Base")
 glow = mel.create_material_expression(m, unreal.MaterialExpressionMultiply, -350, 150)
-glow.set_editor_property("const_b", 0.6)
-mel.connect_material_expressions(tint, "", glow, "A")
-mel.connect_material_property(tint, "", unreal.MaterialProperty.MP_BASE_COLOR)
+glow.set_editor_property("const_b", 0.35)
+mel.connect_material_expressions(deep, "", glow, "A")
+mel.connect_material_property(deep, "", unreal.MaterialProperty.MP_BASE_COLOR)
 mel.connect_material_property(glow, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
 mel.connect_material_property(opacity, "", unreal.MaterialProperty.MP_OPACITY)
 mel.recompile_material(m)

@@ -38,6 +38,11 @@ experiments/rl_video_character/artifacts/*/engine*.log
 experiments/rl_worlds/artifacts/**/engine*.log
 experiments/rl_product_jump/artifacts/**/engine*.log
 experiments/playtest_report_v2/artifacts/**/engine*.log
+# R-31 ghost replays and training time-lapse: same rule (frames and engine logs stay local)
+experiments/ghost_runners/artifacts/*/frames/
+experiments/ghost_runners/artifacts/*/engine*.log
+experiments/training_timelapse/artifacts/**/frames/
+experiments/training_timelapse/artifacts/**/engine*.log
 
 # studio sessions write their scenes here at runtime
 unreal/SketchWorld/Content/Scenes/studio_*.json
