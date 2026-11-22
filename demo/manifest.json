@@ -18,7 +18,7 @@
     {"id": "draw", "title": "Draw", "steps": ["draw", "gallery"]},
     {"id": "life", "title": "Bring to life", "steps": ["interpret", "confirm", "world", "paper", "kiroween"]},
     {"id": "test", "title": "Test", "steps": ["playtest", "revise", "fall", "ghosts", "training", "race"]},
-    {"id": "fix", "title": "Fix", "steps": ["fix", "retest"]}
+    {"id": "fix", "title": "Fix", "steps": ["fix", "retest", "codex-mcp"]}
   ],
   "steps": [
     {
@@ -503,6 +503,22 @@
         {"label": "R-20 case", "file": "experiments/bridge_length_r20/artifacts/after/playtests/summary.json", "pointer": "/cases/4/case", "format": "text",
          "run_id": {"file": "experiments/bridge_length_r20/artifacts/after/playtests/summary.json", "template": "job {/cases/4/job}"},
          "recorded": {"file": "experiments/bridge_length_r20/artifacts/after/playtests/summary.json", "pointer": "/date"}}
+      ]
+    },
+    {
+      "id": "codex-mcp", "title": "Codex MCP retest", "parts": ["unreal", "ppo"],
+      "bubble": {"lead": "A tested fix", "text": "The user approved a bridge length of {length}. The tree stayed in place.", "values": {"length": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "pointer": "/bridge_m/1", "format": "m"}}},
+      "text": "Codex used the Sketch World MCP server to preview a bridge extension, apply it after user approval and retest the same route in Unreal.",
+      "notes": ["Both revisions use the same seed and controller settings. Results apply to this recorded route."],
+      "artifacts": [
+        {"path": "experiments/kiro_level_doctor/artifacts/codex_mcp/before_result.png", "kind": "image", "label": "Unreal routes before the approved patch", "run_id": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "template": "{/before/job_id}"}, "recorded": "commit"},
+        {"path": "experiments/kiro_level_doctor/artifacts/codex_mcp/after_result.png", "kind": "image", "label": "Unreal routes after the approved patch", "run_id": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "template": "{/after/job_id}"}, "recorded": "commit"}
+      ],
+      "facts": [
+        {"label": "Learned PPO before", "file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "pointer": "/before/controllers/0/label", "format": "text", "run_id": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "template": "{/before/job_id}"}, "recorded": "commit"},
+        {"label": "Reference before", "file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "pointer": "/before/controllers/1/label", "format": "text", "run_id": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "template": "{/before/job_id}"}, "recorded": "commit"},
+        {"label": "Learned PPO after", "file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "pointer": "/after/controllers/0/label", "format": "text", "run_id": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "template": "{/after/job_id}"}, "recorded": "commit"},
+        {"label": "Reference after", "file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "pointer": "/after/controllers/1/label", "format": "text", "run_id": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "template": "{/after/job_id}"}, "recorded": "commit"}
       ]
     }
   ]

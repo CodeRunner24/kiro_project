@@ -8,7 +8,7 @@ Bu plan kullanıcının dış mekân fikrine aittir: arazi, orman, nehir, yol, e
 - [x] R-31: Drawing 2-B PPO tekrarları `db7f9b5d` ve `bc13ea0a` işleri için kaydedildi. Seed 0, düzeltme öncesi 6/10 ve sonrası 10/10. Ayrı zaman atlamalı video, bir gap-bridge sahnesindeki checkpoint koşularını gösteriyor.
 - [x] R-32: Sarı ay işareti gece ışığını açıyor. Gündüz, gece ve perili sahnelerin Unreal PNG'leri kaydedildi.
 - [x] R-33: `6dd4daf`, Studio 41/41 ve 0 sayfa hatası. Script kontrollü yarış 9,83 sn, PPO replay 10,00 sn. İnsanla yarış videosu açık.
-- [ ] R-34: `doctor_2b` revizyon 2 ve Level Doctor kayıt adımları hazır. Kiro MCP playtest'i, köprü önizlemesi, açık kullanıcı onayı ve retest kaydı bekleniyor.
+- [x] R-34 Codex/MCP koşusu: kullanıcı onayından sonra `doctor_2b` köprüsü 13,541 → 21,801 m. Seed 0 sonuçları PPO 6/10 → 10/10, referans 5/10 → 10/10. Kiro özel ajanının ekran kaydı açık.
 - [x] R-27: Kayıtlı demo 15 adım. Chromium 322/322 kontrol ve 0 sayfa hatası. Yeni Level Doctor klibi, R-34 kaydı geldiğinde eklenebilir.
 - [x] R-22: İngilizce altyazılı sessiz video taslağı ve gerçek Studio kaydı hazır. Seed 0, 10 koşu/kontrolcü: revizyon 2 her iki kontrolcü 0/10 (`bde08641`), revizyon 3 her iki kontrolcü 10/10 (`d5596601`).
 - [x] R-35: MIT metni, Devpost taslağı ve Kiro kanıt özeti hazır. Kullanıcının tamamlayacağı kayıt ve yayın işleri `docs/USER_TODO.md` içinde.

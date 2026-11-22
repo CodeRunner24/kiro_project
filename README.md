@@ -97,7 +97,7 @@ Full reports with embedded images (Turkish, open offline): overnight work [`expe
 - **Ghost runners and training replay.** Unreal renders recorded PPO trajectories. On Drawing 2-B with seed 0, the replay jobs show 6/10 successes before the fix (`db7f9b5d`) and 10/10 after (`bc13ea0a`). The separate time-lapse compares checkpoints on one gap-bridge fixture. [Ghost runners](experiments/ghost_runners/README.md) · [Training time-lapse](experiments/training_timelapse/README.md)
 - **Kiroween theme.** A drawn moon sets night lighting. The haunted variant adds crooked pines and graveyard props. [Day, night and haunted results](experiments/kiroween_theme/README.md)
 - **Race the tester.** Playtest the current revision in Studio and use **Race the tester**. In the Unreal smoke run, the scripted player finished in 9.83 s beside the 10.00 s recorded PPO ghost from job `bc13ea0addc646198101b477b041df22`, seed 0, run 0. [Race report](experiments/race_tester/README.md)
-- **Level Doctor.** The Kiro custom agent is configured to inspect, playtest and preview fixes through MCP. The Drawing 2-B exercise is prepared for a recorded run and approval. [Recording steps](docs/LEVEL_DOCTOR_SESSION.md)
+- **Bridge repair through MCP.** Codex previewed and applied the user's approved patch to Drawing 2-B. PPO went from 6/10 to 10/10 and the hand-written reference from 5/10 to 10/10, both on seed 0. The Kiro custom-agent recording is ready to run separately. [Codex MCP evidence](experiments/kiro_level_doctor/README.md) · [Kiro recording steps](docs/LEVEL_DOCTOR_SESSION.md)
 - **Demo video.** The silent, captioned draft combines recorded Unreal footage with a live Studio capture. [Draft and shot sheet](experiments/demo_clips/README.md)
 
 ## Prior work

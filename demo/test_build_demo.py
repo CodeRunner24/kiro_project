@@ -28,7 +28,7 @@ class ManifestTest(unittest.TestCase):
     def test_recorded_steps_in_order(self):
         self.assertEqual([s["id"] for s in self.m["steps"]],
                          ["draw", "gallery", "interpret", "confirm", "world", "paper", "kiroween", "playtest",
-                          "revise", "fall", "ghosts", "training", "race", "fix", "retest"])
+                          "revise", "fall", "ghosts", "training", "race", "fix", "retest", "codex-mcp"])
 
     def test_every_fact_resolves_and_formats(self):
         for s in self.m["steps"]:
@@ -99,7 +99,7 @@ class ManifestTest(unittest.TestCase):
                          [("draw", "Draw", ["draw", "gallery"]),
                           ("life", "Bring to life", ["interpret", "confirm", "world", "paper", "kiroween"]),
                           ("test", "Test", ["playtest", "revise", "fall", "ghosts", "training", "race"]),
-                          ("fix", "Fix", ["fix", "retest"])])
+                          ("fix", "Fix", ["fix", "retest", "codex-mcp"])])
         bad = dict(self.m, stages=[{"id": "a", "title": "A", "steps": ["draw", "interpret"]}])
         with self.assertRaises(B.BuildError):
             B.check_stages(bad)

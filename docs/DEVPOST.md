@@ -16,7 +16,7 @@ The learned BC+PPO tester acts through sensors and CharacterMovement in Unreal. 
 
 ## How Kiro was used
 
-Kiro specs gave each feature a requirement ID. Steering files described the scene contract and evidence rules. Hooks checked the contract and reminded us when C++ needed a build. The Kiro workflow produced the paper-to-world, ghost replay, and Kiroween work. Codex carried the paused race step through local verification and packaging. Earlier Kiro MCP sessions already show the inspect, patch and retest loop. The new Level Doctor recording on Drawing 2-B is pending. [Kiro workflow evidence](KIRO.md)
+Kiro specs gave each feature a requirement ID. Steering files described the scene contract and evidence rules. Hooks checked the contract and reminded us when C++ needed a build. The Kiro workflow produced the paper-to-world, ghost replay, and Kiroween work. Codex carried the paused race step through local verification and packaging, then used the same MCP server to apply and retest a user-approved bridge patch on Drawing 2-B. The Kiro custom-agent recording remains pending. [Kiro workflow evidence](KIRO.md) · [Codex MCP record](../experiments/kiro_level_doctor/README.md)
 
 ## Challenges
 
