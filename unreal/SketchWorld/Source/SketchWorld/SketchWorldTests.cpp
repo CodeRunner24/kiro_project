@@ -640,4 +640,17 @@ bool FSketchHauntedTest::RunTest(const FString&)
     TestEqual(TEXT("All haunted dressing NoCollision"),Colliding,0);
     return true;
 }
+
+// R-33 race the tester: the earlier arrival wins; negative = player did not finish / ghost fell.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSketchRaceWinnerTest,"SketchWorld.MVP.RaceWinner",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FSketchRaceWinnerTest::RunTest(const FString&)
+{
+    TestEqual(TEXT("Player first"),ASketchGhostReplay::RaceWinner(8.5,10.9),FString(TEXT("player")));
+    TestEqual(TEXT("Tester first"),ASketchGhostReplay::RaceWinner(12.0,10.9),FString(TEXT("tester")));
+    TestEqual(TEXT("Tie goes to the player"),ASketchGhostReplay::RaceWinner(10.9,10.9),FString(TEXT("player")));
+    TestEqual(TEXT("Player dnf, ghost arrived"),ASketchGhostReplay::RaceWinner(-1,10.9),FString(TEXT("tester")));
+    TestEqual(TEXT("Ghost fell, player arrived"),ASketchGhostReplay::RaceWinner(30,-1),FString(TEXT("player")));
+    TestEqual(TEXT("Nobody arrived"),ASketchGhostReplay::RaceWinner(-1,-1),FString(TEXT("none")));
+    return true;
+}
 #endif

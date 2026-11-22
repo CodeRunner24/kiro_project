@@ -43,6 +43,9 @@ experiments/ghost_runners/artifacts/*/frames/
 experiments/ghost_runners/artifacts/*/engine*.log
 experiments/training_timelapse/artifacts/**/frames/
 experiments/training_timelapse/artifacts/**/engine*.log
+# R-33 race smoke run: same rule
+experiments/race_tester/artifacts/frames/
+experiments/race_tester/artifacts/engine*.log
 
 # studio sessions write their scenes here at runtime
 unreal/SketchWorld/Content/Scenes/studio_*.json

@@ -101,7 +101,7 @@ T = {
         mcp_call="Same fix as a sketch-world MCP call for the Kiro agent (the Studio does not run the agent):",
         retest="Then start the playtest again.",
         view_render="Unreal render", view_video="RL video", view_editor="Editor capture", view_plot="Playtest map",
-        render_btn="Render in Unreal (~30 s, opens a window)", editor_btn="Show in Unreal Editor", play_btn="Play it yourself",
+        render_btn="Render in Unreal (~30 s, opens a window)", editor_btn="Show in Unreal Editor", play_btn="Play it yourself", race_btn="Race the tester",
         video_btn="Video from the tester's view (~45 s, opens a window)", need_world="Build the world first.",
         part_cv="OpenCV: colours, outlines and the red route. Lit after an interpretation in this session.",
         part_sam="SAM 3.1 masks (Hybrid mode). Lit after a hybrid interpretation in this session.",
@@ -186,7 +186,7 @@ T = {
         mcp_call="Aynı düzeltme, Kiro ajanı için sketch-world MCP çağrısı olarak (Studio ajanı çalıştırmaz):",
         retest="Sonra testi yeniden başlat.",
         view_render="Unreal görüntüsü", view_video="RL videosu", view_editor="Editör görüntüsü", view_plot="Test haritası",
-        render_btn="Unreal'da göster (~30 s, pencere açılır)", editor_btn="Unreal Editor'de göster", play_btn="Kendin oyna",
+        render_btn="Unreal'da göster (~30 s, pencere açılır)", editor_btn="Unreal Editor'de göster", play_btn="Kendin oyna", race_btn="Karakterle yarış",
         video_btn="Karakterin gözünden video (~45 s, pencere açılır)", need_world="Önce dünyayı oluştur.",
         part_cv="OpenCV: renkler, dış hatlar ve kırmızı rota. Bu oturumda bir yorumdan sonra yanar.",
         part_sam="SAM 3.1 maskeleri (Hibrit mod). Bu oturumda hibrit yorumdan sonra yanar.",
@@ -271,6 +271,7 @@ class S(rx.State):
     editor_img: str = ""
     editor_note: str = ""
     play_note: str = ""
+    race_ready: bool = False
     rev_overlay: str = ""
     rev_ops: list[str] = []
     rev_planned: bool = False
@@ -426,6 +427,7 @@ class S(rx.State):
         self.log = [dict(time=time.strftime("%H:%M:%S", time.localtime(x["t"])), kind=x["kind"], text=x["text"]) for x in sess.read_log()][::-1]
         en, tr = P.timeline(sess, "en"), P.timeline(sess, "tr")
         self.timeline_items = [dict(revision=a["revision"], en=a["badge"], tr=b["badge"], cls=a["cls"]) for a, b in zip(en, tr)]
+        self.race_ready = bool(en) and en[-1]["cls"] != "none"  # R-33: the current (last) revision has a playtest result
 
     def _load_scene(self, sess):
         scene = P._scene(sess)
@@ -768,6 +770,16 @@ class S(rx.State):
         sess = self._sess()
         try:
             pid = P.play_world(sess)
+            self.play_note = f"pid {pid}"
+        except Exception as e:
+            self.error = str(e)
+        self._refresh(sess)
+
+    @rx.event
+    def race(self):
+        sess = self._sess()
+        try:
+            pid = P.race_world(sess)
             self.play_note = f"pid {pid}"
         except Exception as e:
             self.error = str(e)
@@ -1314,6 +1326,8 @@ def tools():
                            class_name="warn small", id="editor-reason")),
         rx.cond(~S.editor_ok, textlink(L("recheck"), S.check_editor)),
         rx.button(L("play_btn"), on_click=S.play, disabled=S.busy != "", variant="soft", size="1"),
+        # R-33: only when the current revision has a playtest result (no disabled button, R-29)
+        rx.cond(S.race_ready & (S.busy == ""), rx.button(L("race_btn"), on_click=S.race, variant="soft", size="1", id="race-btn")),
         busy_btn(L("video_btn"), S.record_video, "video", variant="soft", size="1"),
         rx.cond(S.play_note != "", rx.el.span(L("play_note"), " (", S.play_note, ")", class_name="small muted")),
         class_name="tools")

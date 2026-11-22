@@ -554,6 +554,38 @@ def play_world(sess):
     return proc.pid
 
 
+def race_ghost(result, job):
+    """R-33 ghost JSON from a playtest result: ppo_jump run 0 (a replay of a recorded run, not a new run)."""
+    run = next((r for r in result.get("results", []) if r.get("controller") == "ppo_jump" and r.get("run") == 0 and r.get("trace")), None)
+    if run is None:
+        raise ToolError("Bu testte öğrenen test edicinin (ppo_jump) 0. koşusu yok")
+    t0 = run["trace"][0]["simulation_time_s"]
+    return dict(ghosts=[dict(label=f"learned tester (PPO), recorded run, job {job}", learned=True, result=run["result"], samples=[
+        [round(s["simulation_time_s"] - t0, 4), *s["position"], *s["velocity"], 1 if s["grounded"] else 0] for s in run["trace"]])],
+        start_delay_s=0)
+
+
+def race_world(sess):
+    """'Race the tester' (R-33): play the effective world next to the learned tester's recorded run 0 of the latest playtest
+    of the current revision (-SketchGhosts + -SketchRace). Returns the pid."""
+    scene = STORE.effective(world_name(sess)); revision = scene["scene_revision"]
+    p = sess.path("timeline.json")
+    entry = next((x for x in (json.loads(p.read_text(encoding="utf-8")) if p.exists() else []) if x["revision"] == revision), None)
+    if entry is None:
+        raise ToolError(f"r{revision} için henüz test yok: önce test et")
+    status = JOBS.status(entry["job"], include_trace=True)
+    if "result" not in status:
+        raise ToolError(f"Test sonucu okunamadı (job {entry['job']}, {status.get('phase')})")
+    ghost = sess.path("race_ghost.json")
+    ghost.write_text(json.dumps(race_ghost(status["result"], entry["job"])), encoding="utf-8")
+    fixture = f"studio_{sess.id}_play"
+    (SCENES / f"{fixture}.json").write_text(json.dumps({**scene, "scene_revision": 1, "base_revision": 0}, ensure_ascii=False), encoding="utf-8")
+    proc = subprocess.Popen(play_command(fixture) + [f"-SketchGhosts={ghost.resolve()}", "-SketchRace"])
+    sess.log("race", f"Yarış penceresi açıldı (r{revision}, hayalet: ppo_jump koşu 0, job {entry['job']})", pid=proc.pid,
+             fixture=fixture, job=entry["job"])
+    return proc.pid
+
+
 # ---------- 4. playtest ----------
 def _route(sess):
     route = json.loads(sess.path("scene.json").read_text(encoding="utf-8")).get("route_m") or []

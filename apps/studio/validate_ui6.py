@@ -220,8 +220,12 @@ with sync_playwright() as p:
     info["render_scene_looks"] = looks
     state("test_a1_render", shot="ui6_4_render.png")
 
+    race_before = page.locator("#race-btn").count()  # R-33: no race button before the revision has a playtest
     button(page, "Start playtest").click(); time.sleep(3); info["playtest_a_r1_s"] = wait_idle(page, 900)
     state("result_a1", shot="ui6_5_result_r1.png")
+    race_en = page.locator("#race-btn").inner_text() if page.locator("#race-btn").count() else ""
+    lang(page, "tr"); race_tr = page.locator("#race-btn").inner_text() if page.locator("#race-btn").count() else ""; lang(page, "en")
+    checks["r33_race_button_after_playtest"] = race_before == 0 and race_en.strip() == "Race the tester" and race_tr.strip() == "Karakterle yarış"
     checks["r32_zap_gone_after_test"] = page.locator("#zap").count() == 0  # the flash is shown once per built world
     notes(page, True)
     tl = page.locator("#timeline").inner_text()

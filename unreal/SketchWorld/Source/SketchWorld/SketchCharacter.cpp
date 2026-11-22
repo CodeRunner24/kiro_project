@@ -25,14 +25,16 @@ ASketchCharacter::ASketchCharacter()
     GetCharacterMovement()->MaxWalkSpeed=500; GetCharacterMovement()->JumpZVelocity=420;
     CreateDefaultSubobject<USketchRLComponent>(TEXT("OptionalRLBridge"));
 }
-void ASketchCharacter::Forward(float V) { AddMovementInput(FRotationMatrix(FRotator(0,GetControlRotation().Yaw,0)).GetUnitAxis(EAxis::X),V); }
-void ASketchCharacter::Right(float V) { AddMovementInput(FRotationMatrix(FRotator(0,GetControlRotation().Yaw,0)).GetUnitAxis(EAxis::Y),V); }
+void ASketchCharacter::NoteInput(float V) { if (V!=0 && FirstInputS<0 && GetWorld()) FirstInputS=GetWorld()->GetTimeSeconds(); }
+void ASketchCharacter::Forward(float V) { NoteInput(V); AddMovementInput(FRotationMatrix(FRotator(0,GetControlRotation().Yaw,0)).GetUnitAxis(EAxis::X),V); }
+void ASketchCharacter::Right(float V) { NoteInput(V); AddMovementInput(FRotationMatrix(FRotator(0,GetControlRotation().Yaw,0)).GetUnitAxis(EAxis::Y),V); }
 void ASketchCharacter::Revision() { for (TActorIterator<ASketchWorldBuilder> It(GetWorld());It;++It) It->ApplyRevision(); }
 void ASketchCharacter::Baseline() { for (TActorIterator<ASketchWorldBuilder> It(GetWorld());It;++It) It->ResetToBaseline(); Respawn(); }
 void ASketchCharacter::BeginPlay()
 {
     Super::BeginPlay();
     bWalkProbe=FParse::Param(FCommandLine::Get(),TEXT("SketchWalkProbe"));
+    bRace=FParse::Param(FCommandLine::Get(),TEXT("SketchRace"));
     GetWorldTimerManager().SetTimerForNextTick(this,&ASketchCharacter::Respawn);
     // Play mode (no RL bridge, rendering on): the animated mini-character with a third-person camera (R-16).
     // RL runs (-SketchRLPort) keep the plain capsule; record mode attaches the visual in SketchRLComponent.
@@ -78,7 +80,21 @@ void ASketchCharacter::Tick(float Delta)
             Success?TEXT("PASS"):TEXT("FAIL"),bTouchedBridge,bProbeAirborne,*P.ToString(),ProbeElapsed);
         return;
     }
-    AddMovementInput(FVector::ForwardVector,1);
+    FVector Dir=FVector::ForwardVector;
+    if (bRace)
+    {
+        // R-33 smoke: a scripted stand-in for the player (not a person, not RL) walks the drawn route point by point.
+        const ASketchWorldBuilder* B=nullptr;
+        for (TActorIterator<ASketchWorldBuilder> It(GetWorld());It;++It) { B=*It; break; }
+        if (!B || B->GetRouteM().Num()<2) return;
+        const TArray<FVector2D>& R=B->GetRouteM();
+        FVector2D To=R[FMath::Min(ProbeTarget,R.Num()-1)]*100-FVector2D(P.X,P.Y);
+        while (ProbeTarget<R.Num()-1 && To.Size()<100) { ++ProbeTarget; To=R[ProbeTarget]*100-FVector2D(P.X,P.Y); }
+        if (To.Size()<50) return;
+        Dir=FVector(To.GetSafeNormal(),0);
+    }
+    NoteInput(1);
+    AddMovementInput(Dir,1);
 }
 void ASketchCharacter::Respawn()
 {

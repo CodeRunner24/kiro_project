@@ -44,9 +44,15 @@ public:
     const TArray<FSketchGhostTrack>& GetTracks() const { return Tracks; }
     const TArray<TObjectPtr<USkeletalMeshComponent>>& GetMeshes() const { return Meshes; }
     int32 GetBodyCount() const { return Bodies.Num(); }
+    // R-33 race: arrival times in s since the race start, negative = did not arrive. "player", "tester" or "none"; a tie goes to the player.
+    static FString RaceWinner(double PlayerS, double GhostS);
     virtual void Tick(float DeltaSeconds) override;
 private:
     void Pose(int32 Index, double T, float DeltaSeconds);
+    // -SketchRace: ghost 0 waits at its first sample until the player's first movement input, then both clocks start.
+    void TickRace(float DeltaSeconds);
+    bool bRace=false, bRaceDone=false;
+    double RaceStartS=-1, RaceDoneS=-1;
     TArray<FSketchGhostTrack> Tracks;
     UPROPERTY() TArray<TObjectPtr<USkeletalMeshComponent>> Meshes;  // every body and head mesh
     UPROPERTY() TArray<TObjectPtr<USkeletalMeshComponent>> Bodies;  // one per ghost (heads are attached to their body)

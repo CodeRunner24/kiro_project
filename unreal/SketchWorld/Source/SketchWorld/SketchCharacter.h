@@ -10,6 +10,8 @@ class SKETCHWORLD_API ASketchCharacter : public ACharacter
     GENERATED_BODY()
 public:
     ASketchCharacter();
+    // R-33 race: world time (s) of the first non-zero movement input (keyboard or walk probe), -1 before.
+    double GetFirstInputTimeS() const { return FirstInputS; }
 protected:
     virtual void BeginPlay() override;
     virtual void Tick(float DeltaSeconds) override;
@@ -20,6 +22,10 @@ private:
     void Revision(); void Baseline(); void Respawn();
     bool bWalkProbe=false, bProbeDone=false, bTouchedBridge=false, bProbeAirborne=false;
     float ProbeElapsed=0, SampleElapsed=0;
+    double FirstInputS=-1;
+    void NoteInput(float V);
+    bool bRace=false;
+    int32 ProbeTarget=1;  // -SketchRace walk probe: next route point to walk to
     FString ProbeSamples;
 };
 

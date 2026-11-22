@@ -1,4 +1,7 @@
 #include "SketchGhostReplay.h"
+#include "SketchCharacter.h"
+#include "SketchWorldBuilder.h"
+#include "Misc/CommandLine.h"
 #include "Animation/AnimSequence.h"
 #include "Camera/CameraActor.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -23,6 +26,7 @@ namespace
 {
 constexpr double CapsuleHalfHeightCm=88;  // ASketchCharacter capsule (34, 88): trace positions are the capsule center
 constexpr int32 MaxGhosts=64, MaxSamples=2000;
+constexpr double RaceLimitS=60;  // R-33: the race ends 60 s after the start when the player has not reached the goal
 
 bool ReadVec3(const TSharedPtr<FJsonObject>& O, const TCHAR* Key, FVector& Out)
 {
@@ -46,6 +50,7 @@ ASketchGhostReplay* ASketchGhostReplay::SpawnFromFile(UWorld* World, const FStri
     { UE_LOG(LogTemp,Warning,TEXT("SketchGhost cannot read %s"),*Path); return nullptr; }
     auto* G=World->SpawnActor<ASketchGhostReplay>();
     if (!G) return nullptr;
+    G->bRace=FParse::Param(FCommandLine::Get(),TEXT("SketchRace"));
     if (!G->LoadJsonText(Json,Error))
     { UE_LOG(LogTemp,Warning,TEXT("SketchGhost rejected %s: %s"),*Path,*Error); G->Destroy(); return nullptr; }
     UE_LOG(LogTemp,Display,TEXT("SketchGhost replay: %d ghosts, %d meshes, last sample %.2f s, from %s"),G->Tracks.Num(),G->Meshes.Num(),G->EndS,*Path);
@@ -96,7 +101,7 @@ bool ASketchGhostReplay::LoadJsonText(const FString& Json, FString& Error)
     if (!RecordDir.IsEmpty())
     {
         IFileManager::Get().MakeDirectory(*RecordDir,true);
-        if (GEngine) GEngine->bEnableOnScreenDebugMessages=false;  // recorded frames show the world, not debug text
+        if (GEngine && !bRace) GEngine->bEnableOnScreenDebugMessages=false;  // recorded frames show the world (a race keeps its result text)
     }
     // Visual only: the Kenney mini-character per ghost, translucent tinted M_Ghost when imported (Scripts/make_ghost_material.py).
     for (auto& M:Meshes) if (IsValid(M)) M->DestroyComponent();
@@ -169,9 +174,57 @@ void ASketchGhostReplay::Pose(int32 I, double T, float Dt)
     if (auto* A=Assets.Anims.Find(Next)) Body->PlayAnimation(*A,Next!=TEXT("die") && Next!=TEXT("jump"));
 }
 
+FString ASketchGhostReplay::RaceWinner(double PlayerS, double GhostS)
+{
+    if (PlayerS<0 && GhostS<0) return TEXT("none");
+    if (GhostS<0) return TEXT("player");
+    if (PlayerS<0) return TEXT("tester");
+    return PlayerS<=GhostS?TEXT("player"):TEXT("tester");
+}
+
+void ASketchGhostReplay::TickRace(float Dt)
+{
+    // R-33: the player plays with their own camera next to ghost 0 (a replay of a recorded run, not a new run).
+    const double Now=GetWorld()->GetTimeSeconds();
+    const auto* Player=Cast<ASketchCharacter>(UGameplayStatics::GetPlayerPawn(this,0));
+    if (RaceStartS<0 && Player && Player->GetFirstInputTimeS()>=0)
+    {
+        RaceStartS=Player->GetFirstInputTimeS();
+        UE_LOG(LogTemp,Display,TEXT("SketchRace start at %.2f s (first player input)"),RaceStartS);
+    }
+    const double T=RaceStartS<0?0.0:FMath::Max(Now-RaceStartS,0.0);
+    for (int32 I=0;I<Tracks.Num();++I) Pose(I,T,Dt);
+    if (RaceStartS>=0 && !bRaceDone && Tracks.Num()>0)
+    {
+        double PlayerS=-1;
+        for (TActorIterator<ASketchWorldBuilder> It(GetWorld());It;++It)
+            if (It->GetGoalReachWorldS()>=0) PlayerS=FMath::Max(It->GetGoalReachWorldS()-RaceStartS,0.0);
+        if (PlayerS>=0 || T>=RaceLimitS)
+        {
+            bRaceDone=true; RaceDoneS=Now;
+            const FSketchGhostTrack& G=Tracks[0];
+            const double GhostS=G.Result==TEXT("success")?G.Samples.Last().T:-1;
+            const FString Winner=RaceWinner(PlayerS,GhostS);
+            const FString P=PlayerS>=0?FString::Printf(TEXT("%.2f"),PlayerS):FString(TEXT("dnf"));
+            const FString Gs=GhostS>=0?FString::Printf(TEXT("%.2f"),GhostS):FString(TEXT("fell"));
+            UE_LOG(LogTemp,Display,TEXT("SketchRace player=%s ghost=%s winner=%s"),*P,*Gs,*Winner);
+            const FString Msg=Winner==TEXT("player")?FString::Printf(TEXT("You win! You %s s, tester %s"),*P,*Gs)
+                :Winner==TEXT("tester")?FString::Printf(TEXT("The tester wins: tester %s s, you %s"),*Gs,*P)
+                :FString(TEXT("Nobody reached the goal"));
+            if (GEngine) GEngine->AddOnScreenDebugMessage(-1,30,FColor::Cyan,Msg,true,FVector2D(2.f,2.f));
+        }
+    }
+    if (RecordDir.IsEmpty()) return;
+    if (RaceStartS>=0 && Frame++%2==0)
+        FScreenshotRequest::RequestScreenshot(RecordDir/FString::Printf(TEXT("frame_%05d.png"),RecordIndex++),false,false);
+    if (!bExitRequested && bRaceDone && Now-RaceDoneS>2)
+    { bExitRequested=true; UE_LOG(LogTemp,Display,TEXT("SketchRace done: %d frames"),RecordIndex); FPlatformMisc::RequestExit(false); }
+}
+
 void ASketchGhostReplay::Tick(float Dt)
 {
     Super::Tick(Dt);
+    if (bRace) { TickRace(Dt); return; }
     const double Now=GetWorld()->GetTimeSeconds();
     if (StartTimeS<0) StartTimeS=Now;
     const double T=Now-StartTimeS-StartDelayS;

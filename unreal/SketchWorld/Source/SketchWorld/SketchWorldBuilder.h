@@ -41,6 +41,9 @@ public:
     // True exactly once, when the pawn is within 1.5 m (XY) of the route goal; stores the time since the first call.
     bool UpdateGoal(const FVector& PawnLocationCm, double NowS);
     double GetGoalReachTimeS() const { return GoalReachTimeS; }
+    // R-33 race: world time (s) when the goal was reached, -1 before.
+    double GetGoalReachWorldS() const { return bGoalReached?GoalStartS+GoalReachTimeS:-1; }
+    const TArray<FVector2D>& GetRouteM() const { return RouteM; }
     // R-32: night = dim cold moonlight, low sky light, denser fog on the level's lights; day restores the stored values.
     void ApplyTimeOfDay(bool bNightMode);
     bool IsNight() const { return bNight; }

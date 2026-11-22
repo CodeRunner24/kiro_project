@@ -1,4 +1,5 @@
 """Tests for the Studio backend that need neither Reflex nor Unreal (R-16 launcher, R-18 timeline, R-19c choices)."""
+import json
 import os
 import sys
 import tempfile
@@ -68,6 +69,34 @@ class HumanInTheLoopTest(unittest.TestCase):
         self.assertEqual(entry["kind"], "play")
         self.assertIn("oyuncu kıyıda başlar", entry["text"])
         self.assertIn("water", entry["data"]["start_problem"])
+
+    def test_race_world_needs_a_playtest_and_passes_the_ghost(self):
+        """R-33: race_world refuses without a playtest of the current revision; with one it writes ppo_jump run 0 as the
+        ghost and launches the play window with -SketchGhosts=<abs> and -SketchRace (fake job result, no game window)."""
+        pipeline.create_world(self.sess)
+        with self.assertRaises(pipeline.ToolError):
+            pipeline.race_world(self.sess)
+        rev = pipeline.STORE.effective(pipeline.world_name(self.sess))["scene_revision"]
+        trace = [dict(simulation_time_s=0.9 + 0.1333 * i, position=[2.0 + i, 5.0, 0.9], velocity=[3.0, 0, 0], grounded=True) for i in range(3)]
+        result = dict(metadata=dict(seed=0), summary=[], results=[
+            dict(controller="reactive_jump", run=0, result="success", trace=trace),
+            dict(controller="ppo_jump", run=0, result="success", trace=trace)])
+        pipeline.record_timeline(self.sess, rev, "f" * 32, result)
+        with mock.patch.object(pipeline.JOBS, "status", return_value=dict(phase="completed", result=result)) as status, \
+                mock.patch.object(pipeline.subprocess, "Popen", return_value=mock.Mock(pid=99)) as popen, \
+                mock.patch.object(pipeline, "SCENES", Path(self.tmp.name)):
+            self.assertEqual(pipeline.race_world(self.sess), 99)
+        status.assert_called_once_with("f" * 32, include_trace=True)
+        cmd = popen.call_args.args[0]
+        ghost = self.sess.path("race_ghost.json").resolve()
+        self.assertIn(f"-SketchGhosts={ghost}", cmd)
+        self.assertIn("-SketchRace", cmd)
+        self.assertEqual(cmd[:-2], pipeline.play_command(f"studio_{self.sess.id}_play"))
+        doc = json.loads(ghost.read_text(encoding="utf-8"))
+        self.assertEqual(len(doc["ghosts"]), 1)
+        self.assertIn("job " + "f" * 32, doc["ghosts"][0]["label"])
+        self.assertEqual(doc["ghosts"][0]["samples"][0], [0.0, 2.0, 5.0, 0.9, 3.0, 0, 0, 1])
+        self.assertEqual(self.sess.read_log()[-1]["kind"], "race")
 
     def test_plan_revision_flags_a_shape_change(self):
         """R-12/R-13: a straight river redrawn curved is listed in revision_plan.json 'reshaped' (the Studio gates the apply on it)
