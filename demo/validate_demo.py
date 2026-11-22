@@ -163,7 +163,7 @@ def main():
             checks["banner_starts_with_recorded_demo"] = banner.startswith("Recorded demo")
             checks["banner_matches_data"] = banner == data["banner"]
             ids = [s["id"] for s in data["steps"]]
-            checks["stepper_has_all_steps"] = page.locator(".stepitem").count() == len(ids) == 9
+            checks["stepper_has_all_steps"] = page.locator(".stepitem").count() == len(ids)
             checks["four_bulbs"] = all(page.locator(f"#bulb-{b}").count() == 1 for b in ("draw", "life", "test", "fix")) \
                 and page.locator(".bulb").count() == 4
             checks["run_it_link"] = page.get_attribute("#run-it", "href") == data["run_it_url"]
@@ -182,21 +182,28 @@ def main():
                 results = page.evaluate("Array.from(document.querySelectorAll('#panel .result')).map(r => { const id = r.querySelector('.runid');"
                                         " const a = r.querySelector('a'); const m = r.querySelector('.rmeta');"
                                         " return [id ? id.textContent.trim() : '', a ? a.href : '', m ? m.textContent : ''] })")
-                videos = page.evaluate("Array.from(document.querySelectorAll('#panel video')).map(v => [v.querySelector('source').getAttribute('src'),"
-                                       f" v.canPlayType('{H264}'), v.getAttribute('poster') || '', v.getAttribute('preload'), v.controls])")
                 active = page.evaluate("Array.from(document.querySelectorAll('.stepitem.current')).map(b => b.id)")
                 st = page.evaluate(STATE)
                 aa = page.evaluate(CONTRAST)
                 video_checks = []
-                for k, (src, can_play, poster, preload, controls) in enumerate(videos):
+                for k, artifact in enumerate(step["artifacts"]):
+                    if artifact["kind"] != "video":
+                        continue
+                    if len(step["artifacts"]) > 1:
+                        page.click(f"#thumbs [data-art-index='{k}']")
+                    src, can_play, poster, preload, controls = page.locator("#panel video").evaluate(
+                        f"v => [v.querySelector('source').getAttribute('src'), v.canPlayType('{H264}'), "
+                        "v.getAttribute('poster') || '', v.getAttribute('preload'), v.controls]")
                     r = context.request.get(base + src)
                     body = r.body()
                     expected = data["files"][src[2:]]["bytes"]
                     # only try to decode when the browser says it can; otherwise the poster (contact sheet) is what the user sees
-                    playback = page.evaluate(PLAY, k) if can_play else None
+                    playback = page.evaluate(PLAY, 0) if can_play else None
                     video_checks.append({"src": src, "status": r.status, "bytes": len(body), "expected_bytes": expected,
                                          "can_play_h264": can_play, "poster": poster, "preload": preload, "controls": controls,
                                          "playback": playback})
+                if video_checks and len(step["artifacts"]) > 1:
+                    page.click("#thumbs [data-art-index='0']")
                 shot = OUT / f"{n:02d}_{sid}.png"
                 page.screenshot(path=str(shot), full_page=True)
                 mood = expected_mood(step)
@@ -212,7 +219,7 @@ def main():
                     "bulb_is_stage": st["bulbs_now"] == [f"bulb-{stage_of[sid]}"],
                     "images_present": all(a["url"] in st["img_srcs"] for a in step["artifacts"] if a["kind"] == "image"),
                     "images_loaded": all(w > 0 for _, w in imgs),
-                    "results_present": len(results) == len(step["facts"]) > 0,
+                    "results_present": len(results) == len(step["facts"]),
                     "every_result_has_run_id": all(rid for rid, _, _ in results),
                     # links pinned to the commit the demo was built from, so they show the same file content
                     "every_result_links_to_github": all(h.startswith(f"{data['repo_url']}/blob/{data['generated_from_commit']}/") for _, h, _ in results),
@@ -248,7 +255,7 @@ def main():
                     s_checks["lab_notes_open_shows_every_chip"] = len(chips) == len(step["facts"]) and all(chips)
                     extra["contrast_lab_notes_open"] = page.evaluate(CONTRAST)
                     s_checks["contrast_aa_lab_notes_open"] = extra["contrast_lab_notes_open"]["failing"] == 0
-                    page.screenshot(path=str(OUT / "07b_fall_lab_notes.png"), full_page=True)
+                    page.screenshot(path=str(OUT / f"{n:02d}b_fall_lab_notes.png"), full_page=True)
                     page.click("#lab-notes-toggle")
                     s_checks["lab_notes_close_again"] = page.evaluate("document.getElementById('lab-notes-body').hidden")
                 steps_out.append({"n": n, "step": sid, "screenshot": shot.name, "images": len(imgs), "results": len(results),

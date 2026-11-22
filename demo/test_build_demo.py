@@ -25,9 +25,10 @@ class ManifestTest(unittest.TestCase):
         tracked = set(subprocess.run(["git", "ls-files", "--", *files], cwd=B.ROOT, capture_output=True, text=True, encoding="utf-8").stdout.split())
         self.assertEqual([f for f in files if f not in tracked], [])
 
-    def test_nine_steps_of_the_loop(self):
+    def test_recorded_steps_in_order(self):
         self.assertEqual([s["id"] for s in self.m["steps"]],
-                         ["draw", "interpret", "confirm", "world", "playtest", "revise", "fall", "fix", "retest"])
+                         ["draw", "gallery", "interpret", "confirm", "world", "paper", "kiroween", "playtest",
+                          "revise", "fall", "ghosts", "training", "race", "fix", "retest"])
 
     def test_every_fact_resolves_and_formats(self):
         for s in self.m["steps"]:
@@ -93,10 +94,12 @@ class ManifestTest(unittest.TestCase):
                 if "hand drawing" in t:
                     self.assertRegex(t, r"not a hand drawing|No real hand drawing")
 
-    def test_four_stages_cover_the_nine_steps(self):  # R-29: the four header bulbs
+    def test_four_stages_cover_the_recorded_steps(self):
         self.assertEqual([(st["id"], st["title"], st["steps"]) for st in B.check_stages(self.m)],
-                         [("draw", "Draw", ["draw"]), ("life", "Bring to life", ["interpret", "confirm", "world"]),
-                          ("test", "Test", ["playtest", "revise", "fall"]), ("fix", "Fix", ["fix", "retest"])])
+                         [("draw", "Draw", ["draw", "gallery"]),
+                          ("life", "Bring to life", ["interpret", "confirm", "world", "paper", "kiroween"]),
+                          ("test", "Test", ["playtest", "revise", "fall", "ghosts", "training", "race"]),
+                          ("fix", "Fix", ["fix", "retest"])])
         bad = dict(self.m, stages=[{"id": "a", "title": "A", "steps": ["draw", "interpret"]}])
         with self.assertRaises(B.BuildError):
             B.check_stages(bad)
@@ -167,7 +170,7 @@ class BuildTest(unittest.TestCase):
             if data["commit_dates"]:  # commit dates are upper bounds and the banner says so
                 self.assertIn("on or before", data["banner"])
             disk = json.loads((out / "data.json").read_text(encoding="utf-8"))
-            self.assertEqual(len(disk["steps"]), 9)
+            self.assertEqual(len(disk["steps"]), len(B.load_manifest()["steps"]))
             self.assertEqual(len(disk["stages"]), 4)
             self.assertEqual([sid for st in disk["stages"] for sid in st["steps"]], [s["id"] for s in disk["steps"]])
             for s in disk["steps"]:

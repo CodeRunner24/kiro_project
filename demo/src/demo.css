@@ -11,16 +11,16 @@ a { color: #1F5FA8; }
 .banner { position: sticky; top: 0; z-index: 20; padding: 6px 16px; text-align: center; font-weight: 600; font-size: 13px; line-height: 1.35;
   color: #12406f; background: #e6f0fd; border-bottom: 2px solid #1F5FA8; }
 
-/* header: brand | copper pipe with the four bulbs and the nine recorded steps under them | run it yourself */
+/* header: brand | copper pipe with four bulbs and their recorded steps | run it yourself */
 .lab-head { gap: 28px; padding: 6px 28px 8px; }
 .lab-head .brand { width: 440px; flex: none; }
 .lab-head .apptitle { font-size: 27px; white-space: nowrap; }
 .lab-head .tagline { font-size: 12.5px; line-height: 1.3; margin-top: 3px; }
 .rail { max-width: none; align-items: flex-start; gap: 18px; }
 .rail .wire { left: 60px; right: 72px; top: 22px; }
-.stage { display: flex; flex-direction: column; align-items: center; gap: 4px; position: relative; z-index: 1; }
+.stage { display: flex; flex-direction: column; align-items: center; min-width: 0; gap: 4px; position: relative; z-index: 1; }
 .stage .bulb { width: auto; }
-.substeps { display: flex; gap: 4px; }
+.substeps { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
 .stepitem { font-family: Fredoka, sans-serif; font-size: 13px; font-weight: 600; color: var(--ink); background: #fff; border: 2px solid var(--line);
   border-radius: 999px; padding: 1px 9px; cursor: pointer; white-space: nowrap; }
 .stepitem:hover { border-color: var(--green); }
@@ -47,6 +47,7 @@ a { color: #1F5FA8; }
 
 /* big media | one card */
 .b-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 22px; align-items: start; }
+#panel[data-step="fall"] .b-grid { grid-template-columns: minmax(0, 1fr) 388px; }
 .mediacol { min-width: 0; }
 .fig { margin: 0; }
 .fig .media-frame img, .fig .media-frame video { max-height: 410px; object-fit: contain; background: #fff; }

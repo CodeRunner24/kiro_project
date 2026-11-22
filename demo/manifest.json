@@ -15,9 +15,9 @@
   ],
   "controller_note": "ppo / ppo_jump: learned policy (frozen). reactive / reactive_jump: hand-written reference, not RL.",
   "stages": [
-    {"id": "draw", "title": "Draw", "steps": ["draw"]},
-    {"id": "life", "title": "Bring to life", "steps": ["interpret", "confirm", "world"]},
-    {"id": "test", "title": "Test", "steps": ["playtest", "revise", "fall"]},
+    {"id": "draw", "title": "Draw", "steps": ["draw", "gallery"]},
+    {"id": "life", "title": "Bring to life", "steps": ["interpret", "confirm", "world", "paper", "kiroween"]},
+    {"id": "test", "title": "Test", "steps": ["playtest", "revise", "fall", "ghosts", "training", "race"]},
     {"id": "fix", "title": "Fix", "steps": ["fix", "retest"]}
   ],
   "steps": [
@@ -38,6 +38,20 @@
          "source": "report_drawing_2 scene.json (CV extraction output; no run ID)", "recorded": "commit"},
         {"label": "Source image made by", "file": "experiments/report_drawing_2/artifacts/scene.json", "pointer": "/source_image/made_by", "format": "text",
          "source": "report_drawing_2 scene.json (CV extraction output; no run ID)", "recorded": "commit"}
+      ]
+    },
+    {
+      "id": "gallery", "title": "Gallery", "parts": [],
+      "bubble": {"lead": "Pick a map", "text": "Switch between the recorded drawings and an Unreal render.", "values": {}},
+      "text": "Browse maps with a wider river, a curved river, a handwritten-style legend or a moon marker. The drawings were made by code.",
+      "notes": [], "facts": [],
+      "artifacts": [
+        {"path": "experiments/report_drawing_2/artifacts/drawing.png", "kind": "image", "label": "Drawing 2 (synthetic, code-drawn)", "source": "Drawing 2 input", "recorded": "commit"},
+        {"path": "experiments/report_drawing_2/artifacts/drawing_b.png", "kind": "image", "label": "Drawing 2-B, wider river (synthetic, code-drawn)", "source": "Drawing 2-B input", "recorded": "commit"},
+        {"path": "experiments/drawing_3/artifacts/drawing.png", "kind": "image", "label": "Drawing 3, with legend (synthetic, code-drawn)", "source": "Drawing 3 input", "recorded": "commit"},
+        {"path": "experiments/drawing_v3/artifacts/drawing_v3_a.png", "kind": "image", "label": "V3-A curved river (synthetic, code-drawn)", "source": "V3-A input", "recorded": "commit"},
+        {"path": "experiments/variants/artifacts/variants_v1_perspective/revision_unreal.png", "kind": "image", "label": "Variants V1 Unreal render", "source": "Variants V1 fixture", "recorded": "commit"},
+        {"path": "experiments/kiroween_theme/artifacts/drawing_kiroween.png", "kind": "image", "label": "Kiroween drawing (code-drawn)", "source": "Kiroween experiment input", "recorded": "commit"}
       ]
     },
     {
@@ -160,6 +174,29 @@
          "run_id": {"file": "experiments/editor_live/artifacts/results.json", "template": "{/world} r{/r1/store_revision} · {/started_utc}"},
          "recorded": {"file": "experiments/editor_live/artifacts/results.json", "pointer": "/started_utc"}}
       ]
+    },
+    {
+      "id": "paper", "title": "Paper-to-world", "parts": ["cv", "unreal"],
+      "bubble": {"lead": "The tree stays", "text": "Tree preserved across the drawing revision: {saved}.", "values": {"saved": {"file": "experiments/paper_to_world/artifacts/drawing_2/run.json", "pointer": "/tree_survived", "format": "bool"}}},
+      "text": "Fast CV builds and revises a scene from two code-drawn inputs. The experiment script places a tree that persists in the effective scene after the revision.",
+      "notes": ["A run with real photos is still pending."],
+      "artifacts": [
+        {"path": "experiments/paper_to_world/artifacts/drawing_2/render_r1.png", "kind": "image", "label": "Drawing 2, Unreal revision 1 (code-drawn input)", "run_id": {"file": "experiments/paper_to_world/artifacts/drawing_2/run.json", "template": "{/steps/playtest_r1/job_id}"}, "recorded": "commit"},
+        {"path": "experiments/paper_to_world/artifacts/drawing_2/render_r2.png", "kind": "image", "label": "Drawing 2-B, Unreal revision 2 with the tree (code-drawn input)", "run_id": {"file": "experiments/paper_to_world/artifacts/drawing_2/run.json", "template": "{/steps/playtest_r2/job_id}"}, "recorded": "commit"}
+      ],
+      "facts": [{"label": "Placed tree preserved", "file": "experiments/paper_to_world/artifacts/drawing_2/run.json", "pointer": "/tree_survived", "format": "bool", "run_id": {"file": "experiments/paper_to_world/artifacts/drawing_2/run.json", "template": "{/steps/playtest_r2/job_id}"}, "recorded": "commit"}]
+    },
+    {
+      "id": "kiroween", "title": "Kiroween", "parts": ["cv", "unreal"],
+      "bubble": {"lead": "Moonrise", "text": "The moon marker sets the world to {theme}.", "values": {"theme": {"file": "experiments/kiroween_theme/artifacts/world_summary.json", "pointer": "/time_of_day", "format": "text"}}},
+      "text": "A yellow circle in the code-drawn map switches Unreal to night lighting. The haunted variant adds crooked trees and cemetery assets.",
+      "notes": [],
+      "artifacts": [
+        {"path": "experiments/kiroween_theme/artifacts/renders/day.png", "kind": "image", "label": "Day render", "run_id": {"file": "experiments/kiroween_theme/artifacts/renders/renders.json", "template": "Scene {/day/scene_sha256:12}"}, "recorded": "commit"},
+        {"path": "experiments/kiroween_theme/artifacts/renders/night.png", "kind": "image", "label": "Moon-triggered night render", "run_id": {"file": "experiments/kiroween_theme/artifacts/renders/renders.json", "template": "Scene {/night/scene_sha256:12}"}, "recorded": "commit"},
+        {"path": "experiments/kiroween_theme/artifacts/renders/night_haunted.png", "kind": "image", "label": "Haunted night render", "run_id": {"file": "experiments/kiroween_theme/artifacts/renders/renders.json", "template": "Scene {/night_haunted/scene_sha256:12}"}, "recorded": "commit"}
+      ],
+      "facts": [{"label": "Haunted scene lighting", "file": "experiments/kiroween_theme/artifacts/world_summary.json", "pointer": "/time_of_day", "format": "text", "run_id": {"file": "experiments/kiroween_theme/artifacts/world_summary.json", "template": "Scene {/effective_scene_sha256:12}"}, "recorded": "commit"}]
     },
     {
       "id": "playtest",
@@ -308,6 +345,36 @@
         {"label": "Single-run playtest after the revision: ppo (walking) floors walked", "file": "experiments/report_drawing_2/artifacts/revision_b/loop.json", "pointer": "/4/result/0/floor_sequence", "format": "join",
          "source": "revision_loop.py output revision_b/loop.json (scripted loop on world drawing_rev_b; no run ID)", "recorded": "commit"}
       ]
+    },
+    {
+      "id": "ghosts", "title": "Ghost replays", "parts": ["unreal", "ppo"],
+      "bubble": {"lead": "Follow the footprints", "text": "PPO before the fix: {before}. After the fix: {after}.", "values": {"before": {"file": "experiments/ghost_runners/artifacts/r2_ghosts/record.json", "pointer": "/label", "format": "text"}, "after": {"file": "experiments/ghost_runners/artifacts/r3_ghosts/record.json", "pointer": "/label", "format": "text"}}},
+      "text": "Unreal replays previously recorded learned PPO trajectories on the short bridge and then on the extended bridge.",
+      "notes": ["Each replay shows the recorded runs from one revision of Drawing 2-B."],
+      "artifacts": [
+        {"path": "experiments/ghost_runners/artifacts/r2_ghosts/r2_ghosts.mp4", "poster": "experiments/ghost_runners/artifacts/r2_ghosts/contact_sheet.png", "kind": "video", "label": "Before the fix: Drawing 2-B revision 2", "run_id": {"file": "experiments/ghost_runners/artifacts/r2_ghosts/record.json", "template": "{/job}"}, "recorded": "commit"},
+        {"path": "experiments/ghost_runners/artifacts/r3_ghosts/r3_ghosts.mp4", "poster": "experiments/ghost_runners/artifacts/r3_ghosts/contact_sheet.png", "kind": "video", "label": "After the fix: Drawing 2-B revision 3", "run_id": {"file": "experiments/ghost_runners/artifacts/r3_ghosts/record.json", "template": "{/job}"}, "recorded": "commit"}
+      ],
+      "facts": [
+        {"label": "PPO before the fix", "file": "experiments/ghost_runners/artifacts/r2_ghosts/record.json", "pointer": "/label", "format": "text", "run_id": {"file": "experiments/ghost_runners/artifacts/r2_ghosts/record.json", "template": "{/job}"}, "recorded": "commit"},
+        {"label": "PPO after the fix", "file": "experiments/ghost_runners/artifacts/r3_ghosts/record.json", "pointer": "/label", "format": "text", "run_id": {"file": "experiments/ghost_runners/artifacts/r3_ghosts/record.json", "template": "{/job}"}, "recorded": "commit"}
+      ]
+    },
+    {
+      "id": "training", "title": "Training replay", "parts": ["unreal", "ppo"],
+      "bubble": {"lead": "See where it learned to jump", "text": "Matched starts make the checkpoint runs comparable on this fixture.", "values": {}},
+      "text": "Earlier walking checkpoints and later jump-capable policies are evaluated on the same code-written gap-bridge fixture. This time-lapse shows run 0 for each checkpoint.",
+      "notes": ["The jump policy used behavior cloning from the hand-written reference (not RL). The time-lapse compares checkpoints on one route."],
+      "artifacts": [{"path": "experiments/training_timelapse/artifacts/timelapse.mp4", "poster": "experiments/training_timelapse/artifacts/timelapse_sheet.png", "kind": "video", "label": "Gap bridge · checkpoint time-lapse", "run_id": {"file": "experiments/training_timelapse/artifacts/summary.json", "template": "Scene {/scene_sha256:12} · seed {/seed}"}, "recorded": "commit"}],
+      "facts": [{"label": "Runs per checkpoint", "file": "experiments/training_timelapse/artifacts/summary.json", "pointer": "/runs_per_checkpoint", "format": "number", "run_id": {"file": "experiments/training_timelapse/artifacts/summary.json", "template": "Scene {/scene_sha256:12} · seed {/seed}"}, "recorded": "commit"}]
+    },
+    {
+      "id": "race", "title": "Race the tester", "parts": ["unreal", "ppo"],
+      "bubble": {"lead": "First movement starts the clock", "text": "The player slot is scripted in this race. Compare its finish with the recorded ghost.", "values": {}},
+      "text": "A scripted walk probe and a replay of PPO run 0 cross the same world. The game compares elapsed time once the player reaches the goal or the race limit expires.",
+      "notes": ["A human race recording is still pending."],
+      "artifacts": [{"path": "experiments/race_tester/artifacts/result_frame.png", "kind": "image", "label": "Scripted walk probe alongside the recorded PPO ghost", "run_id": {"file": "experiments/race_tester/artifacts/race.json", "template": "{/job}"}, "recorded": "commit"}],
+      "facts": [{"label": "Unreal result line", "file": "experiments/race_tester/artifacts/race.json", "pointer": "/race_line", "format": "text", "run_id": {"file": "experiments/race_tester/artifacts/race.json", "template": "{/job}"}, "recorded": "commit"}]
     },
     {
       "id": "fix",
