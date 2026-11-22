@@ -1,7 +1,7 @@
 {
  "requirement": "R-27, R-29",
  "ok": true,
- "date": "2026-11-22 21:49:22",
+ "date": "2026-11-22 22:00:12",
  "url": "http://127.0.0.1:8790/kiro_project/",
  "port": 8790,
  "browser": "Playwright Chromium 151.0.7922.34 (headless, new browser + new context, no storage)",
@@ -9,7 +9,7 @@
   1600,
   1000
  ],
- "built_from_commit": "87ad5515d97d5e239b1955761d45b3e9bff39bd9",
+ "built_from_commit": "44e502ee9f0d966e74292a7baeb2b55e929cafe2",
  "banner": "Recorded demo: results from real runs, run IDs shown. Timestamps inside the run files: 2026-11-18, 2026-11-19 and 2026-11-20. Files without one were recorded on or before the date of the commit that added them (2026-11-19, 2026-11-21 and 2026-11-22).",
  "checks_passed": 345,
  "checks_total": 345,
@@ -362,9 +362,9 @@
  },
  "counts": {
   "steps": 16,
-  "images": 68,
+  "images": 67,
   "results": 78,
-  "videos": 5
+  "videos": 6
  },
  "h264_can_play_type": [
   "probably"
@@ -940,7 +940,7 @@
       "duration_s": 6.266667,
       "width": 1280,
       "height": 720,
-      "played_to_s": 0.52583
+      "played_to_s": 0.526697
      }
     }
    ],
@@ -1047,7 +1047,7 @@
       "duration_s": 12.2,
       "width": 960,
       "height": 720,
-      "played_to_s": 0.519349
+      "played_to_s": 0.508636
      }
     },
     {
@@ -1063,7 +1063,7 @@
       "duration_s": 12.2,
       "width": 960,
       "height": 720,
-      "played_to_s": 0.536647
+      "played_to_s": 0.520013
      }
     }
    ],
@@ -1141,7 +1141,7 @@
       "duration_s": 42.5,
       "width": 960,
       "height": 720,
-      "played_to_s": 0.538118
+      "played_to_s": 0.528857
      }
     }
    ],
@@ -1203,9 +1203,26 @@
    "n": 13,
    "step": "race",
    "screenshot": "13_race.png",
-   "images": 2,
+   "images": 1,
    "results": 1,
-   "videos": [],
+   "videos": [
+    {
+     "src": "a/experiments/race_tester/artifacts/race_smoke.mp4",
+     "status": 200,
+     "bytes": 1468478,
+     "expected_bytes": 1468478,
+     "can_play_h264": "probably",
+     "poster": "a/experiments/race_tester/artifacts/result_frame.png",
+     "preload": "metadata",
+     "controls": true,
+     "playback": {
+      "duration_s": 11.866667,
+      "width": 1280,
+      "height": 720,
+      "played_to_s": 0.551901
+     }
+    }
+   ],
    "state": {
     "bulbs_now": [
      "bulb-test"
@@ -1341,7 +1358,7 @@
       "duration_s": 12.533333,
       "width": 1280,
       "height": 720,
-      "played_to_s": 0.519419
+      "played_to_s": 0.5295
      }
     }
    ],
@@ -1487,17 +1504,17 @@
    "error": "net::ERR_ABORTED"
   },
   {
-   "url": "http://127.0.0.1:8790/kiro_project/a/experiments/ghost_runners/artifacts/r3_ghosts/r3_ghosts.mp4",
-   "error": "net::ERR_ABORTED"
-  },
-  {
    "url": "http://127.0.0.1:8790/kiro_project/a/experiments/rl_video_character/artifacts/revb_r3_bridge_fixed/revb_r3_bridge_fixed.mp4",
    "error": "net::ERR_ABORTED"
   },
   {
    "url": "http://127.0.0.1:8790/kiro_project/a/experiments/rl_video_character/artifacts/revb_r2_wide_river/revb_r2_wide_river.mp4",
    "error": "net::ERR_ABORTED"
+  },
+  {
+   "url": "http://127.0.0.1:8790/kiro_project/a/experiments/race_tester/artifacts/race_smoke.mp4",
+   "error": "net::ERR_ABORTED"
   }
  ],
- "wall_s": 13.8
+ "wall_s": 14.5
 }

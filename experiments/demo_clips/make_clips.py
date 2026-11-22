@@ -56,7 +56,11 @@ def shots():
     training = EXP / "training_timelapse/artifacts"
     train = doc(training / "summary.json")
     drawing = EXP / "report_drawing_2/artifacts/drawing.png"
+    live = OUT / "studio_live.json"
+    studio = doc(live) if live.is_file() else None
     yield "drawing", drawing, 5, "Sketch World | Drawing 2, made by code", []
+    if studio:
+        yield "world_lightning", OUT / studio["file"], 1.6, "Build the world | Live Studio capture", [studio["job_ids"][0]], 1.4
     yield "paper_r1", paper / "render_r1.png", 5, "Fast CV to Unreal | Drawing 2, revision 1", [paper_run["steps"]["playtest_r1"]["job_id"]]
     yield "paper_r2", paper / "render_r2.png", 5, "Fast CV revision | The placed tree survives", [paper_run["steps"]["playtest_r2"]["job_id"]]
     yield "paper_tree", paper / "v2_overlay_tree.png", 4, "The placed tree in the revised map", [paper_run["steps"]["playtest_r2"]["job_id"]]
@@ -66,11 +70,9 @@ def shots():
     yield "ghosts_r2", ROOT / r2["video"], 12.2, f"Short bridge | PPO replay: {r2['label']}", [r2["job"]]
     yield "ghosts_r3", ROOT / r3["video"], 12.2, f"Extended bridge | PPO replay: {r3['label']}", [r3["job"]]
     yield "training", ROOT / train["video"], train["video_duration_s"], "Checkpoint time-lapse | One gap-bridge fixture", [train["scene_sha256"]]
-    yield "race", race / "result_frame.png", 6, (
-        f"Scripted walk probe {race_run['player_s']} s | Recorded PPO ghost {race_run['ghost_s']} s"), [race_run["job"]]
-    live = OUT / "studio_live.json"
-    if live.is_file():
-        studio = doc(live)
+    yield "race", race / "race_smoke.mp4", 6, (
+        f"Scripted walk probe {race_run['player_s']} s | Recorded PPO ghost {race_run['ghost_s']} s"), [race_run["job"]], 5.8
+    if studio:
         yield "studio", OUT / studio["file"], 36, "Studio run | Fast CV, fall, bridge fix and retest (sped up)", studio["job_ids"]
         yield "studio_fix_hold", OUT / "studio_fix.png", 5, "Review the bridge extension in Studio", [studio["job_ids"][1]]
         yield "studio_retest_hold", OUT / "studio_retest.png", 5, "Live Studio retest | Both controllers cross", [studio["job_ids"][2]]
@@ -90,6 +92,11 @@ def shots():
             caption = (f"Codex MCP {side} | PPO {ppo['successes']}/{ppo['runs']}, "
                        f"reference {reference['successes']}/{reference['runs']} | seed {results['seed']}")
             yield f"codex_{side}", mcp / f"{side}_result.png", 5, caption, [run["job_id"]]
+    developer = ROOT / "apps/studio/validation/playtest_export_20261122"
+    if (developer / "replay_comparison.json").is_file():
+        result = doc(developer / "replay_comparison.json")
+        yield "developer_replay", developer / "replay_terminal.png", 5, "Export, rerun and compare a level test from the terminal", [
+            result["before_job"], result["after_job"]]
 
 
 def render_shot(shot, scratch):

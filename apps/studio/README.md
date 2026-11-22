@@ -9,6 +9,17 @@ python apps/studio/validate_r20.py    # R-20 bridge extension kept across a revi
 python apps/studio/make_thumbnails.py # re-capture the variant card thumbnails (needs the SketchWorld editor open)
 ```
 
+After a playtest, open **Lab notes → Export playtest** to save the exact tested scene, route, seed, policy hashes and recorded outcomes. Re-run the downloaded JSON using the local Unreal installation:
+
+```powershell
+python -u apps/world_mcp/playtest_bundle.py path/to/level-r2-playtest.json
+python -u apps/world_mcp/playtest_bundle.py path/to/level-r3-playtest.json --compare path/to/level-r2-playtest.json
+```
+
+The second command reruns the candidate revision and compares against the baseline's recorded scores. The terminal prints the Unreal job ID, progress and per-controller counts. The job folder contains `comparison.json`, `result.json` and the route plot. Comparison checks settings and fingerprints, and reports whether the sampled starts match. Bundles for the shipped frozen controllers can be shared with another checkout that has matching policy files.
+
+The 22 Nov 2026 developer replay used [Studio's r2 export](validation/playtest_export_20261122/playtest_r2.json) and [r3 export](validation/playtest_export_20261122/playtest_r3.json). With the same sampled starts and seed 0, the Unreal replay produced 10/10 crossings for each controller against 0/10 on the recorded r2 baseline. [Comparison JSON](validation/playtest_export_20261122/replay_comparison.json) · [Unreal route plot](validation/playtest_export_20261122/replay_result.png)
+
 `validate_ui.py` … `validate_ui5.py` target the pre-R-29 UI (Interpret / Build world panels, stepper, header parts) and are kept as history; they do not run against the R-29 Studio.
 
 Look (R-29, concept M chosen by the user on 19 Nov 2026 from the mockups in `docs/design/ui_concepts_r29/`: concept B's monster, concept A's light lab, concept C's crossing meter; light, not dark). A light tiled lab wall (`#EEF2E6`, 64 px tiles), a white header with a copper pipe and four glass step bulbs (Draw, Bring to life, Test, Fix: done = green ✓, current = yellow glow, later = grey), the title in Creepster, all UI text in Fredoka and the monster's speech bubble in Patrick Hand (all SIL OFL 1.1, `assets/fonts/`). Shared styles and drawings (monster, head, bolt, gauge dial) are in `assets/lab/` and are used by the recorded demo too; `assets/studio.css` holds the Studio layout only. Every visible enabled text element passes WCAG AA contrast in `validate_ui6.py`.

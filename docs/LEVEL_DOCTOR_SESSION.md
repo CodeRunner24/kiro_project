@@ -1,6 +1,6 @@
 # R-34 · Record the Level Doctor session
 
-From the repository root, create the test world:
+Use `doctor_2b_user` if it already exists at revision 2 with the drawn bridge. To prepare it from a fresh checkout, run this from the repository root:
 
 ```powershell
 python experiments/kiro_level_doctor/prepare_world.py

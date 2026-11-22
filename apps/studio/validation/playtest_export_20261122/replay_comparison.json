@@ -1,0 +1,22 @@
+{
+  "before_job": "bfa36690d5ab447bb0c01e887443cb12",
+  "after_job": "75c99f340411402386ca7006e19bc561",
+  "seed": 0,
+  "before_scene_sha256": "2d5a872030bde586946457ece2da5fa3a6d2a1a400c2e9b6a947ccd07b8163be",
+  "after_scene_sha256": "a6242f6bfd08ca596f88f04b5c4d6a6e6f0981b912407c330bcc0df253fade0e",
+  "same_sampled_starts": true,
+  "controllers": [
+    {
+      "controller": "ppo_jump",
+      "before": 0,
+      "after": 10,
+      "runs": 10
+    },
+    {
+      "controller": "reactive_jump",
+      "before": 0,
+      "after": 10,
+      "runs": 10
+    }
+  ]
+}

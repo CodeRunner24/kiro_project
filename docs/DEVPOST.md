@@ -24,7 +24,7 @@ A bridge could look short even when the collider reached the banks. We measured 
 
 ## Accomplishments and what we learned
 
-Repository checks on 22 Nov 2026 passed with 98 scenes (25 tracked fixtures and 73 Studio runtime scenes), 0 scene problems and 178 Python tests across 9 folders.
+Repository checks on 22 Nov 2026 passed with 104 scenes (25 tracked fixtures and 79 Studio runtime scenes), 0 scene problems and 180 Python tests across 9 folders.
 
 The Drawing 2-B experiment kept a previously placed tree in the revised Unreal fixture. A separate race smoke test put a scripted player beside PPO run 0 from job `bc13ea0addc646198101b477b041df22`, where the recorded finish times were 9.83 s and 10.00 s. The result is specific to that route and recorded ghost. [Tree revision](../experiments/paper_to_world/README.md) · [Race](../experiments/race_tester/README.md)
 

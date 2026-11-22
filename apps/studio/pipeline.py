@@ -27,6 +27,7 @@ from revision import diff  # noqa: E402
 from legend import add_reason  # noqa: E402
 from world_store import WorldStore, ToolError, bridge_checks, river_bank_polygon  # noqa: E402
 from playtest import Playtests, start_problem  # noqa: E402
+from playtest_bundle import export_playtest  # noqa: E402
 from kiro_checks import validate_scene, VARIANTS, OUTLINE_TYPES  # noqa: E402
 
 SCENES = ROOT / "unreal/SketchWorld/Content/Scenes"
@@ -569,24 +570,35 @@ def race_world(sess):
     """'Race the tester' (R-33): play the effective world next to the learned tester's recorded run 0 of the latest playtest
     of the current revision (-SketchGhosts + -SketchRace). Returns the pid."""
     scene = STORE.effective(world_name(sess)); revision = scene["scene_revision"]
-    p = sess.path("timeline.json")
-    entry = next((x for x in (json.loads(p.read_text(encoding="utf-8")) if p.exists() else []) if x["revision"] == revision), None)
-    if entry is None:
-        raise ToolError(f"r{revision} için henüz test yok: önce test et")
-    status = JOBS.status(entry["job"], include_trace=True)
+    job = current_playtest_job(sess, revision)
+    status = JOBS.status(job, include_trace=True)
     if "result" not in status:
-        raise ToolError(f"Test sonucu okunamadı (job {entry['job']}, {status.get('phase')})")
+        raise ToolError(f"Test sonucu okunamadı (job {job}, {status.get('phase')})")
     ghost = sess.path("race_ghost.json")
-    ghost.write_text(json.dumps(race_ghost(status["result"], entry["job"])), encoding="utf-8")
+    ghost.write_text(json.dumps(race_ghost(status["result"], job)), encoding="utf-8")
     fixture = f"studio_{sess.id}_play"
     (SCENES / f"{fixture}.json").write_text(json.dumps({**scene, "scene_revision": 1, "base_revision": 0}, ensure_ascii=False), encoding="utf-8")
     proc = subprocess.Popen(play_command(fixture) + [f"-SketchGhosts={ghost.resolve()}", "-SketchRace"])
-    sess.log("race", f"Yarış penceresi açıldı (r{revision}, hayalet: ppo_jump koşu 0, job {entry['job']})", pid=proc.pid,
-             fixture=fixture, job=entry["job"])
+    sess.log("race", f"Yarış penceresi açıldı (r{revision}, hayalet: ppo_jump koşu 0, job {job})", pid=proc.pid,
+             fixture=fixture, job=job)
     return proc.pid
 
 
 # ---------- 4. playtest ----------
+def current_playtest_job(sess, revision):
+    path = sess.path("timeline.json")
+    entries = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    for entry in entries:
+        if entry["revision"] == revision:
+            return entry["job"]
+    raise ToolError(f"r{revision} için henüz test yok: önce test et")
+
+
+def export_current_playtest(sess):
+    revision = STORE.revision(world_name(sess))
+    return export_playtest(JOBS, current_playtest_job(sess, revision))
+
+
 def _route(sess):
     route = json.loads(sess.path("scene.json").read_text(encoding="utf-8")).get("route_m") or []
     if len(route) < 2:

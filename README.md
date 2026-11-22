@@ -39,7 +39,7 @@ Level designers and hobby game makers think in sketches, but turning a sketch in
 
 ## Measured results
 
-Repository checks on 22 Nov 2026 passed with 98 scenes (25 tracked fixtures and 73 Studio runtime scenes), 0 scene problems and 178 Python tests across 9 folders.
+Repository checks on 22 Nov 2026 passed with 104 scenes (25 tracked fixtures and 79 Studio runtime scenes), 0 scene problems and 180 Python tests across 9 folders.
 
 Every number below is one recorded run unless a count is given. Inputs are code-drawn test maps and one synthetic phone-style photo; tests on real hand drawings and phone photos are in progress.
 
@@ -99,6 +99,7 @@ Full reports with embedded images (Turkish, open offline): overnight work [`expe
 - **Race the tester.** Playtest the current revision in Studio and use **Race the tester**. In the Unreal smoke run, the scripted player finished in 9.83 s beside the 10.00 s recorded PPO ghost from job `bc13ea0addc646198101b477b041df22`, seed 0, run 0. [Race report](experiments/race_tester/README.md)
 - **Bridge repair through MCP.** Codex previewed and applied the user's approved patch to Drawing 2-B. PPO went from 6/10 to 10/10 and the hand-written reference from 5/10 to 10/10, both on seed 0. The Kiro custom-agent recording is ready to run separately. [Codex MCP evidence](experiments/kiro_level_doctor/README.md) · [Kiro recording steps](docs/LEVEL_DOCTOR_SESSION.md)
 - **Demo video.** The silent, captioned draft combines recorded Unreal footage with a live Studio capture. [Draft and shot sheet](experiments/demo_clips/README.md)
+- **Repeatable playtests.** Studio exports the tested scene, seed, route and policy fingerprints. The local CLI reruns that exact snapshot in Unreal and can compare it against an earlier export. [Studio export and replay commands](apps/studio/README.md)
 
 ## Prior work
 

@@ -12,6 +12,7 @@ Bu plan kullanıcının dış mekân fikrine aittir: arazi, orman, nehir, yol, e
 - [x] R-27: Codex MCP onaylı yeniden test adımıyla kayıtlı demo 16 adım. Chromium 342/342 kontrol ve 0 sayfa hatası.
 - [x] R-22: İngilizce altyazılı sessiz video taslağı 162,7 sn. Studio kaydı ve Codex MCP öncesi/sonrası grafiklerini içeriyor. Studio seed 0, 10 koşu/kontrolcü: revizyon 2 her iki kontrolcü 0/10 (`bde08641`), revizyon 3 her iki kontrolcü 10/10 (`d5596601`).
 - [x] R-35: MIT metni, Devpost taslağı ve Kiro kanıt özeti hazır. Kullanıcının tamamlayacağı kayıt ve yayın işleri `docs/USER_TODO.md` içinde.
+- [x] Studio playtest dışa aktarma ve yerel Unreal replay: r2 ve r3 JSON paketleri indirildi, `--compare` ile seed 0 ve aynı başlangıç noktalarında iki kontrolcü de 0/10 → 10/10. Replay job `75c99f340411402386ca7006e19bc561`.
 
 ## İlk C++ MVP ilerlemesi
 

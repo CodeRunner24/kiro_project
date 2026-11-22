@@ -1,0 +1,748 @@
+{
+  "format": "sketch-world-playtest-v1",
+  "job_id": "bfa36690d5ab447bb0c01e887443cb12",
+  "world": "studio_af7bb124af",
+  "revision": 2,
+  "scene": {
+    "schema_version": 3,
+    "scene_revision": 2,
+    "base_revision": 1,
+    "units": "meters",
+    "world_size_m": [
+      60.0,
+      40.0
+    ],
+    "image_mapping": {
+      "image_size_px": [
+        1000,
+        750
+      ],
+      "origin": "top_left",
+      "image_x_to_world": "X",
+      "image_y_to_world": "Y",
+      "height_axis": "Z",
+      "preserve_aspect_ratio": false
+    },
+    "scale_source": "studio",
+    "original_prompt": "",
+    "source_image": {},
+    "description": "Generated from a drawing: CV geometry, model semantics.",
+    "entities": [
+      {
+        "id": "terrain_1",
+        "type": "terrain",
+        "center_m": [
+          30.0,
+          20.0,
+          0.0
+        ],
+        "size_m": [
+          60.0,
+          40.0,
+          1.0
+        ],
+        "material_type": "grass",
+        "drawing_color": "paper",
+        "description": "Ground covering the declared world.",
+        "provenance": {
+          "geometry": "declared world size"
+        },
+        "needs_confirmation": false,
+        "confirmation_reason": ""
+      },
+      {
+        "id": "river_1",
+        "type": "river",
+        "center_m": [
+          25.815,
+          20.0,
+          0.0
+        ],
+        "size_m": [
+          21.75,
+          40.0,
+          0.2
+        ],
+        "path_m": [
+          [
+            26.07,
+            0.0
+          ],
+          [
+            26.79,
+            3.733
+          ],
+          [
+            26.76,
+            6.933
+          ],
+          [
+            24.18,
+            17.493
+          ],
+          [
+            24.81,
+            18.027
+          ],
+          [
+            27.21,
+            29.76
+          ],
+          [
+            24.87,
+            37.76
+          ],
+          [
+            24.78,
+            40.0
+          ]
+        ],
+        "width_m": 18.72,
+        "material_type": "water",
+        "drawing_color": "blue",
+        "description": "",
+        "provenance": {
+          "geometry": "cv: per-row centerline polyline, constant width (median)"
+        },
+        "needs_confirmation": false,
+        "confirmation_reason": ""
+      },
+      {
+        "id": "bridge_1",
+        "type": "bridge",
+        "center_m": [
+          25.77,
+          15.973,
+          0.0
+        ],
+        "size_m": [
+          13.541,
+          2.28,
+          0.4
+        ],
+        "material_type": "wood",
+        "drawing_color": "tan",
+        "description": "",
+        "yaw_deg": 10.01,
+        "provenance": {
+          "geometry": "cv: min-area rectangle of tan deck crossing the river"
+        },
+        "needs_confirmation": false,
+        "confirmation_reason": ""
+      },
+      {
+        "id": "house_1",
+        "type": "house",
+        "center_m": [
+          52.83,
+          21.28,
+          0.0
+        ],
+        "size_m": [
+          5.82,
+          6.827,
+          3.0
+        ],
+        "material_type": "brick",
+        "drawing_color": "yellow",
+        "description": "",
+        "provenance": {
+          "geometry": "cv: bbox of yellow walls + roof; footprint from an elevation icon",
+          "height": "app default 3 m"
+        },
+        "needs_confirmation": false,
+        "confirmation_reason": ""
+      },
+      {
+        "id": "house_2",
+        "type": "house",
+        "center_m": [
+          49.23,
+          6.88,
+          0.0
+        ],
+        "size_m": [
+          5.82,
+          6.827,
+          3.0
+        ],
+        "material_type": "brick",
+        "drawing_color": "yellow",
+        "description": "",
+        "provenance": {
+          "geometry": "cv: bbox of yellow walls + roof; footprint from an elevation icon",
+          "height": "app default 3 m"
+        },
+        "needs_confirmation": false,
+        "confirmation_reason": ""
+      },
+      {
+        "id": "forest_1",
+        "type": "forest",
+        "center_m": [
+          10.26,
+          29.92,
+          0.0
+        ],
+        "size_m": [
+          15.96,
+          12.053,
+          6.0
+        ],
+        "material_type": "grass",
+        "drawing_color": "green",
+        "description": "",
+        "provenance": {
+          "geometry": "cv: bbox of green region; trees placed by seeded density in Unreal"
+        },
+        "needs_confirmation": false,
+        "confirmation_reason": ""
+      },
+      {
+        "id": "road_1",
+        "type": "road",
+        "center_m": [
+          41.04,
+          13.974,
+          0.0
+        ],
+        "size_m": [
+          12.6,
+          6.293,
+          0.04
+        ],
+        "path_m": [
+          [
+            34.74,
+            16.96
+          ],
+          [
+            35.76,
+            17.12
+          ],
+          [
+            37.92,
+            17.067
+          ],
+          [
+            41.94,
+            16.0
+          ],
+          [
+            47.34,
+            10.827
+          ]
+        ],
+        "width_m": 1.367,
+        "material_type": "mud",
+        "drawing_color": "brown",
+        "description": "",
+        "provenance": {
+          "geometry": "cv: skeleton centerline of brown stroke, width = area / length"
+        },
+        "needs_confirmation": false,
+        "confirmation_reason": ""
+      }
+    ],
+    "route_m": [
+      [
+        2.46,
+        17.6
+      ],
+      [
+        9.06,
+        15.947
+      ],
+      [
+        14.76,
+        14.933
+      ],
+      [
+        19.32,
+        15.04
+      ],
+      [
+        32.28,
+        17.013
+      ],
+      [
+        38.34,
+        19.147
+      ],
+      [
+        45.54,
+        22.88
+      ],
+      [
+        48.0,
+        27.68
+      ]
+    ]
+  },
+  "scene_sha256": "2d5a872030bde586946457ece2da5fa3a6d2a1a400c2e9b6a947ccd07b8163be",
+  "controller": "both_jump",
+  "route_m": [
+    [
+      2.46,
+      17.6
+    ],
+    [
+      9.06,
+      15.947
+    ],
+    [
+      14.76,
+      14.933
+    ],
+    [
+      19.32,
+      15.04
+    ],
+    [
+      32.28,
+      17.013
+    ],
+    [
+      38.34,
+      19.147
+    ],
+    [
+      45.54,
+      22.88
+    ],
+    [
+      48.0,
+      27.68
+    ]
+  ],
+  "runs": 10,
+  "seed": 0,
+  "policies": {
+    "policy_sha256": "16ff9d95b07fd58327645e2c789d9257b87e468e994a968da0dd641edc2faa86",
+    "jump_policy_sha256": "ce44405139e626591ae38836ef0f7d4c3d43fd27ce8ad064c88459b5b242c507"
+  },
+  "run_plan": [
+    {
+      "run": 0,
+      "seed": 0,
+      "jitter_m": [
+        0.0,
+        0.0
+      ],
+      "start_m": [
+        2.46,
+        17.6
+      ],
+      "draws": 0
+    },
+    {
+      "run": 1,
+      "seed": 0,
+      "jitter_m": [
+        -0.0495,
+        0.396
+      ],
+      "start_m": [
+        2.4105,
+        17.996
+      ],
+      "draws": 1
+    },
+    {
+      "run": 2,
+      "seed": 0,
+      "jitter_m": [
+        0.1007,
+        0.0105
+      ],
+      "start_m": [
+        2.5607,
+        17.6105
+      ],
+      "draws": 1
+    },
+    {
+      "run": 3,
+      "seed": 0,
+      "jitter_m": [
+        0.3848,
+        -0.235
+      ],
+      "start_m": [
+        2.8448,
+        17.365
+      ],
+      "draws": 1
+    },
+    {
+      "run": 4,
+      "seed": 0,
+      "jitter_m": [
+        -0.05,
+        -0.3862
+      ],
+      "start_m": [
+        2.41,
+        17.2138
+      ],
+      "draws": 1
+    },
+    {
+      "run": 5,
+      "seed": 0,
+      "jitter_m": [
+        0.3384,
+        -0.1463
+      ],
+      "start_m": [
+        2.7984,
+        17.4537
+      ],
+      "draws": 1
+    },
+    {
+      "run": 6,
+      "seed": 0,
+      "jitter_m": [
+        0.4516,
+        0.0078
+      ],
+      "start_m": [
+        2.9116,
+        17.6078
+      ],
+      "draws": 1
+    },
+    {
+      "run": 7,
+      "seed": 0,
+      "jitter_m": [
+        0.4527,
+        0.097
+      ],
+      "start_m": [
+        2.9127,
+        17.697
+      ],
+      "draws": 1
+    },
+    {
+      "run": 8,
+      "seed": 0,
+      "jitter_m": [
+        0.1923,
+        0.3813
+      ],
+      "start_m": [
+        2.6523,
+        17.9813
+      ],
+      "draws": 1
+    },
+    {
+      "run": 9,
+      "seed": 0,
+      "jitter_m": [
+        -0.4489,
+        -0.1197
+      ],
+      "start_m": [
+        2.0111,
+        17.4803
+      ],
+      "draws": 1
+    }
+  ],
+  "summary": [
+    {
+      "controller": "ppo_jump",
+      "controller_kind": "learned BC+PPO policy with jump (frozen)",
+      "runs": 10,
+      "successes": 0,
+      "falls": 10,
+      "timeouts": 0,
+      "success_rate": 0.0,
+      "label": "0/10 runs, seed 0",
+      "success_sim_s": null,
+      "jumps": 10,
+      "bridge_crossed_runs": 0,
+      "fall_points": [
+        {
+          "run": 0,
+          "last_support_m": [
+            13.63,
+            15.093
+          ],
+          "last_floor": "terrain_1",
+          "final_m": [
+            18.845,
+            14.316
+          ],
+          "fell_into": "river_1"
+        },
+        {
+          "run": 1,
+          "last_support_m": [
+            13.471,
+            15.117
+          ],
+          "last_floor": "terrain_1",
+          "final_m": [
+            18.839,
+            14.328
+          ],
+          "fell_into": "river_1"
+        },
+        {
+          "run": 2,
+          "last_support_m": [
+            13.723,
+            15.084
+          ],
+          "last_floor": "terrain_1",
+          "final_m": [
+            18.847,
+            14.289
+          ],
+          "fell_into": "river_1"
+        },
+        {
+          "run": 3,
+          "last_support_m": [
+            14.055,
+            15.031
+          ],
+          "last_floor": "terrain_1",
+          "final_m": [
+            18.848,
+            14.28
+          ],
+          "fell_into": "river_1"
+        },
+        {
+          "run": 4,
+          "last_support_m": [
+            13.671,
+            15.081
+          ],
+          "last_floor": "terrain_1",
+          "final_m": [
+            18.844,
+            14.309
+          ],
+          "fell_into": "river_1"
+        },
+        {
+          "run": 5,
+          "last_support_m": [
+            13.99,
+            15.037
+          ],
+          "last_floor": "terrain_1",
+          "final_m": [
+            18.847,
+            14.286
+          ],
+          "fell_into": "river_1"
+        },
+        {
+          "run": 6,
+          "last_support_m": [
+            13.399,
+            15.116
+          ],
+          "last_floor": "terrain_1",
+          "final_m": [
+            18.836,
+            14.347
+          ],
+          "fell_into": "river_1"
+        },
+        {
+          "run": 7,
+          "last_support_m": [
+            14.037,
+            15.042
+          ],
+          "last_floor": "terrain_1",
+          "final_m": [
+            18.851,
+            14.267
+          ],
+          "fell_into": "river_1"
+        },
+        {
+          "run": 8,
+          "last_support_m": [
+            13.707,
+            15.097
+          ],
+          "last_floor": "terrain_1",
+          "final_m": [
+            18.85,
+            14.276
+          ],
+          "fell_into": "river_1"
+        },
+        {
+          "run": 9,
+          "last_support_m": [
+            13.882,
+            15.054
+          ],
+          "last_floor": "terrain_1",
+          "final_m": [
+            18.847,
+            14.286
+          ],
+          "fell_into": "river_1"
+        }
+      ]
+    },
+    {
+      "controller": "reactive_jump",
+      "controller_kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+      "runs": 10,
+      "successes": 0,
+      "falls": 10,
+      "timeouts": 0,
+      "success_rate": 0.0,
+      "label": "0/10 runs, seed 0",
+      "success_sim_s": null,
+      "jumps": 10,
+      "bridge_crossed_runs": 0,
+      "fall_points": [
+        {
+          "run": 0,
+          "last_support_m": [
+            13.656,
+            15.13
+          ],
+          "last_floor": "terrain_1",
+          "final_m": [
+            18.872,
+            14.123
+          ],
+          "fell_into": "river_1"
+        },
+        {
+          "run": 1,
+          "last_support_m": [
+            13.498,
+            15.16
+          ],
+          "last_floor": "terrain_1",
+          "final_m": [
+            18.866,
+            14.154
+          ],
+          "fell_into": "river_1"
+        },
+        {
+          "run": 2,
+          "last_support_m": [
+            13.75,
+            15.115
+          ],
+          "last_floor": "terrain_1",
+          "final_m": [
+            18.883,
+            14.092
+          ],
+          "fell_into": "river_1"
+        },
+        {
+          "run": 3,
+          "last_support_m": [
+            13.421,
+            15.174
+          ],
+          "last_floor": "terrain_1",
+          "final_m": [
+            18.862,
+            14.175
+          ],
+          "fell_into": "river_1"
+        },
+        {
+          "run": 4,
+          "last_support_m": [
+            13.683,
+            15.125
+          ],
+          "last_floor": "terrain_1",
+          "final_m": [
+            18.874,
+            14.117
+          ],
+          "fell_into": "river_1"
+        },
+        {
+          "run": 5,
+          "last_support_m": [
+            14.014,
+            15.067
+          ],
+          "last_floor": "terrain_1",
+          "final_m": [
+            18.896,
+            14.009
+          ],
+          "fell_into": "river_1"
+        },
+        {
+          "run": 6,
+          "last_support_m": [
+            13.428,
+            15.173
+          ],
+          "last_floor": "terrain_1",
+          "final_m": [
+            18.863,
+            14.172
+          ],
+          "fell_into": "river_1"
+        },
+        {
+          "run": 7,
+          "last_support_m": [
+            13.404,
+            15.177
+          ],
+          "last_floor": "terrain_1",
+          "final_m": [
+            18.861,
+            14.178
+          ],
+          "fell_into": "river_1"
+        },
+        {
+          "run": 8,
+          "last_support_m": [
+            13.729,
+            15.117
+          ],
+          "last_floor": "terrain_1",
+          "final_m": [
+            18.877,
+            14.104
+          ],
+          "fell_into": "river_1"
+        },
+        {
+          "run": 9,
+          "last_support_m": [
+            13.907,
+            15.085
+          ],
+          "last_floor": "terrain_1",
+          "final_m": [
+            18.89,
+            14.044
+          ],
+          "fell_into": "river_1"
+        }
+      ]
+    }
+  ]
+}

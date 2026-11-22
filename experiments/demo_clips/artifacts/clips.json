@@ -1,6 +1,6 @@
 {
   "draft": "submission_draft.mp4",
-  "duration_s": 170.633333,
+  "duration_s": 177.233333,
   "audio": "none",
   "clips": [
     {
@@ -30,6 +30,16 @@
       "source_start_s": 0,
       "run_ids": [],
       "label": "Sketch World | Drawing 2, made by code"
+    },
+    {
+      "file": "world_lightning.mp4",
+      "duration_s": 1.6,
+      "source": "experiments/demo_clips/artifacts/studio_playwright.webm",
+      "source_start_s": 1.4,
+      "run_ids": [
+        "fd000cced6374e6a9113d466c539f285"
+      ],
+      "label": "Build the world | Live Studio capture"
     },
     {
       "file": "paper_r1.mp4",
@@ -124,8 +134,8 @@
     {
       "file": "race.mp4",
       "duration_s": 6.0,
-      "source": "experiments/race_tester/artifacts/result_frame.png",
-      "source_start_s": 0,
+      "source": "experiments/race_tester/artifacts/race_smoke.mp4",
+      "source_start_s": 5.8,
       "run_ids": [
         "bc13ea0addc646198101b477b041df22"
       ],
@@ -182,6 +192,17 @@
         "3a74559a093343059720e55e7daed38a"
       ],
       "label": "Codex MCP after | PPO 10/10, reference 10/10 | seed 0"
+    },
+    {
+      "file": "developer_replay.mp4",
+      "duration_s": 5.0,
+      "source": "apps/studio/validation/playtest_export_20261122/replay_terminal.png",
+      "source_start_s": 0,
+      "run_ids": [
+        "bfa36690d5ab447bb0c01e887443cb12",
+        "75c99f340411402386ca7006e19bc561"
+      ],
+      "label": "Export, rerun and compare a level test from the terminal"
     }
   ]
 }

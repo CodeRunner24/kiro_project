@@ -101,7 +101,7 @@ T = {
         mcp_call="Same fix as a sketch-world MCP call for the Kiro agent (the Studio does not run the agent):",
         retest="Then start the playtest again.",
         view_render="Unreal render", view_video="RL video", view_editor="Editor capture", view_plot="Playtest map",
-        render_btn="Render in Unreal (~30 s, opens a window)", editor_btn="Show in Unreal Editor", play_btn="Play it yourself", race_btn="Race the tester",
+        render_btn="Render in Unreal (~30 s, opens a window)", editor_btn="Show in Unreal Editor", play_btn="Play it yourself", race_btn="Race the tester", export_btn="Export playtest",
         video_btn="Video from the tester's view (~45 s, opens a window)", need_world="Build the world first.",
         part_cv="OpenCV: colours, outlines and the red route. Lit after an interpretation in this session.",
         part_sam="SAM 3.1 masks (Hybrid mode). Lit after a hybrid interpretation in this session.",
@@ -186,7 +186,7 @@ T = {
         mcp_call="Aynı düzeltme, Kiro ajanı için sketch-world MCP çağrısı olarak (Studio ajanı çalıştırmaz):",
         retest="Sonra testi yeniden başlat.",
         view_render="Unreal görüntüsü", view_video="RL videosu", view_editor="Editör görüntüsü", view_plot="Test haritası",
-        render_btn="Unreal'da göster (~30 s, pencere açılır)", editor_btn="Unreal Editor'de göster", play_btn="Kendin oyna", race_btn="Karakterle yarış",
+        render_btn="Unreal'da göster (~30 s, pencere açılır)", editor_btn="Unreal Editor'de göster", play_btn="Kendin oyna", race_btn="Karakterle yarış", export_btn="Testi dışa aktar",
         video_btn="Karakterin gözünden video (~45 s, pencere açılır)", need_world="Önce dünyayı oluştur.",
         part_cv="OpenCV: renkler, dış hatlar ve kırmızı rota. Bu oturumda bir yorumdan sonra yanar.",
         part_sam="SAM 3.1 maskeleri (Hibrit mod). Bu oturumda hibrit yorumdan sonra yanar.",
@@ -795,6 +795,17 @@ class S(rx.State):
         self._refresh(sess)
 
     # ---------- 4. playtest ----------
+    @rx.event
+    def export_playtest(self):
+        try:
+            bundle = P.export_current_playtest(self._sess())
+        except (OSError, ValueError, KeyError) as error:
+            self.error = str(error)
+            return
+        self.error = ""
+        return rx.download(data=json.dumps(bundle, allow_nan=False, indent=2), mime_type="application/json",
+                           filename=f"{bundle['world']}-r{bundle['revision']}-playtest.json")
+
     @rx.event(background=True)
     async def playtest(self):
         async with self:
@@ -1321,10 +1332,7 @@ def pills():
 def tools():
     return rx.box(
         busy_btn(L("render_btn"), S.do_render, "render", variant="soft", size="1"),
-        rx.cond(S.editor_ok, busy_btn(L("editor_btn"), S.editor_show, "editor", variant="soft", size="1"),
-                rx.el.span(L("editor_btn"), ": ", rx.cond(S.editor_reason != "", S.editor_reason, L("editor_checking")),
-                           class_name="warn small", id="editor-reason")),
-        rx.cond(~S.editor_ok, textlink(L("recheck"), S.check_editor)),
+        rx.cond(S.editor_ok, busy_btn(L("editor_btn"), S.editor_show, "editor", variant="soft", size="1")),
         rx.button(L("play_btn"), on_click=S.play, disabled=S.busy != "", variant="soft", size="1"),
         # R-33: only when the current revision has a playtest result (no disabled button, R-29)
         rx.cond(S.race_ready & (S.busy == ""), rx.button(L("race_btn"), on_click=S.race, variant="soft", size="1", id="race-btn")),
@@ -1367,6 +1375,12 @@ def test_screen():
                                           id="job-line")),
             rx.cond(S.results_en.length() > 0, rx.box(rx.cond(S.lang == "tr", results_table(S.results_tr, "tr"), results_table(S.results_en, "en")),
                                                        overflow_x="auto", width="100%", id="results")),
+            rx.cond(S.race_ready & (S.busy == ""),
+                    rx.button(L("export_btn"), on_click=S.export_playtest, variant="outline", size="1", id="export-playtest")),
+            rx.cond(~S.editor_ok, rx.box(
+                rx.el.p(L("editor_btn"), ": ", rx.cond(S.editor_reason != "", S.editor_reason, L("editor_checking")),
+                        class_name="warn small", id="editor-reason"),
+                textlink(L("recheck"), S.check_editor))),
             rx.el.p(L("test_note"), class_name="small"),
             section("tester", rx.segmented_control.root(rx.segmented_control.item(L("walking"), value="both"),
                                                         rx.segmented_control.item(L("jumping"), value="both_jump"),

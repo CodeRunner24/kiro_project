@@ -159,10 +159,11 @@ with sync_playwright() as p:
         expect[name] = dict(primary=primary, fit=fit)
         if shot:
             page.screenshot(path=str(OUT / shot), full_page=True)
+            print(f"Studio checkpoint: {name} · {time.time() - t0:.1f} s", flush=True)
         return measures[name]
 
     t0 = time.time()
-    page.goto("http://localhost:3017", wait_until="networkidle"); time.sleep(3)
+    page.goto(os.environ.get("STUDIO_URL", "http://localhost:3017"), wait_until="networkidle"); time.sleep(3)
     checks["no_reflex_badge"] = page.locator("text=Built with Reflex").count() == 0
     # ---------------- Part A ----------------
     state("start_en", primary=0, shot="ui6_0_start.png")
@@ -298,6 +299,16 @@ with sync_playwright() as p:
     button(page, "Apply patch").click(); time.sleep(2)
     button(page, "Start playtest").click(); time.sleep(3); info["playtest_b_r2_s"] = wait_idle(page, 900)
     m = state("result_b2", shot="ui6_b1_result_r2.png")
+    notes(page, True)
+    with page.expect_download() as exported:
+        button(page, "Export playtest").click()
+    before_export = OUT / "playtest_r2.json"
+    exported.value.save_as(before_export)
+    before_bundle = json.loads(before_export.read_text(encoding="utf-8"))
+    lang(page, "tr")
+    checks["playtest_export_localized"] = button(page, "Testi dışa aktar").is_visible()
+    lang(page, "en")
+    notes(page, False)
     lang(page, "tr"); state("result_b2_tr", shot="ui6_b1_result_r2_tr.png"); lang(page, "en")
     learned_fell = bool(m["kn"]) and m["kn"][0][0].split("/")[0] != m["kn"][0][0].split("/")[1]
     info["part_b_r2_learned_fell"] = learned_fell
@@ -315,6 +326,21 @@ with sync_playwright() as p:
         fix_lit = m["bulbs"] == ["done", "done", "done", "now"]
         button(page, "Test again").click(); time.sleep(3); info["playtest_b_r3_s"] = wait_idle(page, 900)
         m = state("result_b3", shot="ui6_b3_result_r3.png")
+        notes(page, True)
+        with page.expect_download() as exported:
+            button(page, "Export playtest").click()
+        after_export = OUT / "playtest_r3.json"
+        exported.value.save_as(after_export)
+        after_bundle = json.loads(after_export.read_text(encoding="utf-8"))
+        checks["playtest_export_matches_revisions"] = (
+            before_bundle["format"] == after_bundle["format"] == "sketch-world-playtest-v1"
+            and [before_bundle["revision"], after_bundle["revision"]] == [2, 3]
+            and before_bundle["scene_sha256"] != after_bundle["scene_sha256"]
+            and before_bundle["seed"] == after_bundle["seed"] == 0
+            and before_bundle["runs"] == after_bundle["runs"] == 10
+            and before_bundle["route_m"] == after_bundle["route_m"]
+        )
+        notes(page, False)
         lang(page, "tr"); state("result_b3_tr", shot="ui6_b3_result_r3_tr.png"); lang(page, "en")
         checks["fix_retest_done"] = fix_lit and m["screen"] == "result" and m["stage"] == 3 and bool(m["kn"])
     info["total_s"] = round(time.time() - t0, 1)
