@@ -36,6 +36,14 @@ def duration(path):
 
 
 def shots():
+    chase = EXP / "rl_video_character/artifacts"
+    for key, folder, start_s, seconds, caption in (
+        ("opening_fall", "revb_r2_wide_river", 2.5, 3.5, "Sketch World | The tester falls at the short bridge"),
+        ("opening_cross", "revb_r3_bridge_fixed", 3.5, 4.5, "Same route. Longer bridge. The tester crosses."),
+    ):
+        recording = doc(chase / folder / "record.json")
+        source_id = f"{recording['world']} r{recording['revision']} {recording['controller']} video"
+        yield key, chase / folder / f"{folder}.mp4", seconds, caption, [source_id], start_s
     paper = EXP / "paper_to_world/artifacts/drawing_2"
     paper_run = doc(paper / "run.json")
     theme = EXP / "kiroween_theme/artifacts/renders"
@@ -85,9 +93,9 @@ def shots():
 
 
 def render_shot(shot, scratch):
-    key, source, seconds, caption, ids = shot
+    key, source, seconds, caption, ids, *clip_start = shot
     is_still = source.suffix.lower() == ".png"
-    lead = 0.35 if key == "studio" else 0
+    lead = clip_start[0] if clip_start else (0.35 if key == "studio" else 0)
     speed = min(1, seconds / (duration(source) - lead)) if key == "studio" else 1
     (scratch / "caption.txt").write_text(caption, encoding="utf-8")
     filters = (f"setpts={speed}*PTS,scale=1280:654:force_original_aspect_ratio=decrease:force_divisible_by=2,"
@@ -100,7 +108,7 @@ def render_shot(shot, scratch):
             "-an", "-c:v", "libx264", "-threads", "2", "-preset", "fast", "-crf", "23", "-pix_fmt", "yuv420p",
             "-movflags", "+faststart", str(path)], scratch)
     return {"file": path.name, "duration_s": duration(path), "source": source.relative_to(ROOT).as_posix(),
-            "run_ids": ids, "label": caption}
+            "source_start_s": lead, "run_ids": ids, "label": caption}
 
 
 def main():

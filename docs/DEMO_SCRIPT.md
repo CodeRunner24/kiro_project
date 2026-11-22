@@ -4,6 +4,7 @@ The draft is a silent cut with English captions. The optional voice-over below f
 
 | Shot | Voice-over draft | Footage |
 |---|---|---|
+| Opening · fall and crossing | “I drew a river and a bridge. The tester fell. One bridge revision changed the crossing.” | Two Unreal chase-camera clips of the same route, before and after the bridge fix |
 | Drawing 2 | “Every level starts as a sketch. Here is a test drawing with a route, river and bridge.” | Code-drawn map |
 | Drawing 2 in Unreal | “Computer vision measures the map, then Unreal builds a level in meters.” | Revision 1 render from the paper-to-world run |
 | Drawing 2-B and the placed tree | “I widen the river in the drawing. The tree added to the first world stays in the revised one.” | Revision 2 render from the same paired experiment |
