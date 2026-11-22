@@ -1,0 +1,402 @@
+{
+  "session": "11cdd98efc",
+  "file": "studio_playwright.webm",
+  "job_ids": [
+    "fd000cced6374e6a9113d466c539f285",
+    "bde086416e3246a89c37caac7c1d9778",
+    "d5596601fe044435bb1d3c160c294f56"
+  ],
+  "timeline": [
+    {
+      "revision": 1,
+      "job": "fd000cced6374e6a9113d466c539f285",
+      "summary": [
+        {
+          "controller": "ppo_jump",
+          "controller_kind": "learned BC+PPO policy with jump (frozen)",
+          "runs": 10,
+          "successes": 10,
+          "falls": 0,
+          "timeouts": 0,
+          "success_rate": 1.0,
+          "label": "10/10 runs, seed 0",
+          "success_sim_s": {
+            "median": 10.0,
+            "min": 9.867,
+            "max": 10.0
+          },
+          "jumps": 0,
+          "bridge_crossed_runs": 10,
+          "fall_points": []
+        },
+        {
+          "controller": "reactive_jump",
+          "controller_kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+          "runs": 10,
+          "successes": 10,
+          "falls": 0,
+          "timeouts": 0,
+          "success_rate": 1.0,
+          "label": "10/10 runs, seed 0",
+          "success_sim_s": {
+            "median": 9.867,
+            "min": 9.867,
+            "max": 10.0
+          },
+          "jumps": 0,
+          "bridge_crossed_runs": 10,
+          "fall_points": []
+        }
+      ],
+      "metadata": {
+        "seed": 0
+      }
+    },
+    {
+      "revision": 2,
+      "job": "bde086416e3246a89c37caac7c1d9778",
+      "summary": [
+        {
+          "controller": "ppo_jump",
+          "controller_kind": "learned BC+PPO policy with jump (frozen)",
+          "runs": 10,
+          "successes": 0,
+          "falls": 10,
+          "timeouts": 0,
+          "success_rate": 0.0,
+          "label": "0/10 runs, seed 0",
+          "success_sim_s": null,
+          "jumps": 10,
+          "bridge_crossed_runs": 0,
+          "fall_points": [
+            {
+              "run": 0,
+              "last_support_m": [
+                13.63,
+                15.093
+              ],
+              "last_floor": "terrain_1",
+              "final_m": [
+                18.845,
+                14.316
+              ],
+              "fell_into": "river_1"
+            },
+            {
+              "run": 1,
+              "last_support_m": [
+                13.471,
+                15.117
+              ],
+              "last_floor": "terrain_1",
+              "final_m": [
+                18.839,
+                14.328
+              ],
+              "fell_into": "river_1"
+            },
+            {
+              "run": 2,
+              "last_support_m": [
+                13.723,
+                15.084
+              ],
+              "last_floor": "terrain_1",
+              "final_m": [
+                18.847,
+                14.289
+              ],
+              "fell_into": "river_1"
+            },
+            {
+              "run": 3,
+              "last_support_m": [
+                14.055,
+                15.031
+              ],
+              "last_floor": "terrain_1",
+              "final_m": [
+                18.848,
+                14.28
+              ],
+              "fell_into": "river_1"
+            },
+            {
+              "run": 4,
+              "last_support_m": [
+                13.671,
+                15.081
+              ],
+              "last_floor": "terrain_1",
+              "final_m": [
+                18.844,
+                14.309
+              ],
+              "fell_into": "river_1"
+            },
+            {
+              "run": 5,
+              "last_support_m": [
+                13.99,
+                15.037
+              ],
+              "last_floor": "terrain_1",
+              "final_m": [
+                18.847,
+                14.286
+              ],
+              "fell_into": "river_1"
+            },
+            {
+              "run": 6,
+              "last_support_m": [
+                13.399,
+                15.116
+              ],
+              "last_floor": "terrain_1",
+              "final_m": [
+                18.836,
+                14.347
+              ],
+              "fell_into": "river_1"
+            },
+            {
+              "run": 7,
+              "last_support_m": [
+                14.037,
+                15.042
+              ],
+              "last_floor": "terrain_1",
+              "final_m": [
+                18.851,
+                14.267
+              ],
+              "fell_into": "river_1"
+            },
+            {
+              "run": 8,
+              "last_support_m": [
+                13.707,
+                15.097
+              ],
+              "last_floor": "terrain_1",
+              "final_m": [
+                18.85,
+                14.276
+              ],
+              "fell_into": "river_1"
+            },
+            {
+              "run": 9,
+              "last_support_m": [
+                13.882,
+                15.054
+              ],
+              "last_floor": "terrain_1",
+              "final_m": [
+                18.847,
+                14.286
+              ],
+              "fell_into": "river_1"
+            }
+          ]
+        },
+        {
+          "controller": "reactive_jump",
+          "controller_kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+          "runs": 10,
+          "successes": 0,
+          "falls": 10,
+          "timeouts": 0,
+          "success_rate": 0.0,
+          "label": "0/10 runs, seed 0",
+          "success_sim_s": null,
+          "jumps": 10,
+          "bridge_crossed_runs": 0,
+          "fall_points": [
+            {
+              "run": 0,
+              "last_support_m": [
+                13.656,
+                15.13
+              ],
+              "last_floor": "terrain_1",
+              "final_m": [
+                18.872,
+                14.123
+              ],
+              "fell_into": "river_1"
+            },
+            {
+              "run": 1,
+              "last_support_m": [
+                13.498,
+                15.16
+              ],
+              "last_floor": "terrain_1",
+              "final_m": [
+                18.866,
+                14.154
+              ],
+              "fell_into": "river_1"
+            },
+            {
+              "run": 2,
+              "last_support_m": [
+                13.75,
+                15.115
+              ],
+              "last_floor": "terrain_1",
+              "final_m": [
+                18.883,
+                14.092
+              ],
+              "fell_into": "river_1"
+            },
+            {
+              "run": 3,
+              "last_support_m": [
+                13.421,
+                15.174
+              ],
+              "last_floor": "terrain_1",
+              "final_m": [
+                18.862,
+                14.175
+              ],
+              "fell_into": "river_1"
+            },
+            {
+              "run": 4,
+              "last_support_m": [
+                13.683,
+                15.125
+              ],
+              "last_floor": "terrain_1",
+              "final_m": [
+                18.874,
+                14.117
+              ],
+              "fell_into": "river_1"
+            },
+            {
+              "run": 5,
+              "last_support_m": [
+                14.014,
+                15.067
+              ],
+              "last_floor": "terrain_1",
+              "final_m": [
+                18.896,
+                14.009
+              ],
+              "fell_into": "river_1"
+            },
+            {
+              "run": 6,
+              "last_support_m": [
+                13.428,
+                15.173
+              ],
+              "last_floor": "terrain_1",
+              "final_m": [
+                18.863,
+                14.172
+              ],
+              "fell_into": "river_1"
+            },
+            {
+              "run": 7,
+              "last_support_m": [
+                13.404,
+                15.177
+              ],
+              "last_floor": "terrain_1",
+              "final_m": [
+                18.861,
+                14.178
+              ],
+              "fell_into": "river_1"
+            },
+            {
+              "run": 8,
+              "last_support_m": [
+                13.729,
+                15.117
+              ],
+              "last_floor": "terrain_1",
+              "final_m": [
+                18.877,
+                14.104
+              ],
+              "fell_into": "river_1"
+            },
+            {
+              "run": 9,
+              "last_support_m": [
+                13.907,
+                15.085
+              ],
+              "last_floor": "terrain_1",
+              "final_m": [
+                18.89,
+                14.044
+              ],
+              "fell_into": "river_1"
+            }
+          ]
+        }
+      ],
+      "metadata": {
+        "seed": 0
+      }
+    },
+    {
+      "revision": 3,
+      "job": "d5596601fe044435bb1d3c160c294f56",
+      "summary": [
+        {
+          "controller": "ppo_jump",
+          "controller_kind": "learned BC+PPO policy with jump (frozen)",
+          "runs": 10,
+          "successes": 10,
+          "falls": 0,
+          "timeouts": 0,
+          "success_rate": 1.0,
+          "label": "10/10 runs, seed 0",
+          "success_sim_s": {
+            "median": 10.0,
+            "min": 9.867,
+            "max": 10.133
+          },
+          "jumps": 0,
+          "bridge_crossed_runs": 10,
+          "fall_points": []
+        },
+        {
+          "controller": "reactive_jump",
+          "controller_kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+          "runs": 10,
+          "successes": 10,
+          "falls": 0,
+          "timeouts": 0,
+          "success_rate": 1.0,
+          "label": "10/10 runs, seed 0",
+          "success_sim_s": {
+            "median": 9.867,
+            "min": 9.867,
+            "max": 10.0
+          },
+          "jumps": 0,
+          "bridge_crossed_runs": 10,
+          "fall_points": []
+        }
+      ],
+      "metadata": {
+        "seed": 0
+      }
+    }
+  ],
+  "recording_s": 82.6,
+  "page_errors": []
+}

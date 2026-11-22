@@ -1,0 +1,133 @@
+{
+  "draft": "submission_draft.mp4",
+  "duration_s": 152.7,
+  "audio": "none",
+  "clips": [
+    {
+      "file": "drawing.mp4",
+      "duration_s": 5.0,
+      "source": "experiments/report_drawing_2/artifacts/drawing.png",
+      "run_ids": [],
+      "label": "Sketch World | Drawing 2, made by code"
+    },
+    {
+      "file": "paper_r1.mp4",
+      "duration_s": 5.0,
+      "source": "experiments/paper_to_world/artifacts/drawing_2/render_r1.png",
+      "run_ids": [
+        "d729879e40bb40f9b7e8279323a730b9"
+      ],
+      "label": "Fast CV to Unreal | Drawing 2, revision 1"
+    },
+    {
+      "file": "paper_r2.mp4",
+      "duration_s": 5.0,
+      "source": "experiments/paper_to_world/artifacts/drawing_2/render_r2.png",
+      "run_ids": [
+        "a912a8c7181141e897f45b1f5e18297d"
+      ],
+      "label": "Fast CV revision | The placed tree survives"
+    },
+    {
+      "file": "paper_tree.mp4",
+      "duration_s": 4.0,
+      "source": "experiments/paper_to_world/artifacts/drawing_2/v2_overlay_tree.png",
+      "run_ids": [
+        "a912a8c7181141e897f45b1f5e18297d"
+      ],
+      "label": "The placed tree in the revised map"
+    },
+    {
+      "file": "day.mp4",
+      "duration_s": 5.0,
+      "source": "experiments/kiroween_theme/artifacts/renders/day.png",
+      "run_ids": [
+        "2d96d8d02286dcd5890912cb41e7db76d5f51ea03fa4ab85dc94528f64876ca3"
+      ],
+      "label": "Day lighting"
+    },
+    {
+      "file": "night.mp4",
+      "duration_s": 5.0,
+      "source": "experiments/kiroween_theme/artifacts/renders/night.png",
+      "run_ids": [
+        "40c4db92c46d7abb673312d4725263ee4c211ed4e447e156f9400e6f1b02533e"
+      ],
+      "label": "Drawn moon switches on night lighting"
+    },
+    {
+      "file": "night_haunted.mp4",
+      "duration_s": 5.0,
+      "source": "experiments/kiroween_theme/artifacts/renders/night_haunted.png",
+      "run_ids": [
+        "cd41faf12cf400ac7c8894c5ef0bd023de9211a04f0dc74619df8e7da77739a6"
+      ],
+      "label": "Haunted variant | Crooked pines and graveyard props"
+    },
+    {
+      "file": "ghosts_r2.mp4",
+      "duration_s": 12.133333,
+      "source": "experiments/ghost_runners/artifacts/r2_ghosts/r2_ghosts.mp4",
+      "run_ids": [
+        "db7f9b5deb644d6290c5066ee3e1e69c"
+      ],
+      "label": "Short bridge | PPO replay: 6/10 runs, seed 0"
+    },
+    {
+      "file": "ghosts_r3.mp4",
+      "duration_s": 12.133333,
+      "source": "experiments/ghost_runners/artifacts/r3_ghosts/r3_ghosts.mp4",
+      "run_ids": [
+        "bc13ea0addc646198101b477b041df22"
+      ],
+      "label": "Extended bridge | PPO replay: 10/10 runs, seed 0"
+    },
+    {
+      "file": "training.mp4",
+      "duration_s": 42.466667,
+      "source": "experiments/training_timelapse/artifacts/timelapse.mp4",
+      "run_ids": [
+        "b658d939ad46d65e76d2a4831f1485afc7ad183b4fcdf1e96dd9694101a0d72b"
+      ],
+      "label": "Checkpoint time-lapse | One gap-bridge fixture"
+    },
+    {
+      "file": "race.mp4",
+      "duration_s": 6.0,
+      "source": "experiments/race_tester/artifacts/result_frame.png",
+      "run_ids": [
+        "bc13ea0addc646198101b477b041df22"
+      ],
+      "label": "Scripted walk probe 9.83 s | Recorded PPO ghost 10.00 s"
+    },
+    {
+      "file": "studio.mp4",
+      "duration_s": 35.966667,
+      "source": "experiments/demo_clips/artifacts/studio_playwright.webm",
+      "run_ids": [
+        "fd000cced6374e6a9113d466c539f285",
+        "bde086416e3246a89c37caac7c1d9778",
+        "d5596601fe044435bb1d3c160c294f56"
+      ],
+      "label": "Studio run | Fast CV, fall, bridge fix and retest (sped up)"
+    },
+    {
+      "file": "studio_fix_hold.mp4",
+      "duration_s": 5.0,
+      "source": "experiments/demo_clips/artifacts/studio_fix.png",
+      "run_ids": [
+        "bde086416e3246a89c37caac7c1d9778"
+      ],
+      "label": "Review the bridge extension in Studio"
+    },
+    {
+      "file": "studio_retest_hold.mp4",
+      "duration_s": 5.0,
+      "source": "experiments/demo_clips/artifacts/studio_retest.png",
+      "run_ids": [
+        "d5596601fe044435bb1d3c160c294f56"
+      ],
+      "label": "Live Studio retest | Both controllers cross"
+    }
+  ]
+}
