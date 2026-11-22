@@ -73,6 +73,15 @@ def shots():
                                     ("studio_retest", "ui6_b3_result_r3.png", "Studio validation still | Retest the fixed bridge")):
             ids = [studio["session_fix"]] if "session_fix" in studio else []
             yield name, STUDIO / file, 5, caption, ids
+    mcp = EXP / "kiro_level_doctor/artifacts/codex_mcp"
+    if (mcp / "summary.json").is_file():
+        results = doc(mcp / "summary.json")
+        for side in ("before", "after"):
+            run = results[side]
+            ppo, reference = run["controllers"]
+            caption = (f"Codex MCP {side} | PPO {ppo['successes']}/{ppo['runs']}, "
+                       f"reference {reference['successes']}/{reference['runs']} | seed {results['seed']}")
+            yield f"codex_{side}", mcp / f"{side}_result.png", 5, caption, [run["job_id"]]
 
 
 def render_shot(shot, scratch):

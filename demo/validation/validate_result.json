@@ -1,7 +1,7 @@
 {
  "requirement": "R-27, R-29",
  "ok": true,
- "date": "2026-11-22 21:25:06",
+ "date": "2026-11-22 21:44:28",
  "url": "http://127.0.0.1:8790/kiro_project/",
  "port": 8790,
  "browser": "Playwright Chromium 151.0.7922.34 (headless, new browser + new context, no storage)",
@@ -9,10 +9,10 @@
   1600,
   1000
  ],
- "built_from_commit": "de09acb3061ecb1e5c9d9e35c7f6c39e393fef1c",
+ "built_from_commit": "a43bed70770722088d1927c1465e11134ce68e0e",
  "banner": "Recorded demo: results from real runs, run IDs shown. Timestamps inside the run files: 2026-11-18, 2026-11-19 and 2026-11-20. Files without one were recorded on or before the date of the commit that added them (2026-11-19, 2026-11-21 and 2026-11-22).",
- "checks_passed": 322,
- "checks_total": 322,
+ "checks_passed": 342,
+ "checks_total": 342,
  "checks": {
   "banner_starts_with_recorded_demo": true,
   "banner_matches_data": true,
@@ -326,6 +326,26 @@
   "retest.thumbs_cover_artifacts": true,
   "retest.fits_one_screen": true,
   "retest.contrast_aa": true,
+  "codex-mcp.active_is_this_step": true,
+  "codex-mcp.bulb_is_stage": true,
+  "codex-mcp.images_present": true,
+  "codex-mcp.images_loaded": true,
+  "codex-mcp.results_present": true,
+  "codex-mcp.every_result_has_run_id": true,
+  "codex-mcp.every_result_links_to_github": true,
+  "codex-mcp.result_id_label_and_date_wording": true,
+  "codex-mcp.videos_http_200_full_size": true,
+  "codex-mcp.videos_have_poster_and_controls": true,
+  "codex-mcp.videos_decode_when_supported": true,
+  "codex-mcp.bubble_matches_data": true,
+  "codex-mcp.gauge_matches_data": true,
+  "codex-mcp.monster_state": true,
+  "codex-mcp.one_primary_visible": true,
+  "codex-mcp.lab_notes_closed": true,
+  "codex-mcp.results_in_lab_notes": true,
+  "codex-mcp.thumbs_cover_artifacts": true,
+  "codex-mcp.fits_one_screen": true,
+  "codex-mcp.contrast_aa": true,
   "next_walks_all_steps_in_order": true,
   "next_hidden_and_run_it_primary_on_last_step": true,
   "prev_goes_back": true,
@@ -338,9 +358,9 @@
   "no_failed_requests": true
  },
  "counts": {
-  "steps": 15,
-  "images": 65,
-  "results": 74,
+  "steps": 16,
+  "images": 69,
+  "results": 78,
   "videos": 5
  },
  "h264_can_play_type": [
@@ -382,7 +402,7 @@
     "scroll_height": 1000
    },
    "contrast": {
-    "checked": 51,
+    "checked": 52,
     "failing": 0,
     "worst": []
    },
@@ -443,7 +463,7 @@
     "scroll_height": 1000
    },
    "contrast": {
-    "checked": 52,
+    "checked": 53,
     "failing": 0,
     "worst": []
    },
@@ -504,7 +524,7 @@
     "scroll_height": 1000
    },
    "contrast": {
-    "checked": 52,
+    "checked": 53,
     "failing": 0,
     "worst": []
    },
@@ -565,7 +585,7 @@
     "scroll_height": 1000
    },
    "contrast": {
-    "checked": 52,
+    "checked": 53,
     "failing": 0,
     "worst": []
    },
@@ -626,7 +646,7 @@
     "scroll_height": 1000
    },
    "contrast": {
-    "checked": 52,
+    "checked": 53,
     "failing": 0,
     "worst": []
    },
@@ -687,7 +707,7 @@
     "scroll_height": 1000
    },
    "contrast": {
-    "checked": 52,
+    "checked": 53,
     "failing": 0,
     "worst": []
    },
@@ -748,7 +768,7 @@
     "scroll_height": 1000
    },
    "contrast": {
-    "checked": 52,
+    "checked": 53,
     "failing": 0,
     "worst": []
    },
@@ -809,7 +829,7 @@
     "scroll_height": 1000
    },
    "contrast": {
-    "checked": 52,
+    "checked": 53,
     "failing": 0,
     "worst": []
    },
@@ -870,7 +890,7 @@
     "scroll_height": 1000
    },
    "contrast": {
-    "checked": 53,
+    "checked": 54,
     "failing": 0,
     "worst": []
    },
@@ -917,7 +937,7 @@
       "duration_s": 6.266667,
       "width": 1280,
       "height": 720,
-      "played_to_s": 0.534434
+      "played_to_s": 0.528358
      }
     }
    ],
@@ -969,12 +989,12 @@
     "scroll_height": 1000
    },
    "contrast": {
-    "checked": 64,
+    "checked": 65,
     "failing": 0,
     "worst": []
    },
    "contrast_lab_notes_open": {
-    "checked": 177,
+    "checked": 178,
     "failing": 0,
     "worst": []
    },
@@ -1024,7 +1044,7 @@
       "duration_s": 12.2,
       "width": 960,
       "height": 720,
-      "played_to_s": 0.517334
+      "played_to_s": 0.536474
      }
     },
     {
@@ -1040,7 +1060,7 @@
       "duration_s": 12.2,
       "width": 960,
       "height": 720,
-      "played_to_s": 0.539799
+      "played_to_s": 0.538414
      }
     }
    ],
@@ -1071,7 +1091,7 @@
     "scroll_height": 1000
    },
    "contrast": {
-    "checked": 54,
+    "checked": 55,
     "failing": 0,
     "worst": []
    },
@@ -1118,7 +1138,7 @@
       "duration_s": 42.5,
       "width": 960,
       "height": 720,
-      "played_to_s": 0.531566
+      "played_to_s": 0.533511
      }
     }
    ],
@@ -1149,7 +1169,7 @@
     "scroll_height": 1000
    },
    "contrast": {
-    "checked": 52,
+    "checked": 53,
     "failing": 0,
     "worst": []
    },
@@ -1210,7 +1230,7 @@
     "scroll_height": 1000
    },
    "contrast": {
-    "checked": 52,
+    "checked": 53,
     "failing": 0,
     "worst": []
    },
@@ -1271,7 +1291,7 @@
     "scroll_height": 1000
    },
    "contrast": {
-    "checked": 55,
+    "checked": 56,
     "failing": 0,
     "worst": []
    },
@@ -1302,7 +1322,7 @@
    "n": 15,
    "step": "retest",
    "screenshot": "15_retest.png",
-   "images": 6,
+   "images": 7,
    "results": 10,
    "videos": [
     {
@@ -1318,7 +1338,7 @@
       "duration_s": 12.533333,
       "width": 1280,
       "height": 720,
-      "played_to_s": 0.515622
+      "played_to_s": 0.52237
      }
     }
    ],
@@ -1352,7 +1372,7 @@
      "part-legs": "ptag on"
     },
     "primaries": [
-     "run-it-primary"
+     "next"
     ],
     "notes_expanded": "false",
     "notes_hidden": true,
@@ -1362,7 +1382,68 @@
     "scroll_height": 1000
    },
    "contrast": {
-    "checked": 60,
+    "checked": 61,
+    "failing": 0,
+    "worst": []
+   },
+   "checks": {
+    "active_is_this_step": true,
+    "bulb_is_stage": true,
+    "images_present": true,
+    "images_loaded": true,
+    "results_present": true,
+    "every_result_has_run_id": true,
+    "every_result_links_to_github": true,
+    "result_id_label_and_date_wording": true,
+    "videos_http_200_full_size": true,
+    "videos_have_poster_and_controls": true,
+    "videos_decode_when_supported": true,
+    "bubble_matches_data": true,
+    "gauge_matches_data": true,
+    "monster_state": true,
+    "one_primary_visible": true,
+    "lab_notes_closed": true,
+    "results_in_lab_notes": true,
+    "thumbs_cover_artifacts": true,
+    "fits_one_screen": true,
+    "contrast_aa": true
+   }
+  },
+  {
+   "n": 16,
+   "step": "codex-mcp",
+   "screenshot": "16_codex-mcp.png",
+   "images": 3,
+   "results": 4,
+   "videos": [],
+   "state": {
+    "bulbs_now": [
+     "bulb-fix"
+    ],
+    "bubble": "A tested fix The user approved a bridge length of 21.801 m. The tree stayed in place.",
+    "gauge": null,
+    "kn": [],
+    "monster": "monster-wrap mood-awake hand-on eyes-on brain-on heart-now legs-now arms-on",
+    "tags": {
+     "part-brain": "ptag on",
+     "part-eyes": "ptag on",
+     "part-heart": "ptag now",
+     "part-hand": "ptag on",
+     "part-arms": "ptag on",
+     "part-legs": "ptag now"
+    },
+    "primaries": [
+     "run-it-primary"
+    ],
+    "notes_expanded": "false",
+    "notes_hidden": true,
+    "results_outside_notes": 0,
+    "thumbs": 2,
+    "thumbs_visible": true,
+    "scroll_height": 1000
+   },
+   "contrast": {
+    "checked": 53,
     "failing": 0,
     "worst": []
    },
@@ -1400,10 +1481,6 @@
    "error": "net::ERR_ABORTED"
   },
   {
-   "url": "http://127.0.0.1:8790/kiro_project/a/experiments/ghost_runners/artifacts/r2_ghosts/r2_ghosts.mp4",
-   "error": "net::ERR_ABORTED"
-  },
-  {
    "url": "http://127.0.0.1:8790/kiro_project/a/experiments/rl_video_character/artifacts/revb_r3_bridge_fixed/revb_r3_bridge_fixed.mp4",
    "error": "net::ERR_ABORTED"
   },
@@ -1412,5 +1489,5 @@
    "error": "net::ERR_ABORTED"
   }
  ],
- "wall_s": 13.0
+ "wall_s": 13.3
 }

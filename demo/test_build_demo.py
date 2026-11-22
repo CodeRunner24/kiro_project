@@ -134,7 +134,8 @@ class ManifestTest(unittest.TestCase):
                     self.assertTrue(0 <= line["k"] <= line["n"] and line["n"] > 0)
                     self.assertIn("learned" if line["controller"].startswith("ppo") else "not RL", line["label"])
                     self.assertEqual(line["id_kind"], "run")
-        bad = {"gauge": {"lines": [dict(self.m["steps"][-1]["gauge"]["lines"][1], label="with jumps, reference")]}}
+        retest = next(step for step in self.m["steps"] if step["id"] == "retest")
+        bad = {"gauge": {"lines": [dict(retest["gauge"]["lines"][1], label="with jumps, reference")]}}
         with self.assertRaises(B.BuildError):
             B.gauge(bad, self.cache, info, "x")
 

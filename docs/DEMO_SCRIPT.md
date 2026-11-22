@@ -14,6 +14,7 @@ The draft is a silent cut with English captions. The optional voice-over below f
 | Race | “A recorded run can also become a ghost for the player to race. The player slot in this smoke run is scripted.” | Engine smoke still with finish times from `bc13ea0a` run 0 |
 | Studio fall, fix and re-test | “Studio uses computer vision for this drawing. After we widen the river, the testers fall. We review the bridge extension and playtest the fixed level with the same settings.” | Studio Fast CV loop and its recorded timeline |
 | Hold on the preview and retest | “The preview shows the proposed bridge length. After the change, both controllers cross ten out of ten runs on this route.” | Studio screenshots from the same live run |
+| Codex MCP before and after | “Codex previews a bridge extension through MCP, applies it after user approval, and asks Unreal to retest the same route. The placed tree stays.” | Recorded route plots for the approved Codex MCP patch |
 
 ## Final recordings
 

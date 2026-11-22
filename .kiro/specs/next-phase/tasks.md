@@ -124,7 +124,7 @@ Measured with `apps/studio/validate_ui6.py`, `apps/studio/validate_r20.py` and `
 ## R-34 Kiro fixes it
 - [ ] 1. Kiro IDE session through sketch-world MCP with user approval; `session.jsonl`, README/RESULTS.html, `docs/LEVEL_DOCTOR_SESSION.md`.
   - _Requirements: 34.1, 34.2_
-  - Preparation script and recording instructions are ready. The live Kiro approval and retest are pending.
+  - Codex completed the user-approved patch and retest through MCP. The separate Kiro IDE custom-agent recording remains open. See `experiments/kiro_level_doctor/README.md`.
 ## R-35 Submission packaging
 - [x] 1. LICENSE, `docs/DEVPOST.md`, `docs/KIRO.md`, README, todo, product steering, `docs/USER_TODO.md`. Local submission package prepared. Owner recordings and publication remain in the user TODO.
   - _Requirements: 35.1, 35.2, 35.3_

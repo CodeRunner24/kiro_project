@@ -123,7 +123,7 @@ The built-in editor toolsets cannot call an actor function, so the project regis
 
 The local follow-up workflows store plans, task files and reviewer verdicts for [R-20–R-27](kiro_workflow/r20-r27/), the [R-28 Studio theme](kiro_workflow/studio-lab-theme/) and the [R-29 interface redesign](kiro_workflow/r29-ui-redesign/). The installed project contains 12 specs, 8 steering files, 4 hooks, 1 custom agent and 2 configured MCP servers.
 
-Repository checks on 22 Nov 2026 passed with 97 scenes (25 tracked fixtures and 72 Studio runtime scenes), 0 scene problems and 178 Python tests across 9 folders.
+Repository checks on 22 Nov 2026 passed with 98 scenes (25 tracked fixtures and 73 Studio runtime scenes), 0 scene problems and 178 Python tests across 9 folders.
 
 The `final-wow-features-demo-video` Kiro run started on 21 Nov 2026. Its local plan and feature records are in `.agents/tasks/kiro_project-main-final-push/`. Kiro completed paper-to-world, ghost runners and Kiroween, then paused the race step after writing its code and running Unreal and Studio validation. Codex resumed the file-level work, archived the run and committed R-33 as `6dd4daf`. Codex then completed the user-approved R-34 patch and Unreal retest through the same MCP server. The Kiro IDE run is still paused, and its custom-agent recording remains open. [Codex MCP evidence](../experiments/kiro_level_doctor/README.md) · [Kiro recording script](LEVEL_DOCTOR_SESSION.md)
 

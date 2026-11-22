@@ -39,7 +39,7 @@ Level designers and hobby game makers think in sketches, but turning a sketch in
 
 ## Measured results
 
-Repository checks on 22 Nov 2026 passed with 97 scenes (25 tracked fixtures and 72 Studio runtime scenes), 0 scene problems and 178 Python tests across 9 folders.
+Repository checks on 22 Nov 2026 passed with 98 scenes (25 tracked fixtures and 73 Studio runtime scenes), 0 scene problems and 178 Python tests across 9 folders.
 
 Every number below is one recorded run unless a count is given. Inputs are code-drawn test maps and one synthetic phone-style photo; tests on real hand drawings and phone photos are in progress.
 
