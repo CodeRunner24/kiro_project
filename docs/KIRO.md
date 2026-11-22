@@ -121,6 +121,12 @@ The built-in editor toolsets cannot call an actor function, so the project regis
 
 ## Memory across sessions
 
+The local follow-up workflows store plans, task files and reviewer verdicts for [R-20–R-27](kiro_workflow/r20-r27/), the [R-28 Studio theme](kiro_workflow/studio-lab-theme/) and the [R-29 interface redesign](kiro_workflow/r29-ui-redesign/). The installed project contains 12 specs, 8 steering files, 4 hooks, 1 custom agent and 2 configured MCP servers.
+
+Repository checks on 22 Nov 2026 passed with 97 scenes (25 tracked fixtures and 72 Studio runtime scenes), 0 scene problems and 178 Python tests across 9 folders.
+
+The `final-wow-features-demo-video` Kiro run started on 21 Nov 2026. Its local plan and feature records are in `.agents/tasks/kiro_project-main-final-push/`. Kiro completed paper-to-world, ghost runners and Kiroween, then paused the race step after writing its code and running Unreal and Studio validation. Codex resumed the file-level work, archived the run and committed R-33 as `6dd4daf`. The Drawing 2-B Level Doctor fixture and [recording script](LEVEL_DOCTOR_SESSION.md) are ready. The R-34 stage requires a fresh Kiro MCP session with the user's approval in the transcript.
+
 Kiro's memory kept facts that cost real time to discover, so later sessions did not repeat the mistakes. Examples: Windows PowerShell 5 turns UTF-8 Turkish text into mojibake on a read/write round trip (edit with Python or the editor instead); Gemma 4 on Ollama needs `think=False`, streaming and `num_ctx ≥ 8192`; the SAM 3.1 environment must keep `numpy 1.26.4` and `opencv 4.10.0.84`.
 
 ## What we learned about working with Kiro

@@ -39,6 +39,8 @@ Level designers and hobby game makers think in sketches, but turning a sketch in
 
 ## Measured results
 
+Repository checks on 22 Nov 2026 passed with 97 scenes (25 tracked fixtures and 72 Studio runtime scenes), 0 scene problems and 178 Python tests across 9 folders.
+
 Every number below is one recorded run unless a count is given. Inputs are code-drawn test maps and one synthetic phone-style photo; tests on real hand drawings and phone photos are in progress.
 
 **Geometry from a drawing** (drawing 2, mean IoU against the known shapes, one run each):
@@ -89,13 +91,22 @@ PPO alone never learned to jump. Behaviour cloning from 240 demonstrations of th
 
 Full reports with embedded images (Turkish, open offline): overnight work [`experiments/report_v3/RAPOR.html`](experiments/report_v3/RAPOR.html) (includes the hash check that every experiment folder from before this work is unchanged, [`hash_check.json`](experiments/report_v3/hash_check.json)); earlier work [`experiments/report_drawing_2/RAPOR.html`](experiments/report_drawing_2/RAPOR.html).
 
+## Recent features
+
+- **Paper to world.** `python -u experiments/paper_to_world/run.py --code-drawn` reproduces the paired example. The placed tree survives Drawing 2 → 2-B in the effective scene and Unreal render fixture. The code-drawn run and instructions for real photos are in the [paper-to-world report](experiments/paper_to_world/README.md).
+- **Ghost runners and training replay.** Unreal renders recorded PPO trajectories. On Drawing 2-B with seed 0, the replay jobs show 6/10 successes before the fix (`db7f9b5d`) and 10/10 after (`bc13ea0a`). The separate time-lapse compares checkpoints on one gap-bridge fixture. [Ghost runners](experiments/ghost_runners/README.md) · [Training time-lapse](experiments/training_timelapse/README.md)
+- **Kiroween theme.** A drawn moon sets night lighting. The haunted variant adds crooked pines and graveyard props. [Day, night and haunted results](experiments/kiroween_theme/README.md)
+- **Race the tester.** Playtest the current revision in Studio and use **Race the tester**. In the Unreal smoke run, the scripted player finished in 9.83 s beside the 10.00 s recorded PPO ghost from job `bc13ea0addc646198101b477b041df22`, seed 0, run 0. [Race report](experiments/race_tester/README.md)
+- **Level Doctor.** The Kiro custom agent is configured to inspect, playtest and preview fixes through MCP. The Drawing 2-B exercise is prepared for a recorded run and approval. [Recording steps](docs/LEVEL_DOCTOR_SESSION.md)
+- **Demo video.** The silent, captioned draft combines recorded Unreal footage with a live Studio capture. [Draft and shot sheet](experiments/demo_clips/README.md)
+
 ## Prior work
 
-[Sketch2Scene (Tencent, arXiv 2408.04567)](https://arxiv.org/abs/2408.04567) generates playable 3D game scenes from casual sketches with diffusion and procedural generation in a game engine. Sketch World differs in what happens after the first scene: drawing revisions are applied without losing manual edits and look choices, a learned tester plays every revision in engine physics, and the Kiro agent repairs the world through MCP. Everything runs locally on one GPU.
+Sketch2Scene by Xu et al. uses sketch-guided diffusion to generate an isometric reference, estimates terrain and objects, and builds an interactive scene in a game engine. Sketch World focuses on the editing and testing loop: it preserves manual changes across drawing revisions, runs a learned tester in Unreal physics, and exposes versioned patch previews through MCP. [Sketch2Scene, arXiv 2408.04567](https://arxiv.org/html/2408.04567v2)
 
 ## How Kiro was used
 
-See [`docs/KIRO.md`](docs/KIRO.md). Short version: 12 specs with requirement IDs R-01…R-19 (and the next phase R-20…R-27), 8 steering files (always, fileMatch and auto inclusion), 4 hooks (scene contract and unit tests on save, a C++ build reminder, evidence review on stop), a custom agent (Level Doctor), two MCP servers working together (our `sketch-world` server and Unreal Editor's own MCP server), and property-based tests for the world store. An overnight Kiro workflow built R-12…R-19 from a written plan, one requirement-tagged commit per step.
+See [`docs/KIRO.md`](docs/KIRO.md). The project has 12 specs with requirement IDs R-01…R-35, 8 steering files, 4 hooks, one Level Doctor custom agent and two MCP servers. The overnight Kiro workflow built R-12…R-19 from a written plan. A later Kiro workflow implemented R-30…R-33, and Codex finished R-33 verification and packaging after the workflow paused.
 
 ## Try it
 
@@ -159,7 +170,7 @@ Optional pieces:
 - Forest and lake outlines have at most 64 points; a region that its bbox ellipse already fits (IoU ≥ 0.9) keeps the ellipse.
 - House height defaults to 3 m. A written note such as "H 6 m" can be read by Gemma and parsed by code, but in its one test run the model's box was 3.35 m off and no house got the suggestion.
 - The new region/prop types and `variant` are in the contract, Unreal and the Studio choice cards, but CV/hybrid extraction does not emit the new types into scenes yet (legend matches stay proposals).
-- Studio selection is linked from the object list to the drawing highlight and the inspector; clicking the drawing itself does not select. Drawn collectibles and a Kiroween night theme were planned as stretch items and are not done.
+- Studio selection is linked from the object list to the drawing highlight and the inspector. Drawn collectibles remain open.
 - Bridge length (R-20) is measured on synthetic inputs only, one run each; route markers (NoCollision) still cover up to 0.5 m of some decks, and a road drawn onto the bank can cover an extended deck end (1.8 m on drawing 2-B). The "extend" choice was playtested on one scene and one seed.
 - Curved river and outline lake edges are stepped slices; sand bank strips cover the steps on camera, they do not remove them.
 - The Unreal Editor level is shared by the Studio, experiments and Kiro. `capture_editor_view` compares the builder's last synced document with the world and returns `editor_check.shows_world` plus a warning when they differ; it does not refuse the capture.
@@ -167,6 +178,8 @@ Optional pieces:
 - With rendering on, UE 5.8.4 hit a RenderGraph assertion in 2 of 10 recorded runs (cause unknown); the recorder retries the same run. Headless playtests are not affected by this.
 
 ## Third-party components
+
+Third-party components keep their own licenses. SAM 3.1 and Gemma model weights and Unreal Engine are distributed separately from this repository.
 
 Unreal Engine 5.8 (Epic EULA, not included) · SAM 3.1 (Meta, SAM License; weights not included) · Gemma 4 (Gemma Terms of Use; pulled through Ollama) · Kenney 3D models (CC0) · Stable Baselines3, Gymnasium (MIT) · OpenCV, Reflex (Apache-2.0) · Flask (BSD-3-Clause).
 
