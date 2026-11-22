@@ -53,6 +53,10 @@ a { color: #1F5FA8; }
 .fig .media-frame img, .fig .media-frame video { max-height: 410px; object-fit: contain; background: #fff; }
 .fig .media-frame img { cursor: zoom-in; }
 .fig .media-frame video { background: #1d2620; }
+#media[data-kind="compare"] { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; }
+#media[data-kind="compare"] .fig { min-width: 0; }
+.compare-enlarge { display: block; width: 100%; padding: 0; border: 0; background: #fff; cursor: zoom-in; }
+.compare-enlarge:focus-visible { outline: 3px solid #1F5FA8; outline-offset: -3px; }
 .fig figcaption { padding: 6px 2px 0; font-size: 13px; }
 .caplabel { font-size: 14px; color: var(--ink); }
 .meta { margin-top: 2px; color: var(--muted); font-size: 12px; }

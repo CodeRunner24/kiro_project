@@ -100,21 +100,32 @@
     document.getElementById("lab-notes-body").hidden = !open;
   }
 
-  function figure(a) {
-    var f = document.getElementById("media");
+  function figure(a, f) {
+    var isComparison = Boolean(f);
+    f = f || document.getElementById("media");
     f.textContent = "";
     f.setAttribute("data-kind", a.kind);
     var frame = el("div", "media-frame");
     if (a.kind === "image") {
       var img = el("img");
       img.src = a.url; img.alt = a.label; img.loading = "eager";
-      img.addEventListener("click", function () {
+      function zoomImage() {
         var z = document.getElementById("zoom");
         z.querySelector("img").src = a.url;
         z.querySelector(".zoomcap").textContent = a.label + " · " + idLabel(a) + a.run_id;
         z.hidden = false;
-      });
-      frame.appendChild(img);
+      }
+      if (isComparison) {
+        var enlarge = el("button", "compare-enlarge");
+        enlarge.type = "button";
+        enlarge.setAttribute("aria-label", "Enlarge: " + a.label);
+        enlarge.addEventListener("click", zoomImage);
+        enlarge.appendChild(img);
+        frame.appendChild(enlarge);
+      } else {
+        img.addEventListener("click", zoomImage);
+        frame.appendChild(img);
+      }
     } else if (a.kind === "video") {
       var v = el("video");
       v.controls = true; v.preload = "metadata"; v.playsInline = true;
@@ -330,8 +341,22 @@
     var panel = document.getElementById("panel");
     panel.setAttribute("data-step", st.id);
     bubble(st, m);
-    figure(st.artifacts[0]);
-    thumbs(st);
+    if (st.id === "codex-mcp") {
+      var comparison = document.getElementById("media");
+      comparison.textContent = "";
+      comparison.setAttribute("data-kind", "compare");
+      st.artifacts.forEach(function (a) {
+        var item = el("figure", "fig");
+        figure(a, item);
+        comparison.appendChild(item);
+      });
+      var thumbsBox = document.getElementById("thumbs");
+      thumbsBox.textContent = "";
+      thumbsBox.hidden = true;
+    } else {
+      figure(st.artifacts[0]);
+      thumbs(st);
+    }
     card(st, i);
     action(i);
     notes(st);

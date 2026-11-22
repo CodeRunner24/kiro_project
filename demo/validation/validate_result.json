@@ -1,7 +1,7 @@
 {
  "requirement": "R-27, R-29",
  "ok": true,
- "date": "2026-11-22 21:44:28",
+ "date": "2026-11-22 21:49:22",
  "url": "http://127.0.0.1:8790/kiro_project/",
  "port": 8790,
  "browser": "Playwright Chromium 151.0.7922.34 (headless, new browser + new context, no storage)",
@@ -9,10 +9,10 @@
   1600,
   1000
  ],
- "built_from_commit": "a43bed70770722088d1927c1465e11134ce68e0e",
+ "built_from_commit": "87ad5515d97d5e239b1955761d45b3e9bff39bd9",
  "banner": "Recorded demo: results from real runs, run IDs shown. Timestamps inside the run files: 2026-11-18, 2026-11-19 and 2026-11-20. Files without one were recorded on or before the date of the commit that added them (2026-11-19, 2026-11-21 and 2026-11-22).",
- "checks_passed": 342,
- "checks_total": 342,
+ "checks_passed": 345,
+ "checks_total": 345,
  "checks": {
   "banner_starts_with_recorded_demo": true,
   "banner_matches_data": true,
@@ -346,6 +346,9 @@
   "codex-mcp.thumbs_cover_artifacts": true,
   "codex-mcp.fits_one_screen": true,
   "codex-mcp.contrast_aa": true,
+  "codex-mcp.before_and_after_visible": true,
+  "codex-mcp.each_plot_has_its_own_run_id": true,
+  "codex-mcp.after_plot_zoom_opens_from_keyboard": true,
   "next_walks_all_steps_in_order": true,
   "next_hidden_and_run_it_primary_on_last_step": true,
   "prev_goes_back": true,
@@ -359,7 +362,7 @@
  },
  "counts": {
   "steps": 16,
-  "images": 69,
+  "images": 68,
   "results": 78,
   "videos": 5
  },
@@ -937,7 +940,7 @@
       "duration_s": 6.266667,
       "width": 1280,
       "height": 720,
-      "played_to_s": 0.528358
+      "played_to_s": 0.52583
      }
     }
    ],
@@ -1044,7 +1047,7 @@
       "duration_s": 12.2,
       "width": 960,
       "height": 720,
-      "played_to_s": 0.536474
+      "played_to_s": 0.519349
      }
     },
     {
@@ -1060,7 +1063,7 @@
       "duration_s": 12.2,
       "width": 960,
       "height": 720,
-      "played_to_s": 0.538414
+      "played_to_s": 0.536647
      }
     }
    ],
@@ -1138,7 +1141,7 @@
       "duration_s": 42.5,
       "width": 960,
       "height": 720,
-      "played_to_s": 0.533511
+      "played_to_s": 0.538118
      }
     }
    ],
@@ -1338,7 +1341,7 @@
       "duration_s": 12.533333,
       "width": 1280,
       "height": 720,
-      "played_to_s": 0.52237
+      "played_to_s": 0.519419
      }
     }
    ],
@@ -1413,14 +1416,14 @@
    "n": 16,
    "step": "codex-mcp",
    "screenshot": "16_codex-mcp.png",
-   "images": 3,
+   "images": 2,
    "results": 4,
    "videos": [],
    "state": {
     "bulbs_now": [
      "bulb-fix"
     ],
-    "bubble": "A tested fix The user approved a bridge length of 21.801 m. The tree stayed in place.",
+    "bubble": "The bridge holds! PPO: 6/10 → 10/10. Reference: 5/10 → 10/10.",
     "gauge": null,
     "kn": [],
     "monster": "monster-wrap mood-awake hand-on eyes-on brain-on heart-now legs-now arms-on",
@@ -1438,12 +1441,12 @@
     "notes_expanded": "false",
     "notes_hidden": true,
     "results_outside_notes": 0,
-    "thumbs": 2,
-    "thumbs_visible": true,
+    "thumbs": 0,
+    "thumbs_visible": false,
     "scroll_height": 1000
    },
    "contrast": {
-    "checked": 53,
+    "checked": 57,
     "failing": 0,
     "worst": []
    },
@@ -1467,7 +1470,10 @@
     "results_in_lab_notes": true,
     "thumbs_cover_artifacts": true,
     "fits_one_screen": true,
-    "contrast_aa": true
+    "contrast_aa": true,
+    "before_and_after_visible": true,
+    "each_plot_has_its_own_run_id": true,
+    "after_plot_zoom_opens_from_keyboard": true
    }
   }
  ],
@@ -1481,6 +1487,10 @@
    "error": "net::ERR_ABORTED"
   },
   {
+   "url": "http://127.0.0.1:8790/kiro_project/a/experiments/ghost_runners/artifacts/r3_ghosts/r3_ghosts.mp4",
+   "error": "net::ERR_ABORTED"
+  },
+  {
    "url": "http://127.0.0.1:8790/kiro_project/a/experiments/rl_video_character/artifacts/revb_r3_bridge_fixed/revb_r3_bridge_fixed.mp4",
    "error": "net::ERR_ABORTED"
   },
@@ -1489,5 +1499,5 @@
    "error": "net::ERR_ABORTED"
   }
  ],
- "wall_s": 13.3
+ "wall_s": 13.8
 }

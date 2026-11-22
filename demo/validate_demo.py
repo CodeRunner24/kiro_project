@@ -242,12 +242,20 @@ def main():
                     "one_primary_visible": len(st["primaries"]) == 1,
                     "lab_notes_closed": st["notes_expanded"] == "false" and st["notes_hidden"] is True,
                     "results_in_lab_notes": st["results_outside_notes"] == 0,
-                    "thumbs_cover_artifacts": (st["thumbs"] == len(step["artifacts"]) and st["thumbs_visible"]) if len(step["artifacts"]) > 1
+                    "thumbs_cover_artifacts": (st["thumbs"] == len(step["artifacts"]) and st["thumbs_visible"]) if len(step["artifacts"]) > 1 and sid != "codex-mcp"
                     else not st["thumbs_visible"],
                     "fits_one_screen": st["scroll_height"] <= 1000,
                     "contrast_aa": aa["failing"] == 0,
                 }
                 extra = {}
+                if sid == "codex-mcp":
+                    panels = page.locator("#media[data-kind='compare'] .fig")
+                    s_checks["before_and_after_visible"] = panels.count() == 2 and all(panels.nth(k).is_visible() for k in range(2))
+                    s_checks["each_plot_has_its_own_run_id"] = panels.locator(".runid").all_text_contents() == [a["run_id"] for a in step["artifacts"]]
+                    enlarge = page.get_by_role("button", name="Enlarge: " + step["artifacts"][1]["label"])
+                    enlarge.press("Enter")
+                    s_checks["after_plot_zoom_opens_from_keyboard"] = page.is_visible("#zoom") and page.get_attribute("#zoom img", "src") == step["artifacts"][1]["url"]
+                    page.keyboard.press("Escape")
                 if sid == "fall":
                     page.click("#lab-notes-toggle")
                     page.wait_for_selector("#lab-notes-body:not([hidden])")

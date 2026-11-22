@@ -507,12 +507,17 @@
     },
     {
       "id": "codex-mcp", "title": "Codex MCP retest", "parts": ["unreal", "ppo"],
-      "bubble": {"lead": "A tested fix", "text": "The user approved a bridge length of {length}. The tree stayed in place.", "values": {"length": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "pointer": "/bridge_m/1", "format": "m"}}},
-      "text": "Codex used the Sketch World MCP server to preview a bridge extension, apply it after user approval and retest the same route in Unreal.",
+      "bubble": {"lead": "The bridge holds!", "text": "PPO: {ppoBefore}/{runs} → {ppoAfter}/{runs}. Reference: {referenceBefore}/{runs} → {referenceAfter}/{runs}.", "values": {
+        "ppoBefore": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "pointer": "/before/controllers/0/successes", "format": "number"},
+        "ppoAfter": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "pointer": "/after/controllers/0/successes", "format": "number"},
+        "referenceBefore": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "pointer": "/before/controllers/1/successes", "format": "number"},
+        "referenceAfter": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "pointer": "/after/controllers/1/successes", "format": "number"},
+        "runs": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "pointer": "/runs_per_controller", "format": "number"}}},
+      "text": "Codex previewed the bridge extension through MCP, applied it after user approval and retested the same route in Unreal. The placed tree stayed in both revisions.",
       "notes": ["Both revisions use the same seed and controller settings. Results apply to this recorded route."],
       "artifacts": [
-        {"path": "experiments/kiro_level_doctor/artifacts/codex_mcp/before_result.png", "kind": "image", "label": "Unreal routes before the approved patch", "run_id": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "template": "{/before/job_id}"}, "recorded": "commit"},
-        {"path": "experiments/kiro_level_doctor/artifacts/codex_mcp/after_result.png", "kind": "image", "label": "Unreal routes after the approved patch", "run_id": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "template": "{/after/job_id}"}, "recorded": "commit"}
+        {"path": "experiments/kiro_level_doctor/artifacts/codex_mcp/before_result.png", "kind": "image", "label": "Before · Short bridge", "run_id": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "template": "{/before/job_id}"}, "recorded": "commit"},
+        {"path": "experiments/kiro_level_doctor/artifacts/codex_mcp/after_result.png", "kind": "image", "label": "After · Bridge reaches both banks", "run_id": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "template": "{/after/job_id}"}, "recorded": "commit"}
       ],
       "facts": [
         {"label": "Learned PPO before", "file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "pointer": "/before/controllers/0/label", "format": "text", "run_id": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "template": "{/before/job_id}"}, "recorded": "commit"},
