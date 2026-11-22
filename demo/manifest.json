@@ -373,7 +373,7 @@
       "bubble": {"lead": "First movement starts the clock", "text": "The player slot is scripted in this race. Compare its finish with the recorded ghost.", "values": {}},
       "text": "A scripted walk probe and a replay of PPO run 0 cross the same world. The game compares elapsed time once the player reaches the goal or the race limit expires.",
       "notes": ["A human race recording is still pending."],
-      "artifacts": [{"path": "experiments/race_tester/artifacts/result_frame.png", "kind": "image", "label": "Scripted walk probe alongside the recorded PPO ghost", "run_id": {"file": "experiments/race_tester/artifacts/race.json", "template": "{/job}"}, "recorded": "commit"}],
+      "artifacts": [{"path": "experiments/race_tester/artifacts/race_smoke.mp4", "poster": "experiments/race_tester/artifacts/result_frame.png", "kind": "video", "label": "Scripted walk probe alongside the recorded PPO ghost", "run_id": {"file": "experiments/race_tester/artifacts/race.json", "template": "{/job}"}, "recorded": "commit"}],
       "facts": [{"label": "Unreal result line", "file": "experiments/race_tester/artifacts/race.json", "pointer": "/race_line", "format": "text", "run_id": {"file": "experiments/race_tester/artifacts/race.json", "template": "{/job}"}, "recorded": "commit"}]
     },
     {
