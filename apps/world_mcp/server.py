@@ -15,6 +15,7 @@ from world_store import WorldStore, ToolError, list_fixtures, fixture_path  # no
 from playtest import Playtests  # noqa: E402
 from route_obstacles import rock_repairs  # noqa: E402
 from editor_sync import EditorSync, pull_editor_edits as pull_edits  # noqa: E402
+from editor_sync import stage_editor_transforms  # noqa: E402
 
 INSTRUCTIONS = (
     "Tools for the Sketch World Unreal scene (meters; X right, Y down). Workflow: inspect_world -> "
@@ -143,6 +144,16 @@ def build_server(store=None, playtests=None, editor_sync=None):
                 if not patch.get("reason"):
                     options.append({k: v for k, v in choice.items() if k != "scene"} | {"patch_preview": patch})
         return dict(world=world, expected_revision=revision, job_id=job_id, options=options)
+
+    @mcp.tool()
+    def pull_editor_transforms(world: str, mode: str = 'preview', preview_token: str | None = None,
+                               on_conflict: str = 'fail') -> dict:
+        """Preview Unreal Editor point-entity transforms, then apply an explicitly approved preview token.
+
+        Requires the currently active world to have been synced to this editor. Preview checks the scene contract.
+        A stale preview or a changed actor must be reviewed again. Ask before resolving conflicts or applying.
+        """
+        return stage_editor_transforms(store, editor_sync, world, mode, preview_token, on_conflict)
 
     @mcp.tool()
     def cancel_playtest(job_id: str) -> dict:

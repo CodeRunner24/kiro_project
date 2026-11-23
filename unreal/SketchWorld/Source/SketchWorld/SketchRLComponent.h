@@ -3,6 +3,8 @@
 #include "Components/ActorComponent.h"
 #include "SketchRLComponent.generated.h"
 
+class ASketchWorldBuilder;
+
 // Opt-in loopback experiment. Ordinary play is unchanged without -SketchRLPort.
 UCLASS()
 class SKETCHWORLD_API USketchRLComponent : public UActorComponent
@@ -26,6 +28,7 @@ private:
     int32 RecordEvery=2, ActionTickScale=1;
     bool bRecordStarted=false;
     FDelegateHandle ScreenshotHandle;
+    TWeakObjectPtr<ASketchWorldBuilder> SceneBuilder;
     FVector ChaseDir=FVector(1,0,0);
     bool bChaseReady=false;           // recording body + camera set up once
     void UpdateChase(class ACharacter* C, float Dt);

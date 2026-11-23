@@ -6,7 +6,7 @@ I wanted to draw a level on paper, change my mind about a river or bridge, and s
 
 ## What it does
 
-Sketch World turns a top-down map into an editable Unreal level. The map can contain a route, river, bridge, houses and forest. You can revise the drawing, keep a tree or material you placed, and send the same route through the real Unreal playtester. Studio shows where the tester fell and lets you review a proposed bridge extension. You can also play the route yourself or race a replay of the learned tester.
+Sketch World turns a top-down map into an editable Unreal level. Upload a sketch, inspect where Studio placed the objects and route, then play the world or test it with the two physical controllers. You can move an invalid start on the sketch, author a required checkpoint or a collectible, and keep chosen edits across drawing revisions. A versioned preview lets you inspect a bridge correction, move a rock out of the path, or bring editor transforms back into Studio. A portable scene export runs in the standalone Windows player.
 
 ## How we built it
 
@@ -16,7 +16,7 @@ The learned BC+PPO tester acts through sensors and CharacterMovement in Unreal. 
 
 ## How Kiro was used
 
-Kiro specs gave each feature a requirement ID. Steering files described the scene contract and evidence rules. Hooks checked the contract and reminded us when C++ needed a build. The Kiro workflow produced the paper-to-world, ghost replay, and Kiroween work. Codex carried the paused race step through local verification and packaging, then used the same MCP server to apply and retest a user-approved bridge patch on Drawing 2-B. The Kiro custom-agent recording remains pending. [Kiro workflow evidence](KIRO.md) · [Codex MCP record](../experiments/kiro_level_doctor/README.md)
+Kiro specs gave each feature a requirement ID. Steering files described the scene contract and evidence rules. Hooks checked the contract and reminded us when C++ needed a build. The Kiro workflow produced the paper-to-world, ghost replay, and Kiroween work. The Level Doctor toolset offers evidence-based patch previews, explicit conflict resolution, and paired physics tests. The latest rock repair was exercised through the direct MCP service. The Kiro IDE approval scene is still pending for the final video. [Kiro workflow evidence](KIRO.md) · [Local build and verification](AWARD_BUILD.md)
 
 ## Challenges
 
@@ -24,7 +24,7 @@ A bridge could look short even when the collider reached the banks. We measured 
 
 ## Accomplishments and what we learned
 
-Repository checks on 22 Nov 2026 passed with 104 scenes (25 tracked fixtures and 79 Studio runtime scenes), 0 scene problems and 180 Python tests across 9 folders.
+For the new ImageGen market sketch, the original route started 0.60 m from the edge. In Chromium, moving the start to 2.49 m left the other 28 points intact. Both controllers completed all ten sampled starts at seed 0. A second test recorded 20 out of 20 checkpoint triggers and 20 out of 20 collectible pickups in real Unreal. An independent round trip moved an Unreal actor 0.90 m, rotated it to 28.5 degrees and increased its width by 8 percent. Studio rejected a stale preview, saved the refreshed revision, and exported the scene to the standalone player. [Local build and verification](AWARD_BUILD.md)
 
 The Drawing 2-B experiment kept a previously placed tree in the revised Unreal fixture. A separate race smoke test put a scripted player beside PPO run 0 from job `bc13ea0addc646198101b477b041df22`, where the recorded finish times were 9.83 s and 10.00 s. The result is specific to that route and recorded ghost. [Tree revision](../experiments/paper_to_world/README.md) · [Race](../experiments/race_tester/README.md)
 
@@ -32,4 +32,4 @@ Sketch2Scene by Xu et al. uses a diffusion-generated isometric reference to reco
 
 ## What's next
 
-Run the same loop on a real paper drawing and phone photo, record the Level Doctor approval and retest, and record a human race. The current demo uses code-drawn maps and recorded engine runs. The ghost videos replay recorded trajectories. The current measurements cover the specific fixtures and starts shown in the reports. [Remaining recordings](USER_TODO.md)
+The local award preview is timed for a two-and-a-half-minute English cut. Its ImageGen drawings, editor screenshots, and engine outputs are labeled. Physical phone-photo measurements, the separate Kiro IDE approval recording, and the external link checks remain part of the review. [Remaining recordings](USER_TODO.md)

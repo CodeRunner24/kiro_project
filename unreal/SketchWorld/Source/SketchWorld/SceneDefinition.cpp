@@ -59,7 +59,8 @@ bool FSketchSceneParser::Parse(const FString& Json, FSketchSceneDefinition& Out,
     { Error=TEXT("Require entities array with at most 100 entities"); return false; }
     const TSet<FString> Types={TEXT("terrain"),TEXT("river"),TEXT("house"),TEXT("bridge"),TEXT("forest"),TEXT("road"),TEXT("rock"),TEXT("fence"),TEXT("lake"),TEXT("tower"),TEXT("hill"),
         // R-19b: ground regions (visual layer on the terrain) and point props
-        TEXT("meadow"),TEXT("field"),TEXT("sand"),TEXT("windmill"),TEXT("watermill"),TEXT("well"),TEXT("campfire"),TEXT("tent"),TEXT("lamp"),TEXT("stall")};
+        TEXT("meadow"),TEXT("field"),TEXT("sand"),TEXT("windmill"),TEXT("watermill"),TEXT("well"),TEXT("campfire"),TEXT("tent"),TEXT("lamp"),TEXT("stall"),
+        TEXT("checkpoint"),TEXT("collectible")};
     // R-19b: fixed per-type look variants. Absent = default look.
     // R-32: 'haunted' (Kiroween) on terrain/meadow and forest.
     const TArray<FString> Ground={TEXT("lawn"),TEXT("meadow_flowers"),TEXT("dry_grass"),TEXT("autumn"),TEXT("haunted")};

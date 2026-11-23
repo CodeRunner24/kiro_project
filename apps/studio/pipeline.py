@@ -32,6 +32,8 @@ from world_store import (WorldStore, ToolError, bridge_checks, river_bank_polygo
                          scene_sha256, write_json)  # noqa: E402
 from crossing_repairs import crossing_repairs  # noqa: E402
 from playtest import Playtests, start_problem, validate_route  # noqa: E402
+from playtest_summary import water_at  # noqa: E402
+from gameplay_ink import scan_gameplay_ink  # noqa: E402
 from playtest_bundle import export_playtest  # noqa: E402
 from route_obstacles import rock_repairs  # noqa: E402
 from kiro_checks import validate_scene, VARIANTS, OUTLINE_TYPES, YAW_TYPES  # noqa: E402
@@ -60,6 +62,7 @@ EXAMPLE_EN = {"Kroki 1 (image generation)": "Drawing 1 (image-generated)",
               "Kroki v3-A (kıvrımlı nehir, kodla çizildi)": "Drawing v3-A (curved river, code-drawn)",
               "Kroki v3-B (kodla çizildi)": "Drawing v3-B (code-drawn)"}
 VARIANT_THUMBS = HERE / "assets/variants"   # make_thumbnails.py: Unreal captures of the variants_v1 fixture
+GAMEPLAY_SYMBOLS = {"checkpoint": (0.55, 0.55, 0.9), "collectible": (0.48, 0.48, 0.48)}
 ASSET_KITS = {
     "market": dict(en="Village market", tr="Köy pazarı", preview="road_dirt.png",
                    symbols_en="Striped stall · stone-ring well · ochre road",
@@ -327,11 +330,14 @@ COLORS = dict(river=(200, 90, 20), bridge=(20, 20, 210), house=(150, 30, 160), f
               rock=(70, 70, 70), lake=(230, 140, 30), tower=(120, 40, 120), fence=(0, 170, 230), hill=(40, 90, 140),
               meadow=(55, 135, 70), field=(45, 120, 125), sand=(75, 145, 185), windmill=(65, 75, 165),
               watermill=(120, 105, 75), well=(115, 110, 110), campfire=(15, 90, 195), tent=(100, 125, 10),
-              lamp=(15, 115, 185), stall=(155, 65, 180))
+              lamp=(15, 115, 185), stall=(155, 65, 180), checkpoint=(118, 70, 25), collectible=(15, 149, 211))
 
 
 def _shape(ov, e, px, W, H, col, th):
-    if e["type"] in ("road", "fence"):
+    if e["type"] in GAMEPLAY_SYMBOLS:
+        kind = cv2.MARKER_DIAMOND if e['type'] == 'collectible' else cv2.MARKER_SQUARE
+        cv2.drawMarker(ov, px(e['center_m']), col, kind, 18, th, cv2.LINE_AA)
+    elif e["type"] in ("road", "fence"):
         cv2.polylines(ov, [np.array([px(p) for p in e["path_m"]])], False, col, th + 2, cv2.LINE_AA)
     elif e["type"] == "river" and river_bank_polygon(e):  # curved river: channel band of width_m (R-12)
         cv2.polylines(ov, [np.array([px(p) for p in river_bank_polygon(e)])], True, col, th, cv2.LINE_AA)
@@ -368,6 +374,7 @@ def overlay(img, scene, out, selected=None, stall=None):
         cv2.putText(ov, name, (lab[0] - 40, lab[1] - 8), cv2.FONT_HERSHEY_SIMPLEX, .6, col, 2, cv2.LINE_AA)
     if scene.get("route_m"):
         cv2.polylines(ov, [np.array([px(p) for p in scene["route_m"]])], False, (230, 0, 230), 3, cv2.LINE_AA)
+        cv2.circle(ov, px(scene['route_m'][0]), 6, (59, 148, 29), 2, cv2.LINE_AA)
     if stall is not None:
         cv2.drawMarker(ov, px(stall), (0, 255, 255), cv2.MARKER_TILTED_CROSS, 26, 7, cv2.LINE_AA)
         cv2.drawMarker(ov, px(stall), (0, 65, 210), cv2.MARKER_TILTED_CROSS, 26, 3, cv2.LINE_AA)
@@ -425,6 +432,63 @@ def correct_route(sess, mode, points, revision):
         change = None
     write_json(sess.path('manual_route.json'), route)
     return change
+
+
+def edit_gameplay_symbol(sess, mode, selected, points, revision):
+    if mode not in (*GAMEPLAY_SYMBOLS, 'move-symbol', 'delete-symbol'):
+        raise ToolError('Choose a gameplay symbol tool.')
+    world = world_name(sess)
+    scene = STORE.effective(world) if revision else _scene(sess)
+    if revision and scene['scene_revision'] != revision:
+        raise ToolError('The world changed. Select the gameplay symbol again.')
+    by_id = {e['id']: e for e in scene['entities']}
+    entity = by_id.get(selected)
+    if mode in ('move-symbol', 'delete-symbol') and (not entity or entity['type'] not in GAMEPLAY_SYMBOLS):
+        raise ToolError('Select a checkpoint or collectible first.')
+    if mode == 'delete-symbol':
+        operation = dict(op='delete', id=selected)
+    else:
+        if len(points) != 1:
+            raise ToolError('Select one point on the drawing.')
+        width, height = scene['world_size_m']
+        u, v = points[0]
+        center = [round(u * width, 3), round(v * height, 3), 0.]
+        if start_problem(center[:2], scene) or water_at(center[:2], scene):
+            raise ToolError('Place the symbol on walkable land inside the map.')
+        if any((mode != 'move-symbol' or e['id'] != selected) and e['type'] in GAMEPLAY_SYMBOLS
+               and math.dist(center[:2], e['center_m'][:2]) < .6 for e in scene['entities']):
+            raise ToolError('Leave at least 0.6 m between gameplay symbols.')
+        if mode == 'move-symbol':
+            operation = dict(op='update', id=selected, set={'center_m': center})
+        else:
+            i = 1
+            while f'{mode}_{i}' in by_id:
+                i += 1
+            symbol = dict(id=f'{mode}_{i}', type=mode, center_m=center, size_m=list(GAMEPLAY_SYMBOLS[mode]),
+                          material_type='stone', drawing_color='', description='Gameplay symbol authored on the Studio drawing.',
+                          provenance={'geometry': 'Studio gameplay symbol'})
+            operation = dict(op='add', entity=symbol)
+    if revision:
+        result = apply_ops(sess, [operation], expected_revision=revision)
+        if not result['applied']:
+            raise ToolError(result.get('reason') or 'Game symbol edit could not be saved.')
+        return result
+    if operation['op'] == 'delete':
+        scene['entities'].remove(entity)
+    elif operation['op'] == 'update':
+        entity.update(operation['set'])
+    else:
+        scene['entities'].append(operation['entity'])
+    _save_scene(sess, scene)
+    return None
+
+
+def gameplay_ink_candidates(sess):
+    scene = _scene(sess)
+    image = cv2.imread(str(sess.path('drawing.png')))
+    if image is None:
+        raise DrawingError('Load a drawing before scanning gameplay marks.')
+    return scan_gameplay_ink(image, scene['world_size_m'])
 
 
 def confirm_water(sess, river_geometry=None):
@@ -746,12 +810,12 @@ def render(sess, label):
 
 def editor_status(timeout=3):
     """(reachable, reason): is the SketchWorld Unreal Editor's own MCP server answering (R-15)?"""
-    from unreal_editor import UnrealEditor, EditorUnavailable
+    from unreal_editor import UnrealEditor, EditorUnavailable, URL
     try:
         UnrealEditor(timeout=timeout).call("editor_toolset.toolsets.scene.SceneTools", "get_current_level")
         return True, ""
     except EditorUnavailable:
-        return False, "Unreal Editor is closed (its MCP server on 127.0.0.1:8001 does not answer). Open unreal/SketchWorld/SketchWorld.uproject."
+        return False, f"Unreal Editor did not answer at {URL}. Open unreal/SketchWorld/SketchWorld.uproject."
     except Exception as e:  # editor answered but the tool failed
         return False, f"Unreal Editor MCP error: {str(e)[:160]}"
 
@@ -773,6 +837,22 @@ def editor_show(sess):
              f"eksik {len(r['missing'])}, fazla {len(r['extra'])}, {r['wall_s']} s; görüntü sha256 {cap['sha256'][:12]}",
              verified=r["verified"], summary=s, capture=cap)
     return out, r, cap
+
+
+def editor_transforms(sess, mode='preview', token=None, on_conflict='fail'):
+    from editor_sync import EditorSync, stage_editor_transforms
+    world = world_name(sess)
+    result = stage_editor_transforms(STORE, EditorSync(), world, mode, token, on_conflict)
+    patch = result.get('patch', {})
+    if patch.get('applied'):
+        patch['crossing_checks_after'] = _save_world_crossing_checks(sess, world)
+        sess.log('editor', f"Editor transforms saved as r{patch['new_revision']}", operations=result['operations'])
+    return result
+
+
+def export_scene(sess):
+    scene = STORE.effective(world_name(sess))
+    return f"{world_name(sess)}-r{scene['scene_revision']}.json", {**scene, 'scene_revision': 1, 'base_revision': 0}
 
 
 def play_command(fixture):
@@ -1061,7 +1141,8 @@ def transform_entity(sess, entity_id, geometry, expected_revision):
     if "yaw" in geometry:
         fields["yaw_deg"] = float(geometry["yaw"])
         fields["size_m"] = [float(geometry[key]) for key in ("length", "width", "height")]
-    return apply_ops(sess, [dict(op="update", id=entity_id, set=fields)], expected_revision=expected_revision)
+    return apply_ops(sess, [dict(op="update", id=entity_id, set=fields)], expected_revision=expected_revision,
+                     origin='studio_transform')
 
 
 def undo_revision(sess, expected_revision, target_revision):
@@ -1081,11 +1162,54 @@ def plan_revision(sess, img_path, world_m, mode):
     return plan_interpreted_revision(sess, sub, new)
 
 
+def protect_drawn_geometry(ops, history, reference, current):
+    """Make conflicts with a versioned hand edit explicit when the paper is redrawn."""
+    baseline = {e['id']: e for e in reference['entities']}
+    effective = {e['id']: e for e in current['entities']}
+    active = []
+    restored_revision = current['scene_revision']
+    for entry in reversed(history):
+        if entry['revision'] > restored_revision:
+            continue
+        if entry['source'].startswith('revert_world:'):
+            restored_revision = int(entry['source'].split(':', 1)[1])
+        elif entry['source'] in ('editor_transform', 'studio_transform'):
+            active.append(entry)
+    remembered = {}
+    for entry in reversed(active):
+        for edit in entry['operations']:
+            remembered.setdefault(edit['id'], {}).update(edit['set'])
+    protected = {eid: {key: value for key, value in fields.items()
+                       if effective[eid].get(key) == value and baseline[eid].get(key) != value}
+                 for eid, fields in remembered.items() if eid in baseline and eid in effective}
+    kept_ops, conflicts = [], []
+    for op in ops:
+        fields = protected.get(op.get('id'), {})
+        if fields and op['op'] == 'delete':
+            conflicts.append(dict(entity=op['id'], property='*', user_value=fields, patch_value='deleted'))
+            continue
+        if fields and op['op'] == 'update':
+            changes = dict(op['set'])
+            unset = list(op.get('unset', []))
+            for key, value in fields.items():
+                if key in changes and changes[key] != value:
+                    conflicts.append(dict(entity=op['id'], property=key, user_value=value, patch_value=changes.pop(key)))
+                elif key in unset:
+                    unset.remove(key)
+                    conflicts.append(dict(entity=op['id'], property=key, user_value=value, patch_value=None))
+            if changes or unset:
+                kept_ops.append(dict(op='update', id=op['id'], set=changes, **({'unset': unset} if unset else {})))
+            continue
+        kept_ops.append(op)
+    return kept_ops, conflicts, {eid: {key: 'manual transform' for key in fields} for eid, fields in protected.items() if fields}
+
+
 def plan_interpreted_revision(sess, sub, new):
     world = world_name(sess)
     current = STORE.effective(world)
     revision = current["scene_revision"]
     old = _drawing_reference(sess, revision)["scene"]
+    old = {**old, 'entities': [e for e in old['entities'] if e['type'] not in GAMEPLAY_SYMBOLS]}
     new = retain_type_corrections(old, new)
     saved_route = sess.path('manual_route.json')
     if saved_route.is_file() and current.get('route_m') == json.loads(saved_route.read_text(encoding='utf-8')):
@@ -1095,6 +1219,10 @@ def plan_interpreted_revision(sess, sub, new):
             new = {**new, 'route_m': current['route_m']}
     ids = {e["id"] for e in current["entities"]}
     ops, matches = diff(old, new, reserved_ids=ids)
+    retained_ops, geometry_conflicts, transformed = protect_drawn_geometry(ops, STORE.history(world), old, current)
+    preserved = STORE.inspect(world)['user_override_sources']
+    for entity, fields in transformed.items():
+        preserved.setdefault(entity, {}).update(fields)
     prev = STORE.patch(world, revision, ops, "preview") if ops else dict(updated=[], created=[], deleted=[])
     prior = {e["id"]: dict(e) for e in old["entities"]}
     next_reference = dict(old)
@@ -1125,7 +1253,8 @@ def plan_interpreted_revision(sess, sub, new):
     drawing_name = f"revision_candidate_r{revision}.png"
     shutil.copyfile(sub.path("drawing.png"), sess.path(drawing_name))
     write_json(sess.path("revision_plan.json"), dict(ops=ops, matches=matches, ambiguous=ambiguous, reshaped=reshaped,
-               expected=revision, conflicts=prev.get("conflicts", []), preserved=STORE.inspect(world)["user_override_sources"],
+               expected=revision, conflicts=prev.get("conflicts", []) + geometry_conflicts, preserved=preserved,
+               geometry_conflicts=geometry_conflicts, retained_ops=retained_ops,
                water_pending=bool(new.get("water_needs_confirmation")),
                reference=dict(scene=next_reference, drawing=drawing_name)))
     updated_ids = {o["id"] for o in ops if o["op"] == "update"} | {o["entity"]["id"] for o in ops if o["op"] == "add"}
@@ -1155,11 +1284,14 @@ def apply_revision(sess, on_conflict="fail"):
     plan = json.loads(sess.path("revision_plan.json").read_text(encoding="utf-8"))
     if plan.get("water_pending"):
         raise DrawingError("Confirm the river before applying the drawing revision")
-    if not plan["ops"]:  # the same world drawn again (e.g. R-20: an extension kept as a user choice): nothing to patch
+    if plan.get('geometry_conflicts') and on_conflict == 'fail':
+        raise DrawingError('Choose whether to keep the manual transform or use the new drawing.')
+    ops = plan.get('retained_ops', plan['ops']) if on_conflict == 'keep_user' else plan['ops']
+    if not ops:  # the same world drawn again (e.g. R-20: an extension kept as a user choice): nothing to patch
         sess.log("revision", f"Yama gerekmedi: çizimde değişiklik yok, r{plan['expected']} ve seçimlerin aynen kaldı")
         return dict(applied=False, no_change=True, new_revision=plan["expected"], conflicts=[],
                     reason="No changes: both drawings describe the same world.")
-    r = STORE.patch(world_name(sess), plan["expected"], plan["ops"], "apply", on_conflict)
+    r = STORE.patch(world_name(sess), plan["expected"], ops, "apply", on_conflict)
     if r["applied"]:
         if "reference" in plan:
             write_json(sess.path(f"drawing_reference_{r['new_revision']:04d}.json"), plan["reference"])
@@ -1214,14 +1346,14 @@ def preview_crossing_repairs(sess):
 def apply_crossing_repair(sess, kind):
     path = sess.path("crossing_repair_plan.json")
     if not path.is_file():
-        raise ToolError("Open a crossing preview first")
+        raise ToolError("Open a route repair preview first")
     plan = json.loads(path.read_text(encoding="utf-8"))
     choice = next((option for option in plan["options"] if option["kind"] == kind), None)
     if choice is None:
         raise ToolError("Select a proposed repair first")
     world = world_name(sess)
     if scene_sha256(STORE.effective(world)) != plan["scene_sha256"]:
-        raise ToolError("World changed. Open a fresh crossing preview.")
+        raise ToolError("World changed. Open a fresh route repair preview.")
     return apply_ops(sess, choice["operations"], expected_revision=plan["revision"])
 
 
@@ -1231,10 +1363,10 @@ def mcp_fix_call(sess, ops):
             f"operations={json.dumps(ops)}, mode=\"preview\")")
 
 
-def apply_ops(sess, ops, *, expected_revision=None):
+def apply_ops(sess, ops, *, expected_revision=None, origin='apply_scene_patch'):
     world = world_name(sess)
     rev = STORE.revision(world) if expected_revision is None else expected_revision
-    r = STORE.patch(world, rev, ops, "apply")
+    r = STORE.patch(world, rev, ops, "apply", origin=origin)
     if r["applied"]:
         r["crossing_checks_after"] = _save_world_crossing_checks(sess, world)
     sess.log("patch", f"Düzeltme {'uygulandı' if r['applied'] else 'uygulanmadı'} → r{r.get('new_revision')}", ops=ops)

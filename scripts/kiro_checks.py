@@ -33,7 +33,8 @@ TEST_DIRS = [
 ]
 TYPES = {"terrain", "river", "house", "bridge", "forest", "road", "rock", "fence", "lake", "tower", "hill",
          # R-19b: ground regions (visual layer on the terrain) and point props
-         "meadow", "field", "sand", "windmill", "watermill", "well", "campfire", "tent", "lamp", "stall"}
+         "meadow", "field", "sand", "windmill", "watermill", "well", "campfire", "tent", "lamp", "stall",
+         "checkpoint", "collectible"}
 _GROUND = ["lawn", "meadow_flowers", "dry_grass", "autumn", "haunted"]  # R-32: haunted
 VARIANTS = {
     "terrain": _GROUND, "meadow": _GROUND, "forest": ["oak", "pine", "autumn", "mixed", "haunted"],

@@ -175,7 +175,8 @@ void ASketchWorldBuilder::ClearGenerated()
     Entities.Empty();
     for (auto& C:Markers) if (IsValid(C)) C->DestroyComponent();
     for (auto& C:Dressing) if (IsValid(C)) C->DestroyComponent();
-    Markers.Reset(); Dressing.Reset(); RouteM.Reset();
+    Markers.Reset(); Dressing.Reset(); RouteM.Reset(); GameplayMarkers.Reset();
+    RequiredCheckpoints=ReachedCheckpoints=CollectedItems=0;
     SceneRevision=0; LastDocument.Reset();
     ApplyTimeOfDay(false);  // R-32: never leave the level's lights at night
     if (GetWorld() && GetWorld()->WorldType==EWorldType::Editor) SyncDocs().Remove(SyncKey());
@@ -279,7 +280,8 @@ FSketchApplyResult ASketchWorldBuilder::ApplyJson(const FString& Json)
     TMap<FString,ASketchEntity*> NewActors;
     for (const auto& E:S.Entities)
     {
-        const FString Sig=E.Signature()+((River && E.Type==TEXT("terrain"))?River->Signature():TEXT(""));
+        FString Sig=E.Signature()+((River && E.Type==TEXT("terrain"))?River->Signature():TEXT(""));
+        if (E.Type==TEXT("tent") && S.TimeOfDay==TEXT("night")) Sig+=TEXT("|night lantern");
         Signatures.Add(E.Id,Sig);
         if (!IsValid(FindEntity(E.Id)))
         {
@@ -357,6 +359,17 @@ void ASketchWorldBuilder::BuildGameLayer(const FSketchSceneDefinition& S)
 {
     for (auto& C:Markers) if (IsValid(C)) C->DestroyComponent();
     Markers.Reset(); RouteM=S.RouteM; bGoalReached=false; GoalStartS=-1; GoalReachTimeS=-1;
+    GameplayMarkers.Reset(); RequiredCheckpoints=ReachedCheckpoints=CollectedItems=0;
+    for (const auto& E:S.Entities)
+    {
+        if (E.Type!=TEXT("checkpoint") && E.Type!=TEXT("collectible")) continue;
+        auto* Marker=FindEntity(E.Id);
+        if (!Marker) continue;
+        const bool bCheckpoint=E.Type==TEXT("checkpoint");
+        Marker->SetActorHiddenInGame(false);
+        GameplayMarkers.Add({Marker,bCheckpoint,false});
+        if (bCheckpoint) ++RequiredCheckpoints;
+    }
     if (RouteM.Num()<2) return;
     const auto Mat=[](const TCHAR* Name){ return LoadObject<UMaterialInterface>(nullptr,*FString::Printf(TEXT("/Game/SketchWorld/Materials/%s.%s"),Name,Name)); };
     const TCHAR* Cyl=TEXT("/Engine/BasicShapes/Cylinder.Cylinder");
@@ -403,6 +416,33 @@ void ASketchWorldBuilder::BuildSurroundings(const FSketchSceneDefinition& S)
     }
     // CC0 dressing scattered on free land, seeded from the world size so the same world always looks the same.
     const auto* River=S.Entities.FindByPredicate([](const auto& E){return E.Type==TEXT("river");});
+    FBox2D Plaza(ForceInit);
+    int32 StallCount=0;
+    for (const auto& E:S.Entities)
+    {
+        if (E.Type!=TEXT("stall")) continue;
+        ++StallCount;
+        const FVector2D Center(E.CenterM.X,E.CenterM.Y);
+        const FVector2D Pad(E.SizeM.X/2+1.8,E.SizeM.Y/2+2.4);
+        Plaza+=Center-Pad;
+        Plaza+=Center+Pad;
+    }
+    if (!River && StallCount>=2 && Plaza.GetSize().X<=W*0.65 && Plaza.GetSize().Y<=H*0.65)
+    {
+        const FVector2D Min(FMath::Max(Plaza.Min.X,0.0),FMath::Max(Plaza.Min.Y,0.0));
+        const FVector2D Max(FMath::Min(Plaza.Max.X,W),FMath::Min(Plaza.Max.Y,H));
+        const FVector2D Center=(Min+Max)*0.5, Size=Max-Min;
+        auto* Ground=NewObject<UStaticMeshComponent>(this,NAME_None,PartFlags());
+        Ground->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cube.Cube")));
+        Ground->SetMobility(EComponentMobility::Movable);
+        Ground->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        Ground->SetupAttachment(GetRootComponent());
+        Ground->RegisterComponent();
+        Ground->SetRelativeLocation(FVector(Center.X*100,Center.Y*100,-0.4));
+        Ground->SetRelativeScale3D(FVector(Size.X,Size.Y,0.025));
+        Ground->SetMaterial(0,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/SketchWorld/Materials/M_Mud.M_Mud")));
+        Dressing.Add(Ground);
+    }
     auto RiverX=[River](double Y)
     {
         const auto& P=River->PathM;
@@ -457,16 +497,42 @@ void ASketchWorldBuilder::BuildSurroundings(const FSketchSceneDefinition& S)
 
 bool ASketchWorldBuilder::UpdateGoal(const FVector& PawnLocationCm,double NowS)
 {
+    for (auto& Marker:GameplayMarkers)
+    {
+        auto* Actor=Marker.Actor.Get();
+        if (Marker.bTriggered || !Actor) continue;
+        const FVector Delta=PawnLocationCm-Actor->GetActorLocation();
+        if (Delta.SizeSquared2D()>FMath::Square(125.) || FMath::Abs(Delta.Z-90.)>145.) continue;
+        Marker.bTriggered=true;
+        if (Marker.bCheckpoint) ++ReachedCheckpoints;
+        else { ++CollectedItems; Actor->SetActorHiddenInGame(true); }
+        const FString Message=Marker.bCheckpoint?FString::Printf(TEXT("Checkpoint %d / %d"),ReachedCheckpoints,RequiredCheckpoints):
+            FString::Printf(TEXT("Collected items: %d"),CollectedItems);
+        UE_LOG(LogTemp,Display,TEXT("SketchGameplay %s"),*Message);
+        if (GEngine) GEngine->AddOnScreenDebugMessage(-1,3,FColor::Yellow,Message);
+    }
     if (RouteM.Num()<2 || bGoalReached) return false;
     if (GoalStartS<0) GoalStartS=NowS;
+    if (ReachedCheckpoints<RequiredCheckpoints) return false;
     if (FVector2D::Distance(FVector2D(PawnLocationCm.X,PawnLocationCm.Y)/100.0,RouteM.Last())>1.5) return false;
     bGoalReached=true; GoalReachTimeS=NowS-GoalStartS; return true;
+}
+
+void ASketchWorldBuilder::ResetPlayProgress()
+{
+    bGoalReached=false; GoalStartS=-1; GoalReachTimeS=-1;
+    ReachedCheckpoints=CollectedItems=0;
+    for (auto& Marker:GameplayMarkers)
+    {
+        Marker.bTriggered=false;
+        if (auto* Actor=Marker.Actor.Get()) Actor->SetActorHiddenInGame(false);
+    }
 }
 
 void ASketchWorldBuilder::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
-    if (RouteM.Num()<2) return;
+    if (RouteM.Num()<2 && GameplayMarkers.IsEmpty()) return;
     if (const APawn* Pawn=UGameplayStatics::GetPlayerPawn(this,0))
         if (UpdateGoal(Pawn->GetActorLocation(),GetWorld()->GetTimeSeconds()))
         {

@@ -207,6 +207,7 @@ def main(folder):
         transport = UnrealTransport(output_dir=folder); cancel()
         env = InlineSceneEnv(transport, np.array(req["points_m"]), np.array(req["waypoints_m"]), scene_json)
         flag = env.transport = JumpFlag(transport)
+        required_markers = sum(e['type'] == 'checkpoint' for e in scene['entities'])
         plan = req.get("run_plan") or [dict(run=0, seed=0, jitter_m=[0.0, 0.0], start_m=req["points_m"][0], draws=0)]
         trials = [(c, p) for c in controllers for p in plan]
         for k, (controller, run) in enumerate(trials):
@@ -229,12 +230,18 @@ def main(folder):
                 if done or truncated:
                     break
             last = env.trace[-1]["position"]
+            authored_reached = env.trace[-1].get('authored_checkpoints', 0)
+            if required_markers and 'authored_checkpoints' not in env.trace[-1]:
+                raise RuntimeError('The Unreal build does not report authored checkpoint triggers.')
+            outcome = 'missed_checkpoint' if info['success'] and authored_reached < required_markers else info['result']
             flag.jump = None
             results.append(dict(controller=controller, controller_kind=KINDS[controller],
                                 run=run["run"], seed=run["seed"], jitter_m=run["jitter_m"], start_m=run["start_m"],
                                 fall_point=fall_point(env.trace, scene) if info["fell"] else None,
                                 stalled_at=stalled_at_obstacle(env.trace) if info["result"] == "timeout" else None,
-                                result=info["result"], jumps=jumps, success=info["success"], fell=info["fell"],
+                                result=outcome, jumps=jumps, success=outcome == 'success', fell=info["fell"],
+                                authored_checkpoints=authored_reached, required_authored_checkpoints=required_markers,
+                                collected_items=env.trace[-1].get('collected_items', 0),
                                 checkpoints_reached=info["checkpoints"], total_checkpoints=len(env.waypoints) - 1,
                                 simulation_s=round(info["simulation_s"], 3), actions=info["steps"],
                                 mean_deviation_m=round(info["mean_deviation_m"], 3), final_position_m=[round(v, 3) for v in last],

@@ -458,7 +458,7 @@ class WorldStore:
             write_json(os.path.join(self._dir(world), "override_provenance.json"), prov)
         return dict(world=world, entity_id=entity_id, property=prop, value=value, source=source, user_overrides=ov)
 
-    def patch(self, world, expected_revision, operations, mode="preview", on_conflict="fail"):
+    def patch(self, world, expected_revision, operations, mode="preview", on_conflict="fail", *, origin="apply_scene_patch"):
         if mode not in ("preview", "apply"):
             raise ToolError("mode must be 'preview' or 'apply'")
         if on_conflict not in ("fail", "keep_user", "take_patch"):
@@ -564,7 +564,7 @@ class WorldStore:
             if no_change:
                 result["reason"] = "Patch produces the current scene; nothing to apply (idempotent)."
             return result
-        self._commit(world, new, dict(source="apply_scene_patch", operations=operations, on_conflict=on_conflict,
+        self._commit(world, new, dict(source=origin, operations=operations, on_conflict=on_conflict,
                                       conflicts=conflicts, counts={k: len(diff[k]) for k in diff}))
         write_json(os.path.join(self._dir(world), "overrides.json"), ov)
         result.update(applied=True, new_revision=current + 1, effective_scene_sha256=scene_sha256(self.effective(world)))

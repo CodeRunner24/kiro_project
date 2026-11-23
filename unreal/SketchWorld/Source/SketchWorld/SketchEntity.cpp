@@ -210,16 +210,16 @@ UStaticMeshComponent* ASketchEntity::AddPart(const TCHAR* Mesh,FVector Center,FV
     Extra.Add(C); return C;
 }
 
-void ASketchEntity::AddWarmLight(double HeightM, float Lumens, float RadiusM)
+void ASketchEntity::AddWarmLight(double HeightM, float Lumens, float RadiusM, FVector OffsetM)
 {
     LocalLight=NewObject<UPointLightComponent>(this);
     LocalLight->SetMobility(EComponentMobility::Movable);
     LocalLight->SetupAttachment(SceneRoot);
-    LocalLight->SetRelativeLocation(FVector(0,0,HeightM*100));
+    LocalLight->SetRelativeLocation((OffsetM+FVector(0,0,HeightM))*100);
     LocalLight->SetIntensityUnits(ELightUnits::Lumens);
     LocalLight->SetIntensity(Lumens);
     LocalLight->SetAttenuationRadius(RadiusM*100);
-    LocalLight->SetLightColor(FLinearColor(1.0,0.46,0.18));
+    LocalLight->SetLightColor(FLinearColor(1.0f,0.46f,0.18f));
     LocalLight->SetCastShadows(false);
     LocalLight->RegisterComponent();
 }
@@ -561,6 +561,23 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
                 AddAssetFit(TEXT("market_bench"),FVector(E.SizeM.X*0.27,E.SizeM.Y*0.25,0),FVector(0.53,1.05,0.65),0,false);
                 if (E.Variant==TEXT("green_awning"))
                     AddAssetFit(TEXT("market_cart"),FVector(-E.SizeM.X*0.35,-E.SizeM.Y*0.21,0),FVector(0.85,1.4,0.7),0,false);
+                auto* Wood=NamedMaterial(TEXT("M_Wood"));
+                auto* Produce=NamedMaterial(TEXT("M_Field"));
+                const double Crate=FMath::Min(0.48,FMath::Min(E.SizeM.X,E.SizeM.Y)*0.19);
+                for (int32 I=0;I<3;++I)
+                {
+                    const FVector Base(E.SizeM.X*(0.04+0.12*I),-E.SizeM.Y*0.28,Crate*0.38);
+                    AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),Base,FVector(Crate,Crate,Crate*0.76),FRotator(0,11*I,0),false,Wood);
+                    AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),Base+FVector(0,0,Crate*0.38),
+                        FVector(Crate*0.72,Crate*0.72,Crate*0.20),FRotator(0,11*I,0),false,Produce);
+                }
+            }
+            if (E.Type==TEXT("tent") && S.TimeOfDay==TEXT("night"))
+            {
+                const FVector Entrance(0,E.SizeM.Y*0.46,0);
+                const double LanternHeight=FMath::Min(0.8,E.SizeM.Z*0.58);
+                AddAssetFit(TEXT("lamp"),Entrance,FVector(0.25,0.25,LanternHeight),0,false);
+                AddWarmLight(LanternHeight,360,5.5f,Entrance);
             }
         }
         if (E.Type==TEXT("campfire"))
@@ -568,8 +585,17 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
             AddPart(TEXT("/Engine/BasicShapes/Cone.Cone"),FVector(0,0,0.3),FVector(0.35,0.35,0.6)*FMath::Min(1.0,FMath::Min(E.SizeM.X,E.SizeM.Y)),FRotator::ZeroRotator,false,NamedMaterial(TEXT("M_Flame")));
             for (const double Side:{-1.0,1.0})
                 AddAssetFit(TEXT("camp_log"),FVector(Side*1.5,0,0),FVector(0.5,1.8,0.45),0,false);
-            AddWarmLight(0.6,3200,12);
+            AddWarmLight(0.9,1900,14);
         }
+    }
+    else if (E.Type==TEXT("checkpoint") || E.Type==TEXT("collectible"))
+    {
+        const bool bCheckpoint=E.Type==TEXT("checkpoint");
+        SetActorLocation(E.CenterM*100.0);
+        SetActorHiddenInGame(false);
+        AddPart(bCheckpoint?TEXT("/Engine/BasicShapes/Cylinder.Cylinder"):TEXT("/Engine/BasicShapes/Sphere.Sphere"),
+            FVector(0,0,bCheckpoint?0.45:0.8),E.SizeM,FRotator::ZeroRotator,false,
+            NamedMaterial(bCheckpoint?TEXT("M_Roof"):TEXT("M_Flame")));
     }
     else if (E.Type==TEXT("hill"))
         AddPart(TEXT("/Engine/BasicShapes/Sphere.Sphere"),FVector(E.CenterM.X,E.CenterM.Y,0),FVector(E.SizeM.X,E.SizeM.Y,E.SizeM.Z*2),FRotator::ZeroRotator,true,Material);

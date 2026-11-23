@@ -273,6 +273,45 @@ bool FSketchGameLayerTest::RunTest(const FString&)
     return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSketchAuthoredGameplayTest,"SketchWorld.MVP.AuthoredGameplay",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FSketchAuthoredGameplayTest::RunTest(const FString&)
+{
+    FString Source;
+    if (!FFileHelper::LoadFileToString(Source,*(FPaths::ProjectContentDir()/TEXT("Scenes/drawing_combined.json")))) return false;
+    TSharedPtr<FJsonObject> Doc;
+    if (!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Source),Doc)) return false;
+    auto Entities=Doc->GetArrayField(TEXT("entities"));
+    auto Add=[&Entities](const FString& Id,const FString& Type,double X)
+    {
+        FString Snippet=FString::Printf(TEXT("{\"id\":\"%s\",\"type\":\"%s\",\"center_m\":[%f,7,0],\"size_m\":[0.5,0.5,0.5],\"material_type\":\"stone\"}"),*Id,*Type,X);
+        TSharedPtr<FJsonObject> Object;
+        if (FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Snippet),Object))
+            Entities.Add(MakeShared<FJsonValueObject>(Object));
+    };
+    Add(TEXT("cp_probe"),TEXT("checkpoint"),6);
+    Add(TEXT("loot_probe"),TEXT("collectible"),10);
+    Doc->SetArrayField(TEXT("entities"),Entities);
+    FString Json;
+    FJsonSerializer::Serialize(Doc.ToSharedRef(),TJsonWriterFactory<>::Create(&Json));
+    UWorld* W=FAutomationEditorCommonUtils::CreateNewMap();
+    auto* Builder=W->SpawnActor<ASketchWorldBuilder>();
+    auto Applied=Builder->ApplyJson(Json);
+    if (!TestTrue(TEXT("Authored marks load from the world document"),Applied.bSuccess)) { AddError(Applied.Error); return false; }
+    auto* Item=Builder->FindEntity(TEXT("loot_probe"));
+    if (!TestNotNull(TEXT("Collectible actor"),Item)) return false;
+    TestEqual(TEXT("Collectible visual has no collision"),Item->GetExtras()[0]->GetCollisionEnabled(),ECollisionEnabled::NoCollision);
+    const FVector2D Goal=Builder->GetRouteM().Last()*100;
+    TestFalse(TEXT("Explicit checkpoint gates the goal"),Builder->UpdateGoal(FVector(Goal.X,Goal.Y,90),1));
+    Builder->UpdateGoal(FVector(600,700,90),2);
+    TestEqual(TEXT("Checkpoint triggers"),Builder->GetReachedCheckpoints(),1);
+    Builder->UpdateGoal(FVector(1000,700,90),3);
+    Builder->UpdateGoal(FVector(1000,700,90),4);
+    TestEqual(TEXT("Collectible awards progress exactly once"),Builder->GetCollectedItems(),1);
+    TestTrue(TEXT("Collectible disappears when picked up"),Item->IsHidden());
+    TestTrue(TEXT("Goal works after checkpoint"),Builder->UpdateGoal(FVector(Goal.X,Goal.Y,90),5));
+    return true;
+}
+
 // R-19b: every variant value and every new type. Variants change the look only; props follow the per-type collision rule.
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSketchVariantsTest,"SketchWorld.MVP.Variants",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
 bool FSketchVariantsTest::RunTest(const FString&)

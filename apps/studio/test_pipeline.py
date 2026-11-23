@@ -87,6 +87,39 @@ class IndependentRouteTests(unittest.TestCase):
             self.assertEqual(entities['house_1']['variant'], 'stone')
             self.assertEqual(entities['terrain_1']['variant'], 'dry_grass')
 
+    def test_documented_gameplay_marks_preserve_the_three_distinct_shapes(self):
+        from gameplay_ink import scan_gameplay_ink
+        image = np.full((600, 800, 3), 255, np.uint8)
+
+        def bgr(hue):
+            return tuple(int(v) for v in cv2.cvtColor(np.uint8([[[hue, 255, 255]]]), cv2.COLOR_HSV2BGR)[0, 0])
+
+        cv2.circle(image, (90, 110), 14, bgr(95), 4)
+        cv2.rectangle(image, (190, 180), (218, 208), bgr(146), 4)
+        cv2.polylines(image, [np.array([[400,385],[415,400],[400,415],[385,400]])], True, bgr(28), 4)
+        cv2.rectangle(image, (600, 400), (632, 419), bgr(28), 4)  # same gold, wrong outline
+        result = scan_gameplay_ink(image, [60, 40])
+        self.assertEqual({mark['kind'] for mark in result}, {'start', 'checkpoint', 'collectible'})
+        self.assertEqual(len(result), 3)
+
+    def test_drawing_revision_reports_a_manual_transform_conflict(self):
+        ref = {'entities': [{'id': 'house_1', 'center_m': [10, 5, 0], 'yaw_deg': 0}]}
+        current = {'scene_revision': 4, 'entities': [{'id': 'house_1', 'center_m': [12, 5, 0], 'yaw_deg': 25}]}
+        history = [
+            dict(revision=2, source='editor_transform', operations=[dict(op='update', id='house_1',
+                 set={'center_m': [12, 5, 0], 'yaw_deg': 25})]),
+            dict(revision=3, source='studio_transform', operations=[dict(op='update', id='house_1', set={'yaw_deg': 40})]),
+            dict(revision=4, source='revert_world:2', operations=[]),
+        ]
+        proposed = [dict(op='update', id='house_1', set={'center_m': [14, 5, 0], 'material_type': 'wood'}, unset=['yaw_deg'])]
+        kept, conflicts, preserved = pipeline.protect_drawn_geometry(proposed, history, ref, current)
+        self.assertEqual(kept, [dict(op='update', id='house_1', set={'material_type': 'wood'})])
+        self.assertEqual(conflicts[0]['user_value'], [12, 5, 0])
+        self.assertEqual(conflicts[0]['patch_value'], [14, 5, 0])
+        self.assertEqual(conflicts[1], dict(entity='house_1', property='yaw_deg', user_value=25, patch_value=None))
+        self.assertIn('yaw_deg', preserved['house_1'])
+        self.assertEqual(proposed[0]['set']['center_m'], [14, 5, 0])
+
     def test_cv_keeps_route_when_brown_road_is_branched(self):
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(pipeline, "SESSIONS", Path(folder)):
             sess = pipeline.Session()
@@ -278,7 +311,7 @@ class ExtendBridgeTest(unittest.TestCase):
         applied = pipeline.apply_crossing_repair(self.sess, "align")
         self.assertTrue(applied["applied"])
         self.assertTrue(all(c["supported"] for c in applied["crossing_checks_after"]))
-        with self.assertRaisesRegex(ValueError, "fresh crossing preview"):
+        with self.assertRaisesRegex(ValueError, "fresh route repair preview"):
             pipeline.apply_crossing_repair(self.sess, "align")
 
     def test_extend_is_a_user_choice_kept_across_revision(self):

@@ -22,10 +22,12 @@ MATERIALS = ["grass", "water", "wood", "brick", "mud", "stone"]
 TYPE = {
     "en": dict(terrain="terrain", river="river", bridge="bridge", house="house", forest="forest", road="road", rock="rock", fence="fence",
                lake="lake", tower="tower", hill="hill", meadow="meadow", field="field", sand="sand", windmill="windmill",
-               watermill="watermill", well="well", campfire="campfire", tent="tent", lamp="lamp", stall="stall"),
+               watermill="watermill", well="well", campfire="campfire", tent="tent", lamp="lamp", stall="stall",
+               checkpoint="checkpoint", collectible="collectible"),
     "tr": dict(terrain="zemin", river="nehir", bridge="köprü", house="ev", forest="orman", road="yol", rock="kaya", fence="çit",
                lake="göl", tower="kule", hill="tepe", meadow="çayır", field="tarla", sand="kum", windmill="yel değirmeni",
-               watermill="su değirmeni", well="kuyu", campfire="kamp ateşi", tent="çadır", lamp="fener", stall="tezgâh"),
+               watermill="su değirmeni", well="kuyu", campfire="kamp ateşi", tent="çadır", lamp="fener", stall="tezgâh",
+               checkpoint="kontrol noktası", collectible="toplanabilir nesne"),
 }
 VARIANT_LABEL = {
     "en": dict(lawn="Lawn", meadow_flowers="Flower meadow", dry_grass="Dry grass", autumn="Autumn", oak="Oak", pine="Pine", mixed="Mixed",
@@ -51,12 +53,12 @@ T = {
         b_life_noroute=" objects, but no red route.",
         b_alive="It's alive!", night_line="Night: a moon was drawn.",
         b_test_lead="Ready to walk!", b_test_a="World r", b_test_b=" is ready. Pull the switch: my legs walk your red route in Unreal Engine.",
-        b_fixed_lead="Bridge fixed.", b_fixed_a="Version r", b_fixed_b=": the bridge is now ", b_fixed_c=" m. Test it again.",
-        b_fix_lead="I can fix it.", b_fix_a="Make the bridge ", b_fix_b=" m long so both ends rest on land.",
+        b_fixed_lead="Repair applied.", b_fixed_a="Test world r", b_fixed_b=" again.",
+        b_fix_lead="I can fix it.",
         b_rev_lead="Draw the next version.",
         b_rev="Change the paper and upload it again. Only changed objects update; your edits and choices stay.",
         btn_life="Bring it to life", btn_build="Build the world", btn_test="Start playtest", btn_retest="Test again",
-        btn_fix="Fix my bridge", btn_apply_fix="Apply the fix", btn_patch="Apply patch", btn_next="Draw the next version",
+        btn_fix="Repair this route", btn_apply_fix="Apply the fix", btn_patch="Apply patch", btn_next="Draw the next version",
         syn_code="Code-drawn example, not a hand drawing", syn_image="Image-generated example, not a hand drawing", syn_upload="Your photo",
         fix_note="The Studio applies this fix with the same world-store functions the sketch-world MCP tools call. "
                  "It does not run the Kiro agent; the MCP call for Kiro is in Lab notes.",
@@ -135,12 +137,12 @@ T = {
         b_life_noroute=" nesne var ama kırmızı rota yok.",
         b_alive="Yaşıyor!", night_line="Gece: bir ay çizilmiş.",
         b_test_lead="Yürümeye hazırım!", b_test_a="Dünya r", b_test_b=" hazır. Şalteri indir: bacaklarım kırmızı rotanı Unreal Engine'de yürüsün.",
-        b_fixed_lead="Köprü düzeltildi.", b_fixed_a="Sürüm r", b_fixed_b=": köprü artık ", b_fixed_c=" m. Yeniden test et.",
-        b_fix_lead="Bunu düzeltebilirim.", b_fix_a="Köprüyü ", b_fix_b=" m yap; iki ucu da karaya otursun.",
+        b_fixed_lead="Düzeltme uygulandı.", b_fixed_a="Dünya r", b_fixed_b=" için testi tekrarla.",
+        b_fix_lead="Bunu düzeltebilirim.",
         b_rev_lead="Sonraki sürümü çiz.",
         b_rev="Kâğıtta değiştir ve yeniden yükle. Yalnız değişen nesneler güncellenir; düzenlemelerin ve seçimlerin korunur.",
         btn_life="Canlandır", btn_build="Dünyayı kur", btn_test="Testi başlat", btn_retest="Yeniden test et",
-        btn_fix="Köprümü düzelt", btn_apply_fix="Düzeltmeyi uygula", btn_patch="Yamayı uygula", btn_next="Sonraki sürümü çiz",
+        btn_fix="Bu rotayı düzelt", btn_apply_fix="Düzeltmeyi uygula", btn_patch="Yamayı uygula", btn_next="Sonraki sürümü çiz",
         syn_code="Kodla çizilmiş örnek, el çizimi değil", syn_image="Görüntü üretimiyle yapılmış örnek, el çizimi değil",
         syn_upload="Senin fotoğrafın",
         fix_note="Studio bu düzeltmeyi sketch-world MCP araçlarının çağırdığı aynı dünya deposu fonksiyonlarıyla uygular. "
@@ -329,7 +331,14 @@ class S(rx.State):
     route_edit: str = ""
     route_draft: list[list[float]] = []
     route_bad_start: bool = False
+    ink_marks: list[dict[str, str]] = []
+    ink_scanned: bool = False
     interpretation_phase: str = ""
+    editor_pull_token: str = ""
+    editor_pull_rows: list[str] = []
+    editor_pull_conflict: bool = False
+    editor_pull_pending: bool = False
+    editor_pull_message: str = ""
     fix_m: str = ""
 
     def _base_screen(self):
@@ -512,6 +521,7 @@ class S(rx.State):
         prov_text = "; ".join(f"{k}: {v}" for k, v in prov.items()) if isinstance(prov, dict) else str(prov)
         sugg = next((s for s in P.height_suggestions(sess) if s["house_id"] == e["id"]), None)
         self.insp = dict(id=e["id"], type_en=TYPE["en"].get(e["type"], e["type"]), type_tr=TYPE["tr"].get(e["type"], e["type"]),
+                         gameplay_symbol="1" if e["type"] in P.GAMEPLAY_SYMBOLS else "0",
                          can_change_type="1" if not self.world_rev and e["type"] in P.CHANGEABLE_TYPES else "0",
                          size=" × ".join(f"{v:.1f}" for v in e["size_m"][:2]) + " m", height=f"{e['size_m'][2]:.1f} m",
                          building="1" if e["type"] in ("house", "tower") else "", yaw=f"{e.get('yaw_deg', 0):.1f}°",
@@ -526,6 +536,9 @@ class S(rx.State):
 
     def _reset_after_drawing(self):
         self.route_edit, self.route_draft = "", []
+        self.ink_marks, self.ink_scanned = [], False
+        self.editor_pull_token, self.editor_pull_rows, self.editor_pull_pending = "", [], False
+        self.editor_pull_message = ""
         for k, v in dict(overlay="", entities=[], selected="", insp={}, route_info="", world_rev=0, tested_rev=0, bridge_en="", bridge_tr="",
                          crossing_en="", crossing_tr="",
                          choice_types=[], choice_current={}, choice_ids={}, confirm_items=[], render="", job="", phase="", progress=0, results_en=[], results_tr=[], plot="",
@@ -561,6 +574,7 @@ class S(rx.State):
         self.world_rev = r["new_revision"]; self._bridge(r); self.results_en = []; self.results_tr = []; self.plot = ""
         self.render = self.editor_img = self.video = ""
         self.view_tab = "drawing"
+        self.editor_pull_token, self.editor_pull_rows, self.editor_pull_pending = "", [], False
         self._load_scene(sess)
 
     # ---------- page ----------
@@ -808,26 +822,66 @@ class S(rx.State):
         self.error = ""
 
     @rx.event
+    def scan_ink_marks(self):
+        try:
+            proposals = P.gameplay_ink_candidates(self._sess())
+            self.ink_marks = [dict(kind=mark['kind'], u=str(mark['u']), v=str(mark['v']),
+                                   label=f"{100*mark['u']:.0f}% × {100*mark['v']:.0f}%") for mark in proposals]
+            self.ink_scanned, self.error = True, ''
+        except ValueError as error:
+            self.error = str(error)
+
+    @rx.event
+    def preview_ink_mark(self, u: str, v: str, kind: str):
+        if self.world_rev or not any(mark['kind'] == kind and mark['u'] == u and mark['v'] == v for mark in self.ink_marks):
+            return
+        self.route_edit = kind
+        self.route_draft = [[float(u), float(v)]]
+        self.error = ''
+
+    @rx.event
     def route_point(self, data: dict):
-        if self.route_edit not in ("redraw", "start") or len(self.route_draft) >= 500:
+        if self.route_edit not in ("redraw", "start", "move-symbol", *P.GAMEPLAY_SYMBOLS) or len(self.route_draft) >= 500:
             return
         try:
             point = [float(data[k]) for k in ("u", "v")]
         except (TypeError, KeyError, ValueError):
             return
         if all(0 <= value <= 1 for value in point):
-            self.route_draft = [point] if self.route_edit == "start" else [*self.route_draft, point]
+            self.route_draft = [*self.route_draft, point] if self.route_edit == "redraw" else [point]
 
     @rx.event
     def save_route(self):
         sess = self._sess()
         try:
-            result = P.correct_route(sess, self.route_edit, self.route_draft, self.world_rev)
+            if self.route_edit in ('start', 'redraw'):
+                result = P.correct_route(sess, self.route_edit, self.route_draft, self.world_rev)
+            else:
+                result = P.edit_gameplay_symbol(sess, self.route_edit, self.selected, self.route_draft, self.world_rev)
             if result:
                 self._new_world_rev(sess, result)
             else:
                 self._load_scene(sess)
+            if len(self.route_draft) == 1:
+                u, v = self.route_draft[0]
+                self.ink_marks = [mark for mark in self.ink_marks if not (mark['kind'] == self.route_edit and
+                                  abs(float(mark['u'])-u) < .00001 and abs(float(mark['v'])-v) < .00001)]
             self.route_edit, self.route_draft, self.error = "", [], ""
+        except ValueError as error:
+            self.error = str(error)
+        self._refresh(sess)
+
+    @rx.event
+    def remove_gameplay_symbol(self):
+        sess = self._sess()
+        try:
+            result = P.edit_gameplay_symbol(sess, 'delete-symbol', self.selected, [], self.world_rev)
+            self.selected = ''
+            if result:
+                self._new_world_rev(sess, result)
+            else:
+                self._load_scene(sess)
+            self.error = ''
         except ValueError as error:
             self.error = str(error)
         self._refresh(sess)
@@ -944,6 +998,50 @@ class S(rx.State):
         async with self:
             self.busy = ""; self._refresh(sess)
 
+    @rx.event(background=True)
+    async def editor_pull(self, mode: str, on_conflict: str = 'fail'):
+        async with self:
+            self.busy = 'editor-pull'
+            self.error = self.editor_pull_message = ''
+            sess, token = self._sess(), self.editor_pull_token
+        try:
+            result = await asyncio.to_thread(P.editor_transforms, sess, mode, token, on_conflict)
+            async with self:
+                patch = result.get('patch', {})
+                if result.get('error'):
+                    self.editor_pull_token, self.editor_pull_rows, self.editor_pull_pending = '', [], False
+                    self.error = result.get('message', result['error'])
+                elif patch.get('applied'):
+                    self._new_world_rev(sess, patch)
+                    self.editor_pull_message = f"Editor → r{patch['new_revision']}"
+                else:
+                    self.editor_pull_rows = [f"{e['id']} · {field}: {change['before']} → {change['after']}"
+                                             for e in patch.get('updated', []) for field, change in e['changes'].items()]
+                    self.editor_pull_rows.extend(f"{item['id']} · {item['reason']}" for item in result['skipped'])
+                    self.editor_pull_token = result['preview_token']
+                    self.editor_pull_conflict = bool(patch.get('conflicts'))
+                    self.editor_pull_pending = bool(result['operations']) and not patch.get('contract_error')
+                    if patch.get('reason'):
+                        self.editor_pull_message = patch['reason']
+                    if not result['operations']:
+                        self.editor_pull_message = 'Aktarılacak dönüşüm yok.' if self.lang == 'tr' else 'No transforms to import.'
+        except (OSError, ValueError) as error:
+            async with self:
+                self.error = str(error)
+        finally:
+            async with self:
+                self.busy = ''; self._refresh(sess)
+
+    @rx.event
+    def cancel_editor_pull(self):
+        self.editor_pull_token, self.editor_pull_rows, self.editor_pull_pending = "", [], False
+        self.editor_pull_message = ""
+
+    @rx.event
+    def export_scene(self):
+        name, data = P.export_scene(self._sess())
+        return rx.download(data=json.dumps(data, ensure_ascii=False, indent=2), mime_type='application/json', filename=name)
+
     @rx.event
     def play(self):
         sess = self._sess()
@@ -1009,8 +1107,10 @@ class S(rx.State):
                 self.plot = publish(sess.id, st["files"]["plot"]); self.tested_rev = rev
                 P.record_timeline(sess, rev, job, st["result"])
                 if st["result"].get("summary"):  # R-29 bubble sentence, crossing meter and k/N lines
-                    ents = P.STORE.effective(P.world_name(sess))["entities"]
-                    v_en, v_tr = P.playtest_verdict(st["result"], ents, "en"), P.playtest_verdict(st["result"], ents, "tr")
+                    scene = P.STORE.effective(P.world_name(sess))
+                    self.fix_ready = bool(self.crossing_en or P.obstacle_repairs(sess, scene))
+                    entities = scene["entities"]
+                    v_en, v_tr = P.playtest_verdict(st["result"], entities, "en"), P.playtest_verdict(st["result"], entities, "tr")
                     self.verdict_en = dict(lead=v_en["lead"], sentence=v_en["sentence"])
                     self.verdict_tr = dict(lead=v_tr["lead"], sentence=v_tr["sentence"])
                     self.lines_en = [dict(label=x["label"], kn=x["kn"], cls=x["cls"]) for x in v_en["lines"]]
@@ -1110,6 +1210,9 @@ class S(rx.State):
     def apply_rev_keep(self): self._apply("keep_user")
 
     @rx.event
+    def apply_rev_take(self): self._apply("take_patch")
+
+    @rx.event
     def suggest_fix(self):
         sess = self._sess()
         titles = {
@@ -1159,7 +1262,7 @@ class S(rx.State):
             self.fix_text = self.fix_call = self.fix_choice = ""
             self.sketch_before, self.fixed_rev = before, self.world_rev
         else:
-            self.error = r.get("reason") or "The crossing repair could not be applied."
+            self.error = r.get("reason") or "The route repair could not be applied."
         self.notes_open = False
         self._refresh(sess)
 
@@ -1366,7 +1469,7 @@ def bubble():
         S.screen,
         ("life", rx.fragment(lead("b_life_lead"), rx.el.span(S.entities.length(), rx.cond(S.route_info != "0", L("b_life_a"), L("b_life_noroute"))))),
         ("test", rx.cond(S.stage == 3,
-                         rx.fragment(lead("b_fixed_lead"), rx.el.span(L("b_fixed_a"), S.world_rev, L("b_fixed_b"), S.sketch["bridge_m"], L("b_fixed_c"))),
+                         rx.fragment(lead("b_fixed_lead"), rx.el.span(L("b_fixed_a"), S.world_rev, L("b_fixed_b"))),
                          rx.fragment(rx.cond(S.zap, rx.fragment(rx.el.span(L("b_alive"), class_name="lead alive", id="alive"), " "), lead("b_test_lead")),
                                      rx.el.span(L("b_test_a"), S.world_rev, L("b_test_b"))))),
         ("result", rx.fragment(verdict, rx.el.span(rx.cond(tr, S.verdict_tr["sentence"], S.verdict_en["sentence"])))),
@@ -1449,6 +1552,11 @@ def inspector():
             field("type", LV(i, "type_en", "type_tr")), field("size", i["size"]),
             rx.cond(i["can_change_type"] == "1", rx.select(P.CHANGEABLE_TYPES, placeholder=L("change_type"),
                      on_change=lambda value: S.change_type(i["id"], value), size="1", id="inspector-type")),
+            rx.cond(i["gameplay_symbol"] == "1", rx.hstack(
+                rx.button(rx.cond(S.lang == "tr", "İşareti taşı", "Move symbol"), size="1", variant="outline",
+                          id="move-gameplay-symbol", on_click=S.edit_route('move-symbol')),
+                rx.button(rx.cond(S.lang == "tr", "İşareti sil", "Delete symbol"), size="1", variant="outline",
+                          id="delete-gameplay-symbol", on_click=S.remove_gameplay_symbol))),
             rx.cond(i["building"] == "1", field("height", i["height"])), field("yaw", i["yaw"]),
             rx.hstack(rx.text(L("material"), size="1", color="var(--muted)", width="78px"),
                       rx.select(MATERIALS, value=i["material"], on_change=S.set_material, size="1"), spacing="2", align="center"),
@@ -1598,11 +1706,28 @@ def water_controls():
             spacing="2", id="confirm-water"))
 
 
+def ink_controls():
+    def mark_button(mark):
+        kind = rx.match(mark['kind'], ('start', rx.cond(S.lang == 'tr', 'Başlangıç', 'Start')),
+                        ('checkpoint', rx.cond(S.lang == 'tr', 'Kontrol noktası', 'Checkpoint')),
+                        rx.cond(S.lang == 'tr', 'Toplanabilir nesne', 'Collectible'))
+        return rx.button(kind, ' · ', mark['label'], on_click=S.preview_ink_mark(mark['u'], mark['v'], mark['kind']),
+                         size='1', variant='outline', custom_attrs={'data-ink-kind': mark['kind']})
+
+    return rx.el.details(rx.el.summary(rx.cond(S.lang == 'tr', 'Çizimdeki oynanış işaretleri', 'Gameplay marks on paper')),
+        rx.el.p(rx.cond(S.lang == 'tr', 'Turkuaz daire başlangıç, mor kare kontrol noktası, sarı baklava toplanabilir nesne.',
+                       'Cyan circle for start, violet square for checkpoint, gold diamond for collectible.'), class_name='small'),
+        rx.button(rx.cond(S.lang == 'tr', 'İşaretleri tara', 'Scan marks'), size='1', variant='outline',
+                  on_click=S.scan_ink_marks, id='scan-gameplay-ink'),
+        rx.cond(S.ink_scanned & (S.ink_marks.length() == 0), rx.el.p(rx.cond(S.lang == 'tr', 'Bekleyen işaret yok.', 'No marks to review.'), class_name='small')),
+        rx.flex(rx.foreach(S.ink_marks, mark_button), gap='2', wrap='wrap'), id='ink-controls')
+
+
 def life_screen():
     return rx.fragment(
         rx.box(
             scene_map(L("drawing_caption")),
-            rx.box(water_controls(), route_warning(), route_edit_controls(), rx.el.h3(L("confirm_title")),
+            rx.box(water_controls(), route_warning(), route_edit_controls(), ink_controls(), rx.el.h3(L("confirm_title")),
                    rx.cond(S.confirm_items.length() == 0, rx.el.p(L("confirm_none"), class_name="muted"),
                            rx.box(rx.foreach(S.confirm_items, confirm_row), id="confirmations", class_name="confirmlist")),
                    rx.cond(S.unconfirmed > 0, rx.el.p(S.unconfirmed, L("unconfirmed"), class_name="warn small", id="unconfirmed")),
@@ -1641,6 +1766,10 @@ def tools():
     return rx.box(
         busy_btn(L("render_btn"), S.do_render, "render", variant="soft", size="1"),
         rx.cond(S.editor_ok, busy_btn(L("editor_btn"), S.editor_show, "editor", variant="soft", size="1")),
+        rx.cond(S.editor_ok, busy_btn(rx.cond(S.lang == "tr", "Editör değişikliklerini incele", "Preview Editor transforms"),
+                                    S.editor_pull('preview', 'fail'), 'editor-pull', variant="outline", size="1", id="editor-pull-preview")),
+        rx.button(rx.cond(S.lang == "tr", "Sahne JSON indir", "Export scene JSON"), on_click=S.export_scene,
+                  disabled=S.busy != "", size="1", variant="outline", id="export-portable-scene"),
         rx.button(L("play_btn"), on_click=S.play, disabled=S.busy != "", variant="soft", size="1"),
         # R-33: only when the current revision has a playtest result (no disabled button, R-29)
         rx.cond(S.race_ready & (S.busy == ""), rx.button(L("race_btn"), on_click=S.race, variant="soft", size="1", id="race-btn")),
@@ -1650,6 +1779,22 @@ def tools():
                           disabled=S.busy != "", variant="outline", size="1", id="undo-world")),
         rx.cond(S.play_note != "", rx.el.span(L("play_note"), " (", S.play_note, ")", class_name="small muted")),
         class_name="tools")
+
+
+def editor_pull_panel():
+    return rx.cond((S.editor_pull_message != '') | (S.editor_pull_rows.length() > 0), rx.vstack(
+        rx.el.p(S.editor_pull_message, class_name="small"),
+        rx.foreach(S.editor_pull_rows, lambda row: rx.el.p(row, class_name="small")),
+        rx.cond(S.editor_pull_pending, rx.hstack(
+            rx.cond(S.editor_pull_conflict,
+                    rx.fragment(rx.button(rx.cond(S.lang == "tr", "Studio değerlerini koru", "Keep Studio values"),
+                                          on_click=S.editor_pull('apply', 'keep_user'), size="1", disabled=S.busy != ""),
+                                rx.button(rx.cond(S.lang == "tr", "Unreal değerlerini kullan", "Use Editor values"),
+                                          on_click=S.editor_pull('apply', 'take_patch'), size="1", disabled=S.busy != "")),
+                    rx.button(rx.cond(S.lang == "tr", "Dönüşümleri kaydet", "Save transforms"),
+                              on_click=S.editor_pull('apply', 'fail'), size="1", id="editor-pull-apply", disabled=S.busy != "")),
+            rx.button(rx.cond(S.lang == "tr", "Vazgeç", "Cancel"), on_click=S.cancel_editor_pull,
+                      size="1", variant="outline", disabled=S.busy != ""), wrap="wrap")), id="editor-pull-panel"))
 
 
 def fix_block():
@@ -1681,12 +1826,19 @@ def route_warning():
 def route_edit_controls():
     return rx.cond(S.route_edit != "", rx.vstack(
         rx.el.p(rx.cond(S.lang == "tr", "Haritada noktaları sırayla seç.", "Select points on the drawing in order.")),
-        rx.hstack(rx.button(rx.cond(S.lang == "tr", "Rotayı kaydet", "Save route"), id="save-route", on_click=S.save_route),
+        rx.hstack(rx.button(rx.cond((S.route_edit == "start") | (S.route_edit == "redraw"),
+                                    rx.cond(S.lang == "tr", "Rotayı kaydet", "Save route"),
+                                    rx.cond(S.lang == "tr", "İşareti kaydet", "Save symbol")),
+                           id="save-route", on_click=S.save_route),
                   rx.button(rx.cond(S.lang == "tr", "Vazgeç", "Cancel"), on_click=S.edit_route(""), variant="outline"))),
         rx.hstack(rx.cond(S.route_info != "0", rx.button(rx.cond(S.lang == "tr", "Başlangıcı taşı", "Move start"),
                   id="move-route-start", on_click=S.edit_route("start"), size="1", variant="outline")),
                   rx.button(rx.cond(S.lang == "tr", "Rotayı çiz", "Draw route"), id="redraw-route",
-                            on_click=S.edit_route("redraw"), size="1", variant="outline"), wrap="wrap"))
+                            on_click=S.edit_route("redraw"), size="1", variant="outline"),
+                  rx.button(rx.cond(S.lang == "tr", "Kontrol noktası ekle", "Add checkpoint"), id="add-checkpoint",
+                            on_click=S.edit_route("checkpoint"), size="1", variant="outline"),
+                  rx.button(rx.cond(S.lang == "tr", "Toplanabilir nesne ekle", "Add collectible"), id="add-collectible",
+                            on_click=S.edit_route("collectible"), size="1", variant="outline"), wrap="wrap"))
 
 
 def test_screen():
@@ -1701,7 +1853,7 @@ def test_screen():
                                                               class_name="progressbox"), hint("hint_test")),
                summary=L("ln_test")))
     return rx.fragment(
-        rx.box(rx.box(pills(), view_media(), tools(), class_name="mediacol"), verdict_card(), class_name="b-grid"),
+        rx.box(rx.box(pills(), view_media(), tools(), editor_pull_panel(), class_name="mediacol"), verdict_card(), class_name="b-grid"),
         act,
         notes(
             rx.cond(S.seed != "", rx.el.p(L("job"), " ", S.job, " · seed ", S.seed, " · ", L("jitter"), " ", S.jitter, " m", class_name="small",
@@ -1785,8 +1937,10 @@ def revise_screen():
         rx.box(side, rx.cond(S.rev_planned, plan, rx.box(rx.el.p(L("rev_sub")), class_name="card revcard")), class_name="b-start"),
         action(rx.cond(S.rev_planned,
                        rx.fragment(primary(L("btn_patch"), S.apply_rev, "apply", disabled=S.apply_blocked | (S.conflicts.length() > 0), id="apply-patch"),
-                                   rx.cond(S.conflicts.length() > 0, rx.button(L("apply_keep"), on_click=S.apply_rev_keep, size="3", variant="soft",
-                                                                                disabled=S.apply_blocked))),
+                                   rx.cond(S.conflicts.length() > 0, rx.hstack(
+                                       rx.button(L("apply_keep"), on_click=S.apply_rev_keep, size="3", variant="soft", disabled=S.apply_blocked),
+                                       rx.button(rx.cond(S.lang == 'tr', 'Yeni çizim değerlerini kullan', 'Use the new drawing values'),
+                                                 on_click=S.apply_rev_take, size="3", variant="outline", disabled=S.apply_blocked)))),
                        hint("hint_rev")),
                textlink(L("back"), S.stop_revise), summary=L("ln_rev")),
         notes(rx.cond(S.ambiguous.length() > 0, rx.box(rx.foreach(S.ambiguous, ambiguous_row)), rx.text(L("no_ambiguous"), size="1")), notebook()))

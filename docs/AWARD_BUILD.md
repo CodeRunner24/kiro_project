@@ -4,9 +4,9 @@ The award work lives in the isolated `award-next` checkout. Studio edits the dra
 
 ## Open the local test build
 
-The staged Windows folder is `runtime/player-win64/Windows`. Run `Play-Market-Showcase.cmd` in that folder. Use WASD to move and Space to jump. The showcase reuses saved hybrid masks of an ImageGen drawing, the start corrected in Studio, and the village market kit. The player loads the same JSON scene that passed the Unreal playtest with both controllers at 10/10, seed 0. `Play-Market.cmd` opens the earlier Fast CV version for comparison.
+Extract `runtime/award-evidence/SketchWorld-Win64-Test.zip`, then run `Windows/Play-Sketch-World.cmd`. The menu opens the village market, the checkpoint and collectible challenge, the night camp, or the scene exported after editor changes. Use WASD to move and Space to jump. The packaged market reuses saved hybrid masks of an ImageGen drawing, the start corrected in Studio, and the village market kit. Its scene JSON passed the Unreal playtest with both controllers at 10/10, seed 0.
 
-The Windows executable passed an unattended launch smoke test on the development machine and produced a rendered capture of the showcase. Its log records `award_market_hybrid.json`, scene revision 1 at 60 × 40 metres, and 25 created entities. Setup on another PC and reviewer access still require verification.
+The final ZIP was extracted to a clean folder on the development machine. All four scenes loaded in a fresh standalone process, with no Editor or Python process used by the launch. A separately built market player also produced a rendered camera capture. Setup on another PC and reviewer access still require verification.
 
 ## Rebuild
 
@@ -21,8 +21,12 @@ Local verification is in `runtime/award-evidence`, including the browser report,
 | Workflow | Result |
 | --- | --- |
 | Repair a blocked dry route through MCP | The measured rock relocation moved both frozen test controllers from 0/10 to 10/10 with the same twenty sampled starts and policy. A separate check verified undo. |
+| Repair a blocked dry route in Studio | Chromium opened the map preview after a real engine stall, applied the relocation, and retested. Both controllers went from 0/10 to 10/10. Undo restored the original route and entities. |
 | Move the start on an unfamiliar market drawing | Chromium saved the first point at 2.491 m from the left edge, with all later points unchanged. The world built in 7.82 seconds and both Unreal controllers scored 10/10 at seed 0. |
 | Correct what a symbol means | Chromium changed `house_1` to `well_1` at the same coordinates and then applied the village market kit. The immediate browser interaction and unique-match redraw logic have separate verification. |
 | Interpret a new creek camp | The local hybrid path completed in 94.55 seconds with validated structured output and five visible stages. It still missed some tent symbols and overproduced road fragments. |
+| Author gameplay on the sketch | Place or move marks in Studio. The optional pen scan recognises a cyan start circle, a violet checkpoint square and a gold collectible diamond. Confirm each proposed mark. An automated browser and engine run measured one correct checkpoint and one pickup in every one of 20 trials. |
+| Save Unreal editor changes | Preview a point entity's position, yaw and size before saving it to a new Studio revision. Reject stale previews and resolve conflicts explicitly. Export a rebased scene file for the packaged player. |
+| Compare optional controller modes | With only the final destination, PPO finished 0/5 in both captured worlds. The reference finished 5/5 in the market and 0/5 in the camp. Full-route runs finished 5/5 for both controllers in each scene at the same starts. |
 
 The models, engine assets, and project code retain the licenses listed in [ASSETS.md](ASSETS.md). The bundled player is for evaluation of the exported scenes.

@@ -12,7 +12,7 @@ permissions:
       match: ["sketch-world/list_worlds", "sketch-world/inspect_world", "sketch-world/get_playtest", "sketch-world/run_playtest", "sketch-world/cancel_playtest", "sketch-world/capture_editor_view", "sketch-world/preview_route_obstacle_repairs"]
       effect: allow
     - capability: mcp
-      match: ["sketch-world/apply_scene_patch", "sketch-world/revert_world", "sketch-world/record_manual_edit", "sketch-world/create_world", "sketch-world/sync_to_editor", "sketch-world/pull_editor_edits", "sketch-world/train_on_level", "sketch-world/place_entity"]
+      match: ["sketch-world/apply_scene_patch", "sketch-world/revert_world", "sketch-world/record_manual_edit", "sketch-world/create_world", "sketch-world/sync_to_editor", "sketch-world/pull_editor_edits", "sketch-world/pull_editor_transforms", "sketch-world/train_on_level", "sketch-world/place_entity"]
       effect: ask
     - capability: fs_write
       match: ["**"]

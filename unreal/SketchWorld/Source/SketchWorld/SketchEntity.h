@@ -38,6 +38,6 @@ private:
     UStaticMeshComponent* AddAsset(const TCHAR* Key, FVector BaseCenterM, FVector SizeM, double YawDeg, bool bCollision);
     UStaticMeshComponent* AddAssetFit(const TCHAR* Key, FVector BaseCenterM, FVector MaxSizeM, double YawDeg, bool bCollision);
     void AddStrip(const TArray<FVector2D>& LineM, FVector2D OffsetM, bool bClosed);  // NoCollision sand strip along a polyline
-    void AddWarmLight(double HeightM, float Lumens, float RadiusM);
+    void AddWarmLight(double HeightM, float Lumens, float RadiusM, FVector OffsetM=FVector::ZeroVector);
     UStaticMeshComponent* AddPart(const TCHAR* Mesh, FVector CenterM, FVector ScaleM, FRotator Rotation, bool bCollision, UMaterialInterface* Material);
 };

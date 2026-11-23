@@ -113,10 +113,11 @@ bool USketchRLComponent::Exchange()
         C->GetActorLocation(),C->GetActorLocation()+MoveDirection*125, FQuat::Identity, ECC_Visibility,
         FCollisionShape::MakeSphere(20),Query);
     const auto* MovementObstacle=bMovementHit?Cast<ASketchEntity>(MovementHit.GetActor()):nullptr;
-    const FString State=FString::Printf(TEXT("{\"position\":[%.6f,%.6f,%.6f],\"velocity\":[%.6f,%.6f,%.6f],\"grounded\":%s,\"supports\":[%s],\"frame\":%lld,\"simulation_time_s\":%.8f,\"scene\":\"%s\",\"floor_source_id\":\"%s\",\"forward_obstacle_id\":\"%s\",\"forward_obstacle_distance_m\":%.6f,\"wall_distances_m\":[%s],\"movement_obstacle_id\":\"%s\"}\n"),
+    const auto* Builder=SceneBuilder.Get();
+    const FString State=FString::Printf(TEXT("{\"position\":[%.6f,%.6f,%.6f],\"velocity\":[%.6f,%.6f,%.6f],\"grounded\":%s,\"supports\":[%s],\"frame\":%lld,\"simulation_time_s\":%.8f,\"scene\":\"%s\",\"floor_source_id\":\"%s\",\"forward_obstacle_id\":\"%s\",\"forward_obstacle_distance_m\":%.6f,\"wall_distances_m\":[%s],\"movement_obstacle_id\":\"%s\",\"authored_checkpoints\":%d,\"collected_items\":%d}\n"),
         P.X,P.Y,P.Z,V.X,V.Y,V.Z,C->GetCharacterMovement()->IsMovingOnGround()?TEXT("true"):TEXT("false"),*Supports,Frame,
         SimulationTime,*Scene,Floor?*Floor->SourceId:TEXT(""),Obstacle?*Obstacle->SourceId:TEXT(""),bForwardHit?ForwardHit.Distance/100.:3.,*Walls,
-        MovementObstacle?*MovementObstacle->SourceId:TEXT(""));
+        MovementObstacle?*MovementObstacle->SourceId:TEXT(""),Builder?Builder->GetReachedCheckpoints():0,Builder?Builder->GetCollectedItems():0);
     FTCHARToUTF8 Encoded(*State); int32 Sent=0;
     while (Sent<Encoded.Length())
     {
@@ -223,6 +224,11 @@ bool USketchRLComponent::Exchange()
         C->GetCharacterMovement()->StopMovementImmediately();
         C->SetActorLocation(FVector(X*100,Y*100,100),false,nullptr,ETeleportType::TeleportPhysics);
         C->GetCharacterMovement()->SetMovementMode(MOVE_Falling);
+        for (TActorIterator<ASketchWorldBuilder> It(GetWorld());It;++It)
+        {
+            SceneBuilder=*It;
+            It->ResetPlayProgress();
+        }
         bRecordStarted=true;
         Action=FVector2D::ZeroVector; Remaining=12*ActionTickScale;
     }

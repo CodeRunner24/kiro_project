@@ -14,6 +14,8 @@ import os
 import time
 
 from unreal_editor import EditorToolError, EditorUnavailable, UnrealEditor
+from world_store import scene_sha256
+from kiro_checks import YAW_TYPES
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 CAPTURE_DIR = os.path.join(ROOT, "runtime", "editor_captures")   # git-ignored
@@ -134,6 +136,47 @@ class EditorSync:
         return [(self.editor.call(ACTOR, "get_label", actor=a), a["refPath"]) for a in self._find(tag=SYNC_TAG)]
 
     @editor_errors
+    def transform_edits(self, scene):
+        """Translate editor transforms for the authored point entities in the synced document."""
+        match = self.shows(scene)
+        if 'error' in match:
+            return match
+        if not match['shows_world']:
+            return dict(error='scene_mismatch', message=match['reason'])
+        operations, skipped = [], []
+        point_types = {e['id']: e for e in scene['entities'] if e['type'] in YAW_TYPES}
+        for label, path in sorted(self.labels()):
+            entity = point_types.get(label)
+            if entity is None:
+                continue
+            if label.startswith('placed_'):
+                skipped.append(dict(id=label, reason='User-placed entities are kept separately from drawing revisions.'))
+                continue
+            xform = self.editor.call(ACTOR, 'get_actor_transform', actor=dict(refPath=path))
+            loc, rot, scale = (xform[key] for key in ('location', 'rotation', 'scale'))
+            xyz = ('x', 'y', 'z')
+            fixed_z = entity['type'] in ('house', 'bridge', 'rock', 'tower')
+            unsupported_z = fixed_z and abs(loc['z']) > .2
+            if unsupported_z or abs(rot['pitch']) > .02 or abs(rot['roll']) > .02 or min(scale.values()) <= 0:
+                skipped.append(dict(id=label, reason='Tilt, height offset or reflected scale is outside the scene geometry.'))
+                continue
+            center = [round(loc[axis] / 100., 3) for axis in xyz]
+            if fixed_z:
+                center[2] = entity['center_m'][2]
+            yaw = round((rot['yaw'] + 180) % 360 - 180, 2)
+            size = [round(value * scale[axis], 3) for value, axis in zip(entity['size_m'], xyz)]
+            updates = {}
+            if not _same(center, entity['center_m'], .0002):
+                updates['center_m'] = center
+            if abs((yaw - entity.get('yaw_deg', 0) + 180) % 360 - 180) > .02:
+                updates['yaw_deg'] = yaw
+            if not _same(size, entity['size_m'], .0002):
+                updates['size_m'] = size
+            if updates:
+                operations.append(dict(op='update', id=label, set=updates))
+        return dict(operations=operations, skipped=skipped)
+
+    @editor_errors
     def sync(self, scene):
         """Apply the scene in the open editor, then verify actor labels == scene entity ids."""
         t0 = time.perf_counter()
@@ -220,3 +263,21 @@ def pull_editor_edits(store, sync, world, mode="preview"):
     recorded = [store.record_manual_edit(world, p["entity_id"], p["property"], p["value"]) for p in found["proposals"]] \
         if mode == "apply" else []
     return dict(world=world, mode=mode, revision=scene["scene_revision"], recorded=recorded, **found)
+
+
+def stage_editor_transforms(store, sync, world, mode='preview', token=None, on_conflict='fail'):
+    if mode not in ('preview', 'apply'):
+        raise ValueError('mode must be preview or apply')
+    scene = store.effective(world)
+    proposed = sync.transform_edits(scene)
+    if 'error' in proposed:
+        return proposed
+    operations = proposed['operations']
+    revision = scene['scene_revision']
+    signature = scene_sha256(dict(scene=scene, world=world, operations=operations))
+    base = dict(world=world, revision=revision, preview_token=signature, **proposed)
+    if mode == 'apply' and signature != token:
+        return dict(**base, error='preview_changed', message='Preview the current editor transforms before applying them.')
+    if not operations:
+        return dict(**base, applied=False, no_change=True)
+    return dict(**base, patch=store.patch(world, revision, operations, mode, on_conflict=on_conflict, origin='editor_transform'))

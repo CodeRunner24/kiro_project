@@ -1,5 +1,17 @@
 # R-34 · Record the Level Doctor session
 
+## Award recording · blocked dry route
+
+The award checkout includes a prepared case owned by the local workspace. Recreate a fresh copy with `python experiments/kiro_level_doctor/prepare_obstacle_world.py --world award_kiro_take_2`. The setup refuses to replace an existing world.
+
+Use the `level-doctor` custom agent in the Kiro IDE and this English first prompt:
+
+> Inspect `award_kiro_recording`. Run both_jump on the saved route, 10 starts each at seed 0, and show me what physically stalled the character. Use `preview_route_obstacle_repairs` with the completed job ID. Stop at the patch preview so I can review it.
+
+Capture the first test, the exact proposed operation, the person’s approval, and the retest with the same seed and controllers. Earlier direct MCP automation measured 0/10 and 0/10 before, then 10/10 and 10/10, and verified a separate undo. The direct MCP automation and the live Kiro recording carry separate provenance.
+
+## Bridge recording alternative
+
 Use `doctor_2b_user` if it already exists at revision 2 with the drawn bridge. To prepare it from a fresh checkout, run this from the repository root:
 
 ```powershell
