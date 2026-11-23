@@ -467,7 +467,7 @@ class S(rx.State):
                 self.route_issue_tr = "Başlangıçla hedefi kesintisiz tek kırmızı çizgiyle birleştir."
         crossings = P.save_crossing_checks(sess, world, r)
         uncovered = [c for c in crossings if not c["supported"]]
-        self.fix_ready = bool(uncovered)
+        self.fix_ready = bool(uncovered or P.obstacle_repairs(sess, world))
         self.water_pending = bool(scene.get("water_needs_confirmation"))
         self.crossing_en = self.crossing_tr = ""
         if uncovered:
@@ -1055,15 +1055,16 @@ class S(rx.State):
             "reroute": ("Use the existing bridge", "Rotayı mevcut köprüye bağla"),
             "add": ("Add a bridge here", "Bu noktaya köprü ekle"),
         }
-        self.fix_choices = [
-            dict(kind=c["kind"], en=titles[c["kind"]][0], tr=titles[c["kind"]][1],
-                 bridge=c["bridge"], length=f"{c['bridge_length_m']:.1f}",
-                 original=publish(sess.id, sess.path(c["original"])), preview=publish(sess.id, sess.path(c["preview"])),
-                 call=P.mcp_fix_call(sess, c["operations"]))
-            for c in P.preview_crossing_repairs(sess)
-        ]
+        self.fix_choices = []
+        for c in P.preview_crossing_repairs(sess):
+            entity = c.get("bridge") or c["entity"]
+            en, tr = titles.get(c["kind"], (f"Move {entity} off the route", f"{entity} kayasını rotadan çıkar"))
+            length = c["bridge_length_m"]
+            self.fix_choices.append(dict(kind=c["kind"], en=en, tr=tr, bridge=entity, length=f"{length:.1f}" if length else "",
+                                         original=publish(sess.id, sess.path(c["original"])), preview=publish(sess.id, sess.path(c["preview"])),
+                                         call=P.mcp_fix_call(sess, c["operations"])))
         self.fix_choice = self.fix_before = self.fix_after = self.fix_call = ""
-        self.fix_text = "No valid repair for this crossing." if self.lang == "en" else "Bu geçiş için uygulanabilir bir öneri bulunamadı."
+        self.fix_text = "No applicable route repair." if self.lang == "en" else "Rota için uygulanabilir bir öneri bulunamadı."
         if self.fix_choices:
             self._choose_fix(self.fix_choices[0])
         self.notes_open = False

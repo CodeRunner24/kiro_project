@@ -13,6 +13,7 @@ from mcp.server.fastmcp import FastMCP  # noqa: E402
 
 from world_store import WorldStore, ToolError, list_fixtures, fixture_path  # noqa: E402,F401
 from playtest import Playtests  # noqa: E402
+from route_obstacles import rock_repairs  # noqa: E402
 from editor_sync import EditorSync, pull_editor_edits as pull_edits  # noqa: E402
 
 INSTRUCTIONS = (
@@ -123,6 +124,25 @@ def build_server(store=None, playtests=None, editor_sync=None):
         (start, jitter, success/fall/timeout, floor sequence, bridge entry->deck->exit crossing). Hashes and file paths.
         Report rates as 'k/N runs, seed s' for this world and route only, never as a general success rate."""
         return playtests.status(job_id, include_trace)
+
+    @mcp.tool()
+    def preview_route_obstacle_repairs(world: str, job_id: str) -> dict:
+        """Preview a relocation for a rock found in a completed Unreal stall on the current saved route.
+
+        Returns patch operations and measured stall points. Ask the user before applying any operation.
+        After applying, run the same controller, runs and seed again. Treat candidate geometry as provisional.
+        """
+        scene = store.effective(world)
+        status = playtests.status(job_id)
+        result = status.get("result")
+        revision = scene["scene_revision"]
+        options = []
+        if status["phase"] == "completed" and result and result["metadata"]["world"] == world:
+            for choice in rock_repairs(scene, result):
+                patch = store.patch(world, revision, choice["operations"], "preview")
+                if not patch.get("reason"):
+                    options.append({k: v for k, v in choice.items() if k != "scene"} | {"patch_preview": patch})
+        return dict(world=world, expected_revision=revision, job_id=job_id, options=options)
 
     @mcp.tool()
     def cancel_playtest(job_id: str) -> dict:

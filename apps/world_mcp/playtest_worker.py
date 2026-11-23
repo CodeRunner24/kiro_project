@@ -29,6 +29,7 @@ from matplotlib.patches import Rectangle, Ellipse, Polygon  # noqa: E402
 sys.path.insert(0, str(HERE))
 from world_store import write_json, river_x_at, river_bank_polygon  # noqa: E402
 from playtest_summary import aggregate, fall_point  # noqa: E402
+from route_obstacles import stalled_at_obstacle  # noqa: E402
 
 POLICY = ROOT / "experiments/rl_sensor/artifacts/policy.zip"
 POLICY_JUMP = ROOT / "experiments/rl_worlds/artifacts/jump_bc/policy_bc_ppo.zip"  # R-17: BC + PPO jump policy (frozen)
@@ -163,6 +164,9 @@ def plot(folder, scene, request, results):
     falls = [r["fall_point"]["last_support_m"] for r in results if r.get("fall_point") and r["fall_point"]["last_support_m"]]
     if falls:  # R-17 report v2: last support position before each fall
         ax.scatter(*np.array(falls).T, color="#d62020", s=110, marker="x", linewidths=3, label=f"fall point ({len(falls)})", zorder=7)
+    stalls = [r["stalled_at"]["position_m"] for r in results if r.get("stalled_at")]
+    if stalls:
+        ax.scatter(*np.array(stalls).T, color="#ce7014", s=130, marker="X", label=f"observed obstacle ({len(stalls)})", zorder=7)
     runs = f", {len(results) // max(len(names), 1)} runs per controller, seed {request.get('seed', 0)}" if many else ""
     ax.set(xlim=(0, W), ylim=(H, 0), xlabel="X (m)", ylabel="Y (m)",
            title=f"{request['world']} r{request['world_revision']} — recorded Unreal movement{runs}")
@@ -229,6 +233,7 @@ def main(folder):
             results.append(dict(controller=controller, controller_kind=KINDS[controller],
                                 run=run["run"], seed=run["seed"], jitter_m=run["jitter_m"], start_m=run["start_m"],
                                 fall_point=fall_point(env.trace, scene) if info["fell"] else None,
+                                stalled_at=stalled_at_obstacle(env.trace) if info["result"] == "timeout" else None,
                                 result=info["result"], jumps=jumps, success=info["success"], fell=info["fell"],
                                 checkpoints_reached=info["checkpoints"], total_checkpoints=len(env.waypoints) - 1,
                                 simulation_s=round(info["simulation_s"], 3), actions=info["steps"],
@@ -249,7 +254,7 @@ def main(folder):
         meta.update(runs=len(plan), seed=req.get("seed", 0), jitter_radius_m=req.get("jitter_radius_m", 0.0),
                     yaw_jitter=req.get("yaw_jitter"), rate_wording="report rates as 'k/N runs, seed s' for this world and route only")
         summary = aggregate(results, meta["seed"])
-        write_json(folder / "result.json", dict(metadata=meta, route=dict(points_m=req["points_m"], length_m=req["length_m"]),
+        write_json(folder / "result.json", dict(metadata=meta, route=dict(points_m=req["points_m"], length_m=req["length_m"], input_m=req["route_input_m"]),
                                                 summary=summary, results=results))
         plot(folder, scene, req, results)
         status("completed", "Playtest completed", progress=1,

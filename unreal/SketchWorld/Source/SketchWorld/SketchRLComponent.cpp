@@ -107,9 +107,16 @@ bool USketchRLComponent::Exchange()
     const bool bForwardHit=GetWorld()->LineTraceSingleByChannel(ForwardHit,C->GetActorLocation(),
         C->GetActorLocation()+FVector(300,0,0),ECC_Visibility,Query);
     const auto* Obstacle=bForwardHit?Cast<ASketchEntity>(ForwardHit.GetActor()):nullptr;
-    const FString State=FString::Printf(TEXT("{\"position\":[%.6f,%.6f,%.6f],\"velocity\":[%.6f,%.6f,%.6f],\"grounded\":%s,\"supports\":[%s],\"frame\":%lld,\"simulation_time_s\":%.8f,\"scene\":\"%s\",\"floor_source_id\":\"%s\",\"forward_obstacle_id\":\"%s\",\"forward_obstacle_distance_m\":%.6f,\"wall_distances_m\":[%s]}\n"),
+    const FVector MoveDirection=FVector(Action.X,Action.Y,0).GetSafeNormal();
+    FHitResult MovementHit;
+    const bool bMovementHit=!MoveDirection.IsNearlyZero() && GetWorld()->SweepSingleByChannel(MovementHit,
+        C->GetActorLocation(),C->GetActorLocation()+MoveDirection*125, FQuat::Identity, ECC_Visibility,
+        FCollisionShape::MakeSphere(20),Query);
+    const auto* MovementObstacle=bMovementHit?Cast<ASketchEntity>(MovementHit.GetActor()):nullptr;
+    const FString State=FString::Printf(TEXT("{\"position\":[%.6f,%.6f,%.6f],\"velocity\":[%.6f,%.6f,%.6f],\"grounded\":%s,\"supports\":[%s],\"frame\":%lld,\"simulation_time_s\":%.8f,\"scene\":\"%s\",\"floor_source_id\":\"%s\",\"forward_obstacle_id\":\"%s\",\"forward_obstacle_distance_m\":%.6f,\"wall_distances_m\":[%s],\"movement_obstacle_id\":\"%s\"}\n"),
         P.X,P.Y,P.Z,V.X,V.Y,V.Z,C->GetCharacterMovement()->IsMovingOnGround()?TEXT("true"):TEXT("false"),*Supports,Frame,
-        SimulationTime,*Scene,Floor?*Floor->SourceId:TEXT(""),Obstacle?*Obstacle->SourceId:TEXT(""),bForwardHit?ForwardHit.Distance/100.:3.,*Walls);
+        SimulationTime,*Scene,Floor?*Floor->SourceId:TEXT(""),Obstacle?*Obstacle->SourceId:TEXT(""),bForwardHit?ForwardHit.Distance/100.:3.,*Walls,
+        MovementObstacle?*MovementObstacle->SourceId:TEXT(""));
     FTCHARToUTF8 Encoded(*State); int32 Sent=0;
     while (Sent<Encoded.Length())
     {

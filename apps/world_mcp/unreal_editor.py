@@ -11,7 +11,7 @@ import os
 import urllib.error
 import urllib.request
 
-URL = os.environ.get("SKETCH_UNREAL_MCP_URL", "http://127.0.0.1:8001/mcp")
+URL = os.environ.get("SKETCH_UNREAL_MCP_URL", "http://127.0.0.1:8021/mcp")
 
 
 class EditorUnavailable(RuntimeError):

@@ -32,6 +32,7 @@ from world_store import (WorldStore, ToolError, bridge_checks, river_bank_polygo
 from crossing_repairs import crossing_repairs  # noqa: E402
 from playtest import Playtests, start_problem  # noqa: E402
 from playtest_bundle import export_playtest  # noqa: E402
+from route_obstacles import rock_repairs  # noqa: E402
 from kiro_checks import validate_scene, VARIANTS, OUTLINE_TYPES, YAW_TYPES  # noqa: E402
 
 SCENES = ROOT / "unreal/SketchWorld/Content/Scenes"
@@ -314,7 +315,7 @@ def _shape(ov, e, px, W, H, col, th):
         cv2.polylines(ov, [np.array([px(p) for p in box])], True, col, th, cv2.LINE_AA)
 
 
-def overlay(img, scene, out, selected=None):
+def overlay(img, scene, out, selected=None, stall=None):
     """Extracted entities over the drawing. selected: id drawn with a yellow halo (Studio inspector, R-18).
     Entities with needs_confirmation (R-19a) get an orange halo and a '?' next to their id."""
     ov = img.copy(); W, H = scene["world_size_m"]
@@ -338,6 +339,9 @@ def overlay(img, scene, out, selected=None):
         cv2.putText(ov, name, (lab[0] - 40, lab[1] - 8), cv2.FONT_HERSHEY_SIMPLEX, .6, col, 2, cv2.LINE_AA)
     if scene.get("route_m"):
         cv2.polylines(ov, [np.array([px(p) for p in scene["route_m"]])], False, (230, 0, 230), 3, cv2.LINE_AA)
+    if stall is not None:
+        cv2.drawMarker(ov, px(stall), (0, 255, 255), cv2.MARKER_TILTED_CROSS, 26, 7, cv2.LINE_AA)
+        cv2.drawMarker(ov, px(stall), (0, 65, 210), cv2.MARKER_TILTED_CROSS, 26, 3, cv2.LINE_AA)
     cv2.imwrite(str(out), ov)
 
 
@@ -892,6 +896,9 @@ def record_timeline(sess, revision, job, result):
     p = sess.path("timeline.json"); items = json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
     items = [x for x in items if x["revision"] != revision]
     items.append(dict(revision=revision, job=job, summary=result.get("summary", []), metadata=dict(seed=result["metadata"].get("seed", 0))))
+    items[-1]["obstacles"] = dict(metadata={"scene_sha256": result["metadata"].get("scene_sha256")},
+                                  route=result.get("route", {}),
+                                  results=[{"stalled_at": r["stalled_at"]} for r in result.get("results", []) if r.get("stalled_at")])
     p.write_text(json.dumps(sorted(items, key=lambda x: x["revision"]), indent=2), encoding="utf-8")
     return items
 
@@ -1064,23 +1071,33 @@ def suggest_bridge_fix(sess):
     return [], None
 
 
+def obstacle_repairs(sess, scene):
+    path = sess.path("timeline.json")
+    if not path.exists():
+        return []
+    entries = json.loads(path.read_text(encoding="utf-8"))
+    record = next((e.get("obstacles") for e in entries if e["revision"] == scene["scene_revision"]), None)
+    return rock_repairs(scene, record) if record and record["results"] else []
+
+
 def preview_crossing_repairs(sess):
     world = world_name(sess)
     scene = STORE.effective(world)
     revision = scene["scene_revision"]
     drawing = cv2.imread(str(world_drawing(sess, revision)))
-    before = sess.path(f"crossing_r{revision}_before.png")
-    overlay(drawing, scene, before)
     options = []
-    for choice in crossing_repairs(scene):
+    for i, choice in enumerate([*crossing_repairs(scene), *obstacle_repairs(sess, scene)]):
         candidate = choice.pop("scene")
         preview = STORE.patch(world, revision, choice["operations"], "preview")
         if preview.get("reason"):
             continue
-        path = sess.path(f"crossing_r{revision}_{choice['kind']}.png")
-        overlay(drawing, candidate, path, choice["bridge"])
+        entity_id = choice.get("bridge") or choice["entity"]
+        path = sess.path(f"crossing_r{revision}_{i}.png")
+        before = sess.path(f"crossing_r{revision}_{i}_before.png")
+        overlay(drawing, scene, before, entity_id, stall=choice.get("marker"))
+        overlay(drawing, candidate, path, entity_id)
         options.append(dict(**choice, preview=path.name, original=before.name,
-                            bridge_length_m=next(e["size_m"][0] for e in candidate["entities"] if e["id"] == choice["bridge"])))
+                            bridge_length_m=next((e["size_m"][0] for e in candidate["entities"] if e["id"] == choice.get("bridge")), None)))
     write_json(sess.path("crossing_repair_plan.json"),
                dict(revision=revision, scene_sha256=scene_sha256(scene), options=options))
     return options
