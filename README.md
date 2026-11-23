@@ -169,7 +169,7 @@ Optional pieces:
 
 ## Known limits
 
-- The evaluation includes code-drawn fixtures, ImageGen maps, and a simulated phone photo. Physical hand drawings and camera photos remain unmeasured. The new hybrid camp interpretation missed three marked tents and generated excess road fragments.
+- The evaluation includes code-drawn fixtures, ImageGen maps, and a simulated phone photo. Physical hand drawings and camera photos remain unmeasured. In hybrid Studio, brown ink can constrain broad road masks, and orange triangular tents with dark entrances can be recovered as proposals. Other palettes, symbol shapes and the crescent moon in the new camp drawing remain limited. [Measured examples](docs/AWARD_BUILD.md#verified-examples)
 - The learned tester matches the hand-written reference on the held-out gap fixtures. In an exploratory seed 97 pilot with only the goal, PPO finished 0/5 in both worlds. The reference finished 5/5 in the market and 0/5 in the camp. [Controller comparison](docs/AWARD_BUILD.md#verified-examples)
 - The Level Doctor custom agent has not yet been run in a Kiro IDE chat session with the new tools. The overnight workflow agent first could not reach them (old `sketch-world` server process; a scripted MCP client exercised them, labelled as such); after the user reconnected the server it called `sync_to_editor`, `capture_editor_view` and `run_playtest` itself ([`experiments/kiro_mcp_session/`](experiments/kiro_mcp_session/README.md), one run each), but that IDE tool list still lacked `train_on_level` and `run_playtest(runs, seed)`.
 - The richer legend vocabulary has low precision on its code-drawn test (41 of 53 predictions unmatched), and the hybrid path is weak on flat-colour forests and lakes (forest IoU 0.044 in drawing v3).

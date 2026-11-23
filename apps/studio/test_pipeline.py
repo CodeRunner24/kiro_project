@@ -49,6 +49,38 @@ class IndependentRouteTests(unittest.TestCase):
             self.assertIn("separate strokes", route["error"])
             self.assertEqual(scene["route_m"], [])
 
+    def test_hybrid_recovers_tent_and_ink_roads_without_moving_route(self):
+        image = np.full((720, 960, 3), 255, np.uint8)
+        orange, dark = (0, 132, 255), (40, 45, 60)
+        for x in (200, 400, 650):
+            cv2.fillConvexPoly(image, np.array([[x - 26, 429], [x + 26, 429], [x, 378]]), orange)
+        for x in (200, 400):
+            cv2.fillConvexPoly(image, np.array([[x - 8, 429], [x + 8, 429], [x, 405]]), dark)
+        cv2.line(image, (50, 150), (850, 150), BROWN, 13)
+        cv2.line(image, (50, 210), (470, 210), BROWN, 13)
+        cv2.line(image, (80, 580), (840, 580), RED, 9)
+        mask = pipeline.route_mask(cv2.cvtColor(image, cv2.COLOR_BGR2HSV))
+        route = pipeline.route_from_mask(mask, [60, 40])
+        road = np.zeros_like(mask)
+        cv2.rectangle(road, (40, 108), (880, 195), 255, -1)
+        hill = np.zeros_like(mask)
+        cv2.circle(hill, (200, 416), 10, 255, -1)
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder)
+            cv2.imwrite(str(out / 'final_road_1.png'), road)
+            cv2.imwrite(str(out / 'final_hill_1.png'), hill)
+            (out / 'hybrid_log.json').write_text(json.dumps({'legend_bbox_px': [356, 352, 448, 467]}), encoding='utf-8')
+            scene = pipeline.scene_from_hybrid_masks(out, mask, [60, 40], route, [], drawing=image)
+        self.assertEqual(scene['route_m'], route)
+        (tent,) = [e for e in scene['entities'] if e['type'] == 'tent']
+        self.assertAlmostEqual(tent['center_m'][0], 12.5, places=1)
+        self.assertIn('confirm its type', tent['confirmation_reason'])
+        self.assertFalse(any(e['type'] == 'hill' for e in scene['entities']))
+        roads = [e for e in scene['entities'] if e['type'] == 'road']
+        self.assertEqual(len(roads), 2)
+        self.assertTrue(all('brown ink' in e['provenance']['geometry'] for e in roads))
+        self.assertEqual({round(e['center_m'][1], 1) for e in roads}, {8.3, 11.7})
+
     def test_redraw_replaces_disconnected_route_and_rejects_edge_start(self):
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(pipeline, "SESSIONS", Path(folder)):
             sess = pipeline.Session()

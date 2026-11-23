@@ -224,6 +224,8 @@ def scene_from_hybrid_masks(out, mask, world_m, route, warnings, model_objects=(
     sources = {}
     source_file = out / "final_sources.json"
     mask_metadata = json.loads(source_file.read_text(encoding="utf-8")) if source_file.is_file() else {}
+    log_file = out / "hybrid_log.json"
+    legend_bbox = json.loads(log_file.read_text(encoding="utf-8")).get("legend_bbox_px") if log_file.is_file() else None
     red = mask > 127
     for f in sorted(out.glob("final_*.png")):
         typ = f.stem.split("_")[1]
@@ -240,7 +242,7 @@ def scene_from_hybrid_masks(out, mask, world_m, route, warnings, model_objects=(
         sources.setdefault(typ, []).append(mask_metadata.get(f.name))
     notes = {}
     ents = entities_from_masks(masks, world_m, mask.shape, sources=sources, warnings=warnings, rectified_bgr=drawing,
-                               scene_notes=notes)
+                               scene_notes=notes, legend_bbox=legend_bbox)
     if any(.0004 <= np.count_nonzero(moon) / mask.size <= .06 for moon in masks.get("moon", [])):
         notes.update(time_of_day="night", theme_provenance={"time_of_day": "hybrid: verified moon mask"})
     types = {e["type"] for e in ents}

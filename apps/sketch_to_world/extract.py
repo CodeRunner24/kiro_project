@@ -67,6 +67,59 @@ def close(mask, k):
     return cv2.morphologyEx(mask, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
 
 
+def orange_tent_masks(hsv, legend_bbox=None):
+    """Find the orange triangle with a dark central doorway in the camp legend."""
+    orange = cv2.inRange(hsv, (7, 185, 235), (25, 255, 255))
+    h, w = orange.shape
+    tents = []
+    for mask in components(close(orange, 5), max(30, round(h * w * .00045))):
+        contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        hull = cv2.convexHull(max(contours, key=cv2.contourArea))
+        x, y, width, height = cv2.boundingRect(hull)
+        if legend_bbox and (legend_bbox[0] <= x + width / 2 <= legend_bbox[2]
+                            and legend_bbox[1] <= y + height / 2 <= legend_bbox[3]):
+            continue
+        triangle = cv2.approxPolyDP(hull, .045 * cv2.arcLength(hull, True), True).reshape(-1, 2)
+        if len(triangle) != 3 or not (0.7 * height <= width <= 1.55 * height and width <= .15 * w and height <= .18 * h):
+            continue
+        apex, base_a, base_b = sorted(triangle, key=lambda point: point[1])
+        if not (x + .28 * width <= apex[0] <= x + .72 * width and min(base_a[1], base_b[1]) >= y + .77 * height):
+            continue
+        doorway = hsv[y + round(.42 * height):y + height, x + round(.34 * width):x + round(.66 * width), 2]
+        if doorway.size and np.mean(doorway < 125) >= .16:
+            tents.append(cv2.fillConvexPoly(np.zeros_like(mask), hull, 255))
+    return tents
+
+
+def road_ink_masks(hsv, masks):
+    """Use measured brown strokes when verified model road masks cover broad non-ink areas."""
+    model_roads = masks.get("road", [])
+    if not model_roads:
+        return []
+    model = np.maximum.reduce(model_roads)
+    brown = close(band(hsv, "brown"), 7)
+    props = [mask for typ in ("house", "stall", "well", "tree", "tent", "bridge", "campfire", "windmill", "watermill")
+             for mask in masks.get(typ, [])]
+    if props:
+        brown &= ~cv2.dilate(np.maximum.reduce(props), np.ones((5, 5), np.uint8))
+    recognized = []
+    candidate_ink = supported_ink = 0
+    for mask in components(brown, max(200, round(brown.size * .0009))):
+        area = cv2.countNonZero(mask)
+        overlap = cv2.countNonZero(mask & model)
+        if overlap >= .27 * area:
+            supported_ink += area
+        else:
+            narrow, long = sorted(cv2.minAreaRect(cv2.findNonZero(mask))[1])
+            if long < 2.2 * max(narrow, 1):
+                continue
+        candidate_ink += area
+        recognized.append(mask)
+    if supported_ink >= .55 * candidate_ink and cv2.countNonZero(model) > 1.4 * candidate_ink:
+        return recognized
+    return []
+
+
 def bbox(mask):
     ys, xs = np.nonzero(mask)
     return [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1]
@@ -614,7 +667,8 @@ def build_scene(rectified_bgr, world_size_m, scale_source, model_objects=(), ori
         raise DrawingError(f"Generated scene violates the contract: {err}")
     return scene, report
 
-def entities_from_masks(masks, world_size_m, shape, sources=None, *, warnings=None, rectified_bgr=None, scene_notes=None):
+def entities_from_masks(masks, world_size_m, shape, sources=None, *, warnings=None, rectified_bgr=None, scene_notes=None,
+                        legend_bbox=None):
     """Hybrid path: verified masks per type -> entities in meters.
     Same geometry rules as extract(); tree masks become forest tree_points_m (trees where they were drawn).
     Every entity gets needs_confirmation / confirmation_reason (flag_hybrid, R-19a)."""
@@ -643,6 +697,25 @@ def entities_from_masks(masks, world_size_m, shape, sources=None, *, warnings=No
                 warnings.append("Water candidates did not form a full river; confirm the dry scene")
     elif model_rivers and not model_spans:
         raise DrawingError("Verified river does not cross the map top to bottom")
+    source_by_type = sources or {}
+    tent_ink = []
+    if hsv is not None and warnings is not None:
+        masks = dict(masks)
+        reserved = [candidate for typ in ("house", "stall", "tent", "campfire") for candidate in masks.get(typ, [])]
+        tent_ink = [tent for tent in orange_tent_masks(hsv, legend_bbox)
+                    if all(cv2.countNonZero(tent & candidate) < .4 * cv2.countNonZero(tent) for candidate in reserved)]
+        if tent_ink:
+            source_by_type = dict(source_by_type)
+            verified = masks.get("tent", [])
+            masks["tent"] = verified + tent_ink
+            source_by_type["tent"] = source_by_type.get("tent", [None] * len(verified)) + [None] * len(tent_ink)
+            hills = masks.get("hill", [])
+            remaining = [(i, hill) for i, hill in enumerate(hills) if all(
+                cv2.countNonZero(hill & tent) < .60 * min(cv2.countNonZero(hill), cv2.countNonZero(tent)) for tent in tent_ink)]
+            masks["hill"] = [hill for _, hill in remaining]
+            hill_sources = source_by_type.get("hill", [None] * len(hills))
+            source_by_type["hill"] = [hill_sources[i] for i, _ in remaining]
+            warnings.append(f"Found {len(tent_ink)} orange tent symbol(s) with dark entrances; confirm their type")
     river = None
     if spans:
         river = river_from_spans(spans, h, sx, sy, world_size_m, river_source + "; ",
@@ -723,6 +796,9 @@ def entities_from_masks(masks, world_size_m, shape, sources=None, *, warnings=No
             se = dict(id=f"{typ}_{i}", type=typ, center_m=m((x0 + x1) / 2, (y0 + y1) / 2) + [0.0], size_m=[sxm, sym, hgt],
                       material_type=mat, drawing_color="", description="",
                       provenance=dict(geometry=src + "; mask bbox", **({"height": "app default"} if typ != "hill" else {"height": "0.3 x footprint (app rule)"})))
+            if typ == "tent" and any(mk is candidate for candidate in tent_ink):
+                se["drawing_color"] = "orange"
+                se["provenance"]["geometry"] = "cv: orange triangle with dark entrance"
             outline = region_outline(mk, sx, sy) if typ in ("lake", "meadow", "field", "sand") else None
             if outline:
                 se["outline_m"] = outline; se["provenance"]["outline"] = src + "; contour polygon"
@@ -782,8 +858,18 @@ def entities_from_masks(masks, world_size_m, shape, sources=None, *, warnings=No
     for k, e in enumerate([e for e in ents if e["type"] == "fence"], 1):
         e["id"] = f"fence_{k}"
     roads = masks.get("road", [])
+    road_src = src
     if warnings is not None and roads:
-        roads = components(np.maximum.reduce(roads), 200)
-    append_roads(ents, roads[:1] if warnings is None else roads, sx, sy, src + "; skeleton centerline", warnings)
-    ents = flag_hybrid(ents, masks, shape, world_size_m, sources)
+        ink_roads = road_ink_masks(hsv, masks) if hsv is not None else []
+        if ink_roads:
+            roads = ink_roads
+            road_src = "cv: brown ink corroborated by the model road masks"
+        else:
+            roads = components(np.maximum.reduce(roads), 200)
+    append_roads(ents, roads[:1] if warnings is None else roads, sx, sy, road_src + "; skeleton centerline", warnings)
+    ents = flag_hybrid(ents, masks, shape, world_size_m, source_by_type)
+    if tent_ink:
+        for e in ents:
+            if e["type"] == "tent" and e["drawing_color"] == "orange":
+                add_reason(e, "orange tent symbol recovered from the drawing; confirm its type and position")
     return flag_bridge_ends(ents)
