@@ -1,0 +1,13 @@
+{
+  "mode": "built-in image_gen",
+  "a": {
+    "prompt": "Use case: illustration-story. Asset type: diagnostic input image for a sketch-to-game-world project. Create ONE landscape photograph-like image of a casually hand-drawn top-down outdoor level map on off-white paper, entire sheet visible, nearly straight overhead, mild paper texture and subtle uneven lighting. The map itself has a clearly visible rectangular border with approximately 5:3 aspect ratio. Handwritten at the top OUTSIDE the map, legibly and exactly: 'WORLD: 50 m x 30 m'. Inside the border: pale green pencil grass, one blue river running roughly vertically down the middle, one small orange/brown roof-plan house in the upper right, and one tan wooden bridge crossing the river horizontally near the vertical middle. Show the roof from above, no perspective buildings. The river is moderately narrow and the bridge extends clearly onto dry land on BOTH sides. Freehand slightly wobbly outlines, uneven colored-pencil shading, natural small imperfections; simple readable student sketch, not polished fantasy illustration. No roads, no trees, no additional structures, no coordinate numbers, no legend, no watermarks. Keep distinct visible blue river, green land, terracotta house and tan bridge colors, without specifying exact RGB. This is a diagram to inspect, not a 3D world rendering.",
+    "seconds": 22.904
+  },
+  "b": {
+    "prompt": "Use case: precise-object-edit. Edit target: the supplied hand-drawn paper map. Create version B of EXACTLY this same map, preserving canvas size, handwritten WORLD: 50 m x 30 m note, entire border, house position/size/color, colored pencil style, paper texture and the wooden bridge INCLUDING its long tan horizontal approach/deck extensions. Change ONLY the blue river's width around the bridge crossing: expand the blue water substantially into both green banks so that at bridge level the river is now visibly wider than the ENTIRE existing tan bridge and approaches. There must be a clear visible BLUE WATER GAP of about a bridge-deck width beyond BOTH wooden ends before reaching dry green land. Do not lengthen, move, or repair the bridge. Keep water narrower near the top-right house, preserving that house completely; a broad lake-like bulge around the crossing is fine. Preserve all other map contents. No new text, annotations, arrows, structures, trees, or roads. This is an intentionally broken bridge layout for a visual inspection test.",
+    "seconds": 27.273
+  },
+  "generation_sum_seconds": 50.177,
+  "scope": "AI-generated colored-pencil-looking diagrams; version B edited from A, not independent human sketches."
+}

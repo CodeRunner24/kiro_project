@@ -1,0 +1,144 @@
+{
+  "status": "passed",
+  "tests": [
+    {
+      "route": "forward",
+      "job_id": "2d5a0ba3fd244a9bbe6666065277531e",
+      "results": [
+        {
+          "controller": "ppo",
+          "success": true,
+          "fell": false,
+          "checkpoints": 14,
+          "steps": 81,
+          "mean_deviation_m": 0.5716894795740676,
+          "max_deviation_m": 1.3335864049790647,
+          "simulation_s": 10.8,
+          "result": "success",
+          "episode": {
+            "r": 98.919942831144,
+            "l": 81
+          },
+          "obstacle": {
+            "x": 33.3,
+            "y": 44.0,
+            "width": 2.0,
+            "depth": 1.0
+          },
+          "wall_contact_cost": 0.0,
+          "commanded_stall_cost": 0.0,
+          "touched_bridge": true
+        },
+        {
+          "controller": "reactive",
+          "success": true,
+          "fell": false,
+          "checkpoints": 14,
+          "steps": 78,
+          "mean_deviation_m": 0.018119341762952847,
+          "max_deviation_m": 0.19431300000000107,
+          "simulation_s": 10.4,
+          "result": "success",
+          "episode": {
+            "r": 102.86637728181306,
+            "l": 78
+          },
+          "obstacle": {
+            "x": 33.3,
+            "y": 44.0,
+            "width": 2.0,
+            "depth": 1.0
+          },
+          "wall_contact_cost": 0.0,
+          "commanded_stall_cost": 0.0,
+          "touched_bridge": true
+        }
+      ],
+      "requested_start_px": [
+        222,
+        311
+      ],
+      "actual_start_m": [
+        22.2,
+        31.1
+      ],
+      "worker_wall_s": 8.806
+    },
+    {
+      "route": "reverse",
+      "job_id": "40a8bf69ad3d4f1dbb1ee90b3eb6a1b4",
+      "results": [
+        {
+          "controller": "ppo",
+          "success": false,
+          "fell": false,
+          "checkpoints": 10,
+          "steps": 300,
+          "mean_deviation_m": 0.2539678045885069,
+          "max_deviation_m": 1.6916020000000032,
+          "simulation_s": 40.0,
+          "result": "timeout",
+          "episode": {
+            "r": 46.7202774142731,
+            "l": 300
+          },
+          "obstacle": {
+            "x": 33.3,
+            "y": 44.0,
+            "width": 2.0,
+            "depth": 1.0
+          },
+          "wall_contact_cost": 0.0,
+          "commanded_stall_cost": 0.0,
+          "touched_bridge": true
+        },
+        {
+          "controller": "reactive",
+          "success": true,
+          "fell": false,
+          "checkpoints": 15,
+          "steps": 87,
+          "mean_deviation_m": 0.031195952099632707,
+          "max_deviation_m": 0.40052699999999675,
+          "simulation_s": 11.6,
+          "result": "success",
+          "episode": {
+            "r": 110.6540158367832,
+            "l": 87
+          },
+          "obstacle": {
+            "x": 33.3,
+            "y": 44.0,
+            "width": 2.0,
+            "depth": 1.0
+          },
+          "wall_contact_cost": 0.0,
+          "commanded_stall_cost": 0.0,
+          "touched_bridge": true
+        }
+      ],
+      "requested_start_px": [
+        740,
+        480
+      ],
+      "actual_start_m": [
+        74.0,
+        47.999997
+      ],
+      "worker_wall_s": 9.375
+    },
+    {
+      "route": "cancelled_startup",
+      "job_id": "e8334d2103bc42588847a017e82917ed",
+      "status": "cancelled"
+    }
+  ],
+  "javascript_errors": [],
+  "desktop_render_verified": true,
+  "mobile_layout_verified": true,
+  "actual_pointer_drawing": true,
+  "refresh_resumes_job": true,
+  "stale_preview_disabled": true,
+  "cancellation_verified": true,
+  "elapsed_s": 31.749504500010516
+}

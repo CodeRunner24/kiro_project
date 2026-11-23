@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "scene_revision": 2,
+  "base_revision": 1,
+  "units": "meters",
+  "world_size_m": [
+    100.0,
+    75.0
+  ],
+  "image_mapping": {
+    "image_size_px": [
+      1024,
+      768
+    ],
+    "origin": "top_left",
+    "image_x_to_world": "X",
+    "image_y_to_world": "Y",
+    "height_axis": "Z",
+    "preserve_aspect_ratio": true
+  },
+  "original_prompt": "",
+  "description": "Manually authored outdoor MVP fixture; not model output. World size is an explicit user setting.",
+  "entities": [
+    {
+      "id": "terrain_1",
+      "type": "terrain",
+      "center_m": [
+        50.0,
+        37.5,
+        0.0
+      ],
+      "size_m": [
+        100.0,
+        75.0,
+        1.0
+      ],
+      "material_type": "grass",
+      "drawing_color": "green",
+      "description": "Two land banks with an actual river gap."
+    },
+    {
+      "id": "river_1",
+      "type": "river",
+      "center_m": [
+        50.0,
+        37.5,
+        0.0
+      ],
+      "size_m": [
+        12.0,
+        75.0,
+        0.2
+      ],
+      "material_type": "water",
+      "drawing_color": "blue",
+      "description": "Straight north-south blockout river; visual surface has no collision."
+    },
+    {
+      "id": "house_1",
+      "type": "house",
+      "center_m": [
+        80.0,
+        15.0,
+        0.0
+      ],
+      "size_m": [
+        8.0,
+        6.0,
+        3.0
+      ],
+      "material_type": "brick",
+      "drawing_color": "brown",
+      "description": "Simple editable box house with separate roof component."
+    },
+    {
+      "id": "bridge_1",
+      "type": "bridge",
+      "center_m": [
+        50.0,
+        37.5,
+        0.0
+      ],
+      "size_m": [
+        18.0,
+        4.0,
+        0.4
+      ],
+      "material_type": "wood",
+      "drawing_color": "brown",
+      "description": "Flat bridge deck, flush with land."
+    },
+    {
+      "id": "obstacle_1",
+      "type": "house",
+      "center_m": [
+        33.3,
+        35.6,
+        0.0
+      ],
+      "size_m": [
+        1.2,
+        2.0,
+        2.0
+      ],
+      "material_type": "stone",
+      "drawing_color": "gray",
+      "description": "Existing solid house body used as a test obstacle; not a new semantic entity type."
+    }
+  ]
+}

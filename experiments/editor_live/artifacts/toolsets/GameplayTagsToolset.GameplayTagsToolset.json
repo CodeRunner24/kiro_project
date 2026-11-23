@@ -1,0 +1,183 @@
+{
+  "name": "GameplayTagsToolset.GameplayTagsToolset",
+  "version": "1.0",
+  "description": "Projenin GameplayTagsManager'ında oynanış etiketlerini okuma ve yönetme araçları sağlar.",
+  "tools": [
+    {
+      "description": "Bir oynanış etiketini yeniden adlandırır, projedeki tüm referansları günceller.\nBu, YALNIZCA kullanıcıdan açık bir talimat veya izin alındıktan sonra çağrılmalıdır.",
+      "name": "GameplayTagsToolset.GameplayTagsToolset.RenameTag",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "oldTagName": {
+            "type": "string",
+            "description": "Yeniden adlandırılacak etiketin tam nitelikli adı."
+          },
+          "newTagName": {
+            "type": "string",
+            "description": "Etiket için yeni tam nitelikli ad."
+          }
+        },
+        "required": [
+          "oldTagName",
+          "newTagName"
+        ]
+      }
+    },
+    {
+      "description": "Projeden bir oynanış etiketini kaldırır.\nBu, YALNIZCA kullanıcıdan açık bir talimat veya izin alındıktan sonra çağrılmalıdır.",
+      "name": "GameplayTagsToolset.GameplayTagsToolset.RemoveTag",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tagName": {
+            "type": "string",
+            "description": "Kaldırılacak etiketin tam nitelikli adı, örn. \"Character.State.Dead\"."
+          }
+        },
+        "required": [
+          "tagName"
+        ]
+      }
+    },
+    {
+      "description": "Projeye kayıtlı oynanış etiketlerini döndürür.",
+      "name": "GameplayTagsToolset.GameplayTagsToolset.ListTags",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parentTag": {
+            "type": "string",
+            "description": "Boş değilse yalnızca bu etiketin alt öğesi olan etiketler döndürülür. Örneğin \"Character.State\" geçirildiğinde \"Character.State.Dead\", \"Character.State.Stunned\" vb. döndürülür. Tüm etiketleri döndürmek için boş bir dize geçir."
+          }
+        },
+        "required": [
+          "parentTag"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Tam etiket adlarının sıralanmış listesi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Belirli bir oynanış etiketi hakkında ayrıntılı bilgi döndürür.",
+      "name": "GameplayTagsToolset.GameplayTagsToolset.GetTagInfo",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tagName": {
+            "type": "string",
+            "description": "Etiketin tam adı, ör. \"Character.State.Dead\"."
+          }
+        },
+        "required": [
+          "tagName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "title": "GameplayTagInfo",
+            "description": "Etiketin geliştirici yorumu, kaynak INI dosyası ve en yakın alt öğeler. Etiket mevcut değilse bir kod hatası oluşturur.",
+            "type": "object",
+            "properties": {
+              "comment": {
+                "type": "string",
+                "description": "Etiketin amacını açıklayan geliştirici yorumu."
+              },
+              "source": {
+                "type": "string",
+                "description": "Bu etiketi tanımlayan INI kaynak dosyasının adı (örn. \"DefaultGameplayTags.ini\")."
+              },
+              "children": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Bu etiketin doğrudan alt öğelerinin tam nitelikli adları."
+              }
+            },
+            "required": [
+              "comment",
+              "source",
+              "children"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir oyun etiketine başvuran varlıkları döndürür.",
+      "name": "GameplayTagsToolset.GameplayTagsToolset.FindReferencersByTag",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tagName": {
+            "type": "string",
+            "description": "Aranacak tam oynanış etiketi, ör. \"Character.State.Dead\"."
+          }
+        },
+        "required": [
+          "tagName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Etikete referans veren paket yollarının listesi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Projeye yeni bir oynanış etiketi ekler.\nBu, YALNIZCA kullanıcıdan açık bir talimat veya izin alındıktan sonra çağrılmalıdır.",
+      "name": "GameplayTagsToolset.GameplayTagsToolset.AddTag",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tagName": {
+            "type": "string",
+            "description": "Eklenecek etiketin tam nitelikli adı, ör. \"Character.State.Dead\"."
+          },
+          "comment": {
+            "type": "string",
+            "description": "Etiketin amacını açıklayan isteğe bağlı geliştirici yorumu.",
+            "default": "/**\n\t * Adds a new gameplay tag to the project.\n\t * This should ONLY be called after getting explicit direction or permission from the user.\n\t * @param TagName The fully-qualified name of the tag to add, e.g. \"Character.State.Dead\".\n\t * @param Comment An optional developer comment describing the tag's purpose.\n\t * @param TagSource The INI source to add the tag to. Uses the default source if empty.\n\t */"
+          },
+          "tagSource": {
+            "type": "string",
+            "description": "Etiketin ekleneceği INI kaynağı. Boşsa varsayılan kaynağı kullanır."
+          }
+        },
+        "required": [
+          "tagName",
+          "tagSource"
+        ]
+      }
+    }
+  ]
+}

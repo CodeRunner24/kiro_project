@@ -1,0 +1,337 @@
+{
+  "cv_a": {
+    "input": "code-drawn synthetic image (not a hand drawing or photo)",
+    "wall_s": 0.501,
+    "runs": 1,
+    "entity_counts": {
+      "bridge": 1,
+      "forest": 1,
+      "house": 2,
+      "lake": 1,
+      "river": 1,
+      "road": 1,
+      "terrain": 1
+    },
+    "schema_version": 3,
+    "contract": "valid",
+    "river": {
+      "model": "path_m polyline + constant width_m",
+      "path_points": 10,
+      "centerline_mean_error_m": 0.125,
+      "centerline_max_error_m": 0.358,
+      "centerline_samples": 161,
+      "width_m": 6.0,
+      "true_width_m": 6.0,
+      "width_error_m": 0.0
+    },
+    "forest": {
+      "found": true,
+      "shape": "outline_m polygon",
+      "outline_points": 13,
+      "iou_vs_truth": 0.912,
+      "bbox_ellipse_iou_vs_truth": 0.474
+    },
+    "lake": {
+      "found": true,
+      "shape": "outline_m polygon",
+      "outline_points": 11,
+      "iou_vs_truth": 0.887,
+      "bbox_ellipse_iou_vs_truth": 0.685
+    },
+    "houses": {
+      "house_1": {
+        "found": true,
+        "entity": "house_2",
+        "center_error_m": 0.057,
+        "size_error_m": [
+          0.56,
+          0.013
+        ]
+      },
+      "house_2": {
+        "found": true,
+        "entity": "house_1",
+        "center_error_m": 0.061,
+        "size_error_m": [
+          0.5,
+          0.013
+        ]
+      }
+    },
+    "bridge": {
+      "found": 1,
+      "length_m": 13.98,
+      "length_error_m": 0.02,
+      "width_error_m": 0.013,
+      "center_error_m": 0.012,
+      "yaw_deg": 0
+    },
+    "road": {
+      "found": 1,
+      "centerline_mean_error_m": 0.131,
+      "width_m": 1.382,
+      "width_error_m": 0.182
+    },
+    "route": {
+      "points": 3,
+      "mean_error_m": 0.008,
+      "max_error_m": 0.18
+    }
+  },
+  "cv_b": {
+    "input": "code-drawn synthetic image (not a hand drawing or photo)",
+    "wall_s": 0.472,
+    "runs": 1,
+    "entity_counts": {
+      "bridge": 1,
+      "forest": 1,
+      "house": 2,
+      "lake": 1,
+      "river": 1,
+      "road": 1,
+      "terrain": 1
+    },
+    "schema_version": 3,
+    "contract": "valid",
+    "river": {
+      "model": "path_m polyline + constant width_m",
+      "path_points": 10,
+      "centerline_mean_error_m": 0.123,
+      "centerline_max_error_m": 0.339,
+      "centerline_samples": 161,
+      "width_m": 9.0,
+      "true_width_m": 9.0,
+      "width_error_m": 0.0
+    },
+    "forest": {
+      "found": true,
+      "shape": "outline_m polygon",
+      "outline_points": 13,
+      "iou_vs_truth": 0.912,
+      "bbox_ellipse_iou_vs_truth": 0.474
+    },
+    "lake": {
+      "found": true,
+      "shape": "outline_m polygon",
+      "outline_points": 11,
+      "iou_vs_truth": 0.887,
+      "bbox_ellipse_iou_vs_truth": 0.685
+    },
+    "houses": {
+      "house_1": {
+        "found": true,
+        "entity": "house_2",
+        "center_error_m": 0.057,
+        "size_error_m": [
+          0.56,
+          0.013
+        ]
+      },
+      "house_2": {
+        "found": true,
+        "entity": "house_1",
+        "center_error_m": 0.056,
+        "size_error_m": [
+          0.5,
+          0.013
+        ]
+      }
+    },
+    "bridge": {
+      "found": 1,
+      "length_m": 13.98,
+      "length_error_m": 0.02,
+      "width_error_m": 0.013,
+      "center_error_m": 0.012,
+      "yaw_deg": 0
+    },
+    "road": {
+      "found": 1,
+      "centerline_mean_error_m": 0.131,
+      "width_m": 1.382,
+      "width_error_m": 0.182
+    },
+    "route": {
+      "points": 3,
+      "mean_error_m": 0.008,
+      "max_error_m": 0.18
+    }
+  },
+  "hybrid_a": {
+    "command": "D:\\sketchworld_models\\sam3-env\\Scripts\\python.exe -u apps/sketch_to_world/hybrid.py artifacts/drawing_v3_a.png artifacts/hybrid_a",
+    "returncode": 0,
+    "wall_s": 57.0,
+    "runs": 1,
+    "models": {
+      "segmentation": "SAM 3.1 (checkpoint ref D:/sketchworld_models/sam31_checkpoint.json)",
+      "verifier": "gemma4:12b via Ollama (temperature 0, seed 42, num_ctx 12288; see hybrid_a/verify.gemma.json)"
+    },
+    "ollama_stop_returncode": 0,
+    "ollama_ps_after": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL",
+    "input": "code-drawn synthetic image (not a hand drawing or photo)",
+    "sam_load_and_image_s": 16.08,
+    "gemma_verify_s": 25.76,
+    "final_masks": {
+      "bridge": 1,
+      "forest": 1,
+      "house": 2,
+      "lake": 1,
+      "river": 1,
+      "road": 1
+    },
+    "entity_counts": {
+      "bridge": 1,
+      "forest": 1,
+      "house": 2,
+      "lake": 1,
+      "river": 1,
+      "road": 1,
+      "terrain": 1
+    },
+    "schema_version": 3,
+    "contract": "valid",
+    "river": {
+      "model": "path_m polyline + constant width_m",
+      "path_points": 10,
+      "centerline_mean_error_m": 0.13,
+      "centerline_max_error_m": 0.33,
+      "centerline_samples": 161,
+      "width_m": 5.94,
+      "true_width_m": 6.0,
+      "width_error_m": 0.06
+    },
+    "forest": {
+      "found": true,
+      "shape": "outline_m polygon",
+      "outline_points": 34,
+      "iou_vs_truth": 0.044,
+      "bbox_ellipse_iou_vs_truth": 0.439
+    },
+    "lake": {
+      "found": true,
+      "shape": "outline_m polygon",
+      "outline_points": 24,
+      "iou_vs_truth": 0.596,
+      "bbox_ellipse_iou_vs_truth": 0.497
+    },
+    "houses": {
+      "house_1": {
+        "found": true,
+        "entity": "house_2",
+        "center_error_m": 0.054,
+        "size_error_m": [
+          0.14,
+          0.013
+        ]
+      },
+      "house_2": {
+        "found": true,
+        "entity": "house_1",
+        "center_error_m": 0.061,
+        "size_error_m": [
+          0.14,
+          0.013
+        ]
+      }
+    },
+    "bridge": {
+      "found": 1,
+      "length_m": 13.98,
+      "length_error_m": 0.02,
+      "width_error_m": 0.013,
+      "center_error_m": 0.012,
+      "yaw_deg": 0
+    },
+    "road": {
+      "found": 1,
+      "centerline_mean_error_m": 0.131,
+      "width_m": 1.382,
+      "width_error_m": 0.182
+    },
+    "route": {
+      "points": 3,
+      "mean_error_m": 0.008,
+      "max_error_m": 0.18
+    }
+  },
+  "identity_a_to_b": {
+    "matches_correct": 7,
+    "matches_total": 7,
+    "checked": [
+      {
+        "old_id": "river_1",
+        "new_extraction_id": "river_1",
+        "true_old": "river",
+        "true_new": "river",
+        "correct": true
+      },
+      {
+        "old_id": "bridge_1",
+        "new_extraction_id": "bridge_1",
+        "true_old": "bridge",
+        "true_new": "bridge",
+        "correct": true
+      },
+      {
+        "old_id": "house_1",
+        "new_extraction_id": "house_1",
+        "true_old": "house_2",
+        "true_new": "house_2",
+        "correct": true
+      },
+      {
+        "old_id": "house_2",
+        "new_extraction_id": "house_2",
+        "true_old": "house_1",
+        "true_new": "house_1",
+        "correct": true
+      },
+      {
+        "old_id": "forest_1",
+        "new_extraction_id": "forest_1",
+        "true_old": "forest",
+        "true_new": "forest",
+        "correct": true
+      },
+      {
+        "old_id": "lake_1",
+        "new_extraction_id": "lake_1",
+        "true_old": "lake",
+        "true_new": "lake",
+        "correct": true
+      },
+      {
+        "old_id": "road_1",
+        "new_extraction_id": "road_1",
+        "true_old": "road",
+        "true_new": "road",
+        "correct": true
+      }
+    ],
+    "ambiguous": [],
+    "ops": [
+      {
+        "op": "update",
+        "id": "river_1",
+        "fields": [
+          "center_m",
+          "path_m",
+          "size_m",
+          "width_m"
+        ]
+      },
+      {
+        "op": "update",
+        "id": "house_1",
+        "fields": [
+          "center_m"
+        ]
+      }
+    ],
+    "adds": 0,
+    "deletes": 0,
+    "diff_s": 0.0008,
+    "applied": true,
+    "new_revision": 2
+  }
+}

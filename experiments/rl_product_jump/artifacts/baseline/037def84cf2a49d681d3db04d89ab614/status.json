@@ -1,0 +1,19 @@
+{
+  "phase": "completed",
+  "message": "Playtest completed",
+  "created_at": 1795091287.5542269,
+  "elapsed_s": 10.52,
+  "progress": 1,
+  "summary": [
+    {
+      "controller": "ppo_jump",
+      "result": "success",
+      "simulation_s": 10.4
+    },
+    {
+      "controller": "reactive_jump",
+      "result": "success",
+      "simulation_s": 10.4
+    }
+  ]
+}

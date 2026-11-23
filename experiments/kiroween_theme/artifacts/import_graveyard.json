@@ -1,0 +1,141 @@
+{
+  "set": "graveyard",
+  "models": {
+    "tree_haunted": {
+      "kit": "graveyard",
+      "model": "pine-crooked",
+      "source": "D:\\sketchworld_models\\assets\\kenney_mirror\\3d\\graveyard\\pine-crooked.glb",
+      "bytes": 35944,
+      "sha256": "3080ca745df311d59cbe445a31da6cadfd7aa5f14e4846015f310746a6c23fe1",
+      "static_meshes": [
+        "/Game/SketchWorld/Kenney/pine-crooked/StaticMeshes/pine-crooked"
+      ],
+      "size_cm": [
+        117.8,
+        133.5,
+        210.8
+      ],
+      "bound_colormap": [
+        "/Game/SketchWorld/Kenney/pine-crooked/Materials/colormap"
+      ]
+    },
+    "tree_haunted_alt": {
+      "kit": "graveyard",
+      "model": "pine-fall-crooked",
+      "source": "D:\\sketchworld_models\\assets\\kenney_mirror\\3d\\graveyard\\pine-fall-crooked.glb",
+      "bytes": 35960,
+      "sha256": "299d2ceb57f8ca20048b955e4e2aa509ea16b1403dd2f178db9396dec5221760",
+      "static_meshes": [
+        "/Game/SketchWorld/Kenney/pine-fall-crooked/StaticMeshes/pine-fall-crooked"
+      ],
+      "size_cm": [
+        117.8,
+        133.5,
+        210.8
+      ],
+      "bound_colormap": [
+        "/Game/SketchWorld/Kenney/pine-fall-crooked/Materials/colormap"
+      ]
+    },
+    "pumpkin": {
+      "kit": "graveyard",
+      "model": "pumpkin",
+      "source": "D:\\sketchworld_models\\assets\\kenney_mirror\\3d\\graveyard\\pumpkin.glb",
+      "bytes": 35344,
+      "sha256": "547006d57b262c30dd471cf70a813965a48c12959b38fe75a9914dbd07124fd6",
+      "static_meshes": [
+        "/Game/SketchWorld/Kenney/pumpkin/StaticMeshes/pumpkin"
+      ],
+      "size_cm": [
+        37.7,
+        37.7,
+        32.1
+      ],
+      "bound_colormap": [
+        "/Game/SketchWorld/Kenney/pumpkin/Materials/colormap"
+      ]
+    },
+    "pumpkin_carved": {
+      "kit": "graveyard",
+      "model": "pumpkin-carved",
+      "source": "D:\\sketchworld_models\\assets\\kenney_mirror\\3d\\graveyard\\pumpkin-carved.glb",
+      "bytes": 46164,
+      "sha256": "391f55e283d8b1e8e02425a865238c285636909ef6e8bb32794136d13f881e18",
+      "static_meshes": [
+        "/Game/SketchWorld/Kenney/pumpkin-carved/StaticMeshes/pumpkin-carved"
+      ],
+      "size_cm": [
+        37.7,
+        37.7,
+        32.1
+      ],
+      "bound_colormap": [
+        "/Game/SketchWorld/Kenney/pumpkin-carved/Materials/colormap"
+      ]
+    },
+    "gravestone": {
+      "kit": "graveyard",
+      "model": "gravestone-round",
+      "source": "D:\\sketchworld_models\\assets\\kenney_mirror\\3d\\graveyard\\gravestone-round.glb",
+      "bytes": 16832,
+      "sha256": "20574c84e41990d7143cdb1201d8318e875a326fe605512a7c82bac3086c8db0",
+      "static_meshes": [
+        "/Game/SketchWorld/Kenney/gravestone-round/StaticMeshes/gravestone-round"
+      ],
+      "size_cm": [
+        45.0,
+        25.0,
+        57.5
+      ],
+      "bound_colormap": [
+        "/Game/SketchWorld/Kenney/gravestone-round/Materials/colormap"
+      ]
+    },
+    "gravestone_cross": {
+      "kit": "graveyard",
+      "model": "gravestone-cross",
+      "source": "D:\\sketchworld_models\\assets\\kenney_mirror\\3d\\graveyard\\gravestone-cross.glb",
+      "bytes": 20584,
+      "sha256": "ef49164a4ca545cb2bb491f592d63b1611f6f8f640db77db62f9651ec33fb849",
+      "static_meshes": [
+        "/Game/SketchWorld/Kenney/gravestone-cross/StaticMeshes/gravestone-cross"
+      ],
+      "size_cm": [
+        45.0,
+        33.0,
+        91.5
+      ],
+      "bound_colormap": [
+        "/Game/SketchWorld/Kenney/gravestone-cross/Materials/colormap"
+      ]
+    },
+    "lantern_candle": {
+      "kit": "graveyard",
+      "model": "lantern-candle",
+      "source": "D:\\sketchworld_models\\assets\\kenney_mirror\\3d\\graveyard\\lantern-candle.glb",
+      "bytes": 22124,
+      "sha256": "c78da0717e38ea019617a39a2ad263c54ecc3b0efbdcd3da124db6550657e90e",
+      "static_meshes": [
+        "/Game/SketchWorld/Kenney/lantern-candle/StaticMeshes/lantern-candle"
+      ],
+      "size_cm": [
+        24.0,
+        24.0,
+        38.8
+      ],
+      "bound_colormap": [
+        "/Game/SketchWorld/Kenney/lantern-candle/Materials/colormap"
+      ]
+    },
+    "M_Haunted": {
+      "material": "/Game/SketchWorld/Materials/M_Haunted",
+      "base_color_linear": [
+        0.035,
+        0.05,
+        0.03
+      ],
+      "roughness": 0.95,
+      "saved": true
+    }
+  }
+}

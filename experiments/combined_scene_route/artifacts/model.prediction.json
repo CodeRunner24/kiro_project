@@ -1,0 +1,129 @@
+{
+  "world_size_m": [
+    50,
+    30
+  ],
+  "dimension_text": "WORLD: 50 m x 30 m",
+  "description": "An overhead sketch of a landscape featuring a forest, a river, a bridge, and a house with a path, overlaid with a red route.",
+  "objects": [
+    {
+      "type": "forest",
+      "bbox": [
+        76,
+        221,
+        298,
+        475
+      ],
+      "color_hex": "#99CC33",
+      "material_key": "grass",
+      "texture": "scalloped edge with trees",
+      "description": "A green forest area with four trees."
+    },
+    {
+      "type": "river",
+      "bbox": [
+        396,
+        154,
+        553,
+        954
+      ],
+      "color_hex": "#3399FF",
+      "material_key": "water",
+      "texture": "wavy blue lines",
+      "description": "A vertical blue river flowing through the center."
+    },
+    {
+      "type": "bridge",
+      "bbox": [
+        364,
+        535,
+        582,
+        645
+      ],
+      "color_hex": "#CC9966",
+      "material_key": "wood",
+      "texture": "slatted wooden planks",
+      "description": "A wooden bridge crossing the river."
+    },
+    {
+      "type": "house",
+      "bbox": [
+        781,
+        248,
+        921,
+        453
+      ],
+      "color_hex": "#FFCC33",
+      "material_key": "wood",
+      "texture": "yellow house with brown roof and windows",
+      "description": "A yellow house with a brown roof and a path leading to it."
+    },
+    {
+      "type": "road",
+      "bbox": [
+        483,
+        555,
+        918,
+        755
+      ],
+      "color_hex": "#996633",
+      "material_key": "mud",
+      "texture": "brown dirt path",
+      "description": "A brown dirt path connecting the bridge to the house."
+    }
+  ],
+  "route": {
+    "points": [
+      [
+        68,
+        861
+      ],
+      [
+        100,
+        845
+      ],
+      [
+        150,
+        780
+      ],
+      [
+        200,
+        700
+      ],
+      [
+        250,
+        640
+      ],
+      [
+        364,
+        640
+      ],
+      [
+        582,
+        640
+      ],
+      [
+        700,
+        640
+      ],
+      [
+        750,
+        700
+      ],
+      [
+        800,
+        800
+      ],
+      [
+        850,
+        860
+      ],
+      [
+        921,
+        875
+      ]
+    ],
+    "description": "A red line that starts at the bottom left, curves upward to cross the bridge, and curves back down to the bottom right."
+  },
+  "bridge_spans_river": true
+}

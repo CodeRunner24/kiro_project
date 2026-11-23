@@ -1,0 +1,26 @@
+{
+  "balanced": {
+    "progress": 1.0,
+    "waypoint": 2.0,
+    "success": 25.0,
+    "fall": 25.0,
+    "time": 0.02,
+    "deviation": 0.015
+  },
+  "safe": {
+    "progress": 1.0,
+    "waypoint": 2.0,
+    "success": 25.0,
+    "fall": 50.0,
+    "time": 0.01,
+    "deviation": 0.04
+  },
+  "fast": {
+    "progress": 1.0,
+    "waypoint": 2.0,
+    "success": 25.0,
+    "fall": 25.0,
+    "time": 0.08,
+    "deviation": 0.005
+  }
+}

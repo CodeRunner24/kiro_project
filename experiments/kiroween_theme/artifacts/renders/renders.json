@@ -1,0 +1,51 @@
+{
+  "day": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "returncode": 0,
+        "wall_s": 26.2,
+        "png": true,
+        "time_of_day_log": []
+      }
+    ],
+    "scene_sha256": "2d96d8d02286dcd5890912cb41e7db76d5f51ea03fa4ab85dc94528f64876ca3",
+    "time_of_day": "day",
+    "variants": {}
+  },
+  "night": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "returncode": 0,
+        "wall_s": 26.2,
+        "png": true,
+        "time_of_day_log": [
+          "time_of_day night (1 directional, 1 sky, 1 fog)"
+        ]
+      }
+    ],
+    "scene_sha256": "40c4db92c46d7abb673312d4725263ee4c211ed4e447e156f9400e6f1b02533e",
+    "time_of_day": "night",
+    "variants": {}
+  },
+  "night_haunted": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "returncode": 0,
+        "wall_s": 26.3,
+        "png": true,
+        "time_of_day_log": [
+          "time_of_day night (1 directional, 1 sky, 1 fog)"
+        ]
+      }
+    ],
+    "scene_sha256": "cd41faf12cf400ac7c8894c5ef0bd023de9211a04f0dc74619df8e7da77739a6",
+    "time_of_day": "night",
+    "variants": {
+      "terrain_1": "haunted",
+      "forest_1": "haunted"
+    }
+  }
+}

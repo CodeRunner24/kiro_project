@@ -1,0 +1,7 @@
+{
+  "max_initial_action_difference": 0.0,
+  "old_inputs": 15,
+  "new_inputs": 31,
+  "wall_input_weights_initially_zero": true,
+  "optimizer": "fresh PPO optimizer; old actor/critic weights copied"
+}

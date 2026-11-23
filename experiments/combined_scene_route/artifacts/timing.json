@@ -1,0 +1,9 @@
+{
+  "load_duration": 25075515700,
+  "prompt_eval_duration": 1261726000,
+  "eval_duration": 4639703000,
+  "eval_count": 741,
+  "total_duration": 31134535100,
+  "done_reason": "stop",
+  "wall_s": 31.166943200005335
+}

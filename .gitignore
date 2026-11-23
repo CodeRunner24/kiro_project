@@ -1,0 +1,67 @@
+__pycache__/
+*.pyc
+experiments/ollama_sketch/artifacts/ollama_server.*.log
+experiments/sketch_revision/artifacts/ollama_server.*.log
+unreal/SketchWorld/Binaries/
+unreal/SketchWorld/Intermediate/
+unreal/SketchWorld/Saved/
+unreal/SketchWorld/DerivedDataCache/
+unreal/SketchWorld/.vs/
+*.sln
+unreal/SketchWorld/Validation/*.log
+unreal/SketchWorld/Validation/Automation/
+unreal/SketchWorld/Validation/AutomationR20/
+experiments/sketch_revision/artifacts/unreal/*.log
+experiments/rl_path/artifacts/engine*.log
+experiments/rl_obstacle/artifacts/engine*.log
+experiments/rl_sensor/artifacts/engine*.log
+apps/route_lab/runs/
+apps/route_lab/uploads/
+apps/route_lab/validation/*.log
+experiments/photo_path/artifacts/engine*.log
+experiments/photo_path/artifacts/before_app/
+apps/world_mcp/worlds/
+apps/world_mcp/runs/
+experiments/mcp_bridge_loop/artifacts/runs/
+apps/studio/.venv/
+apps/studio/.web/
+apps/studio/.states/
+apps/studio/uploaded_files/
+apps/studio/sessions/
+runtime/
+
+# rendered RL video runs: raw frames and engine logs are large runtime data; mp4, contact sheet and record.json are kept
+experiments/rl_video/artifacts/*/frames/
+experiments/rl_video/artifacts/*/engine*.log
+experiments/rl_video_character/artifacts/*/frames/
+experiments/rl_video_character/artifacts/*/engine*.log
+experiments/rl_worlds/artifacts/**/engine*.log
+experiments/rl_product_jump/artifacts/**/engine*.log
+experiments/playtest_report_v2/artifacts/**/engine*.log
+# R-31 ghost replays and training time-lapse: same rule (frames and engine logs stay local)
+experiments/ghost_runners/artifacts/*/frames/
+experiments/ghost_runners/artifacts/*/engine*.log
+experiments/training_timelapse/artifacts/**/frames/
+experiments/training_timelapse/artifacts/**/engine*.log
+# R-33 race smoke run: same rule
+experiments/race_tester/artifacts/frames/
+experiments/race_tester/artifacts/engine*.log
+experiments/demo_clips/artifacts/raw/
+experiments/demo_clips/artifacts/featured/*/frames/
+experiments/demo_clips/artifacts/featured/*/engine*.log
+experiments/demo_clips/artifacts/cinematic/captures/*/frames/
+experiments/demo_clips/artifacts/cinematic/captures/*/engine*.log
+experiments/demo_clips/artifacts/lab-cut/captures/*/frames/
+experiments/demo_clips/artifacts/lab-cut/captures/*/engine*.log
+
+# studio sessions write their scenes here at runtime
+unreal/SketchWorld/Content/Scenes/studio_*.json
+apps/studio/debug_frame.py
+experiments/hybrid_d2.log
+# R-30 paper photos of the user stay local; only the instructions are committed
+experiments/paper_to_world/inbox/*
+!experiments/paper_to_world/inbox/README.md
+# R-27 recorded demo build output (built from tracked artifacts; never committed)
+demo/_site/
+_site/
+_site_check/

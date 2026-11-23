@@ -1,0 +1,1381 @@
+{
+  "name": "NiagaraToolsets.NiagaraToolset_Component",
+  "version": "1.0",
+  "description": "Niagara bileşen işlemleri için Niagara araç takımı.\n\nŞunlarla çalışırken bu araç takımını kullan:\n- Aktörlerdeki Niagara bileşenleri.\n- Çalışma zamanında Niagara sistemi manipülasyonu.\n- Bileşen örneklerinde kullanıcı değişken geçersiz kılmaları.\n- Bölümlerde veya blueprint'lerde FX ile ilgili işlemler.\n\nBu, çalışma zamanı Niagara işlemleri için birincil araç takımıdır.",
+  "tools": [
+    {
+      "description": "Bileşen üzerinde bir kullanıcı değişkeninin değerini ayarlar.\nBu, belirli bir bileşen örneğindeki kullanıcının kullanımına sunulmuş bir parametrenin varsayılan değerini geçersiz kılar.",
+      "name": "NiagaraToolsets.NiagaraToolset_Component.SetVariable",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "component": {
+            "type": "object",
+            "title": "/Script/Niagara.NiagaraComponent",
+            "description": "Değişkenin ayarlanacağı Niagara bileşeni.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "variable": {
+            "title": "NiagaraExt_VariableInst",
+            "description": "Ayarlanacak adı ve yeni değeri içeren değişken örneği.",
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "object",
+                "title": "NiagaraToolsetInstancedValue",
+                "description": "JSON dönüştürmeyi basitleştiren FinstancedStruct için sarmalayıcı yapısı.\n\nBirden fazla izin verilen yapı türünden biri olabilen örneklenmiş bir değeri temsil eder.\nİzin verilen türler BaseStruct meta verileri (otomatik olarak keşfedilen türetilmiş türler)\nve isteğe bağlı AdditionalTypes meta verileri (açıkça belirtilen türler) tarafından belirlenir.\n\nBu türle çalışırken tüm geçerli türleri görmek için JSON şemasının OneOf dizisini kontrol et.\nÖzelleşmiş türler (BaseStruct'tan türetilmiştir) önce listelenir, ardından ek türler gelir.",
+                "properties": {
+                  "struct": {
+                    "type": "object",
+                    "title": "/Script/CoreUObject.ScriptStruct",
+                    "description": "Bu örneklendirilmiş değerin yapı türü. Şemadaki izin verilen türlerden biriyle eşleşmelidir.",
+                    "properties": {
+                      "refPath": {
+                        "type": "string",
+                        "description": "Yumuşak yol dizesi olarak depolanan referans."
+                      }
+                    },
+                    "required": [
+                      "refPath"
+                    ]
+                  },
+                  "value": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "title": "/Script/NiagaraEditor.NiagaraExt_VariableValue_Enum",
+                        "description": "UEnum referansları için sarmalayıcı. Enum değerlerini Niagara değişkenlerine geçirirken bu yapıyı kullan.",
+                        "properties": {
+                          "enum": {
+                            "type": "object",
+                            "title": "/Script/CoreUObject.Enum",
+                            "description": "UEnum türüne referans.",
+                            "properties": {
+                              "refPath": {
+                                "type": "string",
+                                "description": "Yumuşak yol dizesi olarak depolanan referans."
+                              }
+                            },
+                            "required": [
+                              "refPath"
+                            ]
+                          },
+                          "enumName": {
+                            "type": "string",
+                            "description": "Enum değerinin adı."
+                          },
+                          "displayName": {
+                            "type": "string",
+                            "description": "EnumName için görüntü değeri. Genellikle dahili EnunName'den daha açıklayıcı ve kullanışlıdır. Yalnızca bilgilendirme amaçlıdır, enum'un gerçek ayarlanmış değeri EnumName'dir."
+                          }
+                        },
+                        "required": [
+                          "enum",
+                          "enumName",
+                          "displayName"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "title": "/Script/NiagaraEditor.NiagaraExt_VariableValue_DataInterface",
+                        "description": "DataInterface referansları için sarmalayıcı. DataInterface örneklerini Niagara değişkenlerine geçirirken bu yapıyı kullan.",
+                        "properties": {
+                          "dataInterfaceClass": {
+                            "type": "object",
+                            "title": "Class@/Script/Niagara.NiagaraDataInterface",
+                            "description": "DataInterface'in sınıfı.",
+                            "properties": {
+                              "refPath": {
+                                "type": "string",
+                                "description": "Yumuşak yol dizesi olarak depolanan referans."
+                              }
+                            },
+                            "required": [
+                              "refPath"
+                            ]
+                          },
+                          "dataInterface": {
+                            "type": "object",
+                            "title": "/Script/Niagara.NiagaraDataInterface",
+                            "description": "DataInterface objesine referans.",
+                            "properties": {
+                              "refPath": {
+                                "type": "string",
+                                "description": "Yumuşak yol dizesi olarak depolanan referans."
+                              }
+                            },
+                            "required": [
+                              "refPath"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "dataInterfaceClass",
+                          "dataInterface"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "title": "/Script/NiagaraEditor.NiagaraExt_VariableValue_Object",
+                        "description": "UObject referansları için sarmalayıcı. UObject örneklerini (dokular, materyaller vb.) Niagara değişkenlerine geçirirken bu yapıyı kullan.",
+                        "properties": {
+                          "objectClass": {
+                            "type": "object",
+                            "title": "Class@/Script/CoreUObject.Object",
+                            "description": "Obje referansı için sınıf türü kısıtlaması.",
+                            "properties": {
+                              "refPath": {
+                                "type": "string",
+                                "description": "Yumuşak yol dizesi olarak depolanan referans."
+                              }
+                            },
+                            "required": [
+                              "refPath"
+                            ]
+                          },
+                          "object": {
+                            "type": "object",
+                            "title": "/Script/CoreUObject.Object",
+                            "description": "UObject örneğinin referansı.",
+                            "properties": {
+                              "refPath": {
+                                "type": "string",
+                                "description": "Yumuşak yol dizesi olarak depolanan referans."
+                              }
+                            },
+                            "required": [
+                              "refPath"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "objectClass",
+                          "object"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "title": "/Script/Niagara.NiagaraFloat",
+                        "description": "float",
+                        "properties": {
+                          "value": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "title": "/Script/Niagara.NiagaraBool",
+                        "description": "bool",
+                        "properties": {
+                          "value": {
+                            "type": "integer",
+                            "description": "FNiagaraBool::True(-1) veya FNiagaraBool::False(0) olması gerekir."
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "title": "/Script/Niagara.NiagaraInt32",
+                        "description": "int32",
+                        "properties": {
+                          "value": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "title": "/Script/Niagara.NiagaraPosition",
+                        "description": "Position",
+                        "properties": {
+                          "x": {
+                            "type": "number"
+                          },
+                          "y": {
+                            "type": "number"
+                          },
+                          "z": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "x",
+                          "y",
+                          "z"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "title": "/Script/Niagara.NiagaraID",
+                        "description": "Niagara ID",
+                        "properties": {
+                          "index": {
+                            "type": "integer",
+                            "description": "Bu parçacığın dolaylama tablosundaki dizin. Bu parçacık verisine hızlı erişim olanağı verir.\nYaşamakta olan parçacıklar arasında her zaman benzersizdir fakat parçacık öldükten sonra tekrar kullanılır."
+                          },
+                          "acquireTag": {
+                            "type": "integer",
+                            "description": "Bu kimliğin ne zaman alındığına dair benzersiz bir etiket.\nBir parçacık öldüğünde ve başka bir parçacık onun Dizinini yeniden kullandığında parçacıkları birbirinden ayırt etmemizi sağlar."
+                          }
+                        },
+                        "required": [
+                          "index",
+                          "acquireTag"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "title": "/Script/CoreUObject.Vector",
+                        "description": "3d alanda bir nokta veya yön FVector’ü.\n@note Tam C++ sınıfı şurada yer almaktadır: Engine\\Source\\Runtime\\Core\\Public\\Math\\Vector.h",
+                        "properties": {
+                          "x": {
+                            "type": "number"
+                          },
+                          "y": {
+                            "type": "number"
+                          },
+                          "z": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "x",
+                          "y",
+                          "z"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "title": "/Script/CoreUObject.Vector2D",
+                        "description": "2 boyutlu alanda, kayan nokta hassasiyetine sahip bileşenlerden (X, Y) oluşan bir vektör.\n@note Tüm C++ sınıfı burada yer alır: Engine\\Source\\Runtime\\Core\\Public\\Math\\Vector2D.h",
+                        "properties": {
+                          "x": {
+                            "type": "number"
+                          },
+                          "y": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "x",
+                          "y"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "title": "/Script/CoreUObject.Vector4",
+                        "description": "4-D bir homojen vektör.\n@note Tam C++ sınıfı şurada yer almaktadır: Engine\\Source\\Runtime\\Core\\Public\\Math\\Vector4.h",
+                        "properties": {
+                          "x": {
+                            "type": "number"
+                          },
+                          "y": {
+                            "type": "number"
+                          },
+                          "z": {
+                            "type": "number"
+                          },
+                          "w": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "x",
+                          "y",
+                          "z",
+                          "w"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "title": "/Script/CoreUObject.Quat",
+                        "description": "Kuaternion.\n@note C++ sınıfının tamamı burada yer alır: Engine\\Source\\Runtime\\Core\\Public\\Math\\Quat.h",
+                        "properties": {
+                          "x": {
+                            "type": "number"
+                          },
+                          "y": {
+                            "type": "number"
+                          },
+                          "z": {
+                            "type": "number"
+                          },
+                          "w": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "x",
+                          "y",
+                          "z",
+                          "w"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "title": "/Script/CoreUObject.LinearColor",
+                        "description": "Doğrusal, 32 bit/bileşen kayan sayısı RGB (Kırmızı Yeşil Mavi) rengi.\n@note Tam C++ sınıfı şurada yer alır: Engine\\Source\\Runtime\\Core\\Public\\Math\\Color.h",
+                        "properties": {
+                          "r": {
+                            "type": "number"
+                          },
+                          "g": {
+                            "type": "number"
+                          },
+                          "b": {
+                            "type": "number"
+                          },
+                          "a": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "r",
+                          "g",
+                          "b",
+                          "a"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "title": "/Script/CoreUObject.Rotator",
+                        "description": "3D alanda ortogonal bir rotasyon.\n@note C++ sınıfının tamamı burada yer alır: Engine\\Source\\Runtime\\Core\\Public\\Math\\Rotator.h",
+                        "properties": {
+                          "pitch": {
+                            "type": "number",
+                            "description": "Y ekseni çevresindeki aralık (derece)."
+                          },
+                          "yaw": {
+                            "type": "number",
+                            "description": "Z ekseni çevresindeki sapma (derece)."
+                          },
+                          "roll": {
+                            "type": "number",
+                            "description": "X ekseni çevresindeki dönüş (derece)."
+                          }
+                        },
+                        "required": [
+                          "pitch",
+                          "yaw",
+                          "roll"
+                        ]
+                      }
+                    ],
+                    "description": "Value can be one of 14 types defined by Struct. The first 3 type(s) are specialized types for this context. Additional types may also be valid depending on usage."
+                  }
+                },
+                "required": [
+                  "struct"
+                ]
+              },
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "object",
+                "title": "ToolsetNiagaraTypeDefinition",
+                "description": "JSON dönüştürmesi için yalnızca UStruct işaretçisini kullanıma sunan FNiagaraTypeDefinition için sarmalayıcı yapı.\n\nFNiagaraTypeDefinition, dahili duruma sahip karmaşık bir yapıdır. Bu sarmalayıcı, yalnızca yeniden yapılandırma için yeterli olan yapı alanını açığa çıkararak\nJSON dönüşümünü basitleştirir.",
+                "properties": {
+                  "classStructOrEnum": {
+                    "type": "object",
+                    "title": "/Script/CoreUObject.Object",
+                    "description": "Bu Niagara türünü tanımlayan UScriptStruct, UEnum veya UClass'a referans.",
+                    "properties": {
+                      "refPath": {
+                        "type": "string",
+                        "description": "Yumuşak yol dizesi olarak depolanan referans."
+                      }
+                    },
+                    "required": [
+                      "refPath"
+                    ]
+                  }
+                },
+                "required": [
+                  "classStructOrEnum"
+                ]
+              }
+            },
+            "required": [
+              "value",
+              "name",
+              "type"
+            ]
+          }
+        },
+        "required": [
+          "component",
+          "variable"
+        ]
+      }
+    },
+    {
+      "description": "Bir bileşen için Niagara sistemini ayarlar.\nDüzgün başlatmayı sağlamak için öğe özelliğini doğrudan ayarlamak yerine bunu kullan.",
+      "name": "NiagaraToolsets.NiagaraToolset_Component.SetSystem",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "niagaraComponent": {
+            "type": "object",
+            "title": "/Script/Niagara.NiagaraComponent",
+            "description": "Sistemin ayarlanacağı Niagara bileşeni.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "system": {
+            "type": "object",
+            "title": "/Script/Niagara.NiagaraSystem",
+            "description": "Bileşene atanacak Niagara sistemi öğesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "bResetExistingOverrideParameters": {
+            "type": "boolean",
+            "description": "True ise tüm kullanıcı değişkenlerini sistem varsayılanlarına sıfırla; false ise eşleşen geçersiz kılmaları koru."
+          }
+        },
+        "required": [
+          "niagaraComponent",
+          "system",
+          "bResetExistingOverrideParameters"
+        ]
+      }
+    },
+    {
+      "description": "Bileşen üzerindeki belirli bir kullanıcı değişkeninin geçerli değerini alır.\nBileşen düzeyinde geçersiz kılmalar da dahil olmak üzere kullanıcıya açık bir parametrenin geçerli değerini alır.",
+      "name": "NiagaraToolsets.NiagaraToolset_Component.GetVariable",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "component": {
+            "type": "object",
+            "title": "/Script/Niagara.NiagaraComponent",
+            "description": "Değişkenin alınacağı Niagara bileşeni.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "var": {
+            "title": "NiagaraExt_Variable",
+            "description": "Aranacak değişken tanımı (ad ve tür)",
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "object",
+                "title": "ToolsetNiagaraTypeDefinition",
+                "description": "JSON dönüştürmesi için yalnızca UStruct işaretçisini kullanıma sunan FNiagaraTypeDefinition için sarmalayıcı yapı.\n\nFNiagaraTypeDefinition, dahili duruma sahip karmaşık bir yapıdır. Bu sarmalayıcı, yalnızca yeniden yapılandırma için yeterli olan yapı alanını açığa çıkararak\nJSON dönüşümünü basitleştirir.",
+                "properties": {
+                  "classStructOrEnum": {
+                    "type": "object",
+                    "title": "/Script/CoreUObject.Object",
+                    "description": "Bu Niagara türünü tanımlayan UScriptStruct, UEnum veya UClass'a referans.",
+                    "properties": {
+                      "refPath": {
+                        "type": "string",
+                        "description": "Yumuşak yol dizesi olarak depolanan referans."
+                      }
+                    },
+                    "required": [
+                      "refPath"
+                    ]
+                  }
+                },
+                "required": [
+                  "classStructOrEnum"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "type"
+            ]
+          }
+        },
+        "required": [
+          "component",
+          "var"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "title": "NiagaraExt_VariableInst",
+            "description": "Geçerli değeri içeren değişken örneği.",
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "object",
+                "title": "NiagaraToolsetInstancedValue",
+                "description": "JSON dönüştürmeyi basitleştiren FinstancedStruct için sarmalayıcı yapısı.\n\nBirden fazla izin verilen yapı türünden biri olabilen örneklenmiş bir değeri temsil eder.\nİzin verilen türler BaseStruct meta verileri (otomatik olarak keşfedilen türetilmiş türler)\nve isteğe bağlı AdditionalTypes meta verileri (açıkça belirtilen türler) tarafından belirlenir.\n\nBu türle çalışırken tüm geçerli türleri görmek için JSON şemasının OneOf dizisini kontrol et.\nÖzelleşmiş türler (BaseStruct'tan türetilmiştir) önce listelenir, ardından ek türler gelir.",
+                "properties": {
+                  "struct": {
+                    "type": "object",
+                    "title": "/Script/CoreUObject.ScriptStruct",
+                    "description": "Bu örneklendirilmiş değerin yapı türü. Şemadaki izin verilen türlerden biriyle eşleşmelidir.",
+                    "properties": {
+                      "refPath": {
+                        "type": "string",
+                        "description": "Yumuşak yol dizesi olarak depolanan referans."
+                      }
+                    },
+                    "required": [
+                      "refPath"
+                    ]
+                  },
+                  "value": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "title": "/Script/NiagaraEditor.NiagaraExt_VariableValue_Enum",
+                        "description": "UEnum referansları için sarmalayıcı. Enum değerlerini Niagara değişkenlerine geçirirken bu yapıyı kullan.",
+                        "properties": {
+                          "enum": {
+                            "type": "object",
+                            "title": "/Script/CoreUObject.Enum",
+                            "description": "UEnum türüne referans.",
+                            "properties": {
+                              "refPath": {
+                                "type": "string",
+                                "description": "Yumuşak yol dizesi olarak depolanan referans."
+                              }
+                            },
+                            "required": [
+                              "refPath"
+                            ]
+                          },
+                          "enumName": {
+                            "type": "string",
+                            "description": "Enum değerinin adı."
+                          },
+                          "displayName": {
+                            "type": "string",
+                            "description": "EnumName için görüntü değeri. Genellikle dahili EnunName'den daha açıklayıcı ve kullanışlıdır. Yalnızca bilgilendirme amaçlıdır, enum'un gerçek ayarlanmış değeri EnumName'dir."
+                          }
+                        },
+                        "required": [
+                          "enum",
+                          "enumName",
+                          "displayName"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "title": "/Script/NiagaraEditor.NiagaraExt_VariableValue_DataInterface",
+                        "description": "DataInterface referansları için sarmalayıcı. DataInterface örneklerini Niagara değişkenlerine geçirirken bu yapıyı kullan.",
+                        "properties": {
+                          "dataInterfaceClass": {
+                            "type": "object",
+                            "title": "Class@/Script/Niagara.NiagaraDataInterface",
+                            "description": "DataInterface'in sınıfı.",
+                            "properties": {
+                              "refPath": {
+                                "type": "string",
+                                "description": "Yumuşak yol dizesi olarak depolanan referans."
+                              }
+                            },
+                            "required": [
+                              "refPath"
+                            ]
+                          },
+                          "dataInterface": {
+                            "type": "object",
+                            "title": "/Script/Niagara.NiagaraDataInterface",
+                            "description": "DataInterface objesine referans.",
+                            "properties": {
+                              "refPath": {
+                                "type": "string",
+                                "description": "Yumuşak yol dizesi olarak depolanan referans."
+                              }
+                            },
+                            "required": [
+                              "refPath"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "dataInterfaceClass",
+                          "dataInterface"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "title": "/Script/NiagaraEditor.NiagaraExt_VariableValue_Object",
+                        "description": "UObject referansları için sarmalayıcı. UObject örneklerini (dokular, materyaller vb.) Niagara değişkenlerine geçirirken bu yapıyı kullan.",
+                        "properties": {
+                          "objectClass": {
+                            "type": "object",
+                            "title": "Class@/Script/CoreUObject.Object",
+                            "description": "Obje referansı için sınıf türü kısıtlaması.",
+                            "properties": {
+                              "refPath": {
+                                "type": "string",
+                                "description": "Yumuşak yol dizesi olarak depolanan referans."
+                              }
+                            },
+                            "required": [
+                              "refPath"
+                            ]
+                          },
+                          "object": {
+                            "type": "object",
+                            "title": "/Script/CoreUObject.Object",
+                            "description": "UObject örneğinin referansı.",
+                            "properties": {
+                              "refPath": {
+                                "type": "string",
+                                "description": "Yumuşak yol dizesi olarak depolanan referans."
+                              }
+                            },
+                            "required": [
+                              "refPath"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "objectClass",
+                          "object"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "title": "/Script/Niagara.NiagaraFloat",
+                        "description": "float",
+                        "properties": {
+                          "value": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "title": "/Script/Niagara.NiagaraBool",
+                        "description": "bool",
+                        "properties": {
+                          "value": {
+                            "type": "integer",
+                            "description": "FNiagaraBool::True(-1) veya FNiagaraBool::False(0) olması gerekir."
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "title": "/Script/Niagara.NiagaraInt32",
+                        "description": "int32",
+                        "properties": {
+                          "value": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "title": "/Script/Niagara.NiagaraPosition",
+                        "description": "Position",
+                        "properties": {
+                          "x": {
+                            "type": "number"
+                          },
+                          "y": {
+                            "type": "number"
+                          },
+                          "z": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "x",
+                          "y",
+                          "z"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "title": "/Script/Niagara.NiagaraID",
+                        "description": "Niagara ID",
+                        "properties": {
+                          "index": {
+                            "type": "integer",
+                            "description": "Bu parçacığın dolaylama tablosundaki dizin. Bu parçacık verisine hızlı erişim olanağı verir.\nYaşamakta olan parçacıklar arasında her zaman benzersizdir fakat parçacık öldükten sonra tekrar kullanılır."
+                          },
+                          "acquireTag": {
+                            "type": "integer",
+                            "description": "Bu kimliğin ne zaman alındığına dair benzersiz bir etiket.\nBir parçacık öldüğünde ve başka bir parçacık onun Dizinini yeniden kullandığında parçacıkları birbirinden ayırt etmemizi sağlar."
+                          }
+                        },
+                        "required": [
+                          "index",
+                          "acquireTag"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "title": "/Script/CoreUObject.Vector",
+                        "description": "3d alanda bir nokta veya yön FVector’ü.\n@note Tam C++ sınıfı şurada yer almaktadır: Engine\\Source\\Runtime\\Core\\Public\\Math\\Vector.h",
+                        "properties": {
+                          "x": {
+                            "type": "number"
+                          },
+                          "y": {
+                            "type": "number"
+                          },
+                          "z": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "x",
+                          "y",
+                          "z"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "title": "/Script/CoreUObject.Vector2D",
+                        "description": "2 boyutlu alanda, kayan nokta hassasiyetine sahip bileşenlerden (X, Y) oluşan bir vektör.\n@note Tüm C++ sınıfı burada yer alır: Engine\\Source\\Runtime\\Core\\Public\\Math\\Vector2D.h",
+                        "properties": {
+                          "x": {
+                            "type": "number"
+                          },
+                          "y": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "x",
+                          "y"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "title": "/Script/CoreUObject.Vector4",
+                        "description": "4-D bir homojen vektör.\n@note Tam C++ sınıfı şurada yer almaktadır: Engine\\Source\\Runtime\\Core\\Public\\Math\\Vector4.h",
+                        "properties": {
+                          "x": {
+                            "type": "number"
+                          },
+                          "y": {
+                            "type": "number"
+                          },
+                          "z": {
+                            "type": "number"
+                          },
+                          "w": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "x",
+                          "y",
+                          "z",
+                          "w"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "title": "/Script/CoreUObject.Quat",
+                        "description": "Kuaternion.\n@note C++ sınıfının tamamı burada yer alır: Engine\\Source\\Runtime\\Core\\Public\\Math\\Quat.h",
+                        "properties": {
+                          "x": {
+                            "type": "number"
+                          },
+                          "y": {
+                            "type": "number"
+                          },
+                          "z": {
+                            "type": "number"
+                          },
+                          "w": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "x",
+                          "y",
+                          "z",
+                          "w"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "title": "/Script/CoreUObject.LinearColor",
+                        "description": "Doğrusal, 32 bit/bileşen kayan sayısı RGB (Kırmızı Yeşil Mavi) rengi.\n@note Tam C++ sınıfı şurada yer alır: Engine\\Source\\Runtime\\Core\\Public\\Math\\Color.h",
+                        "properties": {
+                          "r": {
+                            "type": "number"
+                          },
+                          "g": {
+                            "type": "number"
+                          },
+                          "b": {
+                            "type": "number"
+                          },
+                          "a": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "r",
+                          "g",
+                          "b",
+                          "a"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "title": "/Script/CoreUObject.Rotator",
+                        "description": "3D alanda ortogonal bir rotasyon.\n@note C++ sınıfının tamamı burada yer alır: Engine\\Source\\Runtime\\Core\\Public\\Math\\Rotator.h",
+                        "properties": {
+                          "pitch": {
+                            "type": "number",
+                            "description": "Y ekseni çevresindeki aralık (derece)."
+                          },
+                          "yaw": {
+                            "type": "number",
+                            "description": "Z ekseni çevresindeki sapma (derece)."
+                          },
+                          "roll": {
+                            "type": "number",
+                            "description": "X ekseni çevresindeki dönüş (derece)."
+                          }
+                        },
+                        "required": [
+                          "pitch",
+                          "yaw",
+                          "roll"
+                        ]
+                      }
+                    ],
+                    "description": "Value can be one of 14 types defined by Struct. The first 3 type(s) are specialized types for this context. Additional types may also be valid depending on usage."
+                  }
+                },
+                "required": [
+                  "struct"
+                ]
+              },
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "object",
+                "title": "ToolsetNiagaraTypeDefinition",
+                "description": "JSON dönüştürmesi için yalnızca UStruct işaretçisini kullanıma sunan FNiagaraTypeDefinition için sarmalayıcı yapı.\n\nFNiagaraTypeDefinition, dahili duruma sahip karmaşık bir yapıdır. Bu sarmalayıcı, yalnızca yeniden yapılandırma için yeterli olan yapı alanını açığa çıkararak\nJSON dönüşümünü basitleştirir.",
+                "properties": {
+                  "classStructOrEnum": {
+                    "type": "object",
+                    "title": "/Script/CoreUObject.Object",
+                    "description": "Bu Niagara türünü tanımlayan UScriptStruct, UEnum veya UClass'a referans.",
+                    "properties": {
+                      "refPath": {
+                        "type": "string",
+                        "description": "Yumuşak yol dizesi olarak depolanan referans."
+                      }
+                    },
+                    "required": [
+                      "refPath"
+                    ]
+                  }
+                },
+                "required": [
+                  "classStructOrEnum"
+                ]
+              }
+            },
+            "required": [
+              "value",
+              "name",
+              "type"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bileşen üzerinde o anda ayarlanmış olan tüm kullanıcı değişkeni değerlerini döndürür.\nKullanıcıya sunulan ve bileşen düzeyinde geçersiz kılınabilen tüm parametrelerin geçerli değerlerini alır.",
+      "name": "NiagaraToolsets.NiagaraToolset_Component.GetUserVariables",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "component": {
+            "type": "object",
+            "title": "/Script/Niagara.NiagaraComponent",
+            "description": "Kullanıcı değişkenlerinin alınacağı Niagara bileşeni.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "component"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "title": "NiagaraExt_VariableInst",
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "object",
+                  "title": "NiagaraToolsetInstancedValue",
+                  "description": "JSON dönüştürmeyi basitleştiren FinstancedStruct için sarmalayıcı yapısı.\n\nBirden fazla izin verilen yapı türünden biri olabilen örneklenmiş bir değeri temsil eder.\nİzin verilen türler BaseStruct meta verileri (otomatik olarak keşfedilen türetilmiş türler)\nve isteğe bağlı AdditionalTypes meta verileri (açıkça belirtilen türler) tarafından belirlenir.\n\nBu türle çalışırken tüm geçerli türleri görmek için JSON şemasının OneOf dizisini kontrol et.\nÖzelleşmiş türler (BaseStruct'tan türetilmiştir) önce listelenir, ardından ek türler gelir.",
+                  "properties": {
+                    "struct": {
+                      "type": "object",
+                      "title": "/Script/CoreUObject.ScriptStruct",
+                      "description": "Bu örneklendirilmiş değerin yapı türü. Şemadaki izin verilen türlerden biriyle eşleşmelidir.",
+                      "properties": {
+                        "refPath": {
+                          "type": "string",
+                          "description": "Yumuşak yol dizesi olarak depolanan referans."
+                        }
+                      },
+                      "required": [
+                        "refPath"
+                      ]
+                    },
+                    "value": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "title": "/Script/NiagaraEditor.NiagaraExt_VariableValue_Enum",
+                          "description": "UEnum referansları için sarmalayıcı. Enum değerlerini Niagara değişkenlerine geçirirken bu yapıyı kullan.",
+                          "properties": {
+                            "enum": {
+                              "type": "object",
+                              "title": "/Script/CoreUObject.Enum",
+                              "description": "UEnum türüne referans.",
+                              "properties": {
+                                "refPath": {
+                                  "type": "string",
+                                  "description": "Yumuşak yol dizesi olarak depolanan referans."
+                                }
+                              },
+                              "required": [
+                                "refPath"
+                              ]
+                            },
+                            "enumName": {
+                              "type": "string",
+                              "description": "Enum değerinin adı."
+                            },
+                            "displayName": {
+                              "type": "string",
+                              "description": "EnumName için görüntü değeri. Genellikle dahili EnunName'den daha açıklayıcı ve kullanışlıdır. Yalnızca bilgilendirme amaçlıdır, enum'un gerçek ayarlanmış değeri EnumName'dir."
+                            }
+                          },
+                          "required": [
+                            "enum",
+                            "enumName",
+                            "displayName"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "title": "/Script/NiagaraEditor.NiagaraExt_VariableValue_DataInterface",
+                          "description": "DataInterface referansları için sarmalayıcı. DataInterface örneklerini Niagara değişkenlerine geçirirken bu yapıyı kullan.",
+                          "properties": {
+                            "dataInterfaceClass": {
+                              "type": "object",
+                              "title": "Class@/Script/Niagara.NiagaraDataInterface",
+                              "description": "DataInterface'in sınıfı.",
+                              "properties": {
+                                "refPath": {
+                                  "type": "string",
+                                  "description": "Yumuşak yol dizesi olarak depolanan referans."
+                                }
+                              },
+                              "required": [
+                                "refPath"
+                              ]
+                            },
+                            "dataInterface": {
+                              "type": "object",
+                              "title": "/Script/Niagara.NiagaraDataInterface",
+                              "description": "DataInterface objesine referans.",
+                              "properties": {
+                                "refPath": {
+                                  "type": "string",
+                                  "description": "Yumuşak yol dizesi olarak depolanan referans."
+                                }
+                              },
+                              "required": [
+                                "refPath"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "dataInterfaceClass",
+                            "dataInterface"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "title": "/Script/NiagaraEditor.NiagaraExt_VariableValue_Object",
+                          "description": "UObject referansları için sarmalayıcı. UObject örneklerini (dokular, materyaller vb.) Niagara değişkenlerine geçirirken bu yapıyı kullan.",
+                          "properties": {
+                            "objectClass": {
+                              "type": "object",
+                              "title": "Class@/Script/CoreUObject.Object",
+                              "description": "Obje referansı için sınıf türü kısıtlaması.",
+                              "properties": {
+                                "refPath": {
+                                  "type": "string",
+                                  "description": "Yumuşak yol dizesi olarak depolanan referans."
+                                }
+                              },
+                              "required": [
+                                "refPath"
+                              ]
+                            },
+                            "object": {
+                              "type": "object",
+                              "title": "/Script/CoreUObject.Object",
+                              "description": "UObject örneğinin referansı.",
+                              "properties": {
+                                "refPath": {
+                                  "type": "string",
+                                  "description": "Yumuşak yol dizesi olarak depolanan referans."
+                                }
+                              },
+                              "required": [
+                                "refPath"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "objectClass",
+                            "object"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "title": "/Script/Niagara.NiagaraFloat",
+                          "description": "float",
+                          "properties": {
+                            "value": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "value"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "title": "/Script/Niagara.NiagaraBool",
+                          "description": "bool",
+                          "properties": {
+                            "value": {
+                              "type": "integer",
+                              "description": "FNiagaraBool::True(-1) veya FNiagaraBool::False(0) olması gerekir."
+                            }
+                          },
+                          "required": [
+                            "value"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "title": "/Script/Niagara.NiagaraInt32",
+                          "description": "int32",
+                          "properties": {
+                            "value": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "value"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "title": "/Script/Niagara.NiagaraPosition",
+                          "description": "Position",
+                          "properties": {
+                            "x": {
+                              "type": "number"
+                            },
+                            "y": {
+                              "type": "number"
+                            },
+                            "z": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y",
+                            "z"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "title": "/Script/Niagara.NiagaraID",
+                          "description": "Niagara ID",
+                          "properties": {
+                            "index": {
+                              "type": "integer",
+                              "description": "Bu parçacığın dolaylama tablosundaki dizin. Bu parçacık verisine hızlı erişim olanağı verir.\nYaşamakta olan parçacıklar arasında her zaman benzersizdir fakat parçacık öldükten sonra tekrar kullanılır."
+                            },
+                            "acquireTag": {
+                              "type": "integer",
+                              "description": "Bu kimliğin ne zaman alındığına dair benzersiz bir etiket.\nBir parçacık öldüğünde ve başka bir parçacık onun Dizinini yeniden kullandığında parçacıkları birbirinden ayırt etmemizi sağlar."
+                            }
+                          },
+                          "required": [
+                            "index",
+                            "acquireTag"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "title": "/Script/CoreUObject.Vector",
+                          "description": "3d alanda bir nokta veya yön FVector’ü.\n@note Tam C++ sınıfı şurada yer almaktadır: Engine\\Source\\Runtime\\Core\\Public\\Math\\Vector.h",
+                          "properties": {
+                            "x": {
+                              "type": "number"
+                            },
+                            "y": {
+                              "type": "number"
+                            },
+                            "z": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y",
+                            "z"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "title": "/Script/CoreUObject.Vector2D",
+                          "description": "2 boyutlu alanda, kayan nokta hassasiyetine sahip bileşenlerden (X, Y) oluşan bir vektör.\n@note Tüm C++ sınıfı burada yer alır: Engine\\Source\\Runtime\\Core\\Public\\Math\\Vector2D.h",
+                          "properties": {
+                            "x": {
+                              "type": "number"
+                            },
+                            "y": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "title": "/Script/CoreUObject.Vector4",
+                          "description": "4-D bir homojen vektör.\n@note Tam C++ sınıfı şurada yer almaktadır: Engine\\Source\\Runtime\\Core\\Public\\Math\\Vector4.h",
+                          "properties": {
+                            "x": {
+                              "type": "number"
+                            },
+                            "y": {
+                              "type": "number"
+                            },
+                            "z": {
+                              "type": "number"
+                            },
+                            "w": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y",
+                            "z",
+                            "w"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "title": "/Script/CoreUObject.Quat",
+                          "description": "Kuaternion.\n@note C++ sınıfının tamamı burada yer alır: Engine\\Source\\Runtime\\Core\\Public\\Math\\Quat.h",
+                          "properties": {
+                            "x": {
+                              "type": "number"
+                            },
+                            "y": {
+                              "type": "number"
+                            },
+                            "z": {
+                              "type": "number"
+                            },
+                            "w": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y",
+                            "z",
+                            "w"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "title": "/Script/CoreUObject.LinearColor",
+                          "description": "Doğrusal, 32 bit/bileşen kayan sayısı RGB (Kırmızı Yeşil Mavi) rengi.\n@note Tam C++ sınıfı şurada yer alır: Engine\\Source\\Runtime\\Core\\Public\\Math\\Color.h",
+                          "properties": {
+                            "r": {
+                              "type": "number"
+                            },
+                            "g": {
+                              "type": "number"
+                            },
+                            "b": {
+                              "type": "number"
+                            },
+                            "a": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "r",
+                            "g",
+                            "b",
+                            "a"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "title": "/Script/CoreUObject.Rotator",
+                          "description": "3D alanda ortogonal bir rotasyon.\n@note C++ sınıfının tamamı burada yer alır: Engine\\Source\\Runtime\\Core\\Public\\Math\\Rotator.h",
+                          "properties": {
+                            "pitch": {
+                              "type": "number",
+                              "description": "Y ekseni çevresindeki aralık (derece)."
+                            },
+                            "yaw": {
+                              "type": "number",
+                              "description": "Z ekseni çevresindeki sapma (derece)."
+                            },
+                            "roll": {
+                              "type": "number",
+                              "description": "X ekseni çevresindeki dönüş (derece)."
+                            }
+                          },
+                          "required": [
+                            "pitch",
+                            "yaw",
+                            "roll"
+                          ]
+                        }
+                      ],
+                      "description": "Value can be one of 14 types defined by Struct. The first 3 type(s) are specialized types for this context. Additional types may also be valid depending on usage."
+                    }
+                  },
+                  "required": [
+                    "struct"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "object",
+                  "title": "ToolsetNiagaraTypeDefinition",
+                  "description": "JSON dönüştürmesi için yalnızca UStruct işaretçisini kullanıma sunan FNiagaraTypeDefinition için sarmalayıcı yapı.\n\nFNiagaraTypeDefinition, dahili duruma sahip karmaşık bir yapıdır. Bu sarmalayıcı, yalnızca yeniden yapılandırma için yeterli olan yapı alanını açığa çıkararak\nJSON dönüşümünü basitleştirir.",
+                  "properties": {
+                    "classStructOrEnum": {
+                      "type": "object",
+                      "title": "/Script/CoreUObject.Object",
+                      "description": "Bu Niagara türünü tanımlayan UScriptStruct, UEnum veya UClass'a referans.",
+                      "properties": {
+                        "refPath": {
+                          "type": "string",
+                          "description": "Yumuşak yol dizesi olarak depolanan referans."
+                        }
+                      },
+                      "required": [
+                        "refPath"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "classStructOrEnum"
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "name",
+                "type"
+              ]
+            },
+            "description": "Geçerli değerleriyle birlikte kullanıcı değişkeni örnekleri dizisi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    }
+  ]
+}

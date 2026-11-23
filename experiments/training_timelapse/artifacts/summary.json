@@ -1,0 +1,4040 @@
+{
+  "world": "gap_bridge.json fixture (code-written, not a drawing)",
+  "scene_sha256": "b658d939ad46d65e76d2a4831f1485afc7ad183b4fcdf1e96dd9694101a0d72b",
+  "route_m": [
+    [
+      8.0,
+      20.0
+    ],
+    [
+      21.2,
+      20.0
+    ],
+    [
+      24.2,
+      20.0
+    ],
+    [
+      35.8,
+      20.0
+    ],
+    [
+      38.8,
+      20.0
+    ],
+    [
+      52.0,
+      20.0
+    ]
+  ],
+  "runs_per_checkpoint": 10,
+  "seed": 0,
+  "start_plan": [
+    {
+      "run": 0,
+      "seed": 0,
+      "jitter_m": [
+        0.0,
+        0.0
+      ],
+      "start_m": [
+        8.0,
+        20.0
+      ],
+      "draws": 0
+    },
+    {
+      "run": 1,
+      "seed": 0,
+      "jitter_m": [
+        -0.0495,
+        0.396
+      ],
+      "start_m": [
+        7.9505,
+        20.396
+      ],
+      "draws": 1
+    },
+    {
+      "run": 2,
+      "seed": 0,
+      "jitter_m": [
+        0.1007,
+        0.0105
+      ],
+      "start_m": [
+        8.1007,
+        20.0105
+      ],
+      "draws": 1
+    },
+    {
+      "run": 3,
+      "seed": 0,
+      "jitter_m": [
+        0.3848,
+        -0.235
+      ],
+      "start_m": [
+        8.3848,
+        19.765
+      ],
+      "draws": 1
+    },
+    {
+      "run": 4,
+      "seed": 0,
+      "jitter_m": [
+        -0.05,
+        -0.3862
+      ],
+      "start_m": [
+        7.95,
+        19.6138
+      ],
+      "draws": 1
+    },
+    {
+      "run": 5,
+      "seed": 0,
+      "jitter_m": [
+        0.3384,
+        -0.1463
+      ],
+      "start_m": [
+        8.3384,
+        19.8537
+      ],
+      "draws": 1
+    },
+    {
+      "run": 6,
+      "seed": 0,
+      "jitter_m": [
+        0.4516,
+        0.0078
+      ],
+      "start_m": [
+        8.4516,
+        20.0078
+      ],
+      "draws": 1
+    },
+    {
+      "run": 7,
+      "seed": 0,
+      "jitter_m": [
+        0.4527,
+        0.097
+      ],
+      "start_m": [
+        8.4527,
+        20.097
+      ],
+      "draws": 1
+    },
+    {
+      "run": 8,
+      "seed": 0,
+      "jitter_m": [
+        0.1923,
+        0.3813
+      ],
+      "start_m": [
+        8.1923,
+        20.3813
+      ],
+      "draws": 1
+    },
+    {
+      "run": 9,
+      "seed": 0,
+      "jitter_m": [
+        -0.4489,
+        -0.1197
+      ],
+      "start_m": [
+        7.5511,
+        19.8803
+      ],
+      "draws": 1
+    }
+  ],
+  "measure_wall_s": 20.4,
+  "physics": "Unreal CharacterMovement, 4 x 1/30 s frames per action, NullRHI (measure) / rendered (video run 0)",
+  "checkpoints": [
+    {
+      "file": "experiments/rl_sensor/artifacts/sensor_initial.zip",
+      "name": "walk-only PPO, untrained",
+      "trained": "rl_sensor initial weights, walk only (2-dim action)",
+      "sha256": "6afc0bef1990ed8e30934bc779d277c0470ea7bebd405330cc42d625f253d09e",
+      "num_timesteps": 0,
+      "jump_action": false,
+      "runs": 10,
+      "seed": 0,
+      "successes": 6,
+      "falls": 4,
+      "timeouts": 0,
+      "jumps": 0,
+      "label": "6/10 runs, seed 0",
+      "wall_s": 1.2,
+      "results": [
+        {
+          "run": 0,
+          "start_m": [
+            8.0,
+            20.0
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.8,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.78178,
+                20.02791
+              ],
+              "exit_position": [
+                37.415073,
+                19.920731
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.78178,
+                20.02791
+              ],
+              "exit_position": [
+                37.415073,
+                19.920731
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 1,
+          "start_m": [
+            7.9505,
+            20.396
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 5.067,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.712925,
+                19.919974
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.371,
+              20.138
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.46,
+              19.561
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 2,
+          "start_m": [
+            8.1007,
+            20.0105
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 4.933,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.881977,
+                20.033486
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.538,
+              20.053
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.46,
+              19.941
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 3,
+          "start_m": [
+            8.3848,
+            19.765
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 5.067,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.511587,
+                19.910343
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.15,
+              20.099
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.452,
+              19.228
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 4,
+          "start_m": [
+            7.95,
+            19.6138
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.8,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.732445,
+                19.920862
+              ],
+              "exit_position": [
+                37.340279,
+                19.941241
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.732445,
+                19.920862
+              ],
+              "exit_position": [
+                37.340279,
+                19.941241
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 5,
+          "start_m": [
+            8.3384,
+            19.8537
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.468795,
+                19.908319
+              ],
+              "exit_position": [
+                37.101866,
+                19.907036
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.468795,
+                19.908319
+              ],
+              "exit_position": [
+                37.101866,
+                19.907036
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 6,
+          "start_m": [
+            8.4516,
+            20.0078
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.581833,
+                19.913706
+              ],
+              "exit_position": [
+                37.182932,
+                19.934488
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.581833,
+                19.913706
+              ],
+              "exit_position": [
+                37.182932,
+                19.934488
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 7,
+          "start_m": [
+            8.4527,
+            20.097
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.579439,
+                19.9136
+              ],
+              "exit_position": [
+                37.180551,
+                19.934355
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.579439,
+                19.9136
+              ],
+              "exit_position": [
+                37.180551,
+                19.934355
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 8,
+          "start_m": [
+            8.1923,
+            20.3813
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.941324,
+                20.036824
+              ],
+              "exit_position": [
+                37.578408,
+                19.919397
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.941324,
+                20.036824
+              ],
+              "exit_position": [
+                37.578408,
+                19.919397
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 9,
+          "start_m": [
+            7.5511,
+            19.8803
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 5.2,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.99975,
+                20.040047
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              28.99,
+              20.065
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.46,
+              19.926
+            ],
+            "fell_into": "river_1"
+          }
+        }
+      ]
+    },
+    {
+      "file": "experiments/rl_sensor/artifacts/checkpoint_32768.zip",
+      "name": "walk-only PPO",
+      "trained": "rl_sensor PPO checkpoint, walk only",
+      "sha256": "5d9e1eb2cd8b7cefcdbd33b700854310982fa7d6d92a0f9939acaf79e824038f",
+      "num_timesteps": 32768,
+      "jump_action": false,
+      "runs": 10,
+      "seed": 0,
+      "successes": 2,
+      "falls": 8,
+      "timeouts": 0,
+      "jumps": 0,
+      "label": "2/10 runs, seed 0",
+      "wall_s": 1.0,
+      "results": [
+        {
+          "run": 0,
+          "start_m": [
+            8.0,
+            20.0
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 5.067,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.780252,
+                20.079924
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.339,
+              20.216
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.46,
+              19.396
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 1,
+          "start_m": [
+            7.9505,
+            20.396
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.8,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.729045,
+                20.050159
+              ],
+              "exit_position": [
+                37.133328,
+                20.071977
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.729045,
+                20.050159
+              ],
+              "exit_position": [
+                37.133328,
+                20.071977
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 2,
+          "start_m": [
+            8.1007,
+            20.0105
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 5.067,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.881718,
+                20.075711
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.439,
+              20.213
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.46,
+              19.204
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 3,
+          "start_m": [
+            8.3848,
+            19.765
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 4.933,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.47454,
+                20.06101
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.045,
+              20.109
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.46,
+              19.368
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 4,
+          "start_m": [
+            7.95,
+            19.6138
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 5.067,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.676152,
+                20.052413
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.211,
+              20.179
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.46,
+              19.367
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 5,
+          "start_m": [
+            8.3384,
+            19.8537
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 5.067,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.441053,
+                20.062439
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.012,
+              20.11
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.46,
+              19.251
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 6,
+          "start_m": [
+            8.4516,
+            20.0078
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 5.067,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.569331,
+                20.056967
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.133,
+              20.132
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.46,
+              19.283
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 7,
+          "start_m": [
+            8.4527,
+            20.097
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 5.067,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.574432,
+                20.05675
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.138,
+              20.132
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.46,
+              19.282
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 8,
+          "start_m": [
+            8.1923,
+            20.3813
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.971079,
+                20.061471
+              ],
+              "exit_position": [
+                37.469669,
+                20.065017
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.971079,
+                20.061471
+              ],
+              "exit_position": [
+                37.469669,
+                20.065017
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 9,
+          "start_m": [
+            7.5511,
+            19.8803
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 5.2,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.987048,
+                20.060832
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              28.963,
+              20.104
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.46,
+              19.259
+            ],
+            "fell_into": "river_1"
+          }
+        }
+      ]
+    },
+    {
+      "file": "experiments/rl_sensor/artifacts/checkpoint_65536.zip",
+      "name": "walk-only PPO",
+      "trained": "rl_sensor PPO checkpoint, walk only",
+      "sha256": "5b5fb14f737258a7977522afcae3721e4fd86335bca9017c8e63ff3b0d86f36d",
+      "num_timesteps": 65536,
+      "jump_action": false,
+      "runs": 10,
+      "seed": 0,
+      "successes": 2,
+      "falls": 8,
+      "timeouts": 0,
+      "jumps": 0,
+      "label": "2/10 runs, seed 0",
+      "wall_s": 1.0,
+      "results": [
+        {
+          "run": 0,
+          "start_m": [
+            8.0,
+            20.0
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 5.067,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.732432,
+                20.165823
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.189,
+              20.248
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.46,
+              19.314
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 1,
+          "start_m": [
+            7.9505,
+            20.396
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 5.2,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.707584,
+                20.167822
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.165,
+              20.249
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.445,
+              19.165
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 2,
+          "start_m": [
+            8.1007,
+            20.0105
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 5.067,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.82978,
+                20.22144
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.369,
+              20.226
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.46,
+              19.371
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 3,
+          "start_m": [
+            8.3848,
+            19.765
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 5.067,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.408796,
+                20.191865
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.001,
+              20.221
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.44,
+              19.17
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 4,
+          "start_m": [
+            7.95,
+            19.6138
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.933,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.589255,
+                20.177344
+              ],
+              "exit_position": [
+                35.474313,
+                20.125192
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.589255,
+                20.177344
+              ],
+              "exit_position": [
+                35.474313,
+                20.125192
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 5,
+          "start_m": [
+            8.3384,
+            19.8537
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.8,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.383209,
+                20.193924
+              ],
+              "exit_position": [
+                37.365224,
+                20.285565
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.383209,
+                20.193924
+              ],
+              "exit_position": [
+                37.365224,
+                20.285565
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 6,
+          "start_m": [
+            8.4516,
+            20.0078
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 5.067,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.525486,
+                20.182474
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.002,
+              20.232
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.44,
+              19.159
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 7,
+          "start_m": [
+            8.4527,
+            20.097
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 5.067,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.537594,
+                20.1815
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.014,
+              20.232
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.444,
+              19.158
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 8,
+          "start_m": [
+            8.1923,
+            20.3813
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 4.933,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.932564,
+                20.035333
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.527,
+              20.048
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.46,
+              19.905
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 9,
+          "start_m": [
+            7.5511,
+            19.8803
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 5.2,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.904073,
+                20.037768
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.498,
+              20.05
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.46,
+              19.886
+            ],
+            "fell_into": "river_1"
+          }
+        }
+      ]
+    },
+    {
+      "file": "experiments/rl_sensor/artifacts/checkpoint_98304.zip",
+      "name": "walk-only PPO",
+      "trained": "rl_sensor PPO checkpoint, walk only",
+      "sha256": "ee86ac2e0780123f4b0fc068db50544b56755307c6522be74b80779d012b5308",
+      "num_timesteps": 98304,
+      "jump_action": false,
+      "runs": 10,
+      "seed": 0,
+      "successes": 7,
+      "falls": 3,
+      "timeouts": 0,
+      "jumps": 0,
+      "label": "7/10 runs, seed 0",
+      "wall_s": 1.2,
+      "results": [
+        {
+          "run": 0,
+          "start_m": [
+            8.0,
+            20.0
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 5.067,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.74655,
+                20.085301
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.35,
+              20.088
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.46,
+              19.125
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 1,
+          "start_m": [
+            7.9505,
+            20.396
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.8,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.631912,
+                20.037972
+              ],
+              "exit_position": [
+                37.186978,
+                19.948003
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.631912,
+                20.037972
+              ],
+              "exit_position": [
+                37.186978,
+                19.948003
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 2,
+          "start_m": [
+            8.1007,
+            20.0105
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.8,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.845819,
+                20.079547
+              ],
+              "exit_position": [
+                37.350781,
+                19.939535
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.845819,
+                20.079547
+              ],
+              "exit_position": [
+                37.350781,
+                19.939535
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 3,
+          "start_m": [
+            8.3848,
+            19.765
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.453041,
+                20.048519
+              ],
+              "exit_position": [
+                37.617625,
+                19.887737
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.453041,
+                20.048519
+              ],
+              "exit_position": [
+                37.617625,
+                19.887737
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 4,
+          "start_m": [
+            7.95,
+            19.6138
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.8,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.663972,
+                20.036073
+              ],
+              "exit_position": [
+                37.238079,
+                19.910929
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.663972,
+                20.036073
+              ],
+              "exit_position": [
+                37.238079,
+                19.910929
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 5,
+          "start_m": [
+            8.3384,
+            19.8537
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 4.933,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.410552,
+                20.051014
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.038,
+              20.006
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.46,
+              19.711
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 6,
+          "start_m": [
+            8.4516,
+            20.0078
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.51968,
+                20.044599
+              ],
+              "exit_position": [
+                37.025761,
+                19.960677
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.51968,
+                20.044599
+              ],
+              "exit_position": [
+                37.025761,
+                19.960677
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 7,
+          "start_m": [
+            8.4527,
+            20.097
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.513521,
+                20.044961
+              ],
+              "exit_position": [
+                37.019645,
+                19.961075
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.513521,
+                20.044961
+              ],
+              "exit_position": [
+                37.019645,
+                19.961075
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 8,
+          "start_m": [
+            8.1923,
+            20.3813
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 5.067,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.885607,
+                20.077237
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.488,
+              20.003
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.46,
+              19.584
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 9,
+          "start_m": [
+            7.5511,
+            19.8803
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.933,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.950304,
+                20.04923
+              ],
+              "exit_position": [
+                37.47911,
+                19.955495
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.950304,
+                20.04923
+              ],
+              "exit_position": [
+                37.47911,
+                19.955495
+              ]
+            }
+          ],
+          "fall_point": null
+        }
+      ]
+    },
+    {
+      "file": "experiments/rl_sensor/artifacts/checkpoint_131072.zip",
+      "name": "walk-only PPO",
+      "trained": "rl_sensor PPO checkpoint, walk only",
+      "sha256": "fbf1d77de14981f24208d042c81740d14881ddbc51f04d704ed55d57dfb20bab",
+      "num_timesteps": 131072,
+      "jump_action": false,
+      "runs": 10,
+      "seed": 0,
+      "successes": 7,
+      "falls": 3,
+      "timeouts": 0,
+      "jumps": 0,
+      "label": "7/10 runs, seed 0",
+      "wall_s": 1.2,
+      "results": [
+        {
+          "run": 0,
+          "start_m": [
+            8.0,
+            20.0
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.8,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.785289,
+                20.016303
+              ],
+              "exit_position": [
+                37.317634,
+                19.939089
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.785289,
+                20.016303
+              ],
+              "exit_position": [
+                37.317634,
+                19.939089
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 1,
+          "start_m": [
+            7.9505,
+            20.396
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.8,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.705188,
+                19.979945
+              ],
+              "exit_position": [
+                37.180097,
+                19.945795
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.705188,
+                19.979945
+              ],
+              "exit_position": [
+                37.180097,
+                19.945795
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 2,
+          "start_m": [
+            8.1007,
+            20.0105
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 5.067,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.885969,
+                20.010321
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.513,
+              19.899
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.46,
+              19.972
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 3,
+          "start_m": [
+            8.3848,
+            19.765
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 5.067,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.487774,
+                19.992938
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.144,
+              20.086
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.447,
+              18.891
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 4,
+          "start_m": [
+            7.95,
+            19.6138
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.8,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.693611,
+                19.980636
+              ],
+              "exit_position": [
+                37.16872,
+                19.94646
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.693611,
+                19.980636
+              ],
+              "exit_position": [
+                37.16872,
+                19.94646
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 5,
+          "start_m": [
+            8.3384,
+            19.8537
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.449735,
+                19.995203
+              ],
+              "exit_position": [
+                37.101649,
+                19.997703
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.449735,
+                19.995203
+              ],
+              "exit_position": [
+                37.101649,
+                19.997703
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 6,
+          "start_m": [
+            8.4516,
+            20.0078
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.569192,
+                19.988084
+              ],
+              "exit_position": [
+                37.112222,
+                19.998433
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.569192,
+                19.988084
+              ],
+              "exit_position": [
+                37.112222,
+                19.998433
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 7,
+          "start_m": [
+            8.4527,
+            20.097
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.568873,
+                19.988104
+              ],
+              "exit_position": [
+                37.111909,
+                19.998449
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.568873,
+                19.988104
+              ],
+              "exit_position": [
+                37.111909,
+                19.998449
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 8,
+          "start_m": [
+            8.1923,
+            20.3813
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.950571,
+                20.006478
+              ],
+              "exit_position": [
+                37.602087,
+                19.984377
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.950571,
+                20.006478
+              ],
+              "exit_position": [
+                37.602087,
+                19.984377
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 9,
+          "start_m": [
+            7.5511,
+            19.8803
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 5.2,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.994169,
+                20.003875
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              28.986,
+              20.082
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.46,
+              19.81
+            ],
+            "fell_into": "river_1"
+          }
+        }
+      ]
+    },
+    {
+      "file": "experiments/rl_sensor/artifacts/policy.zip",
+      "name": "walk-only PPO, final",
+      "trained": "rl_sensor final policy (the MCP 'ppo' tester), walk only",
+      "sha256": "16ff9d95b07fd58327645e2c789d9257b87e468e994a968da0dd641edc2faa86",
+      "num_timesteps": 131072,
+      "jump_action": false,
+      "runs": 10,
+      "seed": 0,
+      "successes": 5,
+      "falls": 5,
+      "timeouts": 0,
+      "jumps": 0,
+      "label": "5/10 runs, seed 0",
+      "wall_s": 1.1,
+      "results": [
+        {
+          "run": 0,
+          "start_m": [
+            8.0,
+            20.0
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 5.067,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.744515,
+                20.054955
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.344,
+              20.042
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.46,
+              19.994
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 1,
+          "start_m": [
+            7.9505,
+            20.396
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 5.067,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.704329,
+                20.012756
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.338,
+              20.109
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.46,
+              19.535
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 2,
+          "start_m": [
+            8.1007,
+            20.0105
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.8,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.846403,
+                20.047441
+              ],
+              "exit_position": [
+                37.361464,
+                20.012347
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.846403,
+                20.047441
+              ],
+              "exit_position": [
+                37.361464,
+                20.012347
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 3,
+          "start_m": [
+            8.3848,
+            19.765
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.436067,
+                20.032461
+              ],
+              "exit_position": [
+                37.650102,
+                20.085573
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.436067,
+                20.032461
+              ],
+              "exit_position": [
+                37.650102,
+                20.085573
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 4,
+          "start_m": [
+            7.95,
+            19.6138
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.8,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.628469,
+                20.018336
+              ],
+              "exit_position": [
+                37.066039,
+                20.023767
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.628469,
+                20.018336
+              ],
+              "exit_position": [
+                37.066039,
+                20.023767
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 5,
+          "start_m": [
+            8.3384,
+            19.8537
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 4.933,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.405121,
+                20.03473
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.019,
+              20.017
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.46,
+              20.26
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 6,
+          "start_m": [
+            8.4516,
+            20.0078
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 5.067,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.538244,
+                20.024966
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.149,
+              20.022
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.46,
+              20.144
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 7,
+          "start_m": [
+            8.4527,
+            20.097
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 5.067,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.545807,
+                20.024412
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.156,
+              20.021
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.46,
+              20.144
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 8,
+          "start_m": [
+            8.1923,
+            20.3813
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.94548,
+                20.087566
+              ],
+              "exit_position": [
+                37.496639,
+                20.080608
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.94548,
+                20.087566
+              ],
+              "exit_position": [
+                37.496639,
+                20.080608
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 9,
+          "start_m": [
+            7.5511,
+            19.8803
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.8,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.943404,
+                20.087706
+              ],
+              "exit_position": [
+                37.494934,
+                20.080745
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.943404,
+                20.087706
+              ],
+              "exit_position": [
+                37.494934,
+                20.080745
+              ]
+            }
+          ],
+          "fall_point": null
+        }
+      ]
+    },
+    {
+      "file": "experiments/rl_worlds/artifacts/jump_v2/policy_jump.zip",
+      "name": "PPO + jump, no demos",
+      "trained": "rl_worlds jump_v2: PPO with a jump action, no demonstrations",
+      "sha256": "e43834f6b149c7716be64a6965099fb828d8f4529954a2f420c45ddf436e57f4",
+      "num_timesteps": 393216,
+      "jump_action": true,
+      "runs": 10,
+      "seed": 0,
+      "successes": 7,
+      "falls": 3,
+      "timeouts": 0,
+      "jumps": 0,
+      "label": "7/10 runs, seed 0",
+      "wall_s": 1.3,
+      "results": [
+        {
+          "run": 0,
+          "start_m": [
+            8.0,
+            20.0
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.8,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.777077,
+                20.318881
+              ],
+              "exit_position": [
+                37.377979,
+                20.182195
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.777077,
+                20.318881
+              ],
+              "exit_position": [
+                37.377979,
+                20.182195
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 1,
+          "start_m": [
+            7.9505,
+            20.396
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.8,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.750954,
+                20.31889
+              ],
+              "exit_position": [
+                37.354628,
+                20.181273
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.750954,
+                20.31889
+              ],
+              "exit_position": [
+                37.354628,
+                20.181273
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 2,
+          "start_m": [
+            8.1007,
+            20.0105
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 4.933,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.879313,
+                20.308056
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.521,
+              20.015
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.46,
+              20.255
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 3,
+          "start_m": [
+            8.3848,
+            19.765
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.463092,
+                20.313542
+              ],
+              "exit_position": [
+                37.005596,
+                20.066274
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.463092,
+                20.313542
+              ],
+              "exit_position": [
+                37.005596,
+                20.066274
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 4,
+          "start_m": [
+            7.95,
+            19.6138
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 5.2,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.668482,
+                20.31676
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              29.312,
+              19.945
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.461,
+              20.233
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 5,
+          "start_m": [
+            8.3384,
+            19.8537
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.430425,
+                20.313166
+              ],
+              "exit_position": [
+                37.629293,
+                20.135936
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.430425,
+                20.313166
+              ],
+              "exit_position": [
+                37.629293,
+                20.135936
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 6,
+          "start_m": [
+            8.4516,
+            20.0078
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.562803,
+                20.315453
+              ],
+              "exit_position": [
+                37.1638,
+                20.179373
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.562803,
+                20.315453
+              ],
+              "exit_position": [
+                37.1638,
+                20.179373
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 7,
+          "start_m": [
+            8.4527,
+            20.097
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.572552,
+                20.315732
+              ],
+              "exit_position": [
+                37.173511,
+                20.179672
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.572552,
+                20.315732
+              ],
+              "exit_position": [
+                37.173511,
+                20.179672
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 8,
+          "start_m": [
+            8.1923,
+            20.3813
+          ],
+          "result": "fall",
+          "jumps": 0,
+          "simulation_s": 5.067,
+          "checkpoints_reached": 6,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": false,
+              "entry_position": [
+                24.991982,
+                20.281693
+              ],
+              "exit_position": null
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": false,
+              "crossed": false
+            }
+          ],
+          "fall_point": {
+            "last_support_m": [
+              28.971,
+              19.974
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              30.46,
+              20.358
+            ],
+            "fell_into": "river_1"
+          }
+        },
+        {
+          "run": 9,
+          "start_m": [
+            7.5511,
+            19.8803
+          ],
+          "result": "success",
+          "jumps": 0,
+          "simulation_s": 8.8,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.980577,
+                20.281047
+              ],
+              "exit_position": [
+                37.560062,
+                20.134348
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.980577,
+                20.281047
+              ],
+              "exit_position": [
+                37.560062,
+                20.134348
+              ]
+            }
+          ],
+          "fall_point": null
+        }
+      ]
+    },
+    {
+      "file": "experiments/rl_worlds/artifacts/jump_bc/policy_bc.zip",
+      "name": "behaviour cloning",
+      "trained": "rl_worlds jump_bc: BC from 240 demos of the hand-written reactive_jump reference (not RL)",
+      "sha256": "7dbb174af46d3afd5eabc7ce576f3a32b79d76f9dc4e0559f36a793b76b34d1d",
+      "num_timesteps": 0,
+      "jump_action": true,
+      "runs": 10,
+      "seed": 0,
+      "successes": 10,
+      "falls": 0,
+      "timeouts": 0,
+      "jumps": 10,
+      "label": "10/10 runs, seed 0",
+      "wall_s": 1.4,
+      "results": [
+        {
+          "run": 0,
+          "start_m": [
+            8.0,
+            20.0
+          ],
+          "result": "success",
+          "jumps": 1,
+          "simulation_s": 8.8,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.71827,
+                20.063619
+              ],
+              "exit_position": [
+                37.321265,
+                20.214464
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.71827,
+                20.063619
+              ],
+              "exit_position": [
+                37.321265,
+                20.214464
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 1,
+          "start_m": [
+            7.9505,
+            20.396
+          ],
+          "result": "success",
+          "jumps": 1,
+          "simulation_s": 8.8,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.665054,
+                20.063109
+              ],
+              "exit_position": [
+                37.270558,
+                20.212761
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.665054,
+                20.063109
+              ],
+              "exit_position": [
+                37.270558,
+                20.212761
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 2,
+          "start_m": [
+            8.1007,
+            20.0105
+          ],
+          "result": "success",
+          "jumps": 1,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.82252,
+                20.066913
+              ],
+              "exit_position": [
+                37.461433,
+                20.179456
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.82252,
+                20.066913
+              ],
+              "exit_position": [
+                37.461433,
+                20.179456
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 3,
+          "start_m": [
+            8.3848,
+            19.765
+          ],
+          "result": "success",
+          "jumps": 1,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.428361,
+                20.065363
+              ],
+              "exit_position": [
+                37.055204,
+                20.217911
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.428361,
+                20.065363
+              ],
+              "exit_position": [
+                37.055204,
+                20.217911
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 4,
+          "start_m": [
+            7.95,
+            19.6138
+          ],
+          "result": "success",
+          "jumps": 1,
+          "simulation_s": 8.8,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.654496,
+                20.06451
+              ],
+              "exit_position": [
+                37.260508,
+                20.212168
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.654496,
+                20.06451
+              ],
+              "exit_position": [
+                37.260508,
+                20.212168
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 5,
+          "start_m": [
+            8.3384,
+            19.8537
+          ],
+          "result": "success",
+          "jumps": 1,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.386275,
+                20.065358
+              ],
+              "exit_position": [
+                37.009028,
+                20.215985
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.386275,
+                20.065358
+              ],
+              "exit_position": [
+                37.009028,
+                20.215985
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 6,
+          "start_m": [
+            8.4516,
+            20.0078
+          ],
+          "result": "success",
+          "jumps": 1,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.500719,
+                20.064467
+              ],
+              "exit_position": [
+                37.124359,
+                20.219894
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.500719,
+                20.064467
+              ],
+              "exit_position": [
+                37.124359,
+                20.219894
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 7,
+          "start_m": [
+            8.4527,
+            20.097
+          ],
+          "result": "success",
+          "jumps": 1,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.50205,
+                20.064254
+              ],
+              "exit_position": [
+                37.125626,
+                20.219965
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.50205,
+                20.064254
+              ],
+              "exit_position": [
+                37.125626,
+                20.219965
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 8,
+          "start_m": [
+            8.1923,
+            20.3813
+          ],
+          "result": "success",
+          "jumps": 1,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.906161,
+                20.065775
+              ],
+              "exit_position": [
+                37.540759,
+                20.203163
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.906161,
+                20.065775
+              ],
+              "exit_position": [
+                37.540759,
+                20.203163
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 9,
+          "start_m": [
+            7.5511,
+            19.8803
+          ],
+          "result": "success",
+          "jumps": 1,
+          "simulation_s": 8.8,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.945231,
+                20.066322
+              ],
+              "exit_position": [
+                37.574324,
+                20.202929
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.945231,
+                20.066322
+              ],
+              "exit_position": [
+                37.574324,
+                20.202929
+              ]
+            }
+          ],
+          "fall_point": null
+        }
+      ]
+    },
+    {
+      "file": "experiments/rl_worlds/artifacts/jump_bc/policy_bc_ppo.zip",
+      "name": "BC + PPO (product tester)",
+      "trained": "rl_worlds jump_bc: BC then PPO; the MCP 'ppo_jump' tester",
+      "sha256": "ce44405139e626591ae38836ef0f7d4c3d43fd27ce8ad064c88459b5b242c507",
+      "num_timesteps": 131072,
+      "jump_action": true,
+      "runs": 10,
+      "seed": 0,
+      "successes": 10,
+      "falls": 0,
+      "timeouts": 0,
+      "jumps": 10,
+      "label": "10/10 runs, seed 0",
+      "wall_s": 1.4,
+      "results": [
+        {
+          "run": 0,
+          "start_m": [
+            8.0,
+            20.0
+          ],
+          "result": "success",
+          "jumps": 1,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.802078,
+                19.9146
+              ],
+              "exit_position": [
+                37.461084,
+                19.922175
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.802078,
+                19.9146
+              ],
+              "exit_position": [
+                37.461084,
+                19.922175
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 1,
+          "start_m": [
+            7.9505,
+            20.396
+          ],
+          "result": "success",
+          "jumps": 1,
+          "simulation_s": 8.8,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.732899,
+                19.91924
+              ],
+              "exit_position": [
+                37.387025,
+                19.908215
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.732899,
+                19.91924
+              ],
+              "exit_position": [
+                37.387025,
+                19.908215
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 2,
+          "start_m": [
+            8.1007,
+            20.0105
+          ],
+          "result": "success",
+          "jumps": 1,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.90255,
+                19.914733
+              ],
+              "exit_position": [
+                37.560157,
+                19.897158
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.90255,
+                19.914733
+              ],
+              "exit_position": [
+                37.560157,
+                19.897158
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 3,
+          "start_m": [
+            8.3848,
+            19.765
+          ],
+          "result": "success",
+          "jumps": 1,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.520226,
+                19.916594
+              ],
+              "exit_position": [
+                37.181166,
+                19.903721
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.520226,
+                19.916594
+              ],
+              "exit_position": [
+                37.181166,
+                19.903721
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 4,
+          "start_m": [
+            7.95,
+            19.6138
+          ],
+          "result": "success",
+          "jumps": 1,
+          "simulation_s": 8.8,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.747204,
+                19.917835
+              ],
+              "exit_position": [
+                37.40127,
+                19.908465
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.747204,
+                19.917835
+              ],
+              "exit_position": [
+                37.40127,
+                19.908465
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 5,
+          "start_m": [
+            8.3384,
+            19.8537
+          ],
+          "result": "success",
+          "jumps": 1,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.474876,
+                19.916614
+              ],
+              "exit_position": [
+                37.135804,
+                19.902936
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.474876,
+                19.916614
+              ],
+              "exit_position": [
+                37.135804,
+                19.902936
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 6,
+          "start_m": [
+            8.4516,
+            20.0078
+          ],
+          "result": "success",
+          "jumps": 1,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.586745,
+                19.917605
+              ],
+              "exit_position": [
+                37.241073,
+                19.906181
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.586745,
+                19.917605
+              ],
+              "exit_position": [
+                37.241073,
+                19.906181
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 7,
+          "start_m": [
+            8.4527,
+            20.097
+          ],
+          "result": "success",
+          "jumps": 1,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.585287,
+                19.917848
+              ],
+              "exit_position": [
+                37.239623,
+                19.906151
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.585287,
+                19.917848
+              ],
+              "exit_position": [
+                37.239623,
+                19.906151
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 8,
+          "start_m": [
+            8.1923,
+            20.3813
+          ],
+          "result": "success",
+          "jumps": 1,
+          "simulation_s": 8.667,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.975544,
+                19.929654
+              ],
+              "exit_position": [
+                37.632681,
+                19.899372
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.975544,
+                19.929654
+              ],
+              "exit_position": [
+                37.632681,
+                19.899372
+              ]
+            }
+          ],
+          "fall_point": null
+        },
+        {
+          "run": 9,
+          "start_m": [
+            7.5511,
+            19.8803
+          ],
+          "result": "success",
+          "jumps": 1,
+          "simulation_s": 8.8,
+          "checkpoints_reached": 11,
+          "bridge_crossings": [
+            {
+              "bridge": "bridge_1",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.354339,
+                19.916225
+              ],
+              "exit_position": [
+                37.011474,
+                19.929917
+              ]
+            },
+            {
+              "bridge": "bridge_2",
+              "stepped_on_deck": true,
+              "crossed": true,
+              "entry_position": [
+                24.354339,
+                19.916225
+              ],
+              "exit_position": [
+                37.011474,
+                19.929917
+              ]
+            }
+          ],
+          "fall_point": null
+        }
+      ]
+    }
+  ],
+  "video": "experiments/training_timelapse/artifacts/timelapse.mp4",
+  "video_speed": 2,
+  "video_duration_s": 42.5,
+  "render": {
+    "wall_s": 162.9,
+    "frames": 1293,
+    "clips": [
+      {
+        "file": "experiments/rl_sensor/artifacts/sensor_initial.zip",
+        "result": "success",
+        "jumps": 0,
+        "simulation_s": 8.8,
+        "end_frame": 175,
+        "label": "walk-only PPO, untrained, 0 steps: 6/10 crossed, seed 0",
+        "start_frame": 2,
+        "frames": 173,
+        "measured_run0": "success"
+      },
+      {
+        "file": "experiments/rl_sensor/artifacts/checkpoint_32768.zip",
+        "result": "fall",
+        "jumps": 0,
+        "simulation_s": 5.067,
+        "end_frame": 287,
+        "label": "walk-only PPO, 32,768 PPO steps: 2/10 crossed, seed 0",
+        "start_frame": 177,
+        "frames": 110,
+        "measured_run0": "fall"
+      },
+      {
+        "file": "experiments/rl_sensor/artifacts/checkpoint_65536.zip",
+        "result": "fall",
+        "jumps": 0,
+        "simulation_s": 5.067,
+        "end_frame": 399,
+        "label": "walk-only PPO, 65,536 PPO steps: 2/10 crossed, seed 0",
+        "start_frame": 289,
+        "frames": 110,
+        "measured_run0": "fall"
+      },
+      {
+        "file": "experiments/rl_sensor/artifacts/checkpoint_98304.zip",
+        "result": "fall",
+        "jumps": 0,
+        "simulation_s": 5.067,
+        "end_frame": 511,
+        "label": "walk-only PPO, 98,304 PPO steps: 7/10 crossed, seed 0",
+        "start_frame": 401,
+        "frames": 110,
+        "measured_run0": "fall"
+      },
+      {
+        "file": "experiments/rl_sensor/artifacts/checkpoint_131072.zip",
+        "result": "success",
+        "jumps": 0,
+        "simulation_s": 8.8,
+        "end_frame": 679,
+        "label": "walk-only PPO, 131,072 PPO steps: 7/10 crossed, seed 0",
+        "start_frame": 513,
+        "frames": 166,
+        "measured_run0": "success"
+      },
+      {
+        "file": "experiments/rl_sensor/artifacts/policy.zip",
+        "result": "fall",
+        "jumps": 0,
+        "simulation_s": 5.067,
+        "end_frame": 791,
+        "label": "walk-only PPO, final, 131,072 PPO steps: 5/10 crossed, seed 0",
+        "start_frame": 681,
+        "frames": 110,
+        "measured_run0": "fall"
+      },
+      {
+        "file": "experiments/rl_worlds/artifacts/jump_v2/policy_jump.zip",
+        "result": "success",
+        "jumps": 0,
+        "simulation_s": 8.8,
+        "end_frame": 959,
+        "label": "PPO + jump, no demos, 393,216 PPO steps: 7/10 crossed, seed 0",
+        "start_frame": 793,
+        "frames": 166,
+        "measured_run0": "success"
+      },
+      {
+        "file": "experiments/rl_worlds/artifacts/jump_bc/policy_bc.zip",
+        "result": "success",
+        "jumps": 1,
+        "simulation_s": 8.8,
+        "end_frame": 1127,
+        "label": "behaviour cloning, no PPO steps: 10/10 crossed, seed 0",
+        "start_frame": 961,
+        "frames": 166,
+        "measured_run0": "success"
+      },
+      {
+        "file": "experiments/rl_worlds/artifacts/jump_bc/policy_bc_ppo.zip",
+        "result": "success",
+        "jumps": 1,
+        "simulation_s": 8.667,
+        "end_frame": 1293,
+        "label": "BC + PPO (product tester), 131,072 PPO steps: 10/10 crossed, seed 0",
+        "start_frame": 1129,
+        "frames": 164,
+        "measured_run0": "success"
+      }
+    ],
+    "engine_crashes_before_success": []
+  },
+  "note": "k/N are for this world and route only. Walk-only checkpoints were trained on the rl_sensor worlds, not gap_bridge; the jump came from behaviour cloning of the hand-written reactive_jump reference (not RL), then PPO. The rendered run 0 is a separate run and can differ from the measured run 0."
+}

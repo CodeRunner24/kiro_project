@@ -1,0 +1,32 @@
+{
+  "input_sha256": "87e5b6e3fb9f9c72f2efcb45c72fef14c767c221eb821087dd0771d63e6bad4f",
+  "image_size_px": [
+    1536,
+    1024
+  ],
+  "corners_px": [
+    [
+      54,
+      129
+    ],
+    [
+      1481,
+      128
+    ],
+    [
+      1480,
+      970
+    ],
+    [
+      53,
+      973
+    ]
+  ],
+  "corner_source": "human_visual_annotation_after_automatic_detector_failed",
+  "cv_elapsed_s": 0.3226740999962203,
+  "cv_extractor_default_world_size_m_ignored": [
+    100,
+    75
+  ],
+  "note": "Scale comes from the model-read written note, not the legacy route extractor default."
+}

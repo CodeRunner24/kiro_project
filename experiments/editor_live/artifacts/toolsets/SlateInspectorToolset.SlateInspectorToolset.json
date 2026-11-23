@@ -1,0 +1,529 @@
+{
+  "name": "SlateInspectorToolset.SlateInspectorToolset",
+  "version": "1.0",
+  "description": "Oyun yazarı tarzı Slate kullanıcı arayüzü otomasyon araç takımı.\n\nUnreal Editor kullanıcı arayüzünü programlı olarak yönetmek için\nanlık görüntü, ekran görüntüsü ve etkileşim araçlarını kullanıma sunar.  UToolsetRegistry aracılığıyla kaydedilir,\nböylece ModelContextProtocol eklentisi bunları otomatik olarak alır.\n\nSığ bir kök gözlemci (derinlik 0), üst düzey\npencereleri sürekli olarak takip eder.  Belirli bir pencere veya panelle çalışmadan önce derin widget kapsamı elde etmek için\nüzerinde Observe() fonksiyonunu çağır, ardından işin bittiğinde\nUnobserve() fonksiyonunu çağır.  Gözlemleyiciler her ~100 msn'de bir alt ağaçlarında yürüyerek\nyeni görünen widget'lara referanslar atar ve referans önbelleğini güncel tutar.\n\nGirdi simülasyonu, AutomationDriver yerine doğrudan Slate olay API'lerini (ProcessKeyCharEvent,\nProcessMouseButtonDownEvent vb.) kullanır,\nçünkü AutomationDriver'ın eşzamanlı API'si, oyun iş parçacığından\n(MCP aracının çağrılarının yürütüldüğü yer) çağrıldığında kilitlenir.",
+  "tools": [
+    {
+      "description": "Üst düzey Slate editör pencerelerini listele, seç veya kapat.",
+      "name": "SlateInspectorToolset.SlateInspectorToolset.Windows",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "\"listele\" JSON dizisi döndürür, \"seç\" öne getirir, \"kapat\" yok eder.",
+            "default": "list"
+          },
+          "index": {
+            "type": "integer",
+            "description": "Seçme/kapatma için pencere dizini.",
+            "default": -1
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Metnin Slate widget ağacında mevcut olup olmadığını kontrol et.\nBloklamayan: Bir kez kontrol eder ve hemen döner. Beklenecek anket.",
+      "name": "SlateInspectorToolset.SlateInspectorToolset.WaitFor",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Mevcut olması gereken metin (boş = atla)."
+          },
+          "textGone": {
+            "type": "string",
+            "description": "Mevcut olmaması gereken metin (boş = atla)."
+          }
+        },
+        "required": [
+          "text",
+          "textGone"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir gözlemciyi tanımlayıcısına göre kaldır.",
+      "name": "SlateInspectorToolset.SlateInspectorToolset.Unobserve",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "identifier": {
+            "type": "string",
+            "description": "Observe() tarafından döndürülen tanımlayıcı."
+          }
+        },
+        "required": [
+          "identifier"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir slate metin girdisi widget'ına metin yaz. Önce widget'a odaklanır,\nardından karakter başına bir anahtar olay gönderir.",
+      "name": "SlateInspectorToolset.SlateInspectorToolset.Type",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "description": "Slate metin kutusu referansı."
+          },
+          "text": {
+            "type": "string",
+            "description": "Yazılacak metin."
+          },
+          "submit": {
+            "type": "boolean",
+            "description": "Yazdıktan sonra Enter tuşuna bas.",
+            "default": false
+          }
+        },
+        "required": [
+          "ref",
+          "text"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir Slate kullanıcı arayüzü erişilebilirlik anlık görüntüsü yakala.  Geçerli\nwidget ağacını okumak ve eylem araçları (Tıkla, Yaz, Üzerine Gel vb.) için referansları keşfetmek üzere bunu kullan.\nSığ bir kök gözlemci (derinlik 0) üst düzey pencereleri otomatik olarak kapsar.\nBelirli bir pencere veya panelle etkileşime geçmeden önce derin kapsam elde etmek için üzerinde Observe() fonksiyonunu çağır,\nardından içeriğini görmek için bu alt ağacı anlık görüntüle.\nÖnceki bir anlık görüntü tarafından keşfedilen referanslar kullanılabilir kalır. Her eylemden önce\nyine anlık görüntüyü çağırman GEREKMEZ.",
+      "name": "SlateInspectorToolset.SlateInspectorToolset.Snapshot",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "description": "Alt ağaç kök referansı. Boş = Tüm pencereler."
+          },
+          "maxDepth": {
+            "type": "integer",
+            "description": "Maksimum derinlik (varsayılan 30).",
+            "default": 30
+          },
+          "bIncludeSourceLocations": {
+            "type": "boolean",
+            "description": "Her widget'ın C++'ta nerede oluşturulduğunu gösteren [src=File:Line] etiketlerini dahil et.",
+            "default": false
+          }
+        },
+        "required": [
+          "ref"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir Slate açılır kutusunda metin etiketine göre bir seçenek belirle.\nAçılır menüyü açar, eşleşen metni bulur ve tıklar.",
+      "name": "SlateInspectorToolset.SlateInspectorToolset.SelectOption",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "description": "Slate açılır kutusu referansı."
+          },
+          "value": {
+            "type": "string",
+            "description": "Seçilecek tam seçenek metni."
+          }
+        },
+        "required": [
+          "ref",
+          "value"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir Slate widget'ının veya aktif editör penceresinin ekran görüntüsünü al. Editör kullanıcı arayüzü için SceneTools.take_screenshot yerine\nbunu tercih et; SceneTools'u yalnızca 3D görünüm penceresi için kullan.",
+      "name": "SlateInspectorToolset.SlateInspectorToolset.Screenshot",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "description": "Slate widget referansı. Boş = Aktif pencere."
+          }
+        },
+        "required": [
+          "ref"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "title": "ToolsetImage",
+            "type": "object",
+            "properties": {
+              "mimeType": {
+                "type": "string",
+                "description": "Görselin kodlandığı format."
+              },
+              "data": {
+                "type": "string",
+                "description": "Base64 dizesi olarak kodlanmış görüntü verileri."
+              }
+            },
+            "required": [
+              "mimeType",
+              "data"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Şu anda odaklanılmış olan Slate widget'ında bir klavye tuşuna bas ve tuşu bırak.\nDeğiştirici öneklerini destekler: \"Ctrl+C\", \"Shift+1\".",
+      "name": "SlateInspectorToolset.SlateInspectorToolset.PressKey",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "İsteğe bağlı değiştiricilere sahip olan tuş adı, örn. \"Enter\", \"Ctrl+A\", \"Shift+Tab\"."
+          }
+        },
+        "required": [
+          "key"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Referanslarının sürekli olarak güncel (~100ms tikleme) tutulabilmesi için\nbir widget alt ağacına gözlemci kaydet.  Bunu, üzerinde çalışmak üzere olduğun pencerede\nveya panelde çağır. Bu, alt ağaçta görünen yeni widget'lara\notomatik olarak referans atanmasını sağlar.  İşin bittiğinde gözlemlemeyi bırak.\nSığ bir kök gözlemci (derinlik 0) üst düzey pencereleri zaten kapsar.",
+      "name": "SlateInspectorToolset.SlateInspectorToolset.Observe",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "description": "Gözlemlenecek kök widget referansı. Boş = tüm görünür pencereler."
+          },
+          "maxDepth": {
+            "type": "integer",
+            "description": "Kökten maksimum yürüme derinliği.",
+            "default": 30
+          }
+        },
+        "required": [
+          "ref"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Tüm aktif gözlemcileri hata ayıklama için bir JSON dizisi olarak listele.\nHer giriş; gözlemci tanımlayıcısını, kök gözlemci olup olmadığını,\nkök widget referansını (varsa), maksimum derinliği ve önbelleğe alınmış anlık görüntü boyutunu içerir.",
+      "name": "SlateInspectorToolset.SlateInspectorToolset.ListObservers",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir Slate widget'ının üzerine gelerek herhangi bir üzerine gelme durumunu veya araç ipucunu tetikle.",
+      "name": "SlateInspectorToolset.SlateInspectorToolset.Hover",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "description": "Slate widget referansı."
+          }
+        },
+        "required": [
+          "ref"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Aynı anda birden fazla Slate form alanını doldur.",
+      "name": "SlateInspectorToolset.SlateInspectorToolset.FillForm",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fields": {
+            "type": "array",
+            "items": {
+              "title": "SlateInspectorToolsetFormField",
+              "type": "object",
+              "properties": {
+                "ref": {
+                  "type": "string",
+                  "description": "Form alanı widget'ının referans tanımlayıcısı."
+                },
+                "value": {
+                  "type": "string",
+                  "description": "Ayarlanacak değer."
+                },
+                "fieldType": {
+                  "type": "string",
+                  "description": "Alan türü: \"textbox\", \"checkbox\" veya \"combobox\"."
+                }
+              },
+              "required": [
+                "ref",
+                "value",
+                "fieldType"
+              ]
+            },
+            "description": "FieldType değerinin \"textbox\", \"checkbox\" veya \"combobox\" olduğu {Ref, Value, FieldType} dizisi."
+          }
+        },
+        "required": [
+          "fields"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir Slate widget'ından diğerine sürükle (fare aşağı, hareket ettir, bırak).",
+      "name": "SlateInspectorToolset.SlateInspectorToolset.Drag",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "startRef": {
+            "type": "string",
+            "description": "Sürükleme kaynağı için Slate widget referansı."
+          },
+          "endRef": {
+            "type": "string",
+            "description": "Bırakma hedefi için Slate widget referansı."
+          },
+          "modifiers": {
+            "title": "SlateInspectorToolsetModifierKeys",
+            "description": "Sürükleme sırasında basılı tutulan değiştirici tuşları.",
+            "default": {
+              "bShift": false,
+              "bCtrl": false,
+              "bAlt": false,
+              "bCmd": false
+            },
+            "type": "object",
+            "properties": {
+              "bShift": {
+                "type": "boolean"
+              },
+              "bCtrl": {
+                "type": "boolean"
+              },
+              "bAlt": {
+                "type": "boolean"
+              },
+              "bCmd": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "bShift",
+              "bCtrl",
+              "bAlt",
+              "bCmd"
+            ]
+          }
+        },
+        "required": [
+          "startRef",
+          "endRef"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Referansıyla tanımlanan bir Slate widget'ına tıkla.",
+      "name": "SlateInspectorToolset.SlateInspectorToolset.Click",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "description": "Slate widget referansı."
+          },
+          "button": {
+            "type": "string",
+            "description": "\"Sol\", \"sağ\" veya \"orta\".",
+            "default": "left"
+          },
+          "doubleClick": {
+            "type": "boolean",
+            "description": "Çift tıklama için true.",
+            "default": false
+          },
+          "modifiers": {
+            "title": "SlateInspectorToolsetModifierKeys",
+            "description": "Tıklama sırasında basılı tutulan değiştirici tuşlar.",
+            "default": {
+              "bShift": false,
+              "bCtrl": false,
+              "bAlt": false,
+              "bCmd": false
+            },
+            "type": "object",
+            "properties": {
+              "bShift": {
+                "type": "boolean"
+              },
+              "bCtrl": {
+                "type": "boolean"
+              },
+              "bAlt": {
+                "type": "boolean"
+              },
+              "bCmd": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "bShift",
+              "bCtrl",
+              "bAlt",
+              "bCmd"
+            ]
+          }
+        },
+        "required": [
+          "ref"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    }
+  ]
+}

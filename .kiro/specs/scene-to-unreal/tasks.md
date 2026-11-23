@@ -1,0 +1,38 @@
+# Tasks: Scene contract → editable Unreal world
+
+- [x] 1. Create standalone UE 5.8.4 C++ project `unreal/SketchWorld`
+  - Build/Setup/Test/Play actions in `Scripts/mvp.ps1`; materials and Demo map via `Scripts/setup_demo.py`
+  - _Requirements: 2.1, 2.4_
+- [x] 2. Implement `FSketchSceneParser` with full validation
+  - Schema, units, revisions, world bounds, ids, type/material allow-lists, footprint, forbidden paths, MVP terrain/river rule
+  - _Requirements: 1.1–1.6_
+- [x] 3. Implement `ASketchEntity` geometry (terrain banks with real river gap, river surface without collision, house + separate roof, bridge deck)
+  - _Requirements: 2.1, 2.2, 2.3_
+- [x] 4. Implement `ASketchWorldBuilder` with material catalog, id map and signature-based updates
+  - Baseline 4 created; bridge 18 → 24 m revision: 0 created / 1 updated / 3 unchanged
+  - _Requirements: 2.4, 3.1, 3.3, 3.4, 3.5_
+- [x] 5. Preserve manual roof material and separate decor across unrelated revisions
+  - _Requirements: 4.1, 4.2_
+- [x] 6. Automation tests `ImportRevisionAndPreservation` and `BoundsScaleAndValidation`
+  - _Requirements: 1, 3, 4.1, 4.2, 2.5_
+- [x] 7. Real render capture and scripted walk probe over the bridge (X = 22 → 70 m, bridge contact, no airborne)
+  - _Requirements: 2.5_
+- [x] 8. Scale resolution `auto | paper | user` and map-frame mapping (`experiments/sketch_revision/pipeline.py`)
+  - 50 × 30 m from note; explicit user 100 × 60 m; conflict and missing-scale rejection unit tests
+  - _Requirements: 5.1–5.5_
+- [x] 9. Two drawings → revision: river 6 → 14 m updates river + terrain, keeps house/bridge ids and roof; `TwoDrawingsAndMeters` test
+  - _Requirements: 6.1, 6.2_
+- [x] 10. Python mirror of the parser + hook (`scripts/kiro_checks.py`, `.kiro/hooks/scene-contract-check.json`)
+  - _Requirements: 1.1–1.6_
+- [ ] 11. Mark crossing tests stale when river/bridge geometry changes and re-run them (link to `rl-playtest`)
+  - _Requirements: 6.3_
+- [ ] 12. Property-level override records (generated base vs user override) and explicit conflict UI
+  - _Requirements: 4.3_
+- [ ] 13. Transactional apply with rollback and undo
+  - _Requirements: 4.4_
+- [ ] 14. Extend contract: forest/river polygons, road centerline + width, house footprint + yaw, bridge endpoints, terrain height (schema_version 2; update parser and Python mirror together)
+  - _Requirements: 1, 2_
+- [ ] 15. Multiple objects of the same type: identity matching between drawings (type/position/shape/relations), ask the user on low confidence
+  - _Requirements: 3.1, 6.1_
+- [ ] 16. Persist and rediscover generated actors across editor sessions
+  - _Requirements: 3.1_

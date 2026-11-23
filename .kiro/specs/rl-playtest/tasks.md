@@ -1,0 +1,32 @@
+# Tasks: RL playtest character
+
+- [x] 1. Loopback TCP bridge in `USketchRLComponent`; fixed 4-frame steps; reset through scene builder; opt-in flag
+  - _Requirements: 1.1–1.4_
+- [x] 2. Red route extraction → ordered checkpoints (≤ 4 m, 1.25 m radius); reject branches/disconnected strokes; 5 tests
+  - _Requirements: 2.1_
+- [x] 3. Gymnasium `RouteEnv` + SB3 PPO pilot; save/reload checkpoint; random, untrained and scripted baselines; HTML replay report
+  - _Requirements: 2.2, 3.1, 4.3_
+- [x] 4. Narrow, broken bridge and changed route evaluations; bridge floor contact recorded
+  - _Requirements: 2.3, 4.4, 5.1_
+- [x] 5. Frozen-policy obstacle experiment with scripted and detour references (`experiments/rl_obstacle/`)
+  - _Requirements: 4.2, 4.4_
+- [x] 6. 16 horizontal ray sensors; exact weight transfer 15 → 31 inputs; variable-obstacle training; locked held-out split with hash; reactive sensor reference (`experiments/rl_sensor/`)
+  - _Requirements: 3.2, 4.1, 4.2_
+- [x] 7. Bounded reward profiles balanced/safe/fast (only balanced trained)
+  - _Requirements: 3.3_
+- [ ] 8. Explicit bridge checkpoint sequence entry → deck → exit in the result schema
+  - _Requirements: 2.3_
+- [ ] 9. Turning and jumping actions; multiple training seeds
+  - _Requirements: 6.1_
+- [ ] 10. Train/test on worlds generated from different drawings; new pre-locked held-out set
+  - _Requirements: 6.1, 6.3, 4.1_
+- [ ] 11. After a scene revision, re-run affected crossing tests automatically and show before/after
+  - _Requirements: 6.2_
+- [ ] 12. Measure VRAM/CPU/RAM with Unreal + model + training running together
+  - _Requirements: 1.1_
+- [ ] 13. Product controllers `ppo_jump`, `reactive_jump`, `both_jump`; fixture `gap_bridge.json`; real playtests in `experiments/rl_product_jump/`; Studio-default rule applied and recorded
+  - _Requirements: R-17.1, R-17.2_
+- [ ] 14. Goal-only exploration: GoalEnv, worlds with a too-short drawn bridge and a second good bridge, held-out seeds 940000..940039 written and hashed before training
+  - _Requirements: R-17.3–R-17.5_
+- [ ] 15. Train 3 seeds × 262,144 steps; evaluate against route-following and goal-only references; README, RESULTS.html, evaluation.json
+  - _Requirements: R-17.6_

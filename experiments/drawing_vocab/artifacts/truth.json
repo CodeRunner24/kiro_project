@@ -1,0 +1,225 @@
+{
+  "note": "code-drawn synthetic image (not a hand drawing or photo); bboxes in meters [x0, y0, x1, y1]",
+  "world_size_m": [
+    60.0,
+    40.0
+  ],
+  "image_size_px": [
+    1000,
+    750
+  ],
+  "objects": [
+    {
+      "type": "river",
+      "bbox_m": [
+        27.0,
+        0.0,
+        33.0,
+        40.0
+      ]
+    },
+    {
+      "type": "forest",
+      "bbox_m": [
+        3.06,
+        3.04,
+        17.04,
+        13.013
+      ],
+      "mask": "truth_forest.png"
+    },
+    {
+      "type": "meadow",
+      "bbox_m": [
+        37.02,
+        26.987,
+        53.04,
+        35.04
+      ],
+      "mask": "truth_meadow.png"
+    },
+    {
+      "type": "bridge",
+      "bbox_m": [
+        24.0,
+        18.507,
+        36.0,
+        21.493
+      ]
+    },
+    {
+      "type": "house",
+      "bbox_m": [
+        42.18,
+        5.493,
+        47.82,
+        10.507
+      ]
+    },
+    {
+      "type": "windmill",
+      "bbox_m": [
+        37.92,
+        11.147,
+        42.12,
+        15.093
+      ]
+    },
+    {
+      "type": "tent",
+      "bbox_m": [
+        19.44,
+        25.867,
+        22.56,
+        28.107
+      ]
+    },
+    {
+      "type": "tent",
+      "bbox_m": [
+        22.92,
+        29.867,
+        26.04,
+        32.107
+      ]
+    },
+    {
+      "type": "campfire",
+      "bbox_m": [
+        21.42,
+        34.933,
+        23.58,
+        36.107
+      ]
+    },
+    {
+      "type": "well",
+      "bbox_m": [
+        18.72,
+        7.893,
+        21.24,
+        10.133
+      ]
+    },
+    {
+      "type": "lamp",
+      "bbox_m": [
+        21.48,
+        15.733,
+        22.56,
+        17.707
+      ]
+    },
+    {
+      "type": "lamp",
+      "bbox_m": [
+        37.44,
+        21.813,
+        38.52,
+        23.787
+      ]
+    },
+    {
+      "type": "lamp",
+      "bbox_m": [
+        49.44,
+        21.813,
+        50.52,
+        23.787
+      ]
+    },
+    {
+      "type": "shrine",
+      "bbox_m": [
+        54.66,
+        10.773,
+        57.24,
+        12.96
+      ],
+      "label": "shrine"
+    }
+  ],
+  "route_m": [
+    [
+      3,
+      20
+    ],
+    [
+      57,
+      20
+    ]
+  ],
+  "legend": {
+    "bbox_px": [
+      17,
+      553,
+      320,
+      741
+    ],
+    "entries": [
+      {
+        "label": "windmill",
+        "symbol_bbox_px": [
+          31,
+          590,
+          55,
+          616
+        ]
+      },
+      {
+        "label": "tent",
+        "symbol_bbox_px": [
+          28,
+          635,
+          58,
+          659
+        ]
+      },
+      {
+        "label": "campfire",
+        "symbol_bbox_px": [
+          33,
+          675,
+          53,
+          689
+        ]
+      },
+      {
+        "label": "well",
+        "symbol_bbox_px": [
+          31,
+          706,
+          55,
+          730
+        ]
+      },
+      {
+        "label": "lamp",
+        "symbol_bbox_px": [
+          188,
+          597,
+          198,
+          618
+        ]
+      },
+      {
+        "label": "meadow",
+        "symbol_bbox_px": [
+          177,
+          634,
+          210,
+          660
+        ]
+      },
+      {
+        "label": "shrine",
+        "symbol_bbox_px": [
+          180,
+          669,
+          205,
+          692
+        ]
+      }
+    ]
+  }
+}

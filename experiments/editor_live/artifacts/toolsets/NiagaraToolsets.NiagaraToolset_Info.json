@@ -1,0 +1,44 @@
+{
+  "name": "NiagaraToolsets.NiagaraToolset_Info",
+  "version": "1.0",
+  "description": "Genel Niagara bilgileri ve rehberliği için Niagara araç takımı.\n\nŞunları sağlar:\n- Enum değeri aramaları\n- Genel kullanım bilgileri\n\nNiagara türleri hakkında bağlama ihtiyacın olduğunda bu fonksiyonları çağır.",
+  "tools": [
+    {
+      "description": "Bir UEnum ve onun tüm değerleri hakkında bilgi döndürür.\nGeçerli değerleri görmek için bir UEnum türüyle çalışırken bunu HER ZAMAN çağır.",
+      "name": "NiagaraToolsets.NiagaraToolset_Info.UEnum_Info",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "enum": {
+            "type": "object",
+            "title": "/Script/CoreUObject.Enum",
+            "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "enum"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    }
+  ]
+}

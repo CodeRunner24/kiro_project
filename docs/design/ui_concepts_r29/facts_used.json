@@ -1,0 +1,161 @@
+{
+  "r2 walking ppo (learned) success": {
+    "value": "0/10 runs, seed 0",
+    "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/status.json",
+    "pointer": "/aggregate/0/label"
+  },
+  "r2 walking reactive (hand-written reference, not RL) success": {
+    "value": "0/10 runs, seed 0",
+    "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/status.json",
+    "pointer": "/aggregate/1/label"
+  },
+  "r2 walking ppo first fall: last floor": {
+    "value": "terrain_1",
+    "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/result.json",
+    "pointer": "/summary/0/fall_points/0/last_floor"
+  },
+  "r2 walking ppo first fall: fell into": {
+    "value": "river_1",
+    "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/result.json",
+    "pointer": "/summary/0/fall_points/0/fell_into"
+  },
+  "r2 ppo_jump (learned) success": {
+    "value": "6/10 runs, seed 0",
+    "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json",
+    "pointer": "/summary/0/label"
+  },
+  "r2 reactive_jump (hand-written reference, not RL) success": {
+    "value": "5/10 runs, seed 0",
+    "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json",
+    "pointer": "/summary/1/label"
+  },
+  "r2 ppo_jump first fall: last floor": {
+    "value": "bridge_1",
+    "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json",
+    "pointer": "/summary/0/fall_points/0/last_floor"
+  },
+  "r2 start jitter radius m": {
+    "value": 0.5,
+    "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json",
+    "pointer": "/metadata/jitter_radius_m"
+  },
+  "river_1 width before revision m": {
+    "value": 6.78,
+    "file": "experiments/report_drawing_2/artifacts/revision_b/loop.json",
+    "pointer": "/3/result/updated/0/changes/size_m/before/0"
+  },
+  "river_1 width after revision m": {
+    "value": 18.72,
+    "file": "experiments/report_drawing_2/artifacts/revision_b/loop.json",
+    "pointer": "/3/result/updated/0/changes/size_m/after/0"
+  },
+  "r2 bridge west end over land m": {
+    "value": -2.199,
+    "file": "experiments/report_drawing_2/artifacts/revision_b/loop.json",
+    "pointer": "/3/result/bridge_checks_after/0/west_end_over_land_m"
+  },
+  "r2 bridge east end over land m": {
+    "value": -2.979,
+    "file": "experiments/report_drawing_2/artifacts/revision_b/loop.json",
+    "pointer": "/3/result/bridge_checks_after/0/east_end_over_land_m"
+  },
+  "bridge_1 length before fix m": {
+    "value": 13.541,
+    "file": "experiments/report_drawing_2/artifacts/revision_b/loop.json",
+    "pointer": "/5/result/updated/0/changes/size_m/before/0"
+  },
+  "bridge_1 length after fix m": {
+    "value": 24.5,
+    "file": "experiments/report_drawing_2/artifacts/revision_b/loop.json",
+    "pointer": "/5/result/updated/0/changes/size_m/after/0"
+  },
+  "r3 bridge west end over land m": {
+    "value": 3.28,
+    "file": "experiments/report_drawing_2/artifacts/revision_b/loop.json",
+    "pointer": "/5/result/bridge_checks_after/0/west_end_over_land_m"
+  },
+  "r3 bridge east end over land m": {
+    "value": 2.5,
+    "file": "experiments/report_drawing_2/artifacts/revision_b/loop.json",
+    "pointer": "/5/result/bridge_checks_after/0/east_end_over_land_m"
+  },
+  "r3 single walking run ppo result": {
+    "value": "success",
+    "file": "experiments/report_drawing_2/artifacts/revision_b/loop.json",
+    "pointer": "/6/result/0/result"
+  },
+  "r3 single walking run reactive result": {
+    "value": "success",
+    "file": "experiments/report_drawing_2/artifacts/revision_b/loop.json",
+    "pointer": "/6/result/1/result"
+  },
+  "r3 single walking run ppo floors": {
+    "value": [
+      "terrain_1",
+      "bridge_1",
+      "terrain_1"
+    ],
+    "file": "experiments/report_drawing_2/artifacts/revision_b/loop.json",
+    "pointer": "/6/result/0/floor_sequence"
+  },
+  "r3 ppo_jump (learned) success": {
+    "value": "10/10 runs, seed 0",
+    "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/result.json",
+    "pointer": "/summary/0/label"
+  },
+  "r3 reactive_jump (hand-written reference, not RL) success": {
+    "value": "10/10 runs, seed 0",
+    "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/result.json",
+    "pointer": "/summary/1/label"
+  },
+  "video r2 result": {
+    "value": "fall",
+    "file": "experiments/rl_video_character/artifacts/revb_r2_wide_river/record.json",
+    "pointer": "/result"
+  },
+  "video r2 simulated s": {
+    "value": 3.73,
+    "file": "experiments/rl_video_character/artifacts/revb_r2_wide_river/record.json",
+    "pointer": "/simulation_s"
+  },
+  "video r3 result": {
+    "value": "success",
+    "file": "experiments/rl_video_character/artifacts/revb_r3_bridge_fixed/record.json",
+    "pointer": "/result"
+  },
+  "video r3 simulated s": {
+    "value": 10.0,
+    "file": "experiments/rl_video_character/artifacts/revb_r3_bridge_fixed/record.json",
+    "pointer": "/simulation_s"
+  },
+  "drawing 2 synthetic": {
+    "value": true,
+    "file": "experiments/report_drawing_2/artifacts/scene.json",
+    "pointer": "/source_image/synthetic_image"
+  },
+  "size note read by Gemma": {
+    "value": "WORLD: 60 m x 40 m",
+    "file": "experiments/report_drawing_2/artifacts/gemma.parsed.json",
+    "pointer": "/dimension_text"
+  },
+  "house_1 material kept after the revision": {
+    "value": "stone",
+    "file": "experiments/report_drawing_2/artifacts/revision_b/loop.json",
+    "pointer": "/7/result"
+  },
+  "t_j2 created_at (epoch s)": {
+    "value": 1795091772.5815873,
+    "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/status.json",
+    "pointer": "/created_at"
+  },
+  "t_w2 created_at (epoch s)": {
+    "value": 1795096504.6891575,
+    "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/status.json",
+    "pointer": "/created_at"
+  },
+  "t_j3 created_at (epoch s)": {
+    "value": 1795091787.6328042,
+    "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/status.json",
+    "pointer": "/created_at"
+  }
+}

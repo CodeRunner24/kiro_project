@@ -1,0 +1,200 @@
+{
+  "name": "GameFeaturesToolset.GameFeaturesToolset",
+  "version": "1.0",
+  "description": "Oyun özelliği eklentilerini listeleme, etkinleştirme ve devre dışı bırakma araçları sağlar.",
+  "tools": [
+    {
+      "description": "Oyun özelliği eklentisinin devre dışı bırakılmasını talep eder.\nDevre dışı bırakma talebi başarıyla gönderildiyse true değerini döndürür. Gerçek devre dışı bırakma\neşzamansız olarak gerçekleşir. Tamamlanmayı onaylamak için GetGameFeatureState()'i yokla.\nAlt sistem kullanılamıyorsa veya eklenti bulunamadıysa bir hata tetikler.",
+      "name": "GameFeaturesToolset.GameFeaturesToolset.RequestDeactivateGameFeature",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pluginName": {
+            "type": "string",
+            "description": "GFP'nin adı."
+          }
+        },
+        "required": [
+          "pluginName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "İstek gönderildiyse true."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Oyun özelliği eklentisinin etkinleştirilmesini talep eder.\nAktivasyon talebi başarıyla gönderildiyse true değerini döndürür. Gerçek etkinleştirme eşzamansız\nolarak gerçekleşir. Tamamlanmayı onaylamak için GetGameFeatureState() veya\nIsGameFeatureActive() fonksiyonlarını yokla. Alt sistem kullanılamıyorsa veya eklenti\nbulunamadıysa bir hata tetikler.",
+      "name": "GameFeaturesToolset.GameFeaturesToolset.RequestActivateGameFeature",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pluginName": {
+            "type": "string",
+            "description": "GFP'nin adı."
+          }
+        },
+        "required": [
+          "pluginName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "İstek gönderildiyse true."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Etkinleştirilmiş tüm oyun özelliği eklentilerini ada göre sıralar. Etkin eklentiler, bir eklentinin oyun özelliği\neklentisi olup olmadığını belirlemenin ötesinde oyun özellikleri sistemi tarafından bilinen tek eklentilerdir.\nGenel eklenti etkinleştirme/devre dışı bırakma görevlerini yapmak için eklentiler araç takımını kullan.",
+      "name": "GameFeaturesToolset.GameFeaturesToolset.ListEnabledGameFeaturePlugins",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Etkin tüm oyun özelliği eklentilerinin sıralanmış adları."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Ada göre sıralanmış bulunan tüm oyun özelliği eklentilerini listeler. Etkinleştirilmiş ve devre dışı bırakılmış\neklentileri içerir. Yalnızca etkinleştirilmiş eklentiler, eklentinin bir oyun özelliği eklentisi olup olmadığının belirlenmesinin ötesinde\noyun özelliği sistemi tarafından bilinir.\nGenel eklenti etkinleştirme/devre dışı bırakma görevlerini yapmak için eklentiler araç takımını kullan.",
+      "name": "GameFeaturesToolset.GameFeaturesToolset.ListDiscoveredGameFeaturePlugins",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Keşfedilen tüm oyun özelliği eklentilerinin sıralanmış adları."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Eklentinin bir oyun özelliği eklentisi olup olmadığını döndür. Eklenti yöneticisi tarafından bu\nadda bir eklenti bulunamazsa hata verir.",
+      "name": "GameFeaturesToolset.GameFeaturesToolset.IsGameFeaturePlugin",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pluginName": {
+            "type": "string",
+            "description": "Eklentinin adı."
+          }
+        },
+        "required": [
+          "pluginName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "Eklenti bir oyun özelliği eklentisiyse true döndürür."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Oyun özelliği eklentisinin aktif olup olmadığını kontrol eder. Alt sistem kullanılamıyorsa veya eklenti\nbulunamadıysa bir hata tetikler.\nEklenti etkin değilken geçerli duruma ihtiyacın varsa GetGameFeatureState'i kullan.",
+      "name": "GameFeaturesToolset.GameFeaturesToolset.IsGameFeatureActive",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pluginName": {
+            "type": "string",
+            "description": "Oyun özelliği eklentisinin adı."
+          }
+        },
+        "required": [
+          "pluginName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "Oyun özelliği eklentisi aktifse true."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir oyun özelliği eklentisinin geçerli durumunu alır.",
+      "name": "GameFeaturesToolset.GameFeaturesToolset.GetGameFeatureState",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pluginName": {
+            "type": "string",
+            "description": "Oyun özelliği eklentisinin adı."
+          }
+        },
+        "required": [
+          "pluginName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "title": "EPluginToolsetGFPState",
+            "enum": [
+              "Uninitialized",
+              "Installed",
+              "Registered",
+              "Loaded",
+              "Active",
+              "Unknown"
+            ],
+            "description": "Basitleştirilmiş durum enum'u. Alt sistem kullanılamıyorsa veya eklenti bulunamadıysa bir hata tetikler."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    }
+  ]
+}

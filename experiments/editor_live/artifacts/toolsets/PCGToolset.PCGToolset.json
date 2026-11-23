@@ -1,0 +1,1989 @@
+{
+  "name": "PCGToolset.PCGToolset",
+  "version": "1.0",
+  "description": "PCG grafikleri oluşturmak ve değiştirmek için araç seti.",
+  "tools": [
+    {
+      "description": "Parametrelerini ve/veya başlığını değiştirerek bir düğümü günceller.",
+      "name": "PCGToolset.PCGToolset.UpdateNode",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "node": {
+            "type": "object",
+            "title": "/Script/PCG.PCGNode",
+            "description": "Değiştirilecek düğüm.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "jsonParams": {
+            "type": "string",
+            "description": "Geçersiz kılınacak parametrelerin sözlüğünü temsil eden Json dizesi. İsteğe bağlı. Varsayılan olarak boştur. Yalnızca varsayılan olmayan parametrelerin dahil edilmesi gerekir."
+          },
+          "nodeTitle": {
+            "type": "string",
+            "description": "Düğümün ekran başlığı. İsteğe bağlı. Varsayılan olarak boştur. Boşsa eski başlık korunur."
+          }
+        },
+        "required": [
+          "node",
+          "jsonParams",
+          "nodeTitle"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "Başarıyı/başarısızlığı belirten boole değeri."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Mevcut bir yorum kutusunu yeni düğümler ve değerle günceller.\n Not: Düğümlerin sınırlama kutusu başka düğümler içeriyorsa bunlar yoruma dahil edilir.",
+      "name": "PCGToolset.PCGToolset.UpdateCommentBox",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph": {
+            "type": "object",
+            "title": "/Script/PCG.PCGGraph",
+            "description": "Yorum eklenecek grafik.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "commentId": {
+            "type": "string",
+            "description": "Güncellenecek yorumun benzersiz kimliği."
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "title": "/Script/PCG.PCGNode",
+              "properties": {
+                "refPath": {
+                  "type": "string",
+                  "description": "Yumuşak yol dizesi olarak depolanan referans."
+                }
+              },
+              "required": [
+                "refPath"
+              ]
+            },
+            "description": "Yorum kutusuna eklenecek düğümlerin listesi. Boşsa kutu mevcut boyutlarını koruyacaktır."
+          },
+          "comment": {
+            "type": "string",
+            "description": "Yorum kutusuna yerleştirilecek yeni yorum. Boşsa metni olduğu gibi tutacaktır. Varsayılan olarak boştur.",
+            "default": "/**\n\t * Updates an existing comment box with new nodes and value. \n\t *  Note: If the bounding box of the nodes include other nodes, they will be included in the comment.\n\t *\n\t * @param Graph - Graph to add comment to.\n\t * @param CommentId - The unique id of the comment to update.\n\t * @param Nodes - The list of nodes to include in the comment box. If empty, the box will keep its current dimensions.\n\t * @param Comment - The new comment to put on the comment box. If empty, will keep the same text as it was. Default is empty.\n\t * @param Color - The color of the comment box. Defaults to White\n\t * @return boolean representing success/failed\n\t */"
+          },
+          "color": {
+            "type": "object",
+            "title": "LinearColor",
+            "properties": {
+              "r": {
+                "type": "number",
+                "minimum": 0
+              },
+              "g": {
+                "type": "number",
+                "minimum": 0
+              },
+              "b": {
+                "type": "number",
+                "minimum": 0
+              },
+              "a": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "r",
+              "g",
+              "b",
+              "a"
+            ],
+            "description": "Yorum kutusunun rengi. Varsayılan olarak beyazdır.",
+            "default": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            }
+          }
+        },
+        "required": [
+          "graph",
+          "commentId",
+          "nodes"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "Başarıyı/başarısızlığı belirten boole değeri."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Sahnede, isteğe bağlı olarak grafik parametresi geçersiz kılmalarıyla birlikte ilişkili grafik örneğiyle bir PCG üç boyutlu alanı ortaya çıkarır.",
+      "name": "PCGToolset.PCGToolset.SpawnGraphInstance",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph": {
+            "type": "object",
+            "title": "/Script/PCG.PCGGraph",
+            "description": "Bir örneği ortaya çıkarılacak PCG grafiği.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "Sahnede ortaya çıkarılacak PCGVolume aktörünün adı."
+          },
+          "transform": {
+            "type": "object",
+            "title": "ToolsetTransform",
+            "description": "Yeni PCGVolume aktörü için kullanılacak dönüşüm. Aksini gerektiren bir neden yoksa başlangıç noktasına yerleştir ve varsayılan scale3D değerini kullan. {\"x\": 25,\"y\": 25,\"z\": 10}",
+            "properties": {
+              "location": {
+                "description": "Dünya alanı konumu.",
+                "title": "Vector",
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "z": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "z"
+                ]
+              },
+              "rotation": {
+                "description": "Dünya alanı dönüşü.",
+                "title": "Rotator",
+                "type": "object",
+                "properties": {
+                  "pitch": {
+                    "type": "number",
+                    "description": "Y ekseni çevresindeki aralık (derece)."
+                  },
+                  "yaw": {
+                    "type": "number",
+                    "description": "Z ekseni çevresindeki sapma (derece)."
+                  },
+                  "roll": {
+                    "type": "number",
+                    "description": "X ekseni çevresindeki dönüş (derece)."
+                  }
+                },
+                "required": [
+                  "pitch",
+                  "yaw",
+                  "roll"
+                ]
+              },
+              "scale": {
+                "description": "Ölçek.",
+                "title": "Vector",
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "z": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "z"
+                ]
+              }
+            }
+          },
+          "jsonParams": {
+            "type": "string",
+            "description": "(Optional) Ayarlanacak parametreler için JsonObject’i temsil eden JSON dizesi. Şu formatta OLMALIDIR: {{\"property_1_name\": \"property_1_value\"}, ...} Ayarlanmazsa grafik parametreleri için varsayılan değerler kullanılır."
+          }
+        },
+        "required": [
+          "graph",
+          "name",
+          "transform",
+          "jsonParams"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "title": "PCGGraphInstanceInfo",
+            "description": "Oluşturulan aktörün ve karşılık gelen grafik örneğinin bilgilerini içeren UStruct.",
+            "type": "object",
+            "properties": {
+              "actor": {
+                "type": "object",
+                "title": "/Script/PCG.PCGVolume",
+                "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "graph": {
+                "type": "object",
+                "title": "/Script/PCG.PCGGraph",
+                "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              }
+            },
+            "required": [
+              "actor",
+              "graph"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Belirtilen düğümdeki yorumu değiştir.",
+      "name": "PCGToolset.PCGToolset.SetNodeComment",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "node": {
+            "type": "object",
+            "title": "/Script/PCG.PCGNode",
+            "description": "Yorumun ayarlanacağı düğüm.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "nodeComment": {
+            "type": "string",
+            "description": "Düğüme eklenen yorum."
+          }
+        },
+        "required": [
+          "node",
+          "nodeComment"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "İşlemin başarılı/başarısız olduğunu belirten boole değeri."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Belirli bir PCG grafiğine bir veya daha fazla grafik kullanıcı parametresi ekler, böylece bunlar grafik örneği başına geçersiz kılınabilir.",
+      "name": "PCGToolset.PCGToolset.SetGraphParams",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph": {
+            "type": "object",
+            "title": "/Script/PCG.PCGGraph",
+            "description": "Grafik parametresinin ekleneceği grafik.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "params": {
+            "type": "array",
+            "items": {
+              "title": "PCGParamDefinition",
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "title": "EPCGMetadataTypes",
+                  "enum": [
+                    "Float",
+                    "Double",
+                    "Integer32",
+                    "Integer64",
+                    "Vector2",
+                    "Vector",
+                    "Vector4",
+                    "Quaternion",
+                    "Transform",
+                    "String",
+                    "Boolean",
+                    "Rotator",
+                    "Name",
+                    "SoftObjectPath",
+                    "SoftClassPath",
+                    "EndLegacyTypes",
+                    "Byte",
+                    "Text",
+                    "Enum",
+                    "Struct",
+                    "Object",
+                    "SoftObject",
+                    "Class",
+                    "SoftClass",
+                    "Count",
+                    "Unknown"
+                  ]
+                },
+                "description": {
+                  "type": "string"
+                },
+                "containerType": {
+                  "type": "string",
+                  "title": "EPropertyBagContainerType",
+                  "enum": [
+                    "None",
+                    "Array",
+                    "Set",
+                    "Map",
+                    "Count"
+                  ]
+                },
+                "defaultValueJson": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "type",
+                "description",
+                "containerType",
+                "defaultValueJson"
+              ]
+            },
+            "description": "TArray<FPCGParamDefinition> Ad, Tür, Açıklama, ContainerType (isteğe bağlı) ve DefaultValueJson (isteğe bağlı) için UStruct dizisi. Kullanıcı açıkça özel varsayılan değerler istiyorsa DefaultValueJson AYARLANMALIDIR, aksi takdirde standart UE varsayılan değerleri için DefaultValueJson ATLANIR!"
+          }
+        },
+        "required": [
+          "graph",
+          "params"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "Başarıyı/başarısızlığı belirten boole."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Belirli bir aktörün grafik örneği parametrelerini ayarlar, aktörün bir grafik örneği OLMALIDIR.",
+      "name": "PCGToolset.PCGToolset.SetGraphInstanceParams",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pCGVolume": {
+            "type": "object",
+            "title": "/Script/PCG.PCGVolume",
+            "description": "Grafik örneği parametrelerinin ayarlanacağı aktör.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "jsonParams": {
+            "type": "string",
+            "description": "Ayarlanacak parametreler için JsonObject’i temsil eden JSON dizesi. Şu formatta OLMALIDIR: {{\"property_1_name\": \"property_1_value\"}, ...}"
+          }
+        },
+        "required": [
+          "pCGVolume",
+          "jsonParams"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "Başarıyı/başarısızlığı belirten boole."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir PCGGraph'ın açıklamasını ayarla.",
+      "name": "PCGToolset.PCGToolset.SetGraphDescription",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph": {
+            "type": "object",
+            "title": "/Script/PCG.PCGGraph",
+            "description": "Açıklaması ayarlanacak grafik.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "Grafiğin yeni açıklaması."
+          }
+        },
+        "required": [
+          "graph",
+          "description"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "Başarıyı/başarısızlığı belirten boole."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Belirtilen grafik örneği parametrelerini grafiğin varsayılan değerlerine geri döndürür. Aktörün bir grafik örneği OLMALIDIR.",
+      "name": "PCGToolset.PCGToolset.ResetGraphInstanceParams",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pCGVolume": {
+            "type": "object",
+            "title": "/Script/PCG.PCGVolume",
+            "description": "Grafik örneği parametrelerinin sıfırlanacağı aktör.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "paramNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Sıfırlanacak parametrelerin adları."
+          }
+        },
+        "required": [
+          "pCGVolume",
+          "paramNames"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "İşlemin başarılı/başarısız olduğunu belirten boole değeri."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Düğümün konumunu değiştir.",
+      "name": "PCGToolset.PCGToolset.RepositionNode",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "node": {
+            "type": "object",
+            "title": "/Script/PCG.PCGNode",
+            "description": "Konumu değiştirecek düğüm.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "xPositionIdx": {
+            "type": "integer",
+            "description": "Düğümün editördeki konumunun X koordinatı."
+          },
+          "yPositionIdx": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "node",
+          "xPositionIdx",
+          "yPositionIdx"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "İşlemin başarılı/başarısız olduğunu belirten boole değeri."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Düğümü grafikten kaldırır, düğüme bağlı kenarları da kaldırır.",
+      "name": "PCGToolset.PCGToolset.RemoveNode",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph": {
+            "type": "object",
+            "title": "/Script/PCG.PCGGraph",
+            "description": "Düğümün kaldırılacağı grafik.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "node": {
+            "type": "object",
+            "title": "/Script/PCG.PCGNode",
+            "description": "Kaldırılacak düğüm.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "graph",
+          "node"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "İşlemin başarılı/başarısız olduğunu belirten boole değeri."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Belirli bir PCG grafiğinden grafik parametrelerini kaldırır, böylece bunlar artık geçersiz kılınamaz.",
+      "name": "PCGToolset.PCGToolset.RemoveGraphParams",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph": {
+            "type": "object",
+            "title": "/Script/PCG.PCGGraph",
+            "description": "Grafik parametrelerinin kaldırılacağı grafik.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "paramNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Kaldırılacak mevcut parametre adlarının dizisi."
+          }
+        },
+        "required": [
+          "graph",
+          "paramNames"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "İşlemin başarılı/başarısız olduğunu belirten boole değeri."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Grafikten bir yorum kutusu düğümünü kaldırır. İçerdiği düğümleri etkilemez.",
+      "name": "PCGToolset.PCGToolset.RemoveCommentBox",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph": {
+            "type": "object",
+            "title": "/Script/PCG.PCGGraph",
+            "description": "Yorumun kaldırılacağı grafik.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "commentId": {
+            "type": "string",
+            "description": "Kaldırılacak yorumun benzersiz kimliği."
+          }
+        },
+        "required": [
+          "graph",
+          "commentId"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "İşlemin başarılı/başarısız olduğunu belirten boole değeri."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Mevcut yerel PCG düğüm türü adlarının bir listesini döndürür.",
+      "name": "PCGToolset.PCGToolset.ListNativeNodes",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bCommonOnly": {
+            "type": "boolean",
+            "description": "Yalnızca yaygın olarak kullanılan yerel düğümlerin döndürülüp döndürülmeyeceğini belirtir. Kullanıcı özellikle isterse yalnızca bCommonOnly = false kullan.",
+            "default": true
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Yerel düğüm türü adlarının dizisi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Sahnedeki bir PCG grafiği örneğine sahip tüm aktörleri alır.",
+      "name": "PCGToolset.PCGToolset.ListGraphInstances",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "title": "PCGGraphInstanceInfo",
+              "type": "object",
+              "properties": {
+                "actor": {
+                  "type": "object",
+                  "title": "/Script/PCG.PCGVolume",
+                  "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+                  "properties": {
+                    "refPath": {
+                      "type": "string",
+                      "description": "Yumuşak yol dizesi olarak depolanan referans."
+                    }
+                  },
+                  "required": [
+                    "refPath"
+                  ]
+                },
+                "graph": {
+                  "type": "object",
+                  "title": "/Script/PCG.PCGGraph",
+                  "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+                  "properties": {
+                    "refPath": {
+                      "type": "string",
+                      "description": "Yumuşak yol dizesi olarak depolanan referans."
+                    }
+                  },
+                  "required": [
+                    "refPath"
+                  ]
+                }
+              },
+              "required": [
+                "actor",
+                "graph"
+              ]
+            },
+            "description": "Bir grafik örneğine sahip tüm aktörler için FPCGGraphInstanceInfo dizisi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Alt grafik yerel düğümü ile kullanılabilecek PCG grafiklerini listeler. Alt grafik yerel düğümü ile sadece\nbu grafikler kullanılmalıdır.",
+      "name": "PCGToolset.PCGToolset.ListAvailableSubgraphs",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Alt grafik yerel düğümüyle kullanılabilecek grafik öğe yollarının dizisi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Ad, konum ve tüm parametre değerleri dahil olmak üzere düğüm ayrıntılarını döndürür.",
+      "name": "PCGToolset.PCGToolset.GetNodeInfo",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "node": {
+            "type": "object",
+            "title": "/Script/PCG.PCGNode",
+            "description": "Bilgi alınacak düğüm.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "node"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "title": "PCGNodeInfo",
+            "description": "Ad, konum, tür ve parametre geçersiz kılmaları dahil olmak üzere düğüm ayrıntılarını içeren FPCGNodeInfo.",
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "position": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "bEnabled": {
+                "type": "boolean"
+              },
+              "comment": {
+                "type": "string"
+              },
+              "nodeType": {
+                "type": "string"
+              },
+              "paramOverrides": {
+                "type": "object",
+                "title": "FInstancedPropertyBag"
+              }
+            },
+            "required": [
+              "name",
+              "path",
+              "position",
+              "title",
+              "bEnabled",
+              "comment",
+              "nodeType",
+              "paramOverrides"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Son grafik yürütmesinden belirli bir düğümün çıktı verilerinin bir JSON veri görünümünü döndürür.\nİlk çağrıda denetimi etkinleştirir, böylece gelecekteki ExecuteGraphInstance çağrıları düğüm başına verileri depolar.\nDenetim verisi mevcut değilse yeniden yürütme istemi içeren bir hata döndürür.\n\nÖNEMLİ: Denetleme durumu, grafik öğesi düzeyinde paylaşılır. Birden fazla aktör aynı\ngrafiği kullanıyorsa bu aracı (ve ExecuteGraphInstance’ı) aynı anda yalnızca bir aktör üzerinde ÇAĞIRMALISIN.\nBir sonraki aktörü çağırmadan önce her çağrının tamamen tamamlanmasını bekle. Aynı grafiği paylaşan\naktörler üzerinde eşzamanlı çağrılar donmaya neden olur.",
+      "name": "PCGToolset.PCGToolset.GetNodeDataView",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pCGVolume": {
+            "type": "object",
+            "title": "/Script/PCG.PCGVolume",
+            "description": "Grafiği yürütülen PCG üç boyutlu alanı.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "node": {
+            "type": "object",
+            "title": "/Script/PCG.PCGNode",
+            "description": "Çıktısı denetlenecek düğüm.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "pinLabel": {
+            "type": "string",
+            "description": "Okunacak çıktı pini etiketi. Varsayılan olarak \"Out\".",
+            "default": "Out"
+          },
+          "attributeName": {
+            "type": "string",
+            "description": "Tek bir özniteliğe/özelliğe yönelik filtre (örn. \"$Position\", \"$Density\", \"MyCustomAttr\"). Boş = tüm öznitelikler."
+          },
+          "startIndex": {
+            "type": "integer",
+            "description": "Eleman aralığı başlangıcı, kapsayıcı, 0 tabanlı. Varsayılan 0.",
+            "default": 0
+          },
+          "endIndex": {
+            "type": "integer",
+            "description": "Eleman aralığı sonu, dışlayıcı. -1, tüm elemanlar anlamına gelir (Python dilimleme kuralı). Varsayılan: -1.",
+            "default": -1
+          }
+        },
+        "required": [
+          "pCGVolume",
+          "node",
+          "attributeName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "description": "Veri görünümü içeriğini içeren JSON dizesi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Girdi/çıktı pinleri, parametreler ve bunların türleri dahil olmak üzere bir\nPCG düğüm türü için şemayı döndürür.",
+      "name": "PCGToolset.PCGToolset.GetNativeNodeSchema",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "nodeName": {
+            "type": "string",
+            "description": "Düğüm adı."
+          }
+        },
+        "required": [
+          "nodeName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "title": "PCGNativeNodeSchema",
+            "description": "Düğüm adı, açıklama, özellik şeması (JSON), girdi/çıktı pinleri ile birlikte FPCGNativeNodeSchema.",
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "propertiesSchema": {
+                "type": "string"
+              },
+              "inputPins": {
+                "type": "array",
+                "items": {
+                  "title": "PCGPinInfo",
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "type",
+                    "description"
+                  ]
+                }
+              },
+              "outputPins": {
+                "type": "array",
+                "items": {
+                  "title": "PCGPinInfo",
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "type",
+                    "description"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "name",
+              "description",
+              "propertiesSchema",
+              "inputPins",
+              "outputPins"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Tüm düğümler, bağlantılar, kullanıma açılmış parametreler ve yorum\nkutuları dahil olmak üzere bir PCG grafiğinin tam yapısını döndürür.",
+      "name": "PCGToolset.PCGToolset.GetGraphStructure",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph": {
+            "type": "object",
+            "title": "/Script/PCG.PCGGraph",
+            "description": "Denetlenecek grafik.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "graph"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "title": "PCGGraphStructure",
+            "description": "Grafik adı, açıklaması, düğümleri ve kenarları içeren FPCGGraphStructure.",
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "nodes": {
+                "type": "array",
+                "items": {
+                  "title": "PCGNodeInfo",
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    },
+                    "position": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "bEnabled": {
+                      "type": "boolean"
+                    },
+                    "comment": {
+                      "type": "string"
+                    },
+                    "nodeType": {
+                      "type": "string"
+                    },
+                    "paramOverrides": {
+                      "type": "object",
+                      "title": "FInstancedPropertyBag"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "path",
+                    "position",
+                    "title",
+                    "bEnabled",
+                    "comment",
+                    "nodeType",
+                    "paramOverrides"
+                  ]
+                }
+              },
+              "edges": {
+                "type": "array",
+                "items": {
+                  "title": "PCGEdgeInfo",
+                  "type": "object",
+                  "properties": {
+                    "srcNode": {
+                      "type": "string"
+                    },
+                    "srcPin": {
+                      "type": "string"
+                    },
+                    "destNode": {
+                      "type": "string"
+                    },
+                    "destPin": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "srcNode",
+                    "srcPin",
+                    "destNode",
+                    "destPin"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "name",
+              "description",
+              "nodes",
+              "edges"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir PCG grafiğinin grafik parametreleri için şemayı döndürür.",
+      "name": "PCGToolset.PCGToolset.GetGraphSchema",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph": {
+            "type": "object",
+            "title": "/Script/PCG.PCGGraph",
+            "description": "Grafik parametrelerini alacak grafik.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "graph"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "title": "PCGGraphSchema",
+            "description": "Grafik adı, parametre şeması (JSON) ve girdi/çıktı pinleriyle birlikte FPCGGraphSchema.",
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "graphParamsSchema": {
+                "type": "string"
+              },
+              "inputPins": {
+                "type": "array",
+                "items": {
+                  "title": "PCGPinInfo",
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "type",
+                    "description"
+                  ]
+                }
+              },
+              "outputPins": {
+                "type": "array",
+                "items": {
+                  "title": "PCGPinInfo",
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "type",
+                    "description"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "name",
+              "graphParamsSchema",
+              "inputPins",
+              "outputPins"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Belirli bir aktörün grafik örneği parametrelerini alır, aktörün bir grafik örneği OLMALIDIR.",
+      "name": "PCGToolset.PCGToolset.GetGraphInstanceParams",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pCGVolume": {
+            "type": "object",
+            "title": "/Script/PCG.PCGVolume",
+            "description": "Grafik örneği parametrelerinin alınacağı aktör.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "pCGVolume"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "object",
+            "title": "FInstancedPropertyBag",
+            "description": "Filtrelenmiş grafik örneği parametrelerini içeren FInstancedPropertyBag."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir PCG grafiğinin açıklamasını döndürür.",
+      "name": "PCGToolset.PCGToolset.GetGraphDescription",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph": {
+            "type": "object",
+            "title": "/Script/PCG.PCGGraph",
+            "description": "Açıklaması alınacak grafik. Grafiğin açıklama metnini veya grafiğin ayarlanmış bir açıklaması yoksa boş dize döndürür.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "graph"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Grafik örneğini yürütür ve yürütme sırasında karşılaşılan sorunları döndürür.",
+      "name": "PCGToolset.PCGToolset.ExecuteGraphInstance",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pCGVolume": {
+            "type": "object",
+            "title": "/Script/PCG.PCGVolume",
+            "description": "Grafik örneği yürütülecek olan PCG üç boyutlu alanı.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "pCGVolume"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "title": "PCGNodeExecutionMessage",
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string"
+                },
+                "severity": {
+                  "type": "string"
+                },
+                "reporterNode": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "message",
+                "severity",
+                "reporterNode"
+              ]
+            },
+            "description": "Grafik örneği yürütülürken oluşturulan mesajların dizisi (sorunsuz başarılı olduğunda boş)."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Kullanıcının, dünya oluşturmada daha sonra kullanılmak üzere görünüm penceresinde bir eğri çizmesini tetikler. Kullanıcının işinin bitmesini bekler.",
+      "name": "PCGToolset.PCGToolset.DrawSpline",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "actorLabel": {
+            "type": "string",
+            "description": "Oluşturulan aktörün etiketi veya bRedraw ise eğriyi yeniden çizecek aktörün etiketi."
+          },
+          "actorTag": {
+            "type": "string",
+            "description": "Aktöre atanan etiket."
+          },
+          "bRedraw": {
+            "type": "boolean",
+            "description": "false: Eğri ile yeni bir aktör oluşturur. True: etikete sahip bir aktör bulur ve onun eğrisini değiştirir."
+          },
+          "bClosedSpline": {
+            "type": "boolean",
+            "description": "true: Kapalı eğri (bölge) false: yol."
+          }
+        },
+        "required": [
+          "actorLabel",
+          "actorTag",
+          "bRedraw",
+          "bClosedSpline"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "description": "Always null",
+            "type": "null"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Belirtilen pinlere bağlı iki düğüm arasındaki kenarı kaldırır.",
+      "name": "PCGToolset.PCGToolset.DisconnectNodePins",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fromNode": {
+            "type": "object",
+            "title": "/Script/PCG.PCGNode",
+            "description": "Eklenecek kenarın kaynak düğümü.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "fromPinLabel": {
+            "type": "string",
+            "description": "Kaynak düğümün kaynak pininin etiketi."
+          },
+          "toNode": {
+            "type": "object",
+            "title": "/Script/PCG.PCGNode",
+            "description": "Eklenecek kenarın hedef düğümü.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "toPinLabel": {
+            "type": "string",
+            "description": "Hedef düğümün hedef pininin etiketi."
+          }
+        },
+        "required": [
+          "fromNode",
+          "fromPinLabel",
+          "toNode",
+          "toPinLabel"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "İşlemin başarılı/başarısız olduğunu belirten boole değeri."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Yeni bir kaydedilmiş PCG grafiği öğesi oluşturur.",
+      "name": "PCGToolset.PCGToolset.CreateGraph",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Yeni PCG grafiği öğesinin adı (örn. \"PCG_ForestScatter\")."
+          },
+          "path": {
+            "type": "string",
+            "description": "Öğenin oluşturulacağı içerik klasörünün yolu. Varsayılan olarak \"/Game/PCG\" olur.",
+            "default": "/Game/PCG"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "object",
+            "title": "/Script/PCG.PCGGraph",
+            "description": "Oluşturulan PCG grafiği.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Belirtilen pinlere bağlı iki düğüm arasına bir kenar ekle.",
+      "name": "PCGToolset.PCGToolset.ConnectNodePins",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fromNode": {
+            "type": "object",
+            "title": "/Script/PCG.PCGNode",
+            "description": "Eklenecek kenarın kaynak düğümü.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "fromPinLabel": {
+            "type": "string",
+            "description": "Kaynak düğümün kaynak pininin etiketi."
+          },
+          "toNode": {
+            "type": "object",
+            "title": "/Script/PCG.PCGNode",
+            "description": "Eklenecek kenarın hedef düğümü.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "toPinLabel": {
+            "type": "string",
+            "description": "Hedef düğümün hedef pininin etiketi."
+          }
+        },
+        "required": [
+          "fromNode",
+          "fromPinLabel",
+          "toNode",
+          "toPinLabel"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "title": "/Script/PCG.PCGNode",
+              "properties": {
+                "refPath": {
+                  "type": "string",
+                  "description": "Yumuşak yol dizesi olarak depolanan referans."
+                }
+              },
+              "required": [
+                "refPath"
+              ]
+            },
+            "description": "Bağlantının çalışmasına izin vermek için eklenen düğümlerin (dönüşümler ve/veya filtreler) listesi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Grafiğe bir alt grafik düğümü ekler.",
+      "name": "PCGToolset.PCGToolset.AddSubgraphNode",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph": {
+            "type": "object",
+            "title": "/Script/PCG.PCGGraph",
+            "description": "Değiştirilecek grafik.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "subGraphForNode": {
+            "type": "object",
+            "title": "/Script/PCG.PCGGraph",
+            "description": "Eklenen düğümde kullanılacak alt grafik.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "nodeName": {
+            "type": "string",
+            "description": "Eklenen düğümün adı. (Grafikte benzersiz kimlik olmalıdır.)"
+          },
+          "jsonParams": {
+            "type": "string",
+            "description": "Grafikte geçersiz kılınacak parametrelerin bir sözlüğünü temsil eden Json dizesi. İsteğe bağlı. Varsayılan olarak boştur. Yalnızca varsayılan olmayan parametrelerin dahil edilmesi gerekir."
+          },
+          "nodeTitle": {
+            "type": "string",
+            "description": "Düğümün ekran başlığı. İsteğe bağlı. Varsayılan olarak boştur."
+          },
+          "nodeComment": {
+            "type": "string",
+            "description": "Gerekirse düğüme eklenen yorum. Varsayılan olarak boştur ve yorumu temizler."
+          },
+          "xPositionIdx": {
+            "type": "integer",
+            "description": "Düğümün editördeki konumunun X koordinatı. İsteğe bağlı. Varsayılan değer 0'dır. Tipik düğüm boyutu X, 200'dür.",
+            "default": 0
+          },
+          "yPositionIdx": {
+            "type": "integer",
+            "description": "Düğümün editördeki konumunun Y koordinatı. İsteğe bağlı. Varsayılan değer 0'dır. Tipik düğüm boyutu Y, 100'dür.",
+            "default": 0
+          }
+        },
+        "required": [
+          "graph",
+          "subGraphForNode",
+          "nodeName",
+          "jsonParams",
+          "nodeTitle",
+          "nodeComment"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "object",
+            "title": "/Script/PCG.PCGNode",
+            "description": "Eklenen düğüm objesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Grafiğe yerel bir düğüm ekler.",
+      "name": "PCGToolset.PCGToolset.AddNode",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph": {
+            "type": "object",
+            "title": "/Script/PCG.PCGGraph",
+            "description": "Değiştirilecek grafik.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "nativeNodeType": {
+            "type": "string",
+            "description": "Eklenen düğümün yerel türü."
+          },
+          "nodeName": {
+            "type": "string",
+            "description": "Eklenen düğümün adı. (Grafikte benzersiz kimlik olmalıdır.)"
+          },
+          "jsonParams": {
+            "type": "string",
+            "description": "Düğümde ayarlanacak parametrelerin sözlüğünü temsil eden Json dizesi. İsteğe bağlı. Varsayılan olarak boştur. Yalnızca varsayılan olmayan parametrelerin dahil edilmesi gerekir."
+          },
+          "nodeTitle": {
+            "type": "string",
+            "description": "Düğümün ekran başlığı. İsteğe bağlı. Varsayılan olarak boştur."
+          },
+          "nodeComment": {
+            "type": "string",
+            "description": "Gerekirse düğüme eklenen yorum. Varsayılan olarak boştur."
+          },
+          "xPositionIdx": {
+            "type": "integer",
+            "description": "Düğümün editördeki konumunun X koordinatı. İsteğe bağlı. Varsayılan değer 0'dır. Tipik düğüm boyutu X, 200'dür.",
+            "default": 0
+          },
+          "yPositionIdx": {
+            "type": "integer",
+            "description": "Düğümün editördeki konumunun Y koordinatı. İsteğe bağlı. Varsayılan değer 0'dır. Tipik düğüm boyutu Y, 100'dür.",
+            "default": 0
+          }
+        },
+        "required": [
+          "graph",
+          "nativeNodeType",
+          "nodeName",
+          "jsonParams",
+          "nodeTitle",
+          "nodeComment"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "object",
+            "title": "/Script/PCG.PCGNode",
+            "description": "Eklenen düğüm objesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Belirtilen düğümlerin etrafına bir yorum kutusu ekler.\n Not: Düğümlerin sınırlama kutusu başka düğümler içeriyorsa bunlar yoruma dahil edilir.",
+      "name": "PCGToolset.PCGToolset.AddCommentBox",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph": {
+            "type": "object",
+            "title": "/Script/PCG.PCGGraph",
+            "description": "Yorum eklenecek grafik.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "title": "/Script/PCG.PCGNode",
+              "properties": {
+                "refPath": {
+                  "type": "string",
+                  "description": "Yumuşak yol dizesi olarak depolanan referans."
+                }
+              },
+              "required": [
+                "refPath"
+              ]
+            },
+            "description": "Yorum kutusuna eklenecek düğümlerin listesi."
+          },
+          "comment": {
+            "type": "string",
+            "description": "Yorum kutusuna yerleştirilecek yorum.",
+            "default": "/**\n\t * Adds a comment box around the given nodes. \n\t *  Note: If the bounding box of the nodes include other nodes, they will be included in the comment.\n\t *\n\t * @param Graph - Graph to add comment to.\n\t * @param Nodes - The list of nodes to include in the comment box.\n\t * @param Comment - The comment to put on the comment box.\n\t * @param Color - The color of the comment box. Defaults to White\n\t * @return The unique id of the comment node. (Can be used to edit/remove the comment)\n\t */"
+          },
+          "color": {
+            "type": "object",
+            "title": "LinearColor",
+            "properties": {
+              "r": {
+                "type": "number",
+                "minimum": 0
+              },
+              "g": {
+                "type": "number",
+                "minimum": 0
+              },
+              "b": {
+                "type": "number",
+                "minimum": 0
+              },
+              "a": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "r",
+              "g",
+              "b",
+              "a"
+            ],
+            "description": "Yorum kutusunun rengi. Varsayılan olarak beyazdır.",
+            "default": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            }
+          }
+        },
+        "required": [
+          "graph",
+          "nodes"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "description": "Yorum düğümünün benzersiz kimliği. (Yorumu düzenlemek/kaldırmak için kullanılabilir.)"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    }
+  ]
+}

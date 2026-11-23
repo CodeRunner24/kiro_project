@@ -1,0 +1,128 @@
+{
+  "extraction": {
+    "points_px": [
+      [
+        182.0,
+        200.0
+      ],
+      [
+        649.0,
+        200.0
+      ],
+      [
+        650.0,
+        202.0
+      ],
+      [
+        650.0,
+        298.0
+      ],
+      [
+        648.0,
+        300.0
+      ],
+      [
+        301.0,
+        300.0
+      ],
+      [
+        300.0,
+        469.0
+      ],
+      [
+        302.0,
+        470.0
+      ],
+      [
+        778.0,
+        470.0
+      ]
+    ],
+    "image_size_px": [
+      1000,
+      750
+    ],
+    "world_size_m": [
+      100,
+      75
+    ],
+    "corners_px": [
+      [
+        60.0,
+        70.0
+      ],
+      [
+        1059.0,
+        70.0
+      ],
+      [
+        1059.0,
+        819.0
+      ],
+      [
+        60.0,
+        819.0
+      ]
+    ],
+    "homography": [
+      [
+        1.0000000000000002,
+        1.2792552906834543e-17,
+        -60.00000000000002
+      ],
+      [
+        1.3419126265535415e-17,
+        1.0,
+        -70.00000000000001
+      ],
+      [
+        1.8042491061745198e-19,
+        1.8992095854468628e-20,
+        1.0
+      ]
+    ],
+    "method": "red_hsv_zhang_suen_ordered_graph",
+    "llm_used": false,
+    "extracted_points_sha256": "233f51ad15bed9add47393bc48811d609f81193d503b4e2c52129d7f6a2941cc",
+    "skeleton_pixels": 1563,
+    "elapsed_s": 0.13857490000373218,
+    "direction_note": "A: soldaki u\u00e7 otomatik se\u00e7ildi. Gerekirse Y\u00f6n\u00fc \u00e7evir; y\u00f6n foto\u011fraftan tahmin edilmedi."
+  },
+  "ground_truth": [
+    [
+      180,
+      200
+    ],
+    [
+      650,
+      200
+    ],
+    [
+      650,
+      300
+    ],
+    [
+      300,
+      300
+    ],
+    [
+      300,
+      470
+    ],
+    [
+      780,
+      470
+    ]
+  ],
+  "metrics": {
+    "case": "backtracking",
+    "mean_error_px": 0.07115670122720617,
+    "p95_error_px": 0.7151834401122604,
+    "max_error_px": 2.0,
+    "mean_error_m": 0.007115670122720618,
+    "endpoint_error_px": 2.0,
+    "extraction_s": 0.13857490000373218,
+    "points": 9,
+    "auto_frame": true
+  }
+}

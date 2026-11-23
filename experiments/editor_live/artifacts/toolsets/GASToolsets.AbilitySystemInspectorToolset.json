@@ -1,0 +1,254 @@
+{
+  "name": "GASToolsets.AbilitySystemInspectorToolset",
+  "version": "1.0",
+  "description": "AbilitySystemComponent'ın çalışma zamanı durumunu incelemek için araçlar sağlar.\nHer fonksiyon doğrudan bir aktör işaretçisi alır ve aktör null ise\nveya AbilitySystemComponent'ı yoksa bir kod hatası oluşturur.",
+  "tools": [
+    {
+      "description": "Aktörün AbilitySystemComponent'ına verilen tüm becerileri döndürür.",
+      "name": "GASToolsets.AbilitySystemInspectorToolset.GetGrantedAbilities",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "actor": {
+            "type": "object",
+            "title": "/Script/Engine.Actor",
+            "description": "Hedef aktör.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "actor"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "title": "GrantedAbilityInfo",
+              "type": "object",
+              "properties": {
+                "abilityName": {
+                  "type": "string",
+                  "description": "Beceri sınıfının adı (örneğin, \"GA_Sprint\")."
+                },
+                "level": {
+                  "type": "integer",
+                  "description": "Bu becerinin verildiği bölüm."
+                },
+                "bIsActive": {
+                  "type": "boolean",
+                  "description": "Beceri şu anda yürütülüyorsa (en az bir aktif örnek) true olur."
+                }
+              },
+              "required": [
+                "abilityName",
+                "level",
+                "bIsActive"
+              ]
+            },
+            "description": "Verilen beceri özetlerinin beceri adına göre sıralanmış listesi. Aktör boşsa veya ASC'si yoksa bir kod hatası oluşturur."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Aktörün AbilitySystemComponent'ındaki tüm oynanış özniteliklerinin\ngeçerli temel ve değiştirilmiş değerlerini döndürür.",
+      "name": "GASToolsets.AbilitySystemInspectorToolset.GetAttributeValues",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "actor": {
+            "type": "object",
+            "title": "/Script/Engine.Actor",
+            "description": "Hedef aktör.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "actor"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "title": "RuntimeAttributeValue",
+              "type": "object",
+              "properties": {
+                "attributeName": {
+                  "type": "string",
+                  "description": "Kısa öznitelik adı (ör. \"Can\")."
+                },
+                "fullName": {
+                  "type": "string",
+                  "description": "Sahip olan kümeyi içeren tam ad (ör. \"UMyHealthSet.Health\")."
+                },
+                "setClassName": {
+                  "type": "string",
+                  "description": "Bu özniteliğe sahip olan AttributeSet sınıfının adı (örn. \"UMyHealthSet\")."
+                },
+                "baseValue": {
+                  "type": "number",
+                  "description": "Geçici değiştiricilerden etkilenmeyen kalıcı taban değer."
+                },
+                "currentValue": {
+                  "type": "number",
+                  "description": "Tüm aktif değiştiriciler uygulandıktan sonraki geçerli değer."
+                }
+              },
+              "required": [
+                "attributeName",
+                "fullName",
+                "setClassName",
+                "baseValue",
+                "currentValue"
+              ]
+            },
+            "description": "Tam ada göre sıralanmış öznitelik değerleri listesi. Aktör boşsa veya ASC'si yoksa bir kod hatası oluşturur."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Aktörün AbilitySystemComponent'ına ait olan oynanış etiketlerini döndürür\n(serbest etiketleri, efekt tarafından verilen etiketleri vb. içerir).",
+      "name": "GASToolsets.AbilitySystemInspectorToolset.GetActiveTags",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "actor": {
+            "type": "object",
+            "title": "/Script/Engine.Actor",
+            "description": "Hedef aktör.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "actor"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Oynanış etiketi ad dizelerinin sıralanmış listesi. Aktör boşsa veya ASC'si yoksa bir kod hatası oluşturur."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Aktörün AbilitySystemComponent'ında o anda aktif olan\ntüm oynanış efektlerini döndürür.",
+      "name": "GASToolsets.AbilitySystemInspectorToolset.GetActiveEffects",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "actor": {
+            "type": "object",
+            "title": "/Script/Engine.Actor",
+            "description": "Hedef aktör.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "actor"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "title": "ActiveEffectInfo",
+              "type": "object",
+              "properties": {
+                "effectName": {
+                  "type": "string",
+                  "description": "GameplayEffect sınıfının adı (ör., \"GE_Burning\")."
+                },
+                "stackCount": {
+                  "type": "integer",
+                  "description": "Geçerli yığın sayısı. Yığın oluşturulmayan efektler için 1'dir."
+                },
+                "totalDuration": {
+                  "type": "number",
+                  "description": "Saniye cinsinden toplam süre. -1 sonsuz anlamına gelir."
+                },
+                "remainingDuration": {
+                  "type": "number",
+                  "description": "Kalan süre (saniye cinsinden). -1 sonsuz anlamına gelir."
+                },
+                "grantedTags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Bu efekt tarafından sahibe verilen etiketler."
+                }
+              },
+              "required": [
+                "effectName",
+                "stackCount",
+                "totalDuration",
+                "remainingDuration",
+                "grantedTags"
+              ]
+            },
+            "description": "Efekt adına göre sıralanmış aktif efekt özetlerinin listesi. Aktör boşsa veya ASC'si yoksa bir kod hatası oluşturur."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "model": "gemma4:12b",
+  "prompt": "Read this outdoor game layout drawing, including handwritten-looking notes.\nReturn JSON only: {\"world_size_m\":[width,height],\"dimension_text\":\"verbatim dimension note\",\n\"description\":\"short scene description\",\"objects\":[{\"type\":\"river\",\"drawing_color\":\"blue\",\n\"material_type\":\"water\",\"description\":\"short object description\",\"bbox\":[0,0,1,1]}],\n\"bridge_spans_river\":true}.\nFor world_size_m, transcribe explicitly written world width and height in METERS;\nuse null if missing or unreadable. Never guess world dimensions from the object shapes.\nObject types allowed: terrain, river, house, bridge. Describe each visible entity once.\nBounding boxes use normalized full-image coordinates 0..1000, origin top-left.\nThe bbox above is a format example only. The green background is terrain.\nMaterial types allowed: grass, water, brick, wood, mud, stone, unknown. Distinguish\nobserved color from inferred material; do not return file paths. Bridge spans river\nmeans its deck reaches dry land at both ends; use null if uncertain.",
+  "image_sha256": "aa3d824826f754fba102488b86aace213ba936a9fd5d40c9cb6e13987553e889",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 1800
+  },
+  "format": "json",
+  "think": false
+}

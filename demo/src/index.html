@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sketch World: recorded demo</title>
+<meta name="description" content="Recorded demo of Sketch World: a drawing becomes an Unreal world, tested by a learned PPO tester. Built only from recorded runs; run IDs shown.">
+<link rel="stylesheet" href="lab/lab.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body class="lab-wall">
+<div id="recorded-banner" class="banner" role="status">Recorded demo: loading the recorded runs…</div>
+<header class="lab-head">
+  <div class="brand">
+    <img class="head" src="lab/head.svg" alt="">
+    <div>
+      <h1 class="apptitle" id="title">Sketch World</h1>
+      <p class="tagline" id="subtitle"></p>
+    </div>
+  </div>
+  <nav class="rail" id="stages" aria-label="Demo steps"><span class="wire"></span></nav>
+  <a class="runit" id="run-it" href="https://github.com/CodeRunner24/kiro_project#run-it" target="_blank" rel="noopener">Run it yourself ↗</a>
+</header>
+<main class="m-root">
+  <aside class="m-left">
+    <div id="monster" class="monster-wrap mood-asleep">
+<!--@monster-->
+      <div class="ptag off" id="part-brain"><i></i><div><b>Brain</b><span>Gemma 4 + SAM 3.1</span></div></div>
+      <div class="ptag off" id="part-eyes"><i></i><div><b>Eyes</b><span>Computer vision</span></div></div>
+      <div class="ptag off" id="part-heart"><i></i><div><b>Heart</b><span>Unreal Engine 5.8</span></div></div>
+      <div class="ptag off" id="part-hand"><i></i><div><b>Hand</b><span>your drawing</span></div></div>
+      <div class="ptag off" id="part-arms"><i></i><div><b>Arms</b><span>Kiro MCP tools</span></div></div>
+      <div class="ptag off" id="part-legs"><i></i><div><b>Legs</b><span>PPO tester</span></div></div>
+    </div>
+  </aside>
+  <section id="panel" class="m-main" aria-live="polite">
+    <div id="bubble" class="bubble"></div>
+    <div class="b-grid">
+      <div class="mediacol">
+        <figure id="media" class="fig"></figure>
+        <div id="thumbs" class="thumbs"></div>
+      </div>
+      <aside id="card" class="card"></aside>
+    </div>
+    <div id="action" class="m-action">
+      <button id="prev" class="textlink" type="button">← Back</button>
+      <button id="next" class="primary" type="button"></button>
+      <a id="run-it-primary" class="primary" href="https://github.com/CodeRunner24/kiro_project#run-it" target="_blank" rel="noopener" hidden>Run it yourself ↗</a>
+      <span id="counter" class="counter"></span>
+      <div class="labnotes">
+        <button id="lab-notes-toggle" class="toggle" type="button" aria-expanded="false" aria-controls="lab-notes-body"><span class="chev">▸</span><span id="lab-notes-summary">Lab notes</span></button>
+      </div>
+    </div>
+    <div id="lab-notes-body" class="labnotes-body" hidden></div>
+  </section>
+</main>
+<div id="zoom" class="zoom" hidden><img alt=""><div class="zoomcap"></div></div>
+<noscript><p class="foot">This recorded demo needs JavaScript to page through the steps. The raw files are in the repository.</p></noscript>
+<script src="demo.js"></script>
+</body>
+</html>

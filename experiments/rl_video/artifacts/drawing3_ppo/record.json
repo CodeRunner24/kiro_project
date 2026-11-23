@@ -1,0 +1,12 @@
+{
+  "world": "drawing_3",
+  "revision": 1,
+  "controller": "ppo",
+  "result": "success",
+  "simulation_s": 14.93,
+  "frames": 262,
+  "wall_s": 46.3,
+  "engine_crashes_before_success": [],
+  "video": "experiments\\rl_video\\artifacts\\drawing3_ppo\\drawing3_ppo.mp4",
+  "note": "rendered run for video; same frozen controller and physics step as the NullRHI playtests"
+}

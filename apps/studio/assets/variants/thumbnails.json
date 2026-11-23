@@ -1,0 +1,425 @@
+{
+  "fixture": "unreal/SketchWorld/Content/Scenes/variants_v1.json",
+  "sync": {
+    "verified": true,
+    "wall_s": 11.078
+  },
+  "note": "Unreal Editor viewport captures (EditorAppToolset.CaptureViewport) of a hand-written fixture, center-cropped to a square; the two tower cards are crops of the -game perspective render of the same fixture",
+  "wall_s": 21.2,
+  "thumbnails": {
+    "ground_lawn.png": {
+      "entity": "meadow_lawn",
+      "camera": {
+        "location": {
+          "x": 2000,
+          "y": 2444.6261863233694,
+          "z": 1221.600407021681
+        },
+        "rotation": {
+          "pitch": -70.0,
+          "yaw": -90.0,
+          "roll": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "capture_px": [
+        1511,
+        863
+      ],
+      "capture_sha256": "d564a3dff6ccbffcd02d700d67586a003ef7e01c8907d099efdf857056717022",
+      "thumbnail_sha256": "3c8d4b1d172860d5ce866e30701652880e8f419537320e585eb8a17fea74c340"
+    },
+    "ground_meadow_flowers.png": {
+      "entity": "meadow_flowers",
+      "camera": {
+        "location": {
+          "x": 3100,
+          "y": 2444.6261863233694,
+          "z": 1221.600407021681
+        },
+        "rotation": {
+          "pitch": -70.0,
+          "yaw": -90.0,
+          "roll": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "capture_px": [
+        1511,
+        863
+      ],
+      "capture_sha256": "9e0c984b3820083b8858b01f5019980f8a7a0a7a9f14e2972d8ad2e18d912abc",
+      "thumbnail_sha256": "c2a8166bac195f7543731b6a9ce5c88f03be24ecbbecf6b0b84b2c3f0899f9a3"
+    },
+    "ground_dry_grass.png": {
+      "entity": "meadow_dry",
+      "camera": {
+        "location": {
+          "x": 800,
+          "y": 3644.6261863233694,
+          "z": 1221.600407021681
+        },
+        "rotation": {
+          "pitch": -70.0,
+          "yaw": -90.0,
+          "roll": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "capture_px": [
+        1511,
+        863
+      ],
+      "capture_sha256": "c162e2068f4b58a72a045f3396a3d0b734b9c930ec49567a5974b083935a0a26",
+      "thumbnail_sha256": "ec0dc490681c29f854f73a420a12d467808ea430e1b4f85af7f5dd38c6586214"
+    },
+    "ground_autumn.png": {
+      "entity": "meadow_autumn",
+      "camera": {
+        "location": {
+          "x": 2000,
+          "y": 3644.6261863233694,
+          "z": 1221.600407021681
+        },
+        "rotation": {
+          "pitch": -70.0,
+          "yaw": -90.0,
+          "roll": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "capture_px": [
+        1511,
+        863
+      ],
+      "capture_sha256": "f5d3cd97d2571cbd735f31450af499ddcd4589635e1cb5807d3020ee95d430eb",
+      "thumbnail_sha256": "a660ea89cdb5d5a7790510d216a02dbaba6e1ad67b557b2258800f988f05cef1"
+    },
+    "forest_oak.png": {
+      "entity": "forest_oak",
+      "camera": {
+        "location": {
+          "x": 800,
+          "y": 1896.015510839149,
+          "z": 1336.0155108391489
+        },
+        "rotation": {
+          "pitch": -45.0,
+          "yaw": -90.0,
+          "roll": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "capture_px": [
+        1511,
+        863
+      ],
+      "capture_sha256": "07d2e8c89bc5455feb87e2ed55c5ac6b7e601480160151ba919bb7e8def083b8",
+      "thumbnail_sha256": "057991987fc4bc92ef501399b01913d4aac97c0837b9d47f5d0f103885946e62"
+    },
+    "forest_pine.png": {
+      "entity": "forest_pine",
+      "camera": {
+        "location": {
+          "x": 2000,
+          "y": 1896.015510839149,
+          "z": 1336.0155108391489
+        },
+        "rotation": {
+          "pitch": -45.0,
+          "yaw": -90.0,
+          "roll": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "capture_px": [
+        1511,
+        863
+      ],
+      "capture_sha256": "789f8034ea88286eb961053422eb7e484dca0181f7ef25b7687558b1b554310d",
+      "thumbnail_sha256": "c4a1602501ebbf719e64b6e401d0f991ddcac53fb28f9cc1db243dbb5d256cd6"
+    },
+    "forest_autumn.png": {
+      "entity": "forest_autumn",
+      "camera": {
+        "location": {
+          "x": 3100,
+          "y": 1719.2388155425122,
+          "z": 1159.238815542512
+        },
+        "rotation": {
+          "pitch": -45.0,
+          "yaw": -90.0,
+          "roll": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "capture_px": [
+        1511,
+        863
+      ],
+      "capture_sha256": "f2cbc4b390352caa8517556370516ba1cd006efc9690b5fb988e6bb99baa1a28",
+      "thumbnail_sha256": "b3a0d18dd8251d9d44acb5019b33bede451d31c325a9a5a490e1a5ce5b00ab17"
+    },
+    "forest_mixed.png": {
+      "entity": "forest_mixed",
+      "camera": {
+        "location": {
+          "x": 800,
+          "y": 3096.015510839149,
+          "z": 1336.0155108391489
+        },
+        "rotation": {
+          "pitch": -45.0,
+          "yaw": -90.0,
+          "roll": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "capture_px": [
+        1511,
+        863
+      ],
+      "capture_sha256": "58e4d65ac18ca596737892ea235b0dad3ce12739b8fd1b21740d8198e2f52fa5",
+      "thumbnail_sha256": "3fb1d1cfd1101d8b40cb5df5c03d4d9784079128b033bca65a66626d7beccdc9"
+    },
+    "house_wood.png": {
+      "entity": "house_wood",
+      "camera": {
+        "location": {
+          "x": 5000,
+          "y": 1542.4621202458748,
+          "z": 862.462120245875
+        },
+        "rotation": {
+          "pitch": -45.0,
+          "yaw": -90.0,
+          "roll": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "capture_px": [
+        1511,
+        863
+      ],
+      "capture_sha256": "d78a2c2cc74ccae5e5ba82d9f1ba7259ee402d66e0ec29a74f8cc46c094065aa",
+      "thumbnail_sha256": "acdf1a3ddb2e65843ed48e0afb8743ee9560f63c0280ca37bd4dd3a61cfa07fb"
+    },
+    "house_stone.png": {
+      "entity": "house_stone",
+      "camera": {
+        "location": {
+          "x": 6000,
+          "y": 1542.4621202458748,
+          "z": 862.462120245875
+        },
+        "rotation": {
+          "pitch": -45.0,
+          "yaw": -90.0,
+          "roll": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "capture_px": [
+        1511,
+        863
+      ],
+      "capture_sha256": "ca4adea4276d6b25cf8909c4b4b5277fc0acf7e782aace1c86447a1c274030ed",
+      "thumbnail_sha256": "580147eebb0e20a15a50ae60825b4314dfef50808c01c25c1cd4d245800d84b3"
+    },
+    "house_brick.png": {
+      "entity": "house_brick",
+      "camera": {
+        "location": {
+          "x": 7000,
+          "y": 1542.4621202458748,
+          "z": 862.462120245875
+        },
+        "rotation": {
+          "pitch": -45.0,
+          "yaw": -90.0,
+          "roll": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "capture_px": [
+        1511,
+        863
+      ],
+      "capture_sha256": "26b8b0cb3e91c4c84e36513cdcd76790e0fc7aeb5ec7a0ef03b9c327fb8ef8fa",
+      "thumbnail_sha256": "1aa7d8be391fc9f8c3fea39fd52a613bd1e8b3bab3b27788819c0db2c974792b"
+    },
+    "bridge_wood.png": {
+      "entity": "bridge_wood",
+      "camera": {
+        "location": {
+          "x": 4000,
+          "y": 3130.131222154787,
+          "z": 1456.5235622181578
+        },
+        "rotation": {
+          "pitch": -70.0,
+          "yaw": -90.0,
+          "roll": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "capture_px": [
+        1511,
+        863
+      ],
+      "capture_sha256": "b363edacce660bfc9cd2f8d67fc1fb6a55866739191ae40093268da6813feb50",
+      "thumbnail_sha256": "c0354cdfc637c2504df3cde76d6a7ac71ba538a2b187fe944ba2cb6464d8691c"
+    },
+    "bridge_stone.png": {
+      "entity": "bridge_stone",
+      "camera": {
+        "location": {
+          "x": 4000,
+          "y": 6130.131222154787,
+          "z": 1456.5235622181578
+        },
+        "rotation": {
+          "pitch": -70.0,
+          "yaw": -90.0,
+          "roll": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "capture_px": [
+        1511,
+        863
+      ],
+      "capture_sha256": "dc9681a36eaffab93b2ee871d88d88dda1082bc4d9cbb48e7be4ff4c04bf198f",
+      "thumbnail_sha256": "3e4cb552b37e856dae717405667e56ccc09d691aa7d35ac11245e062ebbf1ca2"
+    },
+    "road_dirt.png": {
+      "entity": "road_dirt",
+      "camera": {
+        "location": {
+          "x": 6150.0,
+          "y": 3601.8736684076607,
+          "z": 1104.1388294234423
+        },
+        "rotation": {
+          "pitch": -70.0,
+          "yaw": -90.0,
+          "roll": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "capture_px": [
+        1511,
+        863
+      ],
+      "capture_sha256": "cb642fc98338dd30ade45da83c0a13134e1bba73af40546ff81b334c7020b1cf",
+      "thumbnail_sha256": "d898d2c851a4441e079e3a68d272b346ae6e29f7cf2ac3fd98abb1948c830914"
+    },
+    "road_cobble.png": {
+      "entity": "road_cobble",
+      "camera": {
+        "location": {
+          "x": 6150.0,
+          "y": 4201.873668407661,
+          "z": 1104.1388294234423
+        },
+        "rotation": {
+          "pitch": -70.0,
+          "yaw": -90.0,
+          "roll": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "capture_px": [
+        1511,
+        863
+      ],
+      "capture_sha256": "9af5376b2a6fb8e0b7f27faa3ff75eba4047389f6840562474d8f20c646fb1ea",
+      "thumbnail_sha256": "2b955b37539999f37467b348a347a7c1e5bb3e43113e621db7b3b861403df038"
+    },
+    "tower_stone_square.png": {
+      "entity": "tower_square",
+      "source": "experiments/variants/artifacts/variants_v1_perspective/baseline_unreal.png",
+      "crop_px": [
+        705,
+        340,
+        815,
+        450
+      ],
+      "source_sha256": "d4a02f57da2bcb4b8402d0d29d346eea199e74afc66d82a1c04c8d3c31e9d800",
+      "thumbnail_sha256": "1011bd2104a0540ec479de69a11da6f738ec09ac0149d1e4085a6c5d50faa29b"
+    },
+    "tower_hexagon.png": {
+      "entity": "tower_hex",
+      "source": "experiments/variants/artifacts/variants_v1_perspective/baseline_unreal.png",
+      "crop_px": [
+        828,
+        340,
+        938,
+        450
+      ],
+      "source_sha256": "d4a02f57da2bcb4b8402d0d29d346eea199e74afc66d82a1c04c8d3c31e9d800",
+      "thumbnail_sha256": "0f90840f9cee5b254ee4ad470abf0d332a8185be88febe64427336fbd24f1248"
+    }
+  }
+}

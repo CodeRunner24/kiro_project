@@ -1,0 +1,7 @@
+loaded D:\sketchworld_models\hf-home\hub\models--facebook--sam3.1\snapshots\daa63191845a41281374e725f4c9e51c7a824460\sam3.1_multiplex.pt and found missing and/or unexpected keys:
+missing_keys=['backbone.vision_backbone.convs.3.conv_1x1.weight', 'backbone.vision_backbone.convs.3.conv_1x1.bias', 'backbone.vision_backbone.convs.3.conv_3x3.weight', 'backbone.vision_backbone.convs.3.conv_3x3.bias']
+{"windmill": 8, "lamp": 0, "tent": 3, "meadow": 3, "campfire": 3, "well": 3}
+
+--- stderr ---
+D:\sketchworld_models\sam3-env\Lib\site-packages\timm\models\layers\__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)

@@ -1,0 +1,59 @@
+{
+  "world_size_m": [
+    50,
+    30
+  ],
+  "dimension_text": "WORLD: 50 m x 30 m",
+  "description": "A top-down view of a green terrain area divided by a blue river with a wooden bridge and a small house.",
+  "objects": [
+    {
+      "type": "terrain",
+      "drawing_color": "green",
+      "material_type": "grass",
+      "description": "Large green grassy area",
+      "bbox": [
+        105,
+        69,
+        894,
+        854
+      ]
+    },
+    {
+      "type": "river",
+      "drawing_color": "blue",
+      "material_type": "water",
+      "description": "A vertical blue river running through the center",
+      "bbox": [
+        441,
+        105,
+        558,
+        854
+      ]
+    },
+    {
+      "type": "bridge",
+      "drawing_color": "orange",
+      "material_type": "wood",
+      "description": "A small wooden bridge crossing the river",
+      "bbox": [
+        422,
+        376,
+        577,
+        424
+      ]
+    },
+    {
+      "type": "house",
+      "drawing_color": "orange",
+      "material_type": "brick",
+      "description": "A small orange house in the upper right quadrant",
+      "bbox": [
+        720,
+        201,
+        798,
+        278
+      ]
+    }
+  ],
+  "bridge_spans_river": true
+}

@@ -1,0 +1,21 @@
+{
+  "revision": 1,
+  "time_of_day": "night",
+  "user_overrides": {
+    "forest_1": {
+      "variant": "haunted"
+    },
+    "terrain_1": {
+      "variant": "haunted"
+    }
+  },
+  "user_override_sources": {
+    "forest_1": {
+      "variant": "user_choice"
+    },
+    "terrain_1": {
+      "variant": "user_choice"
+    }
+  },
+  "effective_scene_sha256": "cd41faf12cf400ac7c8894c5ef0bd023de9211a04f0dc74619df8e7da77739a6"
+}

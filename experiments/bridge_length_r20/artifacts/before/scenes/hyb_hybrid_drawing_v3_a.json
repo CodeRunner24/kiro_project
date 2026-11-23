@@ -1,0 +1,496 @@
+{
+ "schema_version": 3,
+ "scene_revision": 1,
+ "base_revision": 0,
+ "units": "meters",
+ "world_size_m": [
+  60.0,
+  40.0
+ ],
+ "scale_source": "user (declared for the code-drawn input)",
+ "original_prompt": "",
+ "source_image": {
+  "file": "drawing_v3_a.png",
+  "kind": "code-drawn synthetic image (not a hand drawing or photo)"
+ },
+ "description": "Hybrid SAM 3.1 + Gemma 4 12B masks -> entities_from_masks (derived; raw files in hybrid_a/)",
+ "entities": [
+  {
+   "id": "terrain_1",
+   "type": "terrain",
+   "center_m": [
+    30.0,
+    20.0,
+    0.0
+   ],
+   "size_m": [
+    60.0,
+    40.0,
+    1.0
+   ],
+   "material_type": "grass",
+   "drawing_color": "paper",
+   "description": "Ground covering the declared world.",
+   "provenance": {
+    "geometry": "declared world size"
+   }
+  },
+  {
+   "id": "river_1",
+   "type": "river",
+   "center_m": [
+    27.9,
+    20.0,
+    0.0
+   ],
+   "size_m": [
+    19.62,
+    40.0,
+    0.2
+   ],
+   "path_m": [
+    [
+     25.665,
+     0.0
+    ],
+    [
+     21.87,
+     5.333
+    ],
+    [
+     21.06,
+     8.0
+    ],
+    [
+     21.12,
+     10.133
+    ],
+    [
+     23.43,
+     14.933
+    ],
+    [
+     31.77,
+     24.0
+    ],
+    [
+     34.62,
+     28.8
+    ],
+    [
+     34.74,
+     32.96
+    ],
+    [
+     34.2,
+     34.56
+    ],
+    [
+     30.39,
+     40.0
+    ]
+   ],
+   "width_m": 5.94,
+   "material_type": "water",
+   "drawing_color": "blue",
+   "description": "",
+   "provenance": {
+    "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; per-row centerline polyline, constant width (median)"
+   }
+  },
+  {
+   "id": "bridge_1",
+   "type": "bridge",
+   "center_m": [
+    35.01,
+    31.093,
+    0.0
+   ],
+   "size_m": [
+    13.98,
+    2.987,
+    0.4
+   ],
+   "material_type": "wood",
+   "drawing_color": "tan",
+   "description": "",
+   "provenance": {
+    "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; min-area rectangle"
+   }
+  },
+  {
+   "id": "house_1",
+   "type": "house",
+   "center_m": [
+    54.03,
+    8.053,
+    0.0
+   ],
+   "size_m": [
+    5.46,
+    5.013,
+    3.0
+   ],
+   "material_type": "brick",
+   "drawing_color": "yellow",
+   "description": "",
+   "provenance": {
+    "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox incl. roof",
+    "height": "app default 3 m"
+   }
+  },
+  {
+   "id": "house_2",
+   "type": "house",
+   "center_m": [
+    45.99,
+    8.053,
+    0.0
+   ],
+   "size_m": [
+    5.46,
+    5.013,
+    3.0
+   ],
+   "material_type": "brick",
+   "drawing_color": "yellow",
+   "description": "",
+   "provenance": {
+    "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox incl. roof",
+    "height": "app default 3 m"
+   }
+  },
+  {
+   "id": "forest_1",
+   "type": "forest",
+   "center_m": [
+    7.23,
+    9.52,
+    0.0
+   ],
+   "size_m": [
+    14.46,
+    19.04,
+    6.0
+   ],
+   "material_type": "grass",
+   "drawing_color": "green",
+   "description": "",
+   "provenance": {
+    "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; union of forest + tree masks",
+    "outline": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; contour polygon of the union mask"
+   },
+   "outline_m": [
+    [
+     13.8,
+     0.213
+    ],
+    [
+     3.06,
+     0.107
+    ],
+    [
+     0.72,
+     0.693
+    ],
+    [
+     0.0,
+     1.867
+    ],
+    [
+     0.54,
+     6.133
+    ],
+    [
+     0.0,
+     6.24
+    ],
+    [
+     0.0,
+     18.613
+    ],
+    [
+     6.0,
+     18.987
+    ],
+    [
+     8.94,
+     17.813
+    ],
+    [
+     8.46,
+     17.227
+    ],
+    [
+     9.36,
+     16.64
+    ],
+    [
+     6.9,
+     16.853
+    ],
+    [
+     7.68,
+     17.547
+    ],
+    [
+     6.42,
+     18.08
+    ],
+    [
+     7.62,
+     11.68
+    ],
+    [
+     6.96,
+     8.107
+    ],
+    [
+     7.38,
+     7.147
+    ],
+    [
+     11.16,
+     7.147
+    ],
+    [
+     6.66,
+     7.093
+    ],
+    [
+     6.84,
+     14.347
+    ],
+    [
+     5.76,
+     17.227
+    ],
+    [
+     4.26,
+     18.027
+    ],
+    [
+     2.82,
+     16.373
+    ],
+    [
+     2.04,
+     13.44
+    ],
+    [
+     2.7,
+     6.027
+    ],
+    [
+     2.16,
+     3.733
+    ],
+    [
+     5.16,
+     2.187
+    ],
+    [
+     10.8,
+     2.187
+    ],
+    [
+     14.04,
+     4.213
+    ],
+    [
+     13.14,
+     5.867
+    ],
+    [
+     11.1,
+     6.72
+    ],
+    [
+     12.78,
+     6.24
+    ],
+    [
+     13.68,
+     6.72
+    ],
+    [
+     14.4,
+     5.067
+    ]
+   ]
+  },
+  {
+   "id": "lake_1",
+   "type": "lake",
+   "center_m": [
+    9.63,
+    34.56,
+    0.0
+   ],
+   "size_m": [
+    11.94,
+    10.56,
+    0.2
+   ],
+   "material_type": "water",
+   "drawing_color": "",
+   "description": "",
+   "provenance": {
+    "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox",
+    "height": "app default",
+    "outline": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; contour polygon"
+   },
+   "outline_m": [
+    [
+     6.96,
+     29.333
+    ],
+    [
+     7.44,
+     30.187
+    ],
+    [
+     6.42,
+     31.573
+    ],
+    [
+     7.14,
+     32.0
+    ],
+    [
+     6.24,
+     32.267
+    ],
+    [
+     7.02,
+     32.693
+    ],
+    [
+     3.84,
+     34.773
+    ],
+    [
+     3.66,
+     36.693
+    ],
+    [
+     4.68,
+     39.04
+    ],
+    [
+     9.18,
+     39.787
+    ],
+    [
+     13.44,
+     38.987
+    ],
+    [
+     12.3,
+     38.507
+    ],
+    [
+     15.3,
+     35.893
+    ],
+    [
+     15.06,
+     32.747
+    ],
+    [
+     11.34,
+     30.933
+    ],
+    [
+     10.14,
+     31.253
+    ],
+    [
+     9.84,
+     32.907
+    ],
+    [
+     8.52,
+     32.747
+    ],
+    [
+     9.78,
+     31.52
+    ],
+    [
+     8.82,
+     31.413
+    ],
+    [
+     8.64,
+     30.187
+    ],
+    [
+     8.76,
+     30.667
+    ],
+    [
+     7.74,
+     30.613
+    ],
+    [
+     8.34,
+     29.867
+    ]
+   ]
+  },
+  {
+   "id": "road_1",
+   "type": "road",
+   "center_m": [
+    48.3,
+    20.4,
+    0.0
+   ],
+   "size_m": [
+    3.12,
+    13.386,
+    0.04
+   ],
+   "path_m": [
+    [
+     46.74,
+     27.093
+    ],
+    [
+     49.86,
+     21.013
+    ],
+    [
+     49.74,
+     20.373
+    ],
+    [
+     47.04,
+     13.707
+    ]
+   ],
+   "width_m": 1.382,
+   "material_type": "mud",
+   "drawing_color": "brown",
+   "description": "",
+   "provenance": {
+    "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; skeleton centerline"
+   }
+  }
+ ],
+ "route_m": [
+  [
+   2.04,
+   28.0
+  ],
+  [
+   22.02,
+   31.093
+  ],
+  [
+   56.82,
+   31.093
+  ]
+ ]
+}

@@ -1,0 +1,691 @@
+{
+  "sam_load_and_image_s": 15.16,
+  "confidence_threshold": 0.5,
+  "entries": [
+    {
+      "label": "windmill",
+      "type": "windmill",
+      "results": [
+        {
+          "prompt": "text",
+          "query": "windmill",
+          "score": 0.637,
+          "area_px": 329,
+          "centroid_px": [
+            42.4,
+            605.3
+          ],
+          "dropped": null,
+          "s": 1.7
+        },
+        {
+          "prompt": "text",
+          "query": "windmill",
+          "score": 0.73,
+          "area_px": 1566,
+          "centroid_px": [
+            666.7,
+            253.5
+          ],
+          "dropped": null,
+          "s": 1.7
+        },
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.0435,
+            0.8653333333333333,
+            0.027,
+            0.029333333333333333
+          ],
+          "score": 0.559,
+          "area_px": 427,
+          "centroid_px": [
+            398.7,
+            590.4
+          ],
+          "dropped": null,
+          "s": 0.13
+        },
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.0435,
+            0.8653333333333333,
+            0.027,
+            0.029333333333333333
+          ],
+          "score": 0.551,
+          "area_px": 486,
+          "centroid_px": [
+            358.0,
+            512.7
+          ],
+          "dropped": null,
+          "s": 0.14
+        },
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.0435,
+            0.8653333333333333,
+            0.027,
+            0.029333333333333333
+          ],
+          "score": 0.527,
+          "area_px": 1413,
+          "centroid_px": [
+            749.9,
+            121.9
+          ],
+          "dropped": null,
+          "s": 0.14
+        },
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.0435,
+            0.8653333333333333,
+            0.027,
+            0.029333333333333333
+          ],
+          "score": 0.512,
+          "area_px": 433,
+          "centroid_px": [
+            340.7,
+            515.8
+          ],
+          "dropped": null,
+          "s": 0.15
+        },
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.0435,
+            0.8653333333333333,
+            0.027,
+            0.029333333333333333
+          ],
+          "score": 0.59,
+          "area_px": 504,
+          "centroid_px": [
+            416.2,
+            588.4
+          ],
+          "dropped": null,
+          "s": 0.17
+        },
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.0435,
+            0.8653333333333333,
+            0.027,
+            0.029333333333333333
+          ],
+          "score": 0.941,
+          "area_px": 369,
+          "centroid_px": [
+            42.9,
+            651.2
+          ],
+          "dropped": "inside legend",
+          "s": 0.17
+        },
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.0435,
+            0.8653333333333333,
+            0.027,
+            0.029333333333333333
+          ],
+          "score": 0.68,
+          "area_px": 993,
+          "centroid_px": [
+            408.3,
+            588.6
+          ],
+          "dropped": "duplicate of kept #7",
+          "s": 0.18
+        },
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.0435,
+            0.8653333333333333,
+            0.027,
+            0.029333333333333333
+          ],
+          "score": 0.672,
+          "area_px": 1039,
+          "centroid_px": [
+            350.2,
+            513.2
+          ],
+          "dropped": null,
+          "s": 0.19
+        }
+      ],
+      "kept": [
+        {
+          "file": "final_windmill_1.png",
+          "found_by": [
+            "text"
+          ]
+        },
+        {
+          "file": "final_windmill_2.png",
+          "found_by": [
+            "text"
+          ]
+        },
+        {
+          "file": "final_windmill_3.png",
+          "found_by": [
+            "exemplar"
+          ]
+        },
+        {
+          "file": "final_windmill_4.png",
+          "found_by": [
+            "exemplar"
+          ]
+        },
+        {
+          "file": "final_windmill_5.png",
+          "found_by": [
+            "exemplar"
+          ]
+        },
+        {
+          "file": "final_windmill_6.png",
+          "found_by": [
+            "exemplar"
+          ]
+        },
+        {
+          "file": "final_windmill_7.png",
+          "found_by": [
+            "exemplar"
+          ]
+        },
+        {
+          "file": "final_windmill_8.png",
+          "found_by": [
+            "exemplar"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "lamp",
+      "type": "lamp",
+      "results": [
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.194,
+            0.8673333333333333,
+            0.038,
+            0.03333333333333333
+          ],
+          "score": 0.953,
+          "area_px": 875,
+          "centroid_px": [
+            193.5,
+            648.6
+          ],
+          "dropped": "inside legend",
+          "s": 0.07
+        },
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.194,
+            0.8673333333333333,
+            0.038,
+            0.03333333333333333
+          ],
+          "score": 0.52,
+          "area_px": 530,
+          "centroid_px": [
+            42.9,
+            650.7
+          ],
+          "dropped": "inside legend",
+          "s": 0.07
+        }
+      ],
+      "kept": []
+    },
+    {
+      "label": "tent",
+      "type": "tent",
+      "results": [
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.0435,
+            0.956,
+            0.025,
+            0.029333333333333333
+          ],
+          "score": 0.523,
+          "area_px": 1357,
+          "centroid_px": [
+            350.2,
+            512.7
+          ],
+          "dropped": null,
+          "s": 0.1
+        },
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.0435,
+            0.956,
+            0.025,
+            0.029333333333333333
+          ],
+          "score": 0.934,
+          "area_px": 487,
+          "centroid_px": [
+            43.2,
+            717.0
+          ],
+          "dropped": "inside legend",
+          "s": 0.1
+        },
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.0435,
+            0.956,
+            0.025,
+            0.029333333333333333
+          ],
+          "score": 0.543,
+          "area_px": 528,
+          "centroid_px": [
+            42.7,
+            650.6
+          ],
+          "dropped": "inside legend",
+          "s": 0.1
+        },
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.0435,
+            0.956,
+            0.025,
+            0.029333333333333333
+          ],
+          "score": 0.543,
+          "area_px": 1339,
+          "centroid_px": [
+            408.2,
+            587.8
+          ],
+          "dropped": null,
+          "s": 0.11
+        },
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.0435,
+            0.956,
+            0.025,
+            0.029333333333333333
+          ],
+          "score": 0.785,
+          "area_px": 1527,
+          "centroid_px": [
+            333.0,
+            169.0
+          ],
+          "dropped": null,
+          "s": 0.11
+        }
+      ],
+      "kept": [
+        {
+          "file": "final_tent_1.png",
+          "found_by": [
+            "exemplar"
+          ]
+        },
+        {
+          "file": "final_tent_2.png",
+          "found_by": [
+            "exemplar"
+          ]
+        },
+        {
+          "file": "final_tent_3.png",
+          "found_by": [
+            "exemplar"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "meadow",
+      "type": "meadow",
+      "results": [
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.1935,
+            0.9086666666666666,
+            0.025,
+            0.030666666666666665
+          ],
+          "score": 0.895,
+          "area_px": 782,
+          "centroid_px": [
+            932.5,
+            224.6
+          ],
+          "dropped": null,
+          "s": 0.07
+        },
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.1935,
+            0.9086666666666666,
+            0.025,
+            0.030666666666666665
+          ],
+          "score": 0.957,
+          "area_px": 269,
+          "centroid_px": [
+            192.5,
+            681.9
+          ],
+          "dropped": "inside legend",
+          "s": 0.07
+        },
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.1935,
+            0.9086666666666666,
+            0.025,
+            0.030666666666666665
+          ],
+          "score": 0.504,
+          "area_px": 710,
+          "centroid_px": [
+            375.1,
+            666.0
+          ],
+          "dropped": null,
+          "s": 0.08
+        },
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.1935,
+            0.9086666666666666,
+            0.025,
+            0.030666666666666665
+          ],
+          "score": 0.523,
+          "area_px": 1341,
+          "centroid_px": [
+            408.2,
+            587.8
+          ],
+          "dropped": null,
+          "s": 0.08
+        }
+      ],
+      "kept": [
+        {
+          "file": "final_meadow_1.png",
+          "found_by": [
+            "exemplar"
+          ]
+        },
+        {
+          "file": "final_meadow_2.png",
+          "found_by": [
+            "exemplar"
+          ]
+        },
+        {
+          "file": "final_meadow_3.png",
+          "found_by": [
+            "exemplar"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "campfire",
+      "type": "campfire",
+      "results": [
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.0435,
+            0.956,
+            0.025,
+            0.029333333333333333
+          ],
+          "score": 0.523,
+          "area_px": 1357,
+          "centroid_px": [
+            350.2,
+            512.7
+          ],
+          "dropped": null,
+          "s": 0.07
+        },
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.0435,
+            0.956,
+            0.025,
+            0.029333333333333333
+          ],
+          "score": 0.934,
+          "area_px": 487,
+          "centroid_px": [
+            43.2,
+            717.0
+          ],
+          "dropped": "inside legend",
+          "s": 0.08
+        },
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.0435,
+            0.956,
+            0.025,
+            0.029333333333333333
+          ],
+          "score": 0.543,
+          "area_px": 528,
+          "centroid_px": [
+            42.7,
+            650.6
+          ],
+          "dropped": "inside legend",
+          "s": 0.08
+        },
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.0435,
+            0.956,
+            0.025,
+            0.029333333333333333
+          ],
+          "score": 0.543,
+          "area_px": 1339,
+          "centroid_px": [
+            408.2,
+            587.8
+          ],
+          "dropped": null,
+          "s": 0.08
+        },
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.0435,
+            0.956,
+            0.025,
+            0.029333333333333333
+          ],
+          "score": 0.785,
+          "area_px": 1527,
+          "centroid_px": [
+            333.0,
+            169.0
+          ],
+          "dropped": null,
+          "s": 0.09
+        }
+      ],
+      "kept": [
+        {
+          "file": "final_campfire_1.png",
+          "found_by": [
+            "exemplar"
+          ]
+        },
+        {
+          "file": "final_campfire_2.png",
+          "found_by": [
+            "exemplar"
+          ]
+        },
+        {
+          "file": "final_campfire_3.png",
+          "found_by": [
+            "exemplar"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "well",
+      "type": "well",
+      "results": [
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.0435,
+            0.956,
+            0.025,
+            0.029333333333333333
+          ],
+          "score": 0.523,
+          "area_px": 1357,
+          "centroid_px": [
+            350.2,
+            512.7
+          ],
+          "dropped": null,
+          "s": 0.08
+        },
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.0435,
+            0.956,
+            0.025,
+            0.029333333333333333
+          ],
+          "score": 0.934,
+          "area_px": 487,
+          "centroid_px": [
+            43.2,
+            717.0
+          ],
+          "dropped": "inside legend",
+          "s": 0.08
+        },
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.0435,
+            0.956,
+            0.025,
+            0.029333333333333333
+          ],
+          "score": 0.543,
+          "area_px": 528,
+          "centroid_px": [
+            42.7,
+            650.6
+          ],
+          "dropped": "inside legend",
+          "s": 0.09
+        },
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.0435,
+            0.956,
+            0.025,
+            0.029333333333333333
+          ],
+          "score": 0.543,
+          "area_px": 1339,
+          "centroid_px": [
+            408.2,
+            587.8
+          ],
+          "dropped": null,
+          "s": 0.09
+        },
+        {
+          "prompt": "exemplar",
+          "query": [
+            0.0435,
+            0.956,
+            0.025,
+            0.029333333333333333
+          ],
+          "score": 0.785,
+          "area_px": 1527,
+          "centroid_px": [
+            333.0,
+            169.0
+          ],
+          "dropped": null,
+          "s": 0.09
+        }
+      ],
+      "kept": [
+        {
+          "file": "final_well_1.png",
+          "found_by": [
+            "exemplar"
+          ]
+        },
+        {
+          "file": "final_well_2.png",
+          "found_by": [
+            "exemplar"
+          ]
+        },
+        {
+          "file": "final_well_3.png",
+          "found_by": [
+            "exemplar"
+          ]
+        }
+      ]
+    }
+  ],
+  "total_s": 17.89
+}

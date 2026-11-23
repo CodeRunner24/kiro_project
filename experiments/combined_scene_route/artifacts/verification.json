@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "checks": [
+    "Same original image hash in request, combined output and preparation",
+    "Saved prediction exactly equals parsed original model text",
+    "Every model object bbox preserved unchanged",
+    "Model route preserved unchanged",
+    "Written dimensions used; legacy extractor 100x75 default not used",
+    "Independent 2-axis scale calculation within 0.0001m",
+    "Route length independently recomputed within 0.001m",
+    "All route points within 50x30m world",
+    "Recorded corners map to all four calibrated image corners",
+    "One complete, normally stopped model response recorded",
+    "Manual preprocessing disclosed in final JSON",
+    "No model-generated asset path assigned",
+    "Output explicitly marked 2D, not engine-ready",
+    "Every PNG decodes",
+    "All previously tracked project files unchanged",
+    "All six embedded report images rendered",
+    "Raw model JSON visible in report",
+    "Full combined JSON visible in report",
+    "Desktop report has no horizontal overflow",
+    "Mobile report has no horizontal overflow",
+    "No browser page errors",
+    "Ollama has no resident models after test"
+  ],
+  "elapsed_s": 2.781531599990558,
+  "browser_errors": [],
+  "resident_after_verification": {
+    "models": []
+  }
+}

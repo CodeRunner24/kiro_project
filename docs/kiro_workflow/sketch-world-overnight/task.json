@@ -1,0 +1,7 @@
+{
+  "task_id": "task-sketch-world-overnight",
+  "task_description": "Overnight autonomous improvement of Sketch World (Kiroween 2026): contract v3 with curved rivers and forest/lake outlines end to end (R-12, R-13), identity matching across revisions (R-14), live Unreal Editor sync/capture through the editor MCP (R-15), drawing -> playable game level and world look (R-16), jump-capable tester in the product plus a goal-only RL exploration experiment (R-17), one-screen English-first Studio and presentation docs (R-18, R-07, R-08). Full ordered plan with reasoning: C:\\Users\\atak6\\Downloads\\kiro_project\\runtime\\workflow\\sketch-world-overnight\\plan.md",
+  "status": "pending",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004", "FEAT-005", "FEAT-006"],
+  "blocked_reason": null
+}

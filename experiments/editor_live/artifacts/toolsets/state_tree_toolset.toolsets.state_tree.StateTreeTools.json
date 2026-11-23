@@ -1,0 +1,1188 @@
+{
+  "name": "state_tree_toolset.toolsets.state_tree.StateTreeTools",
+  "version": "1.0",
+  "description": "Inspect StateTree (ST) assets.",
+  "tools": [
+    {
+      "description": "Returns a human-readable description for a node.\n\n        Args:\n            state_tree: The StateTree asset.\n            node: The editor node to describe.\n\n        Returns:\n            Formatted description string.",
+      "name": "state_tree_toolset.toolsets.state_tree.StateTreeTools.get_node_description",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state_tree": {
+            "type": "object",
+            "title": "/Script/StateTreeModule.StateTree",
+            "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "node": {
+            "title": "StateTreeEditorNode",
+            "type": "object",
+            "properties": {
+              "node": {
+                "type": "object",
+                "title": "FInstancedStruct",
+                "description": "Polymorphic struct. Provide _structType with the UScriptStruct path (e.g. /Script/Module.StructName) to create from scratch.",
+                "properties": {
+                  "_structType": {
+                    "type": "string",
+                    "description": "UScriptStruct path name for polymorphic type identification (e.g. /Script/Module.StructName)."
+                  }
+                }
+              },
+              "instance": {
+                "type": "object",
+                "title": "FInstancedStruct",
+                "description": "Polymorphic struct. Provide _structType with the UScriptStruct path (e.g. /Script/Module.StructName) to create from scratch.",
+                "properties": {
+                  "_structType": {
+                    "type": "string",
+                    "description": "UScriptStruct path name for polymorphic type identification (e.g. /Script/Module.StructName)."
+                  }
+                }
+              },
+              "instanceObject": {
+                "type": "object",
+                "title": "/Script/CoreUObject.Object",
+                "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "executionRuntimeData": {
+                "type": "object",
+                "title": "FInstancedStruct",
+                "description": "Polymorphic struct. Provide _structType with the UScriptStruct path (e.g. /Script/Module.StructName) to create from scratch.",
+                "properties": {
+                  "_structType": {
+                    "type": "string",
+                    "description": "UScriptStruct path name for polymorphic type identification (e.g. /Script/Module.StructName)."
+                  }
+                }
+              },
+              "executionRuntimeDataObject": {
+                "type": "object",
+                "title": "/Script/CoreUObject.Object",
+                "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "iD": {
+                "type": "string",
+                "description": "Düğüm örneği için kimlik.",
+                "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$"
+              },
+              "expressionIndent": {
+                "type": "integer"
+              },
+              "expressionOperand": {
+                "type": "string",
+                "title": "EStateTreeExpressionOperand",
+                "enum": [
+                  "Copy",
+                  "And",
+                  "Or",
+                  "Multiply"
+                ]
+              }
+            },
+            "required": [
+              "node",
+              "instance",
+              "instanceObject",
+              "executionRuntimeData",
+              "executionRuntimeDataObject",
+              "iD",
+              "expressionIndent",
+              "expressionOperand"
+            ]
+          }
+        },
+        "required": [
+          "state_tree",
+          "node"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Returns global evaluators.\n\n        Args:\n            state_tree: The StateTree asset.\n\n        Returns:\n            Evaluator editor nodes.",
+      "name": "state_tree_toolset.toolsets.state_tree.StateTreeTools.get_evaluators",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state_tree": {
+            "type": "object",
+            "title": "/Script/StateTreeModule.StateTree",
+            "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "state_tree"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "title": "StateTreeEditorNode",
+              "type": "object",
+              "properties": {
+                "node": {
+                  "type": "object",
+                  "title": "FInstancedStruct",
+                  "description": "Polymorphic struct. Provide _structType with the UScriptStruct path (e.g. /Script/Module.StructName) to create from scratch.",
+                  "properties": {
+                    "_structType": {
+                      "type": "string",
+                      "description": "UScriptStruct path name for polymorphic type identification (e.g. /Script/Module.StructName)."
+                    }
+                  }
+                },
+                "instance": {
+                  "type": "object",
+                  "title": "FInstancedStruct",
+                  "description": "Polymorphic struct. Provide _structType with the UScriptStruct path (e.g. /Script/Module.StructName) to create from scratch.",
+                  "properties": {
+                    "_structType": {
+                      "type": "string",
+                      "description": "UScriptStruct path name for polymorphic type identification (e.g. /Script/Module.StructName)."
+                    }
+                  }
+                },
+                "instanceObject": {
+                  "type": "object",
+                  "title": "/Script/CoreUObject.Object",
+                  "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+                  "properties": {
+                    "refPath": {
+                      "type": "string",
+                      "description": "Yumuşak yol dizesi olarak depolanan referans."
+                    }
+                  },
+                  "required": [
+                    "refPath"
+                  ]
+                },
+                "executionRuntimeData": {
+                  "type": "object",
+                  "title": "FInstancedStruct",
+                  "description": "Polymorphic struct. Provide _structType with the UScriptStruct path (e.g. /Script/Module.StructName) to create from scratch.",
+                  "properties": {
+                    "_structType": {
+                      "type": "string",
+                      "description": "UScriptStruct path name for polymorphic type identification (e.g. /Script/Module.StructName)."
+                    }
+                  }
+                },
+                "executionRuntimeDataObject": {
+                  "type": "object",
+                  "title": "/Script/CoreUObject.Object",
+                  "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+                  "properties": {
+                    "refPath": {
+                      "type": "string",
+                      "description": "Yumuşak yol dizesi olarak depolanan referans."
+                    }
+                  },
+                  "required": [
+                    "refPath"
+                  ]
+                },
+                "iD": {
+                  "type": "string",
+                  "description": "Düğüm örneği için kimlik.",
+                  "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$"
+                },
+                "expressionIndent": {
+                  "type": "integer"
+                },
+                "expressionOperand": {
+                  "type": "string",
+                  "title": "EStateTreeExpressionOperand",
+                  "enum": [
+                    "Copy",
+                    "And",
+                    "Or",
+                    "Multiply"
+                  ]
+                }
+              },
+              "required": [
+                "node",
+                "instance",
+                "instanceObject",
+                "executionRuntimeData",
+                "executionRuntimeDataObject",
+                "iD",
+                "expressionIndent",
+                "expressionOperand"
+              ]
+            }
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Returns global tasks that run across all states.\n\n        Args:\n            state_tree: The StateTree asset.\n\n        Returns:\n            Global task editor nodes.",
+      "name": "state_tree_toolset.toolsets.state_tree.StateTreeTools.get_global_tasks",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state_tree": {
+            "type": "object",
+            "title": "/Script/StateTreeModule.StateTree",
+            "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "state_tree"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "title": "StateTreeEditorNode",
+              "type": "object",
+              "properties": {
+                "node": {
+                  "type": "object",
+                  "title": "FInstancedStruct",
+                  "description": "Polymorphic struct. Provide _structType with the UScriptStruct path (e.g. /Script/Module.StructName) to create from scratch.",
+                  "properties": {
+                    "_structType": {
+                      "type": "string",
+                      "description": "UScriptStruct path name for polymorphic type identification (e.g. /Script/Module.StructName)."
+                    }
+                  }
+                },
+                "instance": {
+                  "type": "object",
+                  "title": "FInstancedStruct",
+                  "description": "Polymorphic struct. Provide _structType with the UScriptStruct path (e.g. /Script/Module.StructName) to create from scratch.",
+                  "properties": {
+                    "_structType": {
+                      "type": "string",
+                      "description": "UScriptStruct path name for polymorphic type identification (e.g. /Script/Module.StructName)."
+                    }
+                  }
+                },
+                "instanceObject": {
+                  "type": "object",
+                  "title": "/Script/CoreUObject.Object",
+                  "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+                  "properties": {
+                    "refPath": {
+                      "type": "string",
+                      "description": "Yumuşak yol dizesi olarak depolanan referans."
+                    }
+                  },
+                  "required": [
+                    "refPath"
+                  ]
+                },
+                "executionRuntimeData": {
+                  "type": "object",
+                  "title": "FInstancedStruct",
+                  "description": "Polymorphic struct. Provide _structType with the UScriptStruct path (e.g. /Script/Module.StructName) to create from scratch.",
+                  "properties": {
+                    "_structType": {
+                      "type": "string",
+                      "description": "UScriptStruct path name for polymorphic type identification (e.g. /Script/Module.StructName)."
+                    }
+                  }
+                },
+                "executionRuntimeDataObject": {
+                  "type": "object",
+                  "title": "/Script/CoreUObject.Object",
+                  "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+                  "properties": {
+                    "refPath": {
+                      "type": "string",
+                      "description": "Yumuşak yol dizesi olarak depolanan referans."
+                    }
+                  },
+                  "required": [
+                    "refPath"
+                  ]
+                },
+                "iD": {
+                  "type": "string",
+                  "description": "Düğüm örneği için kimlik.",
+                  "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$"
+                },
+                "expressionIndent": {
+                  "type": "integer"
+                },
+                "expressionOperand": {
+                  "type": "string",
+                  "title": "EStateTreeExpressionOperand",
+                  "enum": [
+                    "Copy",
+                    "And",
+                    "Or",
+                    "Multiply"
+                  ]
+                }
+              },
+              "required": [
+                "node",
+                "instance",
+                "instanceObject",
+                "executionRuntimeData",
+                "executionRuntimeDataObject",
+                "iD",
+                "expressionIndent",
+                "expressionOperand"
+              ]
+            }
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Returns transitions on a state.\n\n        Args:\n            state: The state to query.\n\n        Returns:\n            Transitions.",
+      "name": "state_tree_toolset.toolsets.state_tree.StateTreeTools.get_transitions",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "object",
+            "title": "/Script/StateTreeEditorModule.StateTreeState",
+            "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "title": "StateTreeTransition",
+              "type": "object",
+              "properties": {
+                "trigger": {
+                  "type": "string",
+                  "title": "EStateTreeTransitionTrigger",
+                  "enum": [
+                    "None",
+                    "OnStateCompleted",
+                    "OnStateSucceeded",
+                    "OnStateFailed",
+                    "OnTick",
+                    "OnEvent",
+                    "OnDelegate",
+                    "MAX"
+                  ],
+                  "description": "Geçişin tetiklenmesinin ne zaman deneneceğini belirtir."
+                },
+                "requiredEvent": {
+                  "title": "StateTreeEventDesc",
+                  "description": "Geçişin tetiklenmesi için durum seçimi sırasında mevcut olması gereken olayı tanımlar.",
+                  "type": "object",
+                  "properties": {
+                    "tag": {
+                      "title": "GameplayTag",
+                      "description": "Olay etiketi.",
+                      "type": "object",
+                      "properties": {
+                        "tagName": {
+                          "type": "string",
+                          "description": "Bu Etiketin Adı."
+                        }
+                      },
+                      "required": [
+                        "tagName"
+                      ]
+                    },
+                    "payloadStruct": {
+                      "type": "object",
+                      "title": "/Script/CoreUObject.ScriptStruct",
+                      "description": "Olay yükü yapısı.",
+                      "properties": {
+                        "refPath": {
+                          "type": "string",
+                          "description": "Yumuşak yol dizesi olarak depolanan referans."
+                        }
+                      },
+                      "required": [
+                        "refPath"
+                      ]
+                    },
+                    "bConsumeEventOnSelect": {
+                      "type": "boolean",
+                      "description": "True olarak ayarlandığında, durum seçimi yapılabiliyorsa olay kullanılamaz hale gelir (daha sonraki durum seçimi buna tepki veremez)."
+                    },
+                    "temporaryEvent": {
+                      "title": "StateTreeEvent",
+                      "description": "Bağlamalarda kaynak değer olarak kullanılan geçici olay.",
+                      "type": "object",
+                      "properties": {
+                        "tag": {
+                          "title": "GameplayTag",
+                          "description": "Olayı açıklayan etiket.",
+                          "type": "object",
+                          "properties": {
+                            "tagName": {
+                              "type": "string",
+                              "description": "Bu Etiketin Adı."
+                            }
+                          },
+                          "required": [
+                            "tagName"
+                          ]
+                        },
+                        "payload": {
+                          "type": "object",
+                          "title": "FInstancedStruct",
+                          "description": "Olay için isteğe bağlı yük.",
+                          "properties": {
+                            "_structType": {
+                              "type": "string",
+                              "description": "UScriptStruct path name for polymorphic type identification (e.g. /Script/Module.StructName)."
+                            }
+                          }
+                        },
+                        "origin": {
+                          "type": "string",
+                          "description": "Olayı kimin gönderdiğini belirten isteğe bağlı bilgi."
+                        }
+                      },
+                      "required": [
+                        "tag",
+                        "payload",
+                        "origin"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tag",
+                    "payloadStruct",
+                    "bConsumeEventOnSelect",
+                    "temporaryEvent"
+                  ]
+                },
+                "state": {
+                  "title": "StateTreeStateLink",
+                  "description": "Geçiş hedef durumu.",
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "Hata raporlama için kullanılan, bağlantılandırma sırasındaki durumun adı."
+                    },
+                    "iD": {
+                      "type": "string",
+                      "description": "Bağlantı kurulan durumun kimliği.",
+                      "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$"
+                    },
+                    "linkType": {
+                      "type": "string",
+                      "title": "EStateTreeTransitionType",
+                      "enum": [
+                        "None",
+                        "Succeeded",
+                        "Failed",
+                        "GotoState",
+                        "Parent",
+                        "NextState",
+                        "NextSelectableState",
+                        "NextParent",
+                        "NextSelectableParent",
+                        "NotSet"
+                      ],
+                      "description": "Geçişin türü, örneğin bir sonraki durumu tanımlamak için düzenleme zamanında kullanılır (derleme zamanında hesaplanır)."
+                    },
+                    "stateHandle": {
+                      "title": "StateTreeStateHandle",
+                      "description": "Bağlantılı durumun tanıtıcısı.",
+                      "type": "object",
+                      "properties": {
+                        "index": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "index"
+                      ]
+                    },
+                    "fallback": {
+                      "type": "string",
+                      "title": "EStateTreeSelectionFallback",
+                      "enum": [
+                        "None",
+                        "NextSelectableSibling"
+                      ],
+                      "description": "Hedef durumu seçemezse geçişin yedeği."
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "iD",
+                    "linkType",
+                    "stateHandle",
+                    "fallback"
+                  ]
+                },
+                "iD": {
+                  "type": "string",
+                  "description": "Globally unique identifier in 8-4-4-4-12 hyphenated form, e.g. \"E05FCC13-4D37-9D7A-E238-83859F29AD74\".",
+                  "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$"
+                },
+                "delegateListener": {
+                  "title": "StateTreeTransitionDelegateListener",
+                  "description": "Seçilen temsilci dağıtıcısının dinleyicisi.",
+                  "type": "object"
+                },
+                "priority": {
+                  "type": "string",
+                  "title": "EStateTreeTransitionPriority",
+                  "enum": [
+                    "None",
+                    "Low",
+                    "Normal",
+                    "Medium",
+                    "High",
+                    "Critical"
+                  ],
+                  "description": "Aynı anda birden fazla geçiş gerçekleştiğinde geçiş önceliği.\nGeçiş işleme sırasında geçişler yapraktan köke ziyaret edilir.\nBir durum seçimine yol açan, en yüksek önceliğe sahip ilk ziyaret edilen geçiş etkinleştirilecektir."
+                },
+                "bDelayTransition": {
+                  "type": "boolean",
+                  "description": "Geçişin tetiklenmesini geciktir."
+                },
+                "delayDuration": {
+                  "type": "number",
+                  "description": "Saniye cinsinden geçiş gecikme süresi.",
+                  "minimum": 0,
+                  "maximum": 25
+                },
+                "delayRandomVariance": {
+                  "type": "number",
+                  "description": "Saniye cinsinden geçiş gecikmesi rastgele varyansı.",
+                  "minimum": 0,
+                  "maximum": 25
+                },
+                "conditions": {
+                  "type": "array",
+                  "items": {
+                    "title": "StateTreeEditorNode",
+                    "type": "object",
+                    "properties": {
+                      "node": {
+                        "type": "object",
+                        "title": "FInstancedStruct",
+                        "description": "Polymorphic struct. Provide _structType with the UScriptStruct path (e.g. /Script/Module.StructName) to create from scratch.",
+                        "properties": {
+                          "_structType": {
+                            "type": "string",
+                            "description": "UScriptStruct path name for polymorphic type identification (e.g. /Script/Module.StructName)."
+                          }
+                        }
+                      },
+                      "instance": {
+                        "type": "object",
+                        "title": "FInstancedStruct",
+                        "description": "Polymorphic struct. Provide _structType with the UScriptStruct path (e.g. /Script/Module.StructName) to create from scratch.",
+                        "properties": {
+                          "_structType": {
+                            "type": "string",
+                            "description": "UScriptStruct path name for polymorphic type identification (e.g. /Script/Module.StructName)."
+                          }
+                        }
+                      },
+                      "instanceObject": {
+                        "type": "object",
+                        "title": "/Script/CoreUObject.Object",
+                        "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+                        "properties": {
+                          "refPath": {
+                            "type": "string",
+                            "description": "Yumuşak yol dizesi olarak depolanan referans."
+                          }
+                        },
+                        "required": [
+                          "refPath"
+                        ]
+                      },
+                      "executionRuntimeData": {
+                        "type": "object",
+                        "title": "FInstancedStruct",
+                        "description": "Polymorphic struct. Provide _structType with the UScriptStruct path (e.g. /Script/Module.StructName) to create from scratch.",
+                        "properties": {
+                          "_structType": {
+                            "type": "string",
+                            "description": "UScriptStruct path name for polymorphic type identification (e.g. /Script/Module.StructName)."
+                          }
+                        }
+                      },
+                      "executionRuntimeDataObject": {
+                        "type": "object",
+                        "title": "/Script/CoreUObject.Object",
+                        "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+                        "properties": {
+                          "refPath": {
+                            "type": "string",
+                            "description": "Yumuşak yol dizesi olarak depolanan referans."
+                          }
+                        },
+                        "required": [
+                          "refPath"
+                        ]
+                      },
+                      "iD": {
+                        "type": "string",
+                        "description": "Düğüm örneği için kimlik.",
+                        "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$"
+                      },
+                      "expressionIndent": {
+                        "type": "integer"
+                      },
+                      "expressionOperand": {
+                        "type": "string",
+                        "title": "EStateTreeExpressionOperand",
+                        "enum": [
+                          "Copy",
+                          "And",
+                          "Or",
+                          "Multiply"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "node",
+                      "instance",
+                      "instanceObject",
+                      "executionRuntimeData",
+                      "executionRuntimeDataObject",
+                      "iD",
+                      "expressionIndent",
+                      "expressionOperand"
+                    ]
+                  },
+                  "description": "Geçişin tetiklenmesine izin vermek için true olarak değerlendirilmesi gereken koşulların ifadesi."
+                },
+                "reactivateTargetState": {
+                  "type": "string",
+                  "title": "EStateTreeTransitionChangeTypeRules",
+                  "enum": [
+                    "ForceChanged",
+                    "ForceSustained",
+                    "Default"
+                  ],
+                  "description": "Hedef durum ve sonraki tüm durumlar yeniden etkinleştirilir. Bunların örnek verilerinin yeniden örneği oluşturulur ve veriler EnterState'i alır.\nNota: Sadece hedef durum iç içe durumun (üst öğe veya kendisi) içinde olduğunda etkinleştirilir. Bunun nedeni bunun iç içe durumların davranışını değiştirmesidir."
+                },
+                "bTransitionEnabled": {
+                  "type": "boolean",
+                  "description": "Geçiş etkinleştirilirse True değerini döndürür (yani öğede açıkça devre dışı bırakılmamışsa)."
+                }
+              },
+              "required": [
+                "trigger",
+                "requiredEvent",
+                "state",
+                "iD",
+                "delegateListener",
+                "priority",
+                "bDelayTransition",
+                "delayDuration",
+                "delayRandomVariance",
+                "conditions",
+                "reactivateTargetState",
+                "bTransitionEnabled"
+              ]
+            }
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Returns enter conditions on a state.\n\n        Args:\n            state: The state to query.\n\n        Returns:\n            Condition editor nodes.",
+      "name": "state_tree_toolset.toolsets.state_tree.StateTreeTools.get_enter_conditions",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "object",
+            "title": "/Script/StateTreeEditorModule.StateTreeState",
+            "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "title": "StateTreeEditorNode",
+              "type": "object",
+              "properties": {
+                "node": {
+                  "type": "object",
+                  "title": "FInstancedStruct",
+                  "description": "Polymorphic struct. Provide _structType with the UScriptStruct path (e.g. /Script/Module.StructName) to create from scratch.",
+                  "properties": {
+                    "_structType": {
+                      "type": "string",
+                      "description": "UScriptStruct path name for polymorphic type identification (e.g. /Script/Module.StructName)."
+                    }
+                  }
+                },
+                "instance": {
+                  "type": "object",
+                  "title": "FInstancedStruct",
+                  "description": "Polymorphic struct. Provide _structType with the UScriptStruct path (e.g. /Script/Module.StructName) to create from scratch.",
+                  "properties": {
+                    "_structType": {
+                      "type": "string",
+                      "description": "UScriptStruct path name for polymorphic type identification (e.g. /Script/Module.StructName)."
+                    }
+                  }
+                },
+                "instanceObject": {
+                  "type": "object",
+                  "title": "/Script/CoreUObject.Object",
+                  "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+                  "properties": {
+                    "refPath": {
+                      "type": "string",
+                      "description": "Yumuşak yol dizesi olarak depolanan referans."
+                    }
+                  },
+                  "required": [
+                    "refPath"
+                  ]
+                },
+                "executionRuntimeData": {
+                  "type": "object",
+                  "title": "FInstancedStruct",
+                  "description": "Polymorphic struct. Provide _structType with the UScriptStruct path (e.g. /Script/Module.StructName) to create from scratch.",
+                  "properties": {
+                    "_structType": {
+                      "type": "string",
+                      "description": "UScriptStruct path name for polymorphic type identification (e.g. /Script/Module.StructName)."
+                    }
+                  }
+                },
+                "executionRuntimeDataObject": {
+                  "type": "object",
+                  "title": "/Script/CoreUObject.Object",
+                  "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+                  "properties": {
+                    "refPath": {
+                      "type": "string",
+                      "description": "Yumuşak yol dizesi olarak depolanan referans."
+                    }
+                  },
+                  "required": [
+                    "refPath"
+                  ]
+                },
+                "iD": {
+                  "type": "string",
+                  "description": "Düğüm örneği için kimlik.",
+                  "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$"
+                },
+                "expressionIndent": {
+                  "type": "integer"
+                },
+                "expressionOperand": {
+                  "type": "string",
+                  "title": "EStateTreeExpressionOperand",
+                  "enum": [
+                    "Copy",
+                    "And",
+                    "Or",
+                    "Multiply"
+                  ]
+                }
+              },
+              "required": [
+                "node",
+                "instance",
+                "instanceObject",
+                "executionRuntimeData",
+                "executionRuntimeDataObject",
+                "iD",
+                "expressionIndent",
+                "expressionOperand"
+              ]
+            }
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Returns tasks on a state.\n\n        Args:\n            state: The state to query.\n\n        Returns:\n            Task editor nodes.",
+      "name": "state_tree_toolset.toolsets.state_tree.StateTreeTools.get_tasks",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "object",
+            "title": "/Script/StateTreeEditorModule.StateTreeState",
+            "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "title": "StateTreeEditorNode",
+              "type": "object",
+              "properties": {
+                "node": {
+                  "type": "object",
+                  "title": "FInstancedStruct",
+                  "description": "Polymorphic struct. Provide _structType with the UScriptStruct path (e.g. /Script/Module.StructName) to create from scratch.",
+                  "properties": {
+                    "_structType": {
+                      "type": "string",
+                      "description": "UScriptStruct path name for polymorphic type identification (e.g. /Script/Module.StructName)."
+                    }
+                  }
+                },
+                "instance": {
+                  "type": "object",
+                  "title": "FInstancedStruct",
+                  "description": "Polymorphic struct. Provide _structType with the UScriptStruct path (e.g. /Script/Module.StructName) to create from scratch.",
+                  "properties": {
+                    "_structType": {
+                      "type": "string",
+                      "description": "UScriptStruct path name for polymorphic type identification (e.g. /Script/Module.StructName)."
+                    }
+                  }
+                },
+                "instanceObject": {
+                  "type": "object",
+                  "title": "/Script/CoreUObject.Object",
+                  "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+                  "properties": {
+                    "refPath": {
+                      "type": "string",
+                      "description": "Yumuşak yol dizesi olarak depolanan referans."
+                    }
+                  },
+                  "required": [
+                    "refPath"
+                  ]
+                },
+                "executionRuntimeData": {
+                  "type": "object",
+                  "title": "FInstancedStruct",
+                  "description": "Polymorphic struct. Provide _structType with the UScriptStruct path (e.g. /Script/Module.StructName) to create from scratch.",
+                  "properties": {
+                    "_structType": {
+                      "type": "string",
+                      "description": "UScriptStruct path name for polymorphic type identification (e.g. /Script/Module.StructName)."
+                    }
+                  }
+                },
+                "executionRuntimeDataObject": {
+                  "type": "object",
+                  "title": "/Script/CoreUObject.Object",
+                  "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+                  "properties": {
+                    "refPath": {
+                      "type": "string",
+                      "description": "Yumuşak yol dizesi olarak depolanan referans."
+                    }
+                  },
+                  "required": [
+                    "refPath"
+                  ]
+                },
+                "iD": {
+                  "type": "string",
+                  "description": "Düğüm örneği için kimlik.",
+                  "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$"
+                },
+                "expressionIndent": {
+                  "type": "integer"
+                },
+                "expressionOperand": {
+                  "type": "string",
+                  "title": "EStateTreeExpressionOperand",
+                  "enum": [
+                    "Copy",
+                    "And",
+                    "Or",
+                    "Multiply"
+                  ]
+                }
+              },
+              "required": [
+                "node",
+                "instance",
+                "instanceObject",
+                "executionRuntimeData",
+                "executionRuntimeDataObject",
+                "iD",
+                "expressionIndent",
+                "expressionOperand"
+              ]
+            }
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Returns child states of a state.\n\n        Args:\n            state: The state to query.\n\n        Returns:\n            Child states.",
+      "name": "state_tree_toolset.toolsets.state_tree.StateTreeTools.get_children",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "object",
+            "title": "/Script/StateTreeEditorModule.StateTreeState",
+            "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "title": "/Script/StateTreeEditorModule.StateTreeState",
+              "properties": {
+                "refPath": {
+                  "type": "string",
+                  "description": "Yumuşak yol dizesi olarak depolanan referans."
+                }
+              },
+              "required": [
+                "refPath"
+              ]
+            }
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Returns top-level states of a StateTree.\n\n        Args:\n            state_tree: The StateTree asset.\n\n        Returns:\n            Root-level states.",
+      "name": "state_tree_toolset.toolsets.state_tree.StateTreeTools.get_root_states",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state_tree": {
+            "type": "object",
+            "title": "/Script/StateTreeModule.StateTree",
+            "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "state_tree"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "title": "/Script/StateTreeEditorModule.StateTreeState",
+              "properties": {
+                "refPath": {
+                  "type": "string",
+                  "description": "Yumuşak yol dizesi olarak depolanan referans."
+                }
+              },
+              "required": [
+                "refPath"
+              ]
+            }
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Returns the editor data for a StateTree asset.\n\n        Args:\n            state_tree: The StateTree asset.\n\n        Returns:\n            The editor data object.",
+      "name": "state_tree_toolset.toolsets.state_tree.StateTreeTools.get_editor_data",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state_tree": {
+            "type": "object",
+            "title": "/Script/StateTreeModule.StateTree",
+            "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "state_tree"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "object",
+            "title": "/Script/StateTreeEditorModule.StateTreeEditorData",
+            "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "steps": [
+    {
+      "step": "draft",
+      "candidates": [
+        {
+          "source": "sam_text:house",
+          "proposed": "house",
+          "score": 0.953
+        },
+        {
+          "source": "sam_text:house",
+          "proposed": "house",
+          "score": 0.957
+        },
+        {
+          "source": "sam_text:trees",
+          "proposed": "tree",
+          "score": 0.809
+        },
+        {
+          "source": "sam_text:trees",
+          "proposed": "tree",
+          "score": 0.777
+        },
+        {
+          "source": "sam_text:trees",
+          "proposed": "tree",
+          "score": 0.793
+        },
+        {
+          "source": "sam_text:trees",
+          "proposed": "tree",
+          "score": 0.805
+        },
+        {
+          "source": "sam_text:trees",
+          "proposed": "tree",
+          "score": 0.52
+        },
+        {
+          "source": "sam_text:blue river",
+          "proposed": "river",
+          "score": 0.754
+        },
+        {
+          "source": "cv:tan",
+          "proposed": "bridge?",
+          "score": null
+        },
+        {
+          "source": "cv:brown",
+          "proposed": "road?",
+          "score": null
+        }
+      ]
+    },
+    {
+      "step": "verify",
+      "kept": {
+        "house": 2,
+        "tree": 5,
+        "river": 1,
+        "bridge": 1,
+        "road": 1,
+        "forest": 1
+      },
+      "missing": [
+        {
+          "type": "forest",
+          "bbox": [
+            40,
+            620,
+            320,
+            950
+          ]
+        }
+      ],
+      "refined": [
+        {
+          "type": "forest",
+          "gemma_bbox": [
+            40,
+            620,
+            320,
+            950
+          ],
+          "sam_score": 0.945,
+          "area_px": 4355
+        }
+      ],
+      "dimension_text": "60 m x 40 m"
+    }
+  ],
+  "sam_load_and_image_s": 15.39,
+  "gemma_verify_s": 25.67
+}

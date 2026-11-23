@@ -1,0 +1,70 @@
+{
+  "image_size_px": [
+    1000,
+    750
+  ],
+  "m_per_px": [
+    0.05,
+    0.04
+  ],
+  "objects": {
+    "river_1": {
+      "rows_measured": 689,
+      "center_px": 476.0,
+      "width_px": 134.0,
+      "center_wiggle_px": [
+        -16.0,
+        15.5
+      ],
+      "width_range_px": [
+        109,
+        152
+      ],
+      "straight_approximation_max_error_m": 1.43
+    },
+    "bridge_1": {
+      "bbox_px": [
+        363,
+        400,
+        589,
+        451
+      ],
+      "center_px": [
+        475.5,
+        425.0
+      ],
+      "length_px": 225.0,
+      "width_px": 50.0,
+      "angle_deg": 0.0
+    },
+    "house_1": {
+      "bbox_px": [
+        822,
+        84,
+        938,
+        228
+      ]
+    },
+    "forest_1": {
+      "bbox_px": [
+        39,
+        48,
+        281,
+        330
+      ],
+      "area_px": 50693,
+      "drawn_tree_crowns": 4
+    },
+    "road_1": {
+      "length_px": 416.9,
+      "width_px": 28.39,
+      "path_points": 10
+    }
+  },
+  "unsupported": [],
+  "route": {
+    "points": 29,
+    "length_m": 55.44
+  },
+  "cv_seconds": 0.635
+}

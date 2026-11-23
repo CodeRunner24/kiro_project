@@ -1,0 +1,310 @@
+{
+ "requirement": "R-20",
+ "phase": "after",
+ "editor_ready_after_s": 17.2,
+ "note": "Engine-rendered viewport captures (visual evidence only); a sync is not a playtest.",
+ "date": "2026-11-19 21:35:51",
+ "total_wall_s": 33.7,
+ "cases": [
+  {
+   "case": "drawing_v3_b",
+   "scene": "experiments/bridge_length_r20/artifacts/after/scenes/draw_drawing_v3_b.json",
+   "scene_sha256": "3e8dd24f4b740b383e5d08bd3f9b412392634f30d3abfa136721c48fd45f5973",
+   "scene_revision": 1,
+   "view": "overview",
+   "sync": {
+    "applied": {
+     "success": true,
+     "error": "",
+     "created": 8,
+     "updated": 0,
+     "unchanged": 0,
+     "removed": 0,
+     "revision": 1,
+     "entity_count": 8
+    },
+    "verified": true,
+    "missing": [],
+    "extra": [],
+    "summary": {
+     "revision": 1,
+     "entities": [
+      {
+       "id": "bridge_1",
+       "actor_name": "SketchEntity_2",
+       "label": "bridge_1"
+      },
+      {
+       "id": "forest_1",
+       "actor_name": "SketchEntity_5",
+       "label": "forest_1"
+      },
+      {
+       "id": "house_1",
+       "actor_name": "SketchEntity_3",
+       "label": "house_1"
+      },
+      {
+       "id": "house_2",
+       "actor_name": "SketchEntity_4",
+       "label": "house_2"
+      },
+      {
+       "id": "lake_1",
+       "actor_name": "SketchEntity_6",
+       "label": "lake_1"
+      },
+      {
+       "id": "river_1",
+       "actor_name": "SketchEntity_1",
+       "label": "river_1"
+      },
+      {
+       "id": "road_1",
+       "actor_name": "SketchEntity_7",
+       "label": "road_1"
+      },
+      {
+       "id": "terrain_1",
+       "actor_name": "SketchEntity_0",
+       "label": "terrain_1"
+      }
+     ]
+    },
+    "scene_revision": 1,
+    "wall_s": 4.129
+   },
+   "check": {
+    "shows_world": true,
+    "method": "sync_document",
+    "editor_document_revision": 1,
+    "editor_entity_ids": [
+     "bridge_1",
+     "forest_1",
+     "house_1",
+     "house_2",
+     "lake_1",
+     "river_1",
+     "road_1",
+     "terrain_1"
+    ],
+    "reason": ""
+   },
+   "capture": {
+    "path": "experiments/bridge_length_r20/artifacts/after/captures/drawing_v3_b_overview.png",
+    "sha256": "e61839b3c5bcf936b83e7887875026ac92dc39928ce637616f84133a8bc207e0",
+    "view": "overview",
+    "bytes": 1204500,
+    "mime": "image/png",
+    "camera_location": {
+     "x": 3000,
+     "y": 2000,
+     "z": 6000
+    },
+    "camera_rotation": {
+     "pitch": -90,
+     "yaw": -90,
+     "roll": 0
+    },
+    "camera_fov": 90
+   },
+   "wall_s": 5.3
+  },
+  {
+   "case": "drawing_3",
+   "scene": "experiments/bridge_length_r20/artifacts/after/scenes/draw_drawing_3.json",
+   "scene_sha256": "c958c62cc0a10b021386ccf251a6965f974812c7b0e0fd99435fe8c62d15f44c",
+   "scene_revision": 1,
+   "view": "overview",
+   "sync": {
+    "applied": {
+     "success": true,
+     "error": "",
+     "created": 0,
+     "updated": 7,
+     "unchanged": 0,
+     "removed": 1,
+     "revision": 2,
+     "entity_count": 7
+    },
+    "verified": true,
+    "missing": [],
+    "extra": [],
+    "summary": {
+     "revision": 2,
+     "entities": [
+      {
+       "id": "bridge_1",
+       "actor_name": "SketchEntity_2",
+       "label": "bridge_1"
+      },
+      {
+       "id": "forest_1",
+       "actor_name": "SketchEntity_5",
+       "label": "forest_1"
+      },
+      {
+       "id": "house_1",
+       "actor_name": "SketchEntity_3",
+       "label": "house_1"
+      },
+      {
+       "id": "lake_1",
+       "actor_name": "SketchEntity_6",
+       "label": "lake_1"
+      },
+      {
+       "id": "river_1",
+       "actor_name": "SketchEntity_1",
+       "label": "river_1"
+      },
+      {
+       "id": "road_1",
+       "actor_name": "SketchEntity_7",
+       "label": "road_1"
+      },
+      {
+       "id": "terrain_1",
+       "actor_name": "SketchEntity_0",
+       "label": "terrain_1"
+      }
+     ]
+    },
+    "scene_revision": 1,
+    "wall_s": 4.173
+   },
+   "check": {
+    "shows_world": true,
+    "method": "sync_document",
+    "editor_document_revision": 2,
+    "editor_entity_ids": [
+     "bridge_1",
+     "forest_1",
+     "house_1",
+     "lake_1",
+     "river_1",
+     "road_1",
+     "terrain_1"
+    ],
+    "reason": ""
+   },
+   "capture": {
+    "path": "experiments/bridge_length_r20/artifacts/after/captures/drawing_3_overview.png",
+    "sha256": "d74a20809d82be95efd80a56c221a9f585ae1771edcbe8d650c7ff6185cefa7d",
+    "view": "overview",
+    "bytes": 1253031,
+    "mime": "image/png",
+    "camera_location": {
+     "x": 4000,
+     "y": 3000,
+     "z": 8000
+    },
+    "camera_rotation": {
+     "pitch": -90,
+     "yaw": -90,
+     "roll": 0
+    },
+    "camera_fov": 90
+   },
+   "wall_s": 5.3
+  },
+  {
+   "case": "report_drawing_2_b_extended",
+   "scene": "experiments/bridge_length_r20/artifacts/after/scenes/draw_report_drawing_2_b_extended.json",
+   "scene_sha256": "12266da82465e0001c754fdc762df8500b55bf05969f0c8c7e587094f753b973",
+   "scene_revision": 1,
+   "view": "overview",
+   "sync": {
+    "applied": {
+     "success": true,
+     "error": "",
+     "created": 1,
+     "updated": 6,
+     "unchanged": 0,
+     "removed": 1,
+     "revision": 3,
+     "entity_count": 7
+    },
+    "verified": true,
+    "missing": [],
+    "extra": [],
+    "summary": {
+     "revision": 3,
+     "entities": [
+      {
+       "id": "bridge_1",
+       "actor_name": "SketchEntity_2",
+       "label": "bridge_1"
+      },
+      {
+       "id": "forest_1",
+       "actor_name": "SketchEntity_5",
+       "label": "forest_1"
+      },
+      {
+       "id": "house_1",
+       "actor_name": "SketchEntity_3",
+       "label": "house_1"
+      },
+      {
+       "id": "house_2",
+       "actor_name": "SketchEntity_8",
+       "label": "house_2"
+      },
+      {
+       "id": "river_1",
+       "actor_name": "SketchEntity_1",
+       "label": "river_1"
+      },
+      {
+       "id": "road_1",
+       "actor_name": "SketchEntity_7",
+       "label": "road_1"
+      },
+      {
+       "id": "terrain_1",
+       "actor_name": "SketchEntity_0",
+       "label": "terrain_1"
+      }
+     ]
+    },
+    "scene_revision": 1,
+    "wall_s": 4.17
+   },
+   "check": {
+    "shows_world": true,
+    "method": "sync_document",
+    "editor_document_revision": 3,
+    "editor_entity_ids": [
+     "bridge_1",
+     "forest_1",
+     "house_1",
+     "house_2",
+     "river_1",
+     "road_1",
+     "terrain_1"
+    ],
+    "reason": ""
+   },
+   "capture": {
+    "path": "experiments/bridge_length_r20/artifacts/after/captures/report_drawing_2_b_extended_overview.png",
+    "sha256": "49b25712040db519916d8922d49d814f5be0beb73a47d29522cc9ede1188987b",
+    "view": "overview",
+    "bytes": 1169469,
+    "mime": "image/png",
+    "camera_location": {
+     "x": 3000,
+     "y": 2000,
+     "z": 6000
+    },
+    "camera_rotation": {
+     "pitch": -90,
+     "yaw": -90,
+     "roll": 0
+    },
+    "camera_fov": 90
+   },
+   "wall_s": 5.3
+  }
+ ]
+}

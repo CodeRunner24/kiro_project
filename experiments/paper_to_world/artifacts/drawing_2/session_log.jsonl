@@ -1,0 +1,9 @@
+{"t": 1795263910.28, "kind": "drawing", "text": "Çizim yüklendi (harita çerçevesi doğrudan kullanıldı; iç harita çerçevesi bulundu)", "data": {"file": "drawing.png"}}
+{"t": 1795263910.84, "kind": "interpret", "text": "CV çıkarım 0.5 s: 6 nesne, rota 8 nokta", "data": {"wall_s": 0.5, "mode": "cv"}}
+{"t": 1795263910.86, "kind": "world", "text": "Dünya oluşturuldu: studio_p2w_drawing_2 r1, 7 nesne", "data": {}}
+{"t": 1795263910.91, "kind": "playtest", "text": "Gerçek Unreal testi başladı (r1, both_jump, 10 koşu, seed 0)", "data": {"job": "d729879e40bb40f9b7e8279323a730b9"}}
+{"t": 1795264002.65, "kind": "render", "text": "Unreal görüntüsü (28.7 s)", "data": {"file": "render_r1.png"}}
+{"t": 1795264003.22, "kind": "revision", "text": "İkinci çizim karşılaştırıldı: 1 değişiklik", "data": {"ops": [{"op": "update", "id": "river_1", "set": {"size_m": [21.75, 40.0, 0.2], "path_m": [[26.07, 0.0], [26.79, 3.733], [26.76, 6.933], [24.18, 17.493], [24.81, 18.027], [27.21, 29.76], [24.87, 37.76], [24.78, 40.0]], "width_m": 18.72}}], "ambiguous": []}}
+{"t": 1795264003.24, "kind": "revision", "text": "Yama uygulandı → r2", "data": {"result": {"applied": true, "reason": null, "conflicts": []}}}
+{"t": 1795264003.31, "kind": "playtest", "text": "Gerçek Unreal testi başladı (r2, both_jump, 10 koşu, seed 0)", "data": {"job": "a912a8c7181141e897f45b1f5e18297d"}}
+{"t": 1795264044.33, "kind": "render", "text": "Unreal görüntüsü (26.0 s)", "data": {"file": "render_r2.png"}}

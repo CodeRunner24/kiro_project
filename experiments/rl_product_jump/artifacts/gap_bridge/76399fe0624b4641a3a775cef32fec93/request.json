@@ -1,0 +1,195 @@
+{
+  "world": "gap_bridge",
+  "world_revision": 1,
+  "scene": {
+    "schema_version": 2,
+    "scene_revision": 1,
+    "base_revision": 0,
+    "units": "meters",
+    "world_size_m": [
+      60.0,
+      40.0
+    ],
+    "original_prompt": "",
+    "description": "R-17 jump fixture (code-written, not a drawing): a straight 10 m river and two bridge decks with a 1.6 m gap over the water (jump_rl.gap_world layout). The route crosses both decks.",
+    "entities": [
+      {
+        "id": "terrain_1",
+        "type": "terrain",
+        "center_m": [
+          30.0,
+          20.0,
+          0.0
+        ],
+        "size_m": [
+          60.0,
+          40.0,
+          1.0
+        ],
+        "material_type": "grass"
+      },
+      {
+        "id": "river_1",
+        "type": "river",
+        "center_m": [
+          30.0,
+          20.0,
+          0.0
+        ],
+        "size_m": [
+          10.0,
+          40.0,
+          0.2
+        ],
+        "material_type": "water"
+      },
+      {
+        "id": "bridge_1",
+        "type": "bridge",
+        "center_m": [
+          26.1,
+          20.0,
+          0.0
+        ],
+        "size_m": [
+          6.2,
+          3.0,
+          0.4
+        ],
+        "material_type": "wood",
+        "description": "West deck: 23.0..29.2 m"
+      },
+      {
+        "id": "bridge_2",
+        "type": "bridge",
+        "center_m": [
+          33.9,
+          20.0,
+          0.0
+        ],
+        "size_m": [
+          6.2,
+          3.0,
+          0.4
+        ],
+        "material_type": "wood",
+        "description": "East deck: 30.8..37.0 m (1.6 m gap after bridge_1)"
+      }
+    ],
+    "route_m": [
+      [
+        8.0,
+        20.0
+      ],
+      [
+        21.2,
+        20.0
+      ],
+      [
+        24.2,
+        20.0
+      ],
+      [
+        35.8,
+        20.0
+      ],
+      [
+        38.8,
+        20.0
+      ],
+      [
+        52.0,
+        20.0
+      ]
+    ]
+  },
+  "scene_sha256": "b658d939ad46d65e76d2a4831f1485afc7ad183b4fcdf1e96dd9694101a0d72b",
+  "controller": "both_jump",
+  "route_input_m": [
+    [
+      8.0,
+      20.0
+    ],
+    [
+      21.2,
+      20.0
+    ],
+    [
+      24.2,
+      20.0
+    ],
+    [
+      35.8,
+      20.0
+    ],
+    [
+      38.8,
+      20.0
+    ],
+    [
+      52.0,
+      20.0
+    ]
+  ],
+  "points_m": [
+    [
+      8.0,
+      20.0
+    ],
+    [
+      52.0,
+      20.0
+    ]
+  ],
+  "waypoints_m": [
+    [
+      8.0,
+      20.0
+    ],
+    [
+      12.0,
+      20.0
+    ],
+    [
+      16.0,
+      20.0
+    ],
+    [
+      20.0,
+      20.0
+    ],
+    [
+      24.0,
+      20.0
+    ],
+    [
+      28.0,
+      20.0
+    ],
+    [
+      32.0,
+      20.0
+    ],
+    [
+      36.0,
+      20.0
+    ],
+    [
+      40.0,
+      20.0
+    ],
+    [
+      44.0,
+      20.0
+    ],
+    [
+      48.0,
+      20.0
+    ],
+    [
+      52.0,
+      20.0
+    ]
+  ],
+  "length_m": 44.0
+}

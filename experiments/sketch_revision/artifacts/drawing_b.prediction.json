@@ -1,0 +1,59 @@
+{
+  "world_size_m": [
+    50,
+    30
+  ],
+  "dimension_text": "WORLD: 50 m x 30 m",
+  "description": "A top-down layout showing a river flowing through a grassy landscape with a bridge and a small structure.",
+  "objects": [
+    {
+      "type": "terrain",
+      "drawing_color": "green",
+      "material_type": "grass",
+      "description": "Grassy land on both sides of the river",
+      "bbox": [
+        68,
+        101,
+        932,
+        858
+      ]
+    },
+    {
+      "type": "river",
+      "drawing_color": "blue",
+      "material_type": "water",
+      "description": "A blue river running vertically through the center",
+      "bbox": [
+        381,
+        101,
+        619,
+        858
+      ]
+    },
+    {
+      "type": "bridge",
+      "drawing_color": "orange",
+      "material_type": "wood",
+      "description": "A wooden bridge crossing the river",
+      "bbox": [
+        421,
+        383,
+        578,
+        415
+      ]
+    },
+    {
+      "type": "house",
+      "drawing_color": "orange",
+      "material_type": "brick",
+      "description": "A small brick structure on the right side",
+      "bbox": [
+        721,
+        201,
+        798,
+        258
+      ]
+    }
+  ],
+  "bridge_spans_river": true
+}

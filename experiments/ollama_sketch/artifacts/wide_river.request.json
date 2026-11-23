@@ -1,0 +1,16 @@
+{
+  "model": "gemma4:12b",
+  "format": "json",
+  "stream": true,
+  "think": false,
+  "keep_alive": "5m",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 1800
+  },
+  "prompt": "Analyze this top-down outdoor game-world sketch. Detect visible map entities\nusing only these types: forest, river, house, bridge, road. Treat a forest patch as one\nentity, not individual trees. Do not invent objects. Return each object's tight 2D\naxis-aligned bounding box as [xmin,ymin,xmax,ymax] in normalized coordinates 0..1000,\norigin top-left, x rightward, y downward. Boxes must enclose the entire visible entity;\nroad boxes enclose its whole path. Return JSON only with this structure:\n{\"objects\":[{\"type\":\"river\",\"bbox\":[0,0,1,1]}],\n \"bridge_spans_river\":true,\"description\":\"short description of what is visible\"}.\nbridge_spans_river means the bridge visibly reaches dry land on both sides at its\ncrossing. Use null if you cannot determine this. Do not infer terrain height from colors.\nThe coordinate example above demonstrates the format only, not the image contents.",
+  "image_file": "wide_river.png",
+  "image_sha256": "1786101df957e00887009debd3f367310db99abf5193e426a2d266370f2ecf85"
+}

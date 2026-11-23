@@ -1,0 +1,760 @@
+{
+  "ok": true,
+  "checks": {
+    "english_labels": true,
+    "no_reflex_badge": true,
+    "center_at_least_900px": true,
+    "inspector_polyline_and_polygon": true,
+    "confirmation_clicked": true,
+    "variant_card_selected": true,
+    "render_image_loaded": true,
+    "render_scene_has_chosen_looks": true,
+    "badge_r1": true,
+    "editor_image_loaded": true,
+    "editor_verified": true,
+    "ambiguity_shown": true,
+    "choices_listed_as_kept": true,
+    "two_badges": true,
+    "tr_toggle": true,
+    "r28_light_background": true,
+    "r28_display_font_titles_only": true,
+    "r28_zap_on_active_step": true,
+    "r28_six_parts": true,
+    "r28_parts_lit_by_results": true,
+    "r28_height_playtest_en": true,
+    "r28_table_playtest_en": true,
+    "r28_height_final_en": true,
+    "r28_table_final_en": true,
+    "r28_height_final_tr": true,
+    "r28_table_final_tr": true,
+    "r28_variant_labels_one_line_en": true,
+    "r28_variant_labels_one_line_tr": true,
+    "r28_first_step_state": true,
+    "r28_contrast_aa": true
+  },
+  "page_errors": [],
+  "interpret_s": 1.5,
+  "center_px": 916,
+  "session": "ec0a24e26e",
+  "render_s": 23.6,
+  "render_scene_looks": {
+    "terrain_1": "autumn",
+    "forest_1": "pine"
+  },
+  "playtest_r1_s": 12.5,
+  "editor_reachable": true,
+  "editor_s": 1.5,
+  "editor_note": "Unreal Editor viewport capture (engine render) — r1 · verified=True · 0 missing, 0 extra · sync 0.16 s · sha256 f0bc4132abef",
+  "revision_s": 1.5,
+  "ambiguous_list": "No ambiguous matches.",
+  "kept": "Kept as your choices/edits: terrain_1.variant (user_choice), forest_1.variant (user_choice)",
+  "playtest_r2_s": 12.6,
+  "timeline": [
+    "r1  PPO crossed 10/10 · ref crossed 10/10",
+    "r2  PPO crossed 10/10 · ref crossed 10/10"
+  ],
+  "total_s": 85.1,
+  "measures": {
+    "empty_en": {
+      "page_height": 1050,
+      "body_bg": "rgb(247, 243, 232)",
+      "title_font": "\"Grenze Gotisch\", \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif",
+      "body_font": "\"--default-font-family\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "titles": {
+        "world": 428,
+        "playtest": 650,
+        "revise": 650
+      },
+      "zap_on_active_step": true,
+      "parts": [
+        [
+          "cv",
+          "idle"
+        ],
+        [
+          "sam",
+          "idle"
+        ],
+        [
+          "gemma",
+          "idle"
+        ],
+        [
+          "unreal",
+          "idle"
+        ],
+        [
+          "ppo",
+          "idle"
+        ],
+        [
+          "mcp",
+          "idle"
+        ]
+      ],
+      "variant_labels": [],
+      "variant_card_px": null,
+      "viewport_h": 126,
+      "blank_empty_view": false,
+      "first_step": "Start here: give the lab a drawing Pick an example on the left (code-drawn or image-generated; none is a real hand drawing) or upload a photo of your map with a"
+    },
+    "empty_tr": {
+      "page_height": 1026,
+      "body_bg": "rgb(247, 243, 232)",
+      "title_font": "\"Grenze Gotisch\", \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif",
+      "body_font": "\"--default-font-family\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "titles": {
+        "world": 428,
+        "playtest": 650,
+        "revise": 650
+      },
+      "zap_on_active_step": true,
+      "parts": [
+        [
+          "cv",
+          "idle"
+        ],
+        [
+          "sam",
+          "idle"
+        ],
+        [
+          "gemma",
+          "idle"
+        ],
+        [
+          "unreal",
+          "idle"
+        ],
+        [
+          "ppo",
+          "idle"
+        ],
+        [
+          "mcp",
+          "idle"
+        ]
+      ],
+      "variant_labels": [],
+      "variant_card_px": null,
+      "viewport_h": 126,
+      "blank_empty_view": false,
+      "first_step": "Buradan başla: laboratuvara bir çizim ver Soldan bir örnek seç (kodla çizilmiş ya da görüntü üretimi; hiçbiri gerçek el çizimi değil) ya da kırmızı kalemle rota"
+    },
+    "interpreted_en": {
+      "page_height": 1689,
+      "body_bg": "rgb(247, 243, 232)",
+      "title_font": "\"Grenze Gotisch\", \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif",
+      "body_font": "\"--default-font-family\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "titles": {
+        "world": 423,
+        "playtest": 980,
+        "revise": 980
+      },
+      "zap_on_active_step": true,
+      "parts": [
+        [
+          "cv",
+          "done"
+        ],
+        [
+          "sam",
+          "idle"
+        ],
+        [
+          "gemma",
+          "idle"
+        ],
+        [
+          "unreal",
+          "idle"
+        ],
+        [
+          "ppo",
+          "idle"
+        ],
+        [
+          "mcp",
+          "idle"
+        ]
+      ],
+      "variant_labels": [
+        [
+          "Lawn",
+          1
+        ],
+        [
+          "Flower meadow",
+          1
+        ],
+        [
+          "Dry grass",
+          1
+        ],
+        [
+          "Autumn",
+          1
+        ],
+        [
+          "Oak",
+          1
+        ],
+        [
+          "Pine",
+          1
+        ],
+        [
+          "Autumn",
+          1
+        ],
+        [
+          "Mixed",
+          1
+        ],
+        [
+          "Wood",
+          1
+        ],
+        [
+          "Stone",
+          1
+        ],
+        [
+          "Brick",
+          1
+        ],
+        [
+          "Wood",
+          1
+        ],
+        [
+          "Stone",
+          1
+        ],
+        [
+          "Dirt",
+          1
+        ],
+        [
+          "Cobblestone",
+          1
+        ]
+      ],
+      "variant_card_px": 72,
+      "viewport_h": 120,
+      "blank_empty_view": false,
+      "first_step": "Next: build the world Pick a look per type and check the flagged items below, then press “Build world”."
+    },
+    "playtest_en": {
+      "page_height": 1923,
+      "body_bg": "rgb(247, 243, 232)",
+      "title_font": "\"Grenze Gotisch\", \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif",
+      "body_font": "\"--default-font-family\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "titles": {
+        "world": 738,
+        "playtest": 1310,
+        "revise": 1311
+      },
+      "zap_on_active_step": true,
+      "parts": [
+        [
+          "cv",
+          "done"
+        ],
+        [
+          "sam",
+          "idle"
+        ],
+        [
+          "gemma",
+          "idle"
+        ],
+        [
+          "unreal",
+          "done"
+        ],
+        [
+          "ppo",
+          "done"
+        ],
+        [
+          "mcp",
+          "idle"
+        ]
+      ],
+      "table": {
+        "clipped": false,
+        "container_w": 481,
+        "table_w": 481,
+        "jumps_visible": true,
+        "header_max_lines": 2,
+        "header_cells": [
+          "tester",
+          "PPO (learned) + jump",
+          "Reference (hand-written, not RL) + jump",
+          "success",
+          "successful-run time",
+          "fall point (last ground)",
+          "crossed bridge",
+          "jumps"
+        ]
+      },
+      "variant_labels": [
+        [
+          "Lawn",
+          1
+        ],
+        [
+          "Flower meadow",
+          1
+        ],
+        [
+          "Dry grass",
+          1
+        ],
+        [
+          "Autumn",
+          1
+        ],
+        [
+          "Oak",
+          1
+        ],
+        [
+          "Pine",
+          1
+        ],
+        [
+          "Autumn",
+          1
+        ],
+        [
+          "Mixed",
+          1
+        ],
+        [
+          "Wood",
+          1
+        ],
+        [
+          "Stone",
+          1
+        ],
+        [
+          "Brick",
+          1
+        ],
+        [
+          "Wood",
+          1
+        ],
+        [
+          "Stone",
+          1
+        ],
+        [
+          "Dirt",
+          1
+        ],
+        [
+          "Cobblestone",
+          1
+        ]
+      ],
+      "variant_card_px": 72,
+      "viewport_h": 452,
+      "blank_empty_view": false,
+      "first_step": null
+    },
+    "editor_en": {
+      "page_height": 1923,
+      "body_bg": "rgb(247, 243, 232)",
+      "title_font": "\"Grenze Gotisch\", \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif",
+      "body_font": "\"--default-font-family\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "titles": {
+        "world": 738,
+        "playtest": 1310,
+        "revise": 1311
+      },
+      "zap_on_active_step": true,
+      "parts": [
+        [
+          "cv",
+          "done"
+        ],
+        [
+          "sam",
+          "idle"
+        ],
+        [
+          "gemma",
+          "idle"
+        ],
+        [
+          "unreal",
+          "done"
+        ],
+        [
+          "ppo",
+          "done"
+        ],
+        [
+          "mcp",
+          "done"
+        ]
+      ],
+      "table": {
+        "clipped": false,
+        "container_w": 481,
+        "table_w": 481,
+        "jumps_visible": true,
+        "header_max_lines": 2,
+        "header_cells": [
+          "tester",
+          "PPO (learned) + jump",
+          "Reference (hand-written, not RL) + jump",
+          "success",
+          "successful-run time",
+          "fall point (last ground)",
+          "crossed bridge",
+          "jumps"
+        ]
+      },
+      "variant_labels": [
+        [
+          "Lawn",
+          1
+        ],
+        [
+          "Flower meadow",
+          1
+        ],
+        [
+          "Dry grass",
+          1
+        ],
+        [
+          "Autumn",
+          1
+        ],
+        [
+          "Oak",
+          1
+        ],
+        [
+          "Pine",
+          1
+        ],
+        [
+          "Autumn",
+          1
+        ],
+        [
+          "Mixed",
+          1
+        ],
+        [
+          "Wood",
+          1
+        ],
+        [
+          "Stone",
+          1
+        ],
+        [
+          "Brick",
+          1
+        ],
+        [
+          "Wood",
+          1
+        ],
+        [
+          "Stone",
+          1
+        ],
+        [
+          "Dirt",
+          1
+        ],
+        [
+          "Cobblestone",
+          1
+        ]
+      ],
+      "variant_card_px": 72,
+      "viewport_h": 452,
+      "blank_empty_view": false,
+      "first_step": null
+    },
+    "final_en": {
+      "page_height": 1923,
+      "body_bg": "rgb(247, 243, 232)",
+      "title_font": "\"Grenze Gotisch\", \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif",
+      "body_font": "\"--default-font-family\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "titles": {
+        "world": 738,
+        "playtest": 1310,
+        "revise": 1311
+      },
+      "zap_on_active_step": true,
+      "parts": [
+        [
+          "cv",
+          "done"
+        ],
+        [
+          "sam",
+          "idle"
+        ],
+        [
+          "gemma",
+          "idle"
+        ],
+        [
+          "unreal",
+          "done"
+        ],
+        [
+          "ppo",
+          "done"
+        ],
+        [
+          "mcp",
+          "done"
+        ]
+      ],
+      "table": {
+        "clipped": false,
+        "container_w": 481,
+        "table_w": 481,
+        "jumps_visible": true,
+        "header_max_lines": 2,
+        "header_cells": [
+          "tester",
+          "PPO (learned) + jump",
+          "Reference (hand-written, not RL) + jump",
+          "success",
+          "successful-run time",
+          "fall point (last ground)",
+          "crossed bridge",
+          "jumps"
+        ]
+      },
+      "variant_labels": [
+        [
+          "Lawn",
+          1
+        ],
+        [
+          "Flower meadow",
+          1
+        ],
+        [
+          "Dry grass",
+          1
+        ],
+        [
+          "Autumn",
+          1
+        ],
+        [
+          "Oak",
+          1
+        ],
+        [
+          "Pine",
+          1
+        ],
+        [
+          "Autumn",
+          1
+        ],
+        [
+          "Mixed",
+          1
+        ],
+        [
+          "Wood",
+          1
+        ],
+        [
+          "Stone",
+          1
+        ],
+        [
+          "Brick",
+          1
+        ],
+        [
+          "Wood",
+          1
+        ],
+        [
+          "Stone",
+          1
+        ],
+        [
+          "Dirt",
+          1
+        ],
+        [
+          "Cobblestone",
+          1
+        ]
+      ],
+      "variant_card_px": 72,
+      "viewport_h": 452,
+      "blank_empty_view": false,
+      "first_step": null
+    },
+    "final_tr": {
+      "page_height": 1918,
+      "body_bg": "rgb(247, 243, 232)",
+      "title_font": "\"Grenze Gotisch\", \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif",
+      "body_font": "\"--default-font-family\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "titles": {
+        "world": 738,
+        "playtest": 1310,
+        "revise": 1311
+      },
+      "zap_on_active_step": true,
+      "parts": [
+        [
+          "cv",
+          "done"
+        ],
+        [
+          "sam",
+          "idle"
+        ],
+        [
+          "gemma",
+          "idle"
+        ],
+        [
+          "unreal",
+          "done"
+        ],
+        [
+          "ppo",
+          "done"
+        ],
+        [
+          "mcp",
+          "done"
+        ]
+      ],
+      "table": {
+        "clipped": false,
+        "container_w": 481,
+        "table_w": 481,
+        "jumps_visible": true,
+        "header_max_lines": 2,
+        "header_cells": [
+          "kontrolcü",
+          "PPO (öğrenilmiş) + zıplama",
+          "Referans (elle yazılmış, RL değil) + zıplama",
+          "başarı",
+          "başarılı koşu süresi",
+          "düşme noktası (son zemin)",
+          "köprüden geçti",
+          "zıplama"
+        ]
+      },
+      "variant_labels": [
+        [
+          "Çimen",
+          1
+        ],
+        [
+          "Çiçekli çayır",
+          1
+        ],
+        [
+          "Kuru ot",
+          1
+        ],
+        [
+          "Sonbahar",
+          1
+        ],
+        [
+          "Meşe",
+          1
+        ],
+        [
+          "Çam",
+          1
+        ],
+        [
+          "Sonbahar",
+          1
+        ],
+        [
+          "Karışık",
+          1
+        ],
+        [
+          "Ahşap",
+          1
+        ],
+        [
+          "Taş",
+          1
+        ],
+        [
+          "Tuğla",
+          1
+        ],
+        [
+          "Ahşap",
+          1
+        ],
+        [
+          "Taş",
+          1
+        ],
+        [
+          "Toprak",
+          1
+        ],
+        [
+          "Arnavut kaldırımı",
+          1
+        ]
+      ],
+      "variant_card_px": 72,
+      "viewport_h": 452,
+      "blank_empty_view": false,
+      "first_step": null
+    }
+  },
+  "contrast": {
+    "empty_en": {
+      "checked": 65,
+      "failing": 0,
+      "worst": []
+    },
+    "empty_tr": {
+      "checked": 65,
+      "failing": 0,
+      "worst": []
+    },
+    "playtest_en": {
+      "checked": 178,
+      "failing": 0,
+      "worst": []
+    },
+    "final_en": {
+      "checked": 192,
+      "failing": 0,
+      "worst": []
+    },
+    "final_tr": {
+      "checked": 192,
+      "failing": 0,
+      "worst": []
+    }
+  }
+}

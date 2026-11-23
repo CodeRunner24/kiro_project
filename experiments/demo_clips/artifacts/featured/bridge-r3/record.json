@@ -1,0 +1,12 @@
+{
+  "world": "drawing_rev_b",
+  "revision": 3,
+  "controller": "ppo",
+  "result": "success",
+  "simulation_s": 10.0,
+  "frames": 188,
+  "wall_s": 75.3,
+  "engine_crashes_before_success": [],
+  "video": "experiments\\demo_clips\\artifacts\\featured\\bridge-r3\\bridge-r3.mp4",
+  "note": "rendered run for video; same frozen controller and physics step as the NullRHI playtests"
+}

@@ -1,0 +1,401 @@
+{
+ "case": "drawing_rev_b_r2",
+ "world": "drawing_rev_b",
+ "revision": 2,
+ "scene_sha256": "f9b1014acd6950235d4a479a757be9b7cd61eb8389775355de2b41da95a556c2",
+ "train_job": "6dffcc299371488bbe125f67a1e3951b",
+ "copied": {
+  "policy_level.zip": {
+   "source_sha256": "59c5e7f3a3d5ac40a9aa32002a2e87135c30aff60abeaf96eb576b9e820d322d",
+   "copy_sha256": "59c5e7f3a3d5ac40a9aa32002a2e87135c30aff60abeaf96eb576b9e820d322d"
+  },
+  "request.json": {
+   "source_sha256": "5b86d9b8e2a377532f2867b1966705809459006c87a0320c36b9963e4b0a81f7",
+   "copy_sha256": "5b86d9b8e2a377532f2867b1966705809459006c87a0320c36b9963e4b0a81f7"
+  },
+  "result.json": {
+   "source_sha256": "601a7f49765fcd009c1e2332a4a7c99e6b8826e7c51134110656829fc2691223",
+   "copy_sha256": "601a7f49765fcd009c1e2332a4a7c99e6b8826e7c51134110656829fc2691223"
+  },
+  "status.json": {
+   "source_sha256": "9a959b3e225edcf9ef2fd778233223d53aa3f8f7c338fc297aa16f7f8da09c55",
+   "copy_sha256": "9a959b3e225edcf9ef2fd778233223d53aa3f8f7c338fc297aa16f7f8da09c55"
+  }
+ },
+ "playtest_job": "d79138ffee554aada49400e093ca4d2a",
+ "phase": "completed",
+ "runs": 10,
+ "seed": 1,
+ "note": "fresh start seed 1, same world revision and same 0.5 m start disc as training: in-distribution, not a held-out world, not generalization",
+ "summary": [
+  {
+   "controller": "ppo_jump",
+   "controller_kind": "learned BC+PPO policy with jump (frozen)",
+   "runs": 10,
+   "successes": 9,
+   "falls": 1,
+   "timeouts": 0,
+   "success_rate": 0.9,
+   "label": "9/10 runs, seed 1",
+   "success_sim_s": {
+    "median": 10.0,
+    "min": 10.0,
+    "max": 10.133
+   },
+   "jumps": 20,
+   "bridge_crossed_runs": 9,
+   "fall_points": [
+    {
+     "run": 9,
+     "last_support_m": [
+      30.59,
+      16.778
+     ],
+     "last_floor": "bridge_1",
+     "final_m": [
+      35.18,
+      17.942
+     ],
+     "fell_into": "river_1"
+    }
+   ]
+  },
+  {
+   "controller": "ppo_jump_level",
+   "controller_kind": "BC+PPO jump policy fine-tuned on this world (trained and tested on the same world, not generalization)",
+   "runs": 10,
+   "successes": 9,
+   "falls": 1,
+   "timeouts": 0,
+   "success_rate": 0.9,
+   "label": "9/10 runs, seed 1",
+   "success_sim_s": {
+    "median": 10.0,
+    "min": 10.0,
+    "max": 11.333
+   },
+   "jumps": 20,
+   "bridge_crossed_runs": 9,
+   "fall_points": [
+    {
+     "run": 9,
+     "last_support_m": [
+      30.513,
+      16.753
+     ],
+     "last_floor": "bridge_1",
+     "final_m": [
+      35.147,
+      17.233
+     ],
+     "fell_into": "river_1"
+    }
+   ]
+  }
+ ],
+ "playtest_wall_s": 11.708,
+ "level_policy_sha256": "59c5e7f3a3d5ac40a9aa32002a2e87135c30aff60abeaf96eb576b9e820d322d",
+ "starts": [
+  {
+   "controller": "ppo_jump",
+   "run": 0,
+   "seed": 1,
+   "jitter_m": [
+    0.0,
+    0.0
+   ],
+   "start_m": [
+    2.46,
+    17.6
+   ],
+   "result": "success",
+   "simulation_s": 10.0
+  },
+  {
+   "controller": "ppo_jump",
+   "run": 1,
+   "seed": 1,
+   "jitter_m": [
+    0.3405,
+    -0.1095
+   ],
+   "start_m": [
+    2.8005,
+    17.4905
+   ],
+   "result": "success",
+   "simulation_s": 10.0
+  },
+  {
+   "controller": "ppo_jump",
+   "run": 2,
+   "seed": 1,
+   "jitter_m": [
+    0.18,
+    -0.0602
+   ],
+   "start_m": [
+    2.64,
+    17.5398
+   ],
+   "result": "success",
+   "simulation_s": 10.0
+  },
+  {
+   "controller": "ppo_jump",
+   "run": 3,
+   "seed": 1,
+   "jitter_m": [
+    -0.2474,
+    0.1294
+   ],
+   "start_m": [
+    2.2126,
+    17.7294
+   ],
+   "result": "success",
+   "simulation_s": 10.133
+  },
+  {
+   "controller": "ppo_jump",
+   "run": 4,
+   "seed": 1,
+   "jitter_m": [
+    -0.3828,
+    0.2457
+   ],
+   "start_m": [
+    2.0772,
+    17.8457
+   ],
+   "result": "success",
+   "simulation_s": 10.133
+  },
+  {
+   "controller": "ppo_jump",
+   "run": 5,
+   "seed": 1,
+   "jitter_m": [
+    0.3651,
+    0.0639
+   ],
+   "start_m": [
+    2.8251,
+    17.6639
+   ],
+   "result": "success",
+   "simulation_s": 10.0
+  },
+  {
+   "controller": "ppo_jump",
+   "run": 6,
+   "seed": 1,
+   "jitter_m": [
+    -0.4216,
+    -0.103
+   ],
+   "start_m": [
+    2.0384,
+    17.497
+   ],
+   "result": "success",
+   "simulation_s": 10.133
+  },
+  {
+   "controller": "ppo_jump",
+   "run": 7,
+   "seed": 1,
+   "jitter_m": [
+    0.0687,
+    -0.2788
+   ],
+   "start_m": [
+    2.5287,
+    17.3212
+   ],
+   "result": "success",
+   "simulation_s": 10.0
+  },
+  {
+   "controller": "ppo_jump",
+   "run": 8,
+   "seed": 1,
+   "jitter_m": [
+    -0.2636,
+    0.0793
+   ],
+   "start_m": [
+    2.1964,
+    17.6793
+   ],
+   "result": "success",
+   "simulation_s": 10.133
+  },
+  {
+   "controller": "ppo_jump",
+   "run": 9,
+   "seed": 1,
+   "jitter_m": [
+    -0.1502,
+    0.1047
+   ],
+   "start_m": [
+    2.3098,
+    17.7047
+   ],
+   "result": "fall",
+   "simulation_s": 7.067
+  },
+  {
+   "controller": "ppo_jump_level",
+   "run": 0,
+   "seed": 1,
+   "jitter_m": [
+    0.0,
+    0.0
+   ],
+   "start_m": [
+    2.46,
+    17.6
+   ],
+   "result": "success",
+   "simulation_s": 10.0
+  },
+  {
+   "controller": "ppo_jump_level",
+   "run": 1,
+   "seed": 1,
+   "jitter_m": [
+    0.3405,
+    -0.1095
+   ],
+   "start_m": [
+    2.8005,
+    17.4905
+   ],
+   "result": "success",
+   "simulation_s": 10.0
+  },
+  {
+   "controller": "ppo_jump_level",
+   "run": 2,
+   "seed": 1,
+   "jitter_m": [
+    0.18,
+    -0.0602
+   ],
+   "start_m": [
+    2.64,
+    17.5398
+   ],
+   "result": "success",
+   "simulation_s": 10.0
+  },
+  {
+   "controller": "ppo_jump_level",
+   "run": 3,
+   "seed": 1,
+   "jitter_m": [
+    -0.2474,
+    0.1294
+   ],
+   "start_m": [
+    2.2126,
+    17.7294
+   ],
+   "result": "success",
+   "simulation_s": 10.133
+  },
+  {
+   "controller": "ppo_jump_level",
+   "run": 4,
+   "seed": 1,
+   "jitter_m": [
+    -0.3828,
+    0.2457
+   ],
+   "start_m": [
+    2.0772,
+    17.8457
+   ],
+   "result": "success",
+   "simulation_s": 11.333
+  },
+  {
+   "controller": "ppo_jump_level",
+   "run": 5,
+   "seed": 1,
+   "jitter_m": [
+    0.3651,
+    0.0639
+   ],
+   "start_m": [
+    2.8251,
+    17.6639
+   ],
+   "result": "success",
+   "simulation_s": 10.0
+  },
+  {
+   "controller": "ppo_jump_level",
+   "run": 6,
+   "seed": 1,
+   "jitter_m": [
+    -0.4216,
+    -0.103
+   ],
+   "start_m": [
+    2.0384,
+    17.497
+   ],
+   "result": "success",
+   "simulation_s": 10.133
+  },
+  {
+   "controller": "ppo_jump_level",
+   "run": 7,
+   "seed": 1,
+   "jitter_m": [
+    0.0687,
+    -0.2788
+   ],
+   "start_m": [
+    2.5287,
+    17.3212
+   ],
+   "result": "success",
+   "simulation_s": 10.0
+  },
+  {
+   "controller": "ppo_jump_level",
+   "run": 8,
+   "seed": 1,
+   "jitter_m": [
+    -0.2636,
+    0.0793
+   ],
+   "start_m": [
+    2.1964,
+    17.6793
+   ],
+   "result": "success",
+   "simulation_s": 10.133
+  },
+  {
+   "controller": "ppo_jump_level",
+   "run": 9,
+   "seed": 1,
+   "jitter_m": [
+    -0.1502,
+    0.1047
+   ],
+   "start_m": [
+    2.3098,
+    17.7047
+   ],
+   "result": "fall",
+   "simulation_s": 7.067
+  }
+ ],
+ "total_wall_s": 15.1
+}

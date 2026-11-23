@@ -1,0 +1,29 @@
+{
+  "source": "experiments/report_drawing_2/artifacts/drawing.png",
+  "input_kind": "code-drawn, not a hand drawing or photo",
+  "moon": {
+    "center_px": [
+      95,
+      90
+    ],
+    "radius_px": 44,
+    "bgr": [
+      80,
+      225,
+      252
+    ]
+  },
+  "legend": {
+    "box_px": [
+      20,
+      165,
+      300,
+      250
+    ],
+    "label": "haunted"
+  },
+  "world_size_m": [
+    60,
+    40
+  ]
+}

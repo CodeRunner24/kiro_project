@@ -1,0 +1,3574 @@
+{
+ "requirement": "R-20.1",
+ "phase": "before",
+ "date": "2026-11-19 21:12:16",
+ "runs": 1,
+ "step_m": 0.05,
+ "threshold_m": 0.25,
+ "tie_m": 0.001,
+ "inputs": {
+  "stage_ab": "stage_ab.json",
+  "raw": [
+   "scenes/draw_drawing_3.unreal.json",
+   "scenes/draw_drawing_v3_a.unreal.json",
+   "scenes/draw_drawing_v3_b.unreal.json",
+   "scenes/draw_drawing_vocab.unreal.json",
+   "scenes/draw_painted_angle12.unreal.json",
+   "scenes/draw_painted_curve.unreal.json",
+   "scenes/draw_painted_default.unreal.json",
+   "scenes/draw_painted_half130.unreal.json",
+   "scenes/draw_report_drawing_2_a.unreal.json",
+   "scenes/draw_report_drawing_2_b.unreal.json",
+   "scenes/draw_sketch_revision_a.unreal.json",
+   "scenes/draw_sketch_revision_b.unreal.json",
+   "scenes/fix_baseline.unreal.json",
+   "scenes/fix_bridge_revision.unreal.json",
+   "scenes/fix_curved_river.unreal.json",
+   "scenes/fix_drawing_3.unreal.json",
+   "scenes/fix_drawing_3_variants.unreal.json",
+   "scenes/fix_drawing_a.unreal.json",
+   "scenes/fix_drawing_b.unreal.json",
+   "scenes/fix_drawing_combined.unreal.json",
+   "scenes/fix_drawing_hybrid_2.unreal.json",
+   "scenes/fix_drawing_report_2.unreal.json",
+   "scenes/fix_drawing_user_a.unreal.json",
+   "scenes/fix_drawing_user_b.unreal.json",
+   "scenes/fix_drawing_v3_a.unreal.json",
+   "scenes/fix_gap_bridge.unreal.json",
+   "scenes/fix_outlines_v3.unreal.json",
+   "scenes/fix_rl_broken.unreal.json",
+   "scenes/fix_rl_narrow.unreal.json",
+   "scenes/fix_rl_obstacle_off.unreal.json",
+   "scenes/fix_rl_obstacle_on.unreal.json",
+   "scenes/fix_rl_obstacle_wide.unreal.json",
+   "scenes/fix_rl_sensor.unreal.json",
+   "scenes/fix_variants_v1.unreal.json",
+   "scenes/hyb_hybrid_drawing_v3_a.unreal.json",
+   "scenes/hyb_hybrid_report_drawing_2_a.unreal.json"
+  ],
+  "unreal_run": {
+   "command": "unreal/SketchWorld/Scripts/mvp.ps1 -Action BridgeMeasure -MeasureDir artifacts/before/scenes",
+   "exit_code": 0,
+   "wall_s": 22.6,
+   "outputs": 36,
+   "date": "2026-11-19 21:12:16"
+  }
+ },
+ "definitions": {
+  "collision_length_m": "contiguous samples around the deck center where a down trace against the bridge actor's colliding components (LineTraceComponent) hits, x step",
+  "shared_trace_bridge_length_m": "contiguous samples where the scene-wide trace (ECC_Visibility) reports the bridge; where the deck top is coplanar with the terrain top either actor may be reported",
+  "shared_trace_terrain_on_deck_m": "deck samples where the scene-wide trace reports the terrain instead of the bridge (coplanar tops)",
+  "deck_over_land_m": "collision-deck samples whose trace without the bridge hits the terrain (west: s<0, east: s>0)",
+  "visible_length_m": "collision-deck samples where the bridge's rendered top face is the highest by >= 0.001 m",
+  "tie_length_m": "collision-deck samples where the bridge top and another owner's top are within 0.001 m (coplanar, z-fighting)",
+  "occluded_by": "owner of a rendered surface above the deck (not a tie)",
+  "rendered_top": "top face of the mesh's local bounds box (exact for cube parts; bounds only for CC0 models)",
+  "stages": "a stage is named when its length deviates from the previous stage by > threshold_m; counted on bridges whose truth reaches both banks"
+ },
+ "bridges_truth_reaching_both_banks": 29,
+ "shortening_stages": [
+  {
+   "stage": "C engine visible vs engine collision",
+   "bridges": 29,
+   "of": 29,
+   "measured": 29,
+   "median_delta_m": -6.8,
+   "min_delta_m": -12.8,
+   "max_delta_m": -3.8
+  },
+  {
+   "stage": "A extraction vs truth",
+   "bridges": 1,
+   "of": 29,
+   "measured": 10,
+   "median_delta_m": -0.02,
+   "min_delta_m": -0.388,
+   "max_delta_m": 0.157
+  }
+ ],
+ "finding": "C engine visible vs engine collision: 29/29 bridges, median delta -6.8 m",
+ "wall_s": 0.05,
+ "scenes": [
+  {
+   "scene": "scenes/draw_drawing_3.json",
+   "raw": "scenes/draw_drawing_3.unreal.json",
+   "raw_sha256": "476138c446e2b8aaab9d23971e4d950e818dda2d2fba128b2c6fc2bd0130b99b",
+   "case": "drawing_3",
+   "label": "code-drawn synthetic",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 14.812,
+     "yaw_deg": -6.04,
+     "collision_deck_s_m": [
+      -7.356,
+      7.394
+     ],
+     "collision_length_m": 14.8,
+     "collision_end_x_m": [
+      33.82,
+      48.538
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 10.45,
+     "shared_trace_terrain_on_deck_m": 4.4,
+     "deck_over_land_m": {
+      "west": 3.3,
+      "east": 4.4
+     },
+     "visible_length_m": 6.1,
+     "visible_center_run_m": 5.45,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 6.9,
+     "tie_owners": {
+      "terrain_1": 6.9
+     },
+     "occluded_by": {
+      "river_1": 1.6,
+      "builder:marker": 0.2
+     },
+     "precheck_end_x_m": [
+      33.754,
+      48.566
+     ],
+     "yaw_aware_end_x_m": [
+      33.795,
+      48.525
+     ],
+     "precheck_over_land_m": {
+      "west": 3.277,
+      "east": 4.335
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      0.066,
+      -0.028
+     ],
+     "truth_length_m": 15.2,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": 14.812,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": 14.812,
+       "previous_m": 15.2,
+       "delta_m": -0.388
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 14.812,
+       "previous_m": 14.812,
+       "delta_m": 0.0
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 14.8,
+       "previous_m": 14.812,
+       "delta_m": -0.012
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 6.1,
+       "previous_m": 14.8,
+       "delta_m": -8.7
+      }
+     ],
+     "deviating_stages": [
+      "A extraction vs truth",
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "scenes/draw_drawing_v3_a.json",
+   "raw": "scenes/draw_drawing_v3_a.unreal.json",
+   "raw_sha256": "969be59cd2e3b2a5edc4787e057a89a49a6200e7df2d49cf0590bc980fc37422",
+   "case": "drawing_v3_a",
+   "label": "code-drawn synthetic",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 13.98,
+     "yaw_deg": 0,
+     "collision_deck_s_m": [
+      -6.94,
+      6.96
+     ],
+     "collision_length_m": 13.95,
+     "collision_end_x_m": [
+      28.045,
+      41.995
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 13.95,
+     "shared_trace_terrain_on_deck_m": 0.0,
+     "deck_over_land_m": {
+      "west": 3.6,
+      "east": 4.35
+     },
+     "visible_length_m": 5.0,
+     "visible_center_run_m": 3.35,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 6.95,
+     "tie_owners": {
+      "terrain_1": 6.95
+     },
+     "occluded_by": {
+      "river_1": 1.6,
+      "builder:marker": 0.4
+     },
+     "precheck_end_x_m": [
+      28.02,
+      42.0
+     ],
+     "yaw_aware_end_x_m": [
+      28.02,
+      42.0
+     ],
+     "precheck_over_land_m": {
+      "west": 3.643,
+      "east": 4.337
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      0.025,
+      -0.005
+     ],
+     "truth_length_m": 14.0,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": 13.98,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": 13.98,
+       "previous_m": 14.0,
+       "delta_m": -0.02
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 13.98,
+       "previous_m": 13.98,
+       "delta_m": 0.0
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 13.95,
+       "previous_m": 13.98,
+       "delta_m": -0.03
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 5.0,
+       "previous_m": 13.95,
+       "delta_m": -8.95
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "scenes/draw_drawing_v3_b.json",
+   "raw": "scenes/draw_drawing_v3_b.unreal.json",
+   "raw_sha256": "5d198175f35ea91f8ae94e0ef786d7b59f3ebd9126c40e6f04e7e9e73c8edc5a",
+   "case": "drawing_v3_b",
+   "label": "code-drawn synthetic",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 13.98,
+     "yaw_deg": 0,
+     "collision_deck_s_m": [
+      -6.94,
+      6.96
+     ],
+     "collision_length_m": 13.95,
+     "collision_end_x_m": [
+      28.045,
+      41.995
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 13.95,
+     "shared_trace_terrain_on_deck_m": 0.0,
+     "deck_over_land_m": {
+      "west": 1.1,
+      "east": 3.85
+     },
+     "visible_length_m": 8.0,
+     "visible_center_run_m": 3.85,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 3.95,
+     "tie_owners": {
+      "terrain_1": 3.95
+     },
+     "occluded_by": {
+      "river_1": 1.6,
+      "builder:marker": 0.4
+     },
+     "precheck_end_x_m": [
+      28.02,
+      42.0
+     ],
+     "yaw_aware_end_x_m": [
+      28.02,
+      42.0
+     ],
+     "precheck_over_land_m": {
+      "west": 1.14,
+      "east": 3.84
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      0.025,
+      -0.005
+     ],
+     "truth_length_m": 14.0,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": 13.98,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": 13.98,
+       "previous_m": 14.0,
+       "delta_m": -0.02
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 13.98,
+       "previous_m": 13.98,
+       "delta_m": 0.0
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 13.95,
+       "previous_m": 13.98,
+       "delta_m": -0.03
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 8.0,
+       "previous_m": 13.95,
+       "delta_m": -5.95
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "scenes/draw_drawing_vocab.json",
+   "raw": "scenes/draw_drawing_vocab.unreal.json",
+   "raw_sha256": "b58a3db0b10e838ca9caf51df28535d208fbcdb44c31dbec9b81fe9c6edfc8ff",
+   "case": "drawing_vocab",
+   "label": "code-drawn synthetic",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 12,
+     "yaw_deg": 0,
+     "collision_deck_s_m": [
+      -6,
+      6
+     ],
+     "collision_length_m": 12.05,
+     "collision_end_x_m": [
+      23.975,
+      36.025
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 12.05,
+     "shared_trace_terrain_on_deck_m": 0.0,
+     "deck_over_land_m": {
+      "west": 3.05,
+      "east": 2.95
+     },
+     "visible_length_m": 5.3,
+     "visible_center_run_m": 5.3,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 4.95,
+     "tie_owners": {
+      "terrain_1": 4.95
+     },
+     "occluded_by": {
+      "river_1": 1.3,
+      "builder:marker": 0.5
+     },
+     "precheck_end_x_m": [
+      24.0,
+      36.0
+     ],
+     "yaw_aware_end_x_m": [
+      24.0,
+      36.0
+     ],
+     "precheck_over_land_m": {
+      "west": 3.0,
+      "east": 2.94
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      -0.025,
+      0.025
+     ],
+     "truth_length_m": 12.0,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": 12.0,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": 12.0,
+       "previous_m": 12.0,
+       "delta_m": 0.0
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 12,
+       "previous_m": 12.0,
+       "delta_m": 0.0
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 12.05,
+       "previous_m": 12,
+       "delta_m": 0.05
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 5.3,
+       "previous_m": 12.05,
+       "delta_m": -6.75
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "scenes/draw_painted_angle12.json",
+   "raw": "scenes/draw_painted_angle12.unreal.json",
+   "raw_sha256": "1f0c55a0fe7aa35bee2ba8860c9eaba46260ff08bee0e7e2098af88bab7a844d",
+   "case": "painted_angle12",
+   "label": "code-drawn synthetic",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 12.063,
+     "yaw_deg": 12.01,
+     "collision_deck_s_m": [
+      -6.0315,
+      6.0185
+     ],
+     "collision_length_m": 12.1,
+     "collision_end_x_m": [
+      19.051,
+      30.886
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 6.2,
+     "shared_trace_terrain_on_deck_m": 5.9,
+     "deck_over_land_m": {
+      "west": 3.0,
+      "east": 2.9
+     },
+     "visible_length_m": 5.4,
+     "visible_center_run_m": 5.4,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 5.1,
+     "tie_owners": {
+      "terrain_1": 5.1
+     },
+     "occluded_by": {
+      "river_1": 1.6
+     },
+     "precheck_end_x_m": [
+      18.944,
+      31.007
+     ],
+     "yaw_aware_end_x_m": [
+      19.076,
+      30.874
+     ],
+     "precheck_over_land_m": {
+      "west": 3.056,
+      "east": 2.957
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      0.107,
+      -0.121
+     ],
+     "truth_length_m": 11.906,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": 12.063,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": 12.063,
+       "previous_m": 11.906,
+       "delta_m": 0.157
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 12.063,
+       "previous_m": 12.063,
+       "delta_m": 0.0
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 12.1,
+       "previous_m": 12.063,
+       "delta_m": 0.037
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 5.4,
+       "previous_m": 12.1,
+       "delta_m": -6.7
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "scenes/draw_painted_curve.json",
+   "raw": "scenes/draw_painted_curve.unreal.json",
+   "raw_sha256": "65e990da3c8ffe4358c94bd2c55720ed73590c16a3dfa7e11a66a97c9250b10c",
+   "case": "painted_curve",
+   "label": "code-drawn synthetic",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 12,
+     "yaw_deg": 0,
+     "collision_deck_s_m": [
+      -6,
+      6
+     ],
+     "collision_length_m": 12.05,
+     "collision_end_x_m": [
+      18.975,
+      31.025
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 12.05,
+     "shared_trace_terrain_on_deck_m": 0.0,
+     "deck_over_land_m": {
+      "west": 3.0,
+      "east": 2.9
+     },
+     "visible_length_m": 5.35,
+     "visible_center_run_m": 5.35,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 5.1,
+     "tie_owners": {
+      "terrain_1": 5.1
+     },
+     "occluded_by": {
+      "river_1": 1.6
+     },
+     "precheck_end_x_m": [
+      19.0,
+      31.0
+     ],
+     "yaw_aware_end_x_m": [
+      19.0,
+      31.0
+     ],
+     "precheck_over_land_m": {
+      "west": 2.969,
+      "east": 2.881
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      -0.025,
+      0.025
+     ],
+     "truth_length_m": 12.0,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": 12.0,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": 12.0,
+       "previous_m": 12.0,
+       "delta_m": 0.0
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 12,
+       "previous_m": 12.0,
+       "delta_m": 0.0
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 12.05,
+       "previous_m": 12,
+       "delta_m": 0.05
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 5.35,
+       "previous_m": 12.05,
+       "delta_m": -6.7
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "scenes/draw_painted_default.json",
+   "raw": "scenes/draw_painted_default.unreal.json",
+   "raw_sha256": "02553adb4bce1f5ad46fa38468464369ca797299a50cbd7db474d94ce1d3b826",
+   "case": "painted_default",
+   "label": "code-drawn synthetic",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 12,
+     "yaw_deg": 0,
+     "collision_deck_s_m": [
+      -6,
+      6
+     ],
+     "collision_length_m": 12.05,
+     "collision_end_x_m": [
+      18.975,
+      31.025
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 6.0,
+     "shared_trace_terrain_on_deck_m": 6.05,
+     "deck_over_land_m": {
+      "west": 3.05,
+      "east": 3.0
+     },
+     "visible_length_m": 5.2,
+     "visible_center_run_m": 5.2,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 5.25,
+     "tie_owners": {
+      "terrain_1": 5.25
+     },
+     "occluded_by": {
+      "river_1": 1.6
+     },
+     "precheck_end_x_m": [
+      19.0,
+      31.0
+     ],
+     "yaw_aware_end_x_m": [
+      19.0,
+      31.0
+     ],
+     "precheck_over_land_m": {
+      "west": 3.0,
+      "east": 2.95
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      -0.025,
+      0.025
+     ],
+     "truth_length_m": 12.0,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": 12.0,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": 12.0,
+       "previous_m": 12.0,
+       "delta_m": 0.0
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 12,
+       "previous_m": 12.0,
+       "delta_m": 0.0
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 12.05,
+       "previous_m": 12,
+       "delta_m": 0.05
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 5.2,
+       "previous_m": 12.05,
+       "delta_m": -6.85
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "scenes/draw_painted_half130.json",
+   "raw": "scenes/draw_painted_half130.unreal.json",
+   "raw_sha256": "397dc8f8364eee32984b6a55c343a3bdcb2166250be27a34cf1a77b3c3bf8b5a",
+   "case": "painted_half130",
+   "label": "code-drawn synthetic",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 12,
+     "yaw_deg": 0,
+     "collision_deck_s_m": [
+      -6,
+      6
+     ],
+     "collision_length_m": 12.05,
+     "collision_end_x_m": [
+      18.975,
+      31.025
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 12.05,
+     "shared_trace_terrain_on_deck_m": 0.0,
+     "deck_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "visible_length_m": 12.05,
+     "visible_center_run_m": 12.05,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 0.0,
+     "tie_owners": {},
+     "occluded_by": {},
+     "precheck_end_x_m": [
+      19.0,
+      31.0
+     ],
+     "yaw_aware_end_x_m": [
+      19.0,
+      31.0
+     ],
+     "precheck_over_land_m": {
+      "west": -0.5,
+      "east": -0.55
+     },
+     "precheck_reaches_both_banks": false,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      -0.025,
+      0.025
+     ],
+     "truth_length_m": 12.0,
+     "truth_reaches_both_banks": false,
+     "extracted_length_m": 12.0,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": 12.0,
+       "previous_m": 12.0,
+       "delta_m": 0.0
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 12,
+       "previous_m": 12.0,
+       "delta_m": 0.0
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 12.05,
+       "previous_m": 12,
+       "delta_m": 0.05
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 12.05,
+       "previous_m": 12.05,
+       "delta_m": 0.0
+      }
+     ],
+     "deviating_stages": []
+    }
+   ]
+  },
+  {
+   "scene": "scenes/draw_report_drawing_2_a.json",
+   "raw": "scenes/draw_report_drawing_2_a.unreal.json",
+   "raw_sha256": "d30126055e9224a53a4b699dcce0f227fc31c80637897c444ea7f0e12b5f431a",
+   "case": "report_drawing_2_a",
+   "label": "code-drawn synthetic",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 13.541,
+     "yaw_deg": 10.01,
+     "collision_deck_s_m": [
+      -6.7205,
+      6.7295
+     ],
+     "collision_length_m": 13.5,
+     "collision_end_x_m": [
+      19.127,
+      32.422
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 6.8,
+     "shared_trace_terrain_on_deck_m": 6.7,
+     "deck_over_land_m": {
+      "west": 2.55,
+      "east": 4.15
+     },
+     "visible_length_m": 5.8,
+     "visible_center_run_m": 4.0,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 5.9,
+     "tie_owners": {
+      "terrain_1": 5.9
+     },
+     "occluded_by": {
+      "river_1": 1.6,
+      "builder:marker": 0.2
+     },
+     "precheck_end_x_m": [
+      18.999,
+      32.541
+     ],
+     "yaw_aware_end_x_m": [
+      19.103,
+      32.437
+     ],
+     "precheck_over_land_m": {
+      "west": 2.578,
+      "east": 4.183
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      0.128,
+      -0.119
+     ],
+     "truth_length_m": 13.756,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": 13.541,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": 13.541,
+       "previous_m": 13.756,
+       "delta_m": -0.215
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 13.541,
+       "previous_m": 13.541,
+       "delta_m": 0.0
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 13.5,
+       "previous_m": 13.541,
+       "delta_m": -0.041
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 5.8,
+       "previous_m": 13.5,
+       "delta_m": -7.7
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "scenes/draw_report_drawing_2_b.json",
+   "raw": "scenes/draw_report_drawing_2_b.unreal.json",
+   "raw_sha256": "dc99e18f7c8efe58f1fc7ebf00e73717846a0da22148911f65cbf331f382775c",
+   "case": "report_drawing_2_b",
+   "label": "code-drawn synthetic",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 13.541,
+     "yaw_deg": 10.01,
+     "collision_deck_s_m": [
+      -6.7205,
+      6.7295
+     ],
+     "collision_length_m": 13.5,
+     "collision_end_x_m": [
+      19.127,
+      32.422
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 13.55,
+     "shared_trace_terrain_on_deck_m": 0.0,
+     "deck_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "visible_length_m": 13.3,
+     "visible_center_run_m": 7.0,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 0.0,
+     "tie_owners": {},
+     "occluded_by": {
+      "builder:marker": 0.2
+     },
+     "precheck_end_x_m": [
+      18.999,
+      32.541
+     ],
+     "yaw_aware_end_x_m": [
+      19.103,
+      32.437
+     ],
+     "precheck_over_land_m": {
+      "west": -3.808,
+      "east": -1.371
+     },
+     "precheck_reaches_both_banks": false,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      0.128,
+      -0.119
+     ],
+     "truth_length_m": 13.756,
+     "truth_reaches_both_banks": false,
+     "extracted_length_m": 13.541,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": 13.541,
+       "previous_m": 13.756,
+       "delta_m": -0.215
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 13.541,
+       "previous_m": 13.541,
+       "delta_m": 0.0
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 13.5,
+       "previous_m": 13.541,
+       "delta_m": -0.041
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 13.3,
+       "previous_m": 13.5,
+       "delta_m": -0.2
+      }
+     ],
+     "deviating_stages": []
+    }
+   ]
+  },
+  {
+   "scene": "scenes/draw_sketch_revision_a.json",
+   "raw": "scenes/draw_sketch_revision_a.unreal.json",
+   "raw_sha256": "070ef403a4c15f5ed2ed315ec506ed9ed3381b8b75e18e033ee360fb25d1ff24",
+   "case": "sketch_revision_a",
+   "label": "code-drawn synthetic",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": []
+  },
+  {
+   "scene": "scenes/draw_sketch_revision_b.json",
+   "raw": "scenes/draw_sketch_revision_b.unreal.json",
+   "raw_sha256": "dea1d8fb33860249822041195b0a29ea4e9053f42aa8629ee54e3dbc9825967a",
+   "case": "sketch_revision_b",
+   "label": "code-drawn synthetic",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": []
+  },
+  {
+   "scene": "scenes/fix_baseline.json",
+   "raw": "scenes/fix_baseline.unreal.json",
+   "raw_sha256": "b68082d5e1699770aa3d1e162d29a80026bd591ee606b249df62275f8fbe9e6b",
+   "case": "fixture_baseline",
+   "label": "hand-written fixture",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 18,
+     "yaw_deg": 0,
+     "collision_deck_s_m": [
+      -9,
+      9
+     ],
+     "collision_length_m": 18.05,
+     "collision_end_x_m": [
+      40.975,
+      59.025
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 18.05,
+     "shared_trace_terrain_on_deck_m": 0.0,
+     "deck_over_land_m": {
+      "west": 3.05,
+      "east": 3.05
+     },
+     "visible_length_m": 11.25,
+     "visible_center_run_m": 11.25,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 5.3,
+     "tie_owners": {
+      "terrain_1": 5.3
+     },
+     "occluded_by": {
+      "river_1": 1.5
+     },
+     "precheck_end_x_m": [
+      41.0,
+      59.0
+     ],
+     "yaw_aware_end_x_m": [
+      41.0,
+      59.0
+     ],
+     "precheck_over_land_m": {
+      "west": 3.0,
+      "east": 3.0
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      -0.025,
+      0.025
+     ],
+     "truth_length_m": 18.0,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": null,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": null,
+       "previous_m": 18.0,
+       "delta_m": null
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 18,
+       "previous_m": null,
+       "delta_m": null
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 18.05,
+       "previous_m": 18,
+       "delta_m": 0.05
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 11.25,
+       "previous_m": 18.05,
+       "delta_m": -6.8
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "scenes/fix_bridge_revision.json",
+   "raw": "scenes/fix_bridge_revision.unreal.json",
+   "raw_sha256": "62a210d82c5fd995a809910061e3fff27f70ca334977fabb42ad411fe52fabf7",
+   "case": "fixture_bridge_revision",
+   "label": "hand-written fixture",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 24,
+     "yaw_deg": 0,
+     "collision_deck_s_m": [
+      -12,
+      12
+     ],
+     "collision_length_m": 24.05,
+     "collision_end_x_m": [
+      37.975,
+      62.025
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 24.05,
+     "shared_trace_terrain_on_deck_m": 0.0,
+     "deck_over_land_m": {
+      "west": 6.05,
+      "east": 6.05
+     },
+     "visible_length_m": 11.25,
+     "visible_center_run_m": 11.25,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 11.3,
+     "tie_owners": {
+      "terrain_1": 11.3
+     },
+     "occluded_by": {
+      "river_1": 1.5
+     },
+     "precheck_end_x_m": [
+      38.0,
+      62.0
+     ],
+     "yaw_aware_end_x_m": [
+      38.0,
+      62.0
+     ],
+     "precheck_over_land_m": {
+      "west": 6.0,
+      "east": 6.0
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      -0.025,
+      0.025
+     ],
+     "truth_length_m": 24.0,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": null,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": null,
+       "previous_m": 24.0,
+       "delta_m": null
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 24,
+       "previous_m": null,
+       "delta_m": null
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 24.05,
+       "previous_m": 24,
+       "delta_m": 0.05
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 11.25,
+       "previous_m": 24.05,
+       "delta_m": -12.8
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "scenes/fix_curved_river.json",
+   "raw": "scenes/fix_curved_river.unreal.json",
+   "raw_sha256": "3cc57d34ba951103b9275489e265bdf489c845913f23f76c18f2a0076b529a0c",
+   "case": "fixture_curved_river",
+   "label": "hand-written fixture",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 12,
+     "yaw_deg": 0,
+     "collision_deck_s_m": [
+      -6,
+      6
+     ],
+     "collision_length_m": 12.05,
+     "collision_end_x_m": [
+      29.975,
+      42.025
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 9.0,
+     "shared_trace_terrain_on_deck_m": 3.05,
+     "deck_over_land_m": {
+      "west": 3.05,
+      "east": 3.05
+     },
+     "visible_length_m": 5.0,
+     "visible_center_run_m": 2.5,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 5.3,
+     "tie_owners": {
+      "terrain_1": 5.3
+     },
+     "occluded_by": {
+      "river_1": 1.5,
+      "builder:marker": 0.25
+     },
+     "precheck_end_x_m": [
+      30.0,
+      42.0
+     ],
+     "yaw_aware_end_x_m": [
+      30.0,
+      42.0
+     ],
+     "precheck_over_land_m": {
+      "west": 3.0,
+      "east": 3.0
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      -0.025,
+      0.025
+     ],
+     "truth_length_m": 12.0,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": null,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": null,
+       "previous_m": 12.0,
+       "delta_m": null
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 12,
+       "previous_m": null,
+       "delta_m": null
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 12.05,
+       "previous_m": 12,
+       "delta_m": 0.05
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 5.0,
+       "previous_m": 12.05,
+       "delta_m": -7.05
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "scenes/fix_drawing_3.json",
+   "raw": "scenes/fix_drawing_3.unreal.json",
+   "raw_sha256": "6e35851fbb17304e7e360aad00f8c3480ef9d7d4e91d66867292eb38651dc780",
+   "case": "fixture_drawing_3",
+   "label": "tracked fixture from a recorded extraction/model run on a code-drawn synthetic drawing",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 14.812,
+     "yaw_deg": -6.04,
+     "collision_deck_s_m": [
+      -7.356,
+      7.394
+     ],
+     "collision_length_m": 14.8,
+     "collision_end_x_m": [
+      33.82,
+      48.538
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 7.25,
+     "shared_trace_terrain_on_deck_m": 7.55,
+     "deck_over_land_m": {
+      "west": 3.9,
+      "east": 3.65
+     },
+     "visible_length_m": 6.25,
+     "visible_center_run_m": 4.85,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 6.75,
+     "tie_owners": {
+      "terrain_1": 6.75
+     },
+     "occluded_by": {
+      "river_1": 1.6,
+      "builder:marker": 0.2
+     },
+     "precheck_end_x_m": [
+      33.754,
+      48.566
+     ],
+     "yaw_aware_end_x_m": [
+      33.795,
+      48.525
+     ],
+     "precheck_over_land_m": {
+      "west": 3.966,
+      "east": 3.646
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      0.066,
+      -0.028
+     ],
+     "truth_length_m": 14.812,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": null,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": null,
+       "previous_m": 14.812,
+       "delta_m": null
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 14.812,
+       "previous_m": null,
+       "delta_m": null
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 14.8,
+       "previous_m": 14.812,
+       "delta_m": -0.012
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 6.25,
+       "previous_m": 14.8,
+       "delta_m": -8.55
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "scenes/fix_drawing_3_variants.json",
+   "raw": "scenes/fix_drawing_3_variants.unreal.json",
+   "raw_sha256": "2f7aac218fc8bd88f6bb72df975c9931b557709c3f7e59cdff466a3e91999180",
+   "case": "fixture_drawing_3_variants",
+   "label": "hand-written fixture",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 14.812,
+     "yaw_deg": -6.04,
+     "collision_deck_s_m": [
+      -7.356,
+      7.394
+     ],
+     "collision_length_m": 14.8,
+     "collision_end_x_m": [
+      33.82,
+      48.538
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 7.25,
+     "shared_trace_terrain_on_deck_m": 7.55,
+     "deck_over_land_m": {
+      "west": 3.9,
+      "east": 3.65
+     },
+     "visible_length_m": 6.25,
+     "visible_center_run_m": 4.85,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 6.75,
+     "tie_owners": {
+      "terrain_1": 6.75
+     },
+     "occluded_by": {
+      "river_1": 1.6,
+      "builder:marker": 0.2
+     },
+     "precheck_end_x_m": [
+      33.754,
+      48.566
+     ],
+     "yaw_aware_end_x_m": [
+      33.795,
+      48.525
+     ],
+     "precheck_over_land_m": {
+      "west": 3.966,
+      "east": 3.646
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      0.066,
+      -0.028
+     ],
+     "truth_length_m": 14.812,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": null,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": null,
+       "previous_m": 14.812,
+       "delta_m": null
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 14.812,
+       "previous_m": null,
+       "delta_m": null
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 14.8,
+       "previous_m": 14.812,
+       "delta_m": -0.012
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 6.25,
+       "previous_m": 14.8,
+       "delta_m": -8.55
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "scenes/fix_drawing_a.json",
+   "raw": "scenes/fix_drawing_a.unreal.json",
+   "raw_sha256": "7e1f25dc82d5a32c94c2375a6fba27e2f9e930f15d646c2cedc0660ec05e2718",
+   "case": "fixture_drawing_a",
+   "label": "tracked fixture from a recorded extraction/model run on a code-drawn synthetic drawing",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 9,
+     "yaw_deg": 0,
+     "collision_deck_s_m": [
+      -4.5,
+      4.5
+     ],
+     "collision_length_m": 9.05,
+     "collision_end_x_m": [
+      20.475,
+      29.525
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 9.05,
+     "shared_trace_terrain_on_deck_m": 0.0,
+     "deck_over_land_m": {
+      "west": 1.55,
+      "east": 1.55
+     },
+     "visible_length_m": 5.25,
+     "visible_center_run_m": 5.25,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 2.3,
+     "tie_owners": {
+      "terrain_1": 2.3
+     },
+     "occluded_by": {
+      "river_1": 1.5
+     },
+     "precheck_end_x_m": [
+      20.5,
+      29.5
+     ],
+     "yaw_aware_end_x_m": [
+      20.5,
+      29.5
+     ],
+     "precheck_over_land_m": {
+      "west": 1.5,
+      "east": 1.5
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      -0.025,
+      0.025
+     ],
+     "truth_length_m": 9.0,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": null,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": null,
+       "previous_m": 9.0,
+       "delta_m": null
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 9,
+       "previous_m": null,
+       "delta_m": null
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 9.05,
+       "previous_m": 9,
+       "delta_m": 0.05
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 5.25,
+       "previous_m": 9.05,
+       "delta_m": -3.8
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "scenes/fix_drawing_b.json",
+   "raw": "scenes/fix_drawing_b.unreal.json",
+   "raw_sha256": "218b052e1e358cc2b52c9fab0eb74824b9386c2a3c8652937510ec2bf8b362d0",
+   "case": "fixture_drawing_b",
+   "label": "tracked fixture from a recorded extraction/model run on a code-drawn synthetic drawing",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 9,
+     "yaw_deg": 0,
+     "collision_deck_s_m": [
+      -4.5,
+      4.5
+     ],
+     "collision_length_m": 9.05,
+     "collision_end_x_m": [
+      20.475,
+      29.525
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 9.05,
+     "shared_trace_terrain_on_deck_m": 0.0,
+     "deck_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "visible_length_m": 9.05,
+     "visible_center_run_m": 9.05,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 0.0,
+     "tie_owners": {},
+     "occluded_by": {},
+     "precheck_end_x_m": [
+      20.5,
+      29.5
+     ],
+     "yaw_aware_end_x_m": [
+      20.5,
+      29.5
+     ],
+     "precheck_over_land_m": {
+      "west": -2.5,
+      "east": -2.5
+     },
+     "precheck_reaches_both_banks": false,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      -0.025,
+      0.025
+     ],
+     "truth_length_m": 9.0,
+     "truth_reaches_both_banks": false,
+     "extracted_length_m": null,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": null,
+       "previous_m": 9.0,
+       "delta_m": null
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 9,
+       "previous_m": null,
+       "delta_m": null
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 9.05,
+       "previous_m": 9,
+       "delta_m": 0.05
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 9.05,
+       "previous_m": 9.05,
+       "delta_m": 0.0
+      }
+     ],
+     "deviating_stages": []
+    }
+   ]
+  },
+  {
+   "scene": "scenes/fix_drawing_combined.json",
+   "raw": "scenes/fix_drawing_combined.unreal.json",
+   "raw_sha256": "0aa57dccc7305f456dc3d905c44559ed5884fd43b599f95ecd0381a377a6d803",
+   "case": "fixture_drawing_combined",
+   "label": "tracked fixture from a recorded extraction/model run on a code-drawn synthetic drawing",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 11.25,
+     "yaw_deg": 0,
+     "collision_deck_s_m": [
+      -5.575,
+      5.625
+     ],
+     "collision_length_m": 11.25,
+     "collision_end_x_m": [
+      18.175,
+      29.425
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 6.65,
+     "shared_trace_terrain_on_deck_m": 4.6,
+     "deck_over_land_m": {
+      "west": 2.3,
+      "east": 2.25
+     },
+     "visible_length_m": 5.85,
+     "visible_center_run_m": 5.85,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 3.55,
+     "tie_owners": {
+      "terrain_1": 3.55
+     },
+     "occluded_by": {
+      "river_1": 1.45,
+      "builder:marker": 0.4
+     },
+     "precheck_end_x_m": [
+      18.15,
+      29.4
+     ],
+     "yaw_aware_end_x_m": [
+      18.15,
+      29.4
+     ],
+     "precheck_over_land_m": {
+      "west": 2.3,
+      "east": 2.25
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      0.025,
+      0.025
+     ],
+     "truth_length_m": 11.25,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": null,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": null,
+       "previous_m": 11.25,
+       "delta_m": null
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 11.25,
+       "previous_m": null,
+       "delta_m": null
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 11.25,
+       "previous_m": 11.25,
+       "delta_m": 0.0
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 5.85,
+       "previous_m": 11.25,
+       "delta_m": -5.4
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "scenes/fix_drawing_hybrid_2.json",
+   "raw": "scenes/fix_drawing_hybrid_2.unreal.json",
+   "raw_sha256": "3df98543bc48b2e419f1b44fa1486ea4c623957f400dc6c362f0cbc3b4b1145d",
+   "case": "fixture_drawing_hybrid_2",
+   "label": "tracked fixture from a recorded extraction/model run on a code-drawn synthetic drawing",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 13.541,
+     "yaw_deg": 10.01,
+     "collision_deck_s_m": [
+      -6.7205,
+      6.7295
+     ],
+     "collision_length_m": 13.5,
+     "collision_end_x_m": [
+      19.127,
+      32.422
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 6.8,
+     "shared_trace_terrain_on_deck_m": 6.7,
+     "deck_over_land_m": {
+      "west": 3.75,
+      "east": 2.95
+     },
+     "visible_length_m": 5.8,
+     "visible_center_run_m": 2.8,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 5.85,
+     "tie_owners": {
+      "terrain_1": 5.85
+     },
+     "occluded_by": {
+      "river_1": 1.65,
+      "builder:marker": 0.2
+     },
+     "precheck_end_x_m": [
+      18.999,
+      32.541
+     ],
+     "yaw_aware_end_x_m": [
+      19.103,
+      32.437
+     ],
+     "precheck_over_land_m": {
+      "west": 3.801,
+      "east": 3.021
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      0.128,
+      -0.119
+     ],
+     "truth_length_m": 13.541,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": null,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": null,
+       "previous_m": 13.541,
+       "delta_m": null
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 13.541,
+       "previous_m": null,
+       "delta_m": null
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 13.5,
+       "previous_m": 13.541,
+       "delta_m": -0.041
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 5.8,
+       "previous_m": 13.5,
+       "delta_m": -7.7
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "scenes/fix_drawing_report_2.json",
+   "raw": "scenes/fix_drawing_report_2.unreal.json",
+   "raw_sha256": "14b39797fe2eb5f0c43534c9dc40291c04be4692dd9c5e8c07f7aef3b3fa8c8f",
+   "case": "fixture_drawing_report_2",
+   "label": "tracked fixture from a recorded extraction/model run on a code-drawn synthetic drawing",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 13.541,
+     "yaw_deg": 10.01,
+     "collision_deck_s_m": [
+      -6.7205,
+      6.7295
+     ],
+     "collision_length_m": 13.5,
+     "collision_end_x_m": [
+      19.127,
+      32.422
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 6.9,
+     "shared_trace_terrain_on_deck_m": 6.6,
+     "deck_over_land_m": {
+      "west": 3.7,
+      "east": 2.9
+     },
+     "visible_length_m": 5.9,
+     "visible_center_run_m": 2.85,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 5.8,
+     "tie_owners": {
+      "terrain_1": 5.8
+     },
+     "occluded_by": {
+      "river_1": 1.6,
+      "builder:marker": 0.2
+     },
+     "precheck_end_x_m": [
+      18.999,
+      32.541
+     ],
+     "yaw_aware_end_x_m": [
+      19.103,
+      32.437
+     ],
+     "precheck_over_land_m": {
+      "west": 3.771,
+      "east": 2.991
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      0.128,
+      -0.119
+     ],
+     "truth_length_m": 13.541,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": null,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": null,
+       "previous_m": 13.541,
+       "delta_m": null
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 13.541,
+       "previous_m": null,
+       "delta_m": null
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 13.5,
+       "previous_m": 13.541,
+       "delta_m": -0.041
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 5.9,
+       "previous_m": 13.5,
+       "delta_m": -7.6
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "scenes/fix_drawing_user_a.json",
+   "raw": "scenes/fix_drawing_user_a.unreal.json",
+   "raw_sha256": "023c631c1862aca48ea024797291c8cff495c1c5f4c57cf80214476c26a168c1",
+   "case": "fixture_drawing_user_a",
+   "label": "tracked fixture from a recorded extraction/model run on a code-drawn synthetic drawing",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 18,
+     "yaw_deg": 0,
+     "collision_deck_s_m": [
+      -9,
+      9
+     ],
+     "collision_length_m": 18.05,
+     "collision_end_x_m": [
+      40.975,
+      59.025
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 15.0,
+     "shared_trace_terrain_on_deck_m": 3.05,
+     "deck_over_land_m": {
+      "west": 3.05,
+      "east": 3.05
+     },
+     "visible_length_m": 11.25,
+     "visible_center_run_m": 11.25,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 5.3,
+     "tie_owners": {
+      "terrain_1": 5.3
+     },
+     "occluded_by": {
+      "river_1": 1.5
+     },
+     "precheck_end_x_m": [
+      41.0,
+      59.0
+     ],
+     "yaw_aware_end_x_m": [
+      41.0,
+      59.0
+     ],
+     "precheck_over_land_m": {
+      "west": 3.0,
+      "east": 3.0
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      -0.025,
+      0.025
+     ],
+     "truth_length_m": 18.0,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": null,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": null,
+       "previous_m": 18.0,
+       "delta_m": null
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 18,
+       "previous_m": null,
+       "delta_m": null
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 18.05,
+       "previous_m": 18,
+       "delta_m": 0.05
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 11.25,
+       "previous_m": 18.05,
+       "delta_m": -6.8
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "scenes/fix_drawing_user_b.json",
+   "raw": "scenes/fix_drawing_user_b.unreal.json",
+   "raw_sha256": "b158924a9dec85aa4ea3fb0293682a2ca1924ad8df7cf93dae91ce345a08facb",
+   "case": "fixture_drawing_user_b",
+   "label": "tracked fixture from a recorded extraction/model run on a code-drawn synthetic drawing",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 18,
+     "yaw_deg": 0,
+     "collision_deck_s_m": [
+      -9,
+      9
+     ],
+     "collision_length_m": 18.05,
+     "collision_end_x_m": [
+      40.975,
+      59.025
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 18.05,
+     "shared_trace_terrain_on_deck_m": 0.0,
+     "deck_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "visible_length_m": 18.05,
+     "visible_center_run_m": 18.05,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 0.0,
+     "tie_owners": {},
+     "occluded_by": {},
+     "precheck_end_x_m": [
+      41.0,
+      59.0
+     ],
+     "yaw_aware_end_x_m": [
+      41.0,
+      59.0
+     ],
+     "precheck_over_land_m": {
+      "west": -5.0,
+      "east": -5.0
+     },
+     "precheck_reaches_both_banks": false,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      -0.025,
+      0.025
+     ],
+     "truth_length_m": 18.0,
+     "truth_reaches_both_banks": false,
+     "extracted_length_m": null,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": null,
+       "previous_m": 18.0,
+       "delta_m": null
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 18,
+       "previous_m": null,
+       "delta_m": null
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 18.05,
+       "previous_m": 18,
+       "delta_m": 0.05
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 18.05,
+       "previous_m": 18.05,
+       "delta_m": 0.0
+      }
+     ],
+     "deviating_stages": []
+    }
+   ]
+  },
+  {
+   "scene": "scenes/fix_drawing_v3_a.json",
+   "raw": "scenes/fix_drawing_v3_a.unreal.json",
+   "raw_sha256": "bd74c2d89754131db9da639ddd1203d7cf2000539dd52707110f48da85f63c87",
+   "case": "fixture_drawing_v3_a",
+   "label": "tracked fixture from a recorded extraction/model run on a code-drawn synthetic drawing",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 13.98,
+     "yaw_deg": 0,
+     "collision_deck_s_m": [
+      -6.94,
+      6.96
+     ],
+     "collision_length_m": 13.95,
+     "collision_end_x_m": [
+      28.045,
+      41.995
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 13.95,
+     "shared_trace_terrain_on_deck_m": 0.0,
+     "deck_over_land_m": {
+      "west": 3.6,
+      "east": 4.35
+     },
+     "visible_length_m": 5.0,
+     "visible_center_run_m": 3.35,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 6.95,
+     "tie_owners": {
+      "terrain_1": 6.95
+     },
+     "occluded_by": {
+      "river_1": 1.6,
+      "builder:marker": 0.4
+     },
+     "precheck_end_x_m": [
+      28.02,
+      42.0
+     ],
+     "yaw_aware_end_x_m": [
+      28.02,
+      42.0
+     ],
+     "precheck_over_land_m": {
+      "west": 3.643,
+      "east": 4.337
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      0.025,
+      -0.005
+     ],
+     "truth_length_m": 13.98,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": null,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": null,
+       "previous_m": 13.98,
+       "delta_m": null
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 13.98,
+       "previous_m": null,
+       "delta_m": null
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 13.95,
+       "previous_m": 13.98,
+       "delta_m": -0.03
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 5.0,
+       "previous_m": 13.95,
+       "delta_m": -8.95
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "scenes/fix_gap_bridge.json",
+   "raw": "scenes/fix_gap_bridge.unreal.json",
+   "raw_sha256": "eec3bed1524657b024d531c8612b6da1fa7eb075e7758b27f1cfbb1014636486",
+   "case": "fixture_gap_bridge",
+   "label": "hand-written fixture",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 6.2,
+     "yaw_deg": 0,
+     "collision_deck_s_m": [
+      -3.1,
+      3.05
+     ],
+     "collision_length_m": 6.2,
+     "collision_end_x_m": [
+      22.975,
+      29.175
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 6.15,
+     "shared_trace_terrain_on_deck_m": 0.05,
+     "deck_over_land_m": {
+      "west": 2.05,
+      "east": 0.0
+     },
+     "visible_length_m": 3.8,
+     "visible_center_run_m": 3.8,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 1.4,
+     "tie_owners": {
+      "terrain_1": 1.4
+     },
+     "occluded_by": {
+      "builder:marker": 0.25,
+      "river_1": 0.75
+     },
+     "precheck_end_x_m": [
+      23.0,
+      29.2
+     ],
+     "yaw_aware_end_x_m": [
+      23.0,
+      29.2
+     ],
+     "precheck_over_land_m": {
+      "west": 2.0,
+      "east": -5.8
+     },
+     "precheck_reaches_both_banks": false,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      -0.025,
+      -0.025
+     ],
+     "truth_length_m": 6.2,
+     "truth_reaches_both_banks": false,
+     "extracted_length_m": null,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": null,
+       "previous_m": 6.2,
+       "delta_m": null
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 6.2,
+       "previous_m": null,
+       "delta_m": null
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 6.2,
+       "previous_m": 6.2,
+       "delta_m": 0.0
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 3.8,
+       "previous_m": 6.2,
+       "delta_m": -2.4
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    },
+    {
+     "id": "bridge_2",
+     "scene_length_m": 6.2,
+     "yaw_deg": 0,
+     "collision_deck_s_m": [
+      -3.05,
+      3.1
+     ],
+     "collision_length_m": 6.2,
+     "collision_end_x_m": [
+      30.825,
+      37.025
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 6.15,
+     "shared_trace_terrain_on_deck_m": 0.05,
+     "deck_over_land_m": {
+      "west": 0.0,
+      "east": 2.05
+     },
+     "visible_length_m": 3.55,
+     "visible_center_run_m": 2.5,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 1.65,
+     "tie_owners": {
+      "terrain_1": 1.65
+     },
+     "occluded_by": {
+      "builder:marker": 0.25,
+      "river_1": 0.75
+     },
+     "precheck_end_x_m": [
+      30.8,
+      37.0
+     ],
+     "yaw_aware_end_x_m": [
+      30.8,
+      37.0
+     ],
+     "precheck_over_land_m": {
+      "west": -5.8,
+      "east": 2.0
+     },
+     "precheck_reaches_both_banks": false,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      0.025,
+      0.025
+     ],
+     "truth_length_m": 6.2,
+     "truth_reaches_both_banks": false,
+     "extracted_length_m": null,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": null,
+       "previous_m": 6.2,
+       "delta_m": null
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 6.2,
+       "previous_m": null,
+       "delta_m": null
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 6.2,
+       "previous_m": 6.2,
+       "delta_m": 0.0
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 3.55,
+       "previous_m": 6.2,
+       "delta_m": -2.65
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "scenes/fix_outlines_v3.json",
+   "raw": "scenes/fix_outlines_v3.unreal.json",
+   "raw_sha256": "10fd90528409f1ff58bad04e15cb36f9a423916234632370c1fc088acc23e90e",
+   "case": "fixture_outlines_v3",
+   "label": "hand-written fixture",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 12,
+     "yaw_deg": 0,
+     "collision_deck_s_m": [
+      -6,
+      6
+     ],
+     "collision_length_m": 12.05,
+     "collision_end_x_m": [
+      23.975,
+      36.025
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 5.95,
+     "shared_trace_terrain_on_deck_m": 6.1,
+     "deck_over_land_m": {
+      "west": 3.05,
+      "east": 3.05
+     },
+     "visible_length_m": 5.2,
+     "visible_center_run_m": 5.2,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 4.75,
+     "tie_owners": {
+      "terrain_1": 4.75
+     },
+     "occluded_by": {
+      "builder:marker": 0.5,
+      "river_1": 1.6
+     },
+     "precheck_end_x_m": [
+      24.0,
+      36.0
+     ],
+     "yaw_aware_end_x_m": [
+      24.0,
+      36.0
+     ],
+     "precheck_over_land_m": {
+      "west": 3.0,
+      "east": 3.0
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      -0.025,
+      0.025
+     ],
+     "truth_length_m": 12.0,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": null,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": null,
+       "previous_m": 12.0,
+       "delta_m": null
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 12,
+       "previous_m": null,
+       "delta_m": null
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 12.05,
+       "previous_m": 12,
+       "delta_m": 0.05
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 5.2,
+       "previous_m": 12.05,
+       "delta_m": -6.85
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "scenes/fix_rl_broken.json",
+   "raw": "scenes/fix_rl_broken.unreal.json",
+   "raw_sha256": "6f1860d356ea5edf733a531f90ff6de3c9220dee38a3bef89d823411ee7bc895",
+   "case": "fixture_rl_broken",
+   "label": "hand-written fixture",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 18,
+     "yaw_deg": 0,
+     "collision_deck_s_m": [
+      -9,
+      9
+     ],
+     "collision_length_m": 18.05,
+     "collision_end_x_m": [
+      40.975,
+      59.025
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 18.05,
+     "shared_trace_terrain_on_deck_m": 0.0,
+     "deck_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "visible_length_m": 18.05,
+     "visible_center_run_m": 18.05,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 0.0,
+     "tie_owners": {},
+     "occluded_by": {},
+     "precheck_end_x_m": [
+      41.0,
+      59.0
+     ],
+     "yaw_aware_end_x_m": [
+      41.0,
+      59.0
+     ],
+     "precheck_over_land_m": {
+      "west": -4.0,
+      "east": -4.0
+     },
+     "precheck_reaches_both_banks": false,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      -0.025,
+      0.025
+     ],
+     "truth_length_m": 18.0,
+     "truth_reaches_both_banks": false,
+     "extracted_length_m": null,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": null,
+       "previous_m": 18.0,
+       "delta_m": null
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 18,
+       "previous_m": null,
+       "delta_m": null
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 18.05,
+       "previous_m": 18,
+       "delta_m": 0.05
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 18.05,
+       "previous_m": 18.05,
+       "delta_m": 0.0
+      }
+     ],
+     "deviating_stages": []
+    }
+   ]
+  },
+  {
+   "scene": "scenes/fix_rl_narrow.json",
+   "raw": "scenes/fix_rl_narrow.unreal.json",
+   "raw_sha256": "d79c1df9250a689e36d7a9a93f0d1ad64aff144d46ff67f0c92a7df61830685d",
+   "case": "fixture_rl_narrow",
+   "label": "hand-written fixture",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 18,
+     "yaw_deg": 0,
+     "collision_deck_s_m": [
+      -9,
+      9
+     ],
+     "collision_length_m": 18.05,
+     "collision_end_x_m": [
+      40.975,
+      59.025
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 15.0,
+     "shared_trace_terrain_on_deck_m": 3.05,
+     "deck_over_land_m": {
+      "west": 3.05,
+      "east": 3.05
+     },
+     "visible_length_m": 11.25,
+     "visible_center_run_m": 11.25,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 5.3,
+     "tie_owners": {
+      "terrain_1": 5.3
+     },
+     "occluded_by": {
+      "river_1": 1.5
+     },
+     "precheck_end_x_m": [
+      41.0,
+      59.0
+     ],
+     "yaw_aware_end_x_m": [
+      41.0,
+      59.0
+     ],
+     "precheck_over_land_m": {
+      "west": 3.0,
+      "east": 3.0
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      -0.025,
+      0.025
+     ],
+     "truth_length_m": 18.0,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": null,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": null,
+       "previous_m": 18.0,
+       "delta_m": null
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 18,
+       "previous_m": null,
+       "delta_m": null
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 18.05,
+       "previous_m": 18,
+       "delta_m": 0.05
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 11.25,
+       "previous_m": 18.05,
+       "delta_m": -6.8
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "scenes/fix_rl_obstacle_off.json",
+   "raw": "scenes/fix_rl_obstacle_off.unreal.json",
+   "raw_sha256": "972c179aae14e0890e17cd46eaa399c55f212be3377fc776ffecdcc4d8dbc882",
+   "case": "fixture_rl_obstacle_off",
+   "label": "hand-written fixture",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 18,
+     "yaw_deg": 0,
+     "collision_deck_s_m": [
+      -9,
+      9
+     ],
+     "collision_length_m": 18.05,
+     "collision_end_x_m": [
+      40.975,
+      59.025
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 18.05,
+     "shared_trace_terrain_on_deck_m": 0.0,
+     "deck_over_land_m": {
+      "west": 3.05,
+      "east": 3.05
+     },
+     "visible_length_m": 11.25,
+     "visible_center_run_m": 11.25,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 5.3,
+     "tie_owners": {
+      "terrain_1": 5.3
+     },
+     "occluded_by": {
+      "river_1": 1.5
+     },
+     "precheck_end_x_m": [
+      41.0,
+      59.0
+     ],
+     "yaw_aware_end_x_m": [
+      41.0,
+      59.0
+     ],
+     "precheck_over_land_m": {
+      "west": 3.0,
+      "east": 3.0
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      -0.025,
+      0.025
+     ],
+     "truth_length_m": 18.0,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": null,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": null,
+       "previous_m": 18.0,
+       "delta_m": null
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 18,
+       "previous_m": null,
+       "delta_m": null
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 18.05,
+       "previous_m": 18,
+       "delta_m": 0.05
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 11.25,
+       "previous_m": 18.05,
+       "delta_m": -6.8
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "scenes/fix_rl_obstacle_on.json",
+   "raw": "scenes/fix_rl_obstacle_on.unreal.json",
+   "raw_sha256": "45ea4838ff7d8d44019a99848cb58a23eb96226b3834d3c5771702e55f871079",
+   "case": "fixture_rl_obstacle_on",
+   "label": "hand-written fixture",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 18,
+     "yaw_deg": 0,
+     "collision_deck_s_m": [
+      -9,
+      9
+     ],
+     "collision_length_m": 18.05,
+     "collision_end_x_m": [
+      40.975,
+      59.025
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 18.05,
+     "shared_trace_terrain_on_deck_m": 0.0,
+     "deck_over_land_m": {
+      "west": 3.05,
+      "east": 3.05
+     },
+     "visible_length_m": 11.25,
+     "visible_center_run_m": 11.25,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 5.3,
+     "tie_owners": {
+      "terrain_1": 5.3
+     },
+     "occluded_by": {
+      "river_1": 1.5
+     },
+     "precheck_end_x_m": [
+      41.0,
+      59.0
+     ],
+     "yaw_aware_end_x_m": [
+      41.0,
+      59.0
+     ],
+     "precheck_over_land_m": {
+      "west": 3.0,
+      "east": 3.0
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      -0.025,
+      0.025
+     ],
+     "truth_length_m": 18.0,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": null,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": null,
+       "previous_m": 18.0,
+       "delta_m": null
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 18,
+       "previous_m": null,
+       "delta_m": null
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 18.05,
+       "previous_m": 18,
+       "delta_m": 0.05
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 11.25,
+       "previous_m": 18.05,
+       "delta_m": -6.8
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "scenes/fix_rl_obstacle_wide.json",
+   "raw": "scenes/fix_rl_obstacle_wide.unreal.json",
+   "raw_sha256": "712a49eafc530d4c4ed09055ee58adf59e75d9fb1a34e3d7f1b804757b162bdd",
+   "case": "fixture_rl_obstacle_wide",
+   "label": "hand-written fixture",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 18,
+     "yaw_deg": 0,
+     "collision_deck_s_m": [
+      -9,
+      9
+     ],
+     "collision_length_m": 18.05,
+     "collision_end_x_m": [
+      40.975,
+      59.025
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 18.05,
+     "shared_trace_terrain_on_deck_m": 0.0,
+     "deck_over_land_m": {
+      "west": 3.05,
+      "east": 3.05
+     },
+     "visible_length_m": 11.25,
+     "visible_center_run_m": 11.25,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 5.3,
+     "tie_owners": {
+      "terrain_1": 5.3
+     },
+     "occluded_by": {
+      "river_1": 1.5
+     },
+     "precheck_end_x_m": [
+      41.0,
+      59.0
+     ],
+     "yaw_aware_end_x_m": [
+      41.0,
+      59.0
+     ],
+     "precheck_over_land_m": {
+      "west": 3.0,
+      "east": 3.0
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      -0.025,
+      0.025
+     ],
+     "truth_length_m": 18.0,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": null,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": null,
+       "previous_m": 18.0,
+       "delta_m": null
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 18,
+       "previous_m": null,
+       "delta_m": null
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 18.05,
+       "previous_m": 18,
+       "delta_m": 0.05
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 11.25,
+       "previous_m": 18.05,
+       "delta_m": -6.8
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "scenes/fix_rl_sensor.json",
+   "raw": "scenes/fix_rl_sensor.unreal.json",
+   "raw_sha256": "114b68295c3495a0986b98bbec49a101e3ec85e3b77a95af9506d4ff7b565da5",
+   "case": "fixture_rl_sensor",
+   "label": "hand-written fixture",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 18,
+     "yaw_deg": 0,
+     "collision_deck_s_m": [
+      -9,
+      9
+     ],
+     "collision_length_m": 18.05,
+     "collision_end_x_m": [
+      40.975,
+      59.025
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 18.05,
+     "shared_trace_terrain_on_deck_m": 0.0,
+     "deck_over_land_m": {
+      "west": 3.05,
+      "east": 3.05
+     },
+     "visible_length_m": 11.25,
+     "visible_center_run_m": 11.25,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 5.3,
+     "tie_owners": {
+      "terrain_1": 5.3
+     },
+     "occluded_by": {
+      "river_1": 1.5
+     },
+     "precheck_end_x_m": [
+      41.0,
+      59.0
+     ],
+     "yaw_aware_end_x_m": [
+      41.0,
+      59.0
+     ],
+     "precheck_over_land_m": {
+      "west": 3.0,
+      "east": 3.0
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      -0.025,
+      0.025
+     ],
+     "truth_length_m": 18.0,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": null,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": null,
+       "previous_m": 18.0,
+       "delta_m": null
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 18,
+       "previous_m": null,
+       "delta_m": null
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 18.05,
+       "previous_m": 18,
+       "delta_m": 0.05
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 11.25,
+       "previous_m": 18.05,
+       "delta_m": -6.8
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "scenes/fix_variants_v1.json",
+   "raw": "scenes/fix_variants_v1.unreal.json",
+   "raw_sha256": "8ef17f259e2482dacb213c7c9506674874118a3eea1d7a2ca6f7a0af1ab00c86",
+   "case": "fixture_variants_v1",
+   "label": "hand-written fixture",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_wood",
+     "scene_length_m": 10,
+     "yaw_deg": 0,
+     "collision_deck_s_m": [
+      -5,
+      5
+     ],
+     "collision_length_m": 10.05,
+     "collision_end_x_m": [
+      34.975,
+      45.025
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 8.0,
+     "shared_trace_terrain_on_deck_m": 2.05,
+     "deck_over_land_m": {
+      "west": 2.05,
+      "east": 2.05
+     },
+     "visible_length_m": 5.2,
+     "visible_center_run_m": 5.2,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 2.75,
+     "tie_owners": {
+      "terrain_1": 2.75
+     },
+     "occluded_by": {
+      "builder:marker": 0.5,
+      "river_1": 1.6
+     },
+     "precheck_end_x_m": [
+      35.0,
+      45.0
+     ],
+     "yaw_aware_end_x_m": [
+      35.0,
+      45.0
+     ],
+     "precheck_over_land_m": {
+      "west": 2.0,
+      "east": 2.0
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      -0.025,
+      0.025
+     ],
+     "truth_length_m": 10,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": null,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": null,
+       "previous_m": 10,
+       "delta_m": null
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 10,
+       "previous_m": null,
+       "delta_m": null
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 10.05,
+       "previous_m": 10,
+       "delta_m": 0.05
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 5.2,
+       "previous_m": 10.05,
+       "delta_m": -4.85
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    },
+    {
+     "id": "bridge_stone",
+     "scene_length_m": 10,
+     "yaw_deg": 0,
+     "collision_deck_s_m": [
+      -5,
+      5
+     ],
+     "collision_length_m": 10.05,
+     "collision_end_x_m": [
+      34.975,
+      45.025
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 8.0,
+     "shared_trace_terrain_on_deck_m": 2.05,
+     "deck_over_land_m": {
+      "west": 2.05,
+      "east": 2.05
+     },
+     "visible_length_m": 5.2,
+     "visible_center_run_m": 5.2,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 3.25,
+     "tie_owners": {
+      "terrain_1": 3.25
+     },
+     "occluded_by": {
+      "river_1": 1.6
+     },
+     "precheck_end_x_m": [
+      35.0,
+      45.0
+     ],
+     "yaw_aware_end_x_m": [
+      35.0,
+      45.0
+     ],
+     "precheck_over_land_m": {
+      "west": 2.0,
+      "east": 2.0
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      -0.025,
+      0.025
+     ],
+     "truth_length_m": 10,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": null,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": null,
+       "previous_m": 10,
+       "delta_m": null
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 10,
+       "previous_m": null,
+       "delta_m": null
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 10.05,
+       "previous_m": 10,
+       "delta_m": 0.05
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 5.2,
+       "previous_m": 10.05,
+       "delta_m": -4.85
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "scenes/hyb_hybrid_drawing_v3_a.json",
+   "raw": "scenes/hyb_hybrid_drawing_v3_a.unreal.json",
+   "raw_sha256": "9c60a7b9cab9b32de82c98bfe144c9dbce417019b1edfb8df4d90722638b6868",
+   "case": "hybrid_drawing_v3_a",
+   "label": "code-drawn synthetic; recorded run, not re-run",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 13.98,
+     "yaw_deg": 0,
+     "collision_deck_s_m": [
+      -6.94,
+      6.96
+     ],
+     "collision_length_m": 13.95,
+     "collision_end_x_m": [
+      28.045,
+      41.995
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 13.95,
+     "shared_trace_terrain_on_deck_m": 0.0,
+     "deck_over_land_m": {
+      "west": 3.65,
+      "east": 4.35
+     },
+     "visible_length_m": 4.95,
+     "visible_center_run_m": 3.35,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 7.0,
+     "tie_owners": {
+      "terrain_1": 7.0
+     },
+     "occluded_by": {
+      "river_1": 1.6,
+      "builder:marker": 0.4
+     },
+     "precheck_end_x_m": [
+      28.02,
+      42.0
+     ],
+     "yaw_aware_end_x_m": [
+      28.02,
+      42.0
+     ],
+     "precheck_over_land_m": {
+      "west": 3.696,
+      "east": 4.344
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      0.025,
+      -0.005
+     ],
+     "truth_length_m": 14.0,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": 13.98,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": 13.98,
+       "previous_m": 14.0,
+       "delta_m": -0.02
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 13.98,
+       "previous_m": 13.98,
+       "delta_m": 0.0
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 13.95,
+       "previous_m": 13.98,
+       "delta_m": -0.03
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 4.95,
+       "previous_m": 13.95,
+       "delta_m": -9.0
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "scenes/hyb_hybrid_report_drawing_2_a.json",
+   "raw": "scenes/hyb_hybrid_report_drawing_2_a.unreal.json",
+   "raw_sha256": "7e89b517d03729bf85eef53f879e3e49ce6c96c7fe2a0f2c1f3c0586b0cc00a0",
+   "case": "hybrid_report_drawing_2_a",
+   "label": "code-drawn synthetic; recorded run, not re-run",
+   "apply_success": true,
+   "apply_error": "",
+   "bridges": [
+    {
+     "id": "bridge_1",
+     "scene_length_m": 13.541,
+     "yaw_deg": 10.01,
+     "collision_deck_s_m": [
+      -6.7205,
+      6.7295
+     ],
+     "collision_length_m": 13.5,
+     "collision_end_x_m": [
+      19.127,
+      32.422
+     ],
+     "deck_top_z_m": [
+      0
+     ],
+     "shared_trace_bridge_length_m": 6.8,
+     "shared_trace_terrain_on_deck_m": 6.7,
+     "deck_over_land_m": {
+      "west": 3.75,
+      "east": 2.95
+     },
+     "visible_length_m": 5.8,
+     "visible_center_run_m": 2.8,
+     "visible_over_land_m": {
+      "west": 0.0,
+      "east": 0.0
+     },
+     "tie_length_m": 5.85,
+     "tie_owners": {
+      "terrain_1": 5.85
+     },
+     "occluded_by": {
+      "river_1": 1.65,
+      "builder:marker": 0.2
+     },
+     "precheck_end_x_m": [
+      18.999,
+      32.541
+     ],
+     "yaw_aware_end_x_m": [
+      19.103,
+      32.437
+     ],
+     "precheck_over_land_m": {
+      "west": 3.801,
+      "east": 3.021
+     },
+     "precheck_reaches_both_banks": true,
+     "resolution_m": 0.05,
+     "engine_minus_precheck_end_x_m": [
+      0.128,
+      -0.119
+     ],
+     "truth_length_m": 13.756,
+     "truth_reaches_both_banks": true,
+     "extracted_length_m": 13.541,
+     "stages": [
+      {
+       "stage": "A extraction vs truth",
+       "length_m": 13.541,
+       "previous_m": 13.756,
+       "delta_m": -0.215
+      },
+      {
+       "stage": "B scene JSON vs A",
+       "length_m": 13.541,
+       "previous_m": 13.541,
+       "delta_m": 0.0
+      },
+      {
+       "stage": "C engine collision vs B",
+       "length_m": 13.5,
+       "previous_m": 13.541,
+       "delta_m": -0.041
+      },
+      {
+       "stage": "C engine visible vs engine collision",
+       "length_m": 5.8,
+       "previous_m": 13.5,
+       "delta_m": -7.7
+      }
+     ],
+     "deviating_stages": [
+      "C engine visible vs engine collision"
+     ]
+    }
+   ]
+  }
+ ]
+}

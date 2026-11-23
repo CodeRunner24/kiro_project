@@ -1,0 +1,8 @@
+{
+  "controller": "oracle_detour",
+  "scene": "rl_obstacle_wide.json",
+  "completed": 10,
+  "total": 10,
+  "elapsed_s": 1.5376023999997415,
+  "success": 10
+}

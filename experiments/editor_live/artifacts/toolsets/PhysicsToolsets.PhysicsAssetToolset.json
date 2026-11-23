@@ -1,0 +1,1019 @@
+{
+  "name": "PhysicsToolsets.PhysicsAssetToolset",
+  "version": "1.0",
+  "description": "Fizik öğeleri oluşturmak ve bunları yönetmek için araçlar sağlar.",
+  "tools": [
+    {
+      "description": "Bir gövde üzerinde bir küre primitif çarpışması ekler veya değiştirir.\nBelirtilen ada sahip herhangi bir şekil zaten gövde üzerinde mevcutsa önce kaldırılır.",
+      "name": "PhysicsToolsets.PhysicsAssetToolset.SetSphere",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "physicsAsset": {
+            "type": "object",
+            "title": "/Script/Engine.PhysicsAsset",
+            "description": "Değiştirilecek fizik öğesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "boneName": {
+            "type": "string",
+            "description": "Gövdesi değiştirilecek kemiğin adı."
+          },
+          "shapeName": {
+            "type": "string",
+            "description": "Bu şekli gövde üzerinde benzersiz bir şekilde tanımlayan ad."
+          },
+          "center": {
+            "title": "Vector",
+            "description": "Kürenin kemik yerel alanındaki merkezi (cm).",
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "z"
+            ]
+          },
+          "radius": {
+            "type": "number",
+            "description": "Kürenin yarıçapı (cm). Sıfırdan büyük olmalıdır."
+          }
+        },
+        "required": [
+          "physicsAsset",
+          "boneName",
+          "shapeName",
+          "center",
+          "radius"
+        ]
+      }
+    },
+    {
+      "description": "Mevcut bir kısıtlama için açısal sınırları günceller.",
+      "name": "PhysicsToolsets.PhysicsAssetToolset.SetConstraintLimits",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "physicsAsset": {
+            "type": "object",
+            "title": "/Script/Engine.PhysicsAsset",
+            "description": "Değiştirilecek fizik öğesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "info": {
+            "title": "PhysicsConstraintInfo",
+            "description": "Kısıtlama tanımlayıcısı. Bone1Name ve Bone2Name kısıtlamayı tanımlar.",
+            "type": "object",
+            "properties": {
+              "bone1Name": {
+                "type": "string",
+                "description": "Alt kemiğin adı."
+              },
+              "bone2Name": {
+                "type": "string",
+                "description": "Üst kemiğin adı."
+              },
+              "swing1Motion": {
+                "type": "string",
+                "title": "EConstraintMotion",
+                "enum": [
+                  "Free",
+                  "Limited",
+                  "Locked"
+                ],
+                "description": "Salınım 1 için hareket türü (gövde için yerel Y ekseni etrafındaki dönüş)."
+              },
+              "swing1LimitDegrees": {
+                "type": "number",
+                "description": "Derece cinsinden salınım 1 sınırı. Swing1Motion sınırlı olduğunda kullanılır."
+              },
+              "swing2Motion": {
+                "type": "string",
+                "title": "EConstraintMotion",
+                "enum": [
+                  "Free",
+                  "Limited",
+                  "Locked"
+                ],
+                "description": "Salınım 2 için hareket türü (gövde için yerel Z ekseni etrafında dönüş)."
+              },
+              "swing2LimitDegrees": {
+                "type": "number",
+                "description": "Derece cinsinden salınım 2 sınırı. Swing2Motion sınırlı olduğunda kullanılır."
+              },
+              "twistMotion": {
+                "type": "string",
+                "title": "EConstraintMotion",
+                "enum": [
+                  "Free",
+                  "Limited",
+                  "Locked"
+                ],
+                "description": "Bükme için hareket türü (gövdeye göre yerel X ekseni etrafındaki dönüş)."
+              },
+              "twistLimitDegrees": {
+                "type": "number",
+                "description": "Derece cinsinden bükülme sınırı. TwistMotion sınırlı olduğunda kullanılır."
+              }
+            },
+            "required": [
+              "bone1Name",
+              "bone2Name",
+              "swing1Motion",
+              "swing1LimitDegrees",
+              "swing2Motion",
+              "swing2LimitDegrees",
+              "twistMotion",
+              "twistLimitDegrees"
+            ]
+          }
+        },
+        "required": [
+          "physicsAsset",
+          "info"
+        ]
+      }
+    },
+    {
+      "description": "Bir gövde üzerinde kapsül primitif çarpışmasını ekler veya değiştirir.\nBelirtilen ada sahip herhangi bir şekil zaten gövde üzerinde mevcutsa önce kaldırılır.\nKapsülün uzun ekseni, dönüş uygulandıktan sonra yerel Z eksenidir.",
+      "name": "PhysicsToolsets.PhysicsAssetToolset.SetCapsule",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "physicsAsset": {
+            "type": "object",
+            "title": "/Script/Engine.PhysicsAsset",
+            "description": "Değiştirilecek fizik öğesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "boneName": {
+            "type": "string",
+            "description": "Gövdesi değiştirilecek kemiğin adı."
+          },
+          "shapeName": {
+            "type": "string",
+            "description": "Bu şekli gövde üzerinde benzersiz bir şekilde tanımlayan ad."
+          },
+          "center": {
+            "title": "Vector",
+            "description": "Kemik yerel alanındaki kapsülün merkezi (cm).",
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "z"
+            ]
+          },
+          "rotation": {
+            "title": "Rotator",
+            "description": "Kemik yerel alanında kapsülün yönlendirmesi.",
+            "type": "object",
+            "properties": {
+              "pitch": {
+                "type": "number",
+                "description": "Y ekseni çevresindeki aralık (derece)."
+              },
+              "yaw": {
+                "type": "number",
+                "description": "Z ekseni çevresindeki sapma (derece)."
+              },
+              "roll": {
+                "type": "number",
+                "description": "X ekseni çevresindeki dönüş (derece)."
+              }
+            },
+            "required": [
+              "pitch",
+              "yaw",
+              "roll"
+            ]
+          },
+          "radius": {
+            "type": "number",
+            "description": "Kapsül uç sınırlarının yarıçapı (cm). Sıfırdan büyük olmalıdır."
+          },
+          "length": {
+            "type": "number",
+            "description": "Silindirik bölümün uzunluğu (cm). Negatif olmamalıdır. Toplam kapsül yüksekliği = Uzunluk + 2 * Yarıçap."
+          }
+        },
+        "required": [
+          "physicsAsset",
+          "boneName",
+          "shapeName",
+          "center",
+          "rotation",
+          "radius",
+          "length"
+        ]
+      }
+    },
+    {
+      "description": "Bir gövde üzerinde kutu primitif çarpışması ekler veya değiştirir.\nBelirtilen ada sahip herhangi bir şekil zaten gövde üzerinde mevcutsa önce kaldırılır.",
+      "name": "PhysicsToolsets.PhysicsAssetToolset.SetBox",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "physicsAsset": {
+            "type": "object",
+            "title": "/Script/Engine.PhysicsAsset",
+            "description": "Değiştirilecek fizik öğesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "boneName": {
+            "type": "string",
+            "description": "Gövdesi değiştirilecek kemiğin adı."
+          },
+          "shapeName": {
+            "type": "string",
+            "description": "Bu şekli gövde üzerinde benzersiz bir şekilde tanımlayan ad."
+          },
+          "center": {
+            "title": "Vector",
+            "description": "Kutunun kemik yerel alanındaki merkezi (cm).",
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "z"
+            ]
+          },
+          "rotation": {
+            "title": "Rotator",
+            "description": "Kutunun kemik yerel alanındaki yönü.",
+            "type": "object",
+            "properties": {
+              "pitch": {
+                "type": "number",
+                "description": "Y ekseni çevresindeki aralık (derece)."
+              },
+              "yaw": {
+                "type": "number",
+                "description": "Z ekseni çevresindeki sapma (derece)."
+              },
+              "roll": {
+                "type": "number",
+                "description": "X ekseni çevresindeki dönüş (derece)."
+              }
+            },
+            "required": [
+              "pitch",
+              "yaw",
+              "roll"
+            ]
+          },
+          "extentX": {
+            "type": "number",
+            "description": "Yerel X boyunca tam kapsam (cm). Sıfırdan büyük olmalıdır."
+          },
+          "extentY": {
+            "type": "number",
+            "description": "Yerel Y boyunca tam kapsam (cm). Sıfırdan büyük olmalıdır."
+          },
+          "extentZ": {
+            "type": "number",
+            "description": "Yerel Z boyunca tam kapsam (cm). Sıfırdan büyük olmalıdır."
+          }
+        },
+        "required": [
+          "physicsAsset",
+          "boneName",
+          "shapeName",
+          "center",
+          "rotation",
+          "extentX",
+          "extentY",
+          "extentZ"
+        ]
+      }
+    },
+    {
+      "description": "Belirtilen gövde için fizik simülasyon modunu ayarlar.",
+      "name": "PhysicsToolsets.PhysicsAssetToolset.SetBodyPhysicsMode",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "physicsAsset": {
+            "type": "object",
+            "title": "/Script/Engine.PhysicsAsset",
+            "description": "Değiştirilecek fizik öğesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "boneName": {
+            "type": "string",
+            "description": "Gövdesi değiştirilecek kemiğin adı."
+          },
+          "mode": {
+            "type": "string",
+            "title": "EBodyPhysicsMode",
+            "enum": [
+              "Default",
+              "Kinematic",
+              "Simulated"
+            ]
+          }
+        },
+        "required": [
+          "physicsAsset",
+          "boneName",
+          "mode"
+        ]
+      }
+    },
+    {
+      "description": "Belirtilen gövde için kütle ölçeği çarpanını ayarlar.",
+      "name": "PhysicsToolsets.PhysicsAssetToolset.SetBodyMassScale",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "physicsAsset": {
+            "type": "object",
+            "title": "/Script/Engine.PhysicsAsset",
+            "description": "Değiştirilecek fizik öğesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "boneName": {
+            "type": "string",
+            "description": "Gövdesi değiştirilecek kemiğin adı."
+          },
+          "massScale": {
+            "type": "number",
+            "description": "Hesaplanan kütleye uygulanan çarpan. Sıfırdan büyük olmalıdır."
+          }
+        },
+        "required": [
+          "physicsAsset",
+          "boneName",
+          "massScale"
+        ]
+      }
+    },
+    {
+      "description": "Ada göre gövdeden bir primitif çarpışmayı kaldırır.",
+      "name": "PhysicsToolsets.PhysicsAssetToolset.RemoveShape",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "physicsAsset": {
+            "type": "object",
+            "title": "/Script/Engine.PhysicsAsset",
+            "description": "Değiştirilecek fizik öğesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "boneName": {
+            "type": "string",
+            "description": "Gövdesi değiştirilecek kemiğin adı."
+          },
+          "shapeName": {
+            "type": "string",
+            "description": "Kaldırılacak şeklin adı."
+          }
+        },
+        "required": [
+          "physicsAsset",
+          "boneName",
+          "shapeName"
+        ]
+      }
+    },
+    {
+      "description": "İki gövde arasındaki kısıtlamayı kaldırır.",
+      "name": "PhysicsToolsets.PhysicsAssetToolset.RemoveConstraint",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "physicsAsset": {
+            "type": "object",
+            "title": "/Script/Engine.PhysicsAsset",
+            "description": "Değiştirilecek fizik öğesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "bone1Name": {
+            "type": "string",
+            "description": "Alt kemiğin adı."
+          },
+          "bone2Name": {
+            "type": "string",
+            "description": "Üst kemiğin adı."
+          }
+        },
+        "required": [
+          "physicsAsset",
+          "bone1Name",
+          "bone2Name"
+        ]
+      }
+    },
+    {
+      "description": "Belirtilen kemiğin gövdesini ve ona referans veren tüm kısıtlamaları kaldırır.\nPhysicsAsset null ise veya BoneName için gövde yoksa bir kod hatası tetikler.",
+      "name": "PhysicsToolsets.PhysicsAssetToolset.RemoveBody",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "physicsAsset": {
+            "type": "object",
+            "title": "/Script/Engine.PhysicsAsset",
+            "description": "Değiştirilecek fizik öğesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "boneName": {
+            "type": "string",
+            "description": "Gövdesi kaldırılacak kemiğin adı."
+          }
+        },
+        "required": [
+          "physicsAsset",
+          "boneName"
+        ]
+      }
+    },
+    {
+      "description": "Fizik öğesindeki tüm kısıtlamaları geçerli açısal sınırlarıyla birlikte döndürür.",
+      "name": "PhysicsToolsets.PhysicsAssetToolset.GetConstraints",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "physicsAsset": {
+            "type": "object",
+            "title": "/Script/Engine.PhysicsAsset",
+            "description": "Sorgulanacak fizik öğesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "physicsAsset"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "title": "PhysicsConstraintInfo",
+              "type": "object",
+              "properties": {
+                "bone1Name": {
+                  "type": "string",
+                  "description": "Alt kemiğin adı."
+                },
+                "bone2Name": {
+                  "type": "string",
+                  "description": "Üst kemiğin adı."
+                },
+                "swing1Motion": {
+                  "type": "string",
+                  "title": "EConstraintMotion",
+                  "enum": [
+                    "Free",
+                    "Limited",
+                    "Locked"
+                  ],
+                  "description": "Salınım 1 için hareket türü (gövde için yerel Y ekseni etrafındaki dönüş)."
+                },
+                "swing1LimitDegrees": {
+                  "type": "number",
+                  "description": "Derece cinsinden salınım 1 sınırı. Swing1Motion sınırlı olduğunda kullanılır."
+                },
+                "swing2Motion": {
+                  "type": "string",
+                  "title": "EConstraintMotion",
+                  "enum": [
+                    "Free",
+                    "Limited",
+                    "Locked"
+                  ],
+                  "description": "Salınım 2 için hareket türü (gövde için yerel Z ekseni etrafında dönüş)."
+                },
+                "swing2LimitDegrees": {
+                  "type": "number",
+                  "description": "Derece cinsinden salınım 2 sınırı. Swing2Motion sınırlı olduğunda kullanılır."
+                },
+                "twistMotion": {
+                  "type": "string",
+                  "title": "EConstraintMotion",
+                  "enum": [
+                    "Free",
+                    "Limited",
+                    "Locked"
+                  ],
+                  "description": "Bükme için hareket türü (gövdeye göre yerel X ekseni etrafındaki dönüş)."
+                },
+                "twistLimitDegrees": {
+                  "type": "number",
+                  "description": "Derece cinsinden bükülme sınırı. TwistMotion sınırlı olduğunda kullanılır."
+                }
+              },
+              "required": [
+                "bone1Name",
+                "bone2Name",
+                "swing1Motion",
+                "swing1LimitDegrees",
+                "swing2Motion",
+                "swing2LimitDegrees",
+                "twistMotion",
+                "twistLimitDegrees"
+              ]
+            },
+            "description": "Kısıtlama tanımlayıcılarının listesi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir cisme atanmış tüm çarpışma şekillerini döndürür.",
+      "name": "PhysicsToolsets.PhysicsAssetToolset.GetBodyShapes",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "physicsAsset": {
+            "type": "object",
+            "title": "/Script/Engine.PhysicsAsset",
+            "description": "Sorgulanacak fizik öğesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "boneName": {
+            "type": "string",
+            "description": "Cisim şekilleri alınacak olan kemiğin adı."
+          }
+        },
+        "required": [
+          "physicsAsset",
+          "boneName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "title": "PhysicsShapeInfo",
+              "type": "object",
+              "properties": {
+                "shapeName": {
+                  "type": "string",
+                  "description": "Bu şekli gövde üzerinde benzersiz olarak tanımlayan kullanıcı tanımlı ad."
+                },
+                "shapeType": {
+                  "type": "string",
+                  "title": "EPhysicsShapeType",
+                  "enum": [
+                    "Sphere",
+                    "Capsule",
+                    "Box"
+                  ],
+                  "description": "Primitif çarpışma türü."
+                },
+                "center": {
+                  "title": "Vector",
+                  "description": "Kemik yerel alanındaki merkez pozisyonu (cm).",
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "z": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "z"
+                  ]
+                },
+                "rotation": {
+                  "title": "Rotator",
+                  "description": "Kemik yerel alanındaki yönlendirme.\nKapsül için Z uzun eksendir. Küre için kullanılmaz.",
+                  "type": "object",
+                  "properties": {
+                    "pitch": {
+                      "type": "number",
+                      "description": "Y ekseni çevresindeki aralık (derece)."
+                    },
+                    "yaw": {
+                      "type": "number",
+                      "description": "Z ekseni çevresindeki sapma (derece)."
+                    },
+                    "roll": {
+                      "type": "number",
+                      "description": "X ekseni çevresindeki dönüş (derece)."
+                    }
+                  },
+                  "required": [
+                    "pitch",
+                    "yaw",
+                    "roll"
+                  ]
+                },
+                "radius": {
+                  "type": "number",
+                  "description": "Yarıçap (cm). Küre ve kapsül tarafından kullanılır."
+                },
+                "length": {
+                  "type": "number",
+                  "description": "Silindir bölümü uzunluğu (cm). Yalnızca kapsül tarafından kullanılır.\nToplam kapsül yüksekliği = Uzunluk + 2 * Yarıçap."
+                },
+                "extentX": {
+                  "type": "number",
+                  "description": "Yerel X boyunca tam kapsam (cm). Yalnızca kutu tarafından kullanılır."
+                },
+                "extentY": {
+                  "type": "number",
+                  "description": "Yerel Y boyunca tam kapsam (cm). Yalnızca kutu tarafından kullanılır."
+                },
+                "extentZ": {
+                  "type": "number",
+                  "description": "Yerel Z boyunca tam kapsam (cm). Yalnızca kutu tarafından kullanılır."
+                }
+              },
+              "required": [
+                "shapeName",
+                "shapeType",
+                "center",
+                "rotation",
+                "radius",
+                "length",
+                "extentX",
+                "extentY",
+                "extentZ"
+              ]
+            },
+            "description": "Şekil tanımlayıcılarının listesi. Kemik için hiçbir cisim mevcut değilse bir kod hatası oluşturur."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Belirtilen cisim için fizik simülasyon modunu döndürür.",
+      "name": "PhysicsToolsets.PhysicsAssetToolset.GetBodyPhysicsMode",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "physicsAsset": {
+            "type": "object",
+            "title": "/Script/Engine.PhysicsAsset",
+            "description": "Sorgulanacak fizik öğesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "boneName": {
+            "type": "string",
+            "description": "Cismi sorgulanacak kemiğin adı."
+          }
+        },
+        "required": [
+          "physicsAsset",
+          "boneName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "title": "EBodyPhysicsMode",
+            "enum": [
+              "Default",
+              "Kinematic",
+              "Simulated"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir fizik öğesindeki her katı cisim için kemik adını döndürür.",
+      "name": "PhysicsToolsets.PhysicsAssetToolset.GetBodyNames",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "physicsAsset": {
+            "type": "object",
+            "title": "/Script/Engine.PhysicsAsset",
+            "description": "Sorgulanacak fizik öğesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "physicsAsset"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Cisim başına bir tane olmak üzere kemik adlarının listesi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Belirtilen cisim için kütle ölçeği çarpanını döndürür.",
+      "name": "PhysicsToolsets.PhysicsAssetToolset.GetBodyMassScale",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "physicsAsset": {
+            "type": "object",
+            "title": "/Script/Engine.PhysicsAsset",
+            "description": "Sorgulanacak fizik öğesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "boneName": {
+            "type": "string",
+            "description": "Cismi sorgulanacak kemiğin adı."
+          }
+        },
+        "required": [
+          "physicsAsset",
+          "boneName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Her kemik için çarpışma gövdelerini otomatik olarak oluşturarak\nbir iskelet örgüden fizik öğesi oluşturur. Öğe, örgüyle aynı klasöre \n\"_PhysicsAsset\" sonekiyle yerleştirilir.",
+      "name": "PhysicsToolsets.PhysicsAssetToolset.CreateFromMesh",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "meshPath": {
+            "type": "string",
+            "description": "İskelet örgüye giden içerik tarayıcısı yolu, ör. '/Game/Characters/SKM_Hero'."
+          },
+          "bAssignToMesh": {
+            "type": "boolean",
+            "description": "true ise yeni fizik öğesini örgüye atar."
+          }
+        },
+        "required": [
+          "meshPath",
+          "bAssignToMesh"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "object",
+            "title": "/Script/Engine.PhysicsAsset",
+            "description": "Yeni oluşturulan fizik öğesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "İki gövde arasına yeni bir kısıtlama ekler. Her iki cisim de zaten mevcut olmalı.",
+      "name": "PhysicsToolsets.PhysicsAssetToolset.AddConstraint",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "physicsAsset": {
+            "type": "object",
+            "title": "/Script/Engine.PhysicsAsset",
+            "description": "Değiştirilecek fizik öğesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "bone1Name": {
+            "type": "string",
+            "description": "Alt kemiğin adı."
+          },
+          "bone2Name": {
+            "type": "string",
+            "description": "Üst kemiğin adı."
+          }
+        },
+        "required": [
+          "physicsAsset",
+          "bone1Name",
+          "bone2Name"
+        ]
+      }
+    },
+    {
+      "description": "Belirtilen kemik için yeni bir boş gövde ekler.",
+      "name": "PhysicsToolsets.PhysicsAssetToolset.AddBody",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "physicsAsset": {
+            "type": "object",
+            "title": "/Script/Engine.PhysicsAsset",
+            "description": "Değiştirilecek fizik öğesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "boneName": {
+            "type": "string",
+            "description": "Gövde eklenecek kemiğin adı."
+          }
+        },
+        "required": [
+          "physicsAsset",
+          "boneName"
+        ]
+      }
+    }
+  ]
+}

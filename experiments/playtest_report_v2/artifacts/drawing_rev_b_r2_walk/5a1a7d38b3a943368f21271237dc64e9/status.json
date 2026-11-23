@@ -1,0 +1,143 @@
+{
+  "phase": "completed",
+  "message": "Playtest completed",
+  "created_at": 1795096504.6891575,
+  "elapsed_s": 12.12,
+  "progress": 1,
+  "summary": [
+    {
+      "controller": "ppo",
+      "run": 0,
+      "result": "fall",
+      "simulation_s": 3.733
+    },
+    {
+      "controller": "ppo",
+      "run": 1,
+      "result": "fall",
+      "simulation_s": 3.733
+    },
+    {
+      "controller": "ppo",
+      "run": 2,
+      "result": "fall",
+      "simulation_s": 3.733
+    },
+    {
+      "controller": "ppo",
+      "run": 3,
+      "result": "fall",
+      "simulation_s": 3.6
+    },
+    {
+      "controller": "ppo",
+      "run": 4,
+      "result": "fall",
+      "simulation_s": 3.733
+    },
+    {
+      "controller": "ppo",
+      "run": 5,
+      "result": "fall",
+      "simulation_s": 3.6
+    },
+    {
+      "controller": "ppo",
+      "run": 6,
+      "result": "fall",
+      "simulation_s": 3.6
+    },
+    {
+      "controller": "ppo",
+      "run": 7,
+      "result": "fall",
+      "simulation_s": 3.6
+    },
+    {
+      "controller": "ppo",
+      "run": 8,
+      "result": "fall",
+      "simulation_s": 3.733
+    },
+    {
+      "controller": "ppo",
+      "run": 9,
+      "result": "fall",
+      "simulation_s": 3.867
+    },
+    {
+      "controller": "reactive",
+      "run": 0,
+      "result": "fall",
+      "simulation_s": 3.733
+    },
+    {
+      "controller": "reactive",
+      "run": 1,
+      "result": "fall",
+      "simulation_s": 3.733
+    },
+    {
+      "controller": "reactive",
+      "run": 2,
+      "result": "fall",
+      "simulation_s": 3.733
+    },
+    {
+      "controller": "reactive",
+      "run": 3,
+      "result": "fall",
+      "simulation_s": 3.6
+    },
+    {
+      "controller": "reactive",
+      "run": 4,
+      "result": "fall",
+      "simulation_s": 3.733
+    },
+    {
+      "controller": "reactive",
+      "run": 5,
+      "result": "fall",
+      "simulation_s": 3.6
+    },
+    {
+      "controller": "reactive",
+      "run": 6,
+      "result": "fall",
+      "simulation_s": 3.6
+    },
+    {
+      "controller": "reactive",
+      "run": 7,
+      "result": "fall",
+      "simulation_s": 3.6
+    },
+    {
+      "controller": "reactive",
+      "run": 8,
+      "result": "fall",
+      "simulation_s": 3.733
+    },
+    {
+      "controller": "reactive",
+      "run": 9,
+      "result": "fall",
+      "simulation_s": 3.733
+    }
+  ],
+  "aggregate": [
+    {
+      "controller": "ppo",
+      "label": "0/10 runs, seed 0",
+      "falls": 10,
+      "timeouts": 0
+    },
+    {
+      "controller": "reactive",
+      "label": "0/10 runs, seed 0",
+      "falls": 10,
+      "timeouts": 0
+    }
+  ]
+}

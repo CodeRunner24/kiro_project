@@ -1,0 +1,2 @@
+Replay of 10 recorded runs - job db7f9b5d - learned PPO tester (ppo_jump) 6/10 crossed - seed 0
+drawing 2-B r2 (code-drawn, not a hand drawing) - recorded 19 Nov 2026 - a replay, not a new run

@@ -1,0 +1,704 @@
+{
+  "schema_version": "combined-2d-probe/1",
+  "source_image": {
+    "file": "input.png",
+    "sha256": "87e5b6e3fb9f9c72f2efcb45c72fef14c767c221eb821087dd0771d63e6bad4f",
+    "size_px": [
+      1536,
+      1024
+    ],
+    "synthetic_image": true,
+    "real_phone_photo": false
+  },
+  "original_prompt": "Analyze this ONE overhead outdoor sketch, including BOTH the world\nobjects AND the thin red route. Return a single JSON object, no markdown:\n{\n  \"world_size_m\": [width, depth],\n  \"dimension_text\": \"the exact written size note, or empty if absent\",\n  \"description\": \"brief description of the whole drawing\",\n  \"objects\": [\n    {\"type\": \"forest|river|bridge|house|road\", \"bbox\": [xmin,ymin,xmax,ymax],\n     \"color_hex\": \"#RRGGBB\", \"material_key\": \"grass|water|wood|brick|mud|stone\",\n     \"texture\": \"short semantic texture description\", \"description\": \"object description\"}\n  ],\n  \"route\": {\"points\": [[x,y],...], \"description\": \"where the red line goes\"},\n  \"bridge_spans_river\": true\n}\nAll bbox and route coordinates must use the SAME coordinate system: BOTH x and\ny normalized to 0..1000 across the ENTIRE supplied image, including its margins\nand writing. Origin top-left, x right, y down. Do not use map-relative coordinates.\nDetect objects actually visible; do not turn the red route into a road object.\nBoxes tightly enclose the complete visible object, including a house's roof and\nthe entire river. Trace ONLY the thin RED line from its left endpoint to its\nright endpoint, in connected order. Include enough vertices (8-25) to follow\ncurves and turns. Do not substitute the brown road for the red route. Read world\ndimensions from the writing; if absent use null, never guess. Material keys are\nsemantic labels only; NEVER output Unreal paths or asset filenames.",
+  "description": "An overhead sketch of a landscape featuring a forest, a river, a bridge, and a house with a path, overlaid with a red route.",
+  "coordinate_system": {
+    "origin": "map_top_left",
+    "x_axis": "right",
+    "y_axis": "down",
+    "map_size_px": [
+      1000,
+      750
+    ],
+    "map_coordinate_extents": [
+      999,
+      749
+    ],
+    "model_raw_coordinates": "entire_image_both_axes_normalized_0_1000",
+    "map_corners_image_px": [
+      [
+        54,
+        129
+      ],
+      [
+        1481,
+        128
+      ],
+      [
+        1480,
+        970
+      ],
+      [
+        53,
+        973
+      ]
+    ],
+    "map_corners_source": "human_visual_annotation_after_automatic_detector_failed",
+    "homography": [
+      [
+        0.6983487606048584,
+        0.000827427429612726,
+        -37.817569732666016
+      ],
+      [
+        0.000621835992205888,
+        0.8873599767684937,
+        -114.50302124023438
+      ],
+      [
+        -1.6604516304141725e-06,
+        -3.939385706530629e-09,
+        1.0
+      ]
+    ]
+  },
+  "world_size_m": [
+    50.0,
+    30.0
+  ],
+  "dimension_text": "WORLD: 50 m x 30 m",
+  "scale_source": "model_read_written_note",
+  "objects": [
+    {
+      "type": "forest",
+      "bbox": [
+        76,
+        221,
+        298,
+        475
+      ],
+      "color_hex": "#99CC33",
+      "material_key": "grass",
+      "texture": "scalloped edge with trees",
+      "description": "A green forest area with four trees.",
+      "id": "forest_1",
+      "bbox_image_px": [
+        116.66,
+        226.083,
+        457.43,
+        485.925
+      ],
+      "bbox_map_px": [
+        43.847,
+        86.203,
+        282.245,
+        317.213
+      ],
+      "bbox_world_xy_m": [
+        2.1946,
+        3.4527,
+        14.1264,
+        12.7055
+      ],
+      "center_world_xy_m": [
+        8.1605,
+        8.0791
+      ],
+      "size_world_xy_m": [
+        11.9318,
+        9.2527
+      ],
+      "geometry_source": "model_bbox",
+      "height_m": null,
+      "asset_path": null
+    },
+    {
+      "type": "river",
+      "bbox": [
+        396,
+        154,
+        553,
+        954
+      ],
+      "color_hex": "#3399FF",
+      "material_key": "water",
+      "texture": "wavy blue lines",
+      "description": "A vertical blue river flowing through the center.",
+      "id": "river_1",
+      "bbox_image_px": [
+        607.86,
+        157.542,
+        848.855,
+        975.942
+      ],
+      "bbox_map_px": [
+        387.202,
+        25.697,
+        556.573,
+        753.101
+      ],
+      "bbox_world_xy_m": [
+        19.3795,
+        1.0293,
+        27.8565,
+        30.1643
+      ],
+      "center_world_xy_m": [
+        23.618,
+        15.5968
+      ],
+      "size_world_xy_m": [
+        8.477,
+        29.135
+      ],
+      "geometry_source": "model_bbox",
+      "height_m": null,
+      "asset_path": null
+    },
+    {
+      "type": "bridge",
+      "bbox": [
+        364,
+        535,
+        582,
+        645
+      ],
+      "color_hex": "#CC9966",
+      "material_key": "wood",
+      "texture": "slatted wooden planks",
+      "description": "A wooden bridge crossing the river.",
+      "id": "bridge_1",
+      "bbox_image_px": [
+        558.74,
+        547.305,
+        893.37,
+        659.835
+      ],
+      "bbox_map_px": [
+        353.159,
+        371.847,
+        587.485,
+        472.265
+      ],
+      "bbox_world_xy_m": [
+        17.6756,
+        14.8937,
+        29.4037,
+        18.9158
+      ],
+      "center_world_xy_m": [
+        23.5396,
+        16.9048
+      ],
+      "size_world_xy_m": [
+        11.728,
+        4.0221
+      ],
+      "geometry_source": "model_bbox",
+      "height_m": null,
+      "asset_path": null
+    },
+    {
+      "type": "house",
+      "bbox": [
+        781,
+        248,
+        921,
+        453
+      ],
+      "color_hex": "#FFCC33",
+      "material_key": "wood",
+      "texture": "yellow house with brown roof and windows",
+      "description": "A yellow house with a brown roof and a path leading to it.",
+      "id": "house_1",
+      "bbox_image_px": [
+        1198.835,
+        253.704,
+        1413.735,
+        463.419
+      ],
+      "bbox_map_px": [
+        801.193,
+        111.591,
+        952.083,
+        298.296
+      ],
+      "bbox_world_xy_m": [
+        40.0997,
+        4.4696,
+        47.6518,
+        11.9478
+      ],
+      "center_world_xy_m": [
+        43.8758,
+        8.2087
+      ],
+      "size_world_xy_m": [
+        7.552,
+        7.4782
+      ],
+      "geometry_source": "model_bbox",
+      "height_m": null,
+      "asset_path": null
+    },
+    {
+      "type": "road",
+      "bbox": [
+        483,
+        555,
+        918,
+        755
+      ],
+      "color_hex": "#996633",
+      "material_key": "mud",
+      "texture": "brown dirt path",
+      "description": "A brown dirt path connecting the bridge to the house.",
+      "id": "road_1",
+      "bbox_image_px": [
+        741.405,
+        567.765,
+        1409.13,
+        772.365
+      ],
+      "bbox_map_px": [
+        481.005,
+        390.251,
+        949.109,
+        573.082
+      ],
+      "bbox_world_xy_m": [
+        24.0743,
+        15.6309,
+        47.503,
+        22.9539
+      ],
+      "center_world_xy_m": [
+        35.7886,
+        19.2924
+      ],
+      "size_world_xy_m": [
+        23.4287,
+        7.323
+      ],
+      "geometry_source": "model_bbox",
+      "height_m": null,
+      "asset_path": null
+    }
+  ],
+  "route": {
+    "points_map_px": [
+      [
+        29.0,
+        695.0
+      ],
+      [
+        43.0,
+        692.0
+      ],
+      [
+        75.0,
+        677.0
+      ],
+      [
+        105.0,
+        656.0
+      ],
+      [
+        128.0,
+        634.0
+      ],
+      [
+        146.0,
+        609.0
+      ],
+      [
+        160.0,
+        583.0
+      ],
+      [
+        181.0,
+        527.0
+      ],
+      [
+        193.0,
+        502.0
+      ],
+      [
+        207.0,
+        481.0
+      ],
+      [
+        224.0,
+        463.0
+      ],
+      [
+        257.0,
+        440.0
+      ],
+      [
+        281.0,
+        429.0
+      ],
+      [
+        303.0,
+        423.0
+      ],
+      [
+        335.0,
+        420.0
+      ],
+      [
+        371.0,
+        424.0
+      ],
+      [
+        597.0,
+        424.0
+      ],
+      [
+        623.0,
+        428.0
+      ],
+      [
+        647.0,
+        441.0
+      ],
+      [
+        666.0,
+        460.0
+      ],
+      [
+        680.0,
+        485.0
+      ],
+      [
+        696.0,
+        533.0
+      ],
+      [
+        712.0,
+        568.0
+      ],
+      [
+        731.0,
+        596.0
+      ],
+      [
+        764.0,
+        632.0
+      ],
+      [
+        791.0,
+        651.0
+      ],
+      [
+        830.0,
+        670.0
+      ],
+      [
+        916.0,
+        697.0
+      ],
+      [
+        954.0,
+        704.0
+      ]
+    ],
+    "points_world_xy_m": [
+      [
+        1.4515,
+        27.8371
+      ],
+      [
+        2.1522,
+        27.717
+      ],
+      [
+        3.7538,
+        27.1162
+      ],
+      [
+        5.2553,
+        26.275
+      ],
+      [
+        6.4064,
+        25.3939
+      ],
+      [
+        7.3073,
+        24.3925
+      ],
+      [
+        8.008,
+        23.3511
+      ],
+      [
+        9.0591,
+        21.1081
+      ],
+      [
+        9.6597,
+        20.1068
+      ],
+      [
+        10.3604,
+        19.2657
+      ],
+      [
+        11.2112,
+        18.5447
+      ],
+      [
+        12.8629,
+        17.6235
+      ],
+      [
+        14.0641,
+        17.1829
+      ],
+      [
+        15.1652,
+        16.9426
+      ],
+      [
+        16.7668,
+        16.8224
+      ],
+      [
+        18.5686,
+        16.9826
+      ],
+      [
+        29.8799,
+        16.9826
+      ],
+      [
+        31.1812,
+        17.1429
+      ],
+      [
+        32.3824,
+        17.6636
+      ],
+      [
+        33.3333,
+        18.4246
+      ],
+      [
+        34.034,
+        19.4259
+      ],
+      [
+        34.8348,
+        21.3485
+      ],
+      [
+        35.6356,
+        22.7503
+      ],
+      [
+        36.5866,
+        23.8718
+      ],
+      [
+        38.2382,
+        25.3138
+      ],
+      [
+        39.5896,
+        26.0748
+      ],
+      [
+        41.5415,
+        26.8358
+      ],
+      [
+        45.8458,
+        27.9172
+      ],
+      [
+        47.7477,
+        28.1976
+      ]
+    ],
+    "length_m": 55.5,
+    "geometry_source": "experimental_crimson_hsv_0_5_or_170_179_S170_V120_then_shared_ZhangSuen_ordered_graph",
+    "llm_used_for_geometry": false,
+    "description_from_model": "A red line that starts at the bottom left, curves upward to cross the bridge, and curves back down to the bottom right.",
+    "direction": "left_endpoint_to_right_endpoint; user_reversible"
+  },
+  "model_route": {
+    "points_image_normalized": [
+      [
+        68.0,
+        861.0
+      ],
+      [
+        100.0,
+        845.0
+      ],
+      [
+        150.0,
+        780.0
+      ],
+      [
+        200.0,
+        700.0
+      ],
+      [
+        250.0,
+        640.0
+      ],
+      [
+        364.0,
+        640.0
+      ],
+      [
+        582.0,
+        640.0
+      ],
+      [
+        700.0,
+        640.0
+      ],
+      [
+        750.0,
+        700.0
+      ],
+      [
+        800.0,
+        800.0
+      ],
+      [
+        850.0,
+        860.0
+      ],
+      [
+        921.0,
+        875.0
+      ]
+    ],
+    "points_map_px": [
+      [
+        35.811,
+        667.269
+      ],
+      [
+        70.112,
+        652.826
+      ],
+      [
+        123.685,
+        593.929
+      ],
+      [
+        177.259,
+        521.394
+      ],
+      [
+        230.863,
+        467.007
+      ],
+      [
+        353.248,
+        467.251
+      ],
+      [
+        587.481,
+        467.72
+      ],
+      [
+        714.376,
+        467.974
+      ],
+      [
+        768.22,
+        522.652
+      ],
+      [
+        822.111,
+        613.729
+      ],
+      [
+        875.982,
+        668.44
+      ],
+      [
+        952.442,
+        682.278
+      ]
+    ],
+    "points_world_xy_m": [
+      [
+        1.7924,
+        26.7264
+      ],
+      [
+        3.5091,
+        26.1479
+      ],
+      [
+        6.1904,
+        23.7889
+      ],
+      [
+        8.8718,
+        20.8836
+      ],
+      [
+        11.5547,
+        18.7052
+      ],
+      [
+        17.6801,
+        18.715
+      ],
+      [
+        29.4035,
+        18.7338
+      ],
+      [
+        35.7546,
+        18.7439
+      ],
+      [
+        38.4494,
+        20.934
+      ],
+      [
+        41.1467,
+        24.582
+      ],
+      [
+        43.8429,
+        26.7733
+      ],
+      [
+        47.6698,
+        27.3276
+      ]
+    ],
+    "geometry_source": "gemma4:12b"
+  },
+  "model_claims": {
+    "bridge_spans_river": true,
+    "physically_verified_in_this_run": false
+  },
+  "ready_for_unreal": false,
+  "preprocessing": {
+    "automatic_map_frame_succeeded": false,
+    "map_corners_manually_marked": true,
+    "legacy_red_filter_succeeded": false,
+    "experimental_red_filter_used": true,
+    "model_boxes_manually_corrected": false,
+    "route_points_manually_corrected": false
+  },
+  "limitations": [
+    "2D boxes are not full terrain/river polygons or 3D meshes.",
+    "No Unreal or RL run in this combined extraction experiment.",
+    "Object boxes are model predictions, not CV-corrected.",
+    "Semantic material labels require catalog mapping; no generated asset paths.",
+    "IDs are single-image type counters, not revision identity matching."
+  ]
+}

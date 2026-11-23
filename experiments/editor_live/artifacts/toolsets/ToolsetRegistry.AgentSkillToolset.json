@@ -1,0 +1,174 @@
+{
+  "name": "ToolsetRegistry.AgentSkillToolset",
+  "version": "1.0",
+  "description": "Becerileri listelemek, okumak ve oluşturmak/güncellemek için araçlar sağlar.",
+  "tools": [
+    {
+      "description": "Mevcut bir AgentSkill'i günceller.\nBu, YALNIZCA kullanıcıdan açık bir talimat veya izin alındıktan sonra çağrılmalıdır.",
+      "name": "ToolsetRegistry.AgentSkillToolset.UpdateSkill",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "skillPath": {
+            "type": "string",
+            "description": "Değiştirilecek yeteneğin tam yolu, yani /Game/Skills/MySkill.MySkill_C."
+          },
+          "description": {
+            "type": "string",
+            "description": "Yeteneğin kısa açıklaması."
+          },
+          "details": {
+            "title": "AgentSkillDetails",
+            "description": "Yetenek kullanımına ilişkin ayrıntılı bilgi.",
+            "type": "object",
+            "properties": {
+              "instructions": {
+                "type": "string",
+                "description": "Yeteneğin nasıl kullanılacağı hakkında ayrıntılı bilgi."
+              }
+            },
+            "required": [
+              "instructions"
+            ]
+          }
+        },
+        "required": [
+          "skillPath",
+          "description",
+          "details"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "Yetenek güncellendiyse true."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Projedeki tüm AgentSkill'lerin özetini alır.",
+      "name": "ToolsetRegistry.AgentSkillToolset.ListSkills",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Anahtarın yetenek yolu olduğu ve değerin bir açıklama olduğu sözlük."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Belirli bir AgentSkills kümesi hakkında ayrıntılı bilgi döndürür.",
+      "name": "ToolsetRegistry.AgentSkillToolset.GetSkills",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "skillPaths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Alınacak AgentSkills'e giden yolların listesi."
+          }
+        },
+        "required": [
+          "skillPaths"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "object",
+            "additionalProperties": {
+              "title": "AgentSkillDetails",
+              "type": "object",
+              "properties": {
+                "instructions": {
+                  "type": "string",
+                  "description": "Yeteneğin nasıl kullanılacağı hakkında ayrıntılı bilgi."
+                }
+              },
+              "required": [
+                "instructions"
+              ]
+            },
+            "description": "Anahtarın yetenek yolu olduğu ve değerin ayrıntılı bilgi olduğu sözlük."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Yeni bir AgentSkill oluşturur.\nBu, YALNIZCA kullanıcıdan açık bir talimat veya izin alındıktan sonra çağrılmalıdır.",
+      "name": "ToolsetRegistry.AgentSkillToolset.CreateSkill",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "folderPath": {
+            "type": "string",
+            "description": "Yeteneğin oluşturulacağı klasör. yani /Game/Skills/."
+          },
+          "assetName": {
+            "type": "string",
+            "description": "Oluşturulacak yeteneğin adı, yani MySkill."
+          },
+          "description": {
+            "type": "string",
+            "description": "Yeteneğin kısa açıklaması."
+          },
+          "details": {
+            "title": "AgentSkillDetails",
+            "description": "Yetenek kullanımına ilişkin ayrıntılı bilgi.",
+            "type": "object",
+            "properties": {
+              "instructions": {
+                "type": "string",
+                "description": "Yeteneğin nasıl kullanılacağı hakkında ayrıntılı bilgi."
+              }
+            },
+            "required": [
+              "instructions"
+            ]
+          }
+        },
+        "required": [
+          "folderPath",
+          "assetName",
+          "description",
+          "details"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "description": "Oluşturulan yetenek sınıfının yolu. Başarısız olursa boş."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    }
+  ]
+}

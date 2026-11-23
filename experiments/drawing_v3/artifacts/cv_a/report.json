@@ -1,0 +1,100 @@
+{
+  "image_size_px": [
+    1000,
+    750
+  ],
+  "m_per_px": [
+    0.06,
+    0.05333333333333334
+  ],
+  "objects": {
+    "river_1": {
+      "rows_measured": 693,
+      "image_rows": 750,
+      "center_px": 442.0,
+      "width_px": 100.0,
+      "center_wiggle_px": [
+        -92.0,
+        139.0
+      ],
+      "width_range_px": [
+        100,
+        102
+      ],
+      "width_range_m": [
+        6.0,
+        6.12
+      ],
+      "rows_partly_covered": 0,
+      "straight_approximation_max_error_all_rows_m": 8.4,
+      "straight_approximation_max_error_m": 8.4,
+      "curved": true,
+      "path_points": 10,
+      "polyline_max_error_m": 0.342
+    },
+    "bridge_1": {
+      "bbox_px": [
+        467,
+        555,
+        701,
+        612
+      ],
+      "center_px": [
+        583.5,
+        583.0
+      ],
+      "length_px": 233.0,
+      "width_px": 56.0,
+      "angle_deg": 0.0
+    },
+    "house_1": {
+      "bbox_px": [
+        858,
+        104,
+        943,
+        198
+      ]
+    },
+    "house_2": {
+      "bbox_px": [
+        725,
+        104,
+        809,
+        198
+      ]
+    },
+    "forest_1": {
+      "bbox_px": [
+        33,
+        37,
+        234,
+        338
+      ],
+      "area_px": 30446,
+      "drawn_tree_crowns": 1,
+      "ellipse_iou": 0.474,
+      "outline_points": 13
+    },
+    "lake_1": {
+      "bbox_px": [
+        66,
+        591,
+        260,
+        717
+      ],
+      "area_px": 15565,
+      "ellipse_iou": 0.686,
+      "outline_points": 11
+    },
+    "road_1": {
+      "length_px": 304.3,
+      "width_px": 24.39,
+      "path_points": 4
+    }
+  },
+  "unsupported": [],
+  "route": {
+    "points": 3,
+    "length_m": 55.02
+  }
+}

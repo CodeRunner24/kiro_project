@@ -1,0 +1,111 @@
+{
+  "sanity": {
+    "gymnasium_check": "passed",
+    "ten_action_x_displacement_m": 6.137156000000001,
+    "frames": 40,
+    "wall_s": 0.05352119999588467
+  },
+  "training_steps": 65536,
+  "training_s": 143.18585110000276,
+  "training_steps_per_wall_s": 457.6988542969155,
+  "engine_startup_s": 7.13433939999959,
+  "final_evaluation_s": 5.43144349999784,
+  "elapsed_before_report_s": 169.5064113999979,
+  "preset": "balanced",
+  "reward_weights": {
+    "progress": 1.0,
+    "waypoint": 2.0,
+    "success": 25.0,
+    "fall": 25.0,
+    "time": 0.02,
+    "deviation": 0.015
+  },
+  "seed": 7,
+  "physics_fps": 30,
+  "frames_per_action": 4,
+  "evaluation": [
+    {
+      "policy": "random",
+      "scene": "baseline.json",
+      "episodes": 10,
+      "success": "0/10",
+      "falls": 0,
+      "mean_simulation_s": 40.0,
+      "mean_deviation_m": 2.907730033394729
+    },
+    {
+      "policy": "untrained",
+      "scene": "baseline.json",
+      "episodes": 10,
+      "success": "0/10",
+      "falls": 0,
+      "mean_simulation_s": 40.0,
+      "mean_deviation_m": 0.374456500730093
+    },
+    {
+      "policy": "scripted_reference",
+      "scene": "baseline.json",
+      "episodes": 10,
+      "success": "10/10",
+      "falls": 0,
+      "mean_simulation_s": 10.52,
+      "mean_deviation_m": 0.031391687212353504
+    },
+    {
+      "policy": "trained",
+      "scene": "baseline.json",
+      "episodes": 10,
+      "success": "10/10",
+      "falls": 0,
+      "mean_simulation_s": 10.64,
+      "mean_deviation_m": 0.46199407312928564
+    },
+    {
+      "policy": "trained",
+      "scene": "rl_narrow.json",
+      "episodes": 10,
+      "success": "10/10",
+      "falls": 0,
+      "mean_simulation_s": 10.533,
+      "mean_deviation_m": 0.4869625817230478
+    },
+    {
+      "policy": "trained",
+      "scene": "rl_broken.json",
+      "episodes": 10,
+      "success": "0/10",
+      "falls": 10,
+      "mean_simulation_s": 4.04,
+      "mean_deviation_m": 0.5386261091740381
+    },
+    {
+      "policy": "trained_new_route",
+      "scene": "baseline.json",
+      "episodes": 10,
+      "success": "10/10",
+      "falls": 0,
+      "mean_simulation_s": 11.533,
+      "mean_deviation_m": 0.48340262360350283
+    }
+  ],
+  "python": "3.11.9",
+  "torch": "2.10.0+cu128",
+  "policy_sha256": "f7a71b45666bd1fee4fde8840543e449ed43734886aa0b2f3b006178732d3d16",
+  "engine_command": [
+    "D:\\epic\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor-Cmd.exe",
+    "C:\\Users\\atak6\\Downloads\\kiro_project\\unreal\\SketchWorld\\SketchWorld.uproject",
+    "/Game/SketchWorld/Maps/Demo",
+    "-game",
+    "-NullRHI",
+    "-unattended",
+    "-nosound",
+    "-nop4",
+    "-nosplash",
+    "-NoVSync",
+    "-benchmark",
+    "-fps=30",
+    "-SketchRLPort=1586",
+    "-abslog=C:\\Users\\atak6\\Downloads\\kiro_project\\experiments\\rl_path\\artifacts\\engine.log"
+  ],
+  "controller": "trained PPO MLP; actual Unreal CharacterMovement"
+}

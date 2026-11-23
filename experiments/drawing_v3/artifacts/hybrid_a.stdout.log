@@ -1,0 +1,7 @@
+loaded D:\sketchworld_models\hf-home\hub\models--facebook--sam3.1\snapshots\daa63191845a41281374e725f4c9e51c7a824460\sam3.1_multiplex.pt and found missing and/or unexpected keys:
+missing_keys=['backbone.vision_backbone.convs.3.conv_1x1.weight', 'backbone.vision_backbone.convs.3.conv_1x1.bias', 'backbone.vision_backbone.convs.3.conv_3x3.weight', 'backbone.vision_backbone.convs.3.conv_3x3.bias']
+{"step": "verify", "kept": {"house": 2, "bridge": 1, "road": 1, "forest": 1, "river": 1, "lake": 1}, "missing": [{"type": "forest", "bbox": [0, 0, 250, 500]}, {"type": "river", "bbox": [300, 0, 650, 1000]}, {"type": "lake", "bbox": [60, 730, 260, 1000]}, {"type": "road", "bbox": [0, 700, 950, 830]}], "refined": [{"type": "forest", "gemma_bbox": [0, 0, 250, 500], "sam_score": 0.949, "area_px": 26513}, {"type": "river", "gemma_bbox": [300, 0, 650, 1000], "sam_score": 0.984, "area_px": 68684}, {"type": "lake", "gemma_bbox": [60, 730, 260, 1000], "sam_score": 0.953, "area_px": 24640}, {"type": "road", "gemma_bbox": [0, 700, 950, 830], "rejected": "looks like the red route or is too large"}], "dimension_text": "60 m x 40 m"}
+
+--- stderr ---
+D:\sketchworld_models\sam3-env\Lib\site-packages\timm\models\layers\__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)

@@ -1,0 +1,296 @@
+{
+  "name": "NiagaraToolsets.NiagaraToolset_Assets",
+  "version": "1.0",
+  "description": "Niagara kod öğelerinin keşfi için Niagara araç takımı.\n\nŞunları sağlar:\n- GetAssetDiscoveryInfo: Proje tarafından yapılandırılmış öğe keşif grupları\n- FindNiagaraScripts: Kullanım, görünürlük, ad ve modül kullanımı bit maskesine göre filtrelenmiş öğe kayıt defteri araması\n- GetNiagaraScriptDigest: Tek bir kod için kodu çözülmüş öğe kayıt defteri etiketleri\n\nTüm fonksiyonlar, öğe kayıt defterinden LoadObject olmadan okuma yapar. Keşfedilen modülleri\nbir yığına bırakmak için NiagaraToolset_System.AddModule ile eşleştir.\n\nNot: FAssetData JSON serileştirmesi TagsAndValues haritasını içermez (bu bir UPROPERTY\ndeğildir), dolayısıyla FindNiagaraScripts'ten bir sonuç satırı için kodu çözülmüş meta veriler isteyen çağıranlar\nGetNiagaraScriptDigest aracılığıyla gidiş dönüş yapmalıdır.",
+  "tools": [
+    {
+      "description": "Bir Niagara kod öğesi için kodu çözülmüş öğe kayıt defteri etiketi meta verilerini döndürür.\n\nÖğe kayıt defterinde öğeyi objenin yoluna göre arar ve öğenin etiketlerini okur;\nLoadObject gerçekleştirilmez. Döndürülen alanlar; kod, FVersionedNiagaraScriptData\nsürüm oluşturmasını kullandığında kullanıma açılan (yayınlanan) sürümü yansıtır;\nkayıt defteri asla kullanıma açılmamış sürüm meta verilerini taşımaz.",
+      "name": "NiagaraToolsets.NiagaraToolset_Assets.GetNiagaraScriptDigest",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "objectPath": {
+            "type": "string",
+            "description": "Kodun tam obje yolu (örn. \"/Niagara/Modüller/Çıkar/Initialize Particle.Initialize Particle\")."
+          }
+        },
+        "required": [
+          "objectPath"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "title": "NiagaraExt_ScriptDigest",
+            "description": "Kodu çözülmüş özet. Yol geçersizse veya bir UNiagaraScript değilse bir hata oluşur ve varsayılan olarak başlatılmış bir özet döndürülür.",
+            "type": "object",
+            "properties": {
+              "objectPath": {
+                "type": "string",
+                "description": "Tam obje yolu: /Path/To/Package.AssetName."
+              },
+              "packageName": {
+                "type": "string",
+                "description": "Uzun paket adı: /Path/To/Package."
+              },
+              "assetName": {
+                "type": "string",
+                "description": "Paket olmadan öğe adı."
+              },
+              "usage": {
+                "type": "string",
+                "title": "ENiagaraScriptUsage",
+                "enum": [
+                  "Function",
+                  "Module",
+                  "DynamicInput",
+                  "ParticleSpawnScript",
+                  "ParticleSpawnScriptInterpolated",
+                  "ParticleUpdateScript",
+                  "ParticleEventScript",
+                  "ParticleSimulationStageScript",
+                  "ParticleGPUComputeScript",
+                  "EmitterSpawnScript",
+                  "EmitterUpdateScript",
+                  "SystemSpawnScript",
+                  "SystemUpdateScript"
+                ],
+                "description": "Kod türü: Modül, DynamicInput, Fonksiyon veya aşama kodlarından biri."
+              },
+              "libraryVisibility": {
+                "type": "string",
+                "title": "ENiagaraScriptLibraryVisibility",
+                "enum": [
+                  "Invalid",
+                  "Unexposed",
+                  "Library",
+                  "Hidden"
+                ],
+                "description": "Kütüphane görünürlüğü: Kullanıma açılmamış, Kütüphane (= editör kullanıcı arayüzünde \"Kullanıma açılmış\") veya Gizli."
+              },
+              "moduleUsageBitmask": {
+                "type": "integer",
+                "description": "Bir modülün uyumlu olduğu yığın bağlamlarının bit maskesi. Modül dışı kodlar için 0."
+              },
+              "category": {
+                "type": "string",
+                "description": "Kütüphane kategorisi metni (ayarlanmamışsa boş)."
+              },
+              "description": {
+                "type": "string",
+                "description": "Kütüphane açıklama metni (ayarlanmamışsa boş)."
+              },
+              "keywords": {
+                "type": "string",
+                "description": "Kütüphane arama anahtar sözcükleri (ayarlanmamışsa boş)."
+              },
+              "bDeprecated": {
+                "type": "boolean",
+                "description": "Kod kullanım dışı olarak işaretlenmişse true."
+              },
+              "bSuggested": {
+                "type": "boolean",
+                "description": "Kod, önerilen olarak işaretlenmişse true."
+              }
+            },
+            "required": [
+              "objectPath",
+              "packageName",
+              "assetName",
+              "usage",
+              "libraryVisibility",
+              "moduleUsageBitmask",
+              "category",
+              "description",
+              "keywords",
+              "bDeprecated",
+              "bSuggested"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Projenin yapılandırılmış öğe keşif gruplarını döndürür.\nHer grup, bir içerik dizininin amacını ve yollarını tanımlar.",
+      "name": "NiagaraToolsets.NiagaraToolset_Assets.GetAssetDiscoveryInfo",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "title": "NiagaraToolsetAssetDiscoveryGroup",
+              "type": "object",
+              "properties": {
+                "description": {
+                  "type": "string",
+                  "description": "Bu yollarda ne tür öğelerin bulunduğuna ve bunların ne zaman kullanılacağına dair açıklama."
+                },
+                "paths": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Bu grup için öğeler içeren içerik dizini yolları."
+                }
+              },
+              "required": [
+                "description",
+                "paths"
+              ]
+            },
+            "description": "Yapılandırılmış öğe keşif grupları veya NiagaraToolsetsSettings'de hiçbiri yapılandırılmamışsa boş bir dizi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Belirtilen filtrelere uyan UNiagaraScript öğelerini arar.\n\nYalnızca öğe kayıt defteri etiketlerinden filtrelenebilir meta verileri okur; LoadObject gerekli değildir.\n\nEtiketler, sürümü oluşturulmuş kodların kullanıma açılan (yayınlanan) sürümünü yansıtır;\nbu fonksiyonun bir sürüm filtresine ihtiyacı yoktur ve kullanıma açılmayan sürümleri öğe kayıt defteri aracılığıyla\nkeşfetmenin bir yolu yoktur.",
+      "name": "NiagaraToolsets.NiagaraToolset_Assets.FindNiagaraScripts",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "folderPath": {
+            "type": "string",
+            "description": "İçinde arama yapılacak klasör. Tüm projeyi aramak için boş bir dize ilet."
+          },
+          "name": {
+            "type": "string",
+            "description": "Boş değilse yalnızca adı bu alt dizeyi içeren öğeleri döndür (büyük/küçük harfe duyarsız)."
+          },
+          "usages": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "title": "ENiagaraScriptUsage",
+              "enum": [
+                "Function",
+                "Module",
+                "DynamicInput",
+                "ParticleSpawnScript",
+                "ParticleSpawnScriptInterpolated",
+                "ParticleUpdateScript",
+                "ParticleEventScript",
+                "ParticleSimulationStageScript",
+                "ParticleGPUComputeScript",
+                "EmitterSpawnScript",
+                "EmitterUpdateScript",
+                "SystemSpawnScript",
+                "SystemUpdateScript"
+              ]
+            },
+            "description": "Boş değilse yalnızca kullanımı, listelenen değerlerden biriyle eşleşen öğeleri döndür. Boş dizi = tüm kullanımlara izin verilir."
+          },
+          "visibilities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "title": "ENiagaraScriptLibraryVisibility",
+              "enum": [
+                "Invalid",
+                "Unexposed",
+                "Library",
+                "Hidden"
+              ]
+            },
+            "description": "Boş değilse yalnızca LibraryVisibility'si, listelenen değerlerden biriyle eşleşen öğeleri döndür. Boş dizi varsayılan olarak {Library} (editördeki \" Kullanıma açılmış\") değerindedir; Kullanıma açılmamış veya Gizli kodları ortaya çıkarmak için açık geçersiz kılma gerekir."
+          },
+          "moduleUsageBitmask": {
+            "type": "integer",
+            "description": "Sıfır değilse sonuçları, ModuleUsageBitmask'ı bu bağımsız değişkenle en az bir bit paylaşan (herhangi bir eşleşme) modül kodlarıyla sınırlar. Bu sıfır olmadığında modül dışı kodlar hariç tutulur. Bit maskesi geçidini devre dışı bırakmak için 0 değerini ilet."
+          },
+          "bRecursive": {
+            "type": "boolean",
+            "description": "Alt klasörlerin aranıp aranmayacağını belirtir. FolderPath boş olduğunda yok sayılır (tüm projenin taranması her zaman kapsamlıdır)."
+          },
+          "bIncludeDeprecated": {
+            "type": "boolean",
+            "description": "False ise (varsayılan kullanım), kullanıma açılmış sürümü bDeprecated=true özelliği taşıyan öğeler hariç tutulur. Yalnızca çağıranın açıkça kullanım dışı öğeleri ortaya çıkarmak istediği durumlarda (örn. bilinen bir kullanım dışı modülün kurallı değiştirilmesini arama) true değerini ilet."
+          }
+        },
+        "required": [
+          "folderPath",
+          "name",
+          "usages",
+          "visibilities",
+          "moduleUsageBitmask",
+          "bRecursive",
+          "bIncludeDeprecated"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "title": "AssetData",
+              "type": "object",
+              "properties": {
+                "objectPath": {
+                  "type": "string"
+                },
+                "packageName": {
+                  "type": "string",
+                  "description": "Öğenin bulunduğu paketin adı, bu /Game/Path/Package gibi tam uzun paket adıdır."
+                },
+                "packagePath": {
+                  "type": "string",
+                  "description": "Öğenin bulunduğu pakete giden yol; Paketin çıkarıldığı /Game/Path şeklindedir."
+                },
+                "assetName": {
+                  "type": "string",
+                  "description": "Paketi olmayan öğenin adı."
+                },
+                "assetClass": {
+                  "type": "string"
+                },
+                "assetClassPath": {
+                  "title": "TopLevelAssetPath",
+                  "description": "Öğenin sınıfının yolu, örn./Script/Engine.StaticMesh",
+                  "type": "object",
+                  "properties": {
+                    "packageName": {
+                      "type": "string",
+                      "description": "Öğeyi içeren paketin adı, örn. /Path/To/Package"
+                    },
+                    "assetName": {
+                      "type": "string",
+                      "description": "Paket içindeki öğenin adı, örn. 'AssetName'."
+                    }
+                  },
+                  "required": [
+                    "packageName",
+                    "assetName"
+                  ]
+                }
+              },
+              "required": [
+                "objectPath",
+                "packageName",
+                "packagePath",
+                "assetName",
+                "assetClass",
+                "assetClassPath"
+              ]
+            },
+            "description": "Eşleşen kodlar için AssetData girişleri dizisi. Herhangi bir satır için etiket meta verilerinin kodunu çözmek üzere GetNiagaraScriptDigest'i kullan."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    }
+  ]
+}

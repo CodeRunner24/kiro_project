@@ -1,0 +1,433 @@
+{
+  "name": "DataRegistryToolset.DataRegistryTools",
+  "version": "1.0",
+  "description": "Veri kayıt defterlerini sorgulamak ve incelemek için araçlar sağlar.",
+  "tools": [
+    {
+      "description": "Bir veri kayıt defteri için çalışma zamanı kaynaklarını döndürür.\nBu, meta kaynaklardan oluşturulan geçici alt kaynakları içeren genişletilmiş listedir.\nKayıt defterinde meta kaynaklar olmadığında ListDataSources'a eşit olacak.",
+      "name": "DataRegistryToolset.DataRegistryTools.ListRuntimeSources",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "registryName": {
+            "type": "string",
+            "description": "Kayıt defteri adı."
+          }
+        },
+        "required": [
+          "registryName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "title": "DataRegistrySourceSummary",
+              "type": "object",
+              "properties": {
+                "sourceClass": {
+                  "type": "object",
+                  "title": "Class@/Script/CoreUObject.Object",
+                  "description": "Kaynağın sınıfı.",
+                  "properties": {
+                    "refPath": {
+                      "type": "string",
+                      "description": "Yumuşak yol dizesi olarak depolanan referans."
+                    }
+                  },
+                  "required": [
+                    "refPath"
+                  ]
+                },
+                "debugString": {
+                  "type": "string",
+                  "description": "Kaynağın insan tarafından okunabilir açıklaması."
+                },
+                "sourceAssetPath": {
+                  "type": "object",
+                  "title": "/Script/CoreUObject.Object",
+                  "description": "Varsa, temel öğenin yolu.",
+                  "properties": {
+                    "refPath": {
+                      "type": "string",
+                      "description": "Yumuşak yol dizesi olarak depolanan referans."
+                    }
+                  },
+                  "required": [
+                    "refPath"
+                  ]
+                },
+                "availability": {
+                  "type": "string",
+                  "title": "EDataRegistryAvailability",
+                  "enum": [
+                    "DoesNotExist",
+                    "Unknown",
+                    "Remote",
+                    "OnDisk",
+                    "LocalAsset",
+                    "PreCached"
+                  ],
+                  "description": "Bu kaynağın mevcudiyeti."
+                },
+                "bIsInitialized": {
+                  "type": "boolean",
+                  "description": "Kaynağın başlatılıp başlatılmadığı belirtir."
+                },
+                "bIsTransient": {
+                  "type": "boolean",
+                  "description": "Bunun yalnızca çalışma zamanı (geçici) kaynağı olup olmadığını belirtir."
+                },
+                "parentSourceDebugString": {
+                  "type": "string",
+                  "description": "Bu geçici bir alt öğeyse üst (orijinal) kaynağın hata ayıklama dizesi. Aksi takdirde boş olur."
+                }
+              },
+              "required": [
+                "sourceClass",
+                "debugString",
+                "sourceAssetPath",
+                "availability",
+                "bIsInitialized",
+                "bIsTransient",
+                "parentSourceDebugString"
+              ]
+            },
+            "description": "Kaynak özetlerinin çalışma zamanı sırasına göre bir listesi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Kayıtlı tüm veri kayıt defterlerinin adlarını döndürür.",
+      "name": "DataRegistryToolset.DataRegistryTools.ListRegistries",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "structFilter": {
+            "type": "object",
+            "title": "/Script/CoreUObject.ScriptStruct",
+            "description": "Null değilse yalnızca öğe yapısı bu yapıdan devralan kayıt defterleri döndürülür.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ],
+            "default": null
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Kayıt defteri adlarının listesi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Veri kayıt defterindeki tüm öğe adlarını döndürür.",
+      "name": "DataRegistryToolset.DataRegistryTools.ListItems",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "registryName": {
+            "type": "string",
+            "description": "Kayıt defteri adı."
+          }
+        },
+        "required": [
+          "registryName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Kayıt defterinde tanımlanan tüm öğe adlarını kayıt sırasına göre döndürür."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Veri kayıt defterinde yapılandırılmış editör tanımlı kaynakları döndürür.\nBunlar, meta kaynakların herhangi bir çalışma zamanı genişletmesinden önce kayıt defteri\nöğesinde yazıldığı gibi kaynaklardır.",
+      "name": "DataRegistryToolset.DataRegistryTools.ListDataSources",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "registryName": {
+            "type": "string",
+            "description": "Kayıt defteri adı."
+          }
+        },
+        "required": [
+          "registryName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "title": "DataRegistrySourceSummary",
+              "type": "object",
+              "properties": {
+                "sourceClass": {
+                  "type": "object",
+                  "title": "Class@/Script/CoreUObject.Object",
+                  "description": "Kaynağın sınıfı.",
+                  "properties": {
+                    "refPath": {
+                      "type": "string",
+                      "description": "Yumuşak yol dizesi olarak depolanan referans."
+                    }
+                  },
+                  "required": [
+                    "refPath"
+                  ]
+                },
+                "debugString": {
+                  "type": "string",
+                  "description": "Kaynağın insan tarafından okunabilir açıklaması."
+                },
+                "sourceAssetPath": {
+                  "type": "object",
+                  "title": "/Script/CoreUObject.Object",
+                  "description": "Varsa, temel öğenin yolu.",
+                  "properties": {
+                    "refPath": {
+                      "type": "string",
+                      "description": "Yumuşak yol dizesi olarak depolanan referans."
+                    }
+                  },
+                  "required": [
+                    "refPath"
+                  ]
+                },
+                "availability": {
+                  "type": "string",
+                  "title": "EDataRegistryAvailability",
+                  "enum": [
+                    "DoesNotExist",
+                    "Unknown",
+                    "Remote",
+                    "OnDisk",
+                    "LocalAsset",
+                    "PreCached"
+                  ],
+                  "description": "Bu kaynağın mevcudiyeti."
+                },
+                "bIsInitialized": {
+                  "type": "boolean",
+                  "description": "Kaynağın başlatılıp başlatılmadığı belirtir."
+                },
+                "bIsTransient": {
+                  "type": "boolean",
+                  "description": "Bunun yalnızca çalışma zamanı (geçici) kaynağı olup olmadığını belirtir."
+                },
+                "parentSourceDebugString": {
+                  "type": "string",
+                  "description": "Bu geçici bir alt öğeyse üst (orijinal) kaynağın hata ayıklama dizesi. Aksi takdirde boş olur."
+                }
+              },
+              "required": [
+                "sourceClass",
+                "debugString",
+                "sourceAssetPath",
+                "availability",
+                "bIsInitialized",
+                "bIsTransient",
+                "parentSourceDebugString"
+              ]
+            },
+            "description": "Tanım sırasına göre kaynak özetlerinin bir listesi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Öğe yapı şemasını JSON olarak döndürür.",
+      "name": "DataRegistryToolset.DataRegistryTools.GetSchema",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "registryName": {
+            "type": "string",
+            "description": "Kayıt defteri adı."
+          }
+        },
+        "required": [
+          "registryName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "description": "Yapı alanlarını ve türlerini açıklayan bir JSON dizesi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Belirli bir kayıt defteri hakkında ayrıntılı bilgi döndürür.",
+      "name": "DataRegistryToolset.DataRegistryTools.GetRegistryInfo",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "registryName": {
+            "type": "string",
+            "description": "Kayıt defteri adı."
+          }
+        },
+        "required": [
+          "registryName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "title": "DataRegistryInfo",
+            "description": "Açıklama ve kimlik biçimi dahil olmak üzere ayrıntılı bilgi.",
+            "type": "object",
+            "properties": {
+              "registryName": {
+                "type": "string",
+                "description": "Kayıt defteri adı."
+              },
+              "description": {
+                "type": "string",
+                "description": "İnsan tarafından okunabilen açıklama."
+              },
+              "itemStruct": {
+                "type": "object",
+                "title": "/Script/CoreUObject.ScriptStruct",
+                "description": "Bu kayıt defterindeki öğeler için kullanılan UScriptStruct. Null olabilir.",
+                "properties": {
+                  "refPath": {
+                    "type": "string",
+                    "description": "Yumuşak yol dizesi olarak depolanan referans."
+                  }
+                },
+                "required": [
+                  "refPath"
+                ]
+              },
+              "itemCount": {
+                "type": "integer",
+                "description": "Bu kayıt defteri tarafından bilinen öğe kimliklerinin sayısı."
+              },
+              "availability": {
+                "type": "string",
+                "title": "EDataRegistryAvailability",
+                "enum": [
+                  "DoesNotExist",
+                  "Unknown",
+                  "Remote",
+                  "OnDisk",
+                  "LocalAsset",
+                  "PreCached"
+                ],
+                "description": "Bu kayıt defterindeki tüm kaynaklar arasında en düşük kullanılabilirlik. DoesNotExist, kayıt defterinin\nbaşlatılmadığını gösterir."
+              },
+              "idFormat": {
+                "type": "string",
+                "description": "Kimlik biçiminin temel GameplayTag'i, varsa."
+              }
+            },
+            "required": [
+              "registryName",
+              "description",
+              "itemStruct",
+              "itemCount",
+              "availability",
+              "idFormat"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Önbelleğe alınmış öğe verilerini döndürür.\nÖğelerin döndürülebilmesi için kayıt defteri önbelleğine yüklenmesi gerekir.",
+      "name": "DataRegistryToolset.DataRegistryTools.GetItems",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "registryName": {
+            "type": "string",
+            "description": "Kayıt defteri adı."
+          },
+          "itemNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Alınacak öğe adları."
+          }
+        },
+        "required": [
+          "registryName",
+          "itemNames"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "title": "FInstancedStruct",
+              "properties": {
+                "_structType": {
+                  "type": "string",
+                  "description": "UScriptStruct path name for polymorphic type identification (e.g. /Script/Module.StructName)."
+                }
+              }
+            },
+            "description": "Öğe adından yapı verilerine bir harita. Önbellekte bulunmayan adlar sonuçtan basitçe çıkarılır."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    }
+  ]
+}

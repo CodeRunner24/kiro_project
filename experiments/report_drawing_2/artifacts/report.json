@@ -1,0 +1,96 @@
+{
+  "image_size_px": [
+    1000,
+    750
+  ],
+  "m_per_px": [
+    0.06,
+    0.05333333333333334
+  ],
+  "objects": {
+    "river_1": {
+      "rows_measured": 714,
+      "center_px": 436.0,
+      "width_px": 113.0,
+      "center_wiggle_px": [
+        -75.0,
+        29.0
+      ],
+      "width_range_px": [
+        12,
+        124
+      ],
+      "straight_approximation_max_error_m": 7.53
+    },
+    "bridge_1": {
+      "bbox_px": [
+        316,
+        260,
+        544,
+        340
+      ],
+      "center_px": [
+        429.5,
+        299.5
+      ],
+      "length_px": 225.7,
+      "width_px": 42.8,
+      "angle_deg": 10.01
+    },
+    "house_1": {
+      "bbox_px": [
+        832,
+        335,
+        929,
+        463
+      ]
+    },
+    "house_2": {
+      "bbox_px": [
+        772,
+        65,
+        869,
+        193
+      ]
+    },
+    "forest_1": {
+      "bbox_px": [
+        38,
+        448,
+        304,
+        674
+      ],
+      "area_px": 47294,
+      "drawn_tree_crowns": 5
+    },
+    "road_1": {
+      "length_px": 292.3,
+      "width_px": 24.13,
+      "path_points": 5
+    }
+  },
+  "unsupported": [],
+  "route": {
+    "points": 8,
+    "length_m": 50.19
+  },
+  "cv_seconds": 0.557,
+  "gemma": {
+    "model": "gemma4:12b",
+    "wall_s": 9.19,
+    "load_s": 4.19,
+    "dimension_text": "WORLD: 60 m x 40 m",
+    "world_size_m_used": [
+      60.0,
+      40.0
+    ],
+    "object_types": [
+      "river",
+      "bridge",
+      "house",
+      "house",
+      "forest",
+      "road"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "job": "db7f9b5deb644d6290c5066ee3e1e69c",
+  "world": "drawing_rev_b",
+  "revision": 2,
+  "scene_sha256": "f9b1014acd6950235d4a479a757be9b7cd61eb8389775355de2b41da95a556c2",
+  "recorded": "19 Nov 2026",
+  "controller": "ppo_jump",
+  "controller_kind": "learned BC+PPO policy with jump (frozen)",
+  "label": "6/10 runs, seed 0",
+  "k": 6,
+  "n": 10,
+  "falls": 4,
+  "seed": 0,
+  "ghosts": 10,
+  "frames": 183,
+  "fps": 15,
+  "wall_s": 26.7,
+  "video": "experiments/ghost_runners/artifacts/r2_ghosts/r2_ghosts.mp4",
+  "video_duration_s": 12.2,
+  "camera": {
+    "eye_m": [
+      32.93,
+      42.33,
+      16.71
+    ],
+    "target_m": [
+      32.93,
+      18.47,
+      0.0
+    ]
+  },
+  "engine_ghost_lines": [
+    "SketchGhost run3 fall 6.93",
+    "SketchGhost run6 fall 6.93",
+    "SketchGhost run7 fall 6.93",
+    "SketchGhost run1 fall 7.07",
+    "SketchGhost run0 success 10.00",
+    "SketchGhost run2 success 10.00",
+    "SketchGhost run4 success 10.00",
+    "SketchGhost run5 success 10.00",
+    "SketchGhost run8 success 10.00",
+    "SketchGhost run9 success 10.13"
+  ],
+  "engine_success_lines": 6,
+  "engine_fall_lines": 4,
+  "log_matches_summary": true,
+  "engine_crashes_before_success": [],
+  "caption": "Replay of 10 recorded runs - job db7f9b5d - learned PPO tester (ppo_jump) 6/10 crossed - seed 0\ndrawing 2-B r2 (code-drawn, not a hand drawing) - recorded 19 Nov 2026 - a replay, not a new run",
+  "note": "replay of the recorded traces of this job, not a new run; Unreal renders the ghosts, nothing is simulated"
+}

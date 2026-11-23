@@ -1,0 +1,96 @@
+{
+  "model": "gemma4:12b",
+  "input_images": 1,
+  "model_calls": 1,
+  "found_types": [
+    "bridge",
+    "forest",
+    "house",
+    "river",
+    "road"
+  ],
+  "expected_types": [
+    "bridge",
+    "forest",
+    "house",
+    "river",
+    "road"
+  ],
+  "all_five_types_found": true,
+  "dimensions_read_correctly": true,
+  "world_size_m": [
+    50.0,
+    30.0
+  ],
+  "objects": [
+    {
+      "type": "forest",
+      "iou_manual_reference": 0.7961923989145471
+    },
+    {
+      "type": "river",
+      "iou_manual_reference": 0.9553281374141513
+    },
+    {
+      "type": "bridge",
+      "iou_manual_reference": 0.5894651279837518
+    },
+    {
+      "type": "house",
+      "iou_manual_reference": 0.514094466719626
+    },
+    {
+      "type": "road",
+      "iou_manual_reference": 0.08137790094608108
+    }
+  ],
+  "mean_iou_manual_reference": 0.5872916063956315,
+  "reference_boxes_are_approximate": true,
+  "model_route_vertices": 12,
+  "cv_route_vertices": 29,
+  "cv_route_length_m": 55.50002566624136,
+  "model_vs_cv_route_map_pixels": {
+    "mean_px": 34.0299696128209,
+    "p95_px": 67.07811078447595,
+    "max_px": 71.4657684343617,
+    "reference": "CV-extracted centerline, not manually labeled truth"
+  },
+  "model_vs_cv_route_world_m": {
+    "mean_m": 1.448439695863872,
+    "p95_m": 3.048266738063127,
+    "max_m": 3.320528591787469,
+    "reference": "CV-extracted centerline, not manually labeled truth"
+  },
+  "distance_sampling": {
+    "uniform_arc_length": true,
+    "map_spacing_px": 1.0,
+    "world_spacing_m": 0.025
+  },
+  "bridge_route_2d_checks": {
+    "reference": "approximate manually marked visible bridge bbox in original image",
+    "model_route_intersects_reference_bridge_box": false,
+    "cv_route_intersects_reference_bridge_box": true,
+    "physical_passability_proven": false
+  },
+  "preprocessing": {
+    "automatic_map_frame_succeeded": false,
+    "map_corners_manually_marked": true,
+    "legacy_red_filter_succeeded": false,
+    "experimental_red_filter_used": true,
+    "model_boxes_manually_corrected": false,
+    "route_points_manually_corrected": false
+  },
+  "timing": {
+    "load_duration": 25075515700,
+    "prompt_eval_duration": 1261726000,
+    "eval_duration": 4639703000,
+    "eval_count": 741,
+    "total_duration": 31134535100,
+    "done_reason": "stop",
+    "wall_s": 31.166943200005335
+  },
+  "cv_elapsed_s": 0.30341940000653267,
+  "image_generation_s": 17.737,
+  "analysis_s": 0.2751515999843832,
+  "resident_models_after": []
+}

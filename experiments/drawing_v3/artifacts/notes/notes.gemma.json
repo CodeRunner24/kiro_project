@@ -1,0 +1,14 @@
+{
+  "model": "gemma4:12b",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 800
+  },
+  "think": false,
+  "prompt": "Overhead outdoor sketch with a labelled 0..1000 grid (x right, y down). List ONLY the handwritten or printed text notes on the map, exactly as written, each with a tight grid box around the text. Do not describe drawn objects. Return JSON only: {\"notes\": [{\"text\": \"...\", \"bbox\": [xmin, ymin, xmax, ymax]}]}",
+  "image": "notes.input.png",
+  "content": "{\"notes\": [{\"text\": \"H 6 m\", \"bbox\": [871, 388, 964, 431]}, {\"text\": \"WORLD: 60 m x 40 m\", \"bbox\": [624, 948, 984, 994]}]}",
+  "wall_s": 11.16
+}

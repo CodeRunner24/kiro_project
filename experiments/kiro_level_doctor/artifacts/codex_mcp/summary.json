@@ -1,0 +1,230 @@
+{
+  "client": "Codex via sketch-world MCP",
+  "world": "doctor_2b",
+  "seed": 0,
+  "runs_per_controller": 10,
+  "bridge_m": [
+    13.541,
+    21.801
+  ],
+  "preview": [
+    {
+      "bridge": "bridge_1",
+      "river": "river_1",
+      "bridge_length_m": 21.801,
+      "river_width_m": 18.72,
+      "west_end_over_land_m": 1.765,
+      "east_end_over_land_m": 0.985,
+      "reaches_both_banks": true,
+      "deck_across_river": true,
+      "min_length_to_reach_both_banks_m": 19.801,
+      "bank_margin_m": 1.0,
+      "proposed_length_m": 21.801,
+      "end_short_of_bank": false,
+      "note": "2D precheck only; use run_playtest for the physical result"
+    }
+  ],
+  "before": {
+    "job_id": "5229a083442440d0a0938604d8b33768",
+    "controllers": [
+      {
+        "controller": "ppo_jump",
+        "controller_kind": "learned BC+PPO policy with jump (frozen)",
+        "runs": 10,
+        "successes": 6,
+        "falls": 4,
+        "timeouts": 0,
+        "success_rate": 0.6,
+        "label": "6/10 runs, seed 0",
+        "success_sim_s": {
+          "median": 10.0,
+          "min": 10.0,
+          "max": 10.133
+        },
+        "jumps": 20,
+        "bridge_crossed_runs": 6,
+        "fall_points": [
+          {
+            "run": 1,
+            "last_support_m": [
+              30.604,
+              16.779
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              35.144,
+              17.948
+            ],
+            "fell_into": "river_1"
+          },
+          {
+            "run": 3,
+            "last_support_m": [
+              30.531,
+              16.771
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              35.18,
+              17.938
+            ],
+            "fell_into": "river_1"
+          },
+          {
+            "run": 6,
+            "last_support_m": [
+              30.534,
+              16.77
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              35.18,
+              17.939
+            ],
+            "fell_into": "river_1"
+          },
+          {
+            "run": 7,
+            "last_support_m": [
+              30.512,
+              16.769
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              35.18,
+              17.937
+            ],
+            "fell_into": "river_1"
+          }
+        ]
+      },
+      {
+        "controller": "reactive_jump",
+        "controller_kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+        "runs": 10,
+        "successes": 5,
+        "falls": 5,
+        "timeouts": 0,
+        "success_rate": 0.5,
+        "label": "5/10 runs, seed 0",
+        "success_sim_s": {
+          "median": 10.0,
+          "min": 10.0,
+          "max": 10.0
+        },
+        "jumps": 20,
+        "bridge_crossed_runs": 5,
+        "fall_points": [
+          {
+            "run": 1,
+            "last_support_m": [
+              30.647,
+              16.764
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              34.978,
+              17.8
+            ],
+            "fell_into": "river_1"
+          },
+          {
+            "run": 3,
+            "last_support_m": [
+              30.588,
+              16.754
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              35.114,
+              17.79
+            ],
+            "fell_into": "river_1"
+          },
+          {
+            "run": 5,
+            "last_support_m": [
+              30.522,
+              16.745
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              35.18,
+              17.775
+            ],
+            "fell_into": "river_1"
+          },
+          {
+            "run": 6,
+            "last_support_m": [
+              30.595,
+              16.755
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              35.094,
+              17.791
+            ],
+            "fell_into": "river_1"
+          },
+          {
+            "run": 7,
+            "last_support_m": [
+              30.571,
+              16.752
+            ],
+            "last_floor": "bridge_1",
+            "final_m": [
+              35.165,
+              17.785
+            ],
+            "fell_into": "river_1"
+          }
+        ]
+      }
+    ]
+  },
+  "after": {
+    "job_id": "3a74559a093343059720e55e7daed38a",
+    "controllers": [
+      {
+        "controller": "ppo_jump",
+        "controller_kind": "learned BC+PPO policy with jump (frozen)",
+        "runs": 10,
+        "successes": 10,
+        "falls": 0,
+        "timeouts": 0,
+        "success_rate": 1.0,
+        "label": "10/10 runs, seed 0",
+        "success_sim_s": {
+          "median": 10.0,
+          "min": 9.867,
+          "max": 10.133
+        },
+        "jumps": 0,
+        "bridge_crossed_runs": 10,
+        "fall_points": []
+      },
+      {
+        "controller": "reactive_jump",
+        "controller_kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+        "runs": 10,
+        "successes": 10,
+        "falls": 0,
+        "timeouts": 0,
+        "success_rate": 1.0,
+        "label": "10/10 runs, seed 0",
+        "success_sim_s": {
+          "median": 9.867,
+          "min": 9.867,
+          "max": 10.0
+        },
+        "jumps": 0,
+        "bridge_crossed_runs": 10,
+        "fall_points": []
+      }
+    ]
+  },
+  "tree_preserved": true,
+  "wall_s": 22.1
+}

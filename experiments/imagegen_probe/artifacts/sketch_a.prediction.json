@@ -1,0 +1,65 @@
+{
+  "world_size_m": [
+    50,
+    30
+  ],
+  "dimension_text": "WORLD: 50 m x 30 m",
+  "description": "A green landscape with a blue river running vertically through the center, crossed by a wooden bridge, and a small orange house in the upper right quadrant.",
+  "objects": [
+    {
+      "type": "terrain",
+      "drawing_color": "green",
+      "material_type": "grass",
+      "description": "Green grassy area covering most of the map.",
+      "bbox": [
+        28,
+        81,
+        971,
+        948
+      ]
+    },
+    {
+      "type": "river",
+      "drawing_color": "blue",
+      "material_type": "water",
+      "description": "A blue river flowing vertically through the center of the map.",
+      "bbox": [
+        428,
+        88,
+        554,
+        958
+      ]
+    },
+    {
+      "type": "bridge",
+      "drawing_color": "brown",
+      "material_type": "wood",
+      "description": "A wooden bridge crossing over the river.",
+      "bbox": [
+        291,
+        525,
+        668,
+        633
+      ]
+    },
+    {
+      "type": "house",
+      "drawing_color": "orange",
+      "material_type": "brick",
+      "description": "A small orange house located in the top right area.",
+      "bbox": [
+        723,
+        196,
+        881,
+        431
+      ]
+    }
+  ],
+  "bridge_spans_river": true,
+  "map_bbox": [
+    28,
+    81,
+    971,
+    948
+  ]
+}

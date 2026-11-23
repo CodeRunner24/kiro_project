@@ -1,0 +1,320 @@
+{
+  "url": "http://127.0.0.1:8001/mcp",
+  "started_utc": "2026-11-19T11:49:50Z",
+  "list_toolsets_s": 0.777,
+  "toolsets": [
+    {
+      "name": "ToolsetRegistry.AgentSkillToolset",
+      "describe_s": 0.334,
+      "tool_count": 4,
+      "error": null
+    },
+    {
+      "name": "AutomationTestToolset.AutomationTestToolset",
+      "describe_s": 0.331,
+      "tool_count": 7,
+      "error": null
+    },
+    {
+      "name": "ConfigSettingsToolset.ConfigSettingsToolset",
+      "describe_s": 0.333,
+      "tool_count": 8,
+      "error": null
+    },
+    {
+      "name": "DataRegistryToolset.DataRegistryTools",
+      "describe_s": 0.332,
+      "tool_count": 7,
+      "error": null
+    },
+    {
+      "name": "DataflowAgent.DataflowAgentToolset",
+      "describe_s": 0.334,
+      "tool_count": 22,
+      "error": null
+    },
+    {
+      "name": "EditorToolset.EditorAppToolset",
+      "describe_s": 0.334,
+      "tool_count": 21,
+      "error": null
+    },
+    {
+      "name": "EditorToolset.LogsToolset",
+      "describe_s": 0.328,
+      "tool_count": 4,
+      "error": null
+    },
+    {
+      "name": "GameFeaturesToolset.GameFeaturesToolset",
+      "describe_s": 0.333,
+      "tool_count": 7,
+      "error": null
+    },
+    {
+      "name": "GameplayTagsToolset.GameplayTagsToolset",
+      "describe_s": 0.332,
+      "tool_count": 6,
+      "error": null
+    },
+    {
+      "name": "GASToolsets.GameplayCueToolset",
+      "describe_s": 0.333,
+      "tool_count": 8,
+      "error": null
+    },
+    {
+      "name": "GASToolsets.AttributeSetToolset",
+      "describe_s": 0.332,
+      "tool_count": 2,
+      "error": null
+    },
+    {
+      "name": "GASToolsets.AbilitySystemInspectorToolset",
+      "describe_s": 0.333,
+      "tool_count": 4,
+      "error": null
+    },
+    {
+      "name": "NiagaraToolsets.NiagaraToolset_Info",
+      "describe_s": 0.333,
+      "tool_count": 1,
+      "error": null
+    },
+    {
+      "name": "NiagaraToolsets.NiagaraToolset_Component",
+      "describe_s": 0.334,
+      "tool_count": 4,
+      "error": null
+    },
+    {
+      "name": "NiagaraToolsets.NiagaraToolset_Blueprint",
+      "describe_s": 0.329,
+      "tool_count": 2,
+      "error": null
+    },
+    {
+      "name": "NiagaraToolsets.NiagaraToolset_System",
+      "describe_s": 0.356,
+      "tool_count": 46,
+      "error": null
+    },
+    {
+      "name": "NiagaraToolsets.NiagaraToolset_Assets",
+      "describe_s": 0.289,
+      "tool_count": 3,
+      "error": null
+    },
+    {
+      "name": "PCGToolset.PCGToolset",
+      "describe_s": 0.335,
+      "tool_count": 30,
+      "error": null
+    },
+    {
+      "name": "PCGToolset.PCGSpatialToolset",
+      "describe_s": 0.327,
+      "tool_count": 1,
+      "error": null
+    },
+    {
+      "name": "PhysicsToolsets.PhysicsAssetToolset",
+      "describe_s": 0.333,
+      "tool_count": 17,
+      "error": null
+    },
+    {
+      "name": "PluginToolset.PluginToolset",
+      "describe_s": 0.332,
+      "tool_count": 17,
+      "error": null
+    },
+    {
+      "name": "SlateInspectorToolset.SlateInspectorToolset",
+      "describe_s": 0.332,
+      "tool_count": 14,
+      "error": null
+    },
+    {
+      "name": "WorldConditionsToolset.WorldConditionTools",
+      "describe_s": 0.332,
+      "tool_count": 2,
+      "error": null
+    },
+    {
+      "name": "SemanticSearchToolset.SemanticSearchToolset",
+      "describe_s": 0.332,
+      "tool_count": 2,
+      "error": null
+    },
+    {
+      "name": "UMGToolSet.UMGToolSet",
+      "describe_s": 0.337,
+      "tool_count": 23,
+      "error": null
+    },
+    {
+      "name": "state_tree_toolset.toolsets.state_tree.StateTreeTools",
+      "describe_s": 0.327,
+      "tool_count": 9,
+      "error": null
+    },
+    {
+      "name": "editor_toolset.toolsets.actor.ActorTools",
+      "describe_s": 0.33,
+      "tool_count": 17,
+      "error": null
+    },
+    {
+      "name": "editor_toolset.toolsets.asset.AssetTools",
+      "describe_s": 0.333,
+      "tool_count": 21,
+      "error": null
+    },
+    {
+      "name": "editor_toolset.toolsets.blueprint.BlueprintTools",
+      "describe_s": 0.335,
+      "tool_count": 53,
+      "error": null
+    },
+    {
+      "name": "editor_toolset.toolsets.curve_table.CurveTableTools",
+      "describe_s": 0.323,
+      "tool_count": 9,
+      "error": null
+    },
+    {
+      "name": "editor_toolset.toolsets.data_asset.DataAssetTools",
+      "describe_s": 0.331,
+      "tool_count": 1,
+      "error": null
+    },
+    {
+      "name": "editor_toolset.toolsets.data_table.DataTableTools",
+      "describe_s": 0.333,
+      "tool_count": 10,
+      "error": null
+    },
+    {
+      "name": "editor_toolset.toolsets.material.MaterialTools",
+      "describe_s": 0.334,
+      "tool_count": 22,
+      "error": null
+    },
+    {
+      "name": "editor_toolset.toolsets.material_instance.MaterialInstanceTools",
+      "describe_s": 0.33,
+      "tool_count": 13,
+      "error": null
+    },
+    {
+      "name": "editor_toolset.toolsets.object.ObjectTools",
+      "describe_s": 0.332,
+      "tool_count": 6,
+      "error": null
+    },
+    {
+      "name": "editor_toolset.toolsets.primitive.PrimitiveTools",
+      "describe_s": 0.333,
+      "tool_count": 4,
+      "error": null
+    },
+    {
+      "name": "editor_toolset.toolsets.scene.SceneTools",
+      "describe_s": 0.334,
+      "tool_count": 20,
+      "error": null
+    },
+    {
+      "name": "editor_toolset.toolsets.skeletal_mesh.SkeletalMeshTools",
+      "describe_s": 0.332,
+      "tool_count": 22,
+      "error": null
+    },
+    {
+      "name": "editor_toolset.toolsets.static_mesh.StaticMeshTools",
+      "describe_s": 0.33,
+      "tool_count": 16,
+      "error": null
+    },
+    {
+      "name": "editor_toolset.toolsets.string_table.StringTableTools",
+      "describe_s": 0.331,
+      "tool_count": 8,
+      "error": null
+    },
+    {
+      "name": "editor_toolset.toolsets.programmatic.ProgrammaticToolset",
+      "describe_s": 0.331,
+      "tool_count": 2,
+      "error": null
+    },
+    {
+      "name": "editor_toolset.toolsets.texture.TextureTools",
+      "describe_s": 0.333,
+      "tool_count": 2,
+      "error": null
+    },
+    {
+      "name": "conversation_toolset.toolsets.conversation.ConversationTools",
+      "describe_s": 0.333,
+      "tool_count": 7,
+      "error": null
+    },
+    {
+      "name": "animation_toolset.toolsets.controlrig.ControlRigTools",
+      "describe_s": 0.338,
+      "tool_count": 44,
+      "error": null
+    },
+    {
+      "name": "animation_toolset.toolsets.sequencer.SequencerTools",
+      "describe_s": 0.332,
+      "tool_count": 140,
+      "error": null
+    },
+    {
+      "name": "animation_toolset.toolsets.keyframing.SequencerKeyframingTools",
+      "describe_s": 0.315,
+      "tool_count": 22,
+      "error": null
+    },
+    {
+      "name": "animation_toolset.toolsets.controlrig_sequencer.SequencerControlRigTools",
+      "describe_s": 0.335,
+      "tool_count": 72,
+      "error": null
+    },
+    {
+      "name": "animation_toolset.toolsets.outliner.SequencerOutlinerTools",
+      "describe_s": 0.325,
+      "tool_count": 18,
+      "error": null
+    },
+    {
+      "name": "animation_toolset.toolsets.conditions.SequencerConditionTools",
+      "describe_s": 0.332,
+      "tool_count": 9,
+      "error": null
+    },
+    {
+      "name": "animation_toolset.toolsets.custom_bindings.SequencerCustomBindingTools",
+      "describe_s": 0.333,
+      "tool_count": 8,
+      "error": null
+    },
+    {
+      "name": "animation_toolset.toolsets.import_export.SequencerImportExportTools",
+      "describe_s": 0.332,
+      "tool_count": 6,
+      "error": null
+    },
+    {
+      "name": "aimodule_toolset.toolsets.behavior_tree.BehaviorTreeTools",
+      "describe_s": 0.332,
+      "tool_count": 7,
+      "error": null
+    }
+  ],
+  "total_s": 18.111
+}

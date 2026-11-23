@@ -1,0 +1,930 @@
+{
+  "name": "DataflowAgent.DataflowAgentToolset",
+  "version": "1.0",
+  "description": "Veri Akışı Aracı Seti - Veri akışı grafiği düzenleme işlemlerini yapay zeka aracı olarak açığa çıkarır.",
+  "tools": [
+    {
+      "description": "Mevcut bir düğümün düzenlenebilir özelliklerini JSON aracılığıyla günceller.",
+      "name": "DataflowAgent.DataflowAgentToolset.UpdateNode",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "node": {
+            "type": "object",
+            "title": "/Script/DataflowEngine.DataflowEdNode",
+            "description": "Değiştirilecek EdNode.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "jsonParams": {
+            "type": "string",
+            "description": "Özellik geçersiz kılmalarının JSON objesi (örn. {\"Value\": 3.14})."
+          }
+        },
+        "required": [
+          "node",
+          "jsonParams"
+        ]
+      }
+    },
+    {
+      "description": "Mevcut bir değişkenin değerini, serileştirilmiş dize temsilini kullanarak ayarlar.\nBiçim, değişkenin türüne bağlıdır (ör. kayan değer için \"3,14\", boole için \"true\",\nint için \"42\", FName için \"MyName\").",
+      "name": "DataflowAgent.DataflowAgentToolset.SetVariable",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph": {
+            "type": "object",
+            "title": "/Script/DataflowEngine.Dataflow",
+            "description": "Değiştirilecek veri akışı öğesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "Ayarlanacak değişkenin adı."
+          },
+          "value": {
+            "type": "string",
+            "description": "Atanacak serileştirilmiş dize değeri."
+          }
+        },
+        "required": [
+          "graph",
+          "name",
+          "value"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "Başarı durumunda true, değişken bulunamazsa veya değer ayrıştırılamazsa false."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir düğümü grafik editöründeki yeni bir konuma taşır.",
+      "name": "DataflowAgent.DataflowAgentToolset.RepositionNode",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "node": {
+            "type": "object",
+            "title": "/Script/DataflowEngine.DataflowEdNode",
+            "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "x": {
+            "type": "integer",
+            "description": "Yeni X konumu."
+          },
+          "y": {
+            "type": "integer",
+            "description": "Yeni Y konumu."
+          }
+        },
+        "required": [
+          "node",
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "description": "Veri akışı grafiğinden bir değişkeni kaldırır.",
+      "name": "DataflowAgent.DataflowAgentToolset.RemoveVariable",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph": {
+            "type": "object",
+            "title": "/Script/DataflowEngine.Dataflow",
+            "description": "Değiştirilecek veri akışı öğesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "Kaldırılacak değişkenin adı."
+          }
+        },
+        "required": [
+          "graph",
+          "name"
+        ]
+      }
+    },
+    {
+      "description": "Bir düğümü ve tüm bağlantılarını veri akışı grafiğinden kaldırır.",
+      "name": "DataflowAgent.DataflowAgentToolset.RemoveNode",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph": {
+            "type": "object",
+            "title": "/Script/DataflowEngine.Dataflow",
+            "description": "Düğümü içeren veri akışı öğesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "node": {
+            "type": "object",
+            "title": "/Script/DataflowEngine.DataflowEdNode",
+            "description": "Kaldırılacak EdNode.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "graph",
+          "node"
+        ]
+      }
+    },
+    {
+      "description": "Grafikten bir yorum kutusu düğümünü kaldırır.",
+      "name": "DataflowAgent.DataflowAgentToolset.RemoveCommentBox",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph": {
+            "type": "object",
+            "title": "/Script/DataflowEngine.Dataflow",
+            "description": "Yorumu içeren veri akışı öğesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "commentId": {
+            "type": "string",
+            "description": "AddCommentBox tarafından döndürülen düğüm GUID'i dizesi."
+          }
+        },
+        "required": [
+          "graph",
+          "commentId"
+        ]
+      }
+    },
+    {
+      "description": "Veri akışı grafiğinde tanımlanan tüm değişkenleri JSON dizisi olarak döndürür.\nHer giriş \"ad\", \"tür\" ve \"değer\" alanlarını içerir.",
+      "name": "DataflowAgent.DataflowAgentToolset.ListVariables",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph": {
+            "type": "object",
+            "title": "/Script/DataflowEngine.Dataflow",
+            "description": "İncelenecek Dataflow öğesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "graph"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "description": "Değişken tanımlayıcılarının JSON dizisi veya başarısızlık durumunda boş dize."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Tüm kayıtlı Dataflow düğüm türlerinin JSON listesini döndürür.",
+      "name": "DataflowAgent.DataflowAgentToolset.ListNodeTypes",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bCommonOnly": {
+            "type": "boolean",
+            "description": "True olduğunda yalnızca kullanım dışı olmayan, deneysel olmayan düğümleri döndür. Varsayılan değer true.",
+            "default": true
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "description": "Düğüm türü adlarının JSON dizisi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Belirtilen öğe sınıfı için kayıtlı veri akışı şablonlarının bir JSON listesini döndürür.\nÜst sınıflar için kayıtlı şablonlar dahil edilir (sınıf hiyerarşisi yürüyüşü).",
+      "name": "DataflowAgent.DataflowAgentToolset.ListDataflowTemplatesForAssetClass",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "className": {
+            "type": "string",
+            "description": "\"U\"/\"A\" öneki olan veya olmayan öğe sınıfı adı"
+          },
+          "bIncludeBlank": {
+            "type": "boolean",
+            "description": "True olduğunda, başlangıçta bir \" Blank \" seçeneği (boş grafik) ekle",
+            "default": true
+          }
+        },
+        "required": [
+          "className"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "description": "`{ \"templateId\", \"displayName\", \"tooltip\" }` objelerinin JSON dizisi. \"templateId\" opak olup onu AssignDataflowTemplate veya CreateDataflowCompatibleAssetFromTemplate fonksiyonlarına geri geçir."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Yerleşik bir veri akışı grafiği barındırabilen her UClass’ın JSON listesini döndürür\n(örn. IDataflowInstanceInterface’i uygular). Her girdi \"className\",\n\"displayName\" ve \"modulePath\" alanlarını içerir.\n\nCreateDataflowCompatibleAsset veya ListDataflowTemplatesForAssetClass için\ngirdi olarak \"className\" değerini kullan.",
+      "name": "DataflowAgent.DataflowAgentToolset.ListDataflowCompatibleAssetTypes",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "description": "Uyumlu öğe türü tanımlayıcılarının JSON dizisi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Girdi/çıktı pinleri ve düzenlenebilir UPROPERTY parametreleri dahil olmak üzere\nveri akışı düğüm türü için şemayı döndürür.",
+      "name": "DataflowAgent.DataflowAgentToolset.GetNodeTypeSchema",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "typeName": {
+            "type": "string",
+            "description": "Düğüm türü adı (ör. \"FAddFloatsDataflowNode\")."
+          }
+        },
+        "required": [
+          "typeName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "description": "Ad, kategori, araç ipucu, inputPins, outputPins ve özelliklerle birlikte JSON objesi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir düğüm hakkındaki bilgileri JSON objesi (ad, tür, konum, pinler) olarak döndürür.",
+      "name": "DataflowAgent.DataflowAgentToolset.GetNodeInfo",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "node": {
+            "type": "object",
+            "title": "/Script/DataflowEngine.DataflowEdNode",
+            "description": "Sorgulanacak EdNode.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "node"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "description": "Düğüm bilgileriyle birlikte JSON dizesi veya başarısızlık durumunda hata mesajı."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Tüm düğümleri ve bağlantıları içeren bir veri akışı grafiğinin tam yapısını döndürür.",
+      "name": "DataflowAgent.DataflowAgentToolset.GetGraphStructure",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph": {
+            "type": "object",
+            "title": "/Script/DataflowEngine.Dataflow",
+            "description": "İncelenecek veri akışı öğesi.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "graph"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "description": "Grafik yapısına (düğümler + bağlantılar) sahip JSON dizesi veya başarısızlıkta hata mesajı."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "İki düğüm pini arasındaki bağlantıyı kaldırır.",
+      "name": "DataflowAgent.DataflowAgentToolset.DisconnectNodePins",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fromNode": {
+            "type": "object",
+            "title": "/Script/DataflowEngine.DataflowEdNode",
+            "description": "Kaynak EdNode.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "fromPin": {
+            "type": "string",
+            "description": "Kaynak düğümdeki çıktı pininin adı."
+          },
+          "toNode": {
+            "type": "object",
+            "title": "/Script/DataflowEngine.DataflowEdNode",
+            "description": "Hedef EdNode.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "toPin": {
+            "type": "string",
+            "description": "Hedef düğümdeki girdi pininin adı."
+          }
+        },
+        "required": [
+          "fromNode",
+          "fromPin",
+          "toNode",
+          "toPin"
+        ]
+      }
+    },
+    {
+      "description": "Yeni kaydedilmiş bir veri akışı grafik öğesi oluşturur.",
+      "name": "DataflowAgent.DataflowAgentToolset.CreateGraph",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Yeni veri akışı öğesinin adı (ör. \"DF_Simulation\")."
+          },
+          "path": {
+            "type": "string",
+            "description": "Öğenin oluşturulması gereken içerik klasörü yolu. Varsayılan olarak \"/Game/Dataflow\" yolunu kullanır."
+          }
+        },
+        "required": [
+          "name",
+          "path"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "description": "Oluşturulan grafiğin tam öğe yolu veya başarısızlık durumunda boş dize."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Yeni bir veri akışı uyumlu öğe oluşturur ve gömülü veri akışı grafiğini\nkayıtlı bir şablondan tek adımda başlatır.",
+      "name": "DataflowAgent.DataflowAgentToolset.CreateDataflowCompatibleAssetFromTemplate",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "className": {
+            "type": "string",
+            "description": "\"U\"/\"A\" öneki olan veya olmayan öğe sınıfı adı"
+          },
+          "name": {
+            "type": "string",
+            "description": "Yeni öğenin adı"
+          },
+          "path": {
+            "type": "string",
+            "description": "İçerik klasörü yolu"
+          },
+          "templateId": {
+            "type": "string",
+            "description": "ListDataFlowTemplatesForAssetClass tarafından döndürülen şablon tanımlayıcısı. Boş bir gömülü grafikle oluşturmak için boş bir dize geçir (CreateDataflowCompatibleAsset ile eşdeğerdir)."
+          }
+        },
+        "required": [
+          "className",
+          "name",
+          "path",
+          "templateId"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "description": "Oluşturulan öğenin tam öğe yolu veya başarısızlık durumunda boş dize."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Yeni bir Dataflow uyumlu öğe oluşturur (örn. ChaosClothAsset, GeometryCollection,\nFleshAsset, GroomAsset) (boş yerleşik bir Dataflow grafiği ile).",
+      "name": "DataflowAgent.DataflowAgentToolset.CreateDataflowCompatibleAsset",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "className": {
+            "type": "string",
+            "description": "\"U\"/\"A\" öneki olan veya olmayan öğe sınıfı adı (örn. \"ChaosClothAsset\" veya \"UChaosClothAsset\")"
+          },
+          "name": {
+            "type": "string",
+            "description": "Yeni öğe için ad"
+          },
+          "path": {
+            "type": "string",
+            "description": "Öğenin oluşturulması gereken içerik klasörü yolu. Varsayılan olarak \"/Game/Dataflow\" yolunu kullanır.",
+            "default": "/Game/Dataflow"
+          }
+        },
+        "required": [
+          "className",
+          "name"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "description": "Oluşturulan öğenin tam öğe yolu veya başarısızlık durumunda boş dize."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir düğümün çıktı pinini diğerinin girdi pinine bağlar.",
+      "name": "DataflowAgent.DataflowAgentToolset.ConnectNodePins",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fromNode": {
+            "type": "object",
+            "title": "/Script/DataflowEngine.DataflowEdNode",
+            "description": "Kaynak EdNode.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "fromPin": {
+            "type": "string",
+            "description": "Kaynak düğümdeki çıktı pininin adı."
+          },
+          "toNode": {
+            "type": "object",
+            "title": "/Script/DataflowEngine.DataflowEdNode",
+            "description": "Hedef EdNode.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "toPin": {
+            "type": "string",
+            "description": "Hedef düğümdeki girdi pininin adı."
+          }
+        },
+        "required": [
+          "fromNode",
+          "fromPin",
+          "toNode",
+          "toPin"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "Başarı durumunda true, başarısızlık durumunda false."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Şablon grafiğini çoğaltarak ve gömerek mevcut bir Veri Akışı uyumlu öğeye\nbir Veri Akışı şablonu atar. Mevcut ekli grafiği değiştirir.",
+      "name": "DataflowAgent.DataflowAgentToolset.AssignDataflowTemplate",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "asset": {
+            "type": "object",
+            "title": "/Script/CoreUObject.Object",
+            "description": "Hedef öğe (IDataflowInstanceInterface’i uygulamalıdır)",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "templateId": {
+            "type": "string",
+            "description": "ListDataflowTemplatesForAssetClass tarafından döndürülen şablon tanımlayıcı. Yeni boş grafik atamak için boş bir dize geçir."
+          }
+        },
+        "required": [
+          "asset",
+          "templateId"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "Başarılı olduğunda true, başarısız olduğunda false değerini döndürür."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bu veri akışı grafiğine yeni bir değişken ekler.\n\nDesteklenen tür dizeleri:\n Primitifler: \" Bool \", \" Int32 \", \" Int64 \", \" Float \", \"Double\", \" \"Name\", \"String\"\n Yapılar: \"F\" öneki olan veya olmayan UScriptStruct adı\n               ör. \"Vector\", \" FVector \", \"Transform\", \" FTransform \", \"Rotator\", \" LinearColor\"\n Objeler: \"Obje:<ClassName>\" burada \"U\"/\"A\" öneki olan veya olmayan ClassName\n ör. \"Object:StaticMesh\", \"Object:UskeletalMesh\"",
+      "name": "DataflowAgent.DataflowAgentToolset.AddVariable",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph": {
+            "type": "object",
+            "title": "/Script/DataflowEngine.Dataflow",
+            "description": "Değiştirilecek Dataflow varlığı.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "Yukarıda açıklandığı gibi tür dizesi."
+          }
+        },
+        "required": [
+          "graph",
+          "name",
+          "type"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "Başarılı olduğunda true, değişken zaten mevcutsa veya tür çözülemiyorsa false."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Belirtilen türde bir düğümü veri akışı grafiğine ekler.",
+      "name": "DataflowAgent.DataflowAgentToolset.AddNode",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph": {
+            "type": "object",
+            "title": "/Script/DataflowEngine.Dataflow",
+            "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "typeName": {
+            "type": "string",
+            "description": "Düğüm türü adı (ör., \"FAddFloatsDataflowNode\")."
+          },
+          "nodeName": {
+            "type": "string",
+            "description": "Bu grafikteki düğüm için benzersiz ad."
+          },
+          "jsonParams": {
+            "type": "string",
+            "description": "Özellik geçersiz kılmalarının isteğe bağlı JSON objesi (ör., {\"Value\": 3.14})"
+          },
+          "x": {
+            "type": "integer",
+            "description": "Grafik editöründeki X konumu (varsayılan 0, tipik düğüm genişliği ~200).",
+            "default": 0
+          },
+          "y": {
+            "type": "integer",
+            "description": "Grafik editöründeki Y konumu (varsayılan 0, tipik düğüm yüksekliği ~100).",
+            "default": 0
+          }
+        },
+        "required": [
+          "graph",
+          "typeName",
+          "nodeName",
+          "jsonParams"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "object",
+            "title": "/Script/DataflowEngine.DataflowEdNode",
+            "description": "Yeni oluşturulan UDataflowEdNode veya başarısızlık durumunda nullptr.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Belirtilen düğümlerin etrafına bir yorum kutusu ekler.",
+      "name": "DataflowAgent.DataflowAgentToolset.AddCommentBox",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph": {
+            "type": "object",
+            "title": "/Script/DataflowEngine.Dataflow",
+            "description": "Yorum eklenecek Dataflow varlığı.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "title": "/Script/DataflowEngine.DataflowEdNode",
+              "properties": {
+                "refPath": {
+                  "type": "string",
+                  "description": "Yumuşak yol dizesi olarak depolanan referans."
+                }
+              },
+              "required": [
+                "refPath"
+              ]
+            },
+            "description": "Yorum kutusuyla çevrelenecek EdNod'ların listesi."
+          },
+          "comment": {
+            "type": "string",
+            "default": "/**\n\t * Adds a comment box around the given nodes.\n\t *\n\t * @param Graph   - The Dataflow asset to add the comment to\n\t * @param Nodes   - List of EdNodes to surround with the comment box\n\t * @param Comment - Text to display on the comment box\n\t * @param Color   - Background color of the comment box (defaults to White)\n\t * @return Node ID string of the created comment node, or empty string on failure\n\t */"
+          },
+          "color": {
+            "type": "object",
+            "title": "LinearColor",
+            "properties": {
+              "r": {
+                "type": "number",
+                "minimum": 0
+              },
+              "g": {
+                "type": "number",
+                "minimum": 0
+              },
+              "b": {
+                "type": "number",
+                "minimum": 0
+              },
+              "a": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "r",
+              "g",
+              "b",
+              "a"
+            ],
+            "default": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            }
+          }
+        },
+        "required": [
+          "graph",
+          "nodes"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "description": "Oluşturulan yorum düğümünün düğüm kimliği dizesi veya hata durumunda boş dize."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    }
+  ]
+}

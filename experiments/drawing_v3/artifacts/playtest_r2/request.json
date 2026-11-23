@@ -1,0 +1,471 @@
+{
+  "world": "drawing_v3",
+  "world_revision": 2,
+  "scene": {
+    "schema_version": 3,
+    "scene_revision": 2,
+    "base_revision": 1,
+    "units": "meters",
+    "world_size_m": [
+      60.0,
+      40.0
+    ],
+    "image_mapping": {
+      "image_size_px": [
+        1000,
+        750
+      ],
+      "origin": "top_left",
+      "image_x_to_world": "X",
+      "image_y_to_world": "Y",
+      "height_axis": "Z",
+      "preserve_aspect_ratio": false
+    },
+    "scale_source": "user (declared for the code-drawn input; also written on it)",
+    "original_prompt": "",
+    "source_image": {
+      "file": "experiments/drawing_v3/artifacts/drawing_v3_a.png",
+      "kind": "code-drawn synthetic image (not a hand drawing or photo)"
+    },
+    "description": "Generated from a drawing: CV geometry, model semantics.",
+    "entities": [
+      {
+        "id": "terrain_1",
+        "type": "terrain",
+        "center_m": [
+          30.0,
+          20.0,
+          0.0
+        ],
+        "size_m": [
+          60.0,
+          40.0,
+          1.0
+        ],
+        "material_type": "grass",
+        "drawing_color": "paper",
+        "description": "Ground covering the declared world.",
+        "provenance": {
+          "geometry": "declared world size"
+        }
+      },
+      {
+        "id": "river_1",
+        "type": "river",
+        "center_m": [
+          27.39,
+          20.0,
+          0.0
+        ],
+        "size_m": [
+          21.54,
+          40.0,
+          0.2
+        ],
+        "path_m": [
+          [
+            25.65,
+            0.0
+          ],
+          [
+            21.6,
+            5.867
+          ],
+          [
+            21.12,
+            10.133
+          ],
+          [
+            21.78,
+            12.267
+          ],
+          [
+            23.4,
+            14.933
+          ],
+          [
+            31.14,
+            23.467
+          ],
+          [
+            33.66,
+            28.267
+          ],
+          [
+            33.66,
+            33.973
+          ],
+          [
+            32.22,
+            37.173
+          ],
+          [
+            30.24,
+            40.0
+          ]
+        ],
+        "width_m": 9.0,
+        "material_type": "water",
+        "drawing_color": "blue",
+        "description": "",
+        "provenance": {
+          "geometry": "cv: per-row centerline polyline, constant width (median)"
+        }
+      },
+      {
+        "id": "bridge_1",
+        "type": "bridge",
+        "center_m": [
+          35.01,
+          31.093,
+          0.0
+        ],
+        "size_m": [
+          13.98,
+          2.987,
+          0.4
+        ],
+        "material_type": "wood",
+        "drawing_color": "tan",
+        "description": "",
+        "provenance": {
+          "geometry": "cv: min-area rectangle of tan deck crossing the river"
+        }
+      },
+      {
+        "id": "house_1",
+        "type": "house",
+        "center_m": [
+          54.03,
+          9.547,
+          0.0
+        ],
+        "size_m": [
+          5.1,
+          5.013,
+          3.0
+        ],
+        "material_type": "brick",
+        "drawing_color": "yellow",
+        "description": "",
+        "provenance": {
+          "geometry": "cv: bbox of yellow walls + roof; footprint from an elevation icon",
+          "height": "app default 3 m"
+        }
+      },
+      {
+        "id": "house_2",
+        "type": "house",
+        "center_m": [
+          46.02,
+          8.053,
+          0.0
+        ],
+        "size_m": [
+          5.04,
+          5.013,
+          3.0
+        ],
+        "material_type": "brick",
+        "drawing_color": "yellow",
+        "description": "",
+        "provenance": {
+          "geometry": "cv: bbox of yellow walls + roof; footprint from an elevation icon",
+          "height": "app default 3 m"
+        }
+      },
+      {
+        "id": "forest_1",
+        "type": "forest",
+        "center_m": [
+          8.01,
+          10.0,
+          0.0
+        ],
+        "size_m": [
+          12.06,
+          16.053,
+          6.0
+        ],
+        "material_type": "grass",
+        "drawing_color": "green",
+        "description": "",
+        "provenance": {
+          "geometry": "cv: bbox of green region; trees placed by seeded density in Unreal",
+          "outline": "cv: contour polygon"
+        },
+        "outline_m": [
+          [
+            12.3,
+            2.72
+          ],
+          [
+            6.48,
+            2.027
+          ],
+          [
+            3.9,
+            2.613
+          ],
+          [
+            2.1,
+            3.947
+          ],
+          [
+            2.7,
+            5.76
+          ],
+          [
+            2.16,
+            13.76
+          ],
+          [
+            3.0,
+            16.64
+          ],
+          [
+            4.26,
+            17.973
+          ],
+          [
+            5.58,
+            17.333
+          ],
+          [
+            6.72,
+            14.453
+          ],
+          [
+            6.66,
+            7.253
+          ],
+          [
+            13.2,
+            5.76
+          ],
+          [
+            13.98,
+            4.267
+          ]
+        ]
+      },
+      {
+        "id": "lake_1",
+        "type": "lake",
+        "center_m": [
+          9.78,
+          34.88,
+          0.0
+        ],
+        "size_m": [
+          11.64,
+          6.72,
+          0.2
+        ],
+        "material_type": "water",
+        "drawing_color": "blue",
+        "description": "",
+        "provenance": {
+          "geometry": "cv: bbox of a blue region that does not reach a map edge",
+          "outline": "cv: contour polygon"
+        },
+        "outline_m": [
+          [
+            15.3,
+            33.173
+          ],
+          [
+            14.1,
+            31.787
+          ],
+          [
+            12.48,
+            31.573
+          ],
+          [
+            10.44,
+            34.133
+          ],
+          [
+            5.82,
+            34.133
+          ],
+          [
+            3.96,
+            36.267
+          ],
+          [
+            5.22,
+            37.6
+          ],
+          [
+            7.38,
+            38.187
+          ],
+          [
+            11.64,
+            37.067
+          ],
+          [
+            13.56,
+            37.44
+          ],
+          [
+            15.24,
+            36.0
+          ]
+        ]
+      },
+      {
+        "id": "road_1",
+        "type": "road",
+        "center_m": [
+          48.3,
+          20.4,
+          0.0
+        ],
+        "size_m": [
+          3.12,
+          13.386,
+          0.04
+        ],
+        "path_m": [
+          [
+            46.74,
+            27.093
+          ],
+          [
+            49.86,
+            21.013
+          ],
+          [
+            49.74,
+            20.373
+          ],
+          [
+            47.04,
+            13.707
+          ]
+        ],
+        "width_m": 1.382,
+        "material_type": "mud",
+        "drawing_color": "brown",
+        "description": "",
+        "provenance": {
+          "geometry": "cv: skeleton centerline of brown stroke, width = area / length"
+        }
+      }
+    ],
+    "route_m": [
+      [
+        2.04,
+        28.0
+      ],
+      [
+        22.02,
+        31.093
+      ],
+      [
+        56.82,
+        31.093
+      ]
+    ]
+  },
+  "scene_sha256": "adc4af39326b53cfc071cdbe71fe2a8746be7969050f0531390b75081f3efad1",
+  "controller": "both",
+  "route_input_m": [
+    [
+      2.04,
+      28.0
+    ],
+    [
+      22.02,
+      31.093
+    ],
+    [
+      56.82,
+      31.093
+    ]
+  ],
+  "points_m": [
+    [
+      2.04,
+      28.0
+    ],
+    [
+      22.02,
+      31.093
+    ],
+    [
+      56.82,
+      31.093
+    ]
+  ],
+  "waypoints_m": [
+    [
+      2.04,
+      28.0
+    ],
+    [
+      5.37,
+      28.5155
+    ],
+    [
+      8.7,
+      29.031
+    ],
+    [
+      12.030000000000001,
+      29.5465
+    ],
+    [
+      15.36,
+      30.062
+    ],
+    [
+      18.69,
+      30.5775
+    ],
+    [
+      22.02,
+      31.093
+    ],
+    [
+      25.886666666666667,
+      31.093
+    ],
+    [
+      29.75333333333333,
+      31.093
+    ],
+    [
+      33.62,
+      31.093
+    ],
+    [
+      37.486666666666665,
+      31.093
+    ],
+    [
+      41.35333333333333,
+      31.093
+    ],
+    [
+      45.22,
+      31.093
+    ],
+    [
+      49.08666666666666,
+      31.093
+    ],
+    [
+      52.95333333333333,
+      31.093
+    ],
+    [
+      56.81999999999999,
+      31.093
+    ]
+  ],
+  "length_m": 55.02
+}

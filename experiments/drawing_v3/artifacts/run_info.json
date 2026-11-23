@@ -1,0 +1,223 @@
+{
+  "world_r1": {
+    "world": "drawing_v3",
+    "fixture": "Content/Scenes/drawing_v3_a.json (CV scene of drawing a)",
+    "revision": 1,
+    "entities": 8,
+    "bridge_checks_2d": [
+      {
+        "bridge": "bridge_1",
+        "river": "river_1",
+        "bridge_length_m": 13.98,
+        "river_width_m": 6.0,
+        "west_end_over_land_m": 3.643,
+        "east_end_over_land_m": 4.337,
+        "reaches_both_banks": true,
+        "min_length_to_reach_both_banks_m": 6.693,
+        "note": "2D precheck only; use run_playtest for the physical result"
+      }
+    ],
+    "sha256": "789e1514f23504a24a4d2240ef5c41f386335fb8104ba543f0200954b2b4d016"
+  },
+  "render_r1": {
+    "revision": 1,
+    "wall_s": 39.9,
+    "png": "artifacts\\render_r1\\baseline_unreal.png",
+    "command": "/Game/SketchWorld/Maps/Demo -game -windowed -ResX=1280 -ResY=960 -WinX=60 -WinY=60 -ForceRes -unattended -nosound -SketchBaseline=studio_drawing_v3_render.json -SketchRevision=studio_drawing_v3_render.json -SketchCaptureView=perspective -SketchCaptureDir=artifacts/render_r1 -abslog=artifacts/render_r1\\capture.log"
+  },
+  "playtest_r1": {
+    "job_id": "e2ea1fdc9e97415ba56342b917edaece",
+    "folder": "apps/world_mcp/runs/e2ea1fdc9e97415ba56342b917edaece",
+    "revision": 1,
+    "phase": "completed",
+    "message": "Playtest completed",
+    "wall_s": 18.0,
+    "runs": 1,
+    "reset_seed": 0,
+    "ppo": "deterministic=True",
+    "controllers": "both (ppo = frozen RL policy; reactive = hand-written reference, not RL)",
+    "bridge_checks_2d": [
+      {
+        "bridge": "bridge_1",
+        "river": "river_1",
+        "bridge_length_m": 13.98,
+        "river_width_m": 6.0,
+        "west_end_over_land_m": 3.643,
+        "east_end_over_land_m": 4.337,
+        "reaches_both_banks": true,
+        "min_length_to_reach_both_banks_m": 6.693,
+        "note": "2D precheck only; use run_playtest for the physical result"
+      }
+    ],
+    "results": [
+      {
+        "controller": "ppo",
+        "controller_kind": "learned PPO policy (frozen)",
+        "result": "success",
+        "success": true,
+        "checkpoints": "15/15",
+        "simulation_s": 11.067,
+        "floor_sequence": [
+          "terrain_1",
+          "bridge_1",
+          "terrain_1"
+        ],
+        "bridge_crossings": [
+          {
+            "bridge": "bridge_1",
+            "stepped_on_deck": true,
+            "crossed": true,
+            "entry_position": [
+              31.004673,
+              31.093663
+            ],
+            "exit_position": [
+              38.095542,
+              31.18613
+            ]
+          }
+        ]
+      },
+      {
+        "controller": "reactive",
+        "controller_kind": "hand-written reactive sensor controller (reference, not RL)",
+        "result": "success",
+        "success": true,
+        "checkpoints": "15/15",
+        "simulation_s": 10.933,
+        "floor_sequence": [
+          "terrain_1",
+          "bridge_1",
+          "terrain_1"
+        ],
+        "bridge_crossings": [
+          {
+            "bridge": "bridge_1",
+            "stepped_on_deck": true,
+            "crossed": true,
+            "entry_position": [
+              31.278762,
+              31.092733
+            ],
+            "exit_position": [
+              37.945429,
+              31.092994
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "world_r2": {
+    "revision": 2,
+    "bridge_checks_2d": [
+      {
+        "bridge": "bridge_1",
+        "river": "river_1",
+        "bridge_length_m": 13.98,
+        "river_width_m": 9.0,
+        "west_end_over_land_m": 1.14,
+        "east_end_over_land_m": 3.84,
+        "reaches_both_banks": true,
+        "min_length_to_reach_both_banks_m": 11.7,
+        "note": "2D precheck only; use run_playtest for the physical result"
+      }
+    ]
+  },
+  "playtest_r2": {
+    "job_id": "95e0088964684093beea4a44fe4be13d",
+    "folder": "apps/world_mcp/runs/95e0088964684093beea4a44fe4be13d",
+    "revision": 2,
+    "phase": "completed",
+    "message": "Playtest completed",
+    "wall_s": 15.1,
+    "runs": 1,
+    "reset_seed": 0,
+    "ppo": "deterministic=True",
+    "controllers": "both (ppo = frozen RL policy; reactive = hand-written reference, not RL)",
+    "bridge_checks_2d": [
+      {
+        "bridge": "bridge_1",
+        "river": "river_1",
+        "bridge_length_m": 13.98,
+        "river_width_m": 9.0,
+        "west_end_over_land_m": 1.14,
+        "east_end_over_land_m": 3.84,
+        "reaches_both_banks": true,
+        "min_length_to_reach_both_banks_m": 11.7,
+        "note": "2D precheck only; use run_playtest for the physical result"
+      }
+    ],
+    "results": [
+      {
+        "controller": "ppo",
+        "controller_kind": "learned PPO policy (frozen)",
+        "result": "success",
+        "success": true,
+        "checkpoints": "15/15",
+        "simulation_s": 11.067,
+        "floor_sequence": [
+          "terrain_1",
+          "bridge_1",
+          "terrain_1"
+        ],
+        "bridge_crossings": [
+          {
+            "bridge": "bridge_1",
+            "stepped_on_deck": true,
+            "crossed": true,
+            "entry_position": [
+              28.997988,
+              31.009527
+            ],
+            "exit_position": [
+              38.770963,
+              31.018274
+            ]
+          }
+        ]
+      },
+      {
+        "controller": "reactive",
+        "controller_kind": "hand-written reactive sensor controller (reference, not RL)",
+        "result": "success",
+        "success": true,
+        "checkpoints": "15/15",
+        "simulation_s": 10.933,
+        "floor_sequence": [
+          "terrain_1",
+          "bridge_1",
+          "terrain_1"
+        ],
+        "bridge_crossings": [
+          {
+            "bridge": "bridge_1",
+            "stepped_on_deck": true,
+            "crossed": true,
+            "entry_position": [
+              28.612095,
+              31.092204
+            ],
+            "exit_position": [
+              38.612096,
+              31.092995
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "render_r2_attempt1_stale": {
+    "revision": 2,
+    "wall_s": 25.7,
+    "png": "artifacts\\render_r2_attempt1_stale\\baseline_unreal.png",
+    "command": "/Game/SketchWorld/Maps/Demo -game -windowed -ResX=1280 -ResY=960 -WinX=60 -WinY=60 -ForceRes -unattended -nosound -SketchBaseline=studio_drawing_v3_render.json -SketchRevision=studio_drawing_v3_render.json -SketchCaptureView=perspective -SketchCaptureDir=artifacts/render_r2 -abslog=artifacts/render_r2\\capture.log",
+    "outcome": "empty image: capture.log has no Scene line; the builder rejected r2/base 1 as a stale revision on a fresh process (no rebase). Kept as evidence."
+  },
+  "render_r2": {
+    "revision": 2,
+    "wall_s": 25.8,
+    "png": "artifacts\\render_r2\\baseline_unreal.png",
+    "command": "/Game/SketchWorld/Maps/Demo -game -windowed -ResX=1280 -ResY=960 -WinX=60 -WinY=60 -ForceRes -unattended -nosound -SketchBaseline=studio_drawing_v3_render.json -SketchRevision=studio_drawing_v3_render.json -SketchCaptureView=perspective -SketchCaptureDir=artifacts/render_r2 -abslog=artifacts/render_r2\\capture.log"
+  }
+}

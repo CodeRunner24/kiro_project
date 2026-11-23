@@ -1,0 +1,1288 @@
+{
+  "meta": {
+    "heldout_sha256": "19fb4861a5681fcf241009e9cf6032278804a64140f4e07e7b61781a17dbfc0c",
+    "note": "locked before training; previous rl_worlds held-out set is not reused",
+    "initial_move_action_max_diff": 0.0,
+    "train_steps": 393216,
+    "train_wall_s": 910.7,
+    "policy_sha256": "e43834f6b149c7716be64a6965099fb828d8f4529954a2f420c45ddf436e57f4",
+    "seed": 23,
+    "eval_wall_s": 15.3
+  },
+  "summary": {
+    "sensor_ppo_walk_only|normal": {
+      "success": 10,
+      "fall": 0,
+      "timeout": 0,
+      "n": 10
+    },
+    "jump_ppo|normal": {
+      "success": 10,
+      "fall": 0,
+      "timeout": 0,
+      "n": 10
+    },
+    "reactive|normal": {
+      "success": 10,
+      "fall": 0,
+      "timeout": 0,
+      "n": 10
+    },
+    "reactive_jump|normal": {
+      "success": 10,
+      "fall": 0,
+      "timeout": 0,
+      "n": 10
+    },
+    "sensor_ppo_walk_only|gap": {
+      "success": 5,
+      "fall": 10,
+      "timeout": 0,
+      "n": 15
+    },
+    "jump_ppo|gap": {
+      "success": 5,
+      "fall": 9,
+      "timeout": 1,
+      "n": 15
+    },
+    "reactive|gap": {
+      "success": 4,
+      "fall": 11,
+      "timeout": 0,
+      "n": 15
+    },
+    "reactive_jump|gap": {
+      "success": 15,
+      "fall": 0,
+      "timeout": 0,
+      "n": 15
+    },
+    "sensor_ppo_walk_only|wide": {
+      "success": 0,
+      "fall": 5,
+      "timeout": 0,
+      "n": 5
+    },
+    "jump_ppo|wide": {
+      "success": 0,
+      "fall": 5,
+      "timeout": 0,
+      "n": 5
+    },
+    "reactive|wide": {
+      "success": 0,
+      "fall": 5,
+      "timeout": 0,
+      "n": 5
+    },
+    "reactive_jump|wide": {
+      "success": 0,
+      "fall": 5,
+      "timeout": 0,
+      "n": 5
+    }
+  },
+  "rows": [
+    {
+      "world": 920000,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "sensor_ppo_walk_only",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 8.93
+    },
+    {
+      "world": 920000,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "jump_ppo",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 8.93
+    },
+    {
+      "world": 920000,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "reactive",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 8.93
+    },
+    {
+      "world": 920000,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "reactive_jump",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 8.93
+    },
+    {
+      "world": 920001,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "sensor_ppo_walk_only",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 8.93
+    },
+    {
+      "world": 920001,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "jump_ppo",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 8.67
+    },
+    {
+      "world": 920001,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "reactive",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 8.67
+    },
+    {
+      "world": 920001,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "reactive_jump",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 8.67
+    },
+    {
+      "world": 920002,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "sensor_ppo_walk_only",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 15.07
+    },
+    {
+      "world": 920002,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "jump_ppo",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 14.93
+    },
+    {
+      "world": 920002,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "reactive",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 14.8
+    },
+    {
+      "world": 920002,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "reactive_jump",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 14.8
+    },
+    {
+      "world": 920003,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "sensor_ppo_walk_only",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 9.6
+    },
+    {
+      "world": 920003,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "jump_ppo",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 9.47
+    },
+    {
+      "world": 920003,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "reactive",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 9.47
+    },
+    {
+      "world": 920003,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "reactive_jump",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 9.47
+    },
+    {
+      "world": 920004,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "sensor_ppo_walk_only",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 16.93
+    },
+    {
+      "world": 920004,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "jump_ppo",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 16.93
+    },
+    {
+      "world": 920004,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "reactive",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 16.8
+    },
+    {
+      "world": 920004,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "reactive_jump",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 16.8
+    },
+    {
+      "world": 920005,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "sensor_ppo_walk_only",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 8.67
+    },
+    {
+      "world": 920005,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "jump_ppo",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 8.8
+    },
+    {
+      "world": 920005,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "reactive",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 8.53
+    },
+    {
+      "world": 920005,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "reactive_jump",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 8.53
+    },
+    {
+      "world": 920006,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "sensor_ppo_walk_only",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 11.6
+    },
+    {
+      "world": 920006,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "jump_ppo",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 11.6
+    },
+    {
+      "world": 920006,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "reactive",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 11.6
+    },
+    {
+      "world": 920006,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "reactive_jump",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 11.6
+    },
+    {
+      "world": 920007,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "sensor_ppo_walk_only",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 7.87
+    },
+    {
+      "world": 920007,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "jump_ppo",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 7.33
+    },
+    {
+      "world": 920007,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "reactive",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 7.33
+    },
+    {
+      "world": 920007,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "reactive_jump",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 7.33
+    },
+    {
+      "world": 920008,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "sensor_ppo_walk_only",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 13.2
+    },
+    {
+      "world": 920008,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "jump_ppo",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 13.07
+    },
+    {
+      "world": 920008,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "reactive",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 13.07
+    },
+    {
+      "world": 920008,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "reactive_jump",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 13.07
+    },
+    {
+      "world": 920009,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "sensor_ppo_walk_only",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 6.67
+    },
+    {
+      "world": 920009,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "jump_ppo",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 6.67
+    },
+    {
+      "world": 920009,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "reactive",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 6.67
+    },
+    {
+      "world": 920009,
+      "kind": "normal",
+      "gap_m": 0.0,
+      "controller": "reactive_jump",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": null,
+      "sim_s": 6.67
+    },
+    {
+      "world": 920010,
+      "kind": "gap",
+      "gap_m": 1.234,
+      "controller": "sensor_ppo_walk_only",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": true,
+      "sim_s": 12.4
+    },
+    {
+      "world": 920010,
+      "kind": "gap",
+      "gap_m": 1.234,
+      "controller": "jump_ppo",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": true,
+      "sim_s": 12.4
+    },
+    {
+      "world": 920010,
+      "kind": "gap",
+      "gap_m": 1.234,
+      "controller": "reactive",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": true,
+      "sim_s": 12.27
+    },
+    {
+      "world": 920010,
+      "kind": "gap",
+      "gap_m": 1.234,
+      "controller": "reactive_jump",
+      "result": "success",
+      "jumps": 1,
+      "reached_bridge_2": true,
+      "sim_s": 12.27
+    },
+    {
+      "world": 920011,
+      "kind": "gap",
+      "gap_m": 1.682,
+      "controller": "sensor_ppo_walk_only",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 4.13
+    },
+    {
+      "world": 920011,
+      "kind": "gap",
+      "gap_m": 1.682,
+      "controller": "jump_ppo",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 4.13
+    },
+    {
+      "world": 920011,
+      "kind": "gap",
+      "gap_m": 1.682,
+      "controller": "reactive",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 4.13
+    },
+    {
+      "world": 920011,
+      "kind": "gap",
+      "gap_m": 1.682,
+      "controller": "reactive_jump",
+      "result": "success",
+      "jumps": 1,
+      "reached_bridge_2": true,
+      "sim_s": 8.27
+    },
+    {
+      "world": 920012,
+      "kind": "gap",
+      "gap_m": 1.008,
+      "controller": "sensor_ppo_walk_only",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": true,
+      "sim_s": 10.8
+    },
+    {
+      "world": 920012,
+      "kind": "gap",
+      "gap_m": 1.008,
+      "controller": "jump_ppo",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": true,
+      "sim_s": 10.67
+    },
+    {
+      "world": 920012,
+      "kind": "gap",
+      "gap_m": 1.008,
+      "controller": "reactive",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": true,
+      "sim_s": 10.67
+    },
+    {
+      "world": 920012,
+      "kind": "gap",
+      "gap_m": 1.008,
+      "controller": "reactive_jump",
+      "result": "success",
+      "jumps": 1,
+      "reached_bridge_2": true,
+      "sim_s": 10.67
+    },
+    {
+      "world": 920013,
+      "kind": "gap",
+      "gap_m": 1.586,
+      "controller": "sensor_ppo_walk_only",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": true,
+      "sim_s": 13.87
+    },
+    {
+      "world": 920013,
+      "kind": "gap",
+      "gap_m": 1.586,
+      "controller": "jump_ppo",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": true,
+      "sim_s": 13.73
+    },
+    {
+      "world": 920013,
+      "kind": "gap",
+      "gap_m": 1.586,
+      "controller": "reactive",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 8.67
+    },
+    {
+      "world": 920013,
+      "kind": "gap",
+      "gap_m": 1.586,
+      "controller": "reactive_jump",
+      "result": "success",
+      "jumps": 1,
+      "reached_bridge_2": true,
+      "sim_s": 13.73
+    },
+    {
+      "world": 920014,
+      "kind": "gap",
+      "gap_m": 2.35,
+      "controller": "sensor_ppo_walk_only",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 4.67
+    },
+    {
+      "world": 920014,
+      "kind": "gap",
+      "gap_m": 2.35,
+      "controller": "jump_ppo",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 4.67
+    },
+    {
+      "world": 920014,
+      "kind": "gap",
+      "gap_m": 2.35,
+      "controller": "reactive",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 4.67
+    },
+    {
+      "world": 920014,
+      "kind": "gap",
+      "gap_m": 2.35,
+      "controller": "reactive_jump",
+      "result": "success",
+      "jumps": 1,
+      "reached_bridge_2": true,
+      "sim_s": 9.2
+    },
+    {
+      "world": 920015,
+      "kind": "gap",
+      "gap_m": 1.633,
+      "controller": "sensor_ppo_walk_only",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 6.0
+    },
+    {
+      "world": 920015,
+      "kind": "gap",
+      "gap_m": 1.633,
+      "controller": "jump_ppo",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": true,
+      "sim_s": 10.4
+    },
+    {
+      "world": 920015,
+      "kind": "gap",
+      "gap_m": 1.633,
+      "controller": "reactive",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": true,
+      "sim_s": 10.27
+    },
+    {
+      "world": 920015,
+      "kind": "gap",
+      "gap_m": 1.633,
+      "controller": "reactive_jump",
+      "result": "success",
+      "jumps": 1,
+      "reached_bridge_2": true,
+      "sim_s": 10.27
+    },
+    {
+      "world": 920016,
+      "kind": "gap",
+      "gap_m": 2.255,
+      "controller": "sensor_ppo_walk_only",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 4.27
+    },
+    {
+      "world": 920016,
+      "kind": "gap",
+      "gap_m": 2.255,
+      "controller": "jump_ppo",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 4.27
+    },
+    {
+      "world": 920016,
+      "kind": "gap",
+      "gap_m": 2.255,
+      "controller": "reactive",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 4.27
+    },
+    {
+      "world": 920016,
+      "kind": "gap",
+      "gap_m": 2.255,
+      "controller": "reactive_jump",
+      "result": "success",
+      "jumps": 1,
+      "reached_bridge_2": true,
+      "sim_s": 8.93
+    },
+    {
+      "world": 920017,
+      "kind": "gap",
+      "gap_m": 1.744,
+      "controller": "sensor_ppo_walk_only",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 4.93
+    },
+    {
+      "world": 920017,
+      "kind": "gap",
+      "gap_m": 1.744,
+      "controller": "jump_ppo",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 4.8
+    },
+    {
+      "world": 920017,
+      "kind": "gap",
+      "gap_m": 1.744,
+      "controller": "reactive",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 4.8
+    },
+    {
+      "world": 920017,
+      "kind": "gap",
+      "gap_m": 1.744,
+      "controller": "reactive_jump",
+      "result": "success",
+      "jumps": 1,
+      "reached_bridge_2": true,
+      "sim_s": 10.4
+    },
+    {
+      "world": 920018,
+      "kind": "gap",
+      "gap_m": 2.228,
+      "controller": "sensor_ppo_walk_only",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 5.87
+    },
+    {
+      "world": 920018,
+      "kind": "gap",
+      "gap_m": 2.228,
+      "controller": "jump_ppo",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 5.73
+    },
+    {
+      "world": 920018,
+      "kind": "gap",
+      "gap_m": 2.228,
+      "controller": "reactive",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 5.73
+    },
+    {
+      "world": 920018,
+      "kind": "gap",
+      "gap_m": 2.228,
+      "controller": "reactive_jump",
+      "result": "success",
+      "jumps": 1,
+      "reached_bridge_2": true,
+      "sim_s": 10.93
+    },
+    {
+      "world": 920019,
+      "kind": "gap",
+      "gap_m": 1.932,
+      "controller": "sensor_ppo_walk_only",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 4.27
+    },
+    {
+      "world": 920019,
+      "kind": "gap",
+      "gap_m": 1.932,
+      "controller": "jump_ppo",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 4.27
+    },
+    {
+      "world": 920019,
+      "kind": "gap",
+      "gap_m": 1.932,
+      "controller": "reactive",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 4.27
+    },
+    {
+      "world": 920019,
+      "kind": "gap",
+      "gap_m": 1.932,
+      "controller": "reactive_jump",
+      "result": "success",
+      "jumps": 1,
+      "reached_bridge_2": true,
+      "sim_s": 9.33
+    },
+    {
+      "world": 920020,
+      "kind": "gap",
+      "gap_m": 1.69,
+      "controller": "sensor_ppo_walk_only",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 7.47
+    },
+    {
+      "world": 920020,
+      "kind": "gap",
+      "gap_m": 1.69,
+      "controller": "jump_ppo",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 7.33
+    },
+    {
+      "world": 920020,
+      "kind": "gap",
+      "gap_m": 1.69,
+      "controller": "reactive",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 7.33
+    },
+    {
+      "world": 920020,
+      "kind": "gap",
+      "gap_m": 1.69,
+      "controller": "reactive_jump",
+      "result": "success",
+      "jumps": 1,
+      "reached_bridge_2": true,
+      "sim_s": 12.53
+    },
+    {
+      "world": 920021,
+      "kind": "gap",
+      "gap_m": 1.828,
+      "controller": "sensor_ppo_walk_only",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 4.53
+    },
+    {
+      "world": 920021,
+      "kind": "gap",
+      "gap_m": 1.828,
+      "controller": "jump_ppo",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 4.53
+    },
+    {
+      "world": 920021,
+      "kind": "gap",
+      "gap_m": 1.828,
+      "controller": "reactive",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 4.4
+    },
+    {
+      "world": 920021,
+      "kind": "gap",
+      "gap_m": 1.828,
+      "controller": "reactive_jump",
+      "result": "success",
+      "jumps": 1,
+      "reached_bridge_2": true,
+      "sim_s": 8.4
+    },
+    {
+      "world": 920022,
+      "kind": "gap",
+      "gap_m": 2.102,
+      "controller": "sensor_ppo_walk_only",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 5.33
+    },
+    {
+      "world": 920022,
+      "kind": "gap",
+      "gap_m": 2.102,
+      "controller": "jump_ppo",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 5.33
+    },
+    {
+      "world": 920022,
+      "kind": "gap",
+      "gap_m": 2.102,
+      "controller": "reactive",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 5.33
+    },
+    {
+      "world": 920022,
+      "kind": "gap",
+      "gap_m": 2.102,
+      "controller": "reactive_jump",
+      "result": "success",
+      "jumps": 1,
+      "reached_bridge_2": true,
+      "sim_s": 9.2
+    },
+    {
+      "world": 920023,
+      "kind": "gap",
+      "gap_m": 1.245,
+      "controller": "sensor_ppo_walk_only",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": true,
+      "sim_s": 7.87
+    },
+    {
+      "world": 920023,
+      "kind": "gap",
+      "gap_m": 1.245,
+      "controller": "jump_ppo",
+      "result": "timeout",
+      "jumps": 0,
+      "reached_bridge_2": true,
+      "sim_s": 40.0
+    },
+    {
+      "world": 920023,
+      "kind": "gap",
+      "gap_m": 1.245,
+      "controller": "reactive",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": true,
+      "sim_s": 7.2
+    },
+    {
+      "world": 920023,
+      "kind": "gap",
+      "gap_m": 1.245,
+      "controller": "reactive_jump",
+      "result": "success",
+      "jumps": 1,
+      "reached_bridge_2": true,
+      "sim_s": 7.2
+    },
+    {
+      "world": 920024,
+      "kind": "gap",
+      "gap_m": 1.536,
+      "controller": "sensor_ppo_walk_only",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": true,
+      "sim_s": 9.47
+    },
+    {
+      "world": 920024,
+      "kind": "gap",
+      "gap_m": 1.536,
+      "controller": "jump_ppo",
+      "result": "success",
+      "jumps": 0,
+      "reached_bridge_2": true,
+      "sim_s": 9.47
+    },
+    {
+      "world": 920024,
+      "kind": "gap",
+      "gap_m": 1.536,
+      "controller": "reactive",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 4.67
+    },
+    {
+      "world": 920024,
+      "kind": "gap",
+      "gap_m": 1.536,
+      "controller": "reactive_jump",
+      "result": "success",
+      "jumps": 1,
+      "reached_bridge_2": true,
+      "sim_s": 9.47
+    },
+    {
+      "world": 920025,
+      "kind": "wide",
+      "gap_m": 4.344,
+      "controller": "sensor_ppo_walk_only",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 3.87
+    },
+    {
+      "world": 920025,
+      "kind": "wide",
+      "gap_m": 4.344,
+      "controller": "jump_ppo",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 3.87
+    },
+    {
+      "world": 920025,
+      "kind": "wide",
+      "gap_m": 4.344,
+      "controller": "reactive",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 3.87
+    },
+    {
+      "world": 920025,
+      "kind": "wide",
+      "gap_m": 4.344,
+      "controller": "reactive_jump",
+      "result": "fall",
+      "jumps": 1,
+      "reached_bridge_2": false,
+      "sim_s": 4.13
+    },
+    {
+      "world": 920026,
+      "kind": "wide",
+      "gap_m": 4.86,
+      "controller": "sensor_ppo_walk_only",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 3.73
+    },
+    {
+      "world": 920026,
+      "kind": "wide",
+      "gap_m": 4.86,
+      "controller": "jump_ppo",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 4.27
+    },
+    {
+      "world": 920026,
+      "kind": "wide",
+      "gap_m": 4.86,
+      "controller": "reactive",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 3.87
+    },
+    {
+      "world": 920026,
+      "kind": "wide",
+      "gap_m": 4.86,
+      "controller": "reactive_jump",
+      "result": "fall",
+      "jumps": 1,
+      "reached_bridge_2": false,
+      "sim_s": 4.0
+    },
+    {
+      "world": 920027,
+      "kind": "wide",
+      "gap_m": 4.551,
+      "controller": "sensor_ppo_walk_only",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 4.8
+    },
+    {
+      "world": 920027,
+      "kind": "wide",
+      "gap_m": 4.551,
+      "controller": "jump_ppo",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 4.8
+    },
+    {
+      "world": 920027,
+      "kind": "wide",
+      "gap_m": 4.551,
+      "controller": "reactive",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 4.8
+    },
+    {
+      "world": 920027,
+      "kind": "wide",
+      "gap_m": 4.551,
+      "controller": "reactive_jump",
+      "result": "fall",
+      "jumps": 1,
+      "reached_bridge_2": false,
+      "sim_s": 4.93
+    },
+    {
+      "world": 920028,
+      "kind": "wide",
+      "gap_m": 4.212,
+      "controller": "sensor_ppo_walk_only",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 6.4
+    },
+    {
+      "world": 920028,
+      "kind": "wide",
+      "gap_m": 4.212,
+      "controller": "jump_ppo",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 6.4
+    },
+    {
+      "world": 920028,
+      "kind": "wide",
+      "gap_m": 4.212,
+      "controller": "reactive",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 6.27
+    },
+    {
+      "world": 920028,
+      "kind": "wide",
+      "gap_m": 4.212,
+      "controller": "reactive_jump",
+      "result": "fall",
+      "jumps": 1,
+      "reached_bridge_2": false,
+      "sim_s": 6.53
+    },
+    {
+      "world": 920029,
+      "kind": "wide",
+      "gap_m": 4.085,
+      "controller": "sensor_ppo_walk_only",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 4.8
+    },
+    {
+      "world": 920029,
+      "kind": "wide",
+      "gap_m": 4.085,
+      "controller": "jump_ppo",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 4.8
+    },
+    {
+      "world": 920029,
+      "kind": "wide",
+      "gap_m": 4.085,
+      "controller": "reactive",
+      "result": "fall",
+      "jumps": 0,
+      "reached_bridge_2": false,
+      "sim_s": 4.8
+    },
+    {
+      "world": 920029,
+      "kind": "wide",
+      "gap_m": 4.085,
+      "controller": "reactive_jump",
+      "result": "fall",
+      "jumps": 1,
+      "reached_bridge_2": false,
+      "sim_s": 5.07
+    }
+  ]
+}

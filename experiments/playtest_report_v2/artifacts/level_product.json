@@ -1,0 +1,131 @@
+{
+ "case": "drawing_rev_b_r2",
+ "train_job": "6dffcc299371488bbe125f67a1e3951b",
+ "train": {
+  "kind": "train_level",
+  "world": "drawing_rev_b",
+  "world_revision": 2,
+  "scene_sha256": "f9b1014acd6950235d4a479a757be9b7cd61eb8389775355de2b41da95a556c2",
+  "steps": 65536,
+  "seed": 31,
+  "learning_rate": 0.0001,
+  "jump_cost": 0.002,
+  "train_wall_s": 156.3,
+  "wall_s": 163.7,
+  "frozen_policy_sha256": "ce44405139e626591ae38836ef0f7d4c3d43fd27ce8ad064c88459b5b242c507",
+  "frozen_policy_unchanged": true,
+  "level_policy_sha256": "59c5e7f3a3d5ac40a9aa32002a2e87135c30aff60abeaf96eb576b9e820d322d",
+  "label": "trained and tested on the same world, not generalization",
+  "next": "run_playtest(controller='both_level', level_job=<this job_id>, runs=10) compares it with the frozen ppo_jump"
+ },
+ "train_phase": "completed",
+ "playtest_job": "8f08327e273c4c05836302dbe56782f7",
+ "playtest_phase": "completed",
+ "summary": [
+  {
+   "controller": "ppo_jump",
+   "controller_kind": "learned BC+PPO policy with jump (frozen)",
+   "runs": 10,
+   "successes": 6,
+   "falls": 4,
+   "timeouts": 0,
+   "success_rate": 0.6,
+   "label": "6/10 runs, seed 0",
+   "success_sim_s": {
+    "median": 10.0,
+    "min": 10.0,
+    "max": 10.133
+   },
+   "jumps": 20,
+   "bridge_crossed_runs": 6,
+   "fall_points": [
+    {
+     "run": 1,
+     "last_support_m": [
+      30.604,
+      16.779
+     ],
+     "last_floor": "bridge_1",
+     "final_m": [
+      35.144,
+      17.948
+     ],
+     "fell_into": "river_1"
+    },
+    {
+     "run": 3,
+     "last_support_m": [
+      30.531,
+      16.771
+     ],
+     "last_floor": "bridge_1",
+     "final_m": [
+      35.18,
+      17.938
+     ],
+     "fell_into": "river_1"
+    },
+    {
+     "run": 6,
+     "last_support_m": [
+      30.534,
+      16.77
+     ],
+     "last_floor": "bridge_1",
+     "final_m": [
+      35.18,
+      17.939
+     ],
+     "fell_into": "river_1"
+    },
+    {
+     "run": 7,
+     "last_support_m": [
+      30.512,
+      16.769
+     ],
+     "last_floor": "bridge_1",
+     "final_m": [
+      35.18,
+      17.937
+     ],
+     "fell_into": "river_1"
+    }
+   ]
+  },
+  {
+   "controller": "ppo_jump_level",
+   "controller_kind": "BC+PPO jump policy fine-tuned on this world (trained and tested on the same world, not generalization)",
+   "runs": 10,
+   "successes": 9,
+   "falls": 1,
+   "timeouts": 0,
+   "success_rate": 0.9,
+   "label": "9/10 runs, seed 0",
+   "success_sim_s": {
+    "median": 10.0,
+    "min": 9.867,
+    "max": 11.333
+   },
+   "jumps": 20,
+   "bridge_crossed_runs": 9,
+   "fall_points": [
+    {
+     "run": 1,
+     "last_support_m": [
+      30.52,
+      16.753
+     ],
+     "last_floor": "bridge_1",
+     "final_m": [
+      35.147,
+      17.233
+     ],
+     "fell_into": "river_1"
+    }
+   ]
+  }
+ ],
+ "playtest_wall_s": 9.612,
+ "total_wall_s": 185.3
+}

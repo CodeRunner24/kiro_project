@@ -1,0 +1,42 @@
+{
+  "base": "87f53db",
+  "head": "3f6bc7a",
+  "diff_entries": 495,
+  "diff_all_added_in_new_folders": true,
+  "diff_violations": [],
+  "new_folders": {
+    "drawing_v3": 74,
+    "drawing_vocab": 111,
+    "editor_live": 87,
+    "playable_level": 45,
+    "playtest_report_v2": 62,
+    "rl_product_jump": 64,
+    "rl_video_character": 12,
+    "variants": 40
+  },
+  "base_folders": [
+    "assets",
+    "combined_scene_route",
+    "drawing_3",
+    "drawing_to_world",
+    "gemma_accuracy",
+    "hybrid_geometry",
+    "imagegen_probe",
+    "mcp_bridge_loop",
+    "ollama_sketch",
+    "photo_path",
+    "report_drawing_2",
+    "rl_obstacle",
+    "rl_path",
+    "rl_sensor",
+    "rl_video",
+    "rl_worlds",
+    "sam31_masks",
+    "sketch_revision"
+  ],
+  "files_checked": 537,
+  "mismatches": 0,
+  "mismatch_list": [],
+  "missing_list": [],
+  "method": "sha256 of the git blob at 87f53db vs sha256 of the working-tree file as git would store it (hash-object --path)"
+}

@@ -1,0 +1,152 @@
+{
+  "draft": "submission_draft.mp4",
+  "duration_s": 68.0,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "audio": "original instrumental score",
+  "clips": [
+    {
+      "shot": "unreal-r2",
+      "title": "The bridge comes up short.",
+      "start_s": 0.0,
+      "duration_s": 4.6,
+      "sources": [
+        "experiments/demo_clips/artifacts/featured/bridge-r2/bridge-r2.mp4"
+      ],
+      "run_ids": [
+        "drawing_rev_b r2 ppo seed 0"
+      ]
+    },
+    {
+      "shot": "unreal-r3",
+      "title": "One edit. A clean crossing.",
+      "start_s": 4.6,
+      "duration_s": 6.4,
+      "sources": [
+        "experiments/demo_clips/artifacts/featured/bridge-r3/bridge-r3.mp4"
+      ],
+      "run_ids": [
+        "drawing_rev_b r3 ppo seed 0"
+      ]
+    },
+    {
+      "shot": "drawing-to-world",
+      "title": "From a sketch to a playable level",
+      "start_s": 11.0,
+      "duration_s": 6.0,
+      "sources": [
+        "experiments/report_drawing_2/artifacts/drawing.png",
+        "experiments/paper_to_world/artifacts/drawing_2/render_r1.png"
+      ],
+      "run_ids": []
+    },
+    {
+      "shot": "bring-it-to-life",
+      "title": "Bring it to life.",
+      "start_s": 17.0,
+      "duration_s": 2.6,
+      "sources": [
+        "experiments/demo_clips/artifacts/studio_playwright.webm"
+      ],
+      "run_ids": [
+        "fd000cced6374e6a9113d466c539f285"
+      ]
+    },
+    {
+      "shot": "hybrid",
+      "title": "Give the drawing a second look",
+      "start_s": 19.6,
+      "duration_s": 5.7,
+      "sources": [
+        "experiments/drawing_3/artifacts/drawing.png",
+        "experiments/drawing_3/artifacts/hybrid_overlay.png"
+      ],
+      "run_ids": []
+    },
+    {
+      "shot": "revision",
+      "title": "Widen the river. Keep the placed tree.",
+      "start_s": 25.3,
+      "duration_s": 5.5,
+      "sources": [
+        "experiments/paper_to_world/artifacts/drawing_2/render_r1.png",
+        "experiments/paper_to_world/artifacts/drawing_2/render_r2.png"
+      ],
+      "run_ids": []
+    },
+    {
+      "shot": "world-variants",
+      "title": "Draw a moon. Change the mood.",
+      "start_s": 30.8,
+      "duration_s": 4.8,
+      "sources": [
+        "experiments/kiroween_theme/artifacts/renders/day.png",
+        "experiments/kiroween_theme/artifacts/renders/night_haunted.png"
+      ],
+      "run_ids": []
+    },
+    {
+      "shot": "studio-fix",
+      "title": "Preview the bridge fix in Studio",
+      "start_s": 35.6,
+      "duration_s": 7.2,
+      "sources": [
+        "experiments/demo_clips/artifacts/studio_fix.png"
+      ],
+      "run_ids": [
+        "bde086416e3246a89c37caac7c1d9778"
+      ]
+    },
+    {
+      "shot": "terminal",
+      "title": "Reproduce the test from the terminal",
+      "start_s": 42.8,
+      "duration_s": 7.8,
+      "sources": [
+        "apps/studio/validation/playtest_export_20261122/replay_comparison.json"
+      ],
+      "run_ids": [
+        "bfa36690d5ab447bb0c01e887443cb12",
+        "75c99f340411402386ca7006e19bc561"
+      ]
+    },
+    {
+      "shot": "mcp",
+      "title": "Preview, approve, and retest via MCP",
+      "start_s": 50.6,
+      "duration_s": 7.0,
+      "sources": [
+        "experiments/kiro_level_doctor/artifacts/codex_mcp/before_result.png",
+        "experiments/kiro_level_doctor/artifacts/codex_mcp/after_result.png",
+        "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json"
+      ],
+      "run_ids": [
+        "5229a083442440d0a0938604d8b33768",
+        "3a74559a093343059720e55e7daed38a"
+      ]
+    },
+    {
+      "shot": "race",
+      "title": "Race the ghost.",
+      "start_s": 57.6,
+      "duration_s": 5.0,
+      "sources": [
+        "experiments/race_tester/artifacts/race_smoke.mp4"
+      ],
+      "run_ids": [
+        "bc13ea0addc646198101b477b041df22"
+      ]
+    },
+    {
+      "shot": "closing",
+      "title": "Sketch World",
+      "start_s": 62.6,
+      "duration_s": 5.4,
+      "sources": [
+        "experiments/demo_clips/artifacts/featured/bridge-r3/bridge-r3.mp4"
+      ],
+      "run_ids": []
+    }
+  ]
+}

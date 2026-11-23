@@ -1,0 +1,11 @@
+{
+  "done_reason": "stop",
+  "total_duration": 1593030100,
+  "load_duration": 3819300,
+  "prompt_eval_count": 565,
+  "prompt_eval_duration": 316581000,
+  "eval_count": 156,
+  "eval_duration": 1167141000,
+  "wall_seconds": 1.617691499999637,
+  "tokens_per_second": 133.65994340015473
+}

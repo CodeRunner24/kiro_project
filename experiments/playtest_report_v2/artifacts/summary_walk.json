@@ -1,0 +1,1376 @@
+{
+ "runs_per_controller": 10,
+ "seed": 0,
+ "controller": "both",
+ "total_wall_s": 30.1,
+ "cases": [
+  {
+   "case": "drawing_rev_b_r2",
+   "world": "drawing_rev_b",
+   "revision": 2,
+   "job": "5a1a7d38b3a943368f21271237dc64e9",
+   "phase": "completed",
+   "wall_s": 9.306,
+   "summary": [
+    {
+     "controller": "ppo",
+     "controller_kind": "learned PPO policy (frozen)",
+     "runs": 10,
+     "successes": 0,
+     "falls": 10,
+     "timeouts": 0,
+     "success_rate": 0.0,
+     "label": "0/10 runs, seed 0",
+     "success_sim_s": null,
+     "jumps": 0,
+     "bridge_crossed_runs": 0,
+     "fall_points": [
+      {
+       "run": 0,
+       "last_support_m": [
+        16.784,
+        15.159
+       ],
+       "last_floor": "terrain_1",
+       "final_m": [
+        18.66,
+        15.35
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 1,
+       "last_support_m": [
+        16.565,
+        15.167
+       ],
+       "last_floor": "terrain_1",
+       "final_m": [
+        18.659,
+        15.354
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 2,
+       "last_support_m": [
+        16.883,
+        15.164
+       ],
+       "last_floor": "terrain_1",
+       "final_m": [
+        18.632,
+        15.505
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 3,
+       "last_support_m": [
+        16.587,
+        15.165
+       ],
+       "last_floor": "terrain_1",
+       "final_m": [
+        18.66,
+        15.348
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 4,
+       "last_support_m": [
+        16.897,
+        15.163
+       ],
+       "last_floor": "terrain_1",
+       "final_m": [
+        18.633,
+        15.502
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 5,
+       "last_support_m": [
+        16.503,
+        15.172
+       ],
+       "last_floor": "terrain_1",
+       "final_m": [
+        18.654,
+        15.38
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 6,
+       "last_support_m": [
+        16.546,
+        15.169
+       ],
+       "last_floor": "terrain_1",
+       "final_m": [
+        18.659,
+        15.354
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 7,
+       "last_support_m": [
+        16.508,
+        15.172
+       ],
+       "last_floor": "terrain_1",
+       "final_m": [
+        18.654,
+        15.379
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 8,
+       "last_support_m": [
+        16.806,
+        15.157
+       ],
+       "last_floor": "terrain_1",
+       "final_m": [
+        18.644,
+        15.435
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 9,
+       "last_support_m": [
+        17.067,
+        15.147
+       ],
+       "last_floor": "terrain_1",
+       "final_m": [
+        18.646,
+        15.43
+       ],
+       "fell_into": "river_1"
+      }
+     ]
+    },
+    {
+     "controller": "reactive",
+     "controller_kind": "hand-written reactive sensor controller (reference, not RL)",
+     "runs": 10,
+     "successes": 0,
+     "falls": 10,
+     "timeouts": 0,
+     "success_rate": 0.0,
+     "label": "0/10 runs, seed 0",
+     "success_sim_s": null,
+     "jumps": 0,
+     "bridge_crossed_runs": 0,
+     "fall_points": [
+      {
+       "run": 0,
+       "last_support_m": [
+        16.985,
+        15.002
+       ],
+       "last_floor": "terrain_1",
+       "final_m": [
+        18.761,
+        14.773
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 1,
+       "last_support_m": [
+        16.819,
+        14.986
+       ],
+       "last_floor": "terrain_1",
+       "final_m": [
+        18.753,
+        14.819
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 2,
+       "last_support_m": [
+        17.08,
+        14.998
+       ],
+       "last_floor": "terrain_1",
+       "final_m": [
+        18.766,
+        14.751
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 3,
+       "last_support_m": [
+        16.741,
+        14.99
+       ],
+       "last_floor": "terrain_1",
+       "final_m": [
+        18.751,
+        14.83
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 4,
+       "last_support_m": [
+        17.012,
+        15.001
+       ],
+       "last_floor": "terrain_1",
+       "final_m": [
+        18.764,
+        14.76
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 5,
+       "last_support_m": [
+        16.678,
+        14.993
+       ],
+       "last_floor": "terrain_1",
+       "final_m": [
+        18.751,
+        14.834
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 6,
+       "last_support_m": [
+        16.748,
+        14.989
+       ],
+       "last_floor": "terrain_1",
+       "final_m": [
+        18.752,
+        14.829
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 7,
+       "last_support_m": [
+        16.724,
+        14.99
+       ],
+       "last_floor": "terrain_1",
+       "final_m": [
+        18.752,
+        14.828
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 8,
+       "last_support_m": [
+        17.059,
+        14.999
+       ],
+       "last_floor": "terrain_1",
+       "final_m": [
+        18.765,
+        14.753
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 9,
+       "last_support_m": [
+        16.57,
+        14.998
+       ],
+       "last_floor": "terrain_1",
+       "final_m": [
+        18.748,
+        14.85
+       ],
+       "fell_into": "river_1"
+      }
+     ]
+    }
+   ],
+   "runs": [
+    {
+     "controller": "ppo",
+     "run": 0,
+     "start_m": [
+      2.46,
+      17.6
+     ],
+     "result": "fall",
+     "simulation_s": 3.733,
+     "floor_sequence": [
+      "terrain_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       16.784,
+       15.159
+      ],
+      "last_floor": "terrain_1",
+      "final_m": [
+       18.66,
+       15.35
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "ppo",
+     "run": 1,
+     "start_m": [
+      2.4105,
+      17.996
+     ],
+     "result": "fall",
+     "simulation_s": 3.733,
+     "floor_sequence": [
+      "terrain_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       16.565,
+       15.167
+      ],
+      "last_floor": "terrain_1",
+      "final_m": [
+       18.659,
+       15.354
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "ppo",
+     "run": 2,
+     "start_m": [
+      2.5607,
+      17.6105
+     ],
+     "result": "fall",
+     "simulation_s": 3.733,
+     "floor_sequence": [
+      "terrain_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       16.883,
+       15.164
+      ],
+      "last_floor": "terrain_1",
+      "final_m": [
+       18.632,
+       15.505
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "ppo",
+     "run": 3,
+     "start_m": [
+      2.8448,
+      17.365
+     ],
+     "result": "fall",
+     "simulation_s": 3.6,
+     "floor_sequence": [
+      "terrain_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       16.587,
+       15.165
+      ],
+      "last_floor": "terrain_1",
+      "final_m": [
+       18.66,
+       15.348
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "ppo",
+     "run": 4,
+     "start_m": [
+      2.41,
+      17.2138
+     ],
+     "result": "fall",
+     "simulation_s": 3.733,
+     "floor_sequence": [
+      "terrain_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       16.897,
+       15.163
+      ],
+      "last_floor": "terrain_1",
+      "final_m": [
+       18.633,
+       15.502
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "ppo",
+     "run": 5,
+     "start_m": [
+      2.7984,
+      17.4537
+     ],
+     "result": "fall",
+     "simulation_s": 3.6,
+     "floor_sequence": [
+      "terrain_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       16.503,
+       15.172
+      ],
+      "last_floor": "terrain_1",
+      "final_m": [
+       18.654,
+       15.38
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "ppo",
+     "run": 6,
+     "start_m": [
+      2.9116,
+      17.6078
+     ],
+     "result": "fall",
+     "simulation_s": 3.6,
+     "floor_sequence": [
+      "terrain_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       16.546,
+       15.169
+      ],
+      "last_floor": "terrain_1",
+      "final_m": [
+       18.659,
+       15.354
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "ppo",
+     "run": 7,
+     "start_m": [
+      2.9127,
+      17.697
+     ],
+     "result": "fall",
+     "simulation_s": 3.6,
+     "floor_sequence": [
+      "terrain_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       16.508,
+       15.172
+      ],
+      "last_floor": "terrain_1",
+      "final_m": [
+       18.654,
+       15.379
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "ppo",
+     "run": 8,
+     "start_m": [
+      2.6523,
+      17.9813
+     ],
+     "result": "fall",
+     "simulation_s": 3.733,
+     "floor_sequence": [
+      "terrain_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       16.806,
+       15.157
+      ],
+      "last_floor": "terrain_1",
+      "final_m": [
+       18.644,
+       15.435
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "ppo",
+     "run": 9,
+     "start_m": [
+      2.0111,
+      17.4803
+     ],
+     "result": "fall",
+     "simulation_s": 3.867,
+     "floor_sequence": [
+      "terrain_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       17.067,
+       15.147
+      ],
+      "last_floor": "terrain_1",
+      "final_m": [
+       18.646,
+       15.43
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "reactive",
+     "run": 0,
+     "start_m": [
+      2.46,
+      17.6
+     ],
+     "result": "fall",
+     "simulation_s": 3.733,
+     "floor_sequence": [
+      "terrain_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       16.985,
+       15.002
+      ],
+      "last_floor": "terrain_1",
+      "final_m": [
+       18.761,
+       14.773
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "reactive",
+     "run": 1,
+     "start_m": [
+      2.4105,
+      17.996
+     ],
+     "result": "fall",
+     "simulation_s": 3.733,
+     "floor_sequence": [
+      "terrain_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       16.819,
+       14.986
+      ],
+      "last_floor": "terrain_1",
+      "final_m": [
+       18.753,
+       14.819
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "reactive",
+     "run": 2,
+     "start_m": [
+      2.5607,
+      17.6105
+     ],
+     "result": "fall",
+     "simulation_s": 3.733,
+     "floor_sequence": [
+      "terrain_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       17.08,
+       14.998
+      ],
+      "last_floor": "terrain_1",
+      "final_m": [
+       18.766,
+       14.751
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "reactive",
+     "run": 3,
+     "start_m": [
+      2.8448,
+      17.365
+     ],
+     "result": "fall",
+     "simulation_s": 3.6,
+     "floor_sequence": [
+      "terrain_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       16.741,
+       14.99
+      ],
+      "last_floor": "terrain_1",
+      "final_m": [
+       18.751,
+       14.83
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "reactive",
+     "run": 4,
+     "start_m": [
+      2.41,
+      17.2138
+     ],
+     "result": "fall",
+     "simulation_s": 3.733,
+     "floor_sequence": [
+      "terrain_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       17.012,
+       15.001
+      ],
+      "last_floor": "terrain_1",
+      "final_m": [
+       18.764,
+       14.76
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "reactive",
+     "run": 5,
+     "start_m": [
+      2.7984,
+      17.4537
+     ],
+     "result": "fall",
+     "simulation_s": 3.6,
+     "floor_sequence": [
+      "terrain_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       16.678,
+       14.993
+      ],
+      "last_floor": "terrain_1",
+      "final_m": [
+       18.751,
+       14.834
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "reactive",
+     "run": 6,
+     "start_m": [
+      2.9116,
+      17.6078
+     ],
+     "result": "fall",
+     "simulation_s": 3.6,
+     "floor_sequence": [
+      "terrain_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       16.748,
+       14.989
+      ],
+      "last_floor": "terrain_1",
+      "final_m": [
+       18.752,
+       14.829
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "reactive",
+     "run": 7,
+     "start_m": [
+      2.9127,
+      17.697
+     ],
+     "result": "fall",
+     "simulation_s": 3.6,
+     "floor_sequence": [
+      "terrain_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       16.724,
+       14.99
+      ],
+      "last_floor": "terrain_1",
+      "final_m": [
+       18.752,
+       14.828
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "reactive",
+     "run": 8,
+     "start_m": [
+      2.6523,
+      17.9813
+     ],
+     "result": "fall",
+     "simulation_s": 3.733,
+     "floor_sequence": [
+      "terrain_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       17.059,
+       14.999
+      ],
+      "last_floor": "terrain_1",
+      "final_m": [
+       18.765,
+       14.753
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "reactive",
+     "run": 9,
+     "start_m": [
+      2.0111,
+      17.4803
+     ],
+     "result": "fall",
+     "simulation_s": 3.733,
+     "floor_sequence": [
+      "terrain_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       16.57,
+       14.998
+      ],
+      "last_floor": "terrain_1",
+      "final_m": [
+       18.748,
+       14.85
+      ],
+      "fell_into": "river_1"
+     }
+    }
+   ]
+  },
+  {
+   "case": "gap_bridge_r1",
+   "world": "gap_bridge",
+   "revision": 1,
+   "job": "657b75230b0f42b5a2bd021205859024",
+   "phase": "completed",
+   "wall_s": 10.495,
+   "summary": [
+    {
+     "controller": "ppo",
+     "controller_kind": "learned PPO policy (frozen)",
+     "runs": 10,
+     "successes": 5,
+     "falls": 5,
+     "timeouts": 0,
+     "success_rate": 0.5,
+     "label": "5/10 runs, seed 0",
+     "success_sim_s": {
+      "median": 8.8,
+      "min": 8.667,
+      "max": 8.8
+     },
+     "jumps": 0,
+     "bridge_crossed_runs": 5,
+     "fall_points": [
+      {
+       "run": 0,
+       "last_support_m": [
+        29.344,
+        20.042
+       ],
+       "last_floor": "bridge_1",
+       "final_m": [
+        30.46,
+        19.994
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 1,
+       "last_support_m": [
+        29.338,
+        20.109
+       ],
+       "last_floor": "bridge_1",
+       "final_m": [
+        30.46,
+        19.535
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 5,
+       "last_support_m": [
+        29.019,
+        20.017
+       ],
+       "last_floor": "bridge_1",
+       "final_m": [
+        30.46,
+        20.26
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 6,
+       "last_support_m": [
+        29.149,
+        20.022
+       ],
+       "last_floor": "bridge_1",
+       "final_m": [
+        30.46,
+        20.144
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 7,
+       "last_support_m": [
+        29.156,
+        20.021
+       ],
+       "last_floor": "bridge_1",
+       "final_m": [
+        30.46,
+        20.144
+       ],
+       "fell_into": "river_1"
+      }
+     ]
+    },
+    {
+     "controller": "reactive",
+     "controller_kind": "hand-written reactive sensor controller (reference, not RL)",
+     "runs": 10,
+     "successes": 7,
+     "falls": 3,
+     "timeouts": 0,
+     "success_rate": 0.7,
+     "label": "7/10 runs, seed 0",
+     "success_sim_s": {
+      "median": 8.667,
+      "min": 8.667,
+      "max": 8.8
+     },
+     "jumps": 0,
+     "bridge_crossed_runs": 7,
+     "fall_points": [
+      {
+       "run": 3,
+       "last_support_m": [
+        29.182,
+        20.0
+       ],
+       "last_floor": "bridge_1",
+       "final_m": [
+        30.46,
+        20.022
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 8,
+       "last_support_m": [
+        28.981,
+        20.0
+       ],
+       "last_floor": "bridge_1",
+       "final_m": [
+        30.46,
+        20.022
+       ],
+       "fell_into": "river_1"
+      },
+      {
+       "run": 9,
+       "last_support_m": [
+        29.02,
+        20.0
+       ],
+       "last_floor": "bridge_1",
+       "final_m": [
+        30.46,
+        20.022
+       ],
+       "fell_into": "river_1"
+      }
+     ]
+    }
+   ],
+   "runs": [
+    {
+     "controller": "ppo",
+     "run": 0,
+     "start_m": [
+      8.0,
+      20.0
+     ],
+     "result": "fall",
+     "simulation_s": 5.067,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       29.344,
+       20.042
+      ],
+      "last_floor": "bridge_1",
+      "final_m": [
+       30.46,
+       19.994
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "ppo",
+     "run": 1,
+     "start_m": [
+      7.9505,
+      20.396
+     ],
+     "result": "fall",
+     "simulation_s": 5.067,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       29.338,
+       20.109
+      ],
+      "last_floor": "bridge_1",
+      "final_m": [
+       30.46,
+       19.535
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "ppo",
+     "run": 2,
+     "start_m": [
+      8.1007,
+      20.0105
+     ],
+     "result": "success",
+     "simulation_s": 8.8,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo",
+     "run": 3,
+     "start_m": [
+      8.3848,
+      19.765
+     ],
+     "result": "success",
+     "simulation_s": 8.667,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo",
+     "run": 4,
+     "start_m": [
+      7.95,
+      19.6138
+     ],
+     "result": "success",
+     "simulation_s": 8.8,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo",
+     "run": 5,
+     "start_m": [
+      8.3384,
+      19.8537
+     ],
+     "result": "fall",
+     "simulation_s": 4.933,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       29.019,
+       20.017
+      ],
+      "last_floor": "bridge_1",
+      "final_m": [
+       30.46,
+       20.26
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "ppo",
+     "run": 6,
+     "start_m": [
+      8.4516,
+      20.0078
+     ],
+     "result": "fall",
+     "simulation_s": 5.067,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       29.149,
+       20.022
+      ],
+      "last_floor": "bridge_1",
+      "final_m": [
+       30.46,
+       20.144
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "ppo",
+     "run": 7,
+     "start_m": [
+      8.4527,
+      20.097
+     ],
+     "result": "fall",
+     "simulation_s": 5.067,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       29.156,
+       20.021
+      ],
+      "last_floor": "bridge_1",
+      "final_m": [
+       30.46,
+       20.144
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "ppo",
+     "run": 8,
+     "start_m": [
+      8.1923,
+      20.3813
+     ],
+     "result": "success",
+     "simulation_s": 8.667,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "ppo",
+     "run": 9,
+     "start_m": [
+      7.5511,
+      19.8803
+     ],
+     "result": "success",
+     "simulation_s": 8.8,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive",
+     "run": 0,
+     "start_m": [
+      8.0,
+      20.0
+     ],
+     "result": "success",
+     "simulation_s": 8.667,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive",
+     "run": 1,
+     "start_m": [
+      7.9505,
+      20.396
+     ],
+     "result": "success",
+     "simulation_s": 8.8,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive",
+     "run": 2,
+     "start_m": [
+      8.1007,
+      20.0105
+     ],
+     "result": "success",
+     "simulation_s": 8.667,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive",
+     "run": 3,
+     "start_m": [
+      8.3848,
+      19.765
+     ],
+     "result": "fall",
+     "simulation_s": 4.933,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       29.182,
+       20.0
+      ],
+      "last_floor": "bridge_1",
+      "final_m": [
+       30.46,
+       20.022
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "reactive",
+     "run": 4,
+     "start_m": [
+      7.95,
+      19.6138
+     ],
+     "result": "success",
+     "simulation_s": 8.8,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive",
+     "run": 5,
+     "start_m": [
+      8.3384,
+      19.8537
+     ],
+     "result": "success",
+     "simulation_s": 8.8,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive",
+     "run": 6,
+     "start_m": [
+      8.4516,
+      20.0078
+     ],
+     "result": "success",
+     "simulation_s": 8.667,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive",
+     "run": 7,
+     "start_m": [
+      8.4527,
+      20.097
+     ],
+     "result": "success",
+     "simulation_s": 8.667,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1",
+      "bridge_2",
+      "terrain_1"
+     ],
+     "fall_point": null
+    },
+    {
+     "controller": "reactive",
+     "run": 8,
+     "start_m": [
+      8.1923,
+      20.3813
+     ],
+     "result": "fall",
+     "simulation_s": 5.067,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       28.981,
+       20.0
+      ],
+      "last_floor": "bridge_1",
+      "final_m": [
+       30.46,
+       20.022
+      ],
+      "fell_into": "river_1"
+     }
+    },
+    {
+     "controller": "reactive",
+     "run": 9,
+     "start_m": [
+      7.5511,
+      19.8803
+     ],
+     "result": "fall",
+     "simulation_s": 5.067,
+     "floor_sequence": [
+      "terrain_1",
+      "bridge_1"
+     ],
+     "fall_point": {
+      "last_support_m": [
+       29.02,
+       20.0
+      ],
+      "last_floor": "bridge_1",
+      "final_m": [
+       30.46,
+       20.022
+      ],
+      "fell_into": "river_1"
+     }
+    }
+   ]
+  }
+ ]
+}

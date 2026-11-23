@@ -1,0 +1,564 @@
+{
+  "note": "One deterministic run per controller (seed 0, frozen policies, start = drawn route start). Not a success rate; a failed run is not proof the route is impossible.",
+  "wall_s": 140.5,
+  "rows": [
+    {
+      "world": "baseline",
+      "request": "both",
+      "controller": "ppo",
+      "kind": "learned PPO policy (frozen)",
+      "result": "success",
+      "sim_s": 10.8,
+      "jumps": 0,
+      "bridge_crossed": true,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "terrain_1"
+      ],
+      "checkpoints": "14/14",
+      "job": "a8ab6b238de941aeb547efa30bedcb7b",
+      "wall_s": 7.865
+    },
+    {
+      "world": "baseline",
+      "request": "both",
+      "controller": "reactive",
+      "kind": "hand-written reactive sensor controller (reference, not RL)",
+      "result": "success",
+      "sim_s": 10.4,
+      "jumps": 0,
+      "bridge_crossed": true,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "terrain_1"
+      ],
+      "checkpoints": "14/14",
+      "job": "a8ab6b238de941aeb547efa30bedcb7b",
+      "wall_s": 7.865
+    },
+    {
+      "world": "baseline",
+      "request": "both_jump",
+      "controller": "ppo_jump",
+      "kind": "learned BC+PPO policy with jump (frozen)",
+      "result": "success",
+      "sim_s": 10.4,
+      "jumps": 0,
+      "bridge_crossed": true,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "terrain_1"
+      ],
+      "checkpoints": "14/14",
+      "job": "037def84cf2a49d681d3db04d89ab614",
+      "wall_s": 7.875
+    },
+    {
+      "world": "baseline",
+      "request": "both_jump",
+      "controller": "reactive_jump",
+      "kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+      "result": "success",
+      "sim_s": 10.4,
+      "jumps": 0,
+      "bridge_crossed": true,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "terrain_1"
+      ],
+      "checkpoints": "14/14",
+      "job": "037def84cf2a49d681d3db04d89ab614",
+      "wall_s": 7.875
+    },
+    {
+      "world": "gap_bridge",
+      "request": "both",
+      "controller": "ppo",
+      "kind": "learned PPO policy (frozen)",
+      "result": "fall",
+      "sim_s": 5.067,
+      "jumps": 0,
+      "bridge_crossed": false,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1"
+      ],
+      "checkpoints": "6/11",
+      "job": "c1033ade62624879b5e8a1c7c7afc4a6",
+      "wall_s": 7.04
+    },
+    {
+      "world": "gap_bridge",
+      "request": "both",
+      "controller": "reactive",
+      "kind": "hand-written reactive sensor controller (reference, not RL)",
+      "result": "success",
+      "sim_s": 8.667,
+      "jumps": 0,
+      "bridge_crossed": true,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "bridge_2",
+        "terrain_1"
+      ],
+      "checkpoints": "11/11",
+      "job": "c1033ade62624879b5e8a1c7c7afc4a6",
+      "wall_s": 7.04
+    },
+    {
+      "world": "gap_bridge",
+      "request": "both_jump",
+      "controller": "ppo_jump",
+      "kind": "learned BC+PPO policy with jump (frozen)",
+      "result": "success",
+      "sim_s": 8.667,
+      "jumps": 1,
+      "bridge_crossed": true,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "bridge_2",
+        "terrain_1"
+      ],
+      "checkpoints": "11/11",
+      "job": "76399fe0624b4641a3a775cef32fec93",
+      "wall_s": 7.038
+    },
+    {
+      "world": "gap_bridge",
+      "request": "both_jump",
+      "controller": "reactive_jump",
+      "kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+      "result": "success",
+      "sim_s": 8.667,
+      "jumps": 1,
+      "bridge_crossed": true,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "bridge_2",
+        "terrain_1"
+      ],
+      "checkpoints": "11/11",
+      "job": "76399fe0624b4641a3a775cef32fec93",
+      "wall_s": 7.038
+    },
+    {
+      "world": "drawing_3",
+      "request": "both",
+      "controller": "ppo",
+      "kind": "learned PPO policy (frozen)",
+      "result": "success",
+      "sim_s": 14.933,
+      "jumps": 0,
+      "bridge_crossed": true,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "terrain_1"
+      ],
+      "checkpoints": "22/22",
+      "job": "d5fd51c733c64e3db6b953548f563478",
+      "wall_s": 7.966
+    },
+    {
+      "world": "drawing_3",
+      "request": "both",
+      "controller": "reactive",
+      "kind": "hand-written reactive sensor controller (reference, not RL)",
+      "result": "success",
+      "sim_s": 14.933,
+      "jumps": 0,
+      "bridge_crossed": true,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "terrain_1"
+      ],
+      "checkpoints": "22/22",
+      "job": "d5fd51c733c64e3db6b953548f563478",
+      "wall_s": 7.966
+    },
+    {
+      "world": "drawing_3",
+      "request": "both_jump",
+      "controller": "ppo_jump",
+      "kind": "learned BC+PPO policy with jump (frozen)",
+      "result": "success",
+      "sim_s": 15.2,
+      "jumps": 0,
+      "bridge_crossed": true,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "terrain_1"
+      ],
+      "checkpoints": "22/22",
+      "job": "0ee6ecb573f5470b8fa62c9f22d18ae5",
+      "wall_s": 7.977
+    },
+    {
+      "world": "drawing_3",
+      "request": "both_jump",
+      "controller": "reactive_jump",
+      "kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+      "result": "success",
+      "sim_s": 14.933,
+      "jumps": 0,
+      "bridge_crossed": true,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "terrain_1"
+      ],
+      "checkpoints": "22/22",
+      "job": "0ee6ecb573f5470b8fa62c9f22d18ae5",
+      "wall_s": 7.977
+    },
+    {
+      "world": "drawing_report_2",
+      "request": "both",
+      "controller": "ppo",
+      "kind": "learned PPO policy (frozen)",
+      "result": "success",
+      "sim_s": 10.0,
+      "jumps": 0,
+      "bridge_crossed": true,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "terrain_1"
+      ],
+      "checkpoints": "17/17",
+      "job": "e3cb8dca024b4a1ba52888fc97f6e30e",
+      "wall_s": 8.15
+    },
+    {
+      "world": "drawing_report_2",
+      "request": "both",
+      "controller": "reactive",
+      "kind": "hand-written reactive sensor controller (reference, not RL)",
+      "result": "success",
+      "sim_s": 10.0,
+      "jumps": 0,
+      "bridge_crossed": true,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "terrain_1"
+      ],
+      "checkpoints": "17/17",
+      "job": "e3cb8dca024b4a1ba52888fc97f6e30e",
+      "wall_s": 8.15
+    },
+    {
+      "world": "drawing_report_2",
+      "request": "both_jump",
+      "controller": "ppo_jump",
+      "kind": "learned BC+PPO policy with jump (frozen)",
+      "result": "success",
+      "sim_s": 10.0,
+      "jumps": 0,
+      "bridge_crossed": true,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "terrain_1"
+      ],
+      "checkpoints": "17/17",
+      "job": "a6e2cf533e6c44f2a518bb9af3424ad3",
+      "wall_s": 8.125
+    },
+    {
+      "world": "drawing_report_2",
+      "request": "both_jump",
+      "controller": "reactive_jump",
+      "kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+      "result": "success",
+      "sim_s": 10.0,
+      "jumps": 0,
+      "bridge_crossed": true,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "terrain_1"
+      ],
+      "checkpoints": "17/17",
+      "job": "a6e2cf533e6c44f2a518bb9af3424ad3",
+      "wall_s": 8.125
+    },
+    {
+      "world": "drawing_hybrid_2",
+      "request": "both",
+      "controller": "ppo",
+      "kind": "learned PPO policy (frozen)",
+      "result": "success",
+      "sim_s": 10.0,
+      "jumps": 0,
+      "bridge_crossed": true,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "terrain_1"
+      ],
+      "checkpoints": "17/17",
+      "job": "d56c20e6918741d3947efc73df46cf91",
+      "wall_s": 8.121
+    },
+    {
+      "world": "drawing_hybrid_2",
+      "request": "both",
+      "controller": "reactive",
+      "kind": "hand-written reactive sensor controller (reference, not RL)",
+      "result": "success",
+      "sim_s": 10.0,
+      "jumps": 0,
+      "bridge_crossed": true,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "terrain_1"
+      ],
+      "checkpoints": "17/17",
+      "job": "d56c20e6918741d3947efc73df46cf91",
+      "wall_s": 8.121
+    },
+    {
+      "world": "drawing_hybrid_2",
+      "request": "both_jump",
+      "controller": "ppo_jump",
+      "kind": "learned BC+PPO policy with jump (frozen)",
+      "result": "success",
+      "sim_s": 10.0,
+      "jumps": 0,
+      "bridge_crossed": true,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "terrain_1"
+      ],
+      "checkpoints": "17/17",
+      "job": "cee554bf1abb485782805b41f67e2cd5",
+      "wall_s": 8.21
+    },
+    {
+      "world": "drawing_hybrid_2",
+      "request": "both_jump",
+      "controller": "reactive_jump",
+      "kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+      "result": "success",
+      "sim_s": 10.0,
+      "jumps": 0,
+      "bridge_crossed": true,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "terrain_1"
+      ],
+      "checkpoints": "17/17",
+      "job": "cee554bf1abb485782805b41f67e2cd5",
+      "wall_s": 8.21
+    },
+    {
+      "world": "drawing_v3_a",
+      "request": "both",
+      "controller": "ppo",
+      "kind": "learned PPO policy (frozen)",
+      "result": "success",
+      "sim_s": 11.067,
+      "jumps": 0,
+      "bridge_crossed": true,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "terrain_1"
+      ],
+      "checkpoints": "15/15",
+      "job": "5abae7fad76943b99f15955350ad01d4",
+      "wall_s": 8.382
+    },
+    {
+      "world": "drawing_v3_a",
+      "request": "both",
+      "controller": "reactive",
+      "kind": "hand-written reactive sensor controller (reference, not RL)",
+      "result": "success",
+      "sim_s": 10.933,
+      "jumps": 0,
+      "bridge_crossed": true,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "terrain_1"
+      ],
+      "checkpoints": "15/15",
+      "job": "5abae7fad76943b99f15955350ad01d4",
+      "wall_s": 8.382
+    },
+    {
+      "world": "drawing_v3_a",
+      "request": "both_jump",
+      "controller": "ppo_jump",
+      "kind": "learned BC+PPO policy with jump (frozen)",
+      "result": "success",
+      "sim_s": 10.933,
+      "jumps": 0,
+      "bridge_crossed": true,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "terrain_1"
+      ],
+      "checkpoints": "15/15",
+      "job": "758acedbb1554c088412ebdbec805738",
+      "wall_s": 8.301
+    },
+    {
+      "world": "drawing_v3_a",
+      "request": "both_jump",
+      "controller": "reactive_jump",
+      "kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+      "result": "success",
+      "sim_s": 10.933,
+      "jumps": 0,
+      "bridge_crossed": true,
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "terrain_1"
+      ],
+      "checkpoints": "15/15",
+      "job": "758acedbb1554c088412ebdbec805738",
+      "wall_s": 8.301
+    }
+  ],
+  "jobs": [
+    {
+      "world": "baseline",
+      "controller": "both",
+      "job": "a8ab6b238de941aeb547efa30bedcb7b",
+      "phase": "completed",
+      "message": "Playtest completed",
+      "folder": "experiments\\rl_product_jump\\artifacts\\baseline\\a8ab6b238de941aeb547efa30bedcb7b"
+    },
+    {
+      "world": "baseline",
+      "controller": "both_jump",
+      "job": "037def84cf2a49d681d3db04d89ab614",
+      "phase": "completed",
+      "message": "Playtest completed",
+      "folder": "experiments\\rl_product_jump\\artifacts\\baseline\\037def84cf2a49d681d3db04d89ab614"
+    },
+    {
+      "world": "gap_bridge",
+      "controller": "both",
+      "job": "c1033ade62624879b5e8a1c7c7afc4a6",
+      "phase": "completed",
+      "message": "Playtest completed",
+      "folder": "experiments\\rl_product_jump\\artifacts\\gap_bridge\\c1033ade62624879b5e8a1c7c7afc4a6"
+    },
+    {
+      "world": "gap_bridge",
+      "controller": "both_jump",
+      "job": "76399fe0624b4641a3a775cef32fec93",
+      "phase": "completed",
+      "message": "Playtest completed",
+      "folder": "experiments\\rl_product_jump\\artifacts\\gap_bridge\\76399fe0624b4641a3a775cef32fec93"
+    },
+    {
+      "world": "drawing_3",
+      "controller": "both",
+      "job": "d5fd51c733c64e3db6b953548f563478",
+      "phase": "completed",
+      "message": "Playtest completed",
+      "folder": "experiments\\rl_product_jump\\artifacts\\drawing_3\\d5fd51c733c64e3db6b953548f563478"
+    },
+    {
+      "world": "drawing_3",
+      "controller": "both_jump",
+      "job": "0ee6ecb573f5470b8fa62c9f22d18ae5",
+      "phase": "completed",
+      "message": "Playtest completed",
+      "folder": "experiments\\rl_product_jump\\artifacts\\drawing_3\\0ee6ecb573f5470b8fa62c9f22d18ae5"
+    },
+    {
+      "world": "drawing_report_2",
+      "controller": "both",
+      "job": "e3cb8dca024b4a1ba52888fc97f6e30e",
+      "phase": "completed",
+      "message": "Playtest completed",
+      "folder": "experiments\\rl_product_jump\\artifacts\\drawing_report_2\\e3cb8dca024b4a1ba52888fc97f6e30e"
+    },
+    {
+      "world": "drawing_report_2",
+      "controller": "both_jump",
+      "job": "a6e2cf533e6c44f2a518bb9af3424ad3",
+      "phase": "completed",
+      "message": "Playtest completed",
+      "folder": "experiments\\rl_product_jump\\artifacts\\drawing_report_2\\a6e2cf533e6c44f2a518bb9af3424ad3"
+    },
+    {
+      "world": "drawing_hybrid_2",
+      "controller": "both",
+      "job": "d56c20e6918741d3947efc73df46cf91",
+      "phase": "completed",
+      "message": "Playtest completed",
+      "folder": "experiments\\rl_product_jump\\artifacts\\drawing_hybrid_2\\d56c20e6918741d3947efc73df46cf91"
+    },
+    {
+      "world": "drawing_hybrid_2",
+      "controller": "both_jump",
+      "job": "cee554bf1abb485782805b41f67e2cd5",
+      "phase": "completed",
+      "message": "Playtest completed",
+      "folder": "experiments\\rl_product_jump\\artifacts\\drawing_hybrid_2\\cee554bf1abb485782805b41f67e2cd5"
+    },
+    {
+      "world": "drawing_v3_a",
+      "controller": "both",
+      "job": "5abae7fad76943b99f15955350ad01d4",
+      "phase": "completed",
+      "message": "Playtest completed",
+      "folder": "experiments\\rl_product_jump\\artifacts\\drawing_v3_a\\5abae7fad76943b99f15955350ad01d4"
+    },
+    {
+      "world": "drawing_v3_a",
+      "controller": "both_jump",
+      "job": "758acedbb1554c088412ebdbec805738",
+      "phase": "completed",
+      "message": "Playtest completed",
+      "folder": "experiments\\rl_product_jump\\artifacts\\drawing_v3_a\\758acedbb1554c088412ebdbec805738"
+    }
+  ],
+  "decision": {
+    "rule": "switch Studio default to both_jump only if ppo_jump outcome >= ppo outcome (success >= fall/timeout) on every drawing world",
+    "drawing_worlds": [
+      {
+        "world": "drawing_3",
+        "ppo": "success",
+        "ppo_jump": "success"
+      },
+      {
+        "world": "drawing_report_2",
+        "ppo": "success",
+        "ppo_jump": "success"
+      },
+      {
+        "world": "drawing_hybrid_2",
+        "ppo": "success",
+        "ppo_jump": "success"
+      },
+      {
+        "world": "drawing_v3_a",
+        "ppo": "success",
+        "ppo_jump": "success"
+      }
+    ],
+    "studio_default": "both_jump"
+  }
+}

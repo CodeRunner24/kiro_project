@@ -1,0 +1,14 @@
+Analyze this overhead outdoor sketch. A labelled gray grid shows coordinates 0..1000 on both axes
+(x left->right, y top->bottom; every line is a multiple of 100). Read positions from the grid.
+Return ONE JSON object, no markdown:
+{
+ "dimension_text": "exact written size note",
+ "river": {"bbox": [xmin, ymin, xmax, ymax]},
+ "bridge": {"end_a": [x, y], "end_b": [x, y], "width": w},
+ "houses": [{"bbox": [xmin, ymin, xmax, ymax]}],
+ "forest": {"bbox": [xmin, ymin, xmax, ymax]},
+ "road": {"centerline": [[x, y], ...], "width": w},
+ "red_route": {"points": [[x, y], ...]}
+}
+bridge end_a/end_b are the centers of the two short ends of the deck. House boxes include the roof.
+The road is the thick brown path (not the red line). Give 4-8 centerline points along the road.

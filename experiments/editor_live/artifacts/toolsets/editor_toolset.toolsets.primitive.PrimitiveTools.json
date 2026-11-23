@@ -1,0 +1,556 @@
+{
+  "name": "editor_toolset.toolsets.primitive.PrimitiveTools",
+  "version": "1.0",
+  "description": "Provides tools for adding primitive geometry components to actors.",
+  "tools": [
+    {
+      "description": "Adds a cone-shaped StaticMeshComponent to an actor.\n\n        Args:\n            actor: The actor to add the component to.\n            name: The name of the new component.\n            radius: The radius of the cone base.\n            height: The height of the cone.\n            local_transform: The transform of the component relative to the actor.\n\n        Returns:\n            The new StaticMeshComponent.",
+      "name": "editor_toolset.toolsets.primitive.PrimitiveTools.add_cone",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "actor": {
+            "type": "object",
+            "title": "/Script/Engine.Actor",
+            "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "radius": {
+            "type": "number",
+            "default": 50
+          },
+          "height": {
+            "type": "number",
+            "default": 100
+          },
+          "local_transform": {
+            "default": null,
+            "type": "object",
+            "title": "ToolsetTransform",
+            "description": "İsteğe bağlı konum, dönüş ve ölçek içeren bir 3D dönüşümü temsil eder.\nAyarlanmamış alanlar, objeler oluşturulurken \"kimlik\", mevcut objeler değiştirilirken ise \"değiştirme\" anlamına gelir.",
+            "properties": {
+              "location": {
+                "description": "Dünya alanı konumu.",
+                "title": "Vector",
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "z": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "z"
+                ]
+              },
+              "rotation": {
+                "description": "Dünya alanı dönüşü.",
+                "title": "Rotator",
+                "type": "object",
+                "properties": {
+                  "pitch": {
+                    "type": "number",
+                    "description": "Y ekseni çevresindeki aralık (derece)."
+                  },
+                  "yaw": {
+                    "type": "number",
+                    "description": "Z ekseni çevresindeki sapma (derece)."
+                  },
+                  "roll": {
+                    "type": "number",
+                    "description": "X ekseni çevresindeki dönüş (derece)."
+                  }
+                },
+                "required": [
+                  "pitch",
+                  "yaw",
+                  "roll"
+                ]
+              },
+              "scale": {
+                "description": "Ölçek.",
+                "title": "Vector",
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "z": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "z"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "actor",
+          "name"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "object",
+            "title": "/Script/Engine.StaticMeshComponent",
+            "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Adds a cylinder-shaped StaticMeshComponent to an actor.\n\n        Args:\n            actor: The actor to add the component to.\n            name: The name of the new component.\n            radius: The radius of the cylinder.\n            height: The height of the cylinder.\n            local_transform: The transform of the component relative to the actor.\n\n        Returns:\n            The new StaticMeshComponent.",
+      "name": "editor_toolset.toolsets.primitive.PrimitiveTools.add_cylinder",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "actor": {
+            "type": "object",
+            "title": "/Script/Engine.Actor",
+            "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "radius": {
+            "type": "number",
+            "default": 50
+          },
+          "height": {
+            "type": "number",
+            "default": 100
+          },
+          "local_transform": {
+            "default": null,
+            "type": "object",
+            "title": "ToolsetTransform",
+            "description": "İsteğe bağlı konum, dönüş ve ölçek içeren bir 3D dönüşümü temsil eder.\nAyarlanmamış alanlar, objeler oluşturulurken \"kimlik\", mevcut objeler değiştirilirken ise \"değiştirme\" anlamına gelir.",
+            "properties": {
+              "location": {
+                "description": "Dünya alanı konumu.",
+                "title": "Vector",
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "z": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "z"
+                ]
+              },
+              "rotation": {
+                "description": "Dünya alanı dönüşü.",
+                "title": "Rotator",
+                "type": "object",
+                "properties": {
+                  "pitch": {
+                    "type": "number",
+                    "description": "Y ekseni çevresindeki aralık (derece)."
+                  },
+                  "yaw": {
+                    "type": "number",
+                    "description": "Z ekseni çevresindeki sapma (derece)."
+                  },
+                  "roll": {
+                    "type": "number",
+                    "description": "X ekseni çevresindeki dönüş (derece)."
+                  }
+                },
+                "required": [
+                  "pitch",
+                  "yaw",
+                  "roll"
+                ]
+              },
+              "scale": {
+                "description": "Ölçek.",
+                "title": "Vector",
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "z": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "z"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "actor",
+          "name"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "object",
+            "title": "/Script/Engine.StaticMeshComponent",
+            "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Adds a sphere-shaped StaticMeshComponent to an actor.\n\n        Args:\n            actor: The actor to add the component to.\n            name: The name of the new component.\n            radius: The radius of the sphere.\n            local_transform: The transform of the component relative to the actor.\n\n        Returns:\n            The new StaticMeshComponent.",
+      "name": "editor_toolset.toolsets.primitive.PrimitiveTools.add_sphere",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "actor": {
+            "type": "object",
+            "title": "/Script/Engine.Actor",
+            "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "radius": {
+            "type": "number",
+            "default": 50
+          },
+          "local_transform": {
+            "default": null,
+            "type": "object",
+            "title": "ToolsetTransform",
+            "description": "İsteğe bağlı konum, dönüş ve ölçek içeren bir 3D dönüşümü temsil eder.\nAyarlanmamış alanlar, objeler oluşturulurken \"kimlik\", mevcut objeler değiştirilirken ise \"değiştirme\" anlamına gelir.",
+            "properties": {
+              "location": {
+                "description": "Dünya alanı konumu.",
+                "title": "Vector",
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "z": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "z"
+                ]
+              },
+              "rotation": {
+                "description": "Dünya alanı dönüşü.",
+                "title": "Rotator",
+                "type": "object",
+                "properties": {
+                  "pitch": {
+                    "type": "number",
+                    "description": "Y ekseni çevresindeki aralık (derece)."
+                  },
+                  "yaw": {
+                    "type": "number",
+                    "description": "Z ekseni çevresindeki sapma (derece)."
+                  },
+                  "roll": {
+                    "type": "number",
+                    "description": "X ekseni çevresindeki dönüş (derece)."
+                  }
+                },
+                "required": [
+                  "pitch",
+                  "yaw",
+                  "roll"
+                ]
+              },
+              "scale": {
+                "description": "Ölçek.",
+                "title": "Vector",
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "z": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "z"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "actor",
+          "name"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "object",
+            "title": "/Script/Engine.StaticMeshComponent",
+            "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Adds a cube-shaped StaticMeshComponent to an actor.\n\n        Args:\n            actor: The actor to add the component to.\n            name: The name of the new component.\n            dimensions: The x, y, and z size of the cube.\n            local_transform: The transform of the component relative to the actor.\n\n        Returns:\n            The new StaticMeshComponent.",
+      "name": "editor_toolset.toolsets.primitive.PrimitiveTools.add_cube",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "actor": {
+            "type": "object",
+            "title": "/Script/Engine.Actor",
+            "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "dimensions": {
+            "title": "Vector",
+            "default": {
+              "x": 100,
+              "y": 100,
+              "z": 100
+            },
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "z"
+            ]
+          },
+          "local_transform": {
+            "default": null,
+            "type": "object",
+            "title": "ToolsetTransform",
+            "description": "İsteğe bağlı konum, dönüş ve ölçek içeren bir 3D dönüşümü temsil eder.\nAyarlanmamış alanlar, objeler oluşturulurken \"kimlik\", mevcut objeler değiştirilirken ise \"değiştirme\" anlamına gelir.",
+            "properties": {
+              "location": {
+                "description": "Dünya alanı konumu.",
+                "title": "Vector",
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "z": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "z"
+                ]
+              },
+              "rotation": {
+                "description": "Dünya alanı dönüşü.",
+                "title": "Rotator",
+                "type": "object",
+                "properties": {
+                  "pitch": {
+                    "type": "number",
+                    "description": "Y ekseni çevresindeki aralık (derece)."
+                  },
+                  "yaw": {
+                    "type": "number",
+                    "description": "Z ekseni çevresindeki sapma (derece)."
+                  },
+                  "roll": {
+                    "type": "number",
+                    "description": "X ekseni çevresindeki dönüş (derece)."
+                  }
+                },
+                "required": [
+                  "pitch",
+                  "yaw",
+                  "roll"
+                ]
+              },
+              "scale": {
+                "description": "Ölçek.",
+                "title": "Vector",
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "z": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "z"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "actor",
+          "name"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "object",
+            "title": "/Script/Engine.StaticMeshComponent",
+            "description": "Bir UObject veya UClass'a yapılan bir referansı temsil eder.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    }
+  ]
+}

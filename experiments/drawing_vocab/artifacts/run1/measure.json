@@ -1,0 +1,313 @@
+{
+  "input": "code-drawn synthetic image (not a hand drawing or photo)",
+  "runs": 1,
+  "summary": {
+    "truth_objects": 14,
+    "found_same_type": 7,
+    "new_type_objects": 9,
+    "new_type_found": 4,
+    "mean_box_iou_found": 0.905,
+    "mean_center_error_m_found": 0.063,
+    "flagged": 21,
+    "questions": 1,
+    "unmatched_predictions": 18
+  },
+  "per_object": [
+    {
+      "type": "river",
+      "truth_bbox_m": [
+        27.0,
+        0.0,
+        33.0,
+        40.0
+      ],
+      "found": "river_1",
+      "origin": "hybrid (SAM 3.1 + Gemma verify)",
+      "box_iou": 0.99,
+      "center_error_m": 0.03,
+      "needs_confirmation": false,
+      "reason": ""
+    },
+    {
+      "type": "forest",
+      "truth_bbox_m": [
+        3.06,
+        3.04,
+        17.04,
+        13.013
+      ],
+      "found": null,
+      "overlapping_entity": null
+    },
+    {
+      "type": "meadow",
+      "truth_bbox_m": [
+        37.02,
+        26.987,
+        53.04,
+        35.04
+      ],
+      "found": null,
+      "overlapping_entity": null
+    },
+    {
+      "type": "bridge",
+      "truth_bbox_m": [
+        24.0,
+        18.507,
+        36.0,
+        21.493
+      ],
+      "found": "bridge_1",
+      "origin": "hybrid (SAM 3.1 + Gemma verify)",
+      "box_iou": 1.0,
+      "center_error_m": 0.0,
+      "needs_confirmation": false,
+      "reason": ""
+    },
+    {
+      "type": "house",
+      "truth_bbox_m": [
+        42.18,
+        5.493,
+        47.82,
+        10.507
+      ],
+      "found": "house_1",
+      "origin": "hybrid (SAM 3.1 + Gemma verify)",
+      "box_iou": 0.958,
+      "center_error_m": 0.053,
+      "needs_confirmation": false,
+      "reason": ""
+    },
+    {
+      "type": "windmill",
+      "truth_bbox_m": [
+        37.92,
+        11.147,
+        42.12,
+        15.093
+      ],
+      "found": "windmill_7",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "box_iou": 0.691,
+      "center_error_m": 0.213,
+      "needs_confirmation": true,
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "type": "tent",
+      "truth_bbox_m": [
+        19.44,
+        25.867,
+        22.56,
+        28.107
+      ],
+      "found": "tent_2",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "box_iou": 0.882,
+      "center_error_m": 0.04,
+      "needs_confirmation": true,
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "type": "tent",
+      "truth_bbox_m": [
+        22.92,
+        29.867,
+        26.04,
+        32.107
+      ],
+      "found": "tent_3",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "box_iou": 0.899,
+      "center_error_m": 0.065,
+      "needs_confirmation": true,
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "type": "campfire",
+      "truth_bbox_m": [
+        21.42,
+        34.933,
+        23.58,
+        36.107
+      ],
+      "found": null,
+      "overlapping_entity": "meadow_1 (meadow, box IoU 0.737)"
+    },
+    {
+      "type": "well",
+      "truth_bbox_m": [
+        18.72,
+        7.893,
+        21.24,
+        10.133
+      ],
+      "found": "well_1",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "box_iou": 0.912,
+      "center_error_m": 0.04,
+      "needs_confirmation": true,
+      "reason": "type not in scene contract v3 yet (R-19b): proposal only, not built in Unreal"
+    },
+    {
+      "type": "lamp",
+      "truth_bbox_m": [
+        21.48,
+        15.733,
+        22.56,
+        17.707
+      ],
+      "found": null,
+      "overlapping_entity": null
+    },
+    {
+      "type": "lamp",
+      "truth_bbox_m": [
+        37.44,
+        21.813,
+        38.52,
+        23.787
+      ],
+      "found": null,
+      "overlapping_entity": null
+    },
+    {
+      "type": "lamp",
+      "truth_bbox_m": [
+        49.44,
+        21.813,
+        50.52,
+        23.787
+      ],
+      "found": null,
+      "overlapping_entity": null
+    },
+    {
+      "type": "shrine",
+      "truth_bbox_m": [
+        54.66,
+        10.773,
+        57.24,
+        12.96
+      ],
+      "found": null,
+      "overlapping_entity": "meadow_3 (meadow, box IoU 0.931)"
+    }
+  ],
+  "unmatched_predictions": [
+    {
+      "id": "forest_1",
+      "type": "forest",
+      "origin": "hybrid (SAM 3.1 + Gemma verify)",
+      "needs_confirmation": false
+    },
+    {
+      "id": "lake_1",
+      "type": "lake",
+      "origin": "hybrid (SAM 3.1 + Gemma verify)",
+      "needs_confirmation": true
+    },
+    {
+      "id": "campfire_1",
+      "type": "campfire",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "needs_confirmation": true
+    },
+    {
+      "id": "campfire_2",
+      "type": "campfire",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "needs_confirmation": true
+    },
+    {
+      "id": "campfire_3",
+      "type": "campfire",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "needs_confirmation": true
+    },
+    {
+      "id": "meadow_1",
+      "type": "meadow",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "needs_confirmation": true
+    },
+    {
+      "id": "meadow_2",
+      "type": "meadow",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "needs_confirmation": true
+    },
+    {
+      "id": "meadow_3",
+      "type": "meadow",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "needs_confirmation": true
+    },
+    {
+      "id": "tent_1",
+      "type": "tent",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "needs_confirmation": true
+    },
+    {
+      "id": "well_2",
+      "type": "well",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "needs_confirmation": true
+    },
+    {
+      "id": "well_3",
+      "type": "well",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "needs_confirmation": true
+    },
+    {
+      "id": "windmill_1",
+      "type": "windmill",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "needs_confirmation": true
+    },
+    {
+      "id": "windmill_2",
+      "type": "windmill",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "needs_confirmation": true
+    },
+    {
+      "id": "windmill_3",
+      "type": "windmill",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "needs_confirmation": true
+    },
+    {
+      "id": "windmill_4",
+      "type": "windmill",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "needs_confirmation": true
+    },
+    {
+      "id": "windmill_5",
+      "type": "windmill",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "needs_confirmation": true
+    },
+    {
+      "id": "windmill_6",
+      "type": "windmill",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "needs_confirmation": true
+    },
+    {
+      "id": "windmill_8",
+      "type": "windmill",
+      "origin": "legend symbol -> SAM 3.1 (text + exemplar)",
+      "needs_confirmation": true
+    }
+  ],
+  "shrine_label": {
+    "status": "unmapped",
+    "question": "The legend label 'shrine' is not in the vocabulary. What is it? Options: bridge, campfire, fence, field, forest, hill, house, lake, lamp, meadow, river, road, rock, sand, stall, tent, tower, watermill, well, windmill, or ignore."
+  }
+}

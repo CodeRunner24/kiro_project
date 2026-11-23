@@ -1,0 +1,138 @@
+{
+  "ops": [
+    {
+      "op": "update",
+      "id": "river_1",
+      "set": {
+        "size_m": [
+          21.75,
+          40.0,
+          0.2
+        ],
+        "path_m": [
+          [
+            26.07,
+            0.0
+          ],
+          [
+            26.79,
+            3.733
+          ],
+          [
+            26.76,
+            6.933
+          ],
+          [
+            24.18,
+            17.493
+          ],
+          [
+            24.81,
+            18.027
+          ],
+          [
+            27.21,
+            29.76
+          ],
+          [
+            24.87,
+            37.76
+          ],
+          [
+            24.78,
+            40.0
+          ]
+        ],
+        "width_m": 18.72
+      }
+    }
+  ],
+  "matches": [
+    {
+      "old_id": "terrain_1",
+      "new_extraction_id": "terrain_1",
+      "type": "terrain",
+      "center_shift_m": 0.0,
+      "changed": [],
+      "cost": 0.0,
+      "margin": null,
+      "candidates": 1,
+      "ambiguous": false
+    },
+    {
+      "old_id": "river_1",
+      "new_extraction_id": "river_1",
+      "type": "river",
+      "center_shift_m": 0.12,
+      "changed": [
+        "path_m",
+        "size_m",
+        "width_m"
+      ],
+      "cost": 6.57,
+      "margin": null,
+      "candidates": 1,
+      "ambiguous": false
+    },
+    {
+      "old_id": "bridge_1",
+      "new_extraction_id": "bridge_1",
+      "type": "bridge",
+      "center_shift_m": 0.0,
+      "changed": [],
+      "cost": 0.0,
+      "margin": null,
+      "candidates": 1,
+      "ambiguous": false
+    },
+    {
+      "old_id": "house_1",
+      "new_extraction_id": "house_1",
+      "type": "house",
+      "center_shift_m": 0.0,
+      "changed": [],
+      "cost": 0.0,
+      "margin": null,
+      "candidates": 1,
+      "ambiguous": false
+    },
+    {
+      "old_id": "house_2",
+      "new_extraction_id": "house_2",
+      "type": "house",
+      "center_shift_m": 0.0,
+      "changed": [],
+      "cost": 0.0,
+      "margin": null,
+      "candidates": 1,
+      "ambiguous": false
+    },
+    {
+      "old_id": "forest_1",
+      "new_extraction_id": "forest_1",
+      "type": "forest",
+      "center_shift_m": 0.03,
+      "changed": [],
+      "cost": 0.06,
+      "margin": null,
+      "candidates": 1,
+      "ambiguous": false
+    },
+    {
+      "old_id": "road_1",
+      "new_extraction_id": "road_1",
+      "type": "road",
+      "center_shift_m": 0.0,
+      "changed": [],
+      "cost": 0.0,
+      "margin": null,
+      "candidates": 1,
+      "ambiguous": false
+    }
+  ],
+  "ambiguous": [],
+  "reshaped": [],
+  "expected": 1,
+  "conflicts": [],
+  "preserved": {}
+}

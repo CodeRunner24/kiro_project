@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "trials": 240,
+  "old_checkpoint_preserved": true,
+  "heldout_split_hash_verified": true,
+  "training_obstacles_checked": 1342,
+  "paired_initial_states": true,
+  "ordered_checkpoints": true,
+  "real_bridge_contact": true,
+  "wall_sensor_count": 16,
+  "observation_dim": 31,
+  "maximum_engine_vs_analytic_ray_error_m": 4.608171638054159e-06,
+  "browser_render_verified": false
+}

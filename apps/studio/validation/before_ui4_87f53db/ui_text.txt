@@ -1,0 +1,272 @@
+Sketch World Studio
+
+Kâğıttaki çizimden oynanabilir Unreal dünyasına — ve gerçek fizikle sına.
+
+Gemma 4
+SAM 3.1
+CV
+Unreal 5.8
+PPO
+Kiro MCP
+1
+
+Çizim
+
+Kâğıt fotoğrafı yükle ya da hazır bir krokiyle başla.
+
+Fotoğrafı buraya bırak
+
+JPG / PNG · kırmızı kalemle rota, köşede “WORLD: 60 m x 40 m”
+
+Yükle
+
+ya da örnek:
+
+Kroki 1 (image generation)
+Kroki 2 (eğik köprü, 2 ev)
+Kroki 2-B (nehir genişletildi)
+
+harita çerçevesi doğrudan kullanıldı
+
+2
+
+Yorum
+
+Gemma ölçü notunu okur; geometri CV ya da SAM 3.1 + Gemma denetimiyle çıkar. Yanlışı burada düzelt.
+
+Dünya ölçüsü (m)
+
+×
+
+Gemma okusun
+
+Geometri yöntemi
+
+Hızlı CV · <1 s
+Hızlı CV · <1 s
+Hibrit SAM 3.1 + Gemma · ~40 s
+Hibrit SAM 3.1 + Gemma · ~40 s
+
+Çizimi yorumla
+
+Sistemin gördüğü: kutular nesneler, pembe çizgi kırmızı rota (8 nokta)
+
+id	tür	boyut	açı	malzeme	ağaç	kaynak	
+
+
+river_1
+
+	nehir	6.8 × 40.0 m	0.0°	
+water
+	
+
+	
+
+cv: median of per-row blue extents (straight approximation)
+
+	
+
+
+
+bridge_1
+
+	köprü	13.5 × 2.3 m	10.0°	
+wood
+	
+
+	
+
+cv: min-area rectangle of tan deck crossing the river
+
+	
+
+
+
+house_1
+
+	ev	5.8 × 6.8 m	0.0°	
+brick
+	
+
+	
+
+cv: bbox of yellow walls + roof; footprint from an elevation
+
+	
+
+
+
+house_2
+
+	ev	5.8 × 6.8 m	0.0°	
+brick
+	
+
+	
+
+cv: bbox of yellow walls + roof; footprint from an elevation
+
+	
+
+
+
+forest_1
+
+	orman	16.0 × 12.1 m	0.0°	
+grass
+	
+
+0
+
+	
+
+cv: bbox of green region; trees placed by seeded density in
+
+	
+
+
+
+road_1
+
+	yol	12.6 × 6.3 m	0.0°	
+mud
+	
+
+	
+
+cv: skeleton centerline of brown stroke, width = area / leng
+
+	
+3
+
+Dünya
+
+Onaylanan sahne doğrulanır, sürümlü dünyaya dönüşür ve gerçek Unreal'da açılır.
+
+Dünyayı oluştur
+
+Unreal'da göster (~30 s, pencere açılır)
+
+Elle düzenle: ev çatısı/malzeme = taş
+
+revizyon
+
+r3
+
+bridge_1: 24.5 m köprü, 18.7 m nehir — iki kıyıya ulaşıyor (2D ön kontrol)
+
+4
+
+Gerçek fizik testi
+
+Öğrenilmiş PPO karakteri ve elle yazılmış referans, çizdiğin kırmızı rotayı Unreal'da yürür.
+
+Testi başlat
+
+kontrolcü	sonuç	oyun süresi	zemin sırası	köprüden geçti
+PPO (öğrenilmiş)	
+
+success
+
+	10.0 s	terrain_1 → bridge_1 → terrain_1	evet
+Referans (elle yazılmış)	
+
+success
+
+	10.0 s	terrain_1 → bridge_1 → terrain_1	evet
+
+Köprü başarısı yalnız kara → köprü → karşı kara sırasıyla sayılır. Düşmek yolun imkânsız olduğunu kanıtlamaz.
+
+Kaydedilen hareket (kuşbakışı)
+
+5
+
+Çizerek geliştir
+
+Kâğıtta değiştir, yeniden yükle: yalnız değişen nesneler güncellenir, elle düzenlemelerin korunur.
+
+İkinci çizimi bırak
+
+Karşılaştır
+Örnek: Kroki 2-B
+
+İkinci çizimin yorumu
+
+Bulunan değişiklikler
+
+• river_1: size_m → [18.72, 40.0, 0.2]
+
+Yamayı uygula
+
+Test düşerse:
+
+Düzeltme öner
+Öneriyi uygula
+
+Sonra 4. adımda testi yeniden çalıştır.
+
+Laboratuvar defteri
+
+Her adım gerçek çıktısıyla kaydedilir.
+
+02:46:50
+
+playtest
+
+Gerçek Unreal testi başladı (r3)
+
+02:46:49
+
+patch
+
+Düzeltme uygulandı → r3
+
+02:46:33
+
+playtest
+
+Gerçek Unreal testi başladı (r2)
+
+02:46:32
+
+revision
+
+Yama uygulandı → r2
+
+02:46:32
+
+revision
+
+İkinci çizim karşılaştırıldı: 1 değişiklik
+
+02:46:11
+
+playtest
+
+Gerçek Unreal testi başladı (r1)
+
+02:46:10
+
+manual
+
+Elle düzenleme: house_1 malzeme = stone (yamalarda korunur)
+
+02:46:08
+
+world
+
+Dünya oluşturuldu: studio_520e3341c9 r1, 7 nesne
+
+02:46:08
+
+interpret
+
+CV çıkarım 0.5 s: 6 nesne, rota 8 nokta
+
+02:46:05
+
+drawing
+
+Çizim yüklendi (harita çerçevesi doğrudan kullanıldı)
+
+Built with Reflex

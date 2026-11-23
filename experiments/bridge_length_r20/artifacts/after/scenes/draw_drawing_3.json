@@ -1,0 +1,275 @@
+{
+ "schema_version": 3,
+ "scene_revision": 1,
+ "base_revision": 0,
+ "units": "meters",
+ "world_size_m": [
+  80,
+  60
+ ],
+ "image_mapping": {
+  "image_size_px": [
+   1000,
+   750
+  ],
+  "origin": "top_left",
+  "image_x_to_world": "X",
+  "image_y_to_world": "Y",
+  "height_axis": "Z",
+  "preserve_aspect_ratio": false
+ },
+ "scale_source": "studio",
+ "original_prompt": "",
+ "source_image": {},
+ "description": "Generated from a drawing: CV geometry, model semantics.",
+ "entities": [
+  {
+   "id": "terrain_1",
+   "type": "terrain",
+   "center_m": [
+    40.0,
+    30.0,
+    0.0
+   ],
+   "size_m": [
+    80,
+    60,
+    1.0
+   ],
+   "material_type": "grass",
+   "drawing_color": "paper",
+   "description": "Ground covering the declared world.",
+   "provenance": {
+    "geometry": "declared world size"
+   },
+   "needs_confirmation": false,
+   "confirmation_reason": ""
+  },
+  {
+   "id": "river_1",
+   "type": "river",
+   "center_m": [
+    41.2,
+    30.0,
+    0.0
+   ],
+   "size_m": [
+    9.36,
+    60,
+    0.2
+   ],
+   "path_m": [
+    [
+     41.52,
+     0.0
+    ],
+    [
+     42.16,
+     4.0
+    ],
+    [
+     42.16,
+     8.8
+    ],
+    [
+     40.12,
+     20.8
+    ],
+    [
+     40.24,
+     24.0
+    ],
+    [
+     42.28,
+     36.32
+    ],
+    [
+     40.12,
+     51.52
+    ],
+    [
+     41.32,
+     60
+    ]
+   ],
+   "width_m": 7.2,
+   "material_type": "water",
+   "drawing_color": "blue",
+   "description": "",
+   "provenance": {
+    "geometry": "cv: per-row centerline polyline, constant width (median)"
+   },
+   "needs_confirmation": false,
+   "confirmation_reason": ""
+  },
+  {
+   "id": "bridge_1",
+   "type": "bridge",
+   "center_m": [
+    41.16,
+    26.36,
+    0.0
+   ],
+   "size_m": [
+    14.812,
+    3.058,
+    0.4
+   ],
+   "material_type": "wood",
+   "drawing_color": "tan",
+   "description": "",
+   "yaw_deg": -6.04,
+   "provenance": {
+    "geometry": "cv: min-area rectangle of tan deck crossing the river"
+   },
+   "needs_confirmation": false,
+   "confirmation_reason": ""
+  },
+  {
+   "id": "house_1",
+   "type": "house",
+   "center_m": [
+    65.64,
+    11.92,
+    0.0
+   ],
+   "size_m": [
+    7.76,
+    10.24,
+    3.0
+   ],
+   "material_type": "brick",
+   "drawing_color": "yellow",
+   "description": "",
+   "provenance": {
+    "geometry": "cv: bbox of yellow walls + roof; footprint from an elevation icon",
+    "height": "app default 3 m"
+   },
+   "needs_confirmation": false,
+   "confirmation_reason": ""
+  },
+  {
+   "id": "forest_1",
+   "type": "forest",
+   "center_m": [
+    13.64,
+    13.64,
+    0.0
+   ],
+   "size_m": [
+    20.4,
+    15.6,
+    6.0
+   ],
+   "material_type": "grass",
+   "drawing_color": "green",
+   "description": "",
+   "provenance": {
+    "geometry": "cv: bbox of green region; trees placed by seeded density in Unreal"
+   },
+   "needs_confirmation": false,
+   "confirmation_reason": ""
+  },
+  {
+   "id": "lake_1",
+   "type": "lake",
+   "center_m": [
+    67.28,
+    44.84,
+    0.0
+   ],
+   "size_m": [
+    15.52,
+    11.6,
+    0.2
+   ],
+   "material_type": "water",
+   "drawing_color": "blue",
+   "description": "",
+   "provenance": {
+    "geometry": "cv: bbox of a blue region that does not reach a map edge"
+   },
+   "needs_confirmation": false,
+   "confirmation_reason": ""
+  },
+  {
+   "id": "road_1",
+   "type": "road",
+   "center_m": [
+    57.08,
+    22.24,
+    0.0
+   ],
+   "size_m": [
+    13.52,
+    8.64,
+    0.04
+   ],
+   "path_m": [
+    [
+     50.32,
+     26.16
+    ],
+    [
+     52.08,
+     26.56
+    ],
+    [
+     54.88,
+     26.4
+    ],
+    [
+     60.8,
+     24.0
+    ],
+    [
+     63.84,
+     17.92
+    ]
+   ],
+   "width_m": 1.684,
+   "material_type": "mud",
+   "drawing_color": "brown",
+   "description": "",
+   "provenance": {
+    "geometry": "cv: skeleton centerline of brown stroke, width = area / length"
+   },
+   "needs_confirmation": false,
+   "confirmation_reason": ""
+  }
+ ],
+ "route_m": [
+  [
+   3.28,
+   30.4
+  ],
+  [
+   12.88,
+   28.72
+  ],
+  [
+   23.52,
+   27.2
+  ],
+  [
+   34.88,
+   26.88
+  ],
+  [
+   48.16,
+   25.84
+  ],
+  [
+   55.2,
+   30.4
+  ],
+  [
+   57.6,
+   37.6
+  ],
+  [
+   60.8,
+   51.12
+  ]
+ ]
+}

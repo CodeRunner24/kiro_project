@@ -1,0 +1,412 @@
+{
+ "scene": {
+  "schema_version": 2,
+  "scene_revision": 1,
+  "base_revision": 0,
+  "units": "meters",
+  "world_size_m": [
+   80.0,
+   60.0
+  ],
+  "scale_source": "model_read_written_note",
+  "original_prompt": "",
+  "description": "Drawing 3: symbol language with legend; hybrid SAM 3.1 + Gemma geometry.",
+  "source_image": {
+   "file": "experiments/drawing_3/artifacts/drawing.png",
+   "synthetic_image": true,
+   "made_by": "code"
+  },
+  "entities": [
+   {
+    "id": "terrain_1",
+    "type": "terrain",
+    "center_m": [
+     40.0,
+     30.0,
+     0.0
+    ],
+    "size_m": [
+     80.0,
+     60.0,
+     1.0
+    ],
+    "material_type": "grass",
+    "drawing_color": "paper",
+    "description": "Ground covering the declared world.",
+    "provenance": {
+     "geometry": "declared world size"
+    }
+   },
+   {
+    "id": "river_1",
+    "type": "river",
+    "center_m": [
+     41.32,
+     30.0,
+     0.0
+    ],
+    "size_m": [
+     7.2,
+     60.0,
+     0.2
+    ],
+    "material_type": "water",
+    "drawing_color": "blue",
+    "description": "",
+    "provenance": {
+     "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; median per-row extents (straight approximation)"
+    }
+   },
+   {
+    "id": "bridge_1",
+    "type": "bridge",
+    "center_m": [
+     41.16,
+     26.36,
+     0.0
+    ],
+    "size_m": [
+     14.812,
+     3.058,
+     0.4
+    ],
+    "material_type": "wood",
+    "drawing_color": "tan",
+    "description": "",
+    "yaw_deg": -6.04,
+    "provenance": {
+     "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; min-area rectangle"
+    }
+   },
+   {
+    "id": "house_1",
+    "type": "house",
+    "center_m": [
+     65.64,
+     11.88,
+     0.0
+    ],
+    "size_m": [
+     10.0,
+     11.12,
+     3.0
+    ],
+    "material_type": "brick",
+    "drawing_color": "yellow",
+    "description": "",
+    "provenance": {
+     "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox incl. roof",
+     "height": "app default 3 m"
+    }
+   },
+   {
+    "id": "forest_1",
+    "type": "forest",
+    "center_m": [
+     13.44,
+     13.28,
+     0.0
+    ],
+    "size_m": [
+     15.36,
+     11.68,
+     6.0
+    ],
+    "material_type": "grass",
+    "drawing_color": "green",
+    "description": "",
+    "provenance": {
+     "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; union of forest + tree masks",
+     "trees": "5 drawn trees placed at their mask centers"
+    },
+    "tree_points_m": [
+     [
+      19.214,
+      14.985
+     ],
+     [
+      7.59,
+      16.185
+     ],
+     [
+      9.586,
+      10.984
+     ],
+     [
+      12.798,
+      16.583
+     ],
+     [
+      15.991,
+      9.387
+     ]
+    ]
+   },
+   {
+    "id": "rock_1",
+    "type": "rock",
+    "center_m": [
+     23.76,
+     45.24,
+     0.0
+    ],
+    "size_m": [
+     5.12,
+     4.88,
+     1.6
+    ],
+    "material_type": "stone",
+    "drawing_color": "",
+    "description": "",
+    "provenance": {
+     "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox",
+     "height": "app default"
+    }
+   },
+   {
+    "id": "rock_2",
+    "type": "rock",
+    "center_m": [
+     26.32,
+     37.92,
+     0.0
+    ],
+    "size_m": [
+     3.52,
+     4.0,
+     1.6
+    ],
+    "material_type": "stone",
+    "drawing_color": "",
+    "description": "",
+    "provenance": {
+     "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox",
+     "height": "app default"
+    }
+   },
+   {
+    "id": "rock_3",
+    "type": "rock",
+    "center_m": [
+     31.2,
+     42.44,
+     0.0
+    ],
+    "size_m": [
+     3.84,
+     3.76,
+     1.6
+    ],
+    "material_type": "stone",
+    "drawing_color": "",
+    "description": "",
+    "provenance": {
+     "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox",
+     "height": "app default"
+    }
+   },
+   {
+    "id": "lake_1",
+    "type": "lake",
+    "center_m": [
+     67.32,
+     44.84,
+     0.0
+    ],
+    "size_m": [
+     15.44,
+     11.44,
+     0.2
+    ],
+    "material_type": "water",
+    "drawing_color": "",
+    "description": "",
+    "provenance": {
+     "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox",
+     "height": "app default"
+    }
+   },
+   {
+    "id": "tower_1",
+    "type": "tower",
+    "center_m": [
+     52.84,
+     40.88,
+     0.0
+    ],
+    "size_m": [
+     5.68,
+     8.32,
+     7.0
+    ],
+    "material_type": "stone",
+    "drawing_color": "",
+    "description": "",
+    "provenance": {
+     "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox",
+     "height": "app default"
+    }
+   },
+   {
+    "id": "hill_1",
+    "type": "hill",
+    "center_m": [
+     15.24,
+     37.64,
+     0.0
+    ],
+    "size_m": [
+     17.2,
+     13.2,
+     3.0
+    ],
+    "material_type": "grass",
+    "drawing_color": "",
+    "description": "",
+    "provenance": {
+     "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox",
+     "height": "0.3 x footprint (app rule)"
+    }
+   },
+   {
+    "id": "fence_1",
+    "type": "fence",
+    "center_m": [
+     65.16,
+     19.992,
+     0.0
+    ],
+    "size_m": [
+     13.84,
+     0.3,
+     1.0
+    ],
+    "path_m": [
+     [
+      58.24,
+      19.995
+     ],
+     [
+      72.08,
+      19.989
+     ]
+    ],
+    "material_type": "wood",
+    "drawing_color": "gray",
+    "description": "",
+    "provenance": {
+     "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; dashes joined, line fit; collinear pieces merged"
+    }
+   },
+   {
+    "id": "fence_2",
+    "type": "fence",
+    "center_m": [
+     58.591,
+     12.48,
+     0.0
+    ],
+    "size_m": [
+     1.049,
+     15.796,
+     1.0
+    ],
+    "path_m": [
+     [
+      58.067,
+      4.582
+     ],
+     [
+      59.116,
+      20.378
+     ]
+    ],
+    "material_type": "wood",
+    "drawing_color": "gray",
+    "description": "",
+    "provenance": {
+     "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; dashes joined, line fit"
+    }
+   },
+   {
+    "id": "road_1",
+    "type": "road",
+    "center_m": [
+     57.12,
+     22.16,
+     0.0
+    ],
+    "size_m": [
+     13.6,
+     8.8,
+     0.04
+    ],
+    "path_m": [
+     [
+      50.32,
+      26.16
+     ],
+     [
+      52.08,
+      26.56
+     ],
+     [
+      54.88,
+      26.4
+     ],
+     [
+      60.8,
+      24.0
+     ],
+     [
+      63.92,
+      17.76
+     ]
+    ],
+    "width_m": 1.695,
+    "material_type": "mud",
+    "drawing_color": "brown",
+    "description": "",
+    "provenance": {
+     "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; skeleton centerline"
+    }
+   }
+  ],
+  "route_m": [
+   [
+    3.28,
+    30.4
+   ],
+   [
+    12.88,
+    28.72
+   ],
+   [
+    23.52,
+    27.2
+   ],
+   [
+    34.88,
+    26.88
+   ],
+   [
+    48.16,
+    25.84
+   ],
+   [
+    55.2,
+    30.4
+   ],
+   [
+    57.6,
+    37.6
+   ],
+   [
+    60.8,
+    51.12
+   ]
+  ]
+ },
+ "source": "unreal/SketchWorld/Content/Scenes/drawing_3.json",
+ "file_sha256": "caec28b47c857dd8300a3bada2981df159a3ba36c20e1f8caed5e7d5af882b1e"
+}

@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Fast Python tests",
+      "description": "Run the per-folder unit tests (~8 s) after the agent edits Python code in the app, experiments or scripts. Unreal/RL runs are intentionally excluded.",
+      "trigger": "PostFileSave",
+      "matcher": "(apps|experiments|scripts)[\\\\/].*\\.py$",
+      "action": { "type": "command", "command": "python scripts/kiro_checks.py --tests" },
+      "timeout": 120
+    }
+  ]
+}

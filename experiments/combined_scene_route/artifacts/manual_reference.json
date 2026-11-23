@@ -1,0 +1,56 @@
+{
+  "source": "Human visual annotation of generated input, before inference",
+  "exact_ground_truth": false,
+  "supplied_to_model": false,
+  "expected_world_size_m": [
+    50,
+    30
+  ],
+  "objects": [
+    {
+      "type": "forest",
+      "bbox_image_px": [
+        110,
+        182,
+        456,
+        501
+      ]
+    },
+    {
+      "type": "river",
+      "bbox_image_px": [
+        607,
+        129,
+        849,
+        970
+      ]
+    },
+    {
+      "type": "bridge",
+      "bbox_image_px": [
+        566,
+        573,
+        903,
+        642
+      ]
+    },
+    {
+      "type": "house",
+      "bbox_image_px": [
+        1203,
+        206,
+        1420,
+        391
+      ]
+    },
+    {
+      "type": "road",
+      "bbox_image_px": [
+        898,
+        381,
+        1325,
+        609
+      ]
+    }
+  ]
+}

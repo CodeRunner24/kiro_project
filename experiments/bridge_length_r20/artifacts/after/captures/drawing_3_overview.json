@@ -1,0 +1,98 @@
+{
+ "case": "drawing_3",
+ "scene": "experiments/bridge_length_r20/artifacts/after/scenes/draw_drawing_3.json",
+ "scene_sha256": "c958c62cc0a10b021386ccf251a6965f974812c7b0e0fd99435fe8c62d15f44c",
+ "scene_revision": 1,
+ "view": "overview",
+ "sync": {
+  "applied": {
+   "success": true,
+   "error": "",
+   "created": 0,
+   "updated": 7,
+   "unchanged": 0,
+   "removed": 1,
+   "revision": 2,
+   "entity_count": 7
+  },
+  "verified": true,
+  "missing": [],
+  "extra": [],
+  "summary": {
+   "revision": 2,
+   "entities": [
+    {
+     "id": "bridge_1",
+     "actor_name": "SketchEntity_2",
+     "label": "bridge_1"
+    },
+    {
+     "id": "forest_1",
+     "actor_name": "SketchEntity_5",
+     "label": "forest_1"
+    },
+    {
+     "id": "house_1",
+     "actor_name": "SketchEntity_3",
+     "label": "house_1"
+    },
+    {
+     "id": "lake_1",
+     "actor_name": "SketchEntity_6",
+     "label": "lake_1"
+    },
+    {
+     "id": "river_1",
+     "actor_name": "SketchEntity_1",
+     "label": "river_1"
+    },
+    {
+     "id": "road_1",
+     "actor_name": "SketchEntity_7",
+     "label": "road_1"
+    },
+    {
+     "id": "terrain_1",
+     "actor_name": "SketchEntity_0",
+     "label": "terrain_1"
+    }
+   ]
+  },
+  "scene_revision": 1,
+  "wall_s": 4.173
+ },
+ "check": {
+  "shows_world": true,
+  "method": "sync_document",
+  "editor_document_revision": 2,
+  "editor_entity_ids": [
+   "bridge_1",
+   "forest_1",
+   "house_1",
+   "lake_1",
+   "river_1",
+   "road_1",
+   "terrain_1"
+  ],
+  "reason": ""
+ },
+ "capture": {
+  "path": "experiments/bridge_length_r20/artifacts/after/captures/drawing_3_overview.png",
+  "sha256": "d74a20809d82be95efd80a56c221a9f585ae1771edcbe8d650c7ff6185cefa7d",
+  "view": "overview",
+  "bytes": 1253031,
+  "mime": "image/png",
+  "camera_location": {
+   "x": 4000,
+   "y": 3000,
+   "z": 8000
+  },
+  "camera_rotation": {
+   "pitch": -90,
+   "yaw": -90,
+   "roll": 0
+  },
+  "camera_fov": 90
+ },
+ "wall_s": 5.3
+}

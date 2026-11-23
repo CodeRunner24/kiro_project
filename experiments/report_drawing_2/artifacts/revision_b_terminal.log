@@ -1,0 +1,8 @@
+create_world 1
+record_manual_edit {"house_1": {"material_type": "stone"}}
+1_drawing_a [{"controller": "ppo", "result": "success", "simulation_s": 10.0, "floor_sequence": ["terrain_1", "bridge_1", "terrain_1"], "final_position_m": [48.0, 26.768, 0.901], "crossed": true}, {"controller": "reactive", "result": "success", "simulation_s": 10.0, "floor_sequence": ["terrain_1", "bridge_1", "
+apply_patch_from_drawing_b {"updated": [{"id": "river_1", "changes": {"size_m": {"before": [6.78, 40.0, 0.2], "after": [18.72, 40.0, 0.2]}}}], "unchanged": ["terrain_1", "bridge_1", "house_1", "house_2", "forest_1", "road_1"], "bridge_checks_after": [{"bridge": "bridge_1", "river": "river_1", "bridge_length_m": 13.541, "river
+2_drawing_b_wide_river [{"controller": "ppo", "result": "fall", "simulation_s": 3.733, "floor_sequence": ["terrain_1"], "final_position_m": [18.66, 15.35, -0.899], "crossed": false}, {"controller": "reactive", "result": "fall", "simulation_s": 3.733, "floor_sequence": ["terrain_1"], "final_position_m": [18.761, 14.773, -1
+fix_bridge {"updated": [{"id": "bridge_1", "changes": {"size_m": {"before": [13.541, 2.28, 0.4], "after": [24.5, 2.28, 0.4]}}}], "bridge_checks_after": [{"bridge": "bridge_1", "river": "river_1", "bridge_length_m": 24.5, "river_width_m": 18.72, "west_end_over_land_m": 3.28, "east_end_over_land_m": 2.5, "reache
+3_bridge_fixed [{"controller": "ppo", "result": "success", "simulation_s": 10.0, "floor_sequence": ["terrain_1", "bridge_1", "terrain_1"], "final_position_m": [47.826, 26.722, 0.901], "crossed": true}, {"controller": "reactive", "result": "success", "simulation_s": 10.0, "floor_sequence": ["terrain_1", "bridge_1",
+final_house_material "stone"

@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "checks": {
+    "english_labels": true,
+    "no_reflex_badge": true,
+    "center_at_least_900px": true,
+    "inspector_polyline_and_polygon": true,
+    "confirmation_clicked": true,
+    "variant_card_selected": true,
+    "render_image_loaded": true,
+    "render_scene_has_chosen_looks": true,
+    "badge_r1": true,
+    "editor_image_loaded": true,
+    "editor_verified": true,
+    "ambiguity_shown": true,
+    "choices_listed_as_kept": true,
+    "two_badges": true,
+    "tr_toggle": true
+  },
+  "page_errors": [],
+  "interpret_s": 1.5,
+  "center_px": 916,
+  "inspector_river": [
+    "curved river: centerline polyline, 10 points, width 6.00 m (schema 3)",
+    "",
+    "provenance: geometry: cv: per-row centerline polyline, constant width (median)"
+  ],
+  "flagged_before": "forest_1 |  | forest |  | green area without drawn trees: forest, meadow or lawn? |  | Confirm | change type | Delete",
+  "session": "7f926d6be5",
+  "render_s": 23.6,
+  "render_scene_looks": {
+    "terrain_1": "autumn",
+    "forest_1": "pine"
+  },
+  "playtest_r1_s": 15.6,
+  "editor_reachable": true,
+  "editor_s": 1.5,
+  "editor_note": "Unreal Editor viewport capture (engine render) — r1 · verified=True · 0 missing, 0 extra · sync 0.185 s · sha256 fcfc45e687a0",
+  "revision_s": 1.5,
+  "ambiguous_list": "No ambiguous matches.",
+  "kept": "Kept as your choices/edits: terrain_1.variant (user_choice), forest_1.variant (user_choice)",
+  "playtest_r2_s": 15.6,
+  "timeline": [
+    "r1  PPO crossed 10/10 · ref crossed 10/10",
+    "r2  PPO crossed 10/10 · ref crossed 10/10"
+  ],
+  "total_s": 87.3
+}

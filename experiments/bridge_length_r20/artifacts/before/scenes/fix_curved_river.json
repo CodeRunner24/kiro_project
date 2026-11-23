@@ -1,0 +1,171 @@
+{
+ "schema_version": 3,
+ "scene_revision": 1,
+ "base_revision": 0,
+ "units": "meters",
+ "world_size_m": [
+  60.0,
+  40.0
+ ],
+ "scale_source": "fixture",
+ "original_prompt": "",
+ "description": "Contract v3 fixture (R-12): hand-written S-curve river with one constant width; bridge over the straight section at y 26..32. Not extracted from a drawing.",
+ "entities": [
+  {
+   "id": "terrain_1",
+   "type": "terrain",
+   "center_m": [
+    30.0,
+    20.0,
+    0.0
+   ],
+   "size_m": [
+    60.0,
+    40.0,
+    1.0
+   ],
+   "material_type": "grass",
+   "description": "Ground covering the declared world."
+  },
+  {
+   "id": "river_1",
+   "type": "river",
+   "center_m": [
+    30.5,
+    20.0,
+    0.0
+   ],
+   "size_m": [
+    17.0,
+    40.0,
+    0.2
+   ],
+   "material_type": "water",
+   "drawing_color": "blue",
+   "description": "S-curve river; center_m/size_m are the bounding box of path_m plus width_m.",
+   "path_m": [
+    [
+     30.0,
+     0.0
+    ],
+    [
+     27.0,
+     6.0
+    ],
+    [
+     25.0,
+     12.0
+    ],
+    [
+     28.0,
+     19.0
+    ],
+    [
+     34.0,
+     24.0
+    ],
+    [
+     36.0,
+     26.0
+    ],
+    [
+     36.0,
+     32.0
+    ],
+    [
+     33.0,
+     40.0
+    ]
+   ],
+   "width_m": 6.0
+  },
+  {
+   "id": "bridge_1",
+   "type": "bridge",
+   "center_m": [
+    36.0,
+    29.0,
+    0.0
+   ],
+   "size_m": [
+    12.0,
+    3.0,
+    0.4
+   ],
+   "material_type": "wood",
+   "drawing_color": "tan",
+   "description": "Wooden bridge across the straight river section; 3 m over land on each bank.",
+   "yaw_deg": 0.0
+  },
+  {
+   "id": "house_1",
+   "type": "house",
+   "center_m": [
+    50.0,
+    10.0,
+    0.0
+   ],
+   "size_m": [
+    6.0,
+    6.0,
+    3.0
+   ],
+   "material_type": "brick",
+   "drawing_color": "yellow",
+   "description": "Small house on the east bank."
+  },
+  {
+   "id": "forest_1",
+   "type": "forest",
+   "center_m": [
+    10.0,
+    10.0,
+    0.0
+   ],
+   "size_m": [
+    10.0,
+    8.0,
+    6.0
+   ],
+   "material_type": "grass",
+   "drawing_color": "green",
+   "description": "Small forest on the west bank.",
+   "tree_points_m": [
+    [
+     7.0,
+     8.0
+    ],
+    [
+     11.0,
+     12.0
+    ],
+    [
+     13.0,
+     9.0
+    ]
+   ]
+  }
+ ],
+ "route_m": [
+  [
+   12.0,
+   29.0
+  ],
+  [
+   24.0,
+   29.0
+  ],
+  [
+   30.0,
+   29.0
+  ],
+  [
+   42.0,
+   29.0
+  ],
+  [
+   50.0,
+   29.0
+  ]
+ ]
+}

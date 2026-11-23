@@ -1,0 +1,12 @@
+{
+  "model_load_s": 21.29,
+  "set_image_s": 8.651,
+  "prompts": {
+    "house": 1.977,
+    "bridge": 0.089,
+    "forest": 0.083,
+    "river": 0.082,
+    "road": 0.085
+  },
+  "peak_cuda_allocated_mb": 4494.8
+}

@@ -1,0 +1,194 @@
+[
+  {
+    "case": "drawing_a",
+    "model_world_size_m": [
+      50,
+      30
+    ],
+    "dimension_text": "WORLD: 50 m x 30 m",
+    "selected_world_size_m": [
+      50,
+      30
+    ],
+    "scale_source": "image_dimension_note",
+    "map_frame_px": [
+      80,
+      120,
+      1080,
+      720
+    ],
+    "extracted_boxes_px": {
+      "terrain": [
+        80,
+        120,
+        1080,
+        720
+      ],
+      "river": [
+        520,
+        120,
+        640,
+        720
+      ],
+      "house": [
+        840,
+        210,
+        920,
+        270
+      ],
+      "bridge": [
+        490,
+        400,
+        670,
+        440
+      ]
+    },
+    "model_objects": [
+      {
+        "type": "terrain",
+        "drawing_color": "green",
+        "material_type": "grass",
+        "description": "Large green grassy area",
+        "bbox": [
+          105,
+          69,
+          894,
+          854
+        ]
+      },
+      {
+        "type": "river",
+        "drawing_color": "blue",
+        "material_type": "water",
+        "description": "A vertical blue river running through the center",
+        "bbox": [
+          441,
+          105,
+          558,
+          854
+        ]
+      },
+      {
+        "type": "bridge",
+        "drawing_color": "orange",
+        "material_type": "wood",
+        "description": "A small wooden bridge crossing the river",
+        "bbox": [
+          422,
+          376,
+          577,
+          424
+        ]
+      },
+      {
+        "type": "house",
+        "drawing_color": "orange",
+        "material_type": "brick",
+        "description": "A small orange house in the upper right quadrant",
+        "bbox": [
+          720,
+          201,
+          798,
+          278
+        ]
+      }
+    ],
+    "model_bridge_spans_river": true
+  },
+  {
+    "case": "drawing_b",
+    "model_world_size_m": [
+      50,
+      30
+    ],
+    "dimension_text": "WORLD: 50 m x 30 m",
+    "selected_world_size_m": [
+      50,
+      30
+    ],
+    "scale_source": "image_dimension_note",
+    "map_frame_px": [
+      80,
+      120,
+      1080,
+      720
+    ],
+    "extracted_boxes_px": {
+      "terrain": [
+        80,
+        120,
+        1080,
+        720
+      ],
+      "river": [
+        440,
+        120,
+        720,
+        720
+      ],
+      "house": [
+        840,
+        210,
+        920,
+        270
+      ],
+      "bridge": [
+        490,
+        400,
+        670,
+        440
+      ]
+    },
+    "model_objects": [
+      {
+        "type": "terrain",
+        "drawing_color": "green",
+        "material_type": "grass",
+        "description": "Grassy land on both sides of the river",
+        "bbox": [
+          68,
+          101,
+          932,
+          858
+        ]
+      },
+      {
+        "type": "river",
+        "drawing_color": "blue",
+        "material_type": "water",
+        "description": "A blue river running vertically through the center",
+        "bbox": [
+          381,
+          101,
+          619,
+          858
+        ]
+      },
+      {
+        "type": "bridge",
+        "drawing_color": "orange",
+        "material_type": "wood",
+        "description": "A wooden bridge crossing the river",
+        "bbox": [
+          421,
+          383,
+          578,
+          415
+        ]
+      },
+      {
+        "type": "house",
+        "drawing_color": "orange",
+        "material_type": "brick",
+        "description": "A small brick structure on the right side",
+        "bbox": [
+          721,
+          201,
+          798,
+          258
+        ]
+      }
+    ],
+    "model_bridge_spans_river": true
+  }
+]

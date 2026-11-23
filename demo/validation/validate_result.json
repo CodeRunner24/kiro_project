@@ -1,0 +1,1520 @@
+{
+ "requirement": "R-27, R-29",
+ "ok": true,
+ "date": "2026-11-22 22:00:12",
+ "url": "http://127.0.0.1:8790/kiro_project/",
+ "port": 8790,
+ "browser": "Playwright Chromium 151.0.7922.34 (headless, new browser + new context, no storage)",
+ "viewport": [
+  1600,
+  1000
+ ],
+ "built_from_commit": "44e502ee9f0d966e74292a7baeb2b55e929cafe2",
+ "banner": "Recorded demo: results from real runs, run IDs shown. Timestamps inside the run files: 2026-11-18, 2026-11-19 and 2026-11-20. Files without one were recorded on or before the date of the commit that added them (2026-11-19, 2026-11-21 and 2026-11-22).",
+ "checks_passed": 345,
+ "checks_total": 345,
+ "checks": {
+  "banner_starts_with_recorded_demo": true,
+  "banner_matches_data": true,
+  "stepper_has_all_steps": true,
+  "four_bulbs": true,
+  "run_it_link": true,
+  "wall_background": true,
+  "display_font_on_title": true,
+  "display_font_loaded": true,
+  "body_font_plain": true,
+  "draw.active_is_this_step": true,
+  "draw.bulb_is_stage": true,
+  "draw.images_present": true,
+  "draw.images_loaded": true,
+  "draw.results_present": true,
+  "draw.every_result_has_run_id": true,
+  "draw.every_result_links_to_github": true,
+  "draw.result_id_label_and_date_wording": true,
+  "draw.videos_http_200_full_size": true,
+  "draw.videos_have_poster_and_controls": true,
+  "draw.videos_decode_when_supported": true,
+  "draw.bubble_matches_data": true,
+  "draw.gauge_matches_data": true,
+  "draw.monster_state": true,
+  "draw.one_primary_visible": true,
+  "draw.lab_notes_closed": true,
+  "draw.results_in_lab_notes": true,
+  "draw.thumbs_cover_artifacts": true,
+  "draw.fits_one_screen": true,
+  "draw.contrast_aa": true,
+  "gallery.active_is_this_step": true,
+  "gallery.bulb_is_stage": true,
+  "gallery.images_present": true,
+  "gallery.images_loaded": true,
+  "gallery.results_present": true,
+  "gallery.every_result_has_run_id": true,
+  "gallery.every_result_links_to_github": true,
+  "gallery.result_id_label_and_date_wording": true,
+  "gallery.videos_http_200_full_size": true,
+  "gallery.videos_have_poster_and_controls": true,
+  "gallery.videos_decode_when_supported": true,
+  "gallery.bubble_matches_data": true,
+  "gallery.gauge_matches_data": true,
+  "gallery.monster_state": true,
+  "gallery.one_primary_visible": true,
+  "gallery.lab_notes_closed": true,
+  "gallery.results_in_lab_notes": true,
+  "gallery.thumbs_cover_artifacts": true,
+  "gallery.fits_one_screen": true,
+  "gallery.contrast_aa": true,
+  "interpret.active_is_this_step": true,
+  "interpret.bulb_is_stage": true,
+  "interpret.images_present": true,
+  "interpret.images_loaded": true,
+  "interpret.results_present": true,
+  "interpret.every_result_has_run_id": true,
+  "interpret.every_result_links_to_github": true,
+  "interpret.result_id_label_and_date_wording": true,
+  "interpret.videos_http_200_full_size": true,
+  "interpret.videos_have_poster_and_controls": true,
+  "interpret.videos_decode_when_supported": true,
+  "interpret.bubble_matches_data": true,
+  "interpret.gauge_matches_data": true,
+  "interpret.monster_state": true,
+  "interpret.one_primary_visible": true,
+  "interpret.lab_notes_closed": true,
+  "interpret.results_in_lab_notes": true,
+  "interpret.thumbs_cover_artifacts": true,
+  "interpret.fits_one_screen": true,
+  "interpret.contrast_aa": true,
+  "confirm.active_is_this_step": true,
+  "confirm.bulb_is_stage": true,
+  "confirm.images_present": true,
+  "confirm.images_loaded": true,
+  "confirm.results_present": true,
+  "confirm.every_result_has_run_id": true,
+  "confirm.every_result_links_to_github": true,
+  "confirm.result_id_label_and_date_wording": true,
+  "confirm.videos_http_200_full_size": true,
+  "confirm.videos_have_poster_and_controls": true,
+  "confirm.videos_decode_when_supported": true,
+  "confirm.bubble_matches_data": true,
+  "confirm.gauge_matches_data": true,
+  "confirm.monster_state": true,
+  "confirm.one_primary_visible": true,
+  "confirm.lab_notes_closed": true,
+  "confirm.results_in_lab_notes": true,
+  "confirm.thumbs_cover_artifacts": true,
+  "confirm.fits_one_screen": true,
+  "confirm.contrast_aa": true,
+  "world.active_is_this_step": true,
+  "world.bulb_is_stage": true,
+  "world.images_present": true,
+  "world.images_loaded": true,
+  "world.results_present": true,
+  "world.every_result_has_run_id": true,
+  "world.every_result_links_to_github": true,
+  "world.result_id_label_and_date_wording": true,
+  "world.videos_http_200_full_size": true,
+  "world.videos_have_poster_and_controls": true,
+  "world.videos_decode_when_supported": true,
+  "world.bubble_matches_data": true,
+  "world.gauge_matches_data": true,
+  "world.monster_state": true,
+  "world.one_primary_visible": true,
+  "world.lab_notes_closed": true,
+  "world.results_in_lab_notes": true,
+  "world.thumbs_cover_artifacts": true,
+  "world.fits_one_screen": true,
+  "world.contrast_aa": true,
+  "paper.active_is_this_step": true,
+  "paper.bulb_is_stage": true,
+  "paper.images_present": true,
+  "paper.images_loaded": true,
+  "paper.results_present": true,
+  "paper.every_result_has_run_id": true,
+  "paper.every_result_links_to_github": true,
+  "paper.result_id_label_and_date_wording": true,
+  "paper.videos_http_200_full_size": true,
+  "paper.videos_have_poster_and_controls": true,
+  "paper.videos_decode_when_supported": true,
+  "paper.bubble_matches_data": true,
+  "paper.gauge_matches_data": true,
+  "paper.monster_state": true,
+  "paper.one_primary_visible": true,
+  "paper.lab_notes_closed": true,
+  "paper.results_in_lab_notes": true,
+  "paper.thumbs_cover_artifacts": true,
+  "paper.fits_one_screen": true,
+  "paper.contrast_aa": true,
+  "kiroween.active_is_this_step": true,
+  "kiroween.bulb_is_stage": true,
+  "kiroween.images_present": true,
+  "kiroween.images_loaded": true,
+  "kiroween.results_present": true,
+  "kiroween.every_result_has_run_id": true,
+  "kiroween.every_result_links_to_github": true,
+  "kiroween.result_id_label_and_date_wording": true,
+  "kiroween.videos_http_200_full_size": true,
+  "kiroween.videos_have_poster_and_controls": true,
+  "kiroween.videos_decode_when_supported": true,
+  "kiroween.bubble_matches_data": true,
+  "kiroween.gauge_matches_data": true,
+  "kiroween.monster_state": true,
+  "kiroween.one_primary_visible": true,
+  "kiroween.lab_notes_closed": true,
+  "kiroween.results_in_lab_notes": true,
+  "kiroween.thumbs_cover_artifacts": true,
+  "kiroween.fits_one_screen": true,
+  "kiroween.contrast_aa": true,
+  "playtest.active_is_this_step": true,
+  "playtest.bulb_is_stage": true,
+  "playtest.images_present": true,
+  "playtest.images_loaded": true,
+  "playtest.results_present": true,
+  "playtest.every_result_has_run_id": true,
+  "playtest.every_result_links_to_github": true,
+  "playtest.result_id_label_and_date_wording": true,
+  "playtest.videos_http_200_full_size": true,
+  "playtest.videos_have_poster_and_controls": true,
+  "playtest.videos_decode_when_supported": true,
+  "playtest.bubble_matches_data": true,
+  "playtest.gauge_matches_data": true,
+  "playtest.monster_state": true,
+  "playtest.one_primary_visible": true,
+  "playtest.lab_notes_closed": true,
+  "playtest.results_in_lab_notes": true,
+  "playtest.thumbs_cover_artifacts": true,
+  "playtest.fits_one_screen": true,
+  "playtest.contrast_aa": true,
+  "revise.active_is_this_step": true,
+  "revise.bulb_is_stage": true,
+  "revise.images_present": true,
+  "revise.images_loaded": true,
+  "revise.results_present": true,
+  "revise.every_result_has_run_id": true,
+  "revise.every_result_links_to_github": true,
+  "revise.result_id_label_and_date_wording": true,
+  "revise.videos_http_200_full_size": true,
+  "revise.videos_have_poster_and_controls": true,
+  "revise.videos_decode_when_supported": true,
+  "revise.bubble_matches_data": true,
+  "revise.gauge_matches_data": true,
+  "revise.monster_state": true,
+  "revise.one_primary_visible": true,
+  "revise.lab_notes_closed": true,
+  "revise.results_in_lab_notes": true,
+  "revise.thumbs_cover_artifacts": true,
+  "revise.fits_one_screen": true,
+  "revise.contrast_aa": true,
+  "fall.active_is_this_step": true,
+  "fall.bulb_is_stage": true,
+  "fall.images_present": true,
+  "fall.images_loaded": true,
+  "fall.results_present": true,
+  "fall.every_result_has_run_id": true,
+  "fall.every_result_links_to_github": true,
+  "fall.result_id_label_and_date_wording": true,
+  "fall.videos_http_200_full_size": true,
+  "fall.videos_have_poster_and_controls": true,
+  "fall.videos_decode_when_supported": true,
+  "fall.bubble_matches_data": true,
+  "fall.gauge_matches_data": true,
+  "fall.monster_state": true,
+  "fall.one_primary_visible": true,
+  "fall.lab_notes_closed": true,
+  "fall.results_in_lab_notes": true,
+  "fall.thumbs_cover_artifacts": true,
+  "fall.fits_one_screen": true,
+  "fall.contrast_aa": true,
+  "fall.lab_notes_open_shows_every_chip": true,
+  "fall.contrast_aa_lab_notes_open": true,
+  "fall.lab_notes_close_again": true,
+  "ghosts.active_is_this_step": true,
+  "ghosts.bulb_is_stage": true,
+  "ghosts.images_present": true,
+  "ghosts.images_loaded": true,
+  "ghosts.results_present": true,
+  "ghosts.every_result_has_run_id": true,
+  "ghosts.every_result_links_to_github": true,
+  "ghosts.result_id_label_and_date_wording": true,
+  "ghosts.videos_http_200_full_size": true,
+  "ghosts.videos_have_poster_and_controls": true,
+  "ghosts.videos_decode_when_supported": true,
+  "ghosts.bubble_matches_data": true,
+  "ghosts.gauge_matches_data": true,
+  "ghosts.monster_state": true,
+  "ghosts.one_primary_visible": true,
+  "ghosts.lab_notes_closed": true,
+  "ghosts.results_in_lab_notes": true,
+  "ghosts.thumbs_cover_artifacts": true,
+  "ghosts.fits_one_screen": true,
+  "ghosts.contrast_aa": true,
+  "training.active_is_this_step": true,
+  "training.bulb_is_stage": true,
+  "training.images_present": true,
+  "training.images_loaded": true,
+  "training.results_present": true,
+  "training.every_result_has_run_id": true,
+  "training.every_result_links_to_github": true,
+  "training.result_id_label_and_date_wording": true,
+  "training.videos_http_200_full_size": true,
+  "training.videos_have_poster_and_controls": true,
+  "training.videos_decode_when_supported": true,
+  "training.bubble_matches_data": true,
+  "training.gauge_matches_data": true,
+  "training.monster_state": true,
+  "training.one_primary_visible": true,
+  "training.lab_notes_closed": true,
+  "training.results_in_lab_notes": true,
+  "training.thumbs_cover_artifacts": true,
+  "training.fits_one_screen": true,
+  "training.contrast_aa": true,
+  "race.active_is_this_step": true,
+  "race.bulb_is_stage": true,
+  "race.images_present": true,
+  "race.images_loaded": true,
+  "race.results_present": true,
+  "race.every_result_has_run_id": true,
+  "race.every_result_links_to_github": true,
+  "race.result_id_label_and_date_wording": true,
+  "race.videos_http_200_full_size": true,
+  "race.videos_have_poster_and_controls": true,
+  "race.videos_decode_when_supported": true,
+  "race.bubble_matches_data": true,
+  "race.gauge_matches_data": true,
+  "race.monster_state": true,
+  "race.one_primary_visible": true,
+  "race.lab_notes_closed": true,
+  "race.results_in_lab_notes": true,
+  "race.thumbs_cover_artifacts": true,
+  "race.fits_one_screen": true,
+  "race.contrast_aa": true,
+  "fix.active_is_this_step": true,
+  "fix.bulb_is_stage": true,
+  "fix.images_present": true,
+  "fix.images_loaded": true,
+  "fix.results_present": true,
+  "fix.every_result_has_run_id": true,
+  "fix.every_result_links_to_github": true,
+  "fix.result_id_label_and_date_wording": true,
+  "fix.videos_http_200_full_size": true,
+  "fix.videos_have_poster_and_controls": true,
+  "fix.videos_decode_when_supported": true,
+  "fix.bubble_matches_data": true,
+  "fix.gauge_matches_data": true,
+  "fix.monster_state": true,
+  "fix.one_primary_visible": true,
+  "fix.lab_notes_closed": true,
+  "fix.results_in_lab_notes": true,
+  "fix.thumbs_cover_artifacts": true,
+  "fix.fits_one_screen": true,
+  "fix.contrast_aa": true,
+  "retest.active_is_this_step": true,
+  "retest.bulb_is_stage": true,
+  "retest.images_present": true,
+  "retest.images_loaded": true,
+  "retest.results_present": true,
+  "retest.every_result_has_run_id": true,
+  "retest.every_result_links_to_github": true,
+  "retest.result_id_label_and_date_wording": true,
+  "retest.videos_http_200_full_size": true,
+  "retest.videos_have_poster_and_controls": true,
+  "retest.videos_decode_when_supported": true,
+  "retest.bubble_matches_data": true,
+  "retest.gauge_matches_data": true,
+  "retest.monster_state": true,
+  "retest.one_primary_visible": true,
+  "retest.lab_notes_closed": true,
+  "retest.results_in_lab_notes": true,
+  "retest.thumbs_cover_artifacts": true,
+  "retest.fits_one_screen": true,
+  "retest.contrast_aa": true,
+  "codex-mcp.active_is_this_step": true,
+  "codex-mcp.bulb_is_stage": true,
+  "codex-mcp.images_present": true,
+  "codex-mcp.images_loaded": true,
+  "codex-mcp.results_present": true,
+  "codex-mcp.every_result_has_run_id": true,
+  "codex-mcp.every_result_links_to_github": true,
+  "codex-mcp.result_id_label_and_date_wording": true,
+  "codex-mcp.videos_http_200_full_size": true,
+  "codex-mcp.videos_have_poster_and_controls": true,
+  "codex-mcp.videos_decode_when_supported": true,
+  "codex-mcp.bubble_matches_data": true,
+  "codex-mcp.gauge_matches_data": true,
+  "codex-mcp.monster_state": true,
+  "codex-mcp.one_primary_visible": true,
+  "codex-mcp.lab_notes_closed": true,
+  "codex-mcp.results_in_lab_notes": true,
+  "codex-mcp.thumbs_cover_artifacts": true,
+  "codex-mcp.fits_one_screen": true,
+  "codex-mcp.contrast_aa": true,
+  "codex-mcp.before_and_after_visible": true,
+  "codex-mcp.each_plot_has_its_own_run_id": true,
+  "codex-mcp.after_plot_zoom_opens_from_keyboard": true,
+  "next_walks_all_steps_in_order": true,
+  "next_hidden_and_run_it_primary_on_last_step": true,
+  "prev_goes_back": true,
+  "image_zoom_opens": true,
+  "image_zoom_closes": true,
+  "deep_link_opens_step": true,
+  "no_page_errors": true,
+  "no_console_errors": true,
+  "no_http_errors": true,
+  "no_failed_requests": true
+ },
+ "counts": {
+  "steps": 16,
+  "images": 67,
+  "results": 78,
+  "videos": 6
+ },
+ "h264_can_play_type": [
+  "probably"
+ ],
+ "h264_note": "canPlayType('video/mp4; codecs=\"avc1.42E01E\"') as reported by this browser ('' = cannot decode H.264: the page then shows the poster (contact sheet) and a download link). Recorded as-is.",
+ "steps": [
+  {
+   "n": 1,
+   "step": "draw",
+   "screenshot": "01_draw.png",
+   "images": 2,
+   "results": 2,
+   "videos": [],
+   "state": {
+    "bulbs_now": [
+     "bulb-draw"
+    ],
+    "bubble": "Zzz… Give me a map and pull the switch. This map was drawn by code, not by hand.",
+    "gauge": null,
+    "kn": [],
+    "monster": "monster-wrap mood-asleep hand-now eyes-off brain-off heart-off legs-off arms-off",
+    "tags": {
+     "part-brain": "ptag off",
+     "part-eyes": "ptag off",
+     "part-heart": "ptag off",
+     "part-hand": "ptag now",
+     "part-arms": "ptag off",
+     "part-legs": "ptag off"
+    },
+    "primaries": [
+     "next"
+    ],
+    "notes_expanded": "false",
+    "notes_hidden": true,
+    "results_outside_notes": 0,
+    "thumbs": 0,
+    "thumbs_visible": false,
+    "scroll_height": 1000
+   },
+   "contrast": {
+    "checked": 52,
+    "failing": 0,
+    "worst": []
+   },
+   "checks": {
+    "active_is_this_step": true,
+    "bulb_is_stage": true,
+    "images_present": true,
+    "images_loaded": true,
+    "results_present": true,
+    "every_result_has_run_id": true,
+    "every_result_links_to_github": true,
+    "result_id_label_and_date_wording": true,
+    "videos_http_200_full_size": true,
+    "videos_have_poster_and_controls": true,
+    "videos_decode_when_supported": true,
+    "bubble_matches_data": true,
+    "gauge_matches_data": true,
+    "monster_state": true,
+    "one_primary_visible": true,
+    "lab_notes_closed": true,
+    "results_in_lab_notes": true,
+    "thumbs_cover_artifacts": true,
+    "fits_one_screen": true,
+    "contrast_aa": true
+   }
+  },
+  {
+   "n": 2,
+   "step": "gallery",
+   "screenshot": "02_gallery.png",
+   "images": 8,
+   "results": 0,
+   "videos": [],
+   "state": {
+    "bulbs_now": [
+     "bulb-draw"
+    ],
+    "bubble": "Pick a map Switch between the recorded drawings and an Unreal render.",
+    "gauge": null,
+    "kn": [],
+    "monster": "monster-wrap mood-awake hand-on eyes-off brain-off heart-off legs-off arms-off",
+    "tags": {
+     "part-brain": "ptag off",
+     "part-eyes": "ptag off",
+     "part-heart": "ptag off",
+     "part-hand": "ptag on",
+     "part-arms": "ptag off",
+     "part-legs": "ptag off"
+    },
+    "primaries": [
+     "next"
+    ],
+    "notes_expanded": "false",
+    "notes_hidden": true,
+    "results_outside_notes": 0,
+    "thumbs": 6,
+    "thumbs_visible": true,
+    "scroll_height": 1000
+   },
+   "contrast": {
+    "checked": 53,
+    "failing": 0,
+    "worst": []
+   },
+   "checks": {
+    "active_is_this_step": true,
+    "bulb_is_stage": true,
+    "images_present": true,
+    "images_loaded": true,
+    "results_present": true,
+    "every_result_has_run_id": true,
+    "every_result_links_to_github": true,
+    "result_id_label_and_date_wording": true,
+    "videos_http_200_full_size": true,
+    "videos_have_poster_and_controls": true,
+    "videos_decode_when_supported": true,
+    "bubble_matches_data": true,
+    "gauge_matches_data": true,
+    "monster_state": true,
+    "one_primary_visible": true,
+    "lab_notes_closed": true,
+    "results_in_lab_notes": true,
+    "thumbs_cover_artifacts": true,
+    "fits_one_screen": true,
+    "contrast_aa": true
+   }
+  },
+  {
+   "n": 3,
+   "step": "interpret",
+   "screenshot": "03_interpret.png",
+   "images": 5,
+   "results": 7,
+   "videos": [],
+   "state": {
+    "bulbs_now": [
+     "bulb-life"
+    ],
+    "bubble": "I can see it! My eyes found 7 objects, and Gemma read the note “WORLD: 60 m x 40 m”.",
+    "gauge": null,
+    "kn": [],
+    "monster": "monster-wrap mood-awake hand-on eyes-now brain-now heart-off legs-off arms-off",
+    "tags": {
+     "part-brain": "ptag now",
+     "part-eyes": "ptag now",
+     "part-heart": "ptag off",
+     "part-hand": "ptag on",
+     "part-arms": "ptag off",
+     "part-legs": "ptag off"
+    },
+    "primaries": [
+     "next"
+    ],
+    "notes_expanded": "false",
+    "notes_hidden": true,
+    "results_outside_notes": 0,
+    "thumbs": 3,
+    "thumbs_visible": true,
+    "scroll_height": 1000
+   },
+   "contrast": {
+    "checked": 53,
+    "failing": 0,
+    "worst": []
+   },
+   "checks": {
+    "active_is_this_step": true,
+    "bulb_is_stage": true,
+    "images_present": true,
+    "images_loaded": true,
+    "results_present": true,
+    "every_result_has_run_id": true,
+    "every_result_links_to_github": true,
+    "result_id_label_and_date_wording": true,
+    "videos_http_200_full_size": true,
+    "videos_have_poster_and_controls": true,
+    "videos_decode_when_supported": true,
+    "bubble_matches_data": true,
+    "gauge_matches_data": true,
+    "monster_state": true,
+    "one_primary_visible": true,
+    "lab_notes_closed": true,
+    "results_in_lab_notes": true,
+    "thumbs_cover_artifacts": true,
+    "fits_one_screen": true,
+    "contrast_aa": true
+   }
+  },
+  {
+   "n": 4,
+   "step": "confirm",
+   "screenshot": "04_confirm.png",
+   "images": 7,
+   "results": 7,
+   "videos": [],
+   "state": {
+    "bulbs_now": [
+     "bulb-life"
+    ],
+    "bubble": "Before I build, I ask you. The bridge does not reach both banks. Proposed length: 23.484 m, stored as user_choice.",
+    "gauge": null,
+    "kn": [],
+    "monster": "monster-wrap mood-awake hand-on eyes-now brain-on heart-off legs-off arms-off",
+    "tags": {
+     "part-brain": "ptag on",
+     "part-eyes": "ptag now",
+     "part-heart": "ptag off",
+     "part-hand": "ptag on",
+     "part-arms": "ptag off",
+     "part-legs": "ptag off"
+    },
+    "primaries": [
+     "next"
+    ],
+    "notes_expanded": "false",
+    "notes_hidden": true,
+    "results_outside_notes": 0,
+    "thumbs": 5,
+    "thumbs_visible": true,
+    "scroll_height": 1000
+   },
+   "contrast": {
+    "checked": 53,
+    "failing": 0,
+    "worst": []
+   },
+   "checks": {
+    "active_is_this_step": true,
+    "bulb_is_stage": true,
+    "images_present": true,
+    "images_loaded": true,
+    "results_present": true,
+    "every_result_has_run_id": true,
+    "every_result_links_to_github": true,
+    "result_id_label_and_date_wording": true,
+    "videos_http_200_full_size": true,
+    "videos_have_poster_and_controls": true,
+    "videos_decode_when_supported": true,
+    "bubble_matches_data": true,
+    "gauge_matches_data": true,
+    "monster_state": true,
+    "one_primary_visible": true,
+    "lab_notes_closed": true,
+    "results_in_lab_notes": true,
+    "thumbs_cover_artifacts": true,
+    "fits_one_screen": true,
+    "contrast_aa": true
+   }
+  },
+  {
+   "n": 5,
+   "step": "world",
+   "screenshot": "05_world.png",
+   "images": 4,
+   "results": 4,
+   "videos": [],
+   "state": {
+    "bulbs_now": [
+     "bulb-life"
+    ],
+    "bubble": "My heart beats! Unreal built the world. The editor sync created 8 actors; labels match the IDs: yes.",
+    "gauge": null,
+    "kn": [],
+    "monster": "monster-wrap mood-awake hand-on eyes-on brain-on heart-now legs-off arms-off",
+    "tags": {
+     "part-brain": "ptag on",
+     "part-eyes": "ptag on",
+     "part-heart": "ptag now",
+     "part-hand": "ptag on",
+     "part-arms": "ptag off",
+     "part-legs": "ptag off"
+    },
+    "primaries": [
+     "next"
+    ],
+    "notes_expanded": "false",
+    "notes_hidden": true,
+    "results_outside_notes": 0,
+    "thumbs": 2,
+    "thumbs_visible": true,
+    "scroll_height": 1000
+   },
+   "contrast": {
+    "checked": 53,
+    "failing": 0,
+    "worst": []
+   },
+   "checks": {
+    "active_is_this_step": true,
+    "bulb_is_stage": true,
+    "images_present": true,
+    "images_loaded": true,
+    "results_present": true,
+    "every_result_has_run_id": true,
+    "every_result_links_to_github": true,
+    "result_id_label_and_date_wording": true,
+    "videos_http_200_full_size": true,
+    "videos_have_poster_and_controls": true,
+    "videos_decode_when_supported": true,
+    "bubble_matches_data": true,
+    "gauge_matches_data": true,
+    "monster_state": true,
+    "one_primary_visible": true,
+    "lab_notes_closed": true,
+    "results_in_lab_notes": true,
+    "thumbs_cover_artifacts": true,
+    "fits_one_screen": true,
+    "contrast_aa": true
+   }
+  },
+  {
+   "n": 6,
+   "step": "paper",
+   "screenshot": "06_paper.png",
+   "images": 4,
+   "results": 1,
+   "videos": [],
+   "state": {
+    "bulbs_now": [
+     "bulb-life"
+    ],
+    "bubble": "The tree stays Tree preserved across the drawing revision: yes.",
+    "gauge": null,
+    "kn": [],
+    "monster": "monster-wrap mood-awake hand-on eyes-now brain-on heart-now legs-off arms-off",
+    "tags": {
+     "part-brain": "ptag on",
+     "part-eyes": "ptag now",
+     "part-heart": "ptag now",
+     "part-hand": "ptag on",
+     "part-arms": "ptag off",
+     "part-legs": "ptag off"
+    },
+    "primaries": [
+     "next"
+    ],
+    "notes_expanded": "false",
+    "notes_hidden": true,
+    "results_outside_notes": 0,
+    "thumbs": 2,
+    "thumbs_visible": true,
+    "scroll_height": 1000
+   },
+   "contrast": {
+    "checked": 53,
+    "failing": 0,
+    "worst": []
+   },
+   "checks": {
+    "active_is_this_step": true,
+    "bulb_is_stage": true,
+    "images_present": true,
+    "images_loaded": true,
+    "results_present": true,
+    "every_result_has_run_id": true,
+    "every_result_links_to_github": true,
+    "result_id_label_and_date_wording": true,
+    "videos_http_200_full_size": true,
+    "videos_have_poster_and_controls": true,
+    "videos_decode_when_supported": true,
+    "bubble_matches_data": true,
+    "gauge_matches_data": true,
+    "monster_state": true,
+    "one_primary_visible": true,
+    "lab_notes_closed": true,
+    "results_in_lab_notes": true,
+    "thumbs_cover_artifacts": true,
+    "fits_one_screen": true,
+    "contrast_aa": true
+   }
+  },
+  {
+   "n": 7,
+   "step": "kiroween",
+   "screenshot": "07_kiroween.png",
+   "images": 5,
+   "results": 1,
+   "videos": [],
+   "state": {
+    "bulbs_now": [
+     "bulb-life"
+    ],
+    "bubble": "Moonrise The moon marker sets the world to night.",
+    "gauge": null,
+    "kn": [],
+    "monster": "monster-wrap mood-awake hand-on eyes-now brain-on heart-now legs-off arms-off",
+    "tags": {
+     "part-brain": "ptag on",
+     "part-eyes": "ptag now",
+     "part-heart": "ptag now",
+     "part-hand": "ptag on",
+     "part-arms": "ptag off",
+     "part-legs": "ptag off"
+    },
+    "primaries": [
+     "next"
+    ],
+    "notes_expanded": "false",
+    "notes_hidden": true,
+    "results_outside_notes": 0,
+    "thumbs": 3,
+    "thumbs_visible": true,
+    "scroll_height": 1000
+   },
+   "contrast": {
+    "checked": 53,
+    "failing": 0,
+    "worst": []
+   },
+   "checks": {
+    "active_is_this_step": true,
+    "bulb_is_stage": true,
+    "images_present": true,
+    "images_loaded": true,
+    "results_present": true,
+    "every_result_has_run_id": true,
+    "every_result_links_to_github": true,
+    "result_id_label_and_date_wording": true,
+    "videos_http_200_full_size": true,
+    "videos_have_poster_and_controls": true,
+    "videos_decode_when_supported": true,
+    "bubble_matches_data": true,
+    "gauge_matches_data": true,
+    "monster_state": true,
+    "one_primary_visible": true,
+    "lab_notes_closed": true,
+    "results_in_lab_notes": true,
+    "thumbs_cover_artifacts": true,
+    "fits_one_screen": true,
+    "contrast_aa": true
+   }
+  },
+  {
+   "n": 8,
+   "step": "playtest",
+   "screenshot": "08_playtest.png",
+   "images": 2,
+   "results": 6,
+   "videos": [],
+   "state": {
+    "bulbs_now": [
+     "bulb-test"
+    ],
+    "bubble": "First walk on the first world. Learned tester (PPO): success. Hand-written reference, not RL: success.",
+    "gauge": null,
+    "kn": [],
+    "monster": "monster-wrap mood-awake hand-on eyes-on brain-on heart-now legs-now arms-off",
+    "tags": {
+     "part-brain": "ptag on",
+     "part-eyes": "ptag on",
+     "part-heart": "ptag now",
+     "part-hand": "ptag on",
+     "part-arms": "ptag off",
+     "part-legs": "ptag now"
+    },
+    "primaries": [
+     "next"
+    ],
+    "notes_expanded": "false",
+    "notes_hidden": true,
+    "results_outside_notes": 0,
+    "thumbs": 0,
+    "thumbs_visible": false,
+    "scroll_height": 1000
+   },
+   "contrast": {
+    "checked": 53,
+    "failing": 0,
+    "worst": []
+   },
+   "checks": {
+    "active_is_this_step": true,
+    "bulb_is_stage": true,
+    "images_present": true,
+    "images_loaded": true,
+    "results_present": true,
+    "every_result_has_run_id": true,
+    "every_result_links_to_github": true,
+    "result_id_label_and_date_wording": true,
+    "videos_http_200_full_size": true,
+    "videos_have_poster_and_controls": true,
+    "videos_decode_when_supported": true,
+    "bubble_matches_data": true,
+    "gauge_matches_data": true,
+    "monster_state": true,
+    "one_primary_visible": true,
+    "lab_notes_closed": true,
+    "results_in_lab_notes": true,
+    "thumbs_cover_artifacts": true,
+    "fits_one_screen": true,
+    "contrast_aa": true
+   }
+  },
+  {
+   "n": 9,
+   "step": "revise",
+   "screenshot": "09_revise.png",
+   "images": 4,
+   "results": 7,
+   "videos": [],
+   "state": {
+    "bulbs_now": [
+     "bulb-test"
+    ],
+    "bubble": "You drew a wider river. River 6.78 m → 18.72 m. Does my old bridge still reach both banks? 2D precheck: no.",
+    "gauge": null,
+    "kn": [],
+    "monster": "monster-wrap mood-awake hand-on eyes-now brain-on heart-on legs-on arms-now",
+    "tags": {
+     "part-brain": "ptag on",
+     "part-eyes": "ptag now",
+     "part-heart": "ptag on",
+     "part-hand": "ptag on",
+     "part-arms": "ptag now",
+     "part-legs": "ptag on"
+    },
+    "primaries": [
+     "next"
+    ],
+    "notes_expanded": "false",
+    "notes_hidden": true,
+    "results_outside_notes": 0,
+    "thumbs": 3,
+    "thumbs_visible": true,
+    "scroll_height": 1000
+   },
+   "contrast": {
+    "checked": 54,
+    "failing": 0,
+    "worst": []
+   },
+   "checks": {
+    "active_is_this_step": true,
+    "bulb_is_stage": true,
+    "images_present": true,
+    "images_loaded": true,
+    "results_present": true,
+    "every_result_has_run_id": true,
+    "every_result_links_to_github": true,
+    "result_id_label_and_date_wording": true,
+    "videos_http_200_full_size": true,
+    "videos_have_poster_and_controls": true,
+    "videos_decode_when_supported": true,
+    "bubble_matches_data": true,
+    "gauge_matches_data": true,
+    "monster_state": true,
+    "one_primary_visible": true,
+    "lab_notes_closed": true,
+    "results_in_lab_notes": true,
+    "thumbs_cover_artifacts": true,
+    "fits_one_screen": true,
+    "contrast_aa": true
+   }
+  },
+  {
+   "n": 10,
+   "step": "fall",
+   "screenshot": "10_fall.png",
+   "images": 6,
+   "results": 14,
+   "videos": [
+    {
+     "src": "a/experiments/rl_video_character/artifacts/revb_r2_wide_river/revb_r2_wide_river.mp4",
+     "status": 200,
+     "bytes": 929424,
+     "expected_bytes": 929424,
+     "can_play_h264": "probably",
+     "poster": "a/experiments/rl_video_character/artifacts/revb_r2_wide_river/contact_sheet.png",
+     "preload": "metadata",
+     "controls": true,
+     "playback": {
+      "duration_s": 6.266667,
+      "width": 1280,
+      "height": 720,
+      "played_to_s": 0.526697
+     }
+    }
+   ],
+   "state": {
+    "bulbs_now": [
+     "bulb-test"
+    ],
+    "bubble": "The tester fell into the river. 0 of 10 walking runs crossed.",
+    "gauge": {
+     "k": "0",
+     "n": "10",
+     "gnum": "0 of 10"
+    },
+    "kn": [
+     [
+      "0/10",
+      "walking, learned tester (PPO)"
+     ],
+     [
+      "0/10",
+      "walking, hand-written reference, not RL"
+     ],
+     [
+      "6/10",
+      "with jumps, learned tester (PPO)"
+     ],
+     [
+      "5/10",
+      "with jumps, hand-written reference, not RL"
+     ]
+    ],
+    "monster": "monster-wrap mood-worried hand-on eyes-on brain-on heart-now legs-fail arms-on",
+    "tags": {
+     "part-brain": "ptag on",
+     "part-eyes": "ptag on",
+     "part-heart": "ptag now",
+     "part-hand": "ptag on",
+     "part-arms": "ptag on",
+     "part-legs": "ptag fail"
+    },
+    "primaries": [
+     "next"
+    ],
+    "notes_expanded": "false",
+    "notes_hidden": true,
+    "results_outside_notes": 0,
+    "thumbs": 4,
+    "thumbs_visible": true,
+    "scroll_height": 1000
+   },
+   "contrast": {
+    "checked": 65,
+    "failing": 0,
+    "worst": []
+   },
+   "contrast_lab_notes_open": {
+    "checked": 178,
+    "failing": 0,
+    "worst": []
+   },
+   "checks": {
+    "active_is_this_step": true,
+    "bulb_is_stage": true,
+    "images_present": true,
+    "images_loaded": true,
+    "results_present": true,
+    "every_result_has_run_id": true,
+    "every_result_links_to_github": true,
+    "result_id_label_and_date_wording": true,
+    "videos_http_200_full_size": true,
+    "videos_have_poster_and_controls": true,
+    "videos_decode_when_supported": true,
+    "bubble_matches_data": true,
+    "gauge_matches_data": true,
+    "monster_state": true,
+    "one_primary_visible": true,
+    "lab_notes_closed": true,
+    "results_in_lab_notes": true,
+    "thumbs_cover_artifacts": true,
+    "fits_one_screen": true,
+    "contrast_aa": true,
+    "lab_notes_open_shows_every_chip": true,
+    "contrast_aa_lab_notes_open": true,
+    "lab_notes_close_again": true
+   }
+  },
+  {
+   "n": 11,
+   "step": "ghosts",
+   "screenshot": "11_ghosts.png",
+   "images": 3,
+   "results": 2,
+   "videos": [
+    {
+     "src": "a/experiments/ghost_runners/artifacts/r2_ghosts/r2_ghosts.mp4",
+     "status": 200,
+     "bytes": 173336,
+     "expected_bytes": 173336,
+     "can_play_h264": "probably",
+     "poster": "a/experiments/ghost_runners/artifacts/r2_ghosts/contact_sheet.png",
+     "preload": "metadata",
+     "controls": true,
+     "playback": {
+      "duration_s": 12.2,
+      "width": 960,
+      "height": 720,
+      "played_to_s": 0.508636
+     }
+    },
+    {
+     "src": "a/experiments/ghost_runners/artifacts/r3_ghosts/r3_ghosts.mp4",
+     "status": 200,
+     "bytes": 175890,
+     "expected_bytes": 175890,
+     "can_play_h264": "probably",
+     "poster": "a/experiments/ghost_runners/artifacts/r3_ghosts/contact_sheet.png",
+     "preload": "metadata",
+     "controls": true,
+     "playback": {
+      "duration_s": 12.2,
+      "width": 960,
+      "height": 720,
+      "played_to_s": 0.520013
+     }
+    }
+   ],
+   "state": {
+    "bulbs_now": [
+     "bulb-test"
+    ],
+    "bubble": "Follow the footprints PPO before the fix: 6/10 runs, seed 0. After the fix: 10/10 runs, seed 0.",
+    "gauge": null,
+    "kn": [],
+    "monster": "monster-wrap mood-awake hand-on eyes-on brain-on heart-now legs-now arms-on",
+    "tags": {
+     "part-brain": "ptag on",
+     "part-eyes": "ptag on",
+     "part-heart": "ptag now",
+     "part-hand": "ptag on",
+     "part-arms": "ptag on",
+     "part-legs": "ptag now"
+    },
+    "primaries": [
+     "next"
+    ],
+    "notes_expanded": "false",
+    "notes_hidden": true,
+    "results_outside_notes": 0,
+    "thumbs": 2,
+    "thumbs_visible": true,
+    "scroll_height": 1000
+   },
+   "contrast": {
+    "checked": 55,
+    "failing": 0,
+    "worst": []
+   },
+   "checks": {
+    "active_is_this_step": true,
+    "bulb_is_stage": true,
+    "images_present": true,
+    "images_loaded": true,
+    "results_present": true,
+    "every_result_has_run_id": true,
+    "every_result_links_to_github": true,
+    "result_id_label_and_date_wording": true,
+    "videos_http_200_full_size": true,
+    "videos_have_poster_and_controls": true,
+    "videos_decode_when_supported": true,
+    "bubble_matches_data": true,
+    "gauge_matches_data": true,
+    "monster_state": true,
+    "one_primary_visible": true,
+    "lab_notes_closed": true,
+    "results_in_lab_notes": true,
+    "thumbs_cover_artifacts": true,
+    "fits_one_screen": true,
+    "contrast_aa": true
+   }
+  },
+  {
+   "n": 12,
+   "step": "training",
+   "screenshot": "12_training.png",
+   "images": 1,
+   "results": 1,
+   "videos": [
+    {
+     "src": "a/experiments/training_timelapse/artifacts/timelapse.mp4",
+     "status": 200,
+     "bytes": 7529905,
+     "expected_bytes": 7529905,
+     "can_play_h264": "probably",
+     "poster": "a/experiments/training_timelapse/artifacts/timelapse_sheet.png",
+     "preload": "metadata",
+     "controls": true,
+     "playback": {
+      "duration_s": 42.5,
+      "width": 960,
+      "height": 720,
+      "played_to_s": 0.528857
+     }
+    }
+   ],
+   "state": {
+    "bulbs_now": [
+     "bulb-test"
+    ],
+    "bubble": "See where it learned to jump Matched starts make the checkpoint runs comparable on this fixture.",
+    "gauge": null,
+    "kn": [],
+    "monster": "monster-wrap mood-awake hand-on eyes-on brain-on heart-now legs-now arms-on",
+    "tags": {
+     "part-brain": "ptag on",
+     "part-eyes": "ptag on",
+     "part-heart": "ptag now",
+     "part-hand": "ptag on",
+     "part-arms": "ptag on",
+     "part-legs": "ptag now"
+    },
+    "primaries": [
+     "next"
+    ],
+    "notes_expanded": "false",
+    "notes_hidden": true,
+    "results_outside_notes": 0,
+    "thumbs": 0,
+    "thumbs_visible": false,
+    "scroll_height": 1000
+   },
+   "contrast": {
+    "checked": 53,
+    "failing": 0,
+    "worst": []
+   },
+   "checks": {
+    "active_is_this_step": true,
+    "bulb_is_stage": true,
+    "images_present": true,
+    "images_loaded": true,
+    "results_present": true,
+    "every_result_has_run_id": true,
+    "every_result_links_to_github": true,
+    "result_id_label_and_date_wording": true,
+    "videos_http_200_full_size": true,
+    "videos_have_poster_and_controls": true,
+    "videos_decode_when_supported": true,
+    "bubble_matches_data": true,
+    "gauge_matches_data": true,
+    "monster_state": true,
+    "one_primary_visible": true,
+    "lab_notes_closed": true,
+    "results_in_lab_notes": true,
+    "thumbs_cover_artifacts": true,
+    "fits_one_screen": true,
+    "contrast_aa": true
+   }
+  },
+  {
+   "n": 13,
+   "step": "race",
+   "screenshot": "13_race.png",
+   "images": 1,
+   "results": 1,
+   "videos": [
+    {
+     "src": "a/experiments/race_tester/artifacts/race_smoke.mp4",
+     "status": 200,
+     "bytes": 1468478,
+     "expected_bytes": 1468478,
+     "can_play_h264": "probably",
+     "poster": "a/experiments/race_tester/artifacts/result_frame.png",
+     "preload": "metadata",
+     "controls": true,
+     "playback": {
+      "duration_s": 11.866667,
+      "width": 1280,
+      "height": 720,
+      "played_to_s": 0.551901
+     }
+    }
+   ],
+   "state": {
+    "bulbs_now": [
+     "bulb-test"
+    ],
+    "bubble": "First movement starts the clock The player slot is scripted in this race. Compare its finish with the recorded ghost.",
+    "gauge": null,
+    "kn": [],
+    "monster": "monster-wrap mood-awake hand-on eyes-on brain-on heart-now legs-now arms-on",
+    "tags": {
+     "part-brain": "ptag on",
+     "part-eyes": "ptag on",
+     "part-heart": "ptag now",
+     "part-hand": "ptag on",
+     "part-arms": "ptag on",
+     "part-legs": "ptag now"
+    },
+    "primaries": [
+     "next"
+    ],
+    "notes_expanded": "false",
+    "notes_hidden": true,
+    "results_outside_notes": 0,
+    "thumbs": 0,
+    "thumbs_visible": false,
+    "scroll_height": 1000
+   },
+   "contrast": {
+    "checked": 53,
+    "failing": 0,
+    "worst": []
+   },
+   "checks": {
+    "active_is_this_step": true,
+    "bulb_is_stage": true,
+    "images_present": true,
+    "images_loaded": true,
+    "results_present": true,
+    "every_result_has_run_id": true,
+    "every_result_links_to_github": true,
+    "result_id_label_and_date_wording": true,
+    "videos_http_200_full_size": true,
+    "videos_have_poster_and_controls": true,
+    "videos_decode_when_supported": true,
+    "bubble_matches_data": true,
+    "gauge_matches_data": true,
+    "monster_state": true,
+    "one_primary_visible": true,
+    "lab_notes_closed": true,
+    "results_in_lab_notes": true,
+    "thumbs_cover_artifacts": true,
+    "fits_one_screen": true,
+    "contrast_aa": true
+   }
+  },
+  {
+   "n": 14,
+   "step": "fix",
+   "screenshot": "14_fix.png",
+   "images": 6,
+   "results": 11,
+   "videos": [],
+   "state": {
+    "bulbs_now": [
+     "bulb-fix"
+    ],
+    "bubble": "Kiro, fix my bridge! In the Kiro IDE chat an agent lengthened the bridge of a hand-written test world to 28 m with one MCP patch. Then the learned tester: success.",
+    "gauge": null,
+    "kn": [],
+    "monster": "monster-wrap mood-awake hand-on eyes-on brain-on heart-now legs-now arms-now",
+    "tags": {
+     "part-brain": "ptag on",
+     "part-eyes": "ptag on",
+     "part-heart": "ptag now",
+     "part-hand": "ptag on",
+     "part-arms": "ptag now",
+     "part-legs": "ptag now"
+    },
+    "primaries": [
+     "next"
+    ],
+    "notes_expanded": "false",
+    "notes_hidden": true,
+    "results_outside_notes": 0,
+    "thumbs": 6,
+    "thumbs_visible": true,
+    "scroll_height": 1000
+   },
+   "contrast": {
+    "checked": 56,
+    "failing": 0,
+    "worst": []
+   },
+   "checks": {
+    "active_is_this_step": true,
+    "bulb_is_stage": true,
+    "images_present": true,
+    "images_loaded": true,
+    "results_present": true,
+    "every_result_has_run_id": true,
+    "every_result_links_to_github": true,
+    "result_id_label_and_date_wording": true,
+    "videos_http_200_full_size": true,
+    "videos_have_poster_and_controls": true,
+    "videos_decode_when_supported": true,
+    "bubble_matches_data": true,
+    "gauge_matches_data": true,
+    "monster_state": true,
+    "one_primary_visible": true,
+    "lab_notes_closed": true,
+    "results_in_lab_notes": true,
+    "thumbs_cover_artifacts": true,
+    "fits_one_screen": true,
+    "contrast_aa": true
+   }
+  },
+  {
+   "n": 15,
+   "step": "retest",
+   "screenshot": "15_retest.png",
+   "images": 7,
+   "results": 10,
+   "videos": [
+    {
+     "src": "a/experiments/rl_video_character/artifacts/revb_r3_bridge_fixed/revb_r3_bridge_fixed.mp4",
+     "status": 200,
+     "bytes": 2151780,
+     "expected_bytes": 2151780,
+     "can_play_h264": "probably",
+     "poster": "a/experiments/rl_video_character/artifacts/revb_r3_bridge_fixed/contact_sheet.png",
+     "preload": "metadata",
+     "controls": true,
+     "playback": {
+      "duration_s": 12.533333,
+      "width": 1280,
+      "height": 720,
+      "played_to_s": 0.5295
+     }
+    }
+   ],
+   "state": {
+    "bulbs_now": [
+     "bulb-fix"
+    ],
+    "bubble": "It's alive! 10 of 10 runs crossed with jumps, learned tester (PPO).",
+    "gauge": {
+     "k": "10",
+     "n": "10",
+     "gnum": "10 of 10"
+    },
+    "kn": [
+     [
+      "10/10",
+      "with jumps, learned tester (PPO)"
+     ],
+     [
+      "10/10",
+      "with jumps, hand-written reference, not RL"
+     ]
+    ],
+    "monster": "monster-wrap mood-happy hand-on eyes-on brain-on heart-on legs-on arms-on",
+    "tags": {
+     "part-brain": "ptag on",
+     "part-eyes": "ptag on",
+     "part-heart": "ptag on",
+     "part-hand": "ptag on",
+     "part-arms": "ptag on",
+     "part-legs": "ptag on"
+    },
+    "primaries": [
+     "next"
+    ],
+    "notes_expanded": "false",
+    "notes_hidden": true,
+    "results_outside_notes": 0,
+    "thumbs": 4,
+    "thumbs_visible": true,
+    "scroll_height": 1000
+   },
+   "contrast": {
+    "checked": 61,
+    "failing": 0,
+    "worst": []
+   },
+   "checks": {
+    "active_is_this_step": true,
+    "bulb_is_stage": true,
+    "images_present": true,
+    "images_loaded": true,
+    "results_present": true,
+    "every_result_has_run_id": true,
+    "every_result_links_to_github": true,
+    "result_id_label_and_date_wording": true,
+    "videos_http_200_full_size": true,
+    "videos_have_poster_and_controls": true,
+    "videos_decode_when_supported": true,
+    "bubble_matches_data": true,
+    "gauge_matches_data": true,
+    "monster_state": true,
+    "one_primary_visible": true,
+    "lab_notes_closed": true,
+    "results_in_lab_notes": true,
+    "thumbs_cover_artifacts": true,
+    "fits_one_screen": true,
+    "contrast_aa": true
+   }
+  },
+  {
+   "n": 16,
+   "step": "codex-mcp",
+   "screenshot": "16_codex-mcp.png",
+   "images": 2,
+   "results": 4,
+   "videos": [],
+   "state": {
+    "bulbs_now": [
+     "bulb-fix"
+    ],
+    "bubble": "The bridge holds! PPO: 6/10 → 10/10. Reference: 5/10 → 10/10.",
+    "gauge": null,
+    "kn": [],
+    "monster": "monster-wrap mood-awake hand-on eyes-on brain-on heart-now legs-now arms-on",
+    "tags": {
+     "part-brain": "ptag on",
+     "part-eyes": "ptag on",
+     "part-heart": "ptag now",
+     "part-hand": "ptag on",
+     "part-arms": "ptag on",
+     "part-legs": "ptag now"
+    },
+    "primaries": [
+     "run-it-primary"
+    ],
+    "notes_expanded": "false",
+    "notes_hidden": true,
+    "results_outside_notes": 0,
+    "thumbs": 0,
+    "thumbs_visible": false,
+    "scroll_height": 1000
+   },
+   "contrast": {
+    "checked": 57,
+    "failing": 0,
+    "worst": []
+   },
+   "checks": {
+    "active_is_this_step": true,
+    "bulb_is_stage": true,
+    "images_present": true,
+    "images_loaded": true,
+    "results_present": true,
+    "every_result_has_run_id": true,
+    "every_result_links_to_github": true,
+    "result_id_label_and_date_wording": true,
+    "videos_http_200_full_size": true,
+    "videos_have_poster_and_controls": true,
+    "videos_decode_when_supported": true,
+    "bubble_matches_data": true,
+    "gauge_matches_data": true,
+    "monster_state": true,
+    "one_primary_visible": true,
+    "lab_notes_closed": true,
+    "results_in_lab_notes": true,
+    "thumbs_cover_artifacts": true,
+    "fits_one_screen": true,
+    "contrast_aa": true,
+    "before_and_after_visible": true,
+    "each_plot_has_its_own_run_id": true,
+    "after_plot_zoom_opens_from_keyboard": true
+   }
+  }
+ ],
+ "page_errors": [],
+ "console_errors": [],
+ "failed_requests": [],
+ "http_errors": [],
+ "media_requests_aborted_by_browser": [
+  {
+   "url": "http://127.0.0.1:8790/kiro_project/a/experiments/rl_video_character/artifacts/revb_r2_wide_river/revb_r2_wide_river.mp4",
+   "error": "net::ERR_ABORTED"
+  },
+  {
+   "url": "http://127.0.0.1:8790/kiro_project/a/experiments/rl_video_character/artifacts/revb_r3_bridge_fixed/revb_r3_bridge_fixed.mp4",
+   "error": "net::ERR_ABORTED"
+  },
+  {
+   "url": "http://127.0.0.1:8790/kiro_project/a/experiments/rl_video_character/artifacts/revb_r2_wide_river/revb_r2_wide_river.mp4",
+   "error": "net::ERR_ABORTED"
+  },
+  {
+   "url": "http://127.0.0.1:8790/kiro_project/a/experiments/race_tester/artifacts/race_smoke.mp4",
+   "error": "net::ERR_ABORTED"
+  }
+ ],
+ "wall_s": 14.5
+}

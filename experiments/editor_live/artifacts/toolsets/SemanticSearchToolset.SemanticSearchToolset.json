@@ -1,0 +1,221 @@
+{
+  "name": "SemanticSearchToolset.SemanticSearchToolset",
+  "version": "1.0",
+  "description": "SemanticSearch eklentisinin hibrit vektör + BM25 öğe aramasını\nyapay zeka araç seti kayıt defterine sağlayan araç seti.",
+  "tools": [
+    {
+      "description": "SemanticSearch eklentisi tarafından indekslenen İçerik Tarayıcısı öğeleri üzerinde bir semantik arama çalıştır.",
+      "name": "SemanticSearchToolset.SemanticSearchToolset.Search",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Doğal dil sorgusu. Boş olmamalıdır."
+          },
+          "classFilter": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "title": "Class@/Script/CoreUObject.Object",
+              "properties": {
+                "refPath": {
+                  "type": "string",
+                  "description": "Yumuşak yol dizesi olarak depolanan referans."
+                }
+              },
+              "required": [
+                "refPath"
+              ]
+            },
+            "description": "Boş değilse filtre uygulanacak sınıfların dizisi (sınıfın tam referans yolunu sağla). Bir temel sınıf geçirildiğinde tüm alt sınıfları da dahil olur. SemanticSearch dizini şu anda şu temel sınıfları kapsıyor: Blueprint, StaticMesh, SkeletalMesh, Doku, Materyal, MaterialInstance. Dizinlenmiş tüm sınıfları dikkate almak için boş bir dizi geçir."
+          },
+          "pathRegexes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Boş değilse yalnızca yumuşak obje yolu bu normal ifadelerden en az biriyle eşleşen öğeler dikkate alınır (ör. \"^/Game/Blueprints/.*\"). Tüm dizinlenmiş yolları dikkate almak için boş bir dizi geçir."
+          },
+          "k": {
+            "type": "integer",
+            "description": "Döndürülecek maksimum sonuç sayısı. En az 1 olmalıdır. Varsayılan değer 10'dur.",
+            "default": 10
+          }
+        },
+        "required": [
+          "query",
+          "classFilter",
+          "pathRegexes"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "title": "SemanticSearchResult",
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "object",
+                  "title": "/Script/CoreUObject.Object",
+                  "description": "Tam öğe yolu, ör. \"/Game/Blueprints/BP_Foo.BP_Foo\".",
+                  "properties": {
+                    "refPath": {
+                      "type": "string",
+                      "description": "Yumuşak yol dizesi olarak depolanan referans."
+                    }
+                  },
+                  "required": [
+                    "refPath"
+                  ]
+                },
+                "class": {
+                  "type": "object",
+                  "title": "Class@/Script/CoreUObject.Object",
+                  "description": "Öğenin sınıfı.",
+                  "properties": {
+                    "refPath": {
+                      "type": "string",
+                      "description": "Yumuşak yol dizesi olarak depolanan referans."
+                    }
+                  },
+                  "required": [
+                    "refPath"
+                  ]
+                },
+                "caption": {
+                  "type": "string",
+                  "description": "SemanticSearch eklentisi tarafından dizin oluşturma zamanında üretilen açıklama metni."
+                }
+              },
+              "required": [
+                "path",
+                "class",
+                "caption"
+              ]
+            },
+            "description": "Alakaya göre sıralanmış FSemanticSearchResult dizisi (en yüksek puan ilk sırada)."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Gömülüleri belirtilen öğenin gömülülerine semantik olarak benzer olan öğeleri bul.\nYalnızca vektör (BM25 yok). Kaynak öğe, SemanticSearch eklentisi tarafından zaten\ndizine alınmış olmalı.",
+      "name": "SemanticSearchToolset.SemanticSearchToolset.FindSimilar",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "assetPath": {
+            "type": "object",
+            "title": "/Script/CoreUObject.Object",
+            "description": "Referans öğenin SoftObjectPath'i.",
+            "properties": {
+              "refPath": {
+                "type": "string",
+                "description": "Yumuşak yol dizesi olarak depolanan referans."
+              }
+            },
+            "required": [
+              "refPath"
+            ]
+          },
+          "classFilter": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "title": "Class@/Script/CoreUObject.Object",
+              "properties": {
+                "refPath": {
+                  "type": "string",
+                  "description": "Yumuşak yol dizesi olarak depolanan referans."
+                }
+              },
+              "required": [
+                "refPath"
+              ]
+            },
+            "description": "Search::ClassFilter ile aynı semantik. Şu anda dizine eklenmiş temel sınıfların listesi için Arama kısmına bak. Sınıf filtresi olmaması için boş bir dizi geçir."
+          },
+          "pathRegexes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Search::PathRegexes ile aynı semantiğe sahiptir. Yol filtresi olmaması için boş bir dizi geçir."
+          },
+          "k": {
+            "type": "integer",
+            "description": "Döndürülecek maksimum sonuç sayısı. En az 1 olmalıdır. Varsayılan değer 10'dur.",
+            "default": 10
+          }
+        },
+        "required": [
+          "assetPath",
+          "classFilter",
+          "pathRegexes"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "title": "SemanticSearchResult",
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "object",
+                  "title": "/Script/CoreUObject.Object",
+                  "description": "Tam öğe yolu, ör. \"/Game/Blueprints/BP_Foo.BP_Foo\".",
+                  "properties": {
+                    "refPath": {
+                      "type": "string",
+                      "description": "Yumuşak yol dizesi olarak depolanan referans."
+                    }
+                  },
+                  "required": [
+                    "refPath"
+                  ]
+                },
+                "class": {
+                  "type": "object",
+                  "title": "Class@/Script/CoreUObject.Object",
+                  "description": "Öğenin sınıfı.",
+                  "properties": {
+                    "refPath": {
+                      "type": "string",
+                      "description": "Yumuşak yol dizesi olarak depolanan referans."
+                    }
+                  },
+                  "required": [
+                    "refPath"
+                  ]
+                },
+                "caption": {
+                  "type": "string",
+                  "description": "SemanticSearch eklentisi tarafından dizin oluşturma zamanında üretilen açıklama metni."
+                }
+              },
+              "required": [
+                "path",
+                "class",
+                "caption"
+              ]
+            },
+            "description": "Alakaya göre sıralanmış FSemanticSearchResult dizisi (en yüksek puan ilk sırada)."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    }
+  ]
+}

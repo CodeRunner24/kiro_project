@@ -1,0 +1,109 @@
+{
+  "video": "sketch-world-route-cut-1440p60.mp4",
+  "dimensions": [
+    2560,
+    1440
+  ],
+  "fps": 60,
+  "frames": 2949,
+  "duration_s": 49.15,
+  "music": "Original stereo instrumental",
+  "scenes": [
+    {
+      "title": "The sketch",
+      "start_s": 0.0,
+      "duration_s": 5.2,
+      "sources": [
+        "experiments/report_drawing_2/artifacts/drawing.png"
+      ],
+      "jobs": []
+    },
+    {
+      "title": "Walk the drawing",
+      "start_s": 5.2,
+      "duration_s": 3.9,
+      "sources": [
+        "experiments/demo_clips/artifacts/cinematic/captures/bridge-3/bridge-3.mp4"
+      ],
+      "jobs": [
+        "drawing_rev_b:r3:ppo:seed0"
+      ]
+    },
+    {
+      "title": "Hybrid interpretation",
+      "start_s": 9.1,
+      "duration_s": 5.6,
+      "sources": [
+        "experiments/drawing_3/artifacts/drawing.png",
+        "experiments/drawing_3/artifacts/hybrid_overlay.png"
+      ],
+      "jobs": []
+    },
+    {
+      "title": "The failed crossing",
+      "start_s": 14.7,
+      "duration_s": 4.5,
+      "sources": [
+        "experiments/demo_clips/artifacts/cinematic/captures/bridge-2/bridge-2.mp4"
+      ],
+      "jobs": [
+        "drawing_rev_b:r2:ppo:seed0"
+      ]
+    },
+    {
+      "title": "The bridge edit",
+      "start_s": 19.2,
+      "duration_s": 6.25,
+      "sources": [
+        "experiments/playtest_report_v2/artifacts/inputs/drawing_rev_b_r2.json",
+        "experiments/playtest_report_v2/artifacts/inputs/drawing_rev_b_r3.json"
+      ],
+      "jobs": []
+    },
+    {
+      "title": "The repaired crossing",
+      "start_s": 25.45,
+      "duration_s": 7.5,
+      "sources": [
+        "experiments/demo_clips/artifacts/cinematic/captures/bridge-3/bridge-3.mp4"
+      ],
+      "jobs": [
+        "drawing_rev_b:r3:ppo:seed0"
+      ]
+    },
+    {
+      "title": "Crossings across ten starts",
+      "start_s": 32.95,
+      "duration_s": 6.0,
+      "sources": [
+        "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json",
+        "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/result.json"
+      ],
+      "jobs": [
+        "db7f9b5deb644d6290c5066ee3e1e69c",
+        "bc13ea0addc646198101b477b041df22"
+      ]
+    },
+    {
+      "title": "Re-run an exported playtest",
+      "start_s": 38.95,
+      "duration_s": 6.4,
+      "sources": [
+        "apps/studio/validation/playtest_export_20261122/replay_comparison.json"
+      ],
+      "jobs": [
+        "bfa36690d5ab447bb0c01e887443cb12",
+        "75c99f340411402386ca7006e19bc561"
+      ]
+    },
+    {
+      "title": "Sketch World",
+      "start_s": 45.35,
+      "duration_s": 3.8,
+      "sources": [
+        "experiments/demo_clips/artifacts/cinematic/captures/bridge-3/bridge-3.mp4"
+      ],
+      "jobs": []
+    }
+  ]
+}

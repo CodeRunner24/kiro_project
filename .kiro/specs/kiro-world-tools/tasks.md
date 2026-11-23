@@ -1,0 +1,25 @@
+# Tasks: Kiro MCP world tools
+
+- [ ] 1. Scaffold `apps/world_mcp/server.py` with the Python MCP SDK; register in `.kiro/settings/mcp.json`
+  - [x] FastMCP server `sketch-world` (mcp 1.28.1) over stdio; fixture/world names confined (Req 5.1)
+  - [ ] `.kiro/settings/mcp.json` must be created by the user (agent writes to `.kiro/settings/` are blocked); confirm "connected" in the Kiro MCP panel
+  - _Requirements: 5.1_
+- [x] 2. `inspect_world` over a versioned world store (`world_store.py`: rev_NNNN.json, overrides.json, history.jsonl)
+  - Entities in meters, user overrides, terrain→river dependency, 2D bridge precheck with minimum length
+  - _Requirements: 1.1, 1.2_
+- [x] 3. `apply_scene_patch` preview/apply with expected revision, contract validation (shared `validate_scene`), idempotency and conflicts with manual edits (`fail | keep_user | take_patch`); plus `record_manual_edit`, `revert_world`, `create_world`, `list_worlds`
+  - 14 unit/stdio tests in `apps/world_mcp/test_server.py`
+  - _Requirements: 2.1–2.5, R-04_
+- [x] 4. `run_playtest` / `get_playtest` / `cancel_playtest` (`playtest.py`, `playtest_worker.py`)
+  - Engine change: `SketchRLComponent` accepts `scene: "inline"` + `scene_json`, parsed by the same `FSketchSceneParser`; command limit 128 KB; Unreal build OK, 3 automation tests pass
+  - Result: success/fall/timeout, floor sequence, bridge entry→deck→exit crossing, scene and policy hashes
+  - _Requirements: 3.1–3.3, R-06_
+- [x] 5. Steering for tool use: `.kiro/steering/world-tools.md` (auto inclusion) and server instructions
+  - _Requirements: 4.1_
+- [x] 6a. Demo loop through MCP stdio with a scripted client on real Unreal (`experiments/mcp_bridge_loop/`)
+  - baseline both success → river 12→22 m both fall → bridge 18→28 m both success; house manual material kept (stone); 81.3 s total
+  - _Requirements: 4.2_
+- [ ] 6b. Same loop driven by the Kiro agent in a recorded Kiro session (needs task 1 registration)
+  - _Requirements: 4.2_
+- [ ] 7. Generate the world from a drawing (combined JSON → scene) and run the same loop
+  - _Requirements: R-01, R-11_

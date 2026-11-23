@@ -1,0 +1,8563 @@
+{
+  "metadata": {
+    "world": "drawing_world_2",
+    "world_revision": 1,
+    "scene_sha256": "94878ba9f9d7b391323db833c148e06ac9c25db1f8e9903d8ea1be14cd37386c",
+    "policy_sha256": "16ff9d95b07fd58327645e2c789d9257b87e468e994a968da0dd641edc2faa86",
+    "training": false,
+    "wall_s": 10.945,
+    "startup_s": null,
+    "physics": "Unreal CharacterMovement, 4 × 1/30 s frames per action, NullRHI",
+    "checkpoint_radius_m": 1.25,
+    "limit": "300 actions / 40 simulated s",
+    "note": "A failed run is evidence about this controller in this scene, not proof the route is impossible."
+  },
+  "route": {
+    "points_m": [
+      [
+        1.45,
+        27.8
+      ],
+      [
+        3.75,
+        27.08
+      ],
+      [
+        6.6,
+        25.16
+      ],
+      [
+        8.05,
+        23.24
+      ],
+      [
+        9.65,
+        20.08
+      ],
+      [
+        11.15,
+        18.56
+      ],
+      [
+        13.9,
+        17.2
+      ],
+      [
+        16.9,
+        16.8
+      ],
+      [
+        31.25,
+        17.16
+      ],
+      [
+        33.3,
+        18.4
+      ],
+      [
+        35.65,
+        22.8
+      ],
+      [
+        38.2,
+        25.28
+      ],
+      [
+        41.75,
+        26.88
+      ],
+      [
+        47.7,
+        28.16
+      ]
+    ],
+    "length_m": 55.44
+  },
+  "results": [
+    {
+      "controller": "ppo",
+      "controller_kind": "learned PPO policy (frozen)",
+      "result": "success",
+      "success": true,
+      "fell": false,
+      "checkpoints_reached": 18,
+      "total_checkpoints": 18,
+      "simulation_s": 10.8,
+      "actions": 81,
+      "mean_deviation_m": 0.35,
+      "final_position_m": [
+        46.67,
+        27.975,
+        0.901
+      ],
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "terrain_1"
+      ],
+      "bridge_crossings": [
+        {
+          "bridge": "bridge_1",
+          "stepped_on_deck": true,
+          "crossed": true,
+          "entry_position": [
+            19.972654,
+            17.105124
+          ],
+          "exit_position": [
+            27.254283,
+            17.163275
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "position": [
+            1.45,
+            27.8,
+            0.9015
+          ],
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 27,
+          "simulation_time_s": 0.90000005,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            5.748877,
+            3.11127,
+            2.381263,
+            2.2,
+            2.381263,
+            2.05061,
+            1.569469,
+            1.45,
+            1.569469,
+            2.05061,
+            3.789036,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ]
+        },
+        {
+          "position": [
+            1.610906,
+            27.639094,
+            0.9015
+          ],
+          "velocity": [
+            1.930873,
+            -1.930873,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 31,
+          "simulation_time_s": 1.03333339,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            3.338825,
+            2.555426,
+            2.360906,
+            2.555426,
+            2.278165,
+            1.743632,
+            1.610906,
+            1.743632,
+            2.278166,
+            4.209504,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -1.0
+          ]
+        },
+        {
+          "position": [
+            2.018388,
+            27.231612,
+            0.9015
+          ],
+          "velocity": [
+            3.535534,
+            -3.535534,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 35,
+          "simulation_time_s": 1.16666673,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            3.915092,
+            2.996482,
+            2.768388,
+            2.996482,
+            2.854432,
+            2.184687,
+            2.018388,
+            2.184688,
+            2.854432,
+            5.274307,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -1.0
+          ]
+        },
+        {
+          "position": [
+            2.507385,
+            26.77854,
+            0.9015
+          ],
+          "velocity": [
+            3.709452,
+            -3.352605,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 39,
+          "simulation_time_s": 1.30000007,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            4.555832,
+            3.486883,
+            3.22146,
+            3.486883,
+            3.545978,
+            2.713974,
+            2.507385,
+            2.713974,
+            3.545979,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -0.8847467303276062
+          ]
+        },
+        {
+          "position": [
+            3.072135,
+            26.425878,
+            0.9015
+          ],
+          "velocity": [
+            4.386154,
+            -2.400344,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 43,
+          "simulation_time_s": 1.43333341,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            5.054571,
+            3.868601,
+            3.574122,
+            3.868601,
+            4.344655,
+            3.325255,
+            3.072135,
+            3.325255,
+            4.344655,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -0.48489999771118164
+          ]
+        },
+        {
+          "position": [
+            3.590598,
+            26.008148,
+            0.9015
+          ],
+          "velocity": [
+            3.705994,
+            -3.356428,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 47,
+          "simulation_time_s": 1.56666675,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            5.645331,
+            4.32075,
+            3.991852,
+            4.32075,
+            5.077872,
+            3.886434,
+            3.590598,
+            3.886435,
+            5.077873,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -1.0
+          ]
+        },
+        {
+          "position": [
+            4.070665,
+            25.545606,
+            0.9015
+          ],
+          "velocity": [
+            3.565713,
+            -3.505095,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 51,
+          "simulation_time_s": 1.70000009,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            4.821401,
+            4.454394,
+            4.821401,
+            5.75679,
+            4.406056,
+            4.070665,
+            4.406056,
+            5.756791,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -1.0
+          ]
+        },
+        {
+          "position": [
+            4.549221,
+            25.081465,
+            0.9015
+          ],
+          "velocity": [
+            3.596754,
+            -3.473235,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 55,
+          "simulation_time_s": 1.83333343,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            5.323784,
+            4.918535,
+            5.323784,
+            6.0,
+            4.924041,
+            4.549221,
+            4.924041,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -0.9620599746704102
+          ]
+        },
+        {
+          "position": [
+            5.095005,
+            24.699806,
+            0.9015
+          ],
+          "velocity": [
+            4.238979,
+            -2.651613,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 59,
+          "simulation_time_s": 1.96666677,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            5.736889,
+            5.300194,
+            5.736889,
+            6.0,
+            5.514793,
+            5.095005,
+            5.514794,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -0.5660377144813538
+          ]
+        },
+        {
+          "position": [
+            5.70874,
+            24.441265,
+            0.9015
+          ],
+          "velocity": [
+            4.702695,
+            -1.698428,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 63,
+          "simulation_time_s": 2.10000011,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            5.558735,
+            6.0,
+            6.0,
+            6.0,
+            5.70874,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -0.31146958470344543
+          ]
+        },
+        {
+          "position": [
+            6.249752,
+            24.055219,
+            0.9015
+          ],
+          "velocity": [
+            3.795352,
+            -3.255043,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 67,
+          "simulation_time_s": 2.23333345,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            5.944781,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -1.0
+          ]
+        },
+        {
+          "position": [
+            6.734469,
+            23.597604,
+            0.9015
+          ],
+          "velocity": [
+            3.582101,
+            -3.488345,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 71,
+          "simulation_time_s": 2.36666679,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -1.0
+          ]
+        },
+        {
+          "position": [
+            7.194222,
+            23.114882,
+            0.9015
+          ],
+          "velocity": [
+            3.403876,
+            -3.662462,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 75,
+          "simulation_time_s": 2.50000013,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9101037979125977,
+            -1.0
+          ]
+        },
+        {
+          "position": [
+            7.659091,
+            22.637051,
+            0.9015
+          ],
+          "velocity": [
+            3.513047,
+            -3.557879,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 79,
+          "simulation_time_s": 2.63333347,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -1.0
+          ]
+        },
+        {
+          "position": [
+            8.129371,
+            22.164525,
+            0.9015
+          ],
+          "velocity": [
+            3.531646,
+            -3.539417,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 83,
+          "simulation_time_s": 2.76666681,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -1.0
+          ]
+        },
+        {
+          "position": [
+            8.595882,
+            21.688281,
+            0.9015
+          ],
+          "velocity": [
+            3.488141,
+            -3.5823,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 87,
+          "simulation_time_s": 2.90000015,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9687372446060181,
+            -1.0
+          ]
+        },
+        {
+          "position": [
+            9.014742,
+            21.169926,
+            0.9015
+          ],
+          "velocity": [
+            3.024391,
+            -3.98159,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 91,
+          "simulation_time_s": 3.03333349,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.7198358178138733,
+            -1.0
+          ]
+        },
+        {
+          "position": [
+            9.305591,
+            20.571229,
+            0.9015
+          ],
+          "velocity": [
+            1.891628,
+            -4.628363,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 95,
+          "simulation_time_s": 3.16666683,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.3458115756511688,
+            -1.0
+          ]
+        },
+        {
+          "position": [
+            9.700324,
+            20.036064,
+            0.9015
+          ],
+          "velocity": [
+            3.282613,
+            -3.771532,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 99,
+          "simulation_time_s": 3.30000017,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -1.0
+          ]
+        },
+        {
+          "position": [
+            10.159273,
+            19.552594,
+            0.9015
+          ],
+          "velocity": [
+            3.492868,
+            -3.577691,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 103,
+          "simulation_time_s": 3.43333351,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -1.0
+          ]
+        },
+        {
+          "position": [
+            10.624398,
+            19.074993,
+            0.9015
+          ],
+          "velocity": [
+            3.487004,
+            -3.583407,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 107,
+          "simulation_time_s": 3.56666685,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9724288582801819,
+            -1.0
+          ]
+        },
+        {
+          "position": [
+            11.09338,
+            18.60118,
+            0.9015
+          ],
+          "velocity": [
+            3.527169,
+            -3.543879,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 111,
+          "simulation_time_s": 3.70000019,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -1.0
+          ]
+        },
+        {
+          "position": [
+            11.565093,
+            18.130085,
+            0.9015
+          ],
+          "velocity": [
+            3.541315,
+            -3.529743,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 115,
+          "simulation_time_s": 3.83333353,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -0.9950618147850037
+          ]
+        },
+        {
+          "position": [
+            12.095238,
+            17.726665,
+            0.9015
+          ],
+          "velocity": [
+            4.106327,
+            -2.852731,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 119,
+          "simulation_time_s": 3.96666687,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -0.6410893201828003
+          ]
+        },
+        {
+          "position": [
+            12.692147,
+            17.431104,
+            0.9015
+          ],
+          "velocity": [
+            4.581913,
+            -2.001518,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 123,
+          "simulation_time_s": 4.10000021,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -0.3888004422187805
+          ]
+        },
+        {
+          "position": [
+            13.341381,
+            17.283984,
+            0.9015
+          ],
+          "velocity": [
+            4.935062,
+            -0.803223,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 127,
+          "simulation_time_s": 4.23333355,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -0.1090807244181633
+          ]
+        },
+        {
+          "position": [
+            13.999752,
+            17.179144,
+            0.9015
+          ],
+          "velocity": [
+            4.938657,
+            -0.780809,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 131,
+          "simulation_time_s": 4.36666689,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -0.157125785946846
+          ]
+        },
+        {
+          "position": [
+            14.66073,
+            17.092381,
+            0.9015
+          ],
+          "velocity": [
+            4.962843,
+            -0.60843,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 135,
+          "simulation_time_s": 4.50000023,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -0.11519359052181244
+          ]
+        },
+        {
+          "position": [
+            15.323295,
+            17.018575,
+            0.9015
+          ],
+          "velocity": [
+            4.971218,
+            -0.535718,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 139,
+          "simulation_time_s": 4.63333357,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -0.10465999692678452
+          ]
+        },
+        {
+          "position": [
+            15.986639,
+            16.952112,
+            0.9015
+          ],
+          "velocity": [
+            4.976288,
+            -0.486376,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 143,
+          "simulation_time_s": 4.76666692,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -0.09563926607370377
+          ]
+        },
+        {
+          "position": [
+            16.648922,
+            17.018537,
+            0.9015
+          ],
+          "velocity": [
+            4.932745,
+            0.81733,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 147,
+          "simulation_time_s": 4.90000026,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            0.2228344827890396
+          ]
+        },
+        {
+          "position": [
+            17.314153,
+            17.057352,
+            0.9015
+          ],
+          "velocity": [
+            4.998574,
+            0.119389,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 151,
+          "simulation_time_s": 5.0333336,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -0.0055714878253638744
+          ]
+        },
+        {
+          "position": [
+            17.980797,
+            17.061625,
+            0.9015
+          ],
+          "velocity": [
+            4.999999,
+            0.00369,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 155,
+          "simulation_time_s": 5.16666694,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -0.004114376846700907
+          ]
+        },
+        {
+          "position": [
+            18.647246,
+            17.04527,
+            0.9015
+          ],
+          "velocity": [
+            4.997321,
+            -0.163659,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 159,
+          "simulation_time_s": 5.30000028,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -0.03977788984775543
+          ]
+        },
+        {
+          "position": [
+            19.313185,
+            17.01423,
+            0.9015
+          ],
+          "velocity": [
+            4.993481,
+            -0.255232,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "frame": 163,
+          "simulation_time_s": 5.43333362,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -0.05496756732463837
+          ]
+        },
+        {
+          "position": [
+            19.972654,
+            17.105124,
+            0.9015
+          ],
+          "velocity": [
+            4.902166,
+            0.984262,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "frame": 167,
+          "simulation_time_s": 5.56666696,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            0.2559450566768646
+          ]
+        },
+        {
+          "position": [
+            20.6358,
+            17.170893,
+            0.9015
+          ],
+          "velocity": [
+            4.988913,
+            0.332785,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "frame": 171,
+          "simulation_time_s": 5.7000003,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "bridge_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            0.039021316915750504
+          ]
+        },
+        {
+          "position": [
+            21.302242,
+            17.162402,
+            0.9015
+          ],
+          "velocity": [
+            4.996294,
+            -0.192464,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "frame": 175,
+          "simulation_time_s": 5.83333364,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "bridge_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -0.060627423226833344
+          ]
+        },
+        {
+          "position": [
+            21.968589,
+            17.141805,
+            0.9015
+          ],
+          "velocity": [
+            4.997979,
+            -0.142153,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "frame": 179,
+          "simulation_time_s": 5.96666698,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "bridge_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -0.02632962167263031
+          ]
+        },
+        {
+          "position": [
+            22.627317,
+            17.041895,
+            0.9015
+          ],
+          "velocity": [
+            4.909844,
+            -0.945217,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "frame": 183,
+          "simulation_time_s": 6.10000032,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "bridge_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -0.22797951102256775
+          ]
+        },
+        {
+          "position": [
+            23.287195,
+            16.947438,
+            0.9015
+          ],
+          "velocity": [
+            4.959989,
+            -0.631279,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "frame": 187,
+          "simulation_time_s": 6.23333366,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "bridge_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -0.11374364793300629
+          ]
+        },
+        {
+          "position": [
+            23.953231,
+            16.957834,
+            0.9015
+          ],
+          "velocity": [
+            4.990448,
+            0.308921,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "frame": 191,
+          "simulation_time_s": 6.366667,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "bridge_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            0.10175000131130219
+          ]
+        },
+        {
+          "position": [
+            24.619685,
+            16.972931,
+            0.9015
+          ],
+          "velocity": [
+            4.999753,
+            0.049673,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "frame": 195,
+          "simulation_time_s": 6.50000034,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "bridge_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -0.0009464197792112827
+          ]
+        },
+        {
+          "position": [
+            25.286335,
+            16.969196,
+            0.9015
+          ],
+          "velocity": [
+            4.999717,
+            -0.053232,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "frame": 199,
+          "simulation_time_s": 6.63333368,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "bridge_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -0.014963103458285332
+          ]
+        },
+        {
+          "position": [
+            25.952827,
+            16.954129,
+            0.9015
+          ],
+          "velocity": [
+            4.998247,
+            -0.132391,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "frame": 203,
+          "simulation_time_s": 6.76666702,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "bridge_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -0.029810231178998947
+          ]
+        },
+        {
+          "position": [
+            26.619322,
+            16.966617,
+            0.9015
+          ],
+          "velocity": [
+            4.99721,
+            0.167022,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "frame": 207,
+          "simulation_time_s": 6.90000036,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "bridge_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            0.04600311070680618
+          ]
+        },
+        {
+          "position": [
+            27.254283,
+            17.163275,
+            0.9015
+          ],
+          "velocity": [
+            4.629423,
+            1.889031,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "frame": 211,
+          "simulation_time_s": 7.0333337,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            0.4981081783771515
+          ]
+        },
+        {
+          "position": [
+            27.889448,
+            17.365219,
+            0.9015
+          ],
+          "velocity": [
+            4.802517,
+            1.391342,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "frame": 215,
+          "simulation_time_s": 7.16666704,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            0.26588383316993713
+          ]
+        },
+        {
+          "position": [
+            28.546009,
+            17.478926,
+            0.9015
+          ],
+          "velocity": [
+            4.954109,
+            0.675873,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 219,
+          "simulation_time_s": 7.30000038,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            0.10524575412273407
+          ]
+        },
+        {
+          "position": [
+            29.19132,
+            17.326982,
+            0.9015
+          ],
+          "velocity": [
+            4.694305,
+            -1.721482,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 223,
+          "simulation_time_s": 7.43333372,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -0.48909831047058105
+          ]
+        },
+        {
+          "position": [
+            29.841759,
+            17.434264,
+            0.9015
+          ],
+          "velocity": [
+            4.723625,
+            1.63932,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 227,
+          "simulation_time_s": 7.56666706,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            0.5224725008010864
+          ]
+        },
+        {
+          "position": [
+            30.502114,
+            17.516567,
+            0.9015
+          ],
+          "velocity": [
+            4.992271,
+            0.277912,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 231,
+          "simulation_time_s": 7.7000004,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            -0.0030001900158822536
+          ]
+        },
+        {
+          "position": [
+            31.079675,
+            17.837992,
+            0.9015
+          ],
+          "velocity": [
+            3.959489,
+            3.053269,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 235,
+          "simulation_time_s": 7.83333374,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            31.573171,
+            18.285958,
+            0.9015
+          ],
+          "velocity": [
+            3.613441,
+            3.455871,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 239,
+          "simulation_time_s": 7.96666708,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            32.118837,
+            18.667861,
+            0.9015
+          ],
+          "velocity": [
+            4.233392,
+            2.660525,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 243,
+          "simulation_time_s": 8.10000042,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            0.5707533955574036
+          ]
+        },
+        {
+          "position": [
+            32.627899,
+            19.097503,
+            0.9015
+          ],
+          "velocity": [
+            3.670481,
+            3.395227,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 247,
+          "simulation_time_s": 8.23333376,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            33.106141,
+            19.561946,
+            0.9015
+          ],
+          "velocity": [
+            3.559315,
+            3.511591,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 251,
+          "simulation_time_s": 8.3666671,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            33.57874,
+            20.032153,
+            0.9015
+          ],
+          "velocity": [
+            3.539668,
+            3.531395,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 255,
+          "simulation_time_s": 8.50000044,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            34.050351,
+            20.50335,
+            0.9015
+          ],
+          "velocity": [
+            3.536251,
+            3.534817,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 259,
+          "simulation_time_s": 8.63333378,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            34.521792,
+            20.974719,
+            0.9015
+          ],
+          "velocity": [
+            3.535658,
+            3.53541,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 263,
+          "simulation_time_s": 8.76666712,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            34.993203,
+            21.446117,
+            0.9015
+          ],
+          "velocity": [
+            3.535555,
+            3.535512,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 267,
+          "simulation_time_s": 8.90000046,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            35.464608,
+            21.917521,
+            0.9015
+          ],
+          "velocity": [
+            3.535538,
+            3.53553,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 271,
+          "simulation_time_s": 9.0333338,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            35.936013,
+            22.388925,
+            0.9015
+          ],
+          "velocity": [
+            3.535535,
+            3.535533,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 275,
+          "simulation_time_s": 9.16666714,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            36.407418,
+            22.86033,
+            0.9015
+          ],
+          "velocity": [
+            3.535534,
+            3.535534,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 279,
+          "simulation_time_s": 9.30000049,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            36.878822,
+            23.331734,
+            0.9015
+          ],
+          "velocity": [
+            3.535534,
+            3.535534,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 283,
+          "simulation_time_s": 9.43333383,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            37.350227,
+            23.803139,
+            0.9015
+          ],
+          "velocity": [
+            3.535534,
+            3.535534,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 287,
+          "simulation_time_s": 9.56666717,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            37.821631,
+            24.274543,
+            0.9015
+          ],
+          "velocity": [
+            3.535534,
+            3.535534,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 291,
+          "simulation_time_s": 9.70000051,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            5.725457,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            38.293036,
+            24.745948,
+            0.9015
+          ],
+          "velocity": [
+            3.535534,
+            3.535534,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 295,
+          "simulation_time_s": 9.83333385,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            5.686945,
+            5.254052,
+            5.686945,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            38.76444,
+            25.217352,
+            0.9015
+          ],
+          "velocity": [
+            3.535534,
+            3.535534,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 299,
+          "simulation_time_s": 9.96666719,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            5.1767,
+            4.782648,
+            5.176701,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            39.235845,
+            25.688757,
+            0.9015
+          ],
+          "velocity": [
+            3.535534,
+            3.535534,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 303,
+          "simulation_time_s": 10.10000053,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            4.666456,
+            4.311243,
+            4.666456,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "position": [
+            39.707626,
+            26.159785,
+            0.9015
+          ],
+          "velocity": [
+            3.539273,
+            3.531791,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 307,
+          "simulation_time_s": 10.23333387,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            5.430884,
+            4.156619,
+            3.840215,
+            4.156619,
+            5.430885,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            0.9974430799484253
+          ]
+        },
+        {
+          "position": [
+            40.255496,
+            26.53808,
+            0.9015
+          ],
+          "velocity": [
+            4.273695,
+            2.59529,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 311,
+          "simulation_time_s": 10.36666721,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            4.895894,
+            3.747155,
+            3.46192,
+            3.747155,
+            4.895894,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            0.540573000907898
+          ]
+        },
+        {
+          "position": [
+            40.879852,
+            26.76893,
+            0.9015
+          ],
+          "velocity": [
+            4.788628,
+            1.438416,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 315,
+          "simulation_time_s": 10.50000055,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            4.569423,
+            3.497285,
+            3.23107,
+            3.497285,
+            4.569423,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            0.24300743639469147
+          ]
+        },
+        {
+          "position": [
+            41.450679,
+            27.110082,
+            0.9015
+          ],
+          "velocity": [
+            4.071824,
+            2.901766,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 319,
+          "simulation_time_s": 10.63333389,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            4.086961,
+            3.128025,
+            2.889918,
+            3.128025,
+            4.086961,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            0.8222780227661133
+          ]
+        },
+        {
+          "position": [
+            42.052483,
+            27.394931,
+            0.9015
+          ],
+          "velocity": [
+            4.634964,
+            1.875395,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 323,
+          "simulation_time_s": 10.76666723,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            3.684123,
+            2.819706,
+            2.605069,
+            2.819706,
+            3.684124,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            0.34827515482902527
+          ]
+        },
+        {
+          "position": [
+            42.698482,
+            27.557541,
+            0.9015
+          ],
+          "velocity": [
+            4.898552,
+            1.00209,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 327,
+          "simulation_time_s": 10.90000057,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            3.454159,
+            2.643699,
+            2.442459,
+            2.643699,
+            3.454159,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            0.1648828238248825
+          ]
+        },
+        {
+          "position": [
+            43.360347,
+            27.635796,
+            0.9015
+          ],
+          "velocity": [
+            4.979592,
+            0.451295,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 331,
+          "simulation_time_s": 11.03333391,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            3.343489,
+            2.558996,
+            2.364204,
+            2.558996,
+            3.343489,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            0.06710958480834961
+          ]
+        },
+        {
+          "position": [
+            44.026483,
+            27.660344,
+            0.9015
+          ],
+          "velocity": [
+            4.999054,
+            0.097256,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 335,
+          "simulation_time_s": 11.16666725,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            5.973517,
+            6.0,
+            3.308773,
+            2.532425,
+            2.339656,
+            2.532426,
+            3.308773,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            1.0,
+            0.004576470237225294
+          ]
+        },
+        {
+          "position": [
+            44.680079,
+            27.787529,
+            0.9015
+          ],
+          "velocity": [
+            4.846569,
+            1.229133,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 339,
+          "simulation_time_s": 11.30000059,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            5.319921,
+            5.758242,
+            3.128906,
+            2.394761,
+            2.212471,
+            2.394761,
+            3.128906,
+            5.781467,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            5.758242
+          ],
+          "action": [
+            1.0,
+            0.30550459027290344
+          ]
+        },
+        {
+          "position": [
+            45.341117,
+            27.870734,
+            0.9015
+          ],
+          "velocity": [
+            4.981865,
+            0.425467,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 343,
+          "simulation_time_s": 11.43333393,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            4.658882,
+            5.042738,
+            3.011237,
+            2.304701,
+            2.129266,
+            2.304701,
+            3.011237,
+            5.564043,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            5.042738
+          ],
+          "action": [
+            1.0,
+            0.05098038166761398
+          ]
+        },
+        {
+          "position": [
+            46.005393,
+            27.927146,
+            0.9015
+          ],
+          "velocity": [
+            4.982133,
+            0.422319,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 347,
+          "simulation_time_s": 11.56666727,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            3.994607,
+            4.323731,
+            2.931458,
+            2.243641,
+            2.072854,
+            2.243641,
+            2.931458,
+            5.416631,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            5.649225,
+            4.323731
+          ],
+          "action": [
+            1.0,
+            0.08463320881128311
+          ]
+        },
+        {
+          "position": [
+            46.670319,
+            27.975234,
+            0.9015
+          ],
+          "velocity": [
+            4.988383,
+            0.340645,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 351,
+          "simulation_time_s": 11.70000061,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            3.329681,
+            3.604021,
+            2.863451,
+            2.191591,
+            2.024766,
+            2.191591,
+            2.863451,
+            5.29097,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            4.708878,
+            3.604021
+          ],
+          "action": [
+            1.0,
+            0.0648372545838356
+          ]
+        }
+      ]
+    },
+    {
+      "controller": "reactive",
+      "controller_kind": "hand-written reactive sensor controller (reference, not RL)",
+      "result": "success",
+      "success": true,
+      "fell": false,
+      "checkpoints_reached": 18,
+      "total_checkpoints": 18,
+      "simulation_s": 10.933,
+      "actions": 82,
+      "mean_deviation_m": 0.061,
+      "final_position_m": [
+        47.026,
+        28.014,
+        0.901
+      ],
+      "floor_sequence": [
+        "terrain_1",
+        "bridge_1",
+        "terrain_1"
+      ],
+      "bridge_crossings": [
+        {
+          "bridge": "bridge_1",
+          "stepped_on_deck": true,
+          "crossed": true,
+          "entry_position": [
+            19.885371,
+            16.891954
+          ],
+          "exit_position": [
+            27.216747,
+            17.058945
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "position": [
+            1.45,
+            27.8,
+            0.9015
+          ],
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 363,
+          "simulation_time_s": 12.10000063,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            5.748877,
+            3.11127,
+            2.381263,
+            2.2,
+            2.381263,
+            2.05061,
+            1.569469,
+            1.45,
+            1.569469,
+            2.05061,
+            3.789036,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ]
+        },
+        {
+          "position": [
+            1.667164,
+            27.732018,
+            0.9015
+          ],
+          "velocity": [
+            2.605963,
+            -0.81578,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 367,
+          "simulation_time_s": 12.23333397,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            5.926522,
+            3.20741,
+            2.454846,
+            2.267982,
+            2.454846,
+            2.357725,
+            1.804525,
+            1.667164,
+            1.804525,
+            2.357726,
+            4.356512,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9543322324752808,
+            -0.2987474501132965
+          ]
+        },
+        {
+          "position": [
+            2.217114,
+            27.55986,
+            0.9015
+          ],
+          "velocity": [
+            4.771661,
+            -1.493737,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 371,
+          "simulation_time_s": 12.36666731,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            3.450879,
+            2.641188,
+            2.44014,
+            2.641188,
+            3.135472,
+            2.399786,
+            2.217113,
+            2.399786,
+            3.135472,
+            5.793602,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9543322324752808,
+            -0.29874736070632935
+          ]
+        },
+        {
+          "position": [
+            2.853335,
+            27.360695,
+            0.9015
+          ],
+          "velocity": [
+            4.771661,
+            -1.493737,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 375,
+          "simulation_time_s": 12.50000065,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            3.732541,
+            2.856763,
+            2.639305,
+            2.856763,
+            3.732541,
+            3.088427,
+            2.853335,
+            3.088427,
+            4.035226,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9543322324752808,
+            -0.2987475097179413
+          ]
+        },
+        {
+          "position": [
+            3.454466,
+            27.073719,
+            0.9015
+          ],
+          "velocity": [
+            4.407994,
+            -2.359996,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 379,
+          "simulation_time_s": 12.63333399,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            4.138386,
+            3.167384,
+            2.926281,
+            3.167384,
+            4.138387,
+            3.739087,
+            3.454466,
+            3.739087,
+            4.885354,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.8622584342956543,
+            -0.5064684748649597
+          ]
+        },
+        {
+          "position": [
+            4.031024,
+            26.73908,
+            0.9015
+          ],
+          "velocity": [
+            4.296155,
+            -2.557939,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 383,
+          "simulation_time_s": 12.76666733,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            4.611637,
+            3.529594,
+            3.26092,
+            3.529594,
+            4.611637,
+            4.363148,
+            4.031024,
+            4.363149,
+            5.700729,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.8543136119842529,
+            -0.5197579264640808
+          ]
+        },
+        {
+          "position": [
+            4.600818,
+            26.392993,
+            0.9015
+          ],
+          "velocity": [
+            4.266034,
+            -2.607864,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 387,
+          "simulation_time_s": 12.90000067,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            5.101078,
+            3.904196,
+            3.607007,
+            3.904196,
+            5.101078,
+            4.979889,
+            4.600818,
+            4.979889,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.8519288301467896,
+            -0.5236575603485107
+          ]
+        },
+        {
+          "position": [
+            5.168763,
+            26.043876,
+            0.9015
+          ],
+          "velocity": [
+            4.257494,
+            -2.621782,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 391,
+          "simulation_time_s": 13.03333401,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            5.594803,
+            4.282077,
+            3.956124,
+            4.282078,
+            5.594804,
+            5.594628,
+            5.168763,
+            5.594629,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.8511396646499634,
+            -0.5249393582344055
+          ]
+        },
+        {
+          "position": [
+            5.736151,
+            25.693854,
+            0.9015
+          ],
+          "velocity": [
+            4.254733,
+            -2.626261,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 395,
+          "simulation_time_s": 13.16666735,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            4.660938,
+            4.306146,
+            4.660938,
+            6.0,
+            6.0,
+            5.736151,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.8508307933807373,
+            -0.5254398584365845
+          ]
+        },
+        {
+          "position": [
+            6.238464,
+            25.256635,
+            0.9015
+          ],
+          "velocity": [
+            3.591998,
+            -3.478153,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 399,
+          "simulation_time_s": 13.30000069,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            5.134182,
+            4.743365,
+            5.134182,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.6860466599464417,
+            -0.7275575399398804
+          ]
+        },
+        {
+          "position": [
+            6.696765,
+            24.772552,
+            0.9015
+          ],
+          "velocity": [
+            3.385972,
+            -3.67902,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 403,
+          "simulation_time_s": 13.43333403,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            5.658149,
+            5.227448,
+            5.658149,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.6682642102241516,
+            -0.7439239621162415
+          ]
+        },
+        {
+          "position": [
+            7.14188,
+            24.276255,
+            0.9015
+          ],
+          "velocity": [
+            3.322824,
+            -3.736153,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 407,
+          "simulation_time_s": 13.56666737,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            5.723746,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.6618919968605042,
+            -0.7495992183685303
+          ]
+        },
+        {
+          "position": [
+            7.582643,
+            23.776083,
+            0.9015
+          ],
+          "velocity": [
+            3.30016,
+            -3.756187,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 411,
+          "simulation_time_s": 13.70000071,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.6590785980224609,
+            -0.7520740628242493
+          ]
+        },
+        {
+          "position": [
+            7.952915,
+            23.222262,
+            0.9015
+          ],
+          "velocity": [
+            2.598851,
+            -4.271531,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 415,
+          "simulation_time_s": 13.83333405,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.4881629943847656,
+            -0.8727524876594543
+          ]
+        },
+        {
+          "position": [
+            8.280975,
+            22.641932,
+            0.9015
+          ],
+          "velocity": [
+            2.415121,
+            -4.378035,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 419,
+          "simulation_time_s": 13.9666674,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.47520604729652405,
+            -0.879874587059021
+          ]
+        },
+        {
+          "position": [
+            8.598119,
+            22.055535,
+            0.9015
+          ],
+          "velocity": [
+            2.366697,
+            -4.404401,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 423,
+          "simulation_time_s": 14.10000074,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.4713013768196106,
+            -0.8819722533226013
+          ]
+        },
+        {
+          "position": [
+            8.912283,
+            21.467534,
+            0.9015
+          ],
+          "velocity": [
+            2.352829,
+            -4.411825,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 427,
+          "simulation_time_s": 14.23333408,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.46998366713523865,
+            -0.8826751112937927
+          ]
+        },
+        {
+          "position": [
+            9.225529,
+            20.879043,
+            0.9015
+          ],
+          "velocity": [
+            2.348208,
+            -4.414286,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 431,
+          "simulation_time_s": 14.36666742,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.4694477915763855,
+            -0.8829602599143982
+          ]
+        },
+        {
+          "position": [
+            9.610464,
+            20.335274,
+            0.9015
+          ],
+          "velocity": [
+            3.054971,
+            -3.958175,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 435,
+          "simulation_time_s": 14.50000076,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.638603687286377,
+            -0.7695358395576477
+          ]
+        },
+        {
+          "position": [
+            10.036311,
+            19.822387,
+            0.9015
+          ],
+          "velocity": [
+            3.238286,
+            -3.80966,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 439,
+          "simulation_time_s": 14.6333341,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.6551650762557983,
+            -0.7554857730865479
+          ]
+        },
+        {
+          "position": [
+            10.473883,
+            19.319425,
+            0.9015
+          ],
+          "velocity": [
+            3.295834,
+            -3.759984,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 443,
+          "simulation_time_s": 14.76666744,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.6615608930587769,
+            -0.749891459941864
+          ]
+        },
+        {
+          "position": [
+            10.9974,
+            18.908171,
+            0.9015
+          ],
+          "velocity": [
+            4.110756,
+            -2.846346,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 447,
+          "simulation_time_s": 14.90000078,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.8504322171211243,
+            -0.5260845422744751
+          ]
+        },
+        {
+          "position": [
+            11.562322,
+            18.55429,
+            0.9015
+          ],
+          "velocity": [
+            4.276428,
+            -2.590785,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 451,
+          "simulation_time_s": 15.03333412,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.8618356585502625,
+            -0.5071876049041748
+          ]
+        },
+        {
+          "position": [
+            12.136694,
+            18.215859,
+            0.9015
+          ],
+          "velocity": [
+            4.317866,
+            -2.521118,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 455,
+          "simulation_time_s": 15.16666746,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.8652822375297546,
+            -0.5012850761413574
+          ]
+        },
+        {
+          "position": [
+            12.713625,
+            17.881802,
+            0.9015
+          ],
+          "velocity": [
+            4.329933,
+            -2.500335,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 459,
+          "simulation_time_s": 15.3000008,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.8664902448654175,
+            -0.49919408559799194
+          ]
+        },
+        {
+          "position": [
+            13.29138,
+            17.54917,
+            0.9015
+          ],
+          "velocity": [
+            4.33421,
+            -2.492914,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 463,
+          "simulation_time_s": 15.43333414,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.8670210242271423,
+            -0.4982713758945465
+          ]
+        },
+        {
+          "position": [
+            13.922306,
+            17.337137,
+            0.9015
+          ],
+          "velocity": [
+            4.832144,
+            -1.284675,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 467,
+          "simulation_time_s": 15.56666748,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.979122519493103,
+            -0.20327140390872955
+          ]
+        },
+        {
+          "position": [
+            14.574388,
+            17.19879,
+            0.9015
+          ],
+          "velocity": [
+            4.907572,
+            -0.956941,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 471,
+          "simulation_time_s": 15.70000082,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9841169118881226,
+            -0.17752180993556976
+          ]
+        },
+        {
+          "position": [
+            15.230471,
+            17.080503,
+            0.9015
+          ],
+          "velocity": [
+            4.9247,
+            -0.86448,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 475,
+          "simulation_time_s": 15.83333416,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9856142401695251,
+            -0.16901062428951263
+          ]
+        },
+        {
+          "position": [
+            15.887617,
+            16.968236,
+            0.9015
+          ],
+          "velocity": [
+            4.929835,
+            -0.834702,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 479,
+          "simulation_time_s": 15.9666675,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9861778020858765,
+            -0.16569094359874725
+          ]
+        },
+        {
+          "position": [
+            16.552235,
+            16.919173,
+            0.9015
+          ],
+          "velocity": [
+            4.995346,
+            -0.215673,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 483,
+          "simulation_time_s": 16.10000084,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9998553991317749,
+            -0.0170058012008667
+          ]
+        },
+        {
+          "position": [
+            17.218743,
+            16.905278,
+            0.9015
+          ],
+          "velocity": [
+            4.999537,
+            -0.068034,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 487,
+          "simulation_time_s": 16.23333418,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9999725222587585,
+            -0.007413019891828299
+          ]
+        },
+        {
+          "position": [
+            17.885388,
+            16.899923,
+            0.9015
+          ],
+          "velocity": [
+            4.999903,
+            -0.031112,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 491,
+          "simulation_time_s": 16.36666752,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9999890327453613,
+            -0.004673896823078394
+          ]
+        },
+        {
+          "position": [
+            18.552047,
+            16.896777,
+            0.9015
+          ],
+          "velocity": [
+            4.999955,
+            -0.021155,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 495,
+          "simulation_time_s": 16.50000086,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9999926686286926,
+            -0.0038134127389639616
+          ]
+        },
+        {
+          "position": [
+            19.218709,
+            16.89426,
+            0.9015
+          ],
+          "velocity": [
+            4.999967,
+            -0.01814,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "frame": 499,
+          "simulation_time_s": 16.6333342,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9999938607215881,
+            -0.0035014841705560684
+          ]
+        },
+        {
+          "position": [
+            19.885371,
+            16.891954,
+            0.9015
+          ],
+          "velocity": [
+            4.999971,
+            -0.017022,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "frame": 503,
+          "simulation_time_s": 16.76666754,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9999943375587463,
+            -0.0033575082197785378
+          ]
+        },
+        {
+          "position": [
+            20.551985,
+            16.899843,
+            0.9015
+          ],
+          "velocity": [
+            4.999296,
+            0.083896,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "frame": 507,
+          "simulation_time_s": 16.90000088,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "bridge_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.999779224395752,
+            0.021010586991906166
+          ]
+        },
+        {
+          "position": [
+            21.218511,
+            16.913512,
+            0.9015
+          ],
+          "velocity": [
+            4.998821,
+            0.108561,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "frame": 511,
+          "simulation_time_s": 17.03333422,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "bridge_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9997411966323853,
+            0.02274649776518345
+          ]
+        },
+        {
+          "position": [
+            21.885006,
+            16.928635,
+            0.9015
+          ],
+          "velocity": [
+            4.998677,
+            0.114999,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "frame": 515,
+          "simulation_time_s": 17.16666756,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "bridge_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9997292160987854,
+            0.02326982282102108
+          ]
+        },
+        {
+          "position": [
+            22.551492,
+            16.944155,
+            0.9015
+          ],
+          "velocity": [
+            4.998634,
+            0.116851,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "frame": 519,
+          "simulation_time_s": 17.3000009,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "bridge_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9997251033782959,
+            0.023447955027222633
+          ]
+        },
+        {
+          "position": [
+            23.217976,
+            16.959798,
+            0.9015
+          ],
+          "velocity": [
+            4.99862,
+            0.117476,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "frame": 523,
+          "simulation_time_s": 17.43333424,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "bridge_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9997233748435974,
+            0.023521428927779198
+          ]
+        },
+        {
+          "position": [
+            23.884445,
+            16.975999,
+            0.9015
+          ],
+          "velocity": [
+            4.998491,
+            0.122817,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "frame": 527,
+          "simulation_time_s": 17.56666758,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "bridge_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9996927380561829,
+            0.024787386879324913
+          ]
+        },
+        {
+          "position": [
+            24.550908,
+            16.992504,
+            0.9015
+          ],
+          "velocity": [
+            4.998459,
+            0.124097,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "frame": 531,
+          "simulation_time_s": 17.70000092,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "bridge_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9996905326843262,
+            0.024873094633221626
+          ]
+        },
+        {
+          "position": [
+            25.217368,
+            17.009083,
+            0.9015
+          ],
+          "velocity": [
+            4.998451,
+            0.124421,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "frame": 535,
+          "simulation_time_s": 17.83333426,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "bridge_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9996899366378784,
+            0.024897856637835503
+          ]
+        },
+        {
+          "position": [
+            25.883828,
+            17.025681,
+            0.9015
+          ],
+          "velocity": [
+            4.998449,
+            0.124511,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "frame": 539,
+          "simulation_time_s": 17.9666676,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "bridge_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9996898174285889,
+            0.02490585669875145
+          ]
+        },
+        {
+          "position": [
+            26.550288,
+            17.042285,
+            0.9015
+          ],
+          "velocity": [
+            4.998449,
+            0.12454,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "frame": 543,
+          "simulation_time_s": 18.10000094,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "bridge_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9996896982192993,
+            0.02490917220711708
+          ]
+        },
+        {
+          "position": [
+            27.216747,
+            17.058945,
+            0.9015
+          ],
+          "velocity": [
+            4.998435,
+            0.125083,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "frame": 547,
+          "simulation_time_s": 18.23333428,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9996864795684814,
+            0.025039425119757652
+          ]
+        },
+        {
+          "position": [
+            27.883204,
+            17.075636,
+            0.9015
+          ],
+          "velocity": [
+            4.998432,
+            0.125211,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "frame": 551,
+          "simulation_time_s": 18.36666762,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9996863007545471,
+            0.025047598406672478
+          ]
+        },
+        {
+          "position": [
+            28.549662,
+            17.092334,
+            0.9015
+          ],
+          "velocity": [
+            4.998431,
+            0.125242,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "frame": 555,
+          "simulation_time_s": 18.50000096,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9996862411499023,
+            0.025049788877367973
+          ]
+        },
+        {
+          "position": [
+            29.216119,
+            17.109034,
+            0.9015
+          ],
+          "velocity": [
+            4.998431,
+            0.125251,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 559,
+          "simulation_time_s": 18.63333431,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9996862411499023,
+            0.025050481781363487
+          ]
+        },
+        {
+          "position": [
+            29.882577,
+            17.125734,
+            0.9015
+          ],
+          "velocity": [
+            4.998431,
+            0.125253,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 563,
+          "simulation_time_s": 18.76666765,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9996861815452576,
+            0.025050632655620575
+          ]
+        },
+        {
+          "position": [
+            30.549034,
+            17.142435,
+            0.9015
+          ],
+          "velocity": [
+            4.998431,
+            0.125254,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 567,
+          "simulation_time_s": 18.90000099,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9996861219406128,
+            0.025050951167941093
+          ]
+        },
+        {
+          "position": [
+            31.188719,
+            17.32395,
+            0.9015
+          ],
+          "velocity": [
+            4.682183,
+            1.754185,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 571,
+          "simulation_time_s": 19.03333433,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9094768762588501,
+            0.41575443744659424
+          ]
+        },
+        {
+          "position": [
+            31.794877,
+            17.601146,
+            0.9015
+          ],
+          "velocity": [
+            4.498363,
+            2.182826,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 575,
+          "simulation_time_s": 19.16666767,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.8909555673599243,
+            0.45409056544303894
+          ]
+        },
+        {
+          "position": [
+            32.387924,
+            17.905648,
+            0.9015
+          ],
+          "velocity": [
+            4.431091,
+            2.31634,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 579,
+          "simulation_time_s": 19.30000101,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.8832961916923523,
+            0.46881532669067383
+          ]
+        },
+        {
+          "position": [
+            32.874537,
+            18.358464,
+            0.9015
+          ],
+          "velocity": [
+            3.349256,
+            3.712477,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 583,
+          "simulation_time_s": 19.43333435,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.6123797297477722,
+            0.790563702583313
+          ]
+        },
+        {
+          "position": [
+            33.284725,
+            18.883828,
+            0.9015
+          ],
+          "velocity": [
+            2.985255,
+            4.011016,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 587,
+          "simulation_time_s": 19.56666769,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.581085741519928,
+            0.8138423562049866
+          ]
+        },
+        {
+          "position": [
+            33.67151,
+            19.426807,
+            0.9015
+          ],
+          "velocity": [
+            2.873295,
+            4.091965,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 591,
+          "simulation_time_s": 19.70000103,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.5699076056480408,
+            0.8217087984085083
+          ]
+        },
+        {
+          "position": [
+            34.050626,
+            19.975181,
+            0.9015
+          ],
+          "velocity": [
+            2.833635,
+            4.119529,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 595,
+          "simulation_time_s": 19.83333437,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.5650570392608643,
+            0.8250519037246704
+          ]
+        },
+        {
+          "position": [
+            34.397917,
+            20.54415,
+            0.9015
+          ],
+          "velocity": [
+            2.529081,
+            4.313207,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 599,
+          "simulation_time_s": 19.96666771,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.4926961362361908,
+            0.8702014088630676
+          ]
+        },
+        {
+          "position": [
+            34.726609,
+            21.124149,
+            0.9015
+          ],
+          "velocity": [
+            2.444368,
+            4.361773,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 603,
+          "simulation_time_s": 20.10000105,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.485297292470932,
+            0.8743492960929871
+          ]
+        },
+        {
+          "position": [
+            35.049911,
+            21.707174,
+            0.9015
+          ],
+          "velocity": [
+            2.418404,
+            4.376222,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 607,
+          "simulation_time_s": 20.23333439,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.48258987069129944,
+            0.8758465051651001
+          ]
+        },
+        {
+          "position": [
+            35.448101,
+            22.241236,
+            0.9015
+          ],
+          "velocity": [
+            3.162619,
+            3.872704,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 611,
+          "simulation_time_s": 20.36666773,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.6613377332687378,
+            0.7500882148742676
+          ]
+        },
+        {
+          "position": [
+            35.886013,
+            22.743869,
+            0.9015
+          ],
+          "velocity": [
+            3.323316,
+            3.735716,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 615,
+          "simulation_time_s": 20.50000107,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.6712540984153748,
+            0.7412273287773132
+          ]
+        },
+        {
+          "position": [
+            36.33302,
+            23.238468,
+            0.9015
+          ],
+          "velocity": [
+            3.362002,
+            3.700938,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 619,
+          "simulation_time_s": 20.63333441,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.6740134358406067,
+            0.73871910572052
+          ]
+        },
+        {
+          "position": [
+            36.782309,
+            23.730996,
+            0.9015
+          ],
+          "velocity": [
+            3.372151,
+            3.691693,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 623,
+          "simulation_time_s": 20.76666775,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.6748551726341248,
+            0.7379502654075623
+          ]
+        },
+        {
+          "position": [
+            37.232227,
+            24.222949,
+            0.9015
+          ],
+          "velocity": [
+            3.375116,
+            3.688983,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 627,
+          "simulation_time_s": 20.90000109,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            5.777051,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.6751474738121033,
+            0.7376827597618103
+          ]
+        },
+        {
+          "position": [
+            37.682347,
+            24.714718,
+            0.9015
+          ],
+          "velocity": [
+            3.376149,
+            3.688037,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 631,
+          "simulation_time_s": 21.03333443,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            5.720748,
+            5.285282,
+            5.720748,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.675273060798645,
+            0.737567663192749
+          ]
+        },
+        {
+          "position": [
+            38.224932,
+            25.099961,
+            0.9015
+          ],
+          "velocity": [
+            4.266911,
+            2.606429,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 635,
+          "simulation_time_s": 21.16666777,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            5.303763,
+            4.900039,
+            5.303764,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.8827250599861145,
+            0.4698898196220398
+          ]
+        },
+        {
+          "position": [
+            38.810575,
+            25.418356,
+            0.9015
+          ],
+          "velocity": [
+            4.43125,
+            2.316036,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 639,
+          "simulation_time_s": 21.30000111,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            4.959136,
+            4.581645,
+            4.959136,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.8926470279693604,
+            0.450756311416626
+          ]
+        },
+        {
+          "position": [
+            39.405243,
+            25.7197,
+            0.9015
+          ],
+          "velocity": [
+            4.469234,
+            2.241863,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 643,
+          "simulation_time_s": 21.43333445,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            6.0,
+            4.632964,
+            4.2803,
+            4.632964,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.8954081535339355,
+            0.44524624943733215
+          ]
+        },
+        {
+          "position": [
+            40.002149,
+            26.016595,
+            0.9015
+          ],
+          "velocity": [
+            4.479244,
+            2.221795,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 647,
+          "simulation_time_s": 21.56666779,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            5.633385,
+            4.311606,
+            3.983405,
+            4.311607,
+            5.633386,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.8962662816047668,
+            0.44351622462272644
+          ]
+        },
+        {
+          "position": [
+            40.599684,
+            26.312224,
+            0.9015
+          ],
+          "velocity": [
+            4.482248,
+            2.215728,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 651,
+          "simulation_time_s": 21.70000113,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            5.215303,
+            3.99162,
+            3.687776,
+            3.99162,
+            5.215303,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.8965753316879272,
+            0.44289109110832214
+          ]
+        },
+        {
+          "position": [
+            41.197429,
+            26.607429,
+            0.9015
+          ],
+          "velocity": [
+            4.483354,
+            2.21349,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 655,
+          "simulation_time_s": 21.83333447,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            4.79782,
+            3.672093,
+            3.392571,
+            3.672093,
+            4.79782,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.8967171907424927,
+            0.44260403513908386
+          ]
+        },
+        {
+          "position": [
+            41.827606,
+            26.823593,
+            0.9015
+          ],
+          "velocity": [
+            4.792928,
+            1.424022,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 659,
+          "simulation_time_s": 21.96666781,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            4.492118,
+            3.438118,
+            3.176407,
+            3.438118,
+            4.492118,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9681290984153748,
+            0.25045180320739746
+          ]
+        },
+        {
+          "position": [
+            42.472556,
+            26.992249,
+            0.9015
+          ],
+          "velocity": [
+            4.850619,
+            1.21305,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 663,
+          "simulation_time_s": 22.10000115,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            4.253602,
+            3.255566,
+            3.007751,
+            3.255566,
+            4.253602,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9723086357116699,
+            0.23370054364204407
+          ]
+        },
+        {
+          "position": [
+            43.120779,
+            27.147965,
+            0.9015
+          ],
+          "velocity": [
+            4.865198,
+            1.153191,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 667,
+          "simulation_time_s": 22.23333449,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            4.033387,
+            3.087021,
+            2.852035,
+            3.087021,
+            4.033387,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9736322164535522,
+            0.2281234711408615
+          ]
+        },
+        {
+          "position": [
+            43.769935,
+            27.299759,
+            0.9015
+          ],
+          "velocity": [
+            4.869784,
+            1.133668,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 671,
+          "simulation_time_s": 22.36666783,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            6.0,
+            6.0,
+            3.818718,
+            2.92272,
+            2.700241,
+            2.92272,
+            3.818718,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9741471409797668,
+            0.22591450810432434
+          ]
+        },
+        {
+          "position": [
+            44.420464,
+            27.445546,
+            0.9015
+          ],
+          "velocity": [
+            4.881895,
+            1.080325,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 675,
+          "simulation_time_s": 22.50000117,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            5.579536,
+            6.0,
+            3.612543,
+            2.764921,
+            2.554454,
+            2.764921,
+            3.612543,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "action": [
+            0.9768720269203186,
+            0.2138247936964035
+          ]
+        },
+        {
+          "position": [
+            45.071677,
+            27.588256,
+            0.9015
+          ],
+          "velocity": [
+            4.884808,
+            1.067077,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 679,
+          "simulation_time_s": 22.63333451,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            4.928323,
+            5.334379,
+            3.410721,
+            2.610453,
+            2.411744,
+            2.610453,
+            3.410721,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            5.334379
+          ],
+          "action": [
+            0.9770827889442444,
+            0.21285958588123322
+          ]
+        },
+        {
+          "position": [
+            45.723062,
+            27.730177,
+            0.9015
+          ],
+          "velocity": [
+            4.885578,
+            1.063545,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 683,
+          "simulation_time_s": 22.76666785,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            4.276938,
+            4.629324,
+            3.210014,
+            2.456839,
+            2.269823,
+            2.456839,
+            3.210014,
+            5.931335,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            4.629324
+          ],
+          "action": [
+            0.9771478176116943,
+            0.212560772895813
+          ]
+        },
+        {
+          "position": [
+            46.374495,
+            27.871878,
+            0.9015
+          ],
+          "velocity": [
+            4.885806,
+            1.062495,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 687,
+          "simulation_time_s": 22.90000119,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 3.0,
+          "wall_distances_m": [
+            3.625505,
+            3.924218,
+            3.009619,
+            2.303463,
+            2.128122,
+            2.303463,
+            3.00962,
+            5.561054,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            5.127236,
+            3.924218
+          ],
+          "action": [
+            0.9771708250045776,
+            0.21245506405830383
+          ]
+        },
+        {
+          "position": [
+            47.025944,
+            28.013506,
+            0.9015
+          ],
+          "velocity": [
+            4.885889,
+            1.062117,
+            0.0
+          ],
+          "grounded": true,
+          "supports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "frame": 691,
+          "simulation_time_s": 23.03333453,
+          "scene": "inline:f13c0ae1a921b7d1b11c10fafa7f7a96",
+          "floor_source_id": "terrain_1",
+          "forward_obstacle_id": "",
+          "forward_obstacle_distance_m": 2.974055,
+          "wall_distances_m": [
+            2.974055,
+            3.219095,
+            2.809327,
+            2.150166,
+            1.986494,
+            2.150166,
+            2.809327,
+            5.190963,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            4.205948,
+            3.219095
+          ],
+          "action": [
+            0.9771811366081238,
+            0.212407648563385
+          ]
+        }
+      ]
+    }
+  ]
+}

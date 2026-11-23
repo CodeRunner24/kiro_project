@@ -1,0 +1,89 @@
+{
+  "status": "passed",
+  "job_id": "902a1930571c4b258e4beabcfe1f4ed3",
+  "photo_source": {
+    "photo_id": "33867f7164ce482eb60e065e1d50ba01",
+    "image_sha256": "fdf1d9bac46f6f77f01dcc489a9cf85c78825042d3941474301be60f2c589ea2",
+    "extracted_points_sha256": "d3ce07cabd2f5310e6c82445970199fc6711991a7c0462384277fdf493f349c6"
+  },
+  "method": "red_hsv_zhang_suen_ordered_graph",
+  "extracted_points_px": [
+    [
+      222.0,
+      310.0
+    ],
+    [
+      379.0,
+      374.0
+    ],
+    [
+      619.0,
+      374.0
+    ],
+    [
+      718.0,
+      437.0
+    ]
+  ],
+  "actual_start_m": [
+    22.2,
+    31.0
+  ],
+  "results": [
+    {
+      "controller": "ppo",
+      "success": true,
+      "fell": false,
+      "checkpoints": 14,
+      "steps": 81,
+      "mean_deviation_m": 0.573530048249925,
+      "max_deviation_m": 1.3734508370003085,
+      "simulation_s": 10.8,
+      "result": "success",
+      "episode": {
+        "r": 98.87905237487618,
+        "l": 81
+      },
+      "obstacle": {
+        "x": 33.3,
+        "y": 44.0,
+        "width": 2.0,
+        "depth": 1.0
+      },
+      "wall_contact_cost": 0.0,
+      "commanded_stall_cost": 0.0,
+      "touched_bridge": true
+    },
+    {
+      "controller": "reactive",
+      "success": true,
+      "fell": false,
+      "checkpoints": 14,
+      "steps": 78,
+      "mean_deviation_m": 0.016771822163937522,
+      "max_deviation_m": 0.1938870000000037,
+      "simulation_s": 10.4,
+      "result": "success",
+      "episode": {
+        "r": 102.86764930124562,
+        "l": 78
+      },
+      "obstacle": {
+        "x": 33.3,
+        "y": 44.0,
+        "width": 2.0,
+        "depth": 1.0
+      },
+      "wall_contact_cost": 0.0,
+      "commanded_stall_cost": 0.0,
+      "touched_bridge": true
+    }
+  ],
+  "frame_less_manual_corners": true,
+  "reverse_preserves_photo_provenance": true,
+  "ambiguous_photo_blocks_run": true,
+  "reload_restores_photo": true,
+  "mobile_layout": true,
+  "javascript_errors": [],
+  "total_s": 18.661721000011312
+}

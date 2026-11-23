@@ -1,0 +1,95 @@
+{
+  "ok": true,
+  "checks": {
+    "bridge_flagged": true,
+    "extend_button_shows_proposal": true,
+    "not_lengthened_before_choice": true,
+    "extended_in_interpretation": true,
+    "store_base_keeps_drawn_length": true,
+    "store_override_is_user_choice": true,
+    "inspector_shows_proposal": true,
+    "notebook_has_choice": true,
+    "kept_list_has_bridge_size": true,
+    "revision_does_not_touch_bridge": true,
+    "extension_kept_after_revision": true,
+    "revision_panel_closed": true
+  },
+  "page_errors": [],
+  "input_note": "Drawing 2-B is a synthetic drawing (not a hand drawing or phone photo)",
+  "date": "2026-11-19 21:48:21",
+  "browser": "151.0.7922.34",
+  "interpret_s": 1.5,
+  "session": "46923545ef",
+  "drawn_size_m": [
+    13.541,
+    2.28,
+    0.4
+  ],
+  "bridge_end_check": {
+    "west_end_over_land_m": -3.911,
+    "east_end_over_land_m": -1.474,
+    "min_length_to_reach_both_banks_m": 21.484,
+    "bank_margin_m": 1.0,
+    "proposed_length_m": 23.484,
+    "river": "river_1"
+  },
+  "confirmations_text": "bridge_1\n\nbridge\n\nbridge_end_short_of_bank: west end -3.911 m, east end -1.474 m over land (margin 1.0 m); extend to reach both banks: 23.484 m\n\nConfirm\nExtend to reach both banks (23.48 m)\nchange type\nDelete",
+  "extend_button_text": "Extend to reach both banks (23.48 m)",
+  "build_s": 1.5,
+  "world": "studio_46923545ef",
+  "base_size_m": [
+    13.541,
+    2.28,
+    0.4
+  ],
+  "effective_size_m": [
+    23.484,
+    2.28,
+    0.4
+  ],
+  "override_sources": {
+    "bridge_1": {
+      "size_m": "user_choice"
+    }
+  },
+  "override_provenance": {
+    "reason": "bridge_end_short_of_bank",
+    "drawn_size_m": [
+      13.541,
+      2.28,
+      0.4
+    ],
+    "proposed_length_m": 23.484,
+    "min_length_to_reach_both_banks_m": 21.484,
+    "bank_margin_m": 1.0,
+    "revision": 1
+  },
+  "bridge_checks": [
+    {
+      "bridge": "bridge_1",
+      "river": "river_1",
+      "bridge_length_m": 23.484,
+      "river_width_m": 18.72,
+      "west_end_over_land_m": 0.985,
+      "east_end_over_land_m": 3.422,
+      "reaches_both_banks": true,
+      "min_length_to_reach_both_banks_m": 21.484,
+      "bank_margin_m": 1.0,
+      "proposed_length_m": 23.484,
+      "end_short_of_bank": false,
+      "note": "2D precheck only; use run_playtest for the physical result"
+    }
+  ],
+  "inspector_text": "bridge_1\n\ntype\n\nbridge\n\nsize\n\n23.5 × 2.3 m\n\nyaw\n\n10.0°\n\nmaterial\n\nwood\n\nlook\n\nstandard\n\ngeometry\n\nbox (center + size)\n\nprovenance: geometry: cv: min-area rectangle of tan deck crossing the river; bridge_end_check: {'west_end_over_land_m': -3.911, 'east_end_over_land_m': -1.474, 'min_length_to_reach_both_banks_m': 21.484, 'bank_margin_m': 1.0, 'proposed_length_m': 23.484, 'river': 'river_1'}; drawn_size_m: [13.541, 2.28, 0.4]; size_m: user_choice; length: user_choice: extend to reach both banks (R-20): 13.541 -> 23.484 m = min 21.484 + 2 x 1.0 m",
+  "revision_s": 1.5,
+  "kept": "Kept as your choices/edits: bridge_1.size_m (user_choice)",
+  "revision_ops": [],
+  "apply_s": 1.5,
+  "effective_size_after_revision_m": [
+    23.484,
+    2.28,
+    0.4
+  ],
+  "revision_after": 1,
+  "total_s": 18.4
+}

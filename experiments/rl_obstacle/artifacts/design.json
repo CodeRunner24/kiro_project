@@ -1,0 +1,71 @@
+{
+  "scenes": {
+    "rl_obstacle_off.json": {
+      "center": [
+        33.3,
+        44.0,
+        0.0
+      ],
+      "size": [
+        1.2,
+        2.0,
+        2.0
+      ],
+      "on_route": false
+    },
+    "rl_obstacle_on.json": {
+      "center": [
+        33.3,
+        35.6,
+        0.0
+      ],
+      "size": [
+        1.2,
+        2.0,
+        2.0
+      ],
+      "on_route": true
+    },
+    "rl_obstacle_wide.json": {
+      "center": [
+        33.3,
+        35.6,
+        0.0
+      ],
+      "size": [
+        1.2,
+        4.0,
+        2.0
+      ],
+      "on_route": true
+    }
+  },
+  "controllers": [
+    "frozen_ppo",
+    "scripted_reference",
+    "oracle_detour"
+  ],
+  "route_m": [
+    [
+      22.2,
+      31.1
+    ],
+    [
+      38.0,
+      37.5
+    ],
+    [
+      61.9,
+      37.5
+    ],
+    [
+      71.89999999999999,
+      43.85
+    ]
+  ],
+  "reward": "unchanged balanced profile; no training",
+  "checkpoint_radius_m": 1.25,
+  "policy_observations": "same original 15 floats; forward ray/floor telemetry is diagnostic only",
+  "oracle": "Hand-authored geometry-aware detour verifies feasibility; not a learned/planning baseline",
+  "ordered_checkpoints": "Original route checkpoints unchanged for every controller, including oracle"
+}

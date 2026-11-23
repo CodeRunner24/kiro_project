@@ -1,0 +1,530 @@
+{
+  "title": "Sketch World: recorded demo",
+  "subtitle": "From a top-down drawing to a playable Unreal world, tested with real physics. Every result below is a recorded run from this repository.",
+  "banner_template": "Recorded demo: results from real runs, run IDs shown. Timestamps inside the run files: {run_dates}. Files without one were recorded on or before the date of the commit that added them ({commit_dates}).",
+  "repo_url": "https://github.com/CodeRunner24/kiro_project",
+  "run_it_url": "https://github.com/CodeRunner24/kiro_project#run-it",
+  "requirement": "R-27",
+  "parts": [
+    {"id": "cv", "label": "CV", "tip": "OpenCV colour and shape extraction"},
+    {"id": "sam", "label": "SAM 3.1", "tip": "Segment Anything 3.1 masks (hybrid path)"},
+    {"id": "gemma", "label": "Gemma 4", "tip": "local gemma4:12b reads labels and the scale note"},
+    {"id": "unreal", "label": "Unreal 5.8", "tip": "UE 5.8.4 C++ world builder and CharacterMovement physics"},
+    {"id": "ppo", "label": "PPO", "tip": "Stable Baselines3 PPO tester (frozen policy)"},
+    {"id": "mcp", "label": "Kiro MCP", "tip": "sketch-world MCP tools called by Kiro agents"}
+  ],
+  "controller_note": "ppo / ppo_jump: learned policy (frozen). reactive / reactive_jump: hand-written reference, not RL.",
+  "stages": [
+    {"id": "draw", "title": "Draw", "steps": ["draw", "gallery"]},
+    {"id": "life", "title": "Bring to life", "steps": ["interpret", "confirm", "world", "paper", "kiroween"]},
+    {"id": "test", "title": "Test", "steps": ["playtest", "revise", "fall", "ghosts", "training", "race"]},
+    {"id": "fix", "title": "Fix", "steps": ["fix", "retest", "codex-mcp"]}
+  ],
+  "steps": [
+    {
+      "id": "draw",
+      "title": "Draw",
+      "parts": [],
+      "bubble": {"lead": "Zzz…", "text": "Give me a map and pull the switch. This map was drawn by code, not by hand.", "values": {}},
+      "text": "The input is a top-down map: river, tilted wooden bridge, two houses, a forest, a road, a red route and a written world-size note in the corner. This drawing was made by code, so it is a synthetic input, not a hand drawing or a phone photo.",
+      "notes": ["No real hand drawing or phone photo has been measured yet; that is an open item in the project plan."],
+      "artifacts": [
+        {"path": "experiments/report_drawing_2/artifacts/drawing.png", "kind": "image",
+         "label": "Drawing 2: code-drawn synthetic drawing (experiments/report_drawing_2/make_drawing.py), not a hand drawing or photo",
+         "source": "experiments/report_drawing_2/make_drawing.py (code-drawn input; no run ID)", "recorded": "commit"}
+      ],
+      "facts": [
+        {"label": "Scene file marks the source image as synthetic", "file": "experiments/report_drawing_2/artifacts/scene.json", "pointer": "/source_image/synthetic_image", "format": "bool",
+         "source": "report_drawing_2 scene.json (CV extraction output; no run ID)", "recorded": "commit"},
+        {"label": "Source image made by", "file": "experiments/report_drawing_2/artifacts/scene.json", "pointer": "/source_image/made_by", "format": "text",
+         "source": "report_drawing_2 scene.json (CV extraction output; no run ID)", "recorded": "commit"}
+      ]
+    },
+    {
+      "id": "gallery", "title": "Gallery", "parts": [],
+      "bubble": {"lead": "Pick a map", "text": "Switch between the recorded drawings and an Unreal render.", "values": {}},
+      "text": "Browse maps with a wider river, a curved river, a handwritten-style legend or a moon marker. The drawings were made by code.",
+      "notes": [], "facts": [],
+      "artifacts": [
+        {"path": "experiments/report_drawing_2/artifacts/drawing.png", "kind": "image", "label": "Drawing 2 (synthetic, code-drawn)", "source": "Drawing 2 input", "recorded": "commit"},
+        {"path": "experiments/report_drawing_2/artifacts/drawing_b.png", "kind": "image", "label": "Drawing 2-B, wider river (synthetic, code-drawn)", "source": "Drawing 2-B input", "recorded": "commit"},
+        {"path": "experiments/drawing_3/artifacts/drawing.png", "kind": "image", "label": "Drawing 3, with legend (synthetic, code-drawn)", "source": "Drawing 3 input", "recorded": "commit"},
+        {"path": "experiments/drawing_v3/artifacts/drawing_v3_a.png", "kind": "image", "label": "V3-A curved river (synthetic, code-drawn)", "source": "V3-A input", "recorded": "commit"},
+        {"path": "experiments/variants/artifacts/variants_v1_perspective/revision_unreal.png", "kind": "image", "label": "Variants V1 Unreal render", "source": "Variants V1 fixture", "recorded": "commit"},
+        {"path": "experiments/kiroween_theme/artifacts/drawing_kiroween.png", "kind": "image", "label": "Kiroween drawing (code-drawn)", "source": "Kiroween experiment input", "recorded": "commit"}
+      ]
+    },
+    {
+      "id": "interpret",
+      "title": "Interpret",
+      "parts": ["cv", "sam", "gemma"],
+      "bubble": {"lead": "I can see it!", "text": "My eyes found {entities} objects, and Gemma read the note “{note}”.",
+        "values": {
+          "entities": {"file": "experiments/report_drawing_2/artifacts/scene.json", "pointer": "/entities", "format": "count"},
+          "note": {"file": "experiments/report_drawing_2/artifacts/gemma.parsed.json", "pointer": "/dimension_text", "format": "text"}}},
+      "text": "Classical computer vision measures the geometry, SAM 3.1 gives masks for the hybrid path, and the local Gemma 4 model reads the labels and the written size note. Code turns the pixels into meters and writes a scene JSON that the Unreal C++ parser accepts.",
+      "notes": ["The model's text is never a test result: Gemma's raw answer is kept unchanged next to the parsed file, and geometry comes from code measurements."],
+      "artifacts": [
+        {"path": "experiments/report_drawing_2/artifacts/cv_overlay.png", "kind": "image", "label": "CV extraction overlay (synthetic drawing)",
+         "source": "report_drawing_2 report.json (CV run report; no run ID)", "recorded": "commit"},
+        {"path": "experiments/report_drawing_2/artifacts/sam_overlay.png", "kind": "image", "label": "SAM 3.1 masks overlay (synthetic drawing)",
+         "run_id": {"file": "experiments/report_drawing_2/artifacts/sam.raw.json", "template": "{/checkpoint} · sha256 {/sha256:12}"}, "recorded": "commit"},
+        {"path": "experiments/report_drawing_2/artifacts/gemma_overlay.png", "kind": "image", "label": "Gemma 4 boxes and labels overlay (synthetic drawing); boxes are not geometry",
+         "run_id": {"file": "experiments/report_drawing_2/artifacts/gemma.raw.json", "template": "{/model} · {/created_at}"},
+         "recorded": {"file": "experiments/report_drawing_2/artifacts/gemma.raw.json", "pointer": "/created_at"}}
+      ],
+      "facts": [
+        {"label": "Size note read by Gemma", "file": "experiments/report_drawing_2/artifacts/gemma.parsed.json", "pointer": "/dimension_text", "format": "text",
+         "run_id": {"file": "experiments/report_drawing_2/artifacts/gemma.raw.json", "template": "{/model} · {/created_at}"},
+         "recorded": {"file": "experiments/report_drawing_2/artifacts/gemma.raw.json", "pointer": "/created_at"}},
+        {"label": "Gemma wall time", "file": "experiments/report_drawing_2/artifacts/report.json", "pointer": "/gemma/wall_s", "format": "s",
+         "run_id": {"file": "experiments/report_drawing_2/artifacts/gemma.raw.json", "template": "{/model} · {/created_at}"},
+         "recorded": {"file": "experiments/report_drawing_2/artifacts/gemma.raw.json", "pointer": "/created_at"}},
+        {"label": "CV extraction time", "file": "experiments/report_drawing_2/artifacts/report.json", "pointer": "/cv_seconds", "format": "s",
+         "source": "report_drawing_2 report.json (CV run report; no run ID)", "recorded": "commit"},
+        {"label": "World size in the scene", "file": "experiments/report_drawing_2/artifacts/scene.json", "pointer": "/world_size_m", "format": "size_m",
+         "source": "report_drawing_2 scene.json (CV extraction output; no run ID)", "recorded": "commit"},
+        {"label": "Entities in the scene", "file": "experiments/report_drawing_2/artifacts/scene.json", "pointer": "/entities", "format": "count",
+         "source": "report_drawing_2 scene.json (CV extraction output; no run ID)", "recorded": "commit"},
+        {"label": "Extracted bridge_1 deck length", "file": "experiments/report_drawing_2/artifacts/scene.json", "pointer": "/entities/2/size_m/0", "format": "m",
+         "source": "report_drawing_2 scene.json (CV extraction output; no run ID)", "recorded": "commit"},
+        {"label": "Extracted bridge_1 yaw (degrees)", "file": "experiments/report_drawing_2/artifacts/scene.json", "pointer": "/entities/2/yaw_deg", "format": "number",
+         "source": "report_drawing_2 scene.json (CV extraction output; no run ID)", "recorded": "commit"}
+      ]
+    },
+    {
+      "id": "confirm",
+      "title": "Confirm & choose",
+      "parts": ["cv"],
+      "bubble": {"lead": "Before I build, I ask you.", "text": "The bridge does not reach both banks. Proposed length: {proposed}, stored as {stored}.",
+        "values": {
+          "proposed": {"file": "apps/studio/validation/r20_iter2_20261119/r20_result.json", "pointer": "/bridge_end_check/proposed_length_m", "format": "m"},
+          "stored": {"file": "apps/studio/validation/r20_iter2_20261119/r20_result.json", "pointer": "/override_sources/bridge_1/size_m", "format": "text"}}},
+      "text": "The Studio lists what needs the user's confirmation and offers a look per object type. A bridge whose ends do not rest on both banks is flagged and never lengthened silently: the user can press 'Extend to reach both banks', and that choice is stored as a user override that survives later revisions.",
+      "notes": [
+        "The first screenshot comes from the R-29 Studio validation run on drawing v3-A, a code-drawn synthetic drawing; the next two come from the earlier R-28 Studio validation run on the same drawing.",
+        "The flag and extend screenshots come from the R-20 Studio validation run on drawing 2-B, a code-drawn synthetic drawing (the revised version of drawing 2). The validation script pressed the extend button; no person chose it."
+      ],
+      "artifacts": [
+        {"path": "apps/studio/validation/r29_after_20261120/ui6_2_life.png", "kind": "image", "label": "Studio (R-29): 'Needs your confirmation' on the Bring to life step (drawing v3-A, synthetic)",
+         "run_id": {"file": "apps/studio/validation/r29_after_20261120/ui6_result.json", "template": "Studio session {/session}"},
+         "recorded": {"file": "apps/studio/validation/r29_after_20261120/ui6_result.json", "pointer": "/date"}},
+        {"path": "apps/studio/validation/r28_after_20261119/ui5_1a_flagged.png", "kind": "image", "label": "Studio: 'Needs your confirmation' list (drawing v3-A, synthetic)",
+         "run_id": {"file": "apps/studio/validation/r28_after_20261119/ui5_result.json", "template": "Studio session {/session}"}, "recorded": "commit"},
+        {"path": "apps/studio/validation/r28_after_20261119/ui5_1_choices.png", "kind": "image", "label": "Studio: 'Your choices' look cards (drawing v3-A, synthetic)",
+         "run_id": {"file": "apps/studio/validation/r28_after_20261119/ui5_result.json", "template": "Studio session {/session}"}, "recorded": "commit"},
+        {"path": "apps/studio/validation/r20_iter2_20261119/r20_1_flagged.png", "kind": "image", "label": "R-20: bridge_end_short_of_bank flag (drawing 2-B, synthetic)",
+         "run_id": {"file": "apps/studio/validation/r20_iter2_20261119/r20_result.json", "template": "Studio session {/session}"},
+         "recorded": {"file": "apps/studio/validation/r20_iter2_20261119/r20_result.json", "pointer": "/date"}},
+        {"path": "apps/studio/validation/r20_iter2_20261119/r20_2_extended.png", "kind": "image", "label": "R-20: after 'Extend to reach both banks' (drawing 2-B, synthetic)",
+         "run_id": {"file": "apps/studio/validation/r20_iter2_20261119/r20_result.json", "template": "Studio session {/session}"},
+         "recorded": {"file": "apps/studio/validation/r20_iter2_20261119/r20_result.json", "pointer": "/date"}}
+      ],
+      "facts": [
+        {"label": "Drawn bridge_1 length (drawing 2-B)", "file": "apps/studio/validation/r20_iter2_20261119/r20_result.json", "pointer": "/drawn_size_m/0", "format": "m",
+         "run_id": {"file": "apps/studio/validation/r20_iter2_20261119/r20_result.json", "template": "Studio session {/session}"},
+         "recorded": {"file": "apps/studio/validation/r20_iter2_20261119/r20_result.json", "pointer": "/date"}},
+        {"label": "West end over land before the choice (negative = over water)", "file": "apps/studio/validation/r20_iter2_20261119/r20_result.json", "pointer": "/bridge_end_check/west_end_over_land_m", "format": "m",
+         "run_id": {"file": "apps/studio/validation/r20_iter2_20261119/r20_result.json", "template": "Studio session {/session}"},
+         "recorded": {"file": "apps/studio/validation/r20_iter2_20261119/r20_result.json", "pointer": "/date"}},
+        {"label": "East end over land before the choice (negative = over water)", "file": "apps/studio/validation/r20_iter2_20261119/r20_result.json", "pointer": "/bridge_end_check/east_end_over_land_m", "format": "m",
+         "run_id": {"file": "apps/studio/validation/r20_iter2_20261119/r20_result.json", "template": "Studio session {/session}"},
+         "recorded": {"file": "apps/studio/validation/r20_iter2_20261119/r20_result.json", "pointer": "/date"}},
+        {"label": "Proposed length (minimum to reach both banks + 2 × bank margin)", "file": "apps/studio/validation/r20_iter2_20261119/r20_result.json", "pointer": "/bridge_end_check/proposed_length_m", "format": "m",
+         "run_id": {"file": "apps/studio/validation/r20_iter2_20261119/r20_result.json", "template": "Studio session {/session}"},
+         "recorded": {"file": "apps/studio/validation/r20_iter2_20261119/r20_result.json", "pointer": "/date"}},
+        {"label": "Stored as", "file": "apps/studio/validation/r20_iter2_20261119/r20_result.json", "pointer": "/override_sources/bridge_1/size_m", "format": "text",
+         "run_id": {"file": "apps/studio/validation/r20_iter2_20261119/r20_result.json", "template": "Studio session {/session}"},
+         "recorded": {"file": "apps/studio/validation/r20_iter2_20261119/r20_result.json", "pointer": "/date"}},
+        {"label": "Length after a revision with the same drawing", "file": "apps/studio/validation/r20_iter2_20261119/r20_result.json", "pointer": "/effective_size_after_revision_m/0", "format": "m",
+         "run_id": {"file": "apps/studio/validation/r20_iter2_20261119/r20_result.json", "template": "Studio session {/session}"},
+         "recorded": {"file": "apps/studio/validation/r20_iter2_20261119/r20_result.json", "pointer": "/date"}},
+        {"label": "Choices kept after a revision (drawing v3-A)", "file": "apps/studio/validation/r28_after_20261119/ui5_result.json", "pointer": "/kept", "format": "text",
+         "run_id": {"file": "apps/studio/validation/r28_after_20261119/ui5_result.json", "template": "Studio session {/session}"}, "recorded": "commit"}
+      ]
+    },
+    {
+      "id": "world",
+      "title": "World",
+      "parts": ["unreal"],
+      "bubble": {"lead": "My heart beats!", "text": "Unreal built the world. The editor sync created {created} actors; labels match the IDs: {verified}.",
+        "values": {
+          "created": {"file": "experiments/editor_live/artifacts/sync_r1.json", "pointer": "/applied/created", "format": "number"},
+          "verified": {"file": "experiments/editor_live/artifacts/sync_r1.json", "pointer": "/verified", "format": "bool"}}},
+      "text": "Unreal Engine 5.8 C++ builds the scene JSON into actors in meters with stable IDs. The same scene can be pushed live into the open Unreal Editor through Unreal's own MCP server, and the editor labels are checked against the entity IDs.",
+      "notes": ["The editor capture shows drawing v3-A (code-drawn synthetic) synced into the open Unreal Editor, not drawing 2."],
+      "artifacts": [
+        {"path": "experiments/report_drawing_2/artifacts/unreal/baseline_unreal.png", "kind": "image", "label": "Unreal render of the drawing 2 scene (engine capture)",
+         "source": "report_drawing_2 unreal/capture.log (Unreal capture; no run ID)", "recorded": "commit"},
+        {"path": "experiments/editor_live/artifacts/r1_overview.png", "kind": "image", "label": "Live Unreal Editor sync of drawing v3-A, engine viewport capture",
+         "run_id": {"file": "experiments/editor_live/artifacts/results.json", "template": "{/world} r{/r1/store_revision} · {/started_utc}"},
+         "recorded": {"file": "experiments/editor_live/artifacts/results.json", "pointer": "/started_utc"}}
+      ],
+      "facts": [
+        {"label": "Actors created by the editor sync", "file": "experiments/editor_live/artifacts/sync_r1.json", "pointer": "/applied/created", "format": "number",
+         "run_id": {"file": "experiments/editor_live/artifacts/results.json", "template": "{/world} r{/r1/store_revision} · {/started_utc}"},
+         "recorded": {"file": "experiments/editor_live/artifacts/results.json", "pointer": "/started_utc"}},
+        {"label": "Editor labels match the entity IDs", "file": "experiments/editor_live/artifacts/sync_r1.json", "pointer": "/verified", "format": "bool",
+         "run_id": {"file": "experiments/editor_live/artifacts/results.json", "template": "{/world} r{/r1/store_revision} · {/started_utc}"},
+         "recorded": {"file": "experiments/editor_live/artifacts/results.json", "pointer": "/started_utc"}},
+        {"label": "Sync wall time", "file": "experiments/editor_live/artifacts/sync_r1.json", "pointer": "/wall_s", "format": "s",
+         "run_id": {"file": "experiments/editor_live/artifacts/results.json", "template": "{/world} r{/r1/store_revision} · {/started_utc}"},
+         "recorded": {"file": "experiments/editor_live/artifacts/results.json", "pointer": "/started_utc"}},
+        {"label": "Synced fixture", "file": "experiments/editor_live/artifacts/results.json", "pointer": "/fixture", "format": "text",
+         "run_id": {"file": "experiments/editor_live/artifacts/results.json", "template": "{/world} r{/r1/store_revision} · {/started_utc}"},
+         "recorded": {"file": "experiments/editor_live/artifacts/results.json", "pointer": "/started_utc"}}
+      ]
+    },
+    {
+      "id": "paper", "title": "Paper-to-world", "parts": ["cv", "unreal"],
+      "bubble": {"lead": "The tree stays", "text": "Tree preserved across the drawing revision: {saved}.", "values": {"saved": {"file": "experiments/paper_to_world/artifacts/drawing_2/run.json", "pointer": "/tree_survived", "format": "bool"}}},
+      "text": "Fast CV builds and revises a scene from two code-drawn inputs. The experiment script places a tree that persists in the effective scene after the revision.",
+      "notes": ["A run with real photos is still pending."],
+      "artifacts": [
+        {"path": "experiments/paper_to_world/artifacts/drawing_2/render_r1.png", "kind": "image", "label": "Drawing 2, Unreal revision 1 (code-drawn input)", "run_id": {"file": "experiments/paper_to_world/artifacts/drawing_2/run.json", "template": "{/steps/playtest_r1/job_id}"}, "recorded": "commit"},
+        {"path": "experiments/paper_to_world/artifacts/drawing_2/render_r2.png", "kind": "image", "label": "Drawing 2-B, Unreal revision 2 with the tree (code-drawn input)", "run_id": {"file": "experiments/paper_to_world/artifacts/drawing_2/run.json", "template": "{/steps/playtest_r2/job_id}"}, "recorded": "commit"}
+      ],
+      "facts": [{"label": "Placed tree preserved", "file": "experiments/paper_to_world/artifacts/drawing_2/run.json", "pointer": "/tree_survived", "format": "bool", "run_id": {"file": "experiments/paper_to_world/artifacts/drawing_2/run.json", "template": "{/steps/playtest_r2/job_id}"}, "recorded": "commit"}]
+    },
+    {
+      "id": "kiroween", "title": "Kiroween", "parts": ["cv", "unreal"],
+      "bubble": {"lead": "Moonrise", "text": "The moon marker sets the world to {theme}.", "values": {"theme": {"file": "experiments/kiroween_theme/artifacts/world_summary.json", "pointer": "/time_of_day", "format": "text"}}},
+      "text": "A yellow circle in the code-drawn map switches Unreal to night lighting. The haunted variant adds crooked trees and cemetery assets.",
+      "notes": [],
+      "artifacts": [
+        {"path": "experiments/kiroween_theme/artifacts/renders/day.png", "kind": "image", "label": "Day render", "run_id": {"file": "experiments/kiroween_theme/artifacts/renders/renders.json", "template": "Scene {/day/scene_sha256:12}"}, "recorded": "commit"},
+        {"path": "experiments/kiroween_theme/artifacts/renders/night.png", "kind": "image", "label": "Moon-triggered night render", "run_id": {"file": "experiments/kiroween_theme/artifacts/renders/renders.json", "template": "Scene {/night/scene_sha256:12}"}, "recorded": "commit"},
+        {"path": "experiments/kiroween_theme/artifacts/renders/night_haunted.png", "kind": "image", "label": "Haunted night render", "run_id": {"file": "experiments/kiroween_theme/artifacts/renders/renders.json", "template": "Scene {/night_haunted/scene_sha256:12}"}, "recorded": "commit"}
+      ],
+      "facts": [{"label": "Haunted scene lighting", "file": "experiments/kiroween_theme/artifacts/world_summary.json", "pointer": "/time_of_day", "format": "text", "run_id": {"file": "experiments/kiroween_theme/artifacts/world_summary.json", "template": "Scene {/effective_scene_sha256:12}"}, "recorded": "commit"}]
+    },
+    {
+      "id": "playtest",
+      "title": "Playtest",
+      "parts": ["unreal", "ppo"],
+      "bubble": {"lead": "First walk on the first world.", "text": "Learned tester (PPO): {ppo}. Hand-written reference, not RL: {ref}.",
+        "values": {
+          "ppo": {"file": "experiments/report_drawing_2/artifacts/playtest/result.json", "pointer": "/results/0/result", "format": "text"},
+          "ref": {"file": "experiments/report_drawing_2/artifacts/playtest/result.json", "pointer": "/results/1/result", "format": "text"}}},
+      "text": "Two testers walk the drawn route in the real Unreal CharacterMovement physics: the frozen PPO policy (learned) and a hand-written reactive reference controller (reactive: hand-written reference, not RL). A bridge counts only when a tester goes from land to the deck and off on the other bank.",
+      "notes": ["This older playtest format ran one run per controller without start jitter; later playtests report k out of N runs with a seed.", "A success is evidence about these controllers on this world and route only."],
+      "artifacts": [
+        {"path": "experiments/report_drawing_2/artifacts/playtest/result.png", "kind": "image", "label": "Recorded Unreal movement on drawing 2, revision 1 (ppo: learned policy; reactive: hand-written reference, not RL)",
+         "run_id": {"file": "experiments/report_drawing_2/artifacts/playtest/result.json", "template": "{/metadata/world} r{/metadata/world_revision} · scene {/metadata/scene_sha256:12}"}, "recorded": "commit"}
+      ],
+      "facts": [
+        {"label": "ppo (learned PPO policy, frozen): result", "file": "experiments/report_drawing_2/artifacts/playtest/result.json", "pointer": "/results/0/result", "format": "text",
+         "run_id": {"file": "experiments/report_drawing_2/artifacts/playtest/result.json", "template": "{/metadata/world} r{/metadata/world_revision} · scene {/metadata/scene_sha256:12}"}, "recorded": "commit"},
+        {"label": "ppo floors walked", "file": "experiments/report_drawing_2/artifacts/playtest/result.json", "pointer": "/results/0/floor_sequence", "format": "join",
+         "run_id": {"file": "experiments/report_drawing_2/artifacts/playtest/result.json", "template": "{/metadata/world} r{/metadata/world_revision} · scene {/metadata/scene_sha256:12}"}, "recorded": "commit"},
+        {"label": "ppo simulated time", "file": "experiments/report_drawing_2/artifacts/playtest/result.json", "pointer": "/results/0/simulation_s", "format": "s",
+         "run_id": {"file": "experiments/report_drawing_2/artifacts/playtest/result.json", "template": "{/metadata/world} r{/metadata/world_revision} · scene {/metadata/scene_sha256:12}"}, "recorded": "commit"},
+        {"label": "reactive (hand-written reference, not RL): result", "file": "experiments/report_drawing_2/artifacts/playtest/result.json", "pointer": "/results/1/result", "format": "text",
+         "run_id": {"file": "experiments/report_drawing_2/artifacts/playtest/result.json", "template": "{/metadata/world} r{/metadata/world_revision} · scene {/metadata/scene_sha256:12}"}, "recorded": "commit"},
+        {"label": "Physics", "file": "experiments/report_drawing_2/artifacts/playtest/result.json", "pointer": "/metadata/physics", "format": "text",
+         "run_id": {"file": "experiments/report_drawing_2/artifacts/playtest/result.json", "template": "{/metadata/world} r{/metadata/world_revision} · scene {/metadata/scene_sha256:12}"}, "recorded": "commit"},
+        {"label": "Playtest wall time", "file": "experiments/report_drawing_2/artifacts/playtest/result.json", "pointer": "/metadata/wall_s", "format": "s",
+         "run_id": {"file": "experiments/report_drawing_2/artifacts/playtest/result.json", "template": "{/metadata/world} r{/metadata/world_revision} · scene {/metadata/scene_sha256:12}"}, "recorded": "commit"}
+      ]
+    },
+    {
+      "id": "revise",
+      "title": "Revise",
+      "parts": ["cv", "mcp"],
+      "bubble": {"lead": "You drew a wider river.", "text": "River {before} → {after}. Does my old bridge still reach both banks? 2D precheck: {reaches}.",
+        "values": {
+          "before": {"file": "experiments/report_drawing_2/artifacts/revision_b/loop.json", "pointer": "/3/result/updated/0/changes/size_m/before/0", "format": "m"},
+          "after": {"file": "experiments/report_drawing_2/artifacts/revision_b.json", "pointer": "/operations/0/set/size_m/0", "format": "m"},
+          "reaches": {"file": "experiments/report_drawing_2/artifacts/revision_b/loop.json", "pointer": "/3/result/bridge_checks_after/0/reaches_both_banks", "format": "bool"}}},
+      "text": "The user draws a second version with a much wider river (drawing 2-B, synthetic). The revision diff matches objects by type and position, keeps their IDs, and turns the change into one update operation. The user's manual edit (house_1 roof material) is kept.",
+      "notes": ["The world after this revision is called drawing_rev_b, revision 2. The 2D bridge precheck already reports that the old deck no longer reaches both banks; the physical answer comes from the playtest."],
+      "artifacts": [
+        {"path": "experiments/report_drawing_2/artifacts/drawing_b.png", "kind": "image", "label": "Drawing 2-B: code-drawn synthetic revision with a wider river, not a hand drawing",
+         "source": "experiments/report_drawing_2/make_drawing.py, variant b (code-drawn input; no run ID)", "recorded": "commit"},
+        {"path": "experiments/report_drawing_2/artifacts/revision_b.json", "kind": "json", "label": "Revision diff: operations and identity matches",
+         "source": "revision_loop.py output revision_b.json (diff for world drawing_rev_b; no run ID)", "recorded": "commit"},
+        {"path": "experiments/report_drawing_2/artifacts/revision_b/2_drawing_b_wide_river.png", "kind": "image", "label": "drawing_rev_b r2: recorded Unreal movement after the revision (ppo: learned policy; reactive: hand-written reference, not RL)",
+         "source": "revision_loop.py output revision_b/loop.json (scripted loop on world drawing_rev_b; no run ID)", "recorded": "commit"}
+      ],
+      "facts": [
+        {"label": "Operation", "file": "experiments/report_drawing_2/artifacts/revision_b.json", "pointer": "/operations/0/op", "format": "text",
+         "source": "revision_loop.py output revision_b.json (diff for world drawing_rev_b; no run ID)", "recorded": "commit"},
+        {"label": "Updated entity", "file": "experiments/report_drawing_2/artifacts/revision_b.json", "pointer": "/operations/0/id", "format": "text",
+         "source": "revision_loop.py output revision_b.json (diff for world drawing_rev_b; no run ID)", "recorded": "commit"},
+        {"label": "River width before", "file": "experiments/report_drawing_2/artifacts/revision_b/loop.json", "pointer": "/3/result/updated/0/changes/size_m/before/0", "format": "m",
+         "source": "revision_loop.py output revision_b/loop.json (scripted loop on world drawing_rev_b; no run ID)", "recorded": "commit"},
+        {"label": "River width after", "file": "experiments/report_drawing_2/artifacts/revision_b.json", "pointer": "/operations/0/set/size_m/0", "format": "m",
+         "source": "revision_loop.py output revision_b.json (diff for world drawing_rev_b; no run ID)", "recorded": "commit"},
+        {"label": "Entities left unchanged", "file": "experiments/report_drawing_2/artifacts/revision_b/loop.json", "pointer": "/3/result/unchanged", "format": "count",
+         "source": "revision_loop.py output revision_b/loop.json (scripted loop on world drawing_rev_b; no run ID)", "recorded": "commit"},
+        {"label": "2D precheck: bridge reaches both banks", "file": "experiments/report_drawing_2/artifacts/revision_b/loop.json", "pointer": "/3/result/bridge_checks_after/0/reaches_both_banks", "format": "bool",
+         "source": "revision_loop.py output revision_b/loop.json (scripted loop on world drawing_rev_b; no run ID)", "recorded": "commit"},
+        {"label": "User's house_1 material after the revision", "file": "experiments/report_drawing_2/artifacts/revision_b/loop.json", "pointer": "/7/result", "format": "text",
+         "source": "revision_loop.py output revision_b/loop.json (scripted loop on world drawing_rev_b; no run ID)", "recorded": "commit"}
+      ]
+    },
+    {
+      "id": "fall",
+      "title": "Fall",
+      "parts": ["unreal", "ppo"],
+      "bubble": {"lead": "The tester fell into the river.", "text": "{k} of {n} walking runs crossed.",
+        "values": {
+          "k": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/result.json", "pointer": "/summary/0/successes", "format": "number"},
+          "n": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/result.json", "pointer": "/summary/0/runs", "format": "number"}}},
+      "gauge": {"lines": [
+        {"label": "walking, learned tester (PPO)", "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/result.json",
+         "k": "/summary/0/successes", "n": "/summary/0/runs", "controller": "/summary/0/controller",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"},
+         "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/status.json", "pointer": "/created_at"}},
+        {"label": "walking, hand-written reference, not RL", "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/result.json",
+         "k": "/summary/1/successes", "n": "/summary/1/runs", "controller": "/summary/1/controller",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"},
+         "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/status.json", "pointer": "/created_at"}},
+        {"label": "with jumps, learned tester (PPO)", "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json",
+         "k": "/summary/0/successes", "n": "/summary/0/runs", "controller": "/summary/0/controller",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"},
+         "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/status.json", "pointer": "/created_at"}},
+        {"label": "with jumps, hand-written reference, not RL", "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json",
+         "k": "/summary/1/successes", "n": "/summary/1/runs", "controller": "/summary/1/controller",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"},
+         "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/status.json", "pointer": "/created_at"}}
+      ]},
+      "text": "On the revised world the river is wider than the old deck. Walking, the testers step off the bank into the river before they reach the deck: the recorded last floor before each walking fall is the bank terrain. The video is a rendered run of the same walking PPO tester (learned policy). With jumping, the testers reach the deck: some runs fall off its far end into the river and others cross; the k out of N counts are in the recorded results. All multi-run playtests use seeded start jitter.",
+      "notes": ["reactive and reactive_jump are hand-written reference controllers, not RL.", "A failed run is evidence about these controllers on this world and route, not proof that the route is impossible."],
+      "artifacts": [
+        {"path": "experiments/rl_video_character/artifacts/revb_r2_wide_river/revb_r2_wide_river.mp4", "kind": "video",
+         "poster": "experiments/rl_video_character/artifacts/revb_r2_wide_river/contact_sheet.png",
+         "label": "Rendered PPO tester (learned policy) on drawing_rev_b r2", 
+         "run_id": {"file": "experiments/rl_video_character/artifacts/revb_r2_wide_river/record.json", "template": "{/world} r{/revision} · {/controller} video"}, "recorded": "commit"},
+        {"path": "experiments/rl_video_character/artifacts/revb_r2_wide_river/contact_sheet.png", "kind": "image", "label": "Contact sheet of the same video",
+         "run_id": {"file": "experiments/rl_video_character/artifacts/revb_r2_wide_river/record.json", "template": "{/world} r{/revision} · {/controller} video"}, "recorded": "commit"},
+        {"path": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.png", "kind": "image",
+         "label": "Multi-run playtest with jumping, red X = fall point (ppo_jump: learned policy; reactive_jump: hand-written reference, not RL)",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"},
+         "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/status.json", "pointer": "/created_at"}},
+        {"path": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/result.png", "kind": "image",
+         "label": "Multi-run playtest, walking only (ppo: learned policy; reactive: hand-written reference, not RL)",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"},
+         "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/status.json", "pointer": "/created_at"}}
+      ],
+      "facts": [
+        {"label": "Video run: result", "file": "experiments/rl_video_character/artifacts/revb_r2_wide_river/record.json", "pointer": "/result", "format": "text",
+         "run_id": {"file": "experiments/rl_video_character/artifacts/revb_r2_wide_river/record.json", "template": "{/world} r{/revision} · {/controller} video"}, "recorded": "commit"},
+        {"label": "Video run: simulated time", "file": "experiments/rl_video_character/artifacts/revb_r2_wide_river/record.json", "pointer": "/simulation_s", "format": "s",
+         "run_id": {"file": "experiments/rl_video_character/artifacts/revb_r2_wide_river/record.json", "template": "{/world} r{/revision} · {/controller} video"}, "recorded": "commit"},
+        {"label": "Runs per controller", "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json", "pointer": "/metadata/runs", "format": "number",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"}, "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/status.json", "pointer": "/created_at"}},
+        {"label": "Seed", "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json", "pointer": "/metadata/seed", "format": "number",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"}, "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/status.json", "pointer": "/created_at"}},
+        {"label": "Start jitter radius", "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json", "pointer": "/metadata/jitter_radius_m", "format": "m",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"}, "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/status.json", "pointer": "/created_at"}},
+        {"label": "ppo_jump (learned BC+PPO policy, frozen) success", "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json", "pointer": "/summary/0/label", "format": "text",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"},
+         "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/status.json", "pointer": "/created_at"}},
+        {"label": "reactive_jump (hand-written reference, not RL) success", "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json", "pointer": "/summary/1/label", "format": "text",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"},
+         "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/status.json", "pointer": "/created_at"}},
+        {"label": "ppo_jump first fall: last floor before the fall", "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json", "pointer": "/summary/0/fall_points/0/last_floor", "format": "text",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"},
+         "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/status.json", "pointer": "/created_at"}},
+        {"label": "ppo_jump first fall: fell into", "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json", "pointer": "/summary/0/fall_points/0/fell_into", "format": "text",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"},
+         "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2/db7f9b5deb644d6290c5066ee3e1e69c/status.json", "pointer": "/created_at"}},
+        {"label": "ppo walking only (learned PPO policy, frozen) success", "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/status.json", "pointer": "/aggregate/0/label", "format": "text",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"},
+         "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/status.json", "pointer": "/created_at"}},
+        {"label": "reactive walking only (hand-written reference, not RL) success", "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/status.json", "pointer": "/aggregate/1/label", "format": "text",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"},
+         "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/status.json", "pointer": "/created_at"}},
+        {"label": "ppo walking first fall: last floor before the fall", "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/result.json", "pointer": "/summary/0/fall_points/0/last_floor", "format": "text",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"},
+         "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/status.json", "pointer": "/created_at"}},
+        {"label": "reactive walking (hand-written reference, not RL) first fall: last floor before the fall", "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/result.json", "pointer": "/summary/1/fall_points/0/last_floor", "format": "text",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"},
+         "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r2_walk/5a1a7d38b3a943368f21271237dc64e9/status.json", "pointer": "/created_at"}},
+        {"label": "Single-run playtest after the revision: ppo (walking) floors walked", "file": "experiments/report_drawing_2/artifacts/revision_b/loop.json", "pointer": "/4/result/0/floor_sequence", "format": "join",
+         "source": "revision_loop.py output revision_b/loop.json (scripted loop on world drawing_rev_b; no run ID)", "recorded": "commit"}
+      ]
+    },
+    {
+      "id": "ghosts", "title": "Ghost replays", "parts": ["unreal", "ppo"],
+      "bubble": {"lead": "Follow the footprints", "text": "PPO before the fix: {before}. After the fix: {after}.", "values": {"before": {"file": "experiments/ghost_runners/artifacts/r2_ghosts/record.json", "pointer": "/label", "format": "text"}, "after": {"file": "experiments/ghost_runners/artifacts/r3_ghosts/record.json", "pointer": "/label", "format": "text"}}},
+      "text": "Unreal replays previously recorded learned PPO trajectories on the short bridge and then on the extended bridge.",
+      "notes": ["Each replay shows the recorded runs from one revision of Drawing 2-B."],
+      "artifacts": [
+        {"path": "experiments/ghost_runners/artifacts/r2_ghosts/r2_ghosts.mp4", "poster": "experiments/ghost_runners/artifacts/r2_ghosts/contact_sheet.png", "kind": "video", "label": "Before the fix: Drawing 2-B revision 2", "run_id": {"file": "experiments/ghost_runners/artifacts/r2_ghosts/record.json", "template": "{/job}"}, "recorded": "commit"},
+        {"path": "experiments/ghost_runners/artifacts/r3_ghosts/r3_ghosts.mp4", "poster": "experiments/ghost_runners/artifacts/r3_ghosts/contact_sheet.png", "kind": "video", "label": "After the fix: Drawing 2-B revision 3", "run_id": {"file": "experiments/ghost_runners/artifacts/r3_ghosts/record.json", "template": "{/job}"}, "recorded": "commit"}
+      ],
+      "facts": [
+        {"label": "PPO before the fix", "file": "experiments/ghost_runners/artifacts/r2_ghosts/record.json", "pointer": "/label", "format": "text", "run_id": {"file": "experiments/ghost_runners/artifacts/r2_ghosts/record.json", "template": "{/job}"}, "recorded": "commit"},
+        {"label": "PPO after the fix", "file": "experiments/ghost_runners/artifacts/r3_ghosts/record.json", "pointer": "/label", "format": "text", "run_id": {"file": "experiments/ghost_runners/artifacts/r3_ghosts/record.json", "template": "{/job}"}, "recorded": "commit"}
+      ]
+    },
+    {
+      "id": "training", "title": "Training replay", "parts": ["unreal", "ppo"],
+      "bubble": {"lead": "See where it learned to jump", "text": "Matched starts make the checkpoint runs comparable on this fixture.", "values": {}},
+      "text": "Earlier walking checkpoints and later jump-capable policies are evaluated on the same code-written gap-bridge fixture. This time-lapse shows run 0 for each checkpoint.",
+      "notes": ["The jump policy used behavior cloning from the hand-written reference (not RL). The time-lapse compares checkpoints on one route."],
+      "artifacts": [{"path": "experiments/training_timelapse/artifacts/timelapse.mp4", "poster": "experiments/training_timelapse/artifacts/timelapse_sheet.png", "kind": "video", "label": "Gap bridge · checkpoint time-lapse", "run_id": {"file": "experiments/training_timelapse/artifacts/summary.json", "template": "Scene {/scene_sha256:12} · seed {/seed}"}, "recorded": "commit"}],
+      "facts": [{"label": "Runs per checkpoint", "file": "experiments/training_timelapse/artifacts/summary.json", "pointer": "/runs_per_checkpoint", "format": "number", "run_id": {"file": "experiments/training_timelapse/artifacts/summary.json", "template": "Scene {/scene_sha256:12} · seed {/seed}"}, "recorded": "commit"}]
+    },
+    {
+      "id": "race", "title": "Race the tester", "parts": ["unreal", "ppo"],
+      "bubble": {"lead": "First movement starts the clock", "text": "The player slot is scripted in this race. Compare its finish with the recorded ghost.", "values": {}},
+      "text": "A scripted walk probe and a replay of PPO run 0 cross the same world. The game compares elapsed time once the player reaches the goal or the race limit expires.",
+      "notes": ["A human race recording is still pending."],
+      "artifacts": [{"path": "experiments/race_tester/artifacts/race_smoke.mp4", "poster": "experiments/race_tester/artifacts/result_frame.png", "kind": "video", "label": "Scripted walk probe alongside the recorded PPO ghost", "run_id": {"file": "experiments/race_tester/artifacts/race.json", "template": "{/job}"}, "recorded": "commit"}],
+      "facts": [{"label": "Unreal result line", "file": "experiments/race_tester/artifacts/race.json", "pointer": "/race_line", "format": "text", "run_id": {"file": "experiments/race_tester/artifacts/race.json", "template": "{/job}"}, "recorded": "commit"}]
+    },
+    {
+      "id": "fix",
+      "title": "Kiro fix",
+      "parts": ["mcp", "unreal", "ppo"],
+      "bubble": {"lead": "Kiro, fix my bridge!", "text": "In the Kiro IDE chat an agent lengthened the bridge of a hand-written test world to {len} with one MCP patch. Then the learned tester: {res}.",
+        "values": {
+          "len": {"file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/history.jsonl", "pointer": "/2/operations/0/set/size_m/0", "format": "m"},
+          "res": {"file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/r3_longer_bridge.result.json", "pointer": "/results/0/result", "format": "text"}}},
+      "text": "Kiro agents call the sketch-world MCP tools: inspect the world, preview and apply a scene patch, sync it to the editor, capture the viewport and start a playtest. In the Kiro IDE chat an agent widened a river, saw both testers fall, lengthened the bridge with a patch and saw both cross.",
+      "notes": [
+        "Kiro agent in the Kiro IDE chat, 18 Nov 2026, world kiro_demo_1 from the hand-authored baseline fixture, not drawing 2.",
+        "The second session is the Kiro workflow agent on drawing v3-A (code-drawn synthetic), not the Level Doctor custom agent.",
+        "The drawing_rev_b bridge (revision 3) was lengthened by the scripted loop experiments/report_drawing_2/revision_loop.py through the same WorldStore functions the MCP tools call.",
+        "reactive and reactive_jump are hand-written reference controllers, not RL."
+      ],
+      "artifacts": [
+        {"path": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/r2_wide_river.png", "kind": "image", "label": "Kiro IDE chat session: after the river patch (ppo: learned policy; reactive: hand-written reference, not RL)",
+         "run_id": {"file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/r2_wide_river.result.json", "template": "{/metadata/world} r{/metadata/world_revision} · scene {/metadata/scene_sha256:12}"},
+         "recorded": {"file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/history.jsonl", "pointer": "/1/time"}},
+        {"path": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/r3_longer_bridge.png", "kind": "image", "label": "Kiro IDE chat session: after the bridge patch (ppo: learned policy; reactive: hand-written reference, not RL)",
+         "run_id": {"file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/r3_longer_bridge.result.json", "template": "{/metadata/world} r{/metadata/world_revision} · scene {/metadata/scene_sha256:12}"},
+         "recorded": {"file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/history.jsonl", "pointer": "/2/time"}},
+        {"path": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/history.jsonl", "kind": "json", "label": "World store history of the session (one line per revision)",
+         "source": "kiro_demo_1 world store history.jsonl (one line per revision; no run ID)",
+         "recorded": {"file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/history.jsonl", "pointer": "/0/time"}},
+        {"path": "experiments/kiro_mcp_session/artifacts/editor_perspective_r1.png", "kind": "image", "label": "Kiro workflow agent: capture_editor_view of drawing v3-A (engine viewport)",
+         "run_id": {"file": "experiments/kiro_mcp_session/artifacts/session.jsonl", "template": "{/4/args/world} r{/4/result/revision} · sha256 {/4/result/sha256:12}"}, "recorded": "commit"},
+        {"path": "experiments/kiro_mcp_session/artifacts/playtest_drawn_route/result.png", "kind": "image", "label": "Kiro workflow agent: run_playtest on the drawn route (ppo_jump: learned policy; reactive_jump: hand-written reference, not RL)",
+         "run_id": {"file": "experiments/kiro_mcp_session/artifacts/session.jsonl", "template": "job {/8/args/job_id}"},
+         "recorded": {"file": "experiments/kiro_mcp_session/artifacts/playtest_drawn_route/status.json", "pointer": "/created_at"}},
+        {"path": "experiments/kiro_mcp_session/artifacts/session.jsonl", "kind": "json", "label": "Kiro workflow agent: MCP calls and results, one line per call",
+         "run_id": {"file": "experiments/kiro_mcp_session/artifacts/session.jsonl", "template": "{/2/args/name} session · {/0/time_local}"}, "recorded": "commit"}
+      ],
+      "facts": [
+        {"label": "Patch 1 (IDE chat): river_1 width set to", "file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/history.jsonl", "pointer": "/1/operations/0/set/size_m/0", "format": "m",
+         "run_id": {"file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/r2_wide_river.result.json", "template": "{/metadata/world} r{/metadata/world_revision} · scene {/metadata/scene_sha256:12}"}, "recorded": {"file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/history.jsonl", "pointer": "/1/time"}},
+        {"label": "After patch 1: ppo (learned PPO policy) result", "file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/r2_wide_river.result.json", "pointer": "/results/0/result", "format": "text",
+         "run_id": {"file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/r2_wide_river.result.json", "template": "{/metadata/world} r{/metadata/world_revision} · scene {/metadata/scene_sha256:12}"},
+         "recorded": {"file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/history.jsonl", "pointer": "/1/time"}},
+        {"label": "After patch 1: reactive (hand-written reference, not RL) result", "file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/r2_wide_river.result.json", "pointer": "/results/1/result", "format": "text",
+         "run_id": {"file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/r2_wide_river.result.json", "template": "{/metadata/world} r{/metadata/world_revision} · scene {/metadata/scene_sha256:12}"},
+         "recorded": {"file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/history.jsonl", "pointer": "/1/time"}},
+        {"label": "Patch 2 (IDE chat): bridge_1 length set to", "file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/history.jsonl", "pointer": "/2/operations/0/set/size_m/0", "format": "m",
+         "run_id": {"file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/r3_longer_bridge.result.json", "template": "{/metadata/world} r{/metadata/world_revision} · scene {/metadata/scene_sha256:12}"}, "recorded": {"file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/history.jsonl", "pointer": "/2/time"}},
+        {"label": "After patch 2: ppo (learned PPO policy) result", "file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/r3_longer_bridge.result.json", "pointer": "/results/0/result", "format": "text",
+         "run_id": {"file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/r3_longer_bridge.result.json", "template": "{/metadata/world} r{/metadata/world_revision} · scene {/metadata/scene_sha256:12}"},
+         "recorded": {"file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/history.jsonl", "pointer": "/2/time"}},
+        {"label": "After patch 2: ppo floors walked", "file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/r3_longer_bridge.result.json", "pointer": "/results/0/floor_sequence", "format": "join",
+         "run_id": {"file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/r3_longer_bridge.result.json", "template": "{/metadata/world} r{/metadata/world_revision} · scene {/metadata/scene_sha256:12}"},
+         "recorded": {"file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/history.jsonl", "pointer": "/2/time"}},
+        {"label": "After patch 2: reactive (hand-written reference, not RL) result", "file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/r3_longer_bridge.result.json", "pointer": "/results/1/result", "format": "text",
+         "run_id": {"file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/r3_longer_bridge.result.json", "template": "{/metadata/world} r{/metadata/world_revision} · scene {/metadata/scene_sha256:12}"},
+         "recorded": {"file": "experiments/mcp_bridge_loop/artifacts/kiro_agent_session/history.jsonl", "pointer": "/2/time"}},
+        {"label": "Workflow agent playtest: ppo_jump (learned BC+PPO policy) success", "file": "experiments/kiro_mcp_session/artifacts/playtest_drawn_route/result.json", "pointer": "/summary/0/label", "format": "text",
+         "run_id": {"file": "experiments/kiro_mcp_session/artifacts/session.jsonl", "template": "job {/8/args/job_id}"},
+         "recorded": {"file": "experiments/kiro_mcp_session/artifacts/playtest_drawn_route/status.json", "pointer": "/created_at"}},
+        {"label": "Workflow agent playtest: reactive_jump (hand-written reference, not RL) success", "file": "experiments/kiro_mcp_session/artifacts/playtest_drawn_route/result.json", "pointer": "/summary/1/label", "format": "text",
+         "run_id": {"file": "experiments/kiro_mcp_session/artifacts/session.jsonl", "template": "job {/8/args/job_id}"},
+         "recorded": {"file": "experiments/kiro_mcp_session/artifacts/playtest_drawn_route/status.json", "pointer": "/created_at"}},
+        {"label": "Scripted loop: drawing_rev_b bridge_1 length set to", "file": "experiments/report_drawing_2/artifacts/revision_b/loop.json", "pointer": "/5/result/updated/0/changes/size_m/after/0", "format": "m",
+         "source": "revision_loop.py output revision_b/loop.json (scripted loop on world drawing_rev_b; no run ID)", "recorded": "commit"},
+        {"label": "Scripted loop: 2D precheck after the fix, bridge reaches both banks", "file": "experiments/report_drawing_2/artifacts/revision_b/loop.json", "pointer": "/5/result/bridge_checks_after/0/reaches_both_banks", "format": "bool",
+         "source": "revision_loop.py output revision_b/loop.json (scripted loop on world drawing_rev_b; no run ID)", "recorded": "commit"}
+      ]
+    },
+    {
+      "id": "retest",
+      "title": "Re-test",
+      "parts": ["unreal", "ppo"],
+      "bubble": {"lead": "It's alive!", "text": "{k} of {n} runs crossed with jumps, learned tester (PPO).",
+        "values": {
+          "k": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/result.json", "pointer": "/summary/0/successes", "format": "number"},
+          "n": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/result.json", "pointer": "/summary/0/runs", "format": "number"}}},
+      "gauge": {"lines": [
+        {"label": "with jumps, learned tester (PPO)", "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/result.json",
+         "k": "/summary/0/successes", "n": "/summary/0/runs", "controller": "/summary/0/controller",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"},
+         "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/status.json", "pointer": "/created_at"}},
+        {"label": "with jumps, hand-written reference, not RL", "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/result.json",
+         "k": "/summary/1/successes", "n": "/summary/1/runs", "controller": "/summary/1/controller",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"},
+         "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/status.json", "pointer": "/created_at"}}
+      ]},
+      "text": "After the bridge is lengthened, the same frozen testers cross: land, deck, the other bank. The video is the rendered PPO tester (learned policy) on revision 3. The last plot is the R-20 check: drawing 2-B with the 'extend to reach both banks' proposal, accepted by a script on the user's behalf (no person chose it), playtested in Unreal.",
+      "notes": ["reactive_jump is a hand-written reference controller, not RL.", "A success is evidence about these controllers on this world and route only, not a general success rate."],
+      "artifacts": [
+        {"path": "experiments/rl_video_character/artifacts/revb_r3_bridge_fixed/revb_r3_bridge_fixed.mp4", "kind": "video",
+         "poster": "experiments/rl_video_character/artifacts/revb_r3_bridge_fixed/contact_sheet.png",
+         "label": "Rendered PPO tester (learned policy) on drawing_rev_b r3",
+         "run_id": {"file": "experiments/rl_video_character/artifacts/revb_r3_bridge_fixed/record.json", "template": "{/world} r{/revision} · {/controller} video"}, "recorded": "commit"},
+        {"path": "experiments/rl_video_character/artifacts/revb_r3_bridge_fixed/contact_sheet.png", "kind": "image", "label": "Contact sheet of the same video",
+         "run_id": {"file": "experiments/rl_video_character/artifacts/revb_r3_bridge_fixed/record.json", "template": "{/world} r{/revision} · {/controller} video"}, "recorded": "commit"},
+        {"path": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/result.png", "kind": "image",
+         "label": "Multi-run playtest with jumping on revision 3 (ppo_jump: learned policy; reactive_jump: hand-written reference, not RL)",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"},
+         "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/status.json", "pointer": "/created_at"}},
+        {"path": "experiments/bridge_length_r20/artifacts/after/playtests/drawing_2b_user_extended/bd2113d17ae641579cca6d5f01d8ad80/result.png", "kind": "image",
+         "label": "R-20: drawing 2-B (synthetic) with the extend proposal accepted by measure.py on the user's behalf, scripted (ppo_jump: learned policy; reactive_jump: hand-written reference, not RL)",
+         "run_id": {"file": "experiments/bridge_length_r20/artifacts/after/playtests/summary.json", "template": "job {/cases/4/job}"},
+         "recorded": {"file": "experiments/bridge_length_r20/artifacts/after/playtests/summary.json", "pointer": "/date"}}
+      ],
+      "facts": [
+        {"label": "Video run: result", "file": "experiments/rl_video_character/artifacts/revb_r3_bridge_fixed/record.json", "pointer": "/result", "format": "text",
+         "run_id": {"file": "experiments/rl_video_character/artifacts/revb_r3_bridge_fixed/record.json", "template": "{/world} r{/revision} · {/controller} video"}, "recorded": "commit"},
+        {"label": "Video run: simulated time", "file": "experiments/rl_video_character/artifacts/revb_r3_bridge_fixed/record.json", "pointer": "/simulation_s", "format": "s",
+         "run_id": {"file": "experiments/rl_video_character/artifacts/revb_r3_bridge_fixed/record.json", "template": "{/world} r{/revision} · {/controller} video"}, "recorded": "commit"},
+        {"label": "Runs per controller", "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/result.json", "pointer": "/metadata/runs", "format": "number",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"}, "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/status.json", "pointer": "/created_at"}},
+        {"label": "Seed", "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/result.json", "pointer": "/metadata/seed", "format": "number",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"}, "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/status.json", "pointer": "/created_at"}},
+        {"label": "Start jitter radius", "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/result.json", "pointer": "/metadata/jitter_radius_m", "format": "m",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"}, "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/status.json", "pointer": "/created_at"}},
+        {"label": "ppo_jump (learned BC+PPO policy, frozen) success", "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/result.json", "pointer": "/summary/0/label", "format": "text",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"},
+         "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/status.json", "pointer": "/created_at"}},
+        {"label": "reactive_jump (hand-written reference, not RL) success", "file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/result.json", "pointer": "/summary/1/label", "format": "text",
+         "run_id": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/result.json", "template": "job {dir} · {/metadata/world} r{/metadata/world_revision}"},
+         "recorded": {"file": "experiments/playtest_report_v2/artifacts/drawing_rev_b_r3/bc13ea0addc646198101b477b041df22/status.json", "pointer": "/created_at"}},
+        {"label": "R-20 extended bridge: ppo_jump (learned) success", "file": "experiments/bridge_length_r20/artifacts/after/playtests/summary.json", "pointer": "/cases/4/summary/0/label", "format": "text",
+         "run_id": {"file": "experiments/bridge_length_r20/artifacts/after/playtests/summary.json", "template": "job {/cases/4/job}"},
+         "recorded": {"file": "experiments/bridge_length_r20/artifacts/after/playtests/summary.json", "pointer": "/date"}},
+        {"label": "R-20 extended bridge: reactive_jump (hand-written reference, not RL) success", "file": "experiments/bridge_length_r20/artifacts/after/playtests/summary.json", "pointer": "/cases/4/summary/1/label", "format": "text",
+         "run_id": {"file": "experiments/bridge_length_r20/artifacts/after/playtests/summary.json", "template": "job {/cases/4/job}"},
+         "recorded": {"file": "experiments/bridge_length_r20/artifacts/after/playtests/summary.json", "pointer": "/date"}},
+        {"label": "R-20 case", "file": "experiments/bridge_length_r20/artifacts/after/playtests/summary.json", "pointer": "/cases/4/case", "format": "text",
+         "run_id": {"file": "experiments/bridge_length_r20/artifacts/after/playtests/summary.json", "template": "job {/cases/4/job}"},
+         "recorded": {"file": "experiments/bridge_length_r20/artifacts/after/playtests/summary.json", "pointer": "/date"}}
+      ]
+    },
+    {
+      "id": "codex-mcp", "title": "Codex MCP retest", "parts": ["unreal", "ppo"],
+      "bubble": {"lead": "The bridge holds!", "text": "PPO: {ppoBefore}/{runs} → {ppoAfter}/{runs}. Reference: {referenceBefore}/{runs} → {referenceAfter}/{runs}.", "values": {
+        "ppoBefore": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "pointer": "/before/controllers/0/successes", "format": "number"},
+        "ppoAfter": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "pointer": "/after/controllers/0/successes", "format": "number"},
+        "referenceBefore": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "pointer": "/before/controllers/1/successes", "format": "number"},
+        "referenceAfter": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "pointer": "/after/controllers/1/successes", "format": "number"},
+        "runs": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "pointer": "/runs_per_controller", "format": "number"}}},
+      "text": "Codex previewed the bridge extension through MCP, applied it after user approval and retested the same route in Unreal. The placed tree stayed in both revisions.",
+      "notes": ["Both revisions use the same seed and controller settings. Results apply to this recorded route."],
+      "artifacts": [
+        {"path": "experiments/kiro_level_doctor/artifacts/codex_mcp/before_result.png", "kind": "image", "label": "Before · Short bridge", "run_id": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "template": "{/before/job_id}"}, "recorded": "commit"},
+        {"path": "experiments/kiro_level_doctor/artifacts/codex_mcp/after_result.png", "kind": "image", "label": "After · Bridge reaches both banks", "run_id": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "template": "{/after/job_id}"}, "recorded": "commit"}
+      ],
+      "facts": [
+        {"label": "Learned PPO before", "file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "pointer": "/before/controllers/0/label", "format": "text", "run_id": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "template": "{/before/job_id}"}, "recorded": "commit"},
+        {"label": "Reference before", "file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "pointer": "/before/controllers/1/label", "format": "text", "run_id": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "template": "{/before/job_id}"}, "recorded": "commit"},
+        {"label": "Learned PPO after", "file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "pointer": "/after/controllers/0/label", "format": "text", "run_id": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "template": "{/after/job_id}"}, "recorded": "commit"},
+        {"label": "Reference after", "file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "pointer": "/after/controllers/1/label", "format": "text", "run_id": {"file": "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json", "template": "{/after/job_id}"}, "recorded": "commit"}
+      ]
+    }
+  ]
+}

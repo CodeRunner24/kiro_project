@@ -1,0 +1,201 @@
+{
+  "A_baseline": {
+    "wall_s": 25.17,
+    "per_type": {
+      "river": [
+        0.93
+      ],
+      "bridge": [
+        0.353
+      ],
+      "house": [
+        0.814,
+        0.478
+      ],
+      "forest": [
+        0.572
+      ],
+      "road": [
+        0.0
+      ]
+    },
+    "mean_iou": 0.525,
+    "dimension_text": "WORLD: 60 m x 40 m"
+  },
+  "B_grid": {
+    "wall_s": 4.37,
+    "per_type": {
+      "river": [
+        0.859
+      ],
+      "bridge": [
+        0.475
+      ],
+      "house": [
+        0.771,
+        0.478
+      ],
+      "forest": [
+        0.689
+      ],
+      "road": [
+        0.432
+      ]
+    },
+    "mean_iou": 0.617,
+    "dimension_text": "WORLD: 60 m x 40 m"
+  },
+  "C_set_of_marks": {
+    "wall_s": 2.94,
+    "candidates": 24,
+    "per_type": {
+      "river": [
+        0.573
+      ],
+      "bridge": [
+        0.081
+      ],
+      "house": [
+        0.517,
+        0.771
+      ],
+      "forest": [
+        0.967
+      ],
+      "road": [
+        0.236
+      ]
+    },
+    "mean_iou": 0.524,
+    "dimension_text": "60 m x 40 m",
+    "labels": {
+      "1": "other",
+      "2": "other",
+      "3": "river",
+      "4": "tree",
+      "5": "other",
+      "6": "roof",
+      "7": "road",
+      "8": "other",
+      "9": "other",
+      "10": "tree",
+      "11": "bridge",
+      "12": "house",
+      "13": "other",
+      "14": "house",
+      "15": "roof",
+      "16": "other",
+      "17": "tree",
+      "18": "other",
+      "19": "house",
+      "20": "text",
+      "21": "tree",
+      "22": "text",
+      "23": "bridge",
+      "24": "other",
+      "25": "bridge"
+    }
+  },
+  "B2_grid_structured": {
+    "wall_s": 7.01,
+    "per_type": {
+      "river": [
+        0.859
+      ],
+      "bridge": [
+        0.6169999837875366
+      ],
+      "house": [
+        0.632,
+        0.523
+      ],
+      "forest": [
+        0.729
+      ],
+      "road": [
+        0.684
+      ]
+    },
+    "mean_iou": 0.674,
+    "dimension_text": "WORLD: 60 m x 40 m",
+    "geometry": {
+      "_bridge_geom": {
+        "length_px": 243.5191214258133,
+        "yaw_deg": 9.752424941653784,
+        "center_px": [
+          435.0,
+          320.625
+        ]
+      },
+      "_road_centerline": [
+        [
+          555.0,
+          341.25
+        ],
+        [
+          580.0,
+          348.75
+        ],
+        [
+          630.0,
+          363.75
+        ],
+        [
+          700.0,
+          307.5
+        ],
+        [
+          785.0,
+          213.75
+        ]
+      ]
+    }
+  },
+  "C2_set_of_marks_clean": {
+    "wall_s": 2.95,
+    "candidates": 19,
+    "per_type": {
+      "river": [
+        0.312
+      ],
+      "bridge": [
+        0.876
+      ],
+      "house": [
+        0.406,
+        0.406
+      ],
+      "forest": [
+        0.979
+      ],
+      "road": [
+        0.093
+      ]
+    },
+    "mean_iou": 0.512,
+    "dimension_text": "60 m x 40 m",
+    "labels": {
+      "1": "river",
+      "2": "tree",
+      "3": "river",
+      "4": "road",
+      "5": "bridge",
+      "6": "house",
+      "7": "house",
+      "8": "tree",
+      "9": "roof",
+      "10": "roof",
+      "11": "tree",
+      "12": "text",
+      "13": "tree",
+      "14": "road",
+      "15": "river",
+      "16": "road",
+      "17": "door",
+      "18": "door",
+      "19": "road",
+      "20": "forest",
+      "163": "road"
+    }
+  }
+}

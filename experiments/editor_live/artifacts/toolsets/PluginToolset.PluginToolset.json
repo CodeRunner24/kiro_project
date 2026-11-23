@@ -1,0 +1,763 @@
+{
+  "name": "PluginToolset.PluginToolset",
+  "version": "1.0",
+  "description": "Unreal eklentilerini oluşturma, düzenleme, etkinleştirme ve sorgulama araçları.",
+  "tools": [
+    {
+      "description": "PluginName ve RelativePluginLocation'ın yeni bir eklenti için kabul edilebilir olduğunu doğrular.",
+      "name": "PluginToolset.PluginToolset.ValidateNewPluginNameAndLocation",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pluginName": {
+            "type": "string",
+            "description": "Önerilen eklenti adı."
+          },
+          "relativePluginLocation": {
+            "type": "string",
+            "description": "Yeni eklenti için şablonun varsayılan konumuna göre üst dizin. Bir alt dizin belirtmek istemediğin sürece, bu boş olmalı."
+          },
+          "bPlaceInEngine": {
+            "type": "boolean",
+            "description": "Oyun Eklentileri dizini konumu yerine Motor Eklentileri dizinini kullan. Yalnızca bazı şablonların motora yerleştirilmesine izin verir. Bkz. TemplateInfo'nun bCanBePlacedInEngine özelliği. Kullanıcı tarafından açıkça talep edilmedikçe bu false olmalıdır."
+          },
+          "templateInfo": {
+            "title": "PluginTemplateDescriptionToolsetInfo",
+            "description": "Oluşturulabilecek eklenti şablonu.",
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Bu şablonun GUI’daki adı."
+              },
+              "description": {
+                "type": "string",
+                "description": "Bu şablonun GUI’daki açıklaması."
+              },
+              "onDiskPath": {
+                "type": "string",
+                "description": "Şablon dosyalarını içeren dizinin yolu."
+              },
+              "defaultTemplateName": {
+                "type": "string",
+                "description": "Varsayılan eklenti adı. Genellikle bir önektir."
+              },
+              "bCanBePlacedInEngine": {
+                "type": "boolean",
+                "description": "Bu şablonun Motor eklentileri için kullanılıp kullanılamayacağını belirtir."
+              }
+            },
+            "required": [
+              "name",
+              "description",
+              "onDiskPath",
+              "defaultTemplateName",
+              "bCanBePlacedInEngine"
+            ]
+          }
+        },
+        "required": [
+          "pluginName",
+          "relativePluginLocation",
+          "bPlaceInEngine",
+          "templateInfo"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "Ad ve konum geçerliyse true."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir eklentinin tanımlayıcı alanlarını günceller ve onları .uplugin dosyasına yazar.\nKaynak kontrolü etkinse dosyayı kaynak kontrolünden çıkartır.\nSerileştirilmiş tanımlayıcı değişmemişse (dosyaya dokunulmamışsa) işlem yapılmaz.",
+      "name": "PluginToolset.PluginToolset.UpdatePluginDescriptor",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pluginName": {
+            "type": "string",
+            "description": "Güncellenecek eklentinin adı."
+          },
+          "newDescriptor": {
+            "title": "PluginDescriptorToolsetInfo",
+            "description": "Uygulanacak yeni tanımlayıcı alan değerleri.",
+            "type": "object",
+            "properties": {
+              "friendlyName": {
+                "type": "string",
+                "description": "Eklentinin kolay hatırlanır adı."
+              },
+              "description": {
+                "type": "string",
+                "description": "Eklentinin tanımı."
+              },
+              "category": {
+                "type": "string",
+                "description": "Bu eklentinin ait olduğu kategorinin adı."
+              },
+              "versionName": {
+                "type": "string",
+                "description": "Bu eklenti için sürümün adı. Bu, sürüm numarasının ön tarafa bakan kısmıdır. Sürüm numarasıyla sayısal olarak eşleşmesi gerekmez\nancak sürüm numarası arttığında buna göre güncellenmelidir."
+              },
+              "version": {
+                "type": "integer",
+                "description": "Eklentiye ait sürüm numarası. Sürüm numarası, eklentinin her sürümüyle birlikte artmalıdır. Böylece sistem\nbir eklentinin bir sürümünün diğerinden daha yeni olup olmadığını veya başka gereklilikleri yürürlüğe koyup koymaması gerektiğini belirleyebilir.\nBu sürüm numarası, öne dönük kullanıcı arayüzü için görüntülenmez. Bunun için VersionName'i kullan."
+              },
+              "createdBy": {
+                "type": "string",
+                "description": "Bu eklentiyi oluşturan şirket veya kişi. Bu, kullanıcı arayüzünde görüntülenebilecek isteğe bağlı bir alandır."
+              },
+              "createdByURL": {
+                "type": "string",
+                "description": "Bu eklentiyi oluşturan şirket veya kişi için köprü URL dizesi. Bu, isteğe bağlıdır."
+              },
+              "docsURL": {
+                "type": "string",
+                "description": "Dokümantasyon URL dizesi."
+              },
+              "marketplaceURL": {
+                "type": "string",
+                "description": "Bu eklenti için Marketplace URL'si. Bu URL, bu eklentiyi etkinleştiren projelere yerleştirilecek, böylece bir kullanıcı onu yüklemediyse Marketplace'e yönlendirebiliriz."
+              },
+              "supportURL": {
+                "type": "string",
+                "description": "Bu eklenti için URL/e-posta desteği."
+              },
+              "bCanContainContent": {
+                "type": "boolean",
+                "description": "Bu eklenti içerik içerebilir mi?"
+              },
+              "bIsBetaVersion": {
+                "type": "boolean",
+                "description": "Eklentiyi kullanıcı arayüzünde beta olarak işaretler."
+              },
+              "bIsExperimentalVersion": {
+                "type": "boolean",
+                "description": "Eklentiyi kullanıcı arayüzünde deneysel olarak işaretler."
+              },
+              "bIsSealed": {
+                "type": "boolean",
+                "description": "Diğer eklentilerin bu eklentiye bağımlı olmasını engeller."
+              }
+            },
+            "required": [
+              "friendlyName",
+              "description",
+              "category",
+              "versionName",
+              "version",
+              "createdBy",
+              "createdByURL",
+              "docsURL",
+              "marketplaceURL",
+              "supportURL",
+              "bCanContainContent",
+              "bIsBetaVersion",
+              "bIsExperimentalVersion",
+              "bIsSealed"
+            ]
+          }
+        },
+        "required": [
+          "pluginName",
+          "newDescriptor"
+        ]
+      }
+    },
+    {
+      "description": "Proje yapılandırmasında bir eklentiyi etkinleştirir veya devre dışı bırakır. Değişiklik, bir sonraki editör yeniden başlatıldığında geçerli olur.",
+      "name": "PluginToolset.PluginToolset.SetPluginEnabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pluginName": {
+            "type": "string",
+            "description": "Eklentinin adı."
+          },
+          "bEnabled": {
+            "type": "boolean",
+            "description": "Etkinleştirmek için true, devre dışı bırakmak için false."
+          }
+        },
+        "required": [
+          "pluginName",
+          "bEnabled"
+        ]
+      }
+    },
+    {
+      "description": "Bir eklentinin .uplugin dosyasındaki eklentiler dizisinden bir bağımlılık girdisini kaldırır.",
+      "name": "PluginToolset.PluginToolset.RemovePluginDependency",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pluginName": {
+            "type": "string",
+            "description": "Değiştirilecek eklentinin adı."
+          },
+          "dependencyName": {
+            "type": "string",
+            "description": "Kaldırılacak bağımlılığın adı."
+          }
+        },
+        "required": [
+          "pluginName",
+          "dependencyName"
+        ]
+      }
+    },
+    {
+      "description": "Etkin tüm eklentilerin adlarını alfabetik olarak sıralanmış şekilde listeler.",
+      "name": "PluginToolset.PluginToolset.ListEnabledPlugins",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Etkin eklenti adlarının sıralanmış dizisi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Keşfedilen tüm eklentilerin (etkin ve devre dışı) adlarını alfabetik olarak sıralanmış şekilde listeler.",
+      "name": "PluginToolset.PluginToolset.ListDiscoveredPlugins",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Keşfedilen eklenti adlarının sıralanmış dizisi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Editör ayarlarının eklenti tarayıcısından eklentilerin değiştirilmesine izin verip vermediğini kontrol eder.",
+      "name": "PluginToolset.PluginToolset.IsPluginModificationAllowed",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "Eklenti modifikasyonuna izin verilirse true, Editör Ayarlarında devre dışı bırakılırsa false"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Editör ayarlarının eklenti tarayıcısından eklentiler oluşturmaya izin verip vermediğini kontrol eder.",
+      "name": "PluginToolset.PluginToolset.IsPluginCreationAllowed",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "Eklenti oluşturmaya izin verilirse true, Editör Ayarlarında devre dışı bırakılmışsa false."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Keşfedilen bir eklentinin şu anda etkinleştirilmiş olup olmadığını kontrol eder.",
+      "name": "PluginToolset.PluginToolset.IsEnabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pluginName": {
+            "type": "string",
+            "description": "Eklentinin adı."
+          }
+        },
+        "required": [
+          "pluginName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "Eklenti etkinleştirilmişse true, devre dışı bırakılmışsa false."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Kullanılabilir eklenti şablonlarının listesini döndürür. Sonuçlardan birini, bu şablondan yeni bir\neklenti oluşturmak için CreatePlugin’e ilet.",
+      "name": "PluginToolset.PluginToolset.GetPluginTemplateDescriptions",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "title": "PluginTemplateDescriptionToolsetInfo",
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Bu şablonun GUI’daki adı."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Bu şablonun GUI’daki açıklaması."
+                },
+                "onDiskPath": {
+                  "type": "string",
+                  "description": "Şablon dosyalarını içeren dizinin yolu."
+                },
+                "defaultTemplateName": {
+                  "type": "string",
+                  "description": "Varsayılan eklenti adı. Genellikle bir önektir."
+                },
+                "bCanBePlacedInEngine": {
+                  "type": "boolean",
+                  "description": "Bu şablonun Motor eklentileri için kullanılıp kullanılamayacağını belirtir."
+                }
+              },
+              "required": [
+                "name",
+                "description",
+                "onDiskPath",
+                "defaultTemplateName",
+                "bCanBePlacedInEngine"
+              ]
+            },
+            "description": "Kullanılabilir eklenti şablonu tanımlayıcılarının dizisi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Açıklama, sürüm, temel dizin, içerik dizini, tanımlayıcı yolu\nve bağlanan öğe yolu dahil olmak üzere keşfedilen bir eklenti için meta verileri alır.",
+      "name": "PluginToolset.PluginToolset.GetPluginInfo",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pluginName": {
+            "type": "string",
+            "description": "Eklentinin adı."
+          }
+        },
+        "required": [
+          "pluginName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "title": "PluginToolsetInfo",
+            "description": "Eklenti için meta veri.",
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              },
+              "versionName": {
+                "type": "string"
+              },
+              "baseDir": {
+                "type": "string"
+              },
+              "contentDir": {
+                "type": "string"
+              },
+              "descriptorPath": {
+                "type": "string"
+              },
+              "mountedAssetPath": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "description",
+              "version",
+              "versionName",
+              "baseDir",
+              "contentDir",
+              "descriptorPath",
+              "mountedAssetPath"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "İçerik bağlama noktası belirtilen öğe yolunu içeren etkin eklentinin adını döndürür.\nTam öğe yollarını veya bağlama noktası ön eklerini kabul eder (ör. /PluginName/ veya /Game/Path/To/Asset).",
+      "name": "PluginToolset.PluginToolset.GetPluginForAsset",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "assetPath": {
+            "type": "string",
+            "description": "Aranacak öğe veya bağlama noktası yolu."
+          }
+        },
+        "required": [
+          "assetPath"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "description": "Öğenin sahibi olan eklentinin adı."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Keşfedilen bir eklenti için düzenlenebilir tanımlayıcı alanları alır.",
+      "name": "PluginToolset.PluginToolset.GetPluginDescriptor",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pluginName": {
+            "type": "string",
+            "description": "Eklentinin adı."
+          }
+        },
+        "required": [
+          "pluginName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "title": "PluginDescriptorToolsetInfo",
+            "description": "Eklentinin geçerli düzenlenebilir tanımlayıcı alanları.",
+            "type": "object",
+            "properties": {
+              "friendlyName": {
+                "type": "string",
+                "description": "Eklentinin kolay hatırlanır adı."
+              },
+              "description": {
+                "type": "string",
+                "description": "Eklentinin tanımı."
+              },
+              "category": {
+                "type": "string",
+                "description": "Bu eklentinin ait olduğu kategorinin adı."
+              },
+              "versionName": {
+                "type": "string",
+                "description": "Bu eklenti için sürümün adı. Bu, sürüm numarasının ön tarafa bakan kısmıdır. Sürüm numarasıyla sayısal olarak eşleşmesi gerekmez\nancak sürüm numarası arttığında buna göre güncellenmelidir."
+              },
+              "version": {
+                "type": "integer",
+                "description": "Eklentiye ait sürüm numarası. Sürüm numarası, eklentinin her sürümüyle birlikte artmalıdır. Böylece sistem\nbir eklentinin bir sürümünün diğerinden daha yeni olup olmadığını veya başka gereklilikleri yürürlüğe koyup koymaması gerektiğini belirleyebilir.\nBu sürüm numarası, öne dönük kullanıcı arayüzü için görüntülenmez. Bunun için VersionName'i kullan."
+              },
+              "createdBy": {
+                "type": "string",
+                "description": "Bu eklentiyi oluşturan şirket veya kişi. Bu, kullanıcı arayüzünde görüntülenebilecek isteğe bağlı bir alandır."
+              },
+              "createdByURL": {
+                "type": "string",
+                "description": "Bu eklentiyi oluşturan şirket veya kişi için köprü URL dizesi. Bu, isteğe bağlıdır."
+              },
+              "docsURL": {
+                "type": "string",
+                "description": "Dokümantasyon URL dizesi."
+              },
+              "marketplaceURL": {
+                "type": "string",
+                "description": "Bu eklenti için Marketplace URL'si. Bu URL, bu eklentiyi etkinleştiren projelere yerleştirilecek, böylece bir kullanıcı onu yüklemediyse Marketplace'e yönlendirebiliriz."
+              },
+              "supportURL": {
+                "type": "string",
+                "description": "Bu eklenti için URL/e-posta desteği."
+              },
+              "bCanContainContent": {
+                "type": "boolean",
+                "description": "Bu eklenti içerik içerebilir mi?"
+              },
+              "bIsBetaVersion": {
+                "type": "boolean",
+                "description": "Eklentiyi kullanıcı arayüzünde beta olarak işaretler."
+              },
+              "bIsExperimentalVersion": {
+                "type": "boolean",
+                "description": "Eklentiyi kullanıcı arayüzünde deneysel olarak işaretler."
+              },
+              "bIsSealed": {
+                "type": "boolean",
+                "description": "Diğer eklentilerin bu eklentiye bağımlı olmasını engeller."
+              }
+            },
+            "required": [
+              "friendlyName",
+              "description",
+              "category",
+              "versionName",
+              "version",
+              "createdBy",
+              "createdByURL",
+              "docsURL",
+              "marketplaceURL",
+              "supportURL",
+              "bCanContainContent",
+              "bIsBetaVersion",
+              "bIsExperimentalVersion",
+              "bIsSealed"
+            ]
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Belirtilen eklenti üzerinde bağımlılık bildiren keşfedilen tüm eklentilerin isimlerini döndürür.",
+      "name": "PluginToolset.PluginToolset.GetPluginDependents",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pluginName": {
+            "type": "string",
+            "description": "Bağımlılık hedefi olarak aranacak eklentinin adı."
+          }
+        },
+        "required": [
+          "pluginName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Belirtilen eklentiyi kendi eklentiler dizilerinde listeleyen eklenti adlarının sıralanmış dizisi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir eklentinin .uplugin dosyasındaki eklentiler dizisinden bağımlılık girdilerini döndürür.",
+      "name": "PluginToolset.PluginToolset.GetPluginDependencies",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pluginName": {
+            "type": "string",
+            "description": "Eklentinin adı."
+          }
+        },
+        "required": [
+          "pluginName"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "array",
+            "items": {
+              "title": "PluginDependencyToolsetInfo",
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Bağımlılık eklentisinin adı."
+                },
+                "bOptional": {
+                  "type": "boolean",
+                  "description": "Bağımlılığın isteğe bağlı olup olmadığını belirler."
+                },
+                "bEnabled": {
+                  "type": "boolean",
+                  "description": "Bağımlılığın etkinleştirilip etkinleştirilmeyeceğini belirler."
+                }
+              },
+              "required": [
+                "name",
+                "bOptional",
+                "bEnabled"
+              ]
+            },
+            "description": "Eklentinin .uplugin dosyasında bildirilen bağımlılık girişlerine ait dizi."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir şablondan yeni bir eklenti oluşturur ve onu editöre yükler.\nGeçerli bir TemplateInfo elde etmek için GetPluginTemplateDescriptions'ı kullan.",
+      "name": "PluginToolset.PluginToolset.CreatePlugin",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pluginName": {
+            "type": "string",
+            "description": "Yeni eklentinin adı."
+          },
+          "relativePluginLocation": {
+            "type": "string",
+            "description": "Yeni eklenti için şablonun varsayılan konumuna göre üst dizin. Bir alt dizin belirtmek istemediğin sürece, bu boş olmalı."
+          },
+          "bPlaceInEngine": {
+            "type": "boolean",
+            "description": "Oyun Eklentileri dizini konumu yerine Motor Eklentileri dizinini kullan. Yalnızca bazı şablonların motora yerleştirilmesine izin verir. Bkz. TemplateInfo'nun bCanBePlacedInEngine özelliği. Kullanıcı tarafından açıkça talep edilmedikçe bu false olmalıdır."
+          },
+          "templateInfo": {
+            "title": "PluginTemplateDescriptionToolsetInfo",
+            "description": "Oluşturulacak eklenti şablonu.",
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Bu şablonun GUI’daki adı."
+              },
+              "description": {
+                "type": "string",
+                "description": "Bu şablonun GUI’daki açıklaması."
+              },
+              "onDiskPath": {
+                "type": "string",
+                "description": "Şablon dosyalarını içeren dizinin yolu."
+              },
+              "defaultTemplateName": {
+                "type": "string",
+                "description": "Varsayılan eklenti adı. Genellikle bir önektir."
+              },
+              "bCanBePlacedInEngine": {
+                "type": "boolean",
+                "description": "Bu şablonun Motor eklentileri için kullanılıp kullanılamayacağını belirtir."
+              }
+            },
+            "required": [
+              "name",
+              "description",
+              "onDiskPath",
+              "defaultTemplateName",
+              "bCanBePlacedInEngine"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "Yeni eklenti için bir açıklama."
+          }
+        },
+        "required": [
+          "pluginName",
+          "relativePluginLocation",
+          "bPlaceInEngine",
+          "templateInfo",
+          "description"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "description": "Oluşturulan eklentinin tanımlayıcı dosya adı. Başarısız olduğunda boşaltılır."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir eklentinin .uplugin dosyasındaki eklentiler dizisine bir bağımlılık girişi ekler.\nEşleşen ayarlarla bu ada sahip bir bağımlılık zaten varsa işlem yapılmaz.\nBağımlılık eklentisinin şu anda keşfedilmesine gerek yok.",
+      "name": "PluginToolset.PluginToolset.AddPluginDependency",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pluginName": {
+            "type": "string",
+            "description": "Değiştirilecek eklentinin adı."
+          },
+          "dependencyName": {
+            "type": "string",
+            "description": "Bağımlılık olarak eklenecek eklentinin adı."
+          },
+          "bOptional": {
+            "type": "boolean",
+            "description": "Bağımlılığın isteğe bağlı olup olmadığı."
+          },
+          "bEnabled": {
+            "type": "boolean",
+            "description": "Bağımlılığın etkinleştirilip etkinleştirilmemesi."
+          }
+        },
+        "required": [
+          "pluginName",
+          "dependencyName",
+          "bOptional",
+          "bEnabled"
+        ]
+      }
+    }
+  ]
+}

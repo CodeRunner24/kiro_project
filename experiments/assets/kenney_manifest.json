@@ -1,0 +1,147 @@
+{
+  "source": "Kenney Nature Kit (kenney.nl) via github.com/eturner58/game-assets",
+  "license_text_head": "\t\r\n\r\n\tNature Kit (2.1)\r\n\r\n\tCreated/distributed by Kenney (www.kenney.nl)\r\n\tCreation date: 29-04-2020 01:02\r\n\r\n\t\t\t------------------------------\r\n\r\n\tLicense: (Creative Commons Zero, CC0)\r\n\thttp://creativecommons.org/publicdomain/zero/1.0/\r\n\r\n\tThis content is free to use in personal, educational and c",
+  "picked": {
+    "tree": {
+      "model": "tree_oak",
+      "file": "D:\\sketchworld_models\\assets\\kenney_nature\\tree_oak.glb",
+      "bytes": 14644,
+      "sha256": "d7fd8773674928c50c11b66d12c636d49bdcc15a8b1c7fbb98e6f63a3439a3f3"
+    },
+    "tree_alt": {
+      "model": "tree_pineDefaultA",
+      "file": "D:\\sketchworld_models\\assets\\kenney_nature\\tree_pineDefaultA.glb",
+      "bytes": 17220,
+      "sha256": "60d8f352fa3659ed275e06cbddfecf8f92c8effe2977c2f2d7b29b6c9b582e46"
+    },
+    "rock": {
+      "model": "rock_largeA",
+      "file": "D:\\sketchworld_models\\assets\\kenney_nature\\rock_largeA.glb",
+      "bytes": 7552,
+      "sha256": "6dd15390fd96501dcd1454765a17ba61dbbd8d47705dfe5149c8dd92b353ce25"
+    },
+    "rock_small": {
+      "model": "rock_smallA",
+      "file": "D:\\sketchworld_models\\assets\\kenney_nature\\rock_smallA.glb",
+      "bytes": 3044,
+      "sha256": "df9fff9d711e61370e8df0caa2514c89b8f8a8dc6c6fafaf4eb2ec79c5ae07c1"
+    },
+    "fence": {
+      "model": "fence_simple",
+      "file": "D:\\sketchworld_models\\assets\\kenney_nature\\fence_simple.glb",
+      "bytes": 5712,
+      "sha256": "ecaf6c29532aa9fd305a8ef71df769d60748bd797f2eb1c63bdefc4edb8062a7"
+    },
+    "bridge": {
+      "model": "bridge_wood",
+      "file": "D:\\sketchworld_models\\assets\\kenney_nature\\bridge_wood.glb",
+      "bytes": 15692,
+      "sha256": "3da4c208b0f72b7f2ba42db521b62ec4b0278050c75256a6982c40d21aab5701"
+    },
+    "tower": {
+      "model": "tower-square-base",
+      "kit": "Castle Kit",
+      "file": "D:\\sketchworld_models\\assets\\kenney_nature\\Castle_Kit\\tower-square-base.glb",
+      "bytes": 4456,
+      "sha256": "996887e98957eeea2ba7b5d14f0d17877c91e4e99e1c5b8ee57d87b7f7c9d5e8",
+      "colormap": "kenney/3D assets/Castle Kit/Models/FBX format/Textures/colormap.png"
+    },
+    "bush": {
+      "model": "plant_bush",
+      "file": "D:\\sketchworld_models\\assets\\kenney_nature\\plant_bush.glb",
+      "bytes": 4396,
+      "sha256": "ae7b1beb39e242b13f5f29e3ec23ef21034b814f82297b8aa00a9bf4e1b09590"
+    },
+    "flower": {
+      "model": "flower_redA",
+      "file": "D:\\sketchworld_models\\assets\\kenney_nature\\flower_redA.glb",
+      "bytes": 7104,
+      "sha256": "171930b7789ddbf735af3745576b5393750beb9133b9ff4a444bb6bb2986c020"
+    },
+    "log": {
+      "model": "log_large",
+      "file": "D:\\sketchworld_models\\assets\\kenney_nature\\log_large.glb",
+      "bytes": 7924,
+      "sha256": "e7a92369062d491e5a31a163d390e07db04ee573605bbfa84c00660d18896b4c"
+    },
+    "tower_roof": {
+      "model": "tower-hexagon-roof",
+      "kit": "Castle Kit",
+      "file": "D:\\sketchworld_models\\assets\\kenney_nature\\Castle_Kit\\tower-hexagon-roof.glb",
+      "bytes": 8400,
+      "sha256": "6bd3fb7fd8069419787e806990c9cf3869396e766a1b8cd16c2b3a1414961a0a",
+      "colormap": "kenney/3D assets/Castle Kit/Models/FBX format/Textures/colormap.png"
+    },
+    "house": {
+      "model": "building-type-a",
+      "kit": "City Kit - Suburban",
+      "file": "D:\\sketchworld_models\\assets\\kenney_nature\\City_Kit_-_Suburban\\building-type-a.glb",
+      "bytes": 98604,
+      "sha256": "49f32e20b9dcd24b1c8f6d6488807b8c8cb684cbb595bfb0bb36ad903e470faa",
+      "colormap": "kenney/3D assets/City Kit - Suburban/Models/FBX format/Textures/colormap.png"
+    }
+  },
+  "missing": [],
+  "available_examples": [
+    "fence_bend",
+    "fence_bendCenter",
+    "fence_corner",
+    "fence_gate",
+    "fence_planks",
+    "fence_planksDouble",
+    "fence_simple",
+    "fence_simpleCenter",
+    "fence_simpleDiagonal",
+    "fence_simpleDiagonalCenter",
+    "fence_simpleHigh",
+    "fence_simpleLow",
+    "rock_largeA",
+    "rock_largeB",
+    "rock_largeC",
+    "rock_largeD",
+    "rock_largeE",
+    "rock_largeF",
+    "rock_smallA",
+    "rock_smallB",
+    "rock_smallC",
+    "rock_smallD",
+    "rock_smallE",
+    "rock_smallF",
+    "rock_smallFlatA",
+    "rock_smallFlatB",
+    "rock_smallFlatC",
+    "rock_smallG",
+    "rock_smallH",
+    "rock_smallI",
+    "rock_smallTopA",
+    "rock_smallTopB",
+    "rock_tallA",
+    "rock_tallB",
+    "rock_tallC",
+    "rock_tallD",
+    "rock_tallE",
+    "rock_tallF",
+    "rock_tallG",
+    "rock_tallH",
+    "rock_tallI",
+    "rock_tallJ",
+    "statue_block",
+    "statue_column",
+    "statue_columnDamaged",
+    "statue_head",
+    "statue_obelisk",
+    "statue_ring",
+    "tent_detailedClosed",
+    "tent_detailedOpen",
+    "tent_smallClosed",
+    "tent_smallOpen",
+    "tree_blocks",
+    "tree_blocks_dark",
+    "tree_blocks_fall",
+    "tree_cone",
+    "tree_cone_dark",
+    "tree_cone_fall",
+    "tree_default",
+    "tree_default_dark"
+  ]
+}

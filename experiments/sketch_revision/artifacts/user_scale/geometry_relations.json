@@ -1,0 +1,12 @@
+[
+  {
+    "revision": 1,
+    "bridge_spans_river": true,
+    "bank_gap_each_side_m": 0
+  },
+  {
+    "revision": 2,
+    "bridge_spans_river": false,
+    "bank_gap_each_side_m": 5.0
+  }
+]

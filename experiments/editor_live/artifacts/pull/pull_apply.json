@@ -1,0 +1,28 @@
+{
+  "world": "editor_pull",
+  "mode": "apply",
+  "revision": 1,
+  "recorded": [
+    {
+      "world": "editor_pull",
+      "entity_id": "house_1",
+      "property": "material_type",
+      "value": "stone",
+      "user_overrides": {
+        "house_1": {
+          "material_type": "stone"
+        }
+      }
+    }
+  ],
+  "proposals": [
+    {
+      "entity_id": "house_1",
+      "property": "material_type",
+      "value": "stone",
+      "scene_value": "brick",
+      "editor_material": "/Game/SketchWorld/Materials/M_Stone.M_Stone"
+    }
+  ],
+  "skipped": []
+}

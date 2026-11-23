@@ -1,0 +1,184 @@
+{
+  "name": "AutomationTestToolset.AutomationTestToolset",
+  "version": "1.0",
+  "description": "Otomasyon testi keşif ve yürütme araç seti.\n\nMCP istemcilerinin kullanılabilir testleri listelemesine, çalıştırmasına ve\nsonuçları almasına izin vermek için IAutomationControllerManager API'sini (Oturum\nön ucunun kullandığı arka uçla aynıdır) sarmalar.\n\nTipik iş akışı:\n  1. Çalışanları başlatmak ve test listesini yüklemek için oturum başına bir kez DiscoverTests().\n  2. Testleri ada veya etikete göre bulmak için ListTests().\n  3. İstenen test adlarıyla RunTests().\n  4. Sonuçları izlemek ve almak için GetTestStatus() / GetTestResults().\n  5. Gerekirse iptal etmek için StopTests().",
+  "tools": [
+    {
+      "description": "Şu anda çalışmakta olan tüm testleri durdur. DiscoverTests() fonksiyonunun tamamlanmasını gerektirir.\nBir RunTests asenkron sonucu beklemedeyse bir hatayla tamamlanır.",
+      "name": "AutomationTestToolset.AutomationTestToolset.StopTests",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "boolean",
+            "description": "Durdurma isteği başarıyla gönderilirse true."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Bir filtre ifadesi tarafından seçilen otomasyon testlerini çalıştır. DiscoverTests() fonksiyonunun\ntamamlanmasını gerektirir. Büyük bir partiyi hedeflerken RunTests'ten çok daha hızlıdır\nçünkü motor, istenen ad listesine karşı yaprak başına üyelik kontrolü\nçalıştırmak yerine rapor ağacını tek geçişte daraltır.\n\nFiltre sözdizimi ('+' ile birleştirilen birden fazla ifade):\n \"StartsWith:System.Engine\" tam test yoluna karşı ön ek eşleşmesi\n \"^Foo\" ön ek sabitleyici (StartsWith: ile eşdeğer)\n \"Bar$\" sonek sabitleyici\n \"Substring\" çıplak jeton yolun herhangi bir yerinde eşleşir\n \"Group:Smoke\" \nAutomationControllerSettings ini Gruplarından adlandırılmış bir grubu genişlet\n\nRunTests ile aynı JSON özetiyle tamamlanan eşzamansız bir sonuç döndürür.",
+      "name": "AutomationTestToolset.AutomationTestToolset.RunTestsByFilter",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filterExpression": {
+            "type": "string",
+            "description": "Yukarıda açıklandığı gibi filtre ifadesi."
+          }
+        },
+        "required": [
+          "filterExpression"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "description": "Sonucun değeri."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Ada göre bir dizi otomasyon testi çalıştır. DiscoverTests() fonksiyonunun tamamlanmasını gerektirir.\nBelirtilen testleri yürütmeye başlar ve tüm testler bittiğinde bir JSON özeti ile tamamlanan\neşzamansız bir sonuç döndürür.",
+      "name": "AutomationTestToolset.AutomationTestToolset.RunTests",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "testNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "ListTests tarafından döndürülen tam test yollarının dizisi."
+          }
+        },
+        "required": [
+          "testNames"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "description": "Sonucun değeri."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Kullanılabilir otomasyon testlerini listele. DiscoverTests() fonksiyonunun tamamlanmasını gerektirir.\nBir JSON objesi döndürür: {\"tests\": [\"path1\", ...], \"total\": N, \"returned\": N}.",
+      "name": "AutomationTestToolset.AutomationTestToolset.ListTests",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "nameFilter": {
+            "type": "string",
+            "description": "Testin tam yoluna uygulanan isteğe bağlı alt dize filtresi."
+          },
+          "tagFilter": {
+            "type": "string",
+            "description": "Testin etiketlerine uygulanan isteğe bağlı alt dize filtresi."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Döndürülecek maksimum test sayısı (0 = sınırsız, varsayılan 200).",
+            "default": 200
+          }
+        },
+        "required": [
+          "nameFilter",
+          "tagFilter"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Otomasyon denetleyicisinin hafif durum anlık görüntüsünü al.\nDiscoverTests() fonksiyonunun tamamlanmasını gerektirir.\nDenetleyici durumu, etkin test sayısı\nve tamamlama/başarılı/başarısız olma sayılarıyla bir JSON objesi döndürür.",
+      "name": "AutomationTestToolset.AutomationTestToolset.GetTestStatus",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Geçerli veya en son test çalıştırması için ayrıntılı sonuçları al.\nDiscoverTests() fonksiyonunun tamamlanmasını gerektirir.\nTest başına durum, süre, hatalar ve uyarılarla bir JSON objesi döndürür.",
+      "name": "AutomationTestToolset.AutomationTestToolset.GetTestResults",
+      "inputSchema": {
+        "type": "object"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    },
+    {
+      "description": "Otomasyon işçisi keşfini başlat ve test listesini yükle.\nListTests veya RunTests'ten önce bir kez çağrılmalıdır. Yerel otomasyon işçisini keşfetmek\nve kayıtlı tüm testleri numaralandırmak\nbirkaç saniye sürer. Testler mevcut olduğunda bir JSON durum objesiyle\ntamamlanan asenkron bir sonuç döndürür. Keşif başarısız olursa bir hata döndürür.",
+      "name": "AutomationTestToolset.AutomationTestToolset.DiscoverTests",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bForceRediscover": {
+            "type": "boolean",
+            "description": "Değeri true olduğunda önbelleğe alınmış rapor ağacını atla ve işçileri yeniden yokla. Oturum ortasında Python test modüllerini yeniden yükledikten sonra kullanılır.",
+            "default": false
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "returnValue": {
+            "type": "string",
+            "description": "Sonucun değeri."
+          }
+        },
+        "required": [
+          "returnValue"
+        ]
+      }
+    }
+  ]
+}

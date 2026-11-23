@@ -1,0 +1,333 @@
+Sketch World Studio
+
+Kâğıttaki çizimden oynanabilir Unreal dünyasına — ve gerçek fizikle sına.
+
+Gemma 4
+SAM 3.1
+CV
+Unreal 5.8
+PPO
+Kiro MCP
+EN
+EN
+TR
+TR
+✓
+
+Çiz
+
+✓
+
+Yorumla
+
+✓
+
+Dünya
+
+✓
+
+Test
+
+5
+
+Geliştir
+
+Çiz
+
+Fotoğrafı buraya bırak
+
+JPG / PNG · kırmızı kalemle rota, köşede “WORLD: 60 m x 40 m”
+
+Yükle
+
+ya da örnek (hiçbiri gerçek el çizimi değil):
+
+Kroki 1 (image generation)
+Kroki 2 (eğik köprü, 2 ev)
+Kroki 2-B (nehir genişletildi)
+Kroki 3 (lejant: kaya, göl, kule, çit, tepe)
+Kroki v3-A (kıvrımlı nehir, kodla çizildi)
+
+Sistemin gördüğü: çizgiler nesneler, pembe çizgi kırmızı rota
+
+Nesneler
+
+İncelemek için bir nesneye tıkla; ‘?’ = onayın gerekiyor.
+
+terrain_1
+
+zemin
+
+river_1
+
+nehir
+
+bridge_1
+
+köprü
+
+house_1
+
+ev
+
+house_2
+
+ev
+
+forest_1
+
+orman
+
+road_1
+
+yol
+
+Unreal görüntüsü
+Unreal görüntüsü
+RL videosu
+RL videosu
+Editör görüntüsü
+Editör görüntüsü
+Test haritası
+Test haritası
+
+Unreal'da göster (~30 s, pencere açılır)
+
+Unreal Editor'de göster
+
+Kendin oyna
+
+Karakterin gözünden video (~45 s, pencere açılır)
+
+Kaydedilen hareket (kuşbakışı)
+
+Yorum
+
+Gemma ölçü notunu okur; geometri CV ya da SAM 3.1 + Gemma denetimiyle çıkar.
+
+Dünya ölçüsü (m)
+
+×
+
+Gemma okusun
+
+Geometri yöntemi
+
+Hızlı CV · <1 s
+Hızlı CV · <1 s
+Hibrit SAM 3.1 + Gemma · ~40 s
+Hibrit SAM 3.1 + Gemma · ~40 s
+
+Çizimi yorumla
+
+Yükseklik notlarını oku (Gemma)
+
+İsteğe bağlı: Gemma ‘H 6 m’ gibi yazılı notları okur; sayıyı kod çıkarır; sen onaylarsın.
+
+Gerçek fizik testi
+
+Öğrenilmiş PPO karakteri ve elle yazılmış referans, çizdiğin kırmızı rotayı Unreal'da yürür.
+
+Test karakteri
+
+Yürüyen karakter
+Yürüyen karakter
+Zıplayan karakter
+Zıplayan karakter
+
+Testi başlat
+
+kontrolcü	başarı	başarılı koşu süresi	düşme noktası (son zemin)	köprüden geçti	zıplama
+PPO (öğrenilmiş) + zıplama	
+
+10/10 koşu, seed 0
+
+	medyan 10.0 s (9.9–10.1)	–	10/10	0
+Referans (elle yazılmış, RL değil) + zıplama	
+
+10/10 koşu, seed 0
+
+	medyan 9.9 s (9.9–10.0)	–	10/10	0
+
+Her kontrolcü 10 kez yürür; koşular yalnız başlangıçta (0,5 m içinde, seed'li) farklıdır. k/N bu dünya ve rota içindir, genel başarı oranı değildir. Haritadaki kırmızı X'ler düşmeden önceki son zemin noktasıdır. Köprü başarısı yalnız kara → köprü → karşı kara sırasıyla sayılır. Düşmek yolun imkânsız olduğunu kanıtlamaz.
+
+Dünya
+
+Önce seçimlerin; sonra doğrulanan sahne sürümlü dünyaya dönüşür.
+
+Senin seçimlerin
+
+Her tür için bir görünüm seç. Küçük resimler bir test sahnesinin gerçek Unreal görüntüleridir.
+
+Zemin
+
+terrain_1
+
+Standart
+
+Çimen
+
+Çiçekli çayır
+
+Kuru ot
+
+Sonbahar
+
+Orman
+
+forest_1
+
+Standart
+
+Meşe
+
+Çam
+
+Sonbahar
+
+Karışık
+
+Ev
+
+house_1, house_2
+
+Standart
+
+Ahşap
+
+Taş
+
+Tuğla
+
+Köprü
+
+bridge_1
+
+Standart
+
+Ahşap
+
+Taş
+
+Yol
+
+road_1
+
+Standart
+
+Toprak
+
+Arnavut kaldırımı
+
+Onayın gerekiyor
+
+Onaylanacak bir şey yok.
+
+Dünyayı oluştur
+
+revizyon
+
+r3
+
+bridge_1: 26.2 m köprü, 18.7 m nehir — iki kıyıya ulaşıyor (2D ön kontrol)
+
+Çizerek geliştir
+
+Kâğıtta değiştir, yeniden yükle: yalnız değişen nesneler güncellenir, düzenlemelerin ve seçimlerin korunur.
+
+İkinci çizimi bırak
+
+Karşılaştır
+Örnek: Kroki 2-B (nehir genişletildi)
+Örnek: Kroki v3-B (kodla çizildi)
+
+Test düşerse:
+
+Düzeltme öner
+Öneriyi uygula
+
+Sonra testi yeniden başlat.
+
+Nesne
+
+Soldan bir nesne seç.
+
+Elle düzenle: ev çatısı/malzeme = taş
+
+Laboratuvar defteri
+
+Her adım gerçek çıktısıyla kaydedilir.
+
+17:53:11
+
+playtest
+
+Gerçek Unreal testi başladı (r3, both_jump, 10 koşu, seed 0)
+
+17:53:10
+
+patch
+
+Düzeltme uygulandı → r3
+
+17:52:54
+
+playtest
+
+Gerçek Unreal testi başladı (r2, both_jump, 10 koşu, seed 0)
+
+17:52:53
+
+revision
+
+Yama uygulandı → r2
+
+17:52:52
+
+revision
+
+İkinci çizim karşılaştırıldı: 1 değişiklik
+
+17:52:35
+
+playtest
+
+Gerçek Unreal testi başladı (r1, both_jump, 10 koşu, seed 0)
+
+17:52:34
+
+manual
+
+Elle düzenleme: house_1 malzeme = stone (yamalarda korunur)
+
+17:52:33
+
+world
+
+Dünya oluşturuldu: studio_5a8e800ca4 r1, 7 nesne
+
+17:52:32
+
+interpret
+
+CV çıkarım 0.5 s: 6 nesne, rota 8 nokta
+
+17:52:30
+
+drawing
+
+Çizim yüklendi (harita çerçevesi doğrudan kullanıldı; iç harita çerçevesi bulundu)
+
+Revizyon zaman çizelgesi
+
+r1
+
+PPO geçti 10/10 · referans geçti 10/10
+
+r2
+
+PPO 0/10, düştü x=13.6 · referans 0/10, düştü x=13.7
+
+r3
+
+PPO geçti 10/10 · referans geçti 10/10

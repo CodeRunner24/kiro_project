@@ -1,0 +1,1368 @@
+[
+  {
+    "tool": "create_world",
+    "arguments": {
+      "name": "mcp_loop_20261118_220253",
+      "from_scene": "baseline"
+    },
+    "is_error": false,
+    "seconds": 0.015,
+    "result": {
+      "world": "mcp_loop_20261118_220253",
+      "revision": 1,
+      "units": "meters",
+      "world_size_m": [
+        100.0,
+        75.0
+      ],
+      "entities": [
+        {
+          "id": "terrain_1",
+          "type": "terrain",
+          "center_m": [
+            50.0,
+            37.5,
+            0.0
+          ],
+          "size_m": [
+            100.0,
+            75.0,
+            1.0
+          ],
+          "material_type": "grass",
+          "drawing_color": "green",
+          "description": "Two land banks with an actual river gap."
+        },
+        {
+          "id": "river_1",
+          "type": "river",
+          "center_m": [
+            50.0,
+            37.5,
+            0.0
+          ],
+          "size_m": [
+            12.0,
+            75.0,
+            0.2
+          ],
+          "material_type": "water",
+          "drawing_color": "blue",
+          "description": "Straight north-south blockout river; visual surface has no collision."
+        },
+        {
+          "id": "house_1",
+          "type": "house",
+          "center_m": [
+            80.0,
+            15.0,
+            0.0
+          ],
+          "size_m": [
+            8.0,
+            6.0,
+            3.0
+          ],
+          "material_type": "brick",
+          "drawing_color": "brown",
+          "description": "Simple editable box house with separate roof component."
+        },
+        {
+          "id": "bridge_1",
+          "type": "bridge",
+          "center_m": [
+            50.0,
+            37.5,
+            0.0
+          ],
+          "size_m": [
+            18.0,
+            4.0,
+            0.4
+          ],
+          "material_type": "wood",
+          "drawing_color": "brown",
+          "description": "Flat bridge deck, flush with land."
+        }
+      ],
+      "user_overrides": {},
+      "dependencies": [
+        {
+          "entity": "terrain_1",
+          "depends_on": "river_1",
+          "reason": "terrain banks are cut by the river"
+        }
+      ],
+      "bridge_checks": [
+        {
+          "bridge": "bridge_1",
+          "river": "river_1",
+          "bridge_length_m": 18.0,
+          "river_width_m": 12.0,
+          "west_end_over_land_m": 3.0,
+          "east_end_over_land_m": 3.0,
+          "reaches_both_banks": true,
+          "min_length_to_reach_both_banks_m": 12.0,
+          "note": "2D precheck only; use run_playtest for the physical result"
+        }
+      ],
+      "effective_scene_sha256": "5f03e832c9164f26f508e9054c60e5b07a958c127e0914abfa51fb2b212ecc23",
+      "history": [
+        {
+          "revision": 1,
+          "time": 1795028574.202,
+          "source": "fixture:baseline",
+          "operations": []
+        }
+      ],
+      "allowed_material_types": [
+        "brick",
+        "grass",
+        "mud",
+        "stone",
+        "water",
+        "wood"
+      ]
+    }
+  },
+  {
+    "tool": "record_manual_edit",
+    "arguments": {
+      "world": "mcp_loop_20261118_220253",
+      "entity_id": "house_1",
+      "property": "material_type",
+      "value": "stone"
+    },
+    "is_error": false,
+    "seconds": 0.003,
+    "result": {
+      "world": "mcp_loop_20261118_220253",
+      "entity_id": "house_1",
+      "property": "material_type",
+      "value": "stone",
+      "user_overrides": {
+        "house_1": {
+          "material_type": "stone"
+        }
+      }
+    }
+  },
+  {
+    "tool": "run_playtest",
+    "arguments": {
+      "world": "mcp_loop_20261118_220253",
+      "route_m": [
+        [
+          22.2,
+          31.1
+        ],
+        [
+          38.0,
+          37.5
+        ],
+        [
+          61.9,
+          37.5
+        ],
+        [
+          71.9,
+          43.85
+        ]
+      ],
+      "controller": "both"
+    },
+    "is_error": false,
+    "seconds": 0.009,
+    "result": {
+      "job_id": "539580c6aacf4b219fa8ad5b5dadfc56",
+      "world": "mcp_loop_20261118_220253",
+      "revision": 1,
+      "message": "started; poll get_playtest"
+    }
+  },
+  {
+    "tool": "get_playtest",
+    "arguments": {
+      "job_id": "539580c6aacf4b219fa8ad5b5dadfc56"
+    },
+    "is_error": false,
+    "result": {
+      "phase": "completed",
+      "message": "Playtest completed",
+      "created_at": 1795028574.2181559,
+      "elapsed_s": 51.79,
+      "progress": 1,
+      "summary": [
+        {
+          "controller": "ppo",
+          "result": "success",
+          "simulation_s": 10.8
+        },
+        {
+          "controller": "reactive",
+          "result": "success",
+          "simulation_s": 10.4
+        }
+      ],
+      "job_id": "539580c6aacf4b219fa8ad5b5dadfc56",
+      "result": {
+        "metadata": {
+          "world": "mcp_loop_20261118_220253",
+          "world_revision": 1,
+          "scene_sha256": "4032b66edbb80f99deb77aa1f27940aed65e52f1fd3bae491cd666acb8242403",
+          "policy_sha256": "16ff9d95b07fd58327645e2c789d9257b87e468e994a968da0dd641edc2faa86",
+          "training": false,
+          "wall_s": 49.133,
+          "startup_s": null,
+          "physics": "Unreal CharacterMovement, 4 × 1/30 s frames per action, NullRHI",
+          "checkpoint_radius_m": 1.25,
+          "limit": "300 actions / 40 simulated s",
+          "note": "A failed run is evidence about this controller in this scene, not proof the route is impossible."
+        },
+        "route": {
+          "points_m": [
+            [
+              22.2,
+              31.1
+            ],
+            [
+              38.0,
+              37.5
+            ],
+            [
+              61.9,
+              37.5
+            ],
+            [
+              71.9,
+              43.85
+            ]
+          ],
+          "length_m": 52.79
+        },
+        "results": [
+          {
+            "controller": "ppo",
+            "controller_kind": "learned PPO policy (frozen)",
+            "result": "success",
+            "success": true,
+            "fell": false,
+            "checkpoints_reached": 14,
+            "total_checkpoints": 14,
+            "simulation_s": 10.8,
+            "actions": 81,
+            "mean_deviation_m": 0.572,
+            "final_position_m": [
+              71.111,
+              43.534,
+              0.901
+            ],
+            "floor_sequence": [
+              "terrain_1",
+              "bridge_1",
+              "terrain_1"
+            ],
+            "bridge_crossings": [
+              {
+                "bridge": "bridge_1",
+                "stepped_on_deck": true,
+                "crossed": true,
+                "entry_position": [
+                  43.91604,
+                  37.660513
+                ],
+                "exit_position": [
+                  56.1406,
+                  37.639507
+                ]
+              }
+            ]
+          },
+          {
+            "controller": "reactive",
+            "controller_kind": "hand-written reactive sensor controller (reference, not RL)",
+            "result": "success",
+            "success": true,
+            "fell": false,
+            "checkpoints_reached": 14,
+            "total_checkpoints": 14,
+            "simulation_s": 10.4,
+            "actions": 78,
+            "mean_deviation_m": 0.018,
+            "final_position_m": [
+              70.896,
+              43.213,
+              0.901
+            ],
+            "floor_sequence": [
+              "terrain_1",
+              "bridge_1",
+              "terrain_1"
+            ],
+            "bridge_crossings": [
+              {
+                "bridge": "bridge_1",
+                "stepped_on_deck": true,
+                "crossed": true,
+                "entry_position": [
+                  43.805098,
+                  37.489933
+                ],
+                "exit_position": [
+                  56.471749,
+                  37.499994
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "files": {
+        "result": "C:\\Users\\atak6\\Downloads\\kiro_project\\apps\\world_mcp\\runs\\539580c6aacf4b219fa8ad5b5dadfc56\\result.json",
+        "plot": "C:\\Users\\atak6\\Downloads\\kiro_project\\apps\\world_mcp\\runs\\539580c6aacf4b219fa8ad5b5dadfc56\\result.png",
+        "terminal": "C:\\Users\\atak6\\Downloads\\kiro_project\\apps\\world_mcp\\runs\\539580c6aacf4b219fa8ad5b5dadfc56\\terminal.log",
+        "engine": "C:\\Users\\atak6\\Downloads\\kiro_project\\apps\\world_mcp\\runs\\539580c6aacf4b219fa8ad5b5dadfc56\\engine.log"
+      }
+    },
+    "label": "1_baseline"
+  },
+  {
+    "tool": "inspect_world",
+    "arguments": {
+      "world": "mcp_loop_20261118_220253"
+    },
+    "is_error": false,
+    "seconds": 0.005,
+    "result": {
+      "world": "mcp_loop_20261118_220253",
+      "revision": 1,
+      "units": "meters",
+      "world_size_m": [
+        100.0,
+        75.0
+      ],
+      "entities": [
+        {
+          "id": "terrain_1",
+          "type": "terrain",
+          "center_m": [
+            50.0,
+            37.5,
+            0.0
+          ],
+          "size_m": [
+            100.0,
+            75.0,
+            1.0
+          ],
+          "material_type": "grass",
+          "drawing_color": "green",
+          "description": "Two land banks with an actual river gap."
+        },
+        {
+          "id": "river_1",
+          "type": "river",
+          "center_m": [
+            50.0,
+            37.5,
+            0.0
+          ],
+          "size_m": [
+            12.0,
+            75.0,
+            0.2
+          ],
+          "material_type": "water",
+          "drawing_color": "blue",
+          "description": "Straight north-south blockout river; visual surface has no collision."
+        },
+        {
+          "id": "house_1",
+          "type": "house",
+          "center_m": [
+            80.0,
+            15.0,
+            0.0
+          ],
+          "size_m": [
+            8.0,
+            6.0,
+            3.0
+          ],
+          "material_type": "stone",
+          "drawing_color": "brown",
+          "description": "Simple editable box house with separate roof component."
+        },
+        {
+          "id": "bridge_1",
+          "type": "bridge",
+          "center_m": [
+            50.0,
+            37.5,
+            0.0
+          ],
+          "size_m": [
+            18.0,
+            4.0,
+            0.4
+          ],
+          "material_type": "wood",
+          "drawing_color": "brown",
+          "description": "Flat bridge deck, flush with land."
+        }
+      ],
+      "user_overrides": {
+        "house_1": {
+          "material_type": "stone"
+        }
+      },
+      "dependencies": [
+        {
+          "entity": "terrain_1",
+          "depends_on": "river_1",
+          "reason": "terrain banks are cut by the river"
+        }
+      ],
+      "bridge_checks": [
+        {
+          "bridge": "bridge_1",
+          "river": "river_1",
+          "bridge_length_m": 18.0,
+          "river_width_m": 12.0,
+          "west_end_over_land_m": 3.0,
+          "east_end_over_land_m": 3.0,
+          "reaches_both_banks": true,
+          "min_length_to_reach_both_banks_m": 12.0,
+          "note": "2D precheck only; use run_playtest for the physical result"
+        }
+      ],
+      "effective_scene_sha256": "4032b66edbb80f99deb77aa1f27940aed65e52f1fd3bae491cd666acb8242403",
+      "history": [
+        {
+          "revision": 1,
+          "time": 1795028574.202,
+          "source": "fixture:baseline",
+          "operations": []
+        }
+      ],
+      "allowed_material_types": [
+        "brick",
+        "grass",
+        "mud",
+        "stone",
+        "water",
+        "wood"
+      ]
+    }
+  },
+  {
+    "tool": "apply_scene_patch",
+    "arguments": {
+      "world": "mcp_loop_20261118_220253",
+      "expected_revision": 1,
+      "operations": [
+        {
+          "op": "update",
+          "id": "river_1",
+          "set": {
+            "size_m": [
+              22.0,
+              75.0,
+              0.2
+            ]
+          }
+        }
+      ],
+      "mode": "preview"
+    },
+    "is_error": false,
+    "seconds": 0.004,
+    "result": {
+      "world": "mcp_loop_20261118_220253",
+      "mode": "preview",
+      "base_revision": 1,
+      "conflicts": [],
+      "on_conflict": "fail",
+      "contract_error": null,
+      "no_change": false,
+      "created": [],
+      "deleted": [],
+      "updated": [
+        {
+          "id": "river_1",
+          "changes": {
+            "size_m": {
+              "before": [
+                12.0,
+                75.0,
+                0.2
+              ],
+              "after": [
+                22.0,
+                75.0,
+                0.2
+              ]
+            }
+          }
+        }
+      ],
+      "unchanged": [
+        "terrain_1",
+        "house_1",
+        "bridge_1"
+      ],
+      "bridge_checks_after": [
+        {
+          "bridge": "bridge_1",
+          "river": "river_1",
+          "bridge_length_m": 18.0,
+          "river_width_m": 22.0,
+          "west_end_over_land_m": -2.0,
+          "east_end_over_land_m": -2.0,
+          "reaches_both_banks": false,
+          "min_length_to_reach_both_banks_m": 22.0,
+          "note": "2D precheck only; use run_playtest for the physical result"
+        }
+      ],
+      "preserved_user_overrides": {
+        "house_1": {
+          "material_type": "stone"
+        }
+      },
+      "applied": false,
+      "new_revision": 1
+    }
+  },
+  {
+    "tool": "apply_scene_patch",
+    "arguments": {
+      "world": "mcp_loop_20261118_220253",
+      "expected_revision": 1,
+      "operations": [
+        {
+          "op": "update",
+          "id": "river_1",
+          "set": {
+            "size_m": [
+              22.0,
+              75.0,
+              0.2
+            ]
+          }
+        }
+      ],
+      "mode": "apply"
+    },
+    "is_error": false,
+    "seconds": 0.012,
+    "result": {
+      "world": "mcp_loop_20261118_220253",
+      "mode": "apply",
+      "base_revision": 1,
+      "conflicts": [],
+      "on_conflict": "fail",
+      "contract_error": null,
+      "no_change": false,
+      "created": [],
+      "deleted": [],
+      "updated": [
+        {
+          "id": "river_1",
+          "changes": {
+            "size_m": {
+              "before": [
+                12.0,
+                75.0,
+                0.2
+              ],
+              "after": [
+                22.0,
+                75.0,
+                0.2
+              ]
+            }
+          }
+        }
+      ],
+      "unchanged": [
+        "terrain_1",
+        "house_1",
+        "bridge_1"
+      ],
+      "bridge_checks_after": [
+        {
+          "bridge": "bridge_1",
+          "river": "river_1",
+          "bridge_length_m": 18.0,
+          "river_width_m": 22.0,
+          "west_end_over_land_m": -2.0,
+          "east_end_over_land_m": -2.0,
+          "reaches_both_banks": false,
+          "min_length_to_reach_both_banks_m": 22.0,
+          "note": "2D precheck only; use run_playtest for the physical result"
+        }
+      ],
+      "preserved_user_overrides": {
+        "house_1": {
+          "material_type": "stone"
+        }
+      },
+      "applied": true,
+      "new_revision": 2,
+      "effective_scene_sha256": "46bd13bd75c23a71d6c4c37f25bd171f866a02c709fcf242f1bc28fdceb959ac"
+    }
+  },
+  {
+    "tool": "run_playtest",
+    "arguments": {
+      "world": "mcp_loop_20261118_220253",
+      "route_m": [
+        [
+          22.2,
+          31.1
+        ],
+        [
+          38.0,
+          37.5
+        ],
+        [
+          61.9,
+          37.5
+        ],
+        [
+          71.9,
+          43.85
+        ]
+      ],
+      "controller": "both"
+    },
+    "is_error": false,
+    "seconds": 0.011,
+    "result": {
+      "job_id": "6e9139e1e94d4a2e9bbb0f963b9ea766",
+      "world": "mcp_loop_20261118_220253",
+      "revision": 2,
+      "message": "started; poll get_playtest"
+    }
+  },
+  {
+    "tool": "get_playtest",
+    "arguments": {
+      "job_id": "6e9139e1e94d4a2e9bbb0f963b9ea766"
+    },
+    "is_error": false,
+    "result": {
+      "phase": "completed",
+      "message": "Playtest completed",
+      "created_at": 1795028626.5274541,
+      "elapsed_s": 13.17,
+      "progress": 1,
+      "summary": [
+        {
+          "controller": "ppo",
+          "result": "fall",
+          "simulation_s": 4.533
+        },
+        {
+          "controller": "reactive",
+          "result": "fall",
+          "simulation_s": 4.4
+        }
+      ],
+      "job_id": "6e9139e1e94d4a2e9bbb0f963b9ea766",
+      "result": {
+        "metadata": {
+          "world": "mcp_loop_20261118_220253",
+          "world_revision": 2,
+          "scene_sha256": "46bd13bd75c23a71d6c4c37f25bd171f866a02c709fcf242f1bc28fdceb959ac",
+          "policy_sha256": "16ff9d95b07fd58327645e2c789d9257b87e468e994a968da0dd641edc2faa86",
+          "training": false,
+          "wall_s": 10.531,
+          "startup_s": null,
+          "physics": "Unreal CharacterMovement, 4 × 1/30 s frames per action, NullRHI",
+          "checkpoint_radius_m": 1.25,
+          "limit": "300 actions / 40 simulated s",
+          "note": "A failed run is evidence about this controller in this scene, not proof the route is impossible."
+        },
+        "route": {
+          "points_m": [
+            [
+              22.2,
+              31.1
+            ],
+            [
+              38.0,
+              37.5
+            ],
+            [
+              61.9,
+              37.5
+            ],
+            [
+              71.9,
+              43.85
+            ]
+          ],
+          "length_m": 52.79
+        },
+        "results": [
+          {
+            "controller": "ppo",
+            "controller_kind": "learned PPO policy (frozen)",
+            "result": "fall",
+            "success": false,
+            "fell": true,
+            "checkpoints_reached": 6,
+            "total_checkpoints": 14,
+            "simulation_s": 4.533,
+            "actions": 34,
+            "mean_deviation_m": 0.636,
+            "final_position_m": [
+              40.661,
+              37.66,
+              -1.207
+            ],
+            "floor_sequence": [
+              "terrain_1"
+            ],
+            "bridge_crossings": [
+              {
+                "bridge": "bridge_1",
+                "stepped_on_deck": false,
+                "crossed": false
+              }
+            ]
+          },
+          {
+            "controller": "reactive",
+            "controller_kind": "hand-written reactive sensor controller (reference, not RL)",
+            "result": "fall",
+            "success": false,
+            "fell": true,
+            "checkpoints_reached": 6,
+            "total_checkpoints": 14,
+            "simulation_s": 4.4,
+            "actions": 33,
+            "mean_deviation_m": 0.02,
+            "final_position_m": [
+              40.66,
+              37.547,
+              -1.096
+            ],
+            "floor_sequence": [
+              "terrain_1"
+            ],
+            "bridge_crossings": [
+              {
+                "bridge": "bridge_1",
+                "stepped_on_deck": false,
+                "crossed": false
+              }
+            ]
+          }
+        ]
+      },
+      "files": {
+        "result": "C:\\Users\\atak6\\Downloads\\kiro_project\\apps\\world_mcp\\runs\\6e9139e1e94d4a2e9bbb0f963b9ea766\\result.json",
+        "plot": "C:\\Users\\atak6\\Downloads\\kiro_project\\apps\\world_mcp\\runs\\6e9139e1e94d4a2e9bbb0f963b9ea766\\result.png",
+        "terminal": "C:\\Users\\atak6\\Downloads\\kiro_project\\apps\\world_mcp\\runs\\6e9139e1e94d4a2e9bbb0f963b9ea766\\terminal.log",
+        "engine": "C:\\Users\\atak6\\Downloads\\kiro_project\\apps\\world_mcp\\runs\\6e9139e1e94d4a2e9bbb0f963b9ea766\\engine.log"
+      }
+    },
+    "label": "2_wide_river"
+  },
+  {
+    "tool": "inspect_world",
+    "arguments": {
+      "world": "mcp_loop_20261118_220253"
+    },
+    "is_error": false,
+    "seconds": 0.006,
+    "result": {
+      "world": "mcp_loop_20261118_220253",
+      "revision": 2,
+      "units": "meters",
+      "world_size_m": [
+        100.0,
+        75.0
+      ],
+      "entities": [
+        {
+          "id": "terrain_1",
+          "type": "terrain",
+          "center_m": [
+            50.0,
+            37.5,
+            0.0
+          ],
+          "size_m": [
+            100.0,
+            75.0,
+            1.0
+          ],
+          "material_type": "grass",
+          "drawing_color": "green",
+          "description": "Two land banks with an actual river gap."
+        },
+        {
+          "id": "river_1",
+          "type": "river",
+          "center_m": [
+            50.0,
+            37.5,
+            0.0
+          ],
+          "size_m": [
+            22.0,
+            75.0,
+            0.2
+          ],
+          "material_type": "water",
+          "drawing_color": "blue",
+          "description": "Straight north-south blockout river; visual surface has no collision."
+        },
+        {
+          "id": "house_1",
+          "type": "house",
+          "center_m": [
+            80.0,
+            15.0,
+            0.0
+          ],
+          "size_m": [
+            8.0,
+            6.0,
+            3.0
+          ],
+          "material_type": "stone",
+          "drawing_color": "brown",
+          "description": "Simple editable box house with separate roof component."
+        },
+        {
+          "id": "bridge_1",
+          "type": "bridge",
+          "center_m": [
+            50.0,
+            37.5,
+            0.0
+          ],
+          "size_m": [
+            18.0,
+            4.0,
+            0.4
+          ],
+          "material_type": "wood",
+          "drawing_color": "brown",
+          "description": "Flat bridge deck, flush with land."
+        }
+      ],
+      "user_overrides": {
+        "house_1": {
+          "material_type": "stone"
+        }
+      },
+      "dependencies": [
+        {
+          "entity": "terrain_1",
+          "depends_on": "river_1",
+          "reason": "terrain banks are cut by the river"
+        }
+      ],
+      "bridge_checks": [
+        {
+          "bridge": "bridge_1",
+          "river": "river_1",
+          "bridge_length_m": 18.0,
+          "river_width_m": 22.0,
+          "west_end_over_land_m": -2.0,
+          "east_end_over_land_m": -2.0,
+          "reaches_both_banks": false,
+          "min_length_to_reach_both_banks_m": 22.0,
+          "note": "2D precheck only; use run_playtest for the physical result"
+        }
+      ],
+      "effective_scene_sha256": "46bd13bd75c23a71d6c4c37f25bd171f866a02c709fcf242f1bc28fdceb959ac",
+      "history": [
+        {
+          "revision": 1,
+          "time": 1795028574.202,
+          "source": "fixture:baseline",
+          "operations": []
+        },
+        {
+          "revision": 2,
+          "time": 1795028626.517,
+          "source": "apply_scene_patch",
+          "operations": [
+            {
+              "op": "update",
+              "id": "river_1",
+              "set": {
+                "size_m": [
+                  22.0,
+                  75.0,
+                  0.2
+                ]
+              }
+            }
+          ],
+          "on_conflict": "fail",
+          "conflicts": [],
+          "counts": {
+            "created": 0,
+            "deleted": 0,
+            "updated": 1,
+            "unchanged": 3
+          }
+        }
+      ],
+      "allowed_material_types": [
+        "brick",
+        "grass",
+        "mud",
+        "stone",
+        "water",
+        "wood"
+      ]
+    }
+  },
+  {
+    "tool": "apply_scene_patch",
+    "arguments": {
+      "world": "mcp_loop_20261118_220253",
+      "expected_revision": 2,
+      "operations": [
+        {
+          "op": "update",
+          "id": "bridge_1",
+          "set": {
+            "size_m": [
+              28.0,
+              4.0,
+              0.4
+            ]
+          }
+        }
+      ],
+      "mode": "apply"
+    },
+    "is_error": false,
+    "seconds": 0.007,
+    "result": {
+      "world": "mcp_loop_20261118_220253",
+      "mode": "apply",
+      "base_revision": 2,
+      "conflicts": [],
+      "on_conflict": "fail",
+      "contract_error": null,
+      "no_change": false,
+      "created": [],
+      "deleted": [],
+      "updated": [
+        {
+          "id": "bridge_1",
+          "changes": {
+            "size_m": {
+              "before": [
+                18.0,
+                4.0,
+                0.4
+              ],
+              "after": [
+                28.0,
+                4.0,
+                0.4
+              ]
+            }
+          }
+        }
+      ],
+      "unchanged": [
+        "terrain_1",
+        "river_1",
+        "house_1"
+      ],
+      "bridge_checks_after": [
+        {
+          "bridge": "bridge_1",
+          "river": "river_1",
+          "bridge_length_m": 28.0,
+          "river_width_m": 22.0,
+          "west_end_over_land_m": 3.0,
+          "east_end_over_land_m": 3.0,
+          "reaches_both_banks": true,
+          "min_length_to_reach_both_banks_m": 22.0,
+          "note": "2D precheck only; use run_playtest for the physical result"
+        }
+      ],
+      "preserved_user_overrides": {
+        "house_1": {
+          "material_type": "stone"
+        }
+      },
+      "applied": true,
+      "new_revision": 3,
+      "effective_scene_sha256": "f08b1f27da82cedee467c576102d9e99670a3187fbfa26cc3ab095ca96956ebe"
+    }
+  },
+  {
+    "tool": "run_playtest",
+    "arguments": {
+      "world": "mcp_loop_20261118_220253",
+      "route_m": [
+        [
+          22.2,
+          31.1
+        ],
+        [
+          38.0,
+          37.5
+        ],
+        [
+          61.9,
+          37.5
+        ],
+        [
+          71.9,
+          43.85
+        ]
+      ],
+      "controller": "both"
+    },
+    "is_error": false,
+    "seconds": 0.01,
+    "result": {
+      "job_id": "4aff203f02bc405aa415ee48d68fa4e4",
+      "world": "mcp_loop_20261118_220253",
+      "revision": 3,
+      "message": "started; poll get_playtest"
+    }
+  },
+  {
+    "tool": "get_playtest",
+    "arguments": {
+      "job_id": "4aff203f02bc405aa415ee48d68fa4e4"
+    },
+    "is_error": false,
+    "result": {
+      "phase": "completed",
+      "message": "Playtest completed",
+      "created_at": 1795028640.6232219,
+      "elapsed_s": 13.62,
+      "progress": 1,
+      "summary": [
+        {
+          "controller": "ppo",
+          "result": "success",
+          "simulation_s": 10.933
+        },
+        {
+          "controller": "reactive",
+          "result": "success",
+          "simulation_s": 10.4
+        }
+      ],
+      "job_id": "4aff203f02bc405aa415ee48d68fa4e4",
+      "result": {
+        "metadata": {
+          "world": "mcp_loop_20261118_220253",
+          "world_revision": 3,
+          "scene_sha256": "f08b1f27da82cedee467c576102d9e99670a3187fbfa26cc3ab095ca96956ebe",
+          "policy_sha256": "16ff9d95b07fd58327645e2c789d9257b87e468e994a968da0dd641edc2faa86",
+          "training": false,
+          "wall_s": 10.947,
+          "startup_s": null,
+          "physics": "Unreal CharacterMovement, 4 × 1/30 s frames per action, NullRHI",
+          "checkpoint_radius_m": 1.25,
+          "limit": "300 actions / 40 simulated s",
+          "note": "A failed run is evidence about this controller in this scene, not proof the route is impossible."
+        },
+        "route": {
+          "points_m": [
+            [
+              22.2,
+              31.1
+            ],
+            [
+              38.0,
+              37.5
+            ],
+            [
+              61.9,
+              37.5
+            ],
+            [
+              71.9,
+              43.85
+            ]
+          ],
+          "length_m": 52.79
+        },
+        "results": [
+          {
+            "controller": "ppo",
+            "controller_kind": "learned PPO policy (frozen)",
+            "result": "success",
+            "success": true,
+            "fell": false,
+            "checkpoints_reached": 14,
+            "total_checkpoints": 14,
+            "simulation_s": 10.933,
+            "actions": 82,
+            "mean_deviation_m": 0.507,
+            "final_position_m": [
+              70.844,
+              43.551,
+              0.901
+            ],
+            "floor_sequence": [
+              "terrain_1",
+              "bridge_1",
+              "terrain_1"
+            ],
+            "bridge_crossings": [
+              {
+                "bridge": "bridge_1",
+                "stepped_on_deck": true,
+                "crossed": true,
+                "entry_position": [
+                  38.588992,
+                  37.642091
+                ],
+                "exit_position": [
+                  61.312923,
+                  37.939397
+                ]
+              }
+            ]
+          },
+          {
+            "controller": "reactive",
+            "controller_kind": "hand-written reactive sensor controller (reference, not RL)",
+            "result": "success",
+            "success": true,
+            "fell": false,
+            "checkpoints_reached": 14,
+            "total_checkpoints": 14,
+            "simulation_s": 10.4,
+            "actions": 78,
+            "mean_deviation_m": 0.018,
+            "final_position_m": [
+              70.896,
+              43.213,
+              0.901
+            ],
+            "floor_sequence": [
+              "terrain_1",
+              "bridge_1",
+              "terrain_1"
+            ],
+            "bridge_crossings": [
+              {
+                "bridge": "bridge_1",
+                "stepped_on_deck": true,
+                "crossed": true,
+                "entry_position": [
+                  38.474992,
+                  37.336381
+                ],
+                "exit_position": [
+                  61.138415,
+                  37.5
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "files": {
+        "result": "C:\\Users\\atak6\\Downloads\\kiro_project\\apps\\world_mcp\\runs\\4aff203f02bc405aa415ee48d68fa4e4\\result.json",
+        "plot": "C:\\Users\\atak6\\Downloads\\kiro_project\\apps\\world_mcp\\runs\\4aff203f02bc405aa415ee48d68fa4e4\\result.png",
+        "terminal": "C:\\Users\\atak6\\Downloads\\kiro_project\\apps\\world_mcp\\runs\\4aff203f02bc405aa415ee48d68fa4e4\\terminal.log",
+        "engine": "C:\\Users\\atak6\\Downloads\\kiro_project\\apps\\world_mcp\\runs\\4aff203f02bc405aa415ee48d68fa4e4\\engine.log"
+      }
+    },
+    "label": "3_longer_bridge"
+  },
+  {
+    "tool": "inspect_world",
+    "arguments": {
+      "world": "mcp_loop_20261118_220253"
+    },
+    "is_error": false,
+    "seconds": 0.007,
+    "result": {
+      "world": "mcp_loop_20261118_220253",
+      "revision": 3,
+      "units": "meters",
+      "world_size_m": [
+        100.0,
+        75.0
+      ],
+      "entities": [
+        {
+          "id": "terrain_1",
+          "type": "terrain",
+          "center_m": [
+            50.0,
+            37.5,
+            0.0
+          ],
+          "size_m": [
+            100.0,
+            75.0,
+            1.0
+          ],
+          "material_type": "grass",
+          "drawing_color": "green",
+          "description": "Two land banks with an actual river gap."
+        },
+        {
+          "id": "river_1",
+          "type": "river",
+          "center_m": [
+            50.0,
+            37.5,
+            0.0
+          ],
+          "size_m": [
+            22.0,
+            75.0,
+            0.2
+          ],
+          "material_type": "water",
+          "drawing_color": "blue",
+          "description": "Straight north-south blockout river; visual surface has no collision."
+        },
+        {
+          "id": "house_1",
+          "type": "house",
+          "center_m": [
+            80.0,
+            15.0,
+            0.0
+          ],
+          "size_m": [
+            8.0,
+            6.0,
+            3.0
+          ],
+          "material_type": "stone",
+          "drawing_color": "brown",
+          "description": "Simple editable box house with separate roof component."
+        },
+        {
+          "id": "bridge_1",
+          "type": "bridge",
+          "center_m": [
+            50.0,
+            37.5,
+            0.0
+          ],
+          "size_m": [
+            28.0,
+            4.0,
+            0.4
+          ],
+          "material_type": "wood",
+          "drawing_color": "brown",
+          "description": "Flat bridge deck, flush with land."
+        }
+      ],
+      "user_overrides": {
+        "house_1": {
+          "material_type": "stone"
+        }
+      },
+      "dependencies": [
+        {
+          "entity": "terrain_1",
+          "depends_on": "river_1",
+          "reason": "terrain banks are cut by the river"
+        }
+      ],
+      "bridge_checks": [
+        {
+          "bridge": "bridge_1",
+          "river": "river_1",
+          "bridge_length_m": 28.0,
+          "river_width_m": 22.0,
+          "west_end_over_land_m": 3.0,
+          "east_end_over_land_m": 3.0,
+          "reaches_both_banks": true,
+          "min_length_to_reach_both_banks_m": 22.0,
+          "note": "2D precheck only; use run_playtest for the physical result"
+        }
+      ],
+      "effective_scene_sha256": "f08b1f27da82cedee467c576102d9e99670a3187fbfa26cc3ab095ca96956ebe",
+      "history": [
+        {
+          "revision": 1,
+          "time": 1795028574.202,
+          "source": "fixture:baseline",
+          "operations": []
+        },
+        {
+          "revision": 2,
+          "time": 1795028626.517,
+          "source": "apply_scene_patch",
+          "operations": [
+            {
+              "op": "update",
+              "id": "river_1",
+              "set": {
+                "size_m": [
+                  22.0,
+                  75.0,
+                  0.2
+                ]
+              }
+            }
+          ],
+          "on_conflict": "fail",
+          "conflicts": [],
+          "counts": {
+            "created": 0,
+            "deleted": 0,
+            "updated": 1,
+            "unchanged": 3
+          }
+        },
+        {
+          "revision": 3,
+          "time": 1795028640.617,
+          "source": "apply_scene_patch",
+          "operations": [
+            {
+              "op": "update",
+              "id": "bridge_1",
+              "set": {
+                "size_m": [
+                  28.0,
+                  4.0,
+                  0.4
+                ]
+              }
+            }
+          ],
+          "on_conflict": "fail",
+          "conflicts": [],
+          "counts": {
+            "created": 0,
+            "deleted": 0,
+            "updated": 1,
+            "unchanged": 3
+          }
+        }
+      ],
+      "allowed_material_types": [
+        "brick",
+        "grass",
+        "mud",
+        "stone",
+        "water",
+        "wood"
+      ]
+    }
+  }
+]

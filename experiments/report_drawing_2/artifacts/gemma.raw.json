@@ -1,0 +1,19 @@
+{
+  "model": "gemma4:12b",
+  "created_at": "2026-11-18T20:50:01.1876432Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"world_size_m\": [60, 40],\n  \"dimension_text\": \"WORLD: 60 m x 40 m\",\n  \"description\": \"An overhead sketch showing a river, a bridge, two houses, a forest area, and a red route line.\",\n  \"objects\": [\n    {\n      \"type\": \"river\",\n      \"bbox\": [354, 0, 511, 1000],\n      \"color_hex\": \"#3399FF\",\n      \"material_key\": \"water\",\n      \"texture\": \"blue wavy lines\",\n      \"description\": \"A blue river flowing vertically through the center.\"\n    },\n    {\n      \"type\": \"bridge\",\n      \"bbox\": [308, 384, 554, 544],\n      \"color_hex\": \"#D2B48C\",\n      \"material_key\": \"wood\",\n      \"texture\": \"wooden planks\",\n      \"description\": \"A wooden bridge crossing the river.\"\n    },\n    {\n      \"type\": \"house\",\n      \"bbox\": [758, 53, 880, 251],\n      \"color_hex\": \"#FFD700\",\n      \"material_key\": \"brick\",\n      \"texture\": \"yellow house with brown roof\",\n      \"description\": \"A house in the top right corner.\"\n    },\n    {\n      \"type\": \"house\",\n      \"bbox\": [814, 476, 936, 724],\n      \"color_hex\": \"#FFD700\",\n      \"material_key\": \"brick\",\n      \"texture\": \"yellow house with brown roof\",\n      \"description\": \"A house in the bottom right corner.\"\n    },\n    {\n      \"type\": \"forest\",\n      \"bbox\": [38, 683, 314, 951],\n      \"color_hex\": \"#32CD32\",\n      \"material_key\": \"grass\",\n      \"texture\": \"green circle with trees\",\n      \"description\": \"A circular forest area in the bottom left.\"\n    },\n    {\n      \"type\": \"road\",\n      \"bbox\": [554, 454, 804, 826],\n      \"color_hex\": \"#8B4513\",\n      \"material_key\": \"mud\",\n      \"texture\": \"brown path\",\n      \"description\": \"A brown path leading from the bridge to the top house.\"\n    }\n  ],\n  \"route\": {\n    \"points\": [\n      [48, 495],\n      [150, 455],\n      [308, 415],\n      [430, 435],\n      [554, 485],\n      [650, 535],\n      [730, 630],\n      [795, 826]\n    ],\n    \"description\": \"The red route starts on the left, crosses the bridge, and ends near the bottom house.\"\n  },\n  \"bridge_spans_river\": true\n}",
+    "thinking": ""
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 9180392600,
+  "load_duration": 4191906200,
+  "prompt_eval_count": 729,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 709024000,
+  "eval_count": 757,
+  "eval_duration": 4246867000,
+  "_wall_s": 9.19
+}

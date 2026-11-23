@@ -1,0 +1,15 @@
+{
+  "session": "80bc631629",
+  "world": "studio_80bc631629",
+  "mode": "hybrid",
+  "photo_sha256": "998b7bc2fdb8197a3667515904c906dba8b86cb8cf85586382d58ae69f585fe4",
+  "input_provenance": "synthetic phone-style photo fixture",
+  "geometry_sha256": "fb44335422523676f79214be6e6f89941f0dece9d9002bb5bff46ba7b3b27931",
+  "world_size_m": [
+    80.0,
+    60.0
+  ],
+  "objects": 12,
+  "route_points": 9,
+  "elapsed_s": 122.0
+}

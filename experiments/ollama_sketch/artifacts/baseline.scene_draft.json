@@ -1,0 +1,104 @@
+{
+  "schema_version": 0,
+  "units": "meters",
+  "meters_per_pixel": 0.1,
+  "origin": "top_left",
+  "x_axis": "right",
+  "y_axis": "down",
+  "z_axis": "up",
+  "scale_source": "chosen test scale, not inferred from image",
+  "entities": [
+    {
+      "id": "forest_1",
+      "type": "forest",
+      "bbox_px": [
+        110.592,
+        148.992,
+        331.776,
+        336.384
+      ],
+      "bbox_world_xy_m": [
+        11.059,
+        14.899,
+        33.178,
+        33.638
+      ],
+      "height_m": null,
+      "geometry_status": "bounding_box_only_requires_geometry_and_user_validation"
+    },
+    {
+      "id": "river_1",
+      "type": "river",
+      "bbox_px": [
+        438.272,
+        33.024,
+        556.032,
+        697.344
+      ],
+      "bbox_world_xy_m": [
+        43.827,
+        3.302,
+        55.603,
+        69.734
+      ],
+      "height_m": null,
+      "geometry_status": "bounding_box_only_requires_geometry_and_user_validation"
+    },
+    {
+      "id": "bridge_1",
+      "type": "bridge",
+      "bbox_px": [
+        398.336,
+        407.808,
+        602.112,
+        449.28
+      ],
+      "bbox_world_xy_m": [
+        39.834,
+        40.781,
+        60.211,
+        44.928
+      ],
+      "height_m": null,
+      "geometry_status": "bounding_box_only_requires_geometry_and_user_validation"
+    },
+    {
+      "id": "house_1",
+      "type": "house",
+      "bbox_px": [
+        716.8,
+        77.568,
+        844.8,
+        231.168
+      ],
+      "bbox_world_xy_m": [
+        71.68,
+        7.757,
+        84.48,
+        23.117
+      ],
+      "height_m": null,
+      "geometry_status": "bounding_box_only_requires_geometry_and_user_validation"
+    },
+    {
+      "id": "road_1",
+      "type": "road",
+      "bbox_px": [
+        602.112,
+        298.752,
+        844.8,
+        523.008
+      ],
+      "bbox_world_xy_m": [
+        60.211,
+        29.875,
+        84.48,
+        52.301
+      ],
+      "height_m": null,
+      "geometry_status": "bounding_box_only_requires_geometry_and_user_validation"
+    }
+  ],
+  "identity_source": "single-instance fixture type, not a general identity-matching algorithm",
+  "ready_for_unreal": false
+}

@@ -1,0 +1,157 @@
+{
+  "steps": [
+    {
+      "step": "draft",
+      "candidates": [
+        {
+          "source": "sam_text:house",
+          "proposed": "house",
+          "score": 0.922
+        },
+        {
+          "source": "sam_text:house",
+          "proposed": "house",
+          "score": 0.887
+        },
+        {
+          "source": "sam_text:trees",
+          "proposed": "tree",
+          "score": 0.836
+        },
+        {
+          "source": "sam_text:trees",
+          "proposed": "tree",
+          "score": 0.828
+        },
+        {
+          "source": "sam_text:trees",
+          "proposed": "tree",
+          "score": 0.832
+        },
+        {
+          "source": "sam_text:trees",
+          "proposed": "tree",
+          "score": 0.828
+        },
+        {
+          "source": "sam_text:trees",
+          "proposed": "tree",
+          "score": 0.84
+        },
+        {
+          "source": "sam_text:blue river",
+          "proposed": "river",
+          "score": 0.781
+        },
+        {
+          "source": "sam_text:gray rock",
+          "proposed": "rock",
+          "score": 0.77
+        },
+        {
+          "source": "sam_text:gray rock",
+          "proposed": "rock",
+          "score": 0.789
+        },
+        {
+          "source": "sam_text:gray rock",
+          "proposed": "rock",
+          "score": 0.781
+        },
+        {
+          "source": "sam_text:round blue lake",
+          "proposed": "lake",
+          "score": 0.801
+        },
+        {
+          "source": "sam_text:round blue lake",
+          "proposed": "lake",
+          "score": 0.656
+        },
+        {
+          "source": "sam_text:purple tower",
+          "proposed": "tower",
+          "score": 0.809
+        },
+        {
+          "source": "sam_text:dashed fence line",
+          "proposed": "fence",
+          "score": 0.566
+        },
+        {
+          "source": "sam_text:dashed fence line",
+          "proposed": "fence",
+          "score": 0.543
+        },
+        {
+          "source": "sam_text:dashed fence line",
+          "proposed": "fence",
+          "score": 0.539
+        },
+        {
+          "source": "cv:tan",
+          "proposed": "bridge?",
+          "score": null
+        },
+        {
+          "source": "cv:brown",
+          "proposed": "road?",
+          "score": null
+        },
+        {
+          "source": "cv:brown",
+          "proposed": "road?",
+          "score": null
+        }
+      ]
+    },
+    {
+      "step": "verify",
+      "kept": {
+        "house": 1,
+        "tower": 1,
+        "tree": 5,
+        "river": 1,
+        "rock": 3,
+        "lake": 1,
+        "fence": 2,
+        "bridge": 1,
+        "road": 1,
+        "hill": 1
+      },
+      "missing": [
+        {
+          "type": "road",
+          "bbox": [
+            0,
+            480,
+            900,
+            550
+          ]
+        }
+      ],
+      "refined": [
+        {
+          "type": "road",
+          "gemma_bbox": [
+            0,
+            480,
+            900,
+            550
+          ],
+          "sam_score": 0.805,
+          "area_px": 36653
+        }
+      ],
+      "dimension_text": "WORLD: 80 m x 60 m"
+    }
+  ],
+  "sam_load_and_image_s": 14.83,
+  "gemma_verify_s": 26.57,
+  "legend_bbox_px": [
+    50.0,
+    667.5,
+    310.0,
+    746.25
+  ]
+}

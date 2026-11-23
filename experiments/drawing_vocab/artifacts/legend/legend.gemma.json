@@ -1,0 +1,14 @@
+{
+  "model": "gemma4:12b",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 1200
+  },
+  "think": false,
+  "prompt": "Overhead outdoor sketch with a labelled 0..1000 grid (x right, y down). Find the LEGEND box. For EVERY legend row return the label text exactly as written and a tight grid box around that row's symbol (the drawing next to the text, not the text). Return JSON only: {\"legend_bbox\": [xmin, ymin, xmax, ymax] or null, \"entries\": [{\"label\": \"...\", \"symbol_bbox\": [xmin, ymin, xmax, ymax]}]}",
+  "image": "legend.input.png",
+  "content": "{\"legend_bbox\": [15, 848, 315, 974], \"entries\": [{\"label\": \"windmill\", \"symbol_bbox\": [24, 863, 65, 904]}, {\"label\": \"lamp\", \"symbol_bbox\": [185, 863, 226, 904]}, {\"label\": \"tent\", \"symbol_bbox\": [24, 913, 65, 954]}, {\"label\": \"meadow\", \"symbol_bbox\": [185, 913, 226, 954]}, {\"label\": \"campfire\", \"symbol_bbox\": [24, 963, 65, 1000]}, {\"label\": \"shrine\", \"symbol_bbox\": [185, 963, 226, 1000]}, {\"label\": \"well\", \"symbol_bbox\": [24, 1013, 65, 1054]}]}",
+  "wall_s": 9.47
+}
