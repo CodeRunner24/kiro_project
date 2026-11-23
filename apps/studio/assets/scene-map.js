@@ -7,7 +7,7 @@
         const marker = event.target.closest("[data-entity][data-movable='1']");
         if (!marker || !event.isPrimary || event.button !== 0) return;
         const map = marker.closest("[data-scene-map]");
-        if (!map) return;
+        if (!map || map.dataset.routeEdit) return;
         drag = {marker, map, x: event.clientX, y: event.clientY, pointer: event.pointerId,
                 left: marker.style.left, top: marker.style.top, moved: false};
         marker.setPointerCapture(event.pointerId);
@@ -18,6 +18,18 @@
         const fraction = (offset, size) => Math.min(1, Math.max(0, offset / size));
         return [fraction(event.clientX - bounds.left, bounds.width), fraction(event.clientY - bounds.top, bounds.height)];
     }
+
+    document.addEventListener("click", (event) => {
+        const map = event.target.closest("[data-scene-map]");
+        if (!map?.dataset.routeEdit) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        const [u, v] = coordinates(event, map);
+        const form = map.querySelector("[data-route-click]");
+        form.elements.namedItem("u").value = u.toFixed(6);
+        form.elements.namedItem("v").value = v.toFixed(6);
+        form.requestSubmit();
+    }, true);
 
     document.addEventListener("pointermove", (event) => {
         if (!drag || drag.pointer !== event.pointerId) return;

@@ -35,9 +35,24 @@ TYPES = frozenset(SAM_PROMPTS) | {"forest", "meadow", "sand", "moon"}
 CKPT = Path(r"D:\sketchworld_models\sam31_checkpoint.json")
 
 
-def gemma(prompt, img_bgr, out, tag, extra=()):
+def verification_schema(candidate_count):
+    bbox = {"type": "array", "minItems": 4, "maxItems": 4,
+            "items": {"type": "integer", "minimum": 0, "maximum": 1000}}
+    types = sorted(TYPES)
+    item = lambda props: {"type": "object", "properties": props, "required": list(props), "additionalProperties": False}
+    return item({
+        "legend_bbox": {"anyOf": [bbox, {"type": "null"}]},
+        "candidates": {"type": "array", "maxItems": candidate_count, "items": item({
+            "id": {"type": "integer", "minimum": 1, "maximum": max(1, candidate_count)},
+            "type": {"type": "string", "enum": [*types, "reject"]}})},
+        "missing": {"type": "array", "maxItems": 16, "items": item({"type": {"type": "string", "enum": types}, "bbox": bbox})},
+        "dimension_text": {"type": "string", "maxLength": 100},
+    })
+
+
+def gemma(prompt, img_bgr, out, tag, schema, extra=()):
     imgs = [img_bgr, *extra]
-    body = dict(model=GEMMA, think=False, stream=True, format="json", keep_alive="5m",
+    body = dict(model=GEMMA, think=False, stream=True, format=schema, keep_alive="5m",
                 options=dict(temperature=0, seed=42, num_ctx=12288, num_predict=3600),
                 messages=[dict(role="user", content=prompt, images=[base64.b64encode(cv2.imencode(".png", i)[1]).decode() for i in imgs])])
     t = time.perf_counter(); content = ""
@@ -96,7 +111,11 @@ def to_u8(mask):
 
 
 def run(image_path, out, route_mask_path=None):
+    def stage(name):
+        (out / "progress.txt").write_text(name, encoding="utf-8")
+        print(f"Hybrid stage: {name}", flush=True)
     out.mkdir(parents=True, exist_ok=True)
+    stage("sam-load")
     for old in [*out.glob("final_*.png"), *out.glob("final_sources.json")]:
         old.unlink()  # never mix masks from an earlier run
     img = cv2.imread(str(image_path)); h, w = img.shape[:2]; log = dict(steps=[])
@@ -111,6 +130,7 @@ def run(image_path, out, route_mask_path=None):
     log["sam_load_and_image_s"] = round(time.perf_counter() - t, 2)
 
     # 1) SAM draft by text
+    stage("sam-masks")
     cands = []
     for typ, prompt in SAM_PROMPTS.items():
         with torch.inference_mode(), torch.autocast("cuda", dtype=torch.bfloat16):
@@ -142,7 +162,8 @@ def run(image_path, out, route_mask_path=None):
               "covers, with an approximate grid box. A house includes its roof. When the legend shows a symbol (shape AND colour) for a type, "
               "every drawn object with that shape and colour is that type (e.g. a purple pointed building is a tower if the legend says so). "
               "A striped awning over a counter is a stall. A stone ring with a small roof or bucket is a well. "
-              "List separate tents, fires, field plots and other drawn instances when each has a distinct footprint. "
+              "List each candidate id once. List up to 16 distinct missing objects, each with a different footprint; never repeat a box. "
+              "Use an empty dimension string when no dimension is written. List separate tents, fires and field plots. "
               "Return JSON only: {\"legend_bbox\": [xmin, ymin, xmax, ymax] or null, \"candidates\": [{\"id\": 1, "
               "\"type\": \"...\"}], \"missing\": [{\"type\": \"...\", \"bbox\": [xmin, ymin, xmax, ymax]}], \"dimension_text\": \"...\"}")
     extra = [contact_sheet(img, cands)]
@@ -154,7 +175,9 @@ def run(image_path, out, route_mask_path=None):
         prompt += (" Image 3 is a pixel-aligned binary mask of the red gameplay route. White pixels mark the route itself. "
                    "Reject candidates that are only this stroke, even when it crosses a real bridge or river. "
                    "Identify the bridge deck and the blue water independently of this stroke.")
-    verdict, gw = gemma(prompt, draw_marks(img, cands), out, "verify", extra=extra)
+    stage("gemma-verify")
+    verdict, gw = gemma(prompt, draw_marks(img, cands), out, "verify", verification_schema(len(cands)), extra=extra)
+    stage("geometry")
     log["gemma_verify_s"] = gw
     # Deterministic rule: nothing inside the legend box is part of the world.
     lb = verdict.get("legend_bbox"); legend = None
@@ -166,13 +189,16 @@ def run(image_path, out, route_mask_path=None):
         return legend[0] <= cx <= legend[2] and legend[1] <= cy <= legend[3]
     log["legend_bbox_px"] = legend
     kept = {}
+    used_ids = set()
     for v in verdict.get("candidates", []):
         i, typ = v.get("id"), v.get("type")
-        if (isinstance(i, int) and 1 <= i <= len(cands) and isinstance(typ, str) and typ in TYPES
+        if (isinstance(i, int) and 1 <= i <= len(cands) and i not in used_ids and isinstance(typ, str) and typ in TYPES
                 and not in_legend(cands[i - 1]["mask"])):
             kept.setdefault(typ, []).append(cands[i - 1]["mask"])
+            used_ids.add(i)
     # 3) Missing objects -> SAM box prompt -> mask
     refined = []
+    used_boxes = set()
     for mi in verdict.get("missing", []):
         b, typ = mi.get("bbox"), mi.get("type")
         if not (isinstance(typ, str) and typ in TYPES and isinstance(b, list) and len(b) == 4
@@ -181,6 +207,10 @@ def run(image_path, out, route_mask_path=None):
             continue
         if legend and legend[0] <= (b[0] + b[2]) / 2000 * w <= legend[2] and legend[1] <= (b[1] + b[3]) / 2000 * h <= legend[3]:
             continue
+        box = (typ, *b)
+        if box in used_boxes:
+            continue
+        used_boxes.add(box)
         x0, y0, x1, y1 = [v / 1000 for v in b]
         with torch.inference_mode(), torch.autocast("cuda", dtype=torch.bfloat16):
             r = proc.add_geometric_prompt([(x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0], True, state)

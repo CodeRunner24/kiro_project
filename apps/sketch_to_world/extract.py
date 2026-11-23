@@ -144,6 +144,11 @@ def road_graph_paths(skeleton):
 
 def append_roads(entities, masks, sx, sy, source, warnings, report=None):
     for mask in masks:
+        if warnings is not None:
+            # Smooth isolated boundary pixels before thinning hand-drawn road strokes.
+            filtered = cv2.medianBlur(mask, 3)
+            if filtered.any():
+                mask = filtered
         skeleton = thin(mask > 0)
         sample_width = np.count_nonzero(mask) / max(int(skeleton.sum()), 1)
         skeleton = prune(skeleton, max(3, sample_width))

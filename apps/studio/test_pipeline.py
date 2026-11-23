@@ -49,6 +49,44 @@ class IndependentRouteTests(unittest.TestCase):
             self.assertIn("separate strokes", route["error"])
             self.assertEqual(scene["route_m"], [])
 
+    def test_redraw_replaces_disconnected_route_and_rejects_edge_start(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(pipeline, "SESSIONS", Path(folder)):
+            sess = pipeline.Session()
+            ink = np.full((600, 800, 3), 255, np.uint8)
+            drawing = sess.path("drawing.png")
+            cv2.imwrite(str(drawing), ink)
+            pipeline.interpret(sess, drawing, [80.0, 60.0], "cv")
+            with self.assertRaisesRegex(ValueError, "start must be at least"):
+                pipeline.correct_route(sess, "redraw", [[0, .3], [.5, .3]], revision=0)
+            self.assertEqual(pipeline._scene(sess)["route_m"], [])
+            pipeline.correct_route(sess, "redraw", [[.1, .3], [.5, .3], [.7, .45]], revision=0)
+            self.assertEqual(pipeline._scene(sess)["route_m"], [[8, 18], [40, 18], [56, 27]])
+            self.assertEqual(json.loads(sess.path("manual_route.json").read_text()), pipeline._scene(sess)["route_m"])
+
+    def test_explicit_type_choice_survives_unique_matching_redraw(self):
+        scene = json.loads((pipeline.ROOT / 'unreal/SketchWorld/Content/Scenes/baseline.json').read_text(encoding='utf-8'))
+        house = next(e for e in scene['entities'] if e['type'] == 'house')
+        previous = json.loads(json.dumps(scene))
+        prior_house = next(e for e in previous['entities'] if e['id'] == house['id'])
+        pipeline.change_entity_type(prior_house, 'well', {e['id'] for e in previous['entities']})
+        redrawn = pipeline.retain_type_corrections(previous, scene)
+        self.assertEqual(house['type'], 'house')
+        well = next(e for e in redrawn['entities'] if e['type'] == 'well')
+        self.assertEqual(well['center_m'], house['center_m'])
+        self.assertEqual(well['provenance']['user_type_from'], 'house')
+
+    def test_asset_kit_preserves_an_individual_choice(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(pipeline, 'SESSIONS', Path(folder)):
+            sess = pipeline.Session()
+            scene = json.loads((pipeline.ROOT / 'unreal/SketchWorld/Content/Scenes/baseline.json').read_text(encoding='utf-8'))
+            cv2.imwrite(str(sess.path('drawing.png')), np.full((400, 500, 3), 255, np.uint8))
+            pipeline._save_scene(sess, scene)
+            pipeline.set_variant(sess, 'house', 'stone')
+            self.assertIn('terrain_1', pipeline.apply_asset_kit(sess, 'market'))
+            entities = {e['id']: e for e in pipeline._scene(sess)['entities']}
+            self.assertEqual(entities['house_1']['variant'], 'stone')
+            self.assertEqual(entities['terrain_1']['variant'], 'dry_grass')
+
     def test_cv_keeps_route_when_brown_road_is_branched(self):
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(pipeline, "SESSIONS", Path(folder)):
             sess = pipeline.Session()

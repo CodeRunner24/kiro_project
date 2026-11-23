@@ -4,6 +4,8 @@
 
 Kiroween 2026 · Frankenstein category · MIT license
 
+The [award build guide](docs/AWARD_BUILD.md) covers the standalone Win64 player and the measured Studio route-repair workflow.
+
 ![Drawing 3 rendered in Unreal Engine 5.8](experiments/drawing_3/artifacts/unreal/baseline_unreal.png)
 
 ## What it does

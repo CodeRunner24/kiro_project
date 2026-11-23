@@ -326,6 +326,10 @@ class S(rx.State):
     zap: bool = False      # R-32: the world was just built -> one lightning flash and "It's alive!"
     night: bool = False    # R-32: time_of_day night
     fix_ready: bool = False
+    route_edit: str = ""
+    route_draft: list[list[float]] = []
+    route_bad_start: bool = False
+    interpretation_phase: str = ""
     fix_m: str = ""
 
     def _base_screen(self):
@@ -459,6 +463,10 @@ class S(rx.State):
         r = world.get("route_m") or []
         self.route_info = f"{len(r)}" if r else "0"
         self.route_issue_en = self.route_issue_tr = ""
+        self.route_bad_start = bool(r and P.start_problem(r[0], world))
+        if self.route_bad_start:
+            self.route_issue_en = "The route starts outside walkable land. Move the start on the drawing."
+            self.route_issue_tr = "Rota yürünebilir zeminin dışında başlıyor. Başlangıcı çizim üzerinde taşı."
         raw_route = sess.path("route.json")
         if not r and raw_route.is_file():
             status = json.loads(raw_route.read_text(encoding="utf-8"))
@@ -504,6 +512,7 @@ class S(rx.State):
         prov_text = "; ".join(f"{k}: {v}" for k, v in prov.items()) if isinstance(prov, dict) else str(prov)
         sugg = next((s for s in P.height_suggestions(sess) if s["house_id"] == e["id"]), None)
         self.insp = dict(id=e["id"], type_en=TYPE["en"].get(e["type"], e["type"]), type_tr=TYPE["tr"].get(e["type"], e["type"]),
+                         can_change_type="1" if not self.world_rev and e["type"] in P.CHANGEABLE_TYPES else "0",
                          size=" × ".join(f"{v:.1f}" for v in e["size_m"][:2]) + " m", height=f"{e['size_m'][2]:.1f} m",
                          building="1" if e["type"] in ("house", "tower") else "", yaw=f"{e.get('yaw_deg', 0):.1f}°",
                          material=e["material_type"], variant=e.get("variant", "") or "standard", provenance=prov_text or "–",
@@ -516,6 +525,7 @@ class S(rx.State):
         self.overlay = publish(sess.id, P.select_overlay(sess, self.selected))
 
     def _reset_after_drawing(self):
+        self.route_edit, self.route_draft = "", []
         for k, v in dict(overlay="", entities=[], selected="", insp={}, route_info="", world_rev=0, tested_rev=0, bridge_en="", bridge_tr="",
                          crossing_en="", crossing_tr="",
                          choice_types=[], choice_current={}, choice_ids={}, confirm_items=[], render="", job="", phase="", progress=0, results_en=[], results_tr=[], plot="",
@@ -666,6 +676,7 @@ class S(rx.State):
     async def interpret(self):
         async with self:
             self.busy = "interpret"; self.error = ""; sess = self._sess(); mode = self.mode
+            self.interpretation_phase = ""
             try:
                 world = [float(self.width_m.replace(",", ".")), float(self.height_m.replace(",", "."))]
             except ValueError:
@@ -673,7 +684,14 @@ class S(rx.State):
                     "Genişlik ve yükseklik metre cinsinden sayı olmalı."
                 return
         try:
-            await asyncio.to_thread(P.interpret, sess, sess.path("drawing.png"), world, mode)
+            work = asyncio.create_task(asyncio.to_thread(P.interpret, sess, sess.path("drawing.png"), world, mode))
+            if mode == "hybrid":
+                while not work.done():
+                    await asyncio.wait({work}, timeout=1)
+                    phase = await asyncio.to_thread(P.hybrid_stage, sess)
+                    async with self:
+                        self.interpretation_phase = phase
+            await work
             async with self:
                 self.world_rev = 0; self.tested_rev = 0; self.selected = ""; self.results_en = []; self.results_tr = []
                 self.plot = ""; self.render = ""; self.interp_mode = mode; self._load_scene(sess)
@@ -761,6 +779,19 @@ class S(rx.State):
         self._refresh(sess)
 
     @rx.event
+    def choose_asset_kit(self, key: str):
+        if self.world_rev or self.busy:
+            return
+        sess = self._sess()
+        try:
+            P.apply_asset_kit(sess, key)
+            self._load_scene(sess)
+            self.error = ""
+        except ValueError as error:
+            self.error = str(error)
+        self._refresh(sess)
+
+    @rx.event
     def confirm_height(self):
         sess = self._sess()
         try:
@@ -770,6 +801,37 @@ class S(rx.State):
         self._refresh(sess)
 
     # ---------- 3. world ----------
+    @rx.event
+    def edit_route(self, mode: str):
+        self.route_edit, self.route_draft = mode, []
+        self.view_tab = "drawing"
+        self.error = ""
+
+    @rx.event
+    def route_point(self, data: dict):
+        if self.route_edit not in ("redraw", "start") or len(self.route_draft) >= 500:
+            return
+        try:
+            point = [float(data[k]) for k in ("u", "v")]
+        except (TypeError, KeyError, ValueError):
+            return
+        if all(0 <= value <= 1 for value in point):
+            self.route_draft = [point] if self.route_edit == "start" else [*self.route_draft, point]
+
+    @rx.event
+    def save_route(self):
+        sess = self._sess()
+        try:
+            result = P.correct_route(sess, self.route_edit, self.route_draft, self.world_rev)
+            if result:
+                self._new_world_rev(sess, result)
+            else:
+                self._load_scene(sess)
+            self.route_edit, self.route_draft, self.error = "", [], ""
+        except ValueError as error:
+            self.error = str(error)
+        self._refresh(sess)
+
     @rx.event
     def show_water_form(self):
         self.water_form = True
@@ -1199,7 +1261,11 @@ def scene_map(caption):
                    rx.el.form(rx.el.input(type="hidden", name="id"), rx.el.input(type="hidden", name="u"),
                               rx.el.input(type="hidden", name="v"), on_submit=S.drop_entity,
                               custom_attrs={"data-scene-drop": "1"}, hidden=True),
-                   class_name="scene-map", custom_attrs={"data-scene-map": "1"}),
+                   rx.foreach(S.route_draft, lambda p: rx.el.span(class_name="route-draft-point",
+                              style={"left": f"{p[0] * 100}%", "top": f"{p[1] * 100}%"})),
+                   rx.el.form(rx.el.input(type="hidden", name="u"), rx.el.input(type="hidden", name="v"),
+                              on_submit=S.route_point, custom_attrs={"data-route-click": "1"}, hidden=True),
+                   class_name="scene-map", custom_attrs={"data-scene-map": "1", "data-route-edit": S.route_edit}),
             class_name="media-frame"),
         rx.el.p(caption, class_name="caption"), class_name="media")
 
@@ -1356,6 +1422,17 @@ def choice_group(t):
 
 def choices_block():
     return section("choices", rx.el.p(L("choices_hint"), class_name="small"),
+                   rx.el.details(rx.el.summary(rx.cond(S.lang == "tr", "Tema kitleri", "Asset kits")),
+                       rx.flex(*[rx.box(
+                           rx.image(src=f"/variants/{kit['preview']}", alt="", width="72px", height="72px", class_name="vthumb"),
+                           rx.el.h4(rx.cond(S.lang == "tr", kit["tr"], kit["en"])),
+                           rx.el.p(rx.cond(S.lang == "tr", kit["symbols_tr"], kit["symbols_en"]), class_name="small"),
+                           rx.el.p(rx.cond(S.lang == "tr", kit["collision_tr"], kit["collision_en"]), class_name="small"),
+                           rx.el.p("Kenney · CC0 1.0", class_name="small"),
+                           rx.button(rx.cond(S.lang == "tr", "Kiti uygula", "Apply kit"), size="1", variant="outline",
+                                     id=f"asset-kit-{key}", disabled=(S.world_rev > 0) | (S.busy != ""),
+                                     on_click=S.choose_asset_kit(key)), class_name="choicegroup")
+                           for key, kit in P.ASSET_KITS.items()], gap="3", wrap="wrap"), id="asset-kit-catalog"),
                    rx.flex(*[choice_group(t) for t in P.VARIANTS], wrap="wrap", gap="10px", width="100%", id="choices"))
 
 
@@ -1370,6 +1447,8 @@ def inspector():
         rx.vstack(
             rx.text(i["id"], weight="bold", size="3"),
             field("type", LV(i, "type_en", "type_tr")), field("size", i["size"]),
+            rx.cond(i["can_change_type"] == "1", rx.select(P.CHANGEABLE_TYPES, placeholder=L("change_type"),
+                     on_change=lambda value: S.change_type(i["id"], value), size="1", id="inspector-type")),
             rx.cond(i["building"] == "1", field("height", i["height"])), field("yaw", i["yaw"]),
             rx.hstack(rx.text(L("material"), size="1", color="var(--muted)", width="78px"),
                       rx.select(MATERIALS, value=i["material"], on_change=S.set_material, size="1"), spacing="2", align="center"),
@@ -1457,6 +1536,13 @@ def draw_screen():
     return rx.fragment(
         rx.box(paper, side, class_name="b-start"),
         action(rx.cond(S.drawing != "", rx.fragment(primary(L("btn_life"), S.interpret, "interpret"), hint("hint_draw")), hint("hint_pick")),
+               rx.cond(S.busy == "interpret", rx.el.span(rx.match(S.interpretation_phase,
+                   ("sam-load", rx.cond(S.lang == "tr", "SAM 3.1 yükleniyor", "Loading SAM 3.1")),
+                   ("sam-masks", rx.cond(S.lang == "tr", "Nesne maskeleri ayrılıyor", "Segmenting objects")),
+                   ("gemma-verify", rx.cond(S.lang == "tr", "Gemma adayları kontrol ediyor", "Gemma is checking candidates")),
+                   ("geometry", rx.cond(S.lang == "tr", "Dünya geometrisi hazırlanıyor", "Preparing world geometry")),
+                   rx.cond(S.lang == "tr", "Kırmızı rota ayrılıyor", "Extracting the red route")),
+                   id="interpretation-phase", aria_live="polite", class_name="small")),
                rx.cond(S.view_draw & (S.overlay != ""), textlink(L("back_world"), S.hide_draw)),
                summary=L("ln_draw")),
         notes(
@@ -1516,7 +1602,7 @@ def life_screen():
     return rx.fragment(
         rx.box(
             scene_map(L("drawing_caption")),
-            rx.box(water_controls(), route_warning(), rx.el.h3(L("confirm_title")),
+            rx.box(water_controls(), route_warning(), route_edit_controls(), rx.el.h3(L("confirm_title")),
                    rx.cond(S.confirm_items.length() == 0, rx.el.p(L("confirm_none"), class_name="muted"),
                            rx.box(rx.foreach(S.confirm_items, confirm_row), id="confirmations", class_name="confirmlist")),
                    rx.cond(S.unconfirmed > 0, rx.el.p(S.unconfirmed, L("unconfirmed"), class_name="warn small", id="unconfirmed")),
@@ -1583,7 +1669,7 @@ def verdict_card():
     result_part = rx.fragment(
         gauge(), kn_lines(),
         rx.cond(S.learned_fail, rx.box(rx.el.h3(L("why")), bridge_line, rx.cond(S.has_sketch, rx.box(sketch_box(S.sketch), id="sketch")))))
-    return rx.box(rx.cond(S.screen == "result", result_part, test_part), route_warning(), crossing_line, fix_block(),
+    return rx.box(rx.cond(S.screen == "result", result_part, test_part), route_warning(), route_edit_controls(), crossing_line, fix_block(),
                   class_name="card sidecard", id="verdict")
 
 
@@ -1592,9 +1678,20 @@ def route_warning():
                                                    class_name="warn small", id="route-warning"))
 
 
+def route_edit_controls():
+    return rx.cond(S.route_edit != "", rx.vstack(
+        rx.el.p(rx.cond(S.lang == "tr", "Haritada noktaları sırayla seç.", "Select points on the drawing in order.")),
+        rx.hstack(rx.button(rx.cond(S.lang == "tr", "Rotayı kaydet", "Save route"), id="save-route", on_click=S.save_route),
+                  rx.button(rx.cond(S.lang == "tr", "Vazgeç", "Cancel"), on_click=S.edit_route(""), variant="outline"))),
+        rx.hstack(rx.cond(S.route_info != "0", rx.button(rx.cond(S.lang == "tr", "Başlangıcı taşı", "Move start"),
+                  id="move-route-start", on_click=S.edit_route("start"), size="1", variant="outline")),
+                  rx.button(rx.cond(S.lang == "tr", "Rotayı çiz", "Draw route"), id="redraw-route",
+                            on_click=S.edit_route("redraw"), size="1", variant="outline"), wrap="wrap"))
+
+
 def test_screen():
     test_btn = primary(rx.cond((S.fixed_rev == S.world_rev) & (S.world_rev > 0), L("btn_retest"), L("btn_test")),
-                       S.playtest, "playtest", disabled=(S.route_info == "0") | (S.busy != ""))
+                       S.playtest, "playtest", disabled=(S.route_info == "0") | S.route_bad_start | (S.busy != ""))
     act = rx.cond(
         S.screen == "result",
         action(rx.cond(S.learned_fail & S.fix_ready, primary(L("btn_fix"), S.suggest_fix, "fix"), primary(L("btn_next"), S.start_revise, "next", bolt=False)),

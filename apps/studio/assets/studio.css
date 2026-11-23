@@ -118,6 +118,8 @@ body { background-color: #EEF2E6; }
 /* Fallback if a Reflex version ignores show_built_with_reflex=False */
 a[href*="reflex.dev"][style*="position: fixed"], .built-with-reflex { display: none !important; }
 .scene-map { position: relative; width: 100%; }
+.scene-map[data-route-edit]:not([data-route-edit=""]) { cursor: crosshair; }
+.route-draft-point { position: absolute; width: 12px; height: 12px; border: 2px solid white; border-radius: 50%; background: #be1143; transform: translate(-50%, -50%); pointer-events: none; }
 .scene-map img { width: 100%; height: auto; display: block; }
 .scene-marker {
   position: absolute;

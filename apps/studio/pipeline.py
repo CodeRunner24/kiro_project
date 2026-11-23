@@ -5,6 +5,7 @@ MCP tools and tests use; nothing here invents results.
 """
 import base64
 from concurrent.futures import ThreadPoolExecutor
+import copy
 import json
 import math
 import os
@@ -30,7 +31,7 @@ from legend import add_reason  # noqa: E402
 from world_store import (WorldStore, ToolError, bridge_checks, river_bank_polygon, route_crossing_checks,
                          scene_sha256, write_json)  # noqa: E402
 from crossing_repairs import crossing_repairs  # noqa: E402
-from playtest import Playtests, start_problem  # noqa: E402
+from playtest import Playtests, start_problem, validate_route  # noqa: E402
 from playtest_bundle import export_playtest  # noqa: E402
 from route_obstacles import rock_repairs  # noqa: E402
 from kiro_checks import validate_scene, VARIANTS, OUTLINE_TYPES, YAW_TYPES  # noqa: E402
@@ -59,6 +60,26 @@ EXAMPLE_EN = {"Kroki 1 (image generation)": "Drawing 1 (image-generated)",
               "Kroki v3-A (kıvrımlı nehir, kodla çizildi)": "Drawing v3-A (curved river, code-drawn)",
               "Kroki v3-B (kodla çizildi)": "Drawing v3-B (code-drawn)"}
 VARIANT_THUMBS = HERE / "assets/variants"   # make_thumbnails.py: Unreal captures of the variants_v1 fixture
+ASSET_KITS = {
+    "market": dict(en="Village market", tr="Köy pazarı", preview="road_dirt.png",
+                   symbols_en="Striped stall · stone-ring well · ochre road",
+                   symbols_tr="Çizgili tezgâh · taş halka kuyu · toprak yol",
+                   collision_en="Stalls and wells block movement. Road style is visual.",
+                   collision_tr="Tezgâh ve kuyu hareketi engeller. Yol stili görseldir.",
+                   variants={"terrain": "dry_grass", "house": "timber_gable", "stall": "green_awning", "road": "dirt"}),
+    "camp": dict(en="Pine camp", tr="Çam kampı", preview="forest_pine.png",
+                 symbols_en="Triangular tent · flames · evergreen",
+                 symbols_tr="Üçgen çadır · alev · çam",
+                 collision_en="Tents and tree trunks block movement. Campfires are visual.",
+                 collision_tr="Çadır ve ağaç gövdesi hareketi engeller. Kamp ateşi görseldir.",
+                 variants={"forest": "pine", "tent": "open", "road": "dirt"}),
+    "river": dict(en="Riverside", tr="Nehir kıyısı", preview="bridge_wood.png",
+                  symbols_en="Blue water · cross-bank deck · grey rock",
+                  symbols_tr="Mavi su · iki kıyı arası tabliye · gri kaya",
+                  collision_en="The deck supports the character. Rocks block movement.",
+                  collision_tr="Tabliye karakteri taşır. Kayalar hareketi engeller.",
+                  variants={"bridge": "wood", "rock": "round", "road": "cobble"}),
+}
 # Types a flagged point/region entity may be changed to before the world is built (R-19c). Linear types and the
 # terrain keep their type: their geometry fields do not translate.
 CHANGEABLE_TYPES = ["forest", "meadow", "field", "sand", "lake", "house", "tower", "rock", "hill", "bridge",
@@ -177,6 +198,7 @@ def _save_route(sess, mask, world_m):
 
 
 def _run_hybrid(img_path, output, mask_path):
+    (output / "progress.txt").unlink(missing_ok=True)
     command = [str(SAM_PY), "-u", str(ROOT / "apps/sketch_to_world/hybrid.py"), str(img_path), str(output)]
     if mask_path is not None:
         command.extend(["--route-mask", str(mask_path)])
@@ -186,6 +208,11 @@ def _run_hybrid(img_path, output, mask_path):
     (output / "terminal.log").write_text(p.stdout + p.stderr, encoding="utf-8")
     if p.returncode:
         raise DrawingError("Hibrit çıkarım başarısız: " + p.stderr[-400:])
+
+
+def hybrid_stage(sess):
+    path = sess.path("hybrid/progress.txt")
+    return path.read_text(encoding="utf-8") if path.exists() else ""
 
 
 def scene_from_hybrid_masks(out, mask, world_m, route, warnings, model_objects=(), *, drawing=None):
@@ -334,6 +361,8 @@ def overlay(img, scene, out, selected=None, stall=None):
         _shape(ov, e, px, W, H, col, 3)
         for t in e.get("tree_points_m", []):
             cv2.drawMarker(ov, px(t), (20, 90, 20), cv2.MARKER_CROSS, 18, 3)
+        if e["type"] == "road" and e["id"] != selected:
+            continue
         name = e["id"] + (" ?" if e.get("needs_confirmation") else "")
         lab = px(e["center_m"]); cv2.putText(ov, name, (lab[0] - 40, lab[1] - 8), cv2.FONT_HERSHEY_SIMPLEX, .6, (255, 255, 255), 4, cv2.LINE_AA)
         cv2.putText(ov, name, (lab[0] - 40, lab[1] - 8), cv2.FONT_HERSHEY_SIMPLEX, .6, col, 2, cv2.LINE_AA)
@@ -370,6 +399,32 @@ def _save_scene(sess, scene):
     sess.path("scene.json").write_text(json.dumps(scene, indent=2, ensure_ascii=False), encoding="utf-8")
     overlay(cv2.imread(str(sess.path("drawing.png"))), scene, sess.path("overlay.png"))
     save_crossing_checks(sess, scene)
+
+
+def correct_route(sess, mode, points, revision):
+    world = world_name(sess)
+    scene = STORE.effective(world) if revision else _scene(sess)
+    if scene['scene_revision'] != revision and revision:
+        raise ToolError('The world changed. Open the route editor again.')
+    width, height = scene['world_size_m']
+    selected = [[round(u * width, 3), round(v * height, 3)] for u, v in points]
+    current = scene.get('route_m', [])
+    if mode == 'start' and len(selected) == 1 and len(current) >= 2:
+        route = selected + current[1:]
+    elif mode == 'redraw':
+        route = selected
+    else:
+        raise ToolError('Select a route start or trace at least two points.')
+    validate_route(route, scene)
+    if revision:
+        change = apply_ops(sess, [dict(op='world', set=dict(route_m=route))], expected_revision=revision)
+        if not change['applied']:
+            raise ToolError(change.get('reason') or 'The new route matches the current route.')
+    else:
+        _save_scene(sess, {**scene, 'route_m': route})
+        change = None
+    write_json(sess.path('manual_route.json'), route)
+    return change
 
 
 def confirm_water(sess, river_geometry=None):
@@ -491,7 +546,15 @@ def change_type(sess, entity_id, new_type):
     if e["type"] not in CHANGEABLE_TYPES:
         raise DrawingError(f"{e['type']} keeps its type (its geometry fields do not translate)")
     old = e["type"]
-    taken = {x["id"] for x in scene["entities"]}; i = 1
+    change_entity_type(e, new_type, {x["id"] for x in scene["entities"]})
+    _save_scene(sess, scene)
+    sess.log("confirm", f"Kullanıcı türü değiştirdi: {entity_id} ({old}) → {e['id']} ({new_type})")
+    return e["id"]
+
+
+def change_entity_type(e, new_type, taken):
+    old, entity_id = e['type'], e['id']
+    i = 1
     while f"{new_type}_{i}" in taken:
         i += 1
     e.update(id=f"{new_type}_{i}", type=new_type, needs_confirmation=False)
@@ -506,9 +569,28 @@ def change_type(sess, entity_id, new_type):
     if new_type == "hill":
         e["size_m"][2] = min(e["size_m"][2], round(0.35 * min(e["size_m"][:2]), 2))
     e.setdefault("provenance", {})["type"] = f"user changed type {old} -> {new_type} (was {entity_id})"
-    _save_scene(sess, scene)
-    sess.log("confirm", f"Kullanıcı türü değiştirdi: {entity_id} ({old}) → {e['id']} ({new_type})")
-    return e["id"]
+    e["provenance"].setdefault("user_type_from", old)
+
+
+def retain_type_corrections(old, new):
+    """Carry an explicit type choice to a unique nearby detection on a redraw."""
+    candidates = copy.deepcopy(new['entities'])
+    used = set()
+    for entity in old['entities']:
+        source = entity.get('provenance', {}).get('user_type_from')
+        if not source or source == entity['type']:
+            continue
+        near = [e for e in candidates if e['id'] not in used and e['type'] in (source, entity['type'])
+                and math.dist(e['center_m'][:2], entity['center_m'][:2]) <= 2.0]
+        if len(near) != 1:
+            continue
+        match = near[0]
+        if match['type'] != entity['type']:
+            change_entity_type(match, entity['type'], {e['id'] for e in candidates})
+        match.setdefault('provenance', {})['user_type_from'] = source
+        used.add(match['id'])
+    candidate = {**new, 'entities': candidates}
+    return new if validate_scene(candidate) else candidate
 
 
 def variant_groups(scene):
@@ -539,6 +621,7 @@ def set_variant(sess, typ, variant, built=False):
     for e in scene["entities"]:
         if e["type"] == typ:
             prov = e.setdefault("provenance", {})
+            prov.pop("asset_kit", None)
             if variant:
                 e["variant"] = variant; prov["variant"] = "user_choice"
             else:
@@ -553,6 +636,24 @@ def set_variant(sess, typ, variant, built=False):
     sess.log("choice", f"Kullanıcı seçimi: {typ} görünümü = {variant or 'standart'} ({', '.join(ids)})"
              + (" — dünyaya kullanıcı seçimi olarak kaydedildi" if built else ""), type=typ, variant=variant, ids=ids)
     return ids
+
+
+def apply_asset_kit(sess, key):
+    kit = ASSET_KITS.get(key)
+    if not kit:
+        raise DrawingError("Choose a known asset kit.")
+    scene = _scene(sess)
+    chosen = []
+    for entity in scene["entities"]:
+        variant = kit["variants"].get(entity["type"])
+        provenance = entity.setdefault("provenance", {})
+        if variant and (provenance.get("variant") != "user_choice" or provenance.get("asset_kit")):
+            entity["variant"] = variant
+            provenance.update(variant="user_choice", asset_kit=key)
+            chosen.append(entity["id"])
+    _save_scene(sess, scene)
+    sess.log("choice", f"Asset kit {key}: {', '.join(chosen)}", kit=key, ids=chosen)
+    return chosen
 
 
 # ---------- 2c. written height notes (R-13 stretch, apps/sketch_to_world/notes.py) ----------
@@ -985,6 +1086,13 @@ def plan_interpreted_revision(sess, sub, new):
     current = STORE.effective(world)
     revision = current["scene_revision"]
     old = _drawing_reference(sess, revision)["scene"]
+    new = retain_type_corrections(old, new)
+    saved_route = sess.path('manual_route.json')
+    if saved_route.is_file() and current.get('route_m') == json.loads(saved_route.read_text(encoding='utf-8')):
+        try:
+            validate_route(new.get('route_m', []), new)
+        except ToolError:
+            new = {**new, 'route_m': current['route_m']}
     ids = {e["id"] for e in current["entities"]}
     ops, matches = diff(old, new, reserved_ids=ids)
     prev = STORE.patch(world, revision, ops, "preview") if ops else dict(updated=[], created=[], deleted=[])
