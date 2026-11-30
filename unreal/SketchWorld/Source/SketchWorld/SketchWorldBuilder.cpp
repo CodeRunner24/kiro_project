@@ -175,7 +175,8 @@ void ASketchWorldBuilder::ClearGenerated()
     Entities.Empty();
     for (auto& C:Markers) if (IsValid(C)) C->DestroyComponent();
     for (auto& C:Dressing) if (IsValid(C)) C->DestroyComponent();
-    Markers.Reset(); Dressing.Reset(); RouteM.Reset();
+    Markers.Reset(); Dressing.Reset(); RouteM.Reset(); GameplayMarkers.Reset();
+    RequiredCheckpoints=ReachedCheckpoints=CollectedItems=0;
     SceneRevision=0; LastDocument.Reset();
     ApplyTimeOfDay(false);  // R-32: never leave the level's lights at night
     if (GetWorld() && GetWorld()->WorldType==EWorldType::Editor) SyncDocs().Remove(SyncKey());
@@ -279,7 +280,8 @@ FSketchApplyResult ASketchWorldBuilder::ApplyJson(const FString& Json)
     TMap<FString,ASketchEntity*> NewActors;
     for (const auto& E:S.Entities)
     {
-        const FString Sig=E.Signature()+(E.Type==TEXT("terrain")?River->Signature():TEXT(""));  // banks follow the river
+        FString Sig=E.Signature()+((River && E.Type==TEXT("terrain"))?River->Signature():TEXT(""));
+        if (E.Type==TEXT("tent") && S.TimeOfDay==TEXT("night")) Sig+=TEXT("|night lantern");
         Signatures.Add(E.Id,Sig);
         if (!IsValid(FindEntity(E.Id)))
         {
@@ -306,14 +308,24 @@ FSketchApplyResult ASketchWorldBuilder::ApplyJson(const FString& Json)
     for (auto It=Entities.CreateIterator();It;++It)
         if (!Wanted.Contains(It.Key())) { if (IsValid(It.Value())) It.Value()->Destroy(); It.RemoveCurrent(); ++R.Removed; }
     const double X=S.WorldSizeM.X*100,Y=S.WorldSizeM.Y*100;
-    double LeftBank=River->CenterM.X-River->SizeM.X/2;
-    if (River->PathM.Num()>=2) { LeftBank=TNumericLimits<double>::Max(); for (const auto& P:River->PathM) LeftBank=FMath::Min(LeftBank,P.X-River->WidthM/2); }
+    double SpawnX=S.WorldSizeM.X/4;
+    if (River)
+    {
+        double LeftBank=River->CenterM.X-River->SizeM.X/2;
+        if (River->PathM.Num()>=2)
+        {
+            LeftBank=TNumericLimits<double>::Max();
+            for (const auto& P:River->PathM) LeftBank=FMath::Min(LeftBank,P.X-River->WidthM/2);
+        }
+        SpawnX=LeftBank/2;
+    }
     // Play mode / PIE spawn at the route start, unless it is on water or in a house (same rule as playtest
     // start_problem); then the bank spawn. RL resets pass their own validated start.
     const bool bRouteSpawn=S.RouteM.Num()>0 && !IsBlockedStart(S,S.RouteM[0]);
     if (S.RouteM.Num()>0 && !bRouteSpawn)
-        UE_LOG(LogTemp,Display,TEXT("SketchWorld route start (%.2f, %.2f) m is on water or in a house; spawning on the bank"),S.RouteM[0].X,S.RouteM[0].Y);
-    SpawnLocation=bRouteSpawn?FVector(S.RouteM[0].X*100,S.RouteM[0].Y*100,100):FVector(LeftBank*50.0,Y/2,100);
+        UE_LOG(LogTemp,Display,TEXT("SketchWorld route start (%.2f, %.2f) m is on water or in a house; spawning %s"),
+            S.RouteM[0].X,S.RouteM[0].Y,River?TEXT("on the bank"):TEXT("on default ground"));
+    SpawnLocation=bRouteSpawn?FVector(S.RouteM[0].X*100,S.RouteM[0].Y*100,100):FVector(SpawnX*100.0,Y/2,100);
     BuildGameLayer(S);
     BuildSurroundings(S);
     ApplyTimeOfDay(S.TimeOfDay==TEXT("night"));  // R-32
@@ -347,6 +359,17 @@ void ASketchWorldBuilder::BuildGameLayer(const FSketchSceneDefinition& S)
 {
     for (auto& C:Markers) if (IsValid(C)) C->DestroyComponent();
     Markers.Reset(); RouteM=S.RouteM; bGoalReached=false; GoalStartS=-1; GoalReachTimeS=-1;
+    GameplayMarkers.Reset(); RequiredCheckpoints=ReachedCheckpoints=CollectedItems=0;
+    for (const auto& E:S.Entities)
+    {
+        if (E.Type!=TEXT("checkpoint") && E.Type!=TEXT("collectible")) continue;
+        auto* Marker=FindEntity(E.Id);
+        if (!Marker) continue;
+        const bool bCheckpoint=E.Type==TEXT("checkpoint");
+        Marker->SetActorHiddenInGame(false);
+        GameplayMarkers.Add({Marker,bCheckpoint,false});
+        if (bCheckpoint) ++RequiredCheckpoints;
+    }
     if (RouteM.Num()<2) return;
     const auto Mat=[](const TCHAR* Name){ return LoadObject<UMaterialInterface>(nullptr,*FString::Printf(TEXT("/Game/SketchWorld/Materials/%s.%s"),Name,Name)); };
     const TCHAR* Cyl=TEXT("/Engine/BasicShapes/Cylinder.Cylinder");
@@ -393,6 +416,33 @@ void ASketchWorldBuilder::BuildSurroundings(const FSketchSceneDefinition& S)
     }
     // CC0 dressing scattered on free land, seeded from the world size so the same world always looks the same.
     const auto* River=S.Entities.FindByPredicate([](const auto& E){return E.Type==TEXT("river");});
+    FBox2D Plaza(ForceInit);
+    int32 StallCount=0;
+    for (const auto& E:S.Entities)
+    {
+        if (E.Type!=TEXT("stall")) continue;
+        ++StallCount;
+        const FVector2D Center(E.CenterM.X,E.CenterM.Y);
+        const FVector2D Pad(E.SizeM.X/2+1.8,E.SizeM.Y/2+2.4);
+        Plaza+=Center-Pad;
+        Plaza+=Center+Pad;
+    }
+    if (!River && StallCount>=2 && Plaza.GetSize().X<=W*0.65 && Plaza.GetSize().Y<=H*0.65)
+    {
+        const FVector2D Min(FMath::Max(Plaza.Min.X,0.0),FMath::Max(Plaza.Min.Y,0.0));
+        const FVector2D Max(FMath::Min(Plaza.Max.X,W),FMath::Min(Plaza.Max.Y,H));
+        const FVector2D Center=(Min+Max)*0.5, Size=Max-Min;
+        auto* Ground=NewObject<UStaticMeshComponent>(this,NAME_None,PartFlags());
+        Ground->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cube.Cube")));
+        Ground->SetMobility(EComponentMobility::Movable);
+        Ground->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        Ground->SetupAttachment(GetRootComponent());
+        Ground->RegisterComponent();
+        Ground->SetRelativeLocation(FVector(Center.X*100,Center.Y*100,-0.4));
+        Ground->SetRelativeScale3D(FVector(Size.X,Size.Y,0.025));
+        Ground->SetMaterial(0,LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/SketchWorld/Materials/M_Mud.M_Mud")));
+        Dressing.Add(Ground);
+    }
     auto RiverX=[River](double Y)
     {
         const auto& P=River->PathM;
@@ -401,10 +451,10 @@ void ASketchWorldBuilder::BuildSurroundings(const FSketchSceneDefinition& S)
         for (int32 I=0;I+1<P.Num();++I) if (Y<=P[I+1].Y) return FMath::Lerp(P[I].X,P[I+1].X,(Y-P[I].Y)/FMath::Max(P[I+1].Y-P[I].Y,1e-9));
         return P.Last().X;
     };
-    const double RiverHalf=River->PathM.Num()>=2?River->WidthM/2:River->SizeM.X/2;
+    const double RiverHalf=River?(River->PathM.Num()>=2?River->WidthM/2:River->SizeM.X/2):0.0;
     auto Free=[&](const FVector2D& Q)
     {
-        if (FMath::Abs(Q.X-RiverX(Q.Y))<RiverHalf+1.5) return false;
+        if (River && FMath::Abs(Q.X-RiverX(Q.Y))<RiverHalf+1.5) return false;
         for (const auto& E:S.Entities)
         {
             if (E.Type==TEXT("terrain") || E.Type==TEXT("river")) continue;
@@ -447,16 +497,42 @@ void ASketchWorldBuilder::BuildSurroundings(const FSketchSceneDefinition& S)
 
 bool ASketchWorldBuilder::UpdateGoal(const FVector& PawnLocationCm,double NowS)
 {
+    for (auto& Marker:GameplayMarkers)
+    {
+        auto* Actor=Marker.Actor.Get();
+        if (Marker.bTriggered || !Actor) continue;
+        const FVector Delta=PawnLocationCm-Actor->GetActorLocation();
+        if (Delta.SizeSquared2D()>FMath::Square(125.) || FMath::Abs(Delta.Z-90.)>145.) continue;
+        Marker.bTriggered=true;
+        if (Marker.bCheckpoint) ++ReachedCheckpoints;
+        else { ++CollectedItems; Actor->SetActorHiddenInGame(true); }
+        const FString Message=Marker.bCheckpoint?FString::Printf(TEXT("Checkpoint %d / %d"),ReachedCheckpoints,RequiredCheckpoints):
+            FString::Printf(TEXT("Collected items: %d"),CollectedItems);
+        UE_LOG(LogTemp,Display,TEXT("SketchGameplay %s"),*Message);
+        if (GEngine) GEngine->AddOnScreenDebugMessage(-1,3,FColor::Yellow,Message);
+    }
     if (RouteM.Num()<2 || bGoalReached) return false;
     if (GoalStartS<0) GoalStartS=NowS;
+    if (ReachedCheckpoints<RequiredCheckpoints) return false;
     if (FVector2D::Distance(FVector2D(PawnLocationCm.X,PawnLocationCm.Y)/100.0,RouteM.Last())>1.5) return false;
     bGoalReached=true; GoalReachTimeS=NowS-GoalStartS; return true;
+}
+
+void ASketchWorldBuilder::ResetPlayProgress()
+{
+    bGoalReached=false; GoalStartS=-1; GoalReachTimeS=-1;
+    ReachedCheckpoints=CollectedItems=0;
+    for (auto& Marker:GameplayMarkers)
+    {
+        Marker.bTriggered=false;
+        if (auto* Actor=Marker.Actor.Get()) Actor->SetActorHiddenInGame(false);
+    }
 }
 
 void ASketchWorldBuilder::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
-    if (RouteM.Num()<2) return;
+    if (RouteM.Num()<2 && GameplayMarkers.IsEmpty()) return;
     if (const APawn* Pawn=UGameplayStatics::GetPlayerPawn(this,0))
         if (UpdateGoal(Pawn->GetActorLocation(),GetWorld()->GetTimeSeconds()))
         {
@@ -468,11 +544,29 @@ void ASketchWorldBuilder::Tick(float DeltaSeconds)
 void ASketchWorldBuilder::ConfigureCamera(const FVector2D& WorldSizeM)
 {
     const double X=WorldSizeM.X*100, Y=WorldSizeM.Y*100;
+    FString PoseText, CaptureDir;
+    TArray<FString> Values;
+    double Pose[5]={};
+    if (FParse::Value(FCommandLine::Get(),TEXT("SketchCaptureDir="),CaptureDir) &&
+        FParse::Value(FCommandLine::Get(),TEXT("SketchCapturePose="),PoseText,false))
+        PoseText.ParseIntoArray(Values,TEXT(","),false);
+    bool bHasPose=Values.Num()==5;
+    for (int32 I=0;bHasPose && I<5;++I)
+        bHasPose=LexTryParseString(Pose[I],*Values[I]) && FMath::IsFinite(Pose[I]);
     for (TActorIterator<ACameraActor> It(GetWorld());It;++It)
     {
         UCameraComponent* Cam=It->GetCameraComponent();
         Cam->SetAspectRatio(4.0f/3.0f);
-        if (bPerspectiveView)
+        if (bHasPose)
+        {
+            Cam->SetProjectionMode(ECameraProjectionMode::Perspective);
+            Cam->SetFieldOfView(75.f);
+            It->SetActorLocation(FVector(Pose[0],Pose[1],Pose[2])*100.0);
+            It->SetActorRotation(FRotator(Pose[3],Pose[4],0));
+            UE_LOG(LogTemp,Display,TEXT("SketchWorld capture position %s, rotation %s"),
+                *It->GetActorLocation().ToString(),*It->GetActorRotation().ToString());
+        }
+        else if (bPerspectiveView)
         {
             // Angled view from the south side, looking at the map center: reads as a 3D level, not a map.
             const FVector Target(X*0.5,Y*0.45,0), Eye(X*0.5,Y*1.55,FMath::Max(X,Y)*0.62);

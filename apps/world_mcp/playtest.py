@@ -109,7 +109,8 @@ class Playtests:
             raise ToolError(f"Playtest {job_id} not found")
         return p
 
-    def start(self, world, revision, scene, route_m, controller, launch=True, runs=1, seed=0, level_job=None):
+    def start(self, world, revision, scene, route_m, controller, launch=True, runs=1, seed=0, level_job=None,
+              *, map_test=None, fixed_plan=None):
         if controller not in CONTROLLERS:
             raise ToolError(f"controller must be one of {CONTROLLERS}")
         if isinstance(runs, bool) or not isinstance(runs, int) or not 1 <= runs <= MAX_RUNS:
@@ -125,13 +126,20 @@ class Playtests:
             raise ToolError(f"level_job is only used with controller {LEVEL_CONTROLLERS}")
         route = validate_route(route_m, scene)
         try:  # R-17 report v2: run 0 at the drawn start, runs 1.. jittered inside 0.5 m (invalid starts redrawn)
-            run_plan = plan_runs(route["points_m"][0], runs, seed, lambda p: start_problem(p, scene))
+            run_plan = (fixed_plan if fixed_plan is not None else
+                        plan_runs(route["points_m"][0], runs, seed, lambda p: start_problem(p, scene)))
         except ValueError as error:
             raise ToolError(f"Route start: {error}")
+        options = {}
+        if map_test is not None:
+            checkpoint = map_test.get("checkpoint_id")
+            if checkpoint and not any(e["type"] == "checkpoint" and e["id"] == checkpoint for e in scene["entities"]):
+                raise ToolError(f"Required checkpoint {checkpoint} is missing from this revision.")
+            options["map_test"] = map_test
         return self._launch("playtest_worker.py", launch, dict(
             world=world, world_revision=revision, scene=scene, scene_sha256=scene_sha256(scene),
             controller=controller, route_input_m=route_m, runs=runs, seed=seed, jitter_radius_m=JITTER_RADIUS_M,
-            yaw_jitter=YAW_NOTE, run_plan=run_plan, **(level or {}), **route))
+            yaw_jitter=YAW_NOTE, run_plan=run_plan, **(level or {}), **route, **options))
 
     def level_policy(self, level_job, scene):
         """A completed 'train on this level' job for exactly this scene (same sha256), else ToolError."""

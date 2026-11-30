@@ -13,7 +13,9 @@ from mcp.server.fastmcp import FastMCP  # noqa: E402
 
 from world_store import WorldStore, ToolError, list_fixtures, fixture_path  # noqa: E402,F401
 from playtest import Playtests  # noqa: E402
+from route_obstacles import rock_repairs  # noqa: E402
 from editor_sync import EditorSync, pull_editor_edits as pull_edits  # noqa: E402
+from editor_sync import stage_editor_transforms  # noqa: E402
 
 INSTRUCTIONS = (
     "Tools for the Sketch World Unreal scene (meters; X right, Y down). Workflow: inspect_world -> "
@@ -56,7 +58,8 @@ def build_server(store=None, playtests=None, editor_sync=None):
         operations: {"op":"update","id":ID,"set":{center_m|size_m|material_type|description|drawing_color|
                     yaw_deg|path_m|width_m|tree_points_m|outline_m|variant},"unset":[path_m|width_m|outline_m]},
                     {"op":"add","entity":{...full entity...}}, {"op":"delete","id":ID},
-                    {"op":"world","set":{"time_of_day":"day"|"night"}} (R-32: night lighting and fog only, no collision).
+                    {"op":"world","set":{"time_of_day":"day"|"night"}} changes lighting and fog.
+                    {"op":"world","set":{"route_m":[[x,y], ...]}} changes the gameplay route in meters.
         unset removes a shape field (curved river -> straight, outline removed). A river path_m or an outline_m raises
         the world to schema_version 3 (returned as schema_version before/after).
         expected_revision must equal the current revision. Contract violations apply nothing.
@@ -122,6 +125,35 @@ def build_server(store=None, playtests=None, editor_sync=None):
         (start, jitter, success/fall/timeout, floor sequence, bridge entry->deck->exit crossing). Hashes and file paths.
         Report rates as 'k/N runs, seed s' for this world and route only, never as a general success rate."""
         return playtests.status(job_id, include_trace)
+
+    @mcp.tool()
+    def preview_route_obstacle_repairs(world: str, job_id: str) -> dict:
+        """Preview a relocation for a rock found in a completed Unreal stall on the current saved route.
+
+        Returns patch operations and measured stall points. Ask the user before applying any operation.
+        After applying, run the same controller, runs and seed again. Treat candidate geometry as provisional.
+        """
+        scene = store.effective(world)
+        status = playtests.status(job_id)
+        result = status.get("result")
+        revision = scene["scene_revision"]
+        options = []
+        if status["phase"] == "completed" and result and result["metadata"]["world"] == world:
+            for choice in rock_repairs(scene, result):
+                patch = store.patch(world, revision, choice["operations"], "preview")
+                if not patch.get("reason"):
+                    options.append({k: v for k, v in choice.items() if k != "scene"} | {"patch_preview": patch})
+        return dict(world=world, expected_revision=revision, job_id=job_id, options=options)
+
+    @mcp.tool()
+    def pull_editor_transforms(world: str, mode: str = 'preview', preview_token: str | None = None,
+                               on_conflict: str = 'fail') -> dict:
+        """Preview Unreal Editor point-entity transforms, then apply an explicitly approved preview token.
+
+        Requires the currently active world to have been synced to this editor. Preview checks the scene contract.
+        A stale preview or a changed actor must be reviewed again. Ask before resolving conflicts or applying.
+        """
+        return stage_editor_transforms(store, editor_sync, world, mode, preview_token, on_conflict)
 
     @mcp.tool()
     def cancel_playtest(job_id: str) -> dict:

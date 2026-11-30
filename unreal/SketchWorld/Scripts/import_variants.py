@@ -21,6 +21,20 @@ MODELS = {  # catalog key -> kit/model (keys match AssetCatalog() in SketchEntit
     "windmill": "fantasy-town/windmill", "watermill": "fantasy-town/watermill", "lamp": "fantasy-town/lantern",
     "stall": "fantasy-town/stall-red", "tent": "nature/tent_detailedClosed",  # survival/tent rendered as a bare frame
 }
+WORLD_DRESSING = {
+    "stall_green": "fantasy-town/stall-green",
+    "stall_plain": "fantasy-town/stall",
+    "market_bench": "fantasy-town/stall-bench",
+    "market_cart": "fantasy-town/cart",
+    "well_stone": "fantasy-town/fountain-round",
+    "tent_open": "nature/tent_detailedOpen",
+    "tent_small": "nature/tent_smallClosed",
+    "river_grass": "nature/grass_leafsLarge",
+    "pine_wide": "nature/tree_pineDefaultB",
+    "oak_dark": "nature/tree_oak_dark",
+    "rock_round": "nature/rock_largeB",
+    "rock_slab": "nature/rock_largeD",
+}
 GRAVEYARD = {  # R-32 haunted variant (Kenney Graveyard Kit, CC0)
     "tree_haunted": "graveyard/pine-crooked", "tree_haunted_alt": "graveyard/pine-fall-crooked",
     "pumpkin": "graveyard/pumpkin", "pumpkin_carved": "graveyard/pumpkin-carved",
@@ -29,9 +43,10 @@ GRAVEYARD = {  # R-32 haunted variant (Kenney Graveyard Kit, CC0)
 }
 HAUNTED_RGB = (0.035, 0.05, 0.03)  # M_Haunted: dark desaturated grass
 SET = os.environ.get("SKETCH_IMPORT_SET") or "variants"
-if SET not in ("variants", "graveyard"):
-    raise RuntimeError(f"SKETCH_IMPORT_SET must be variants or graveyard, got {SET!r}")
-SELECTED = GRAVEYARD if SET == "graveyard" else MODELS
+SETS = {"variants": MODELS, "graveyard": GRAVEYARD, "world_dressing": WORLD_DRESSING}
+if SET not in SETS:
+    raise RuntimeError(f"Unknown import set {SET!r}. Choose {', '.join(SETS)}")
+SELECTED = SETS[SET]
 OUT = os.environ.get("SKETCH_IMPORT_OUT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Validation", "import_variants.json")
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 mel = unreal.MaterialEditingLibrary
@@ -77,5 +92,5 @@ if SET == "graveyard":  # same flat-colour pattern as the R-19b variant material
     report["M_Haunted"] = dict(material=path, base_color_linear=list(HAUNTED_RGB), roughness=0.95,
                                saved=bool(unreal.EditorAssetLibrary.save_loaded_asset(m)))
 os.makedirs(os.path.dirname(os.path.abspath(OUT)), exist_ok=True)
-open(OUT, "w", encoding="utf-8").write(json.dumps(dict(set=SET, models=report) if SET == "graveyard" else report, indent=2))
+open(OUT, "w", encoding="utf-8").write(json.dumps(report if SET == "variants" else dict(set=SET, models=report), indent=2))
 unreal.log("SKETCH_VARIANTS DONE " + str(sum(1 for v in report.values() if v.get("static_meshes"))) + "/" + str(len(SELECTED)))

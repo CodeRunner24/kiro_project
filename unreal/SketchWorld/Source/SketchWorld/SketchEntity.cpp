@@ -1,5 +1,6 @@
 #include "SketchEntity.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/PointLightComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Materials/MaterialInterface.h"
 
@@ -54,6 +55,19 @@ const TMap<FString,FString>& AssetCatalog()
         {TEXT("tent"),TEXT("/Game/SketchWorld/Kenney/tent_detailedClosed/StaticMeshes/tent_detailedClosed.tent_detailedClosed")},
         {TEXT("lamp"),TEXT("/Game/SketchWorld/Kenney/lantern/StaticMeshes/lantern.lantern")},
         {TEXT("stall"),TEXT("/Game/SketchWorld/Kenney/stall-red/StaticMeshes/stall-red.stall-red")},
+        {TEXT("stall_green"),TEXT("/Game/SketchWorld/Kenney/stall-green/StaticMeshes/stall-green.stall-green")},
+        {TEXT("stall_plain"),TEXT("/Game/SketchWorld/Kenney/stall/StaticMeshes/stall.stall")},
+        {TEXT("market_bench"),TEXT("/Game/SketchWorld/Kenney/stall-bench/StaticMeshes/stall-bench.stall-bench")},
+        {TEXT("market_cart"),TEXT("/Game/SketchWorld/Kenney/cart/StaticMeshes/cart.cart")},
+        {TEXT("well_stone"),TEXT("/Game/SketchWorld/Kenney/fountain-round/StaticMeshes/fountain-round.fountain-round")},
+        {TEXT("tent_open"),TEXT("/Game/SketchWorld/Kenney/tent_detailedOpen/StaticMeshes/tent_detailedOpen.tent_detailedOpen")},
+        {TEXT("tent_small"),TEXT("/Game/SketchWorld/Kenney/tent_smallClosed/StaticMeshes/tent_smallClosed.tent_smallClosed")},
+        {TEXT("river_grass"),TEXT("/Game/SketchWorld/Kenney/grass_leafsLarge/StaticMeshes/grass_leafsLarge.grass_leafsLarge")},
+        {TEXT("pine_wide"),TEXT("/Game/SketchWorld/Kenney/tree_pineDefaultB/StaticMeshes/tree_pineDefaultB.tree_pineDefaultB")},
+        {TEXT("oak_dark"),TEXT("/Game/SketchWorld/Kenney/tree_oak_dark/StaticMeshes/tree_oak_dark.tree_oak_dark")},
+        {TEXT("rock_round"),TEXT("/Game/SketchWorld/Kenney/rock_largeB/StaticMeshes/rock_largeB.rock_largeB")},
+        {TEXT("rock_slab"),TEXT("/Game/SketchWorld/Kenney/rock_largeD/StaticMeshes/rock_largeD.rock_largeD")},
+        {TEXT("camp_log"),TEXT("/Game/SketchWorld/Kenney/log_large/StaticMeshes/log_large.log_large")},
         // R-32 haunted variant (Graveyard Kit; import_variants.py with SKETCH_IMPORT_SET=graveyard)
         {TEXT("tree_haunted"),TEXT("/Game/SketchWorld/Kenney/pine-crooked/StaticMeshes/pine-crooked.pine-crooked")},
         {TEXT("tree_haunted_alt"),TEXT("/Game/SketchWorld/Kenney/pine-fall-crooked/StaticMeshes/pine-fall-crooked.pine-fall-crooked")},
@@ -196,6 +210,20 @@ UStaticMeshComponent* ASketchEntity::AddPart(const TCHAR* Mesh,FVector Center,FV
     Extra.Add(C); return C;
 }
 
+void ASketchEntity::AddWarmLight(double HeightM, float Lumens, float RadiusM, FVector OffsetM)
+{
+    LocalLight=NewObject<UPointLightComponent>(this);
+    LocalLight->SetMobility(EComponentMobility::Movable);
+    LocalLight->SetupAttachment(SceneRoot);
+    LocalLight->SetRelativeLocation((OffsetM+FVector(0,0,HeightM))*100);
+    LocalLight->SetIntensityUnits(ELightUnits::Lumens);
+    LocalLight->SetIntensity(Lumens);
+    LocalLight->SetAttenuationRadius(RadiusM*100);
+    LocalLight->SetLightColor(FLinearColor(1.0f,0.46f,0.18f));
+    LocalLight->SetCastShadows(false);
+    LocalLight->RegisterComponent();
+}
+
 void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchSceneDefinition& S,UMaterialInterface* Material,UMaterialInterface* RoofMaterial,UMaterialInterface* TrunkMaterial,UMaterialInterface* LeavesMaterial)
 {
     SourceId=E.Id; Tags.AddUnique(FName(*FString::Printf(TEXT("sourceId:%s"),*E.Id)));
@@ -206,17 +234,24 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
     // R-19b variants that only swap a material; geometry and collision are unchanged.
     if (UMaterialInterface* G=E.Type==TEXT("terrain")?GroundMaterial(E.Variant):nullptr) Material=G;
     if ((E.Type==TEXT("house") || E.Type==TEXT("bridge")) && !E.Variant.IsEmpty())
-        if (UMaterialInterface* V=NamedMaterial(E.Variant==TEXT("wood")?TEXT("M_Wood"):E.Variant==TEXT("stone")?TEXT("M_Stone"):TEXT("M_Brick"))) Material=V;
+        if (UMaterialInterface* V=NamedMaterial(E.Variant==TEXT("wood") || E.Variant==TEXT("timber_gable")?TEXT("M_Wood"):
+            E.Variant==TEXT("stone") || E.Variant==TEXT("stone_gable")?TEXT("M_Stone"):TEXT("M_Brick"))) Material=V;
     if (E.Type==TEXT("bridge") && E.Variant==TEXT("stone")) TrunkMaterial=Material;  // stone railings
     if (E.Type==TEXT("road") && !E.Variant.IsEmpty())
         if (UMaterialInterface* V=NamedMaterial(E.Variant==TEXT("cobble")?TEXT("M_Cobble"):TEXT("M_Mud"))) Material=V;
     for (auto* C:{Body.Get(),Secondary.Get(),Roof.Get()}) { C->SetVisibility(false); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); }
     for (auto& C:Extra) if (IsValid(C)) C->DestroyComponent();
     Extra.Reset();
+    if (IsValid(LocalLight)) LocalLight->DestroyComponent();
+    LocalLight=nullptr;
     if (E.Type==TEXT("terrain"))
     {
         const auto* R=S.Entities.FindByPredicate([](const auto& V){return V.Type==TEXT("river");});
-        if (R->PathM.Num()>=2)
+        if (!R)
+        {
+            Box(Body,FVector(E.CenterM.X,E.CenterM.Y,-E.SizeM.Z/2),E.SizeM,true,Material);
+        }
+        else if (R->PathM.Num()>=2)
         {
             // Curved river (R-12): horizontal slices of collision boxes whose gap follows the centerline.
             const double W=S.WorldSizeM.X, H=S.WorldSizeM.Y, Hw=R->WidthM/2;
@@ -258,6 +293,23 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
         const TArray<FVector2D> Line=E.PathM.Num()>=2?E.PathM:TArray<FVector2D>{FVector2D(E.CenterM.X,0),FVector2D(E.CenterM.X,S.WorldSizeM.Y)};
         const double Hw=E.PathM.Num()>=2?E.WidthM/2:E.SizeM.X/2;
         for (const double Side:{-1.0,1.0}) AddStrip(Line,FVector2D(Side*Hw,0),false);
+        const bool ReedBanks=E.PathM.Num()>=2 || S.Entities.ContainsByPredicate([](const auto& P)
+        { return P.Type==TEXT("tent") || P.Type==TEXT("campfire"); });
+        FRandomStream Reeds(static_cast<int32>(GetTypeHash(E.Id)));
+        for (const double Side:{-1.0,1.0})
+            for (double Y=1.0;ReedBanks && Y<S.WorldSizeM.Y-1.0;Y+=Reeds.FRandRange(1.4,3.0))
+            {
+                const double X=RiverXAt(Line,Y)+Side*(Hw+Reeds.FRandRange(0.4,0.9));
+                const bool NearDeck=S.Entities.ContainsByPredicate([X,Y](const auto& B)
+                {
+                    if (B.Type!=TEXT("bridge")) return false;
+                    const FVector2D Local=FVector2D(X-B.CenterM.X,Y-B.CenterM.Y).GetRotated(-B.YawDeg);
+                    return FMath::Abs(Local.X)<B.SizeM.X/2+1.3 && FMath::Abs(Local.Y)<B.SizeM.Y/2+1.0;
+                });
+                if (!NearDeck && X>0.1 && X<S.WorldSizeM.X-0.1)
+                    AddAsset(TEXT("river_grass"),FVector(X,Y,0),FVector(0.65,0.6,Reeds.FRandRange(0.25,0.55)),
+                        Reeds.FRandRange(0,360),false);
+            }
     }
     else if (E.Type==TEXT("house"))
     {
@@ -273,6 +325,19 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
         const double WinZ=Z0+FMath::Min(E.SizeM.Z*0.6,DoorH*0.8), WinS=FMath::Min(1.0,E.SizeM.Z*0.3);
         for (const double Side:{-1.0,1.0})
             AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector(Side*E.SizeM.X*0.3,Face,WinZ),FVector(FMath::Min(WinS,E.SizeM.X*0.2),0.1,WinS),FRotator::ZeroRotator,false,Stone?Stone:Material);
+        if (E.Variant==TEXT("timber_gable") || E.Variant==TEXT("stone_gable"))
+        {
+            Roof->SetVisibility(false);
+            const double Run=E.SizeM.Y/2+0.38, Tilt=E.Variant==TEXT("timber_gable")?28:38;
+            const double Rise=Run*FMath::Tan(FMath::DegreesToRadians(Tilt));
+            for (const double Side:{-1.0,1.0})
+            {
+                AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector(0,Side*Run/2,Z0+E.SizeM.Z+Rise/2),
+                    FVector(E.SizeM.X+0.75,FMath::Sqrt(Run*Run+Rise*Rise)+0.12,0.17),FRotator(0,0,Side*Tilt),false,RoofMaterial);
+                AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector(Side*E.SizeM.X*0.46,Face,Z0+E.SizeM.Z*0.5),
+                    FVector(0.15,0.14,E.SizeM.Z),FRotator::ZeroRotator,false,TrunkMaterial?TrunkMaterial:Material);
+            }
+        }
         AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector(E.SizeM.X*0.25,-E.SizeM.Y*0.2,Z0+E.SizeM.Z+0.5+0.6),FVector(0.7,0.7,1.2),FRotator::ZeroRotator,false,Material);
     }
     else if (E.Type==TEXT("bridge"))
@@ -283,6 +348,13 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
         // river's 0.012 m sand strips), NoCollision. Before, the deck over land was coplanar with the terrain and hidden
         // (experiments/bridge_length_r20). Collision is unchanged, so walking physics and RL sensors see the same deck.
         AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector(0,0,E.CenterM.Z+0.015),FVector(E.SizeM.X,E.SizeM.Y,0.03),FRotator::ZeroRotator,false,Material);
+        const bool StoneDeck=E.Variant==TEXT("stone") || E.Material==TEXT("stone");
+        const int32 Boards=FMath::Clamp(FMath::RoundToInt(E.SizeM.X/(StoneDeck?0.70:0.38)),1,96);
+        const double Board=E.SizeM.X/Boards;
+        auto* Accents=NamedMaterial(StoneDeck?TEXT("M_Cobble"):TEXT("M_Wood"));
+        for (int32 I=0;I<Boards;++I)
+            AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector(-E.SizeM.X/2+(I+0.5)*Board,0,E.CenterM.Z+0.036),
+                FVector(Board*0.92,E.SizeM.Y,0.025),FRotator::ZeroRotator,false,I%5==0 && Accents?Accents:Material);
         // Visual railings only (no collision): the RL sensors and walking physics see the same deck as before.
         for (const double Side:{-1.0,1.0})
         {
@@ -316,7 +388,8 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
             // Collision stays a simple trunk cylinder (RL sensors see the same obstacle); the visual is a CC0 model if imported.
             auto* Trunk=AddPart(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"),P+FVector(0,0,H/2),FVector(0.35,0.35,H),FRotator::ZeroRotator,true,TrunkMaterial?TrunkMaterial:Material);
             const bool Pick=R.FRand()<0.5;  // drawn once per tree, so the default (mixed) look keeps its old random sequence
-            const TCHAR* Key=E.Variant==TEXT("oak")?TEXT("tree"):E.Variant==TEXT("pine")?TEXT("tree_alt"):
+            const TCHAR* Key=E.Variant==TEXT("oak")?(Pick?TEXT("tree"):TEXT("oak_dark")):
+                E.Variant==TEXT("pine")?(Pick?TEXT("tree_alt"):TEXT("pine_wide")):
                 E.Variant==TEXT("autumn")?(Pick?TEXT("tree_fall"):TEXT("tree_fall_alt")):
                 E.Variant==TEXT("haunted")?(Pick?TEXT("tree_haunted"):TEXT("tree_haunted_alt")):(Pick?TEXT("tree"):TEXT("tree_alt"));  // R-32
             if (AddAsset(Key,P,FVector(Crown*1.25,Crown*1.25,H+Crown),R.FRandRange(0,360),false)) Trunk->SetVisibility(false);
@@ -330,7 +403,9 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
         Box(Body,FVector(0,0,E.SizeM.Z/2),E.SizeM,true,Material); // collision + fallback look
         const bool IsTower=E.Type==TEXT("tower");
         const double BaseH=IsTower?E.SizeM.Z*0.8:E.SizeM.Z;
-        if (auto* Model=AddAsset(IsTower?(E.Variant==TEXT("hexagon")?TEXT("tower_hex"):TEXT("tower")):TEXT("rock"),FVector::ZeroVector,FVector(E.SizeM.X,E.SizeM.Y,BaseH),0,false))
+        const TCHAR* Key=IsTower?(E.Variant==TEXT("hexagon")?TEXT("tower_hex"):TEXT("tower")):
+            E.Variant==TEXT("round")?TEXT("rock_round"):E.Variant==TEXT("slab")?TEXT("rock_slab"):TEXT("rock");
+        if (auto* Model=AddAsset(Key,FVector::ZeroVector,FVector(E.SizeM.X,E.SizeM.Y,BaseH),0,false))
         {
             Body->SetVisibility(false);
             // The tower body takes the catalog material (M_Stone is a mid grey since setup_visuals.py; the kit colormap's
@@ -390,6 +465,18 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
         const FBox2D OB(Poly); const double Area=PolygonArea(Poly);
         const bool Flowers=E.Type==TEXT("meadow") && (E.Variant.IsEmpty() || E.Variant==TEXT("meadow_flowers"));
         const bool Wheat=E.Type==TEXT("field");
+        if (Wheat)
+        {
+            // Low visual edging follows the actual drawn outline; the field stays walkable.
+            auto* Edge=NamedMaterial(TEXT("M_Wood"));
+            for (int32 I=0;I<Poly.Num();++I)
+            {
+                const FVector2D A=Poly[I], B=Poly[(I+1)%Poly.Num()], D=B-A, Mid=(A+B)/2;
+                if (D.Size()<0.1) continue;
+                AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector(Mid.X,Mid.Y,0.045),FVector(D.Size(),0.18,0.08),
+                    FRotator(0,FMath::RadiansToDegrees(FMath::Atan2(D.Y,D.X)),0),false,Edge?Edge:Material);
+            }
+        }
         const bool Haunted=E.Type==TEXT("meadow") && E.Variant==TEXT("haunted");  // R-32: gravestones, candles, pumpkins
         const int32 Count=Wheat?FMath::Clamp(FMath::RoundToInt(Area/1.2),6,200):Flowers?FMath::Clamp(FMath::RoundToInt(Area/2.5),6,150):
             Haunted?FMath::Clamp(FMath::RoundToInt(Area/6.0),4,60):0;
@@ -409,19 +496,28 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
              E.Type==TEXT("tent") || E.Type==TEXT("lamp") || E.Type==TEXT("stall"))
     {
         // R-19b point props. Collision rule (spec R-19b.7): PropBlocks types get the footprint box, the rest is visual only.
-        SetActorLocation(FVector(E.CenterM.X,E.CenterM.Y,0)*100.0);
+        SetActorLocation(E.CenterM*100.0);
+        SetActorRotation(FRotator(0,E.YawDeg,0));
         const bool Blocks=PropBlocks(E.Type);
         Box(Body,FVector(0,0,E.SizeM.Z/2),E.SizeM,Blocks,Material);  // collision (blocking props) and fallback look
         if (E.Type==TEXT("well"))
         {
-            // No well model in the staged kits: stone shaft, dark water, two posts and a small roof from primitives.
+            // Use a stone basin and build a roof and well hardware around it.
             auto* Stone=NamedMaterial(TEXT("M_Stone")); auto* Water=NamedMaterial(TEXT("M_Water"));
             const double D=FMath::Min(E.SizeM.X,E.SizeM.Y), Hs=FMath::Min(0.9,E.SizeM.Z*0.4);
-            AddPart(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"),FVector(0,0,Hs/2),FVector(D,D,Hs),FRotator::ZeroRotator,false,Stone?Stone:Material);
+            if (!AddAsset(TEXT("well_stone"),FVector::ZeroVector,FVector(D,D,Hs),0,false))
+                AddPart(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"),FVector(0,0,Hs/2),FVector(D,D,Hs),FRotator::ZeroRotator,false,Stone?Stone:Material);
             AddPart(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"),FVector(0,0,Hs+0.01),FVector(D*0.75,D*0.75,0.02),FRotator::ZeroRotator,false,Water?Water:Material);
             for (const double Side:{-1.0,1.0})
                 AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector(Side*D*0.42,0,E.SizeM.Z*0.5),FVector(0.12,0.12,E.SizeM.Z),FRotator::ZeroRotator,false,TrunkMaterial?TrunkMaterial:Material);
-            AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector(0,0,E.SizeM.Z),FVector(D*1.05,D*0.8,0.12),FRotator(0,0,0),false,RoofMaterial);
+            auto* Wood=TrunkMaterial?TrunkMaterial:Material;
+            AddPart(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"),FVector(0,0,E.SizeM.Z*0.7),FVector(0.13,0.13,D*0.86),
+                FRotator(90,0,0),false,Wood);
+            AddPart(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"),FVector(0,0,Hs+0.17),FVector(0.22,0.22,0.22),
+                FRotator::ZeroRotator,false,Wood);
+            for (const double Side:{-1.0,1.0})
+                AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector(0,Side*D*0.21,E.SizeM.Z+0.12),
+                    FVector(D*1.05,D*0.49,0.12),FRotator(0,0,Side*25),false,RoofMaterial);
             Body->SetVisibility(false);
         }
         else if (E.Type==TEXT("windmill") || E.Type==TEXT("watermill"))
@@ -443,9 +539,63 @@ void ASketchEntity::Configure(const FSketchEntityDefinition& E,const FSketchScen
             }
             Body->SetVisibility(false);
         }
-        else if (AddAssetFit(*E.Type,FVector::ZeroVector,E.SizeM,0,false)) Body->SetVisibility(false);
-        if (E.Type==TEXT("campfire"))  // visual flame
+        else if (E.Type==TEXT("lamp"))
+        {
+            auto* Wood=TrunkMaterial?TrunkMaterial:Material;
+            AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),FVector(0,0,E.SizeM.Z*0.45),FVector(0.14,0.14,E.SizeM.Z*0.9),
+                FRotator::ZeroRotator,false,Wood);
+            AddAssetFit(TEXT("lamp"),FVector(0,0.13,E.SizeM.Z*0.78),FVector(0.55,0.55,0.45),0,false);
+            Body->SetVisibility(false);
+            AddWarmLight(E.SizeM.Z*0.9,850,7);
+        }
+        else
+        {
+            const TCHAR* Key=*E.Type;
+            if (E.Type==TEXT("tent"))
+                Key=E.Variant==TEXT("open")?TEXT("tent_open"):E.Variant==TEXT("compact")?TEXT("tent_small"):TEXT("tent");
+            if (E.Type==TEXT("stall"))
+                Key=E.Variant==TEXT("green_awning")?TEXT("stall_green"):E.Variant==TEXT("open_counter")?TEXT("stall_plain"):TEXT("stall");
+            if (AddAssetFit(Key,FVector::ZeroVector,E.SizeM,0,false)) Body->SetVisibility(false);
+            if (E.Type==TEXT("stall") && !E.Variant.IsEmpty())
+            {
+                AddAssetFit(TEXT("market_bench"),FVector(E.SizeM.X*0.27,E.SizeM.Y*0.25,0),FVector(0.53,1.05,0.65),0,false);
+                if (E.Variant==TEXT("green_awning"))
+                    AddAssetFit(TEXT("market_cart"),FVector(-E.SizeM.X*0.35,-E.SizeM.Y*0.21,0),FVector(0.85,1.4,0.7),0,false);
+                auto* Wood=NamedMaterial(TEXT("M_Wood"));
+                auto* Produce=NamedMaterial(TEXT("M_Field"));
+                const double Crate=FMath::Min(0.48,FMath::Min(E.SizeM.X,E.SizeM.Y)*0.19);
+                for (int32 I=0;I<3;++I)
+                {
+                    const FVector Base(E.SizeM.X*(0.04+0.12*I),-E.SizeM.Y*0.28,Crate*0.38);
+                    AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),Base,FVector(Crate,Crate,Crate*0.76),FRotator(0,11*I,0),false,Wood);
+                    AddPart(TEXT("/Engine/BasicShapes/Cube.Cube"),Base+FVector(0,0,Crate*0.38),
+                        FVector(Crate*0.72,Crate*0.72,Crate*0.20),FRotator(0,11*I,0),false,Produce);
+                }
+            }
+            if (E.Type==TEXT("tent") && S.TimeOfDay==TEXT("night"))
+            {
+                const FVector Entrance(0,E.SizeM.Y*0.46,0);
+                const double LanternHeight=FMath::Min(0.8,E.SizeM.Z*0.58);
+                AddAssetFit(TEXT("lamp"),Entrance,FVector(0.25,0.25,LanternHeight),0,false);
+                AddWarmLight(LanternHeight,360,5.5f,Entrance);
+            }
+        }
+        if (E.Type==TEXT("campfire"))
+        {
             AddPart(TEXT("/Engine/BasicShapes/Cone.Cone"),FVector(0,0,0.3),FVector(0.35,0.35,0.6)*FMath::Min(1.0,FMath::Min(E.SizeM.X,E.SizeM.Y)),FRotator::ZeroRotator,false,NamedMaterial(TEXT("M_Flame")));
+            for (const double Side:{-1.0,1.0})
+                AddAssetFit(TEXT("camp_log"),FVector(Side*1.5,0,0),FVector(0.5,1.8,0.45),0,false);
+            AddWarmLight(0.9,1900,14);
+        }
+    }
+    else if (E.Type==TEXT("checkpoint") || E.Type==TEXT("collectible"))
+    {
+        const bool bCheckpoint=E.Type==TEXT("checkpoint");
+        SetActorLocation(E.CenterM*100.0);
+        SetActorHiddenInGame(false);
+        AddPart(bCheckpoint?TEXT("/Engine/BasicShapes/Cylinder.Cylinder"):TEXT("/Engine/BasicShapes/Sphere.Sphere"),
+            FVector(0,0,bCheckpoint?0.45:0.8),E.SizeM,FRotator::ZeroRotator,false,
+            NamedMaterial(bCheckpoint?TEXT("M_Roof"):TEXT("M_Flame")));
     }
     else if (E.Type==TEXT("hill"))
         AddPart(TEXT("/Engine/BasicShapes/Sphere.Sphere"),FVector(E.CenterM.X,E.CenterM.Y,0),FVector(E.SizeM.X,E.SizeM.Y,E.SizeM.Z*2),FRotator::ZeroRotator,true,Material);

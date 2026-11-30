@@ -4,6 +4,8 @@
 
 Kiroween 2026 · Frankenstein category · MIT license
 
+The [award build guide](docs/AWARD_BUILD.md) covers the standalone Win64 player and the measured Studio route-repair workflow.
+
 ![Drawing 3 rendered in Unreal Engine 5.8](experiments/drawing_3/artifacts/unreal/baseline_unreal.png)
 
 ## What it does
@@ -11,12 +13,12 @@ Kiroween 2026 · Frankenstein category · MIT license
 1. **Draw** a top-down outdoor map: a river (straight or curved), bridge, house, forest, road, rocks, fence, lake, tower, hill, meadow/field/sand areas, windmill, well, campfire, tent and other props, a red route and a size note such as `WORLD: 60 m x 40 m`. Upload a scan or a photo.
 2. **Interpret.** SAM 3.1 proposes object masks, local Gemma 4 (via Ollama) checks each mask against the legend and reads the size note, then SAM refines every accepted object from a box prompt. Classic computer vision measures the final geometry in meters: curved rivers become a centerline polyline with a width, forests and lakes become outline polygons. Gemma never writes a final coordinate.
 3. **Choose and confirm.** On the Studio's "Bring to life" step the monster asks about what it is unsure of (for example "green area without drawn trees: forest, meadow or lawn?"); you confirm, change the type or delete it. In the Lab notes you pick the look per type from cards (a green area: lawn, flower meadow, dry grass or autumn). Your choices are stored as user overrides.
-4. **Build.** The validated scene JSON becomes real Unreal C++ actors with collision, stable IDs and CC0 Kenney models. The red route becomes a start pad, checkpoints and a goal. Show the world live in the open Unreal Editor, or **play it yourself** in a game window.
-5. **Playtest.** A learned PPO tester (walking, or the jump-capable BC+PPO policy) drives the real Unreal `CharacterMovement` along the drawn route 10 times from seeded starts and reports k/N, fall points, the floor sequence and every bridge crossing (entry → deck → exit). In recordings the tester is an animated character.
-6. **Revise.** Draw the next version. Objects are matched to the previous revision by an optimal assignment (ambiguous matches are shown for you to check); only the objects that changed are patched; your manual edits and look choices are kept, conflicts are shown, and undo is a new revision. The affected playtests run again.
+4. **Build.** The validated scene JSON becomes real Unreal C++ actors with collision, stable IDs and CC0 Kenney models. Set the start on the sketch and place required checkpoints and collectibles. Show the world in the open Unreal Editor, play it yourself, or export the scene for the standalone Win64 player.
+5. **Playtest.** A learned PPO tester and a hand-written reference drive Unreal `CharacterMovement` along the route from ten seeded starts per controller. The report records falls, focused rock stalls, bridge crossings, checkpoint triggers and pickups. Preview a route repair and rerun the same starts after approval.
+6. **Revise.** Upload the next drawing or preview supported Unreal editor transforms. Studio matches redraw objects to the previous revision, shows ambiguous matches and asks which values to keep when edits conflict. Undo creates a new revision.
 7. **Let Kiro fix it.** The `sketch-world` MCP server gives the Kiro agent the same world: it can inspect the scene, preview and apply patches, run real playtests and sync the world into the Unreal Editor through Unreal's own MCP server.
 
-The loop we show in the demo: the river gets wider in the second drawing, the RL tester falls into it, Kiro lengthens the bridge through MCP, and the same tester crosses.
+The award preview follows a village market through drawing, engine build, editing and retest. A second case shows both controllers stalling at a rock, moving the rock through a versioned patch, and completing the same seeded tests. The latest Kiro IDE approval recording is pending. [Measured results](docs/AWARD_BUILD.md)
 
 ## Why
 
@@ -113,7 +115,7 @@ See [`docs/KIRO.md`](docs/KIRO.md). The project has 12 specs with requirement ID
 
 There are two ways to see Sketch World.
 
-**1. Recorded demo in the browser (no Unreal, GPU, SAM or Ollama needed).** A static site in [`demo/`](demo/) walks the whole loop: Draw → Interpret → Confirm & choose → World → Playtest → Revise → Fall → Kiro fix → Re-test. It shows only real recorded artifacts from this repository (Unreal renders and editor captures, rendered RL videos, playtest JSON, revision diffs, Kiro MCP sessions). Every result chip carries its run ID (job ID, Studio session or world revision), its recorded date and a link to the raw file; every number is read from the artifact's JSON by a JSON pointer when the site is built, never typed by hand. A banner marks it as a recorded demo. It uses the Studio's R-29 monster lab look: the nine recorded steps sit under the four bulbs, one step is on screen at a time with the monster's speech bubble and one Next button, the Fall and Re-test steps show the crossing meter, and the run IDs, recorded dates, JSON pointers and result chips are in the Lab notes expander (`demo/validate_demo.py`, fresh headless Chromium, one run, 20 Nov 2026: 202/202 checks, 0 page errors).
+**1. Recorded demo in the browser (no Unreal, GPU, SAM or Ollama needed).** The [static demo](demo/) has 16 steps under Draw, Bring to life, Test and Fix. It includes the drawing gallery, Kiroween renders, ghost replays, the recorded race and side-by-side results from the user-approved Codex MCP retest. Lab notes link the run IDs, dates and source files behind the displayed measurements.
 
 - Public URL: **pending.** Enabling GitHub Pages on 2026-11-19 failed with `Your current plan does not support GitHub Pages for this repository. (HTTP 422)` because the repository is private. Remaining manual step for the owner: make the repository public (the submission needs a public repo anyway), then Settings → Pages → Source "GitHub Actions", then Actions → "Deploy recorded demo" → Run workflow (or `gh workflow run pages.yml`). Expected URL: https://coderunner24.github.io/kiro_project/
 - Local: build and open it with Python only:
@@ -125,19 +127,25 @@ There are two ways to see Sketch World.
 
   `python demo/validate_demo.py` checks it in a fresh headless Chromium session under the Pages sub-path (`/kiro_project/`) and writes screenshots and `validate_result.json` to [`demo/validation/`](demo/validation/).
 
-**2. Full local install (runs everything live).** Needs Windows 11, Unreal Engine 5.8.4, Visual Studio 2022 C++ and an RTX-class GPU with 16 GB VRAM (tested on an RTX 5070 Ti); Gemma (Ollama) and SAM 3.1 are optional. Follow [Run it](#run-it) below, then open the Studio on http://localhost:3017.
+**2. Live Studio.** The live workflow was tested on Windows 11 with Unreal Engine 5.8.4, Visual Studio 2022 C++ and an RTX 5070 Ti. Follow [Run it](#run-it) below. The Fast CV and Unreal replay path uses the shipped policies. Gemma (Ollama) and SAM 3.1 are optional for hybrid interpretation.
 
 ## Run it
 
 Tested on Windows 11, RTX 5070 Ti 16 GB, Python 3.11, Unreal Engine 5.8.4, Visual Studio 2022 C++.
 
 ```powershell
-pip install -r requirements.txt -r apps/world_mcp/requirements.txt -r apps/route_lab/requirements.txt
-python scripts/kiro_checks.py                      # scene contract + 120 Python tests, ~40 s
-./unreal/SketchWorld/Scripts/mvp.ps1 -Action Build  # build the Unreal project
-./unreal/SketchWorld/Scripts/mvp.ps1 -Action Test   # Unreal automation tests
-./apps/studio/start.ps1                             # Sketch World Studio on http://localhost:3017
+# Set this to your Unreal installation directory (the one containing Engine).
+$env:SKETCHWORLD_ENGINE_ROOT = 'D:\epic\UE_5.8'
+python -m venv apps/studio/.venv
+$studioPython = (Resolve-Path apps/studio/.venv/Scripts/python.exe).Path
+& $studioPython -m pip install -r requirements.txt -r apps/world_mcp/requirements.txt -r apps/route_lab/requirements.txt -r apps/studio/requirements.txt
+& $studioPython scripts/kiro_checks.py
+./unreal/SketchWorld/Scripts/mvp.ps1 -Action Build
+./unreal/SketchWorld/Scripts/mvp.ps1 -Action Test
+./apps/studio/start.ps1 -PythonExe $studioPython     # http://localhost:3017
 ```
+
+The engine setting applies to the Unreal build script, Studio and terminal replay. If port 3017 is in use, pass `-Port 3018`. To validate the browser demo with Playwright, install it in the same environment and run `& $studioPython -m playwright install chromium` before `& $studioPython demo/validate_demo.py`. [Studio export and replay commands](apps/studio/README.md)
 
 Optional pieces:
 
@@ -161,8 +169,8 @@ Optional pieces:
 
 ## Known limits
 
-- Inputs so far are code-drawn maps, hand-written fixtures and a synthetic photo, not real hand drawings or camera photos.
-- The learned tester matches the hand-written reference on gaps; it does not beat it yet. The planned goal-only exploration experiment (the tester gets only the goal, not the route) was postponed and has no result.
+- The evaluation includes code-drawn fixtures, ImageGen maps, and a simulated phone photo. Physical hand drawings and camera photos remain unmeasured. In hybrid Studio, brown ink can constrain broad road masks, and orange triangular tents with dark entrances can be recovered as proposals. Other palettes, symbol shapes and the crescent moon in the new camp drawing remain limited. [Measured examples](docs/AWARD_BUILD.md#verified-examples)
+- The learned tester matches the hand-written reference on the held-out gap fixtures. In an exploratory seed 97 pilot with only the goal, PPO finished 0/5 in both worlds. The reference finished 5/5 in the market and 0/5 in the camp. [Controller comparison](docs/AWARD_BUILD.md#verified-examples)
 - The Level Doctor custom agent has not yet been run in a Kiro IDE chat session with the new tools. The overnight workflow agent first could not reach them (old `sketch-world` server process; a scripted MCP client exercised them, labelled as such); after the user reconnected the server it called `sync_to_editor`, `capture_editor_view` and `run_playtest` itself ([`experiments/kiro_mcp_session/`](experiments/kiro_mcp_session/README.md), one run each), but that IDE tool list still lacked `train_on_level` and `run_playtest(runs, seed)`.
 - The richer legend vocabulary has low precision on its code-drawn test (41 of 53 predictions unmatched), and the hybrid path is weak on flat-colour forests and lakes (forest IoU 0.044 in drawing v3).
 - "Train on this level" has no measured gain outside the starts that motivated it: on drawing_rev_b r2, seed 0 gave 6/10 → 9/10, seed 1 (9 new starts plus the route start that seed 0 also used) gave 9/10 for both the frozen and the fine-tuned policy (10 runs each). Both seeds draw starts from the same 0.5 m disc the fine-tune trained on.
@@ -171,11 +179,11 @@ Optional pieces:
 - Forest and lake outlines have at most 64 points; a region that its bbox ellipse already fits (IoU ≥ 0.9) keeps the ellipse.
 - House height defaults to 3 m. A written note such as "H 6 m" can be read by Gemma and parsed by code, but in its one test run the model's box was 3.35 m off and no house got the suggestion.
 - The new region/prop types and `variant` are in the contract, Unreal and the Studio choice cards, but CV/hybrid extraction does not emit the new types into scenes yet (legend matches stay proposals).
-- Studio selection is linked from the object list to the drawing highlight and the inspector. Drawn collectibles remain open.
+- Studio can scan an optional ink legend for a cyan start circle, a violet checkpoint square and a gold collectible diamond. The user confirms the suggested marks. Broader symbol recognition remains open.
 - Bridge length (R-20) is measured on synthetic inputs only, one run each; route markers (NoCollision) still cover up to 0.5 m of some decks, and a road drawn onto the bank can cover an extended deck end (1.8 m on drawing 2-B). The "extend" choice was playtested on one scene and one seed.
 - Curved river and outline lake edges are stepped slices; sand bank strips cover the steps on camera, they do not remove them.
 - The Unreal Editor level is shared by the Studio, experiments and Kiro. `capture_editor_view` compares the builder's last synced document with the world and returns `editor_check.shows_world` plus a warning when they differ; it does not refuse the capture.
-- Live editor sync needs the SketchWorld editor open. The UE 5.8 built-in editor tools cannot call an actor function, so the project registers its own editor toolset (`unreal/SketchWorld/Content/Python`). Only catalog body materials changed in the editor are pulled back to the world store; moves and other edits are not, and the generated actors are transient.
+- Live editor sync needs the SketchWorld editor open. The project registers its own toolset (`unreal/SketchWorld/Content/Python`). Studio previews supported point-entity location, yaw and size edits and imports catalog body materials. Export writes a portable scene JSON for the player. Generated actors remain transient in the editor level.
 - With rendering on, UE 5.8.4 hit a RenderGraph assertion in 2 of 10 recorded runs (cause unknown); the recorder retries the same run. Headless playtests are not affected by this.
 
 ## Third-party components

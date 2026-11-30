@@ -44,6 +44,9 @@ public:
     // R-33 race: world time (s) when the goal was reached, -1 before.
     double GetGoalReachWorldS() const { return bGoalReached?GoalStartS+GoalReachTimeS:-1; }
     const TArray<FVector2D>& GetRouteM() const { return RouteM; }
+    int32 GetReachedCheckpoints() const { return ReachedCheckpoints; }
+    int32 GetCollectedItems() const { return CollectedItems; }
+    void ResetPlayProgress();
     // R-32: night = dim cold moonlight, low sky light, denser fog on the level's lights; day restores the stored values.
     void ApplyTimeOfDay(bool bNightMode);
     bool IsNight() const { return bNight; }
@@ -55,6 +58,9 @@ private:
     UPROPERTY() TArray<TObjectPtr<UBoxComponent>> Boundaries;
     UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Markers;
     TArray<FVector2D> RouteM;
+    struct FGameplayMarker { TWeakObjectPtr<ASketchEntity> Actor; bool bCheckpoint; bool bTriggered=false; };
+    TArray<FGameplayMarker> GameplayMarkers;
+    int32 RequiredCheckpoints=0, ReachedCheckpoints=0, CollectedItems=0;
     double GoalStartS=-1, GoalReachTimeS=-1;
     bool bGoalReached=false;
     // R-32 day values of the level's lights, stored at the first switch to night.

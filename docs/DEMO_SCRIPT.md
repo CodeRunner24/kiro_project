@@ -1,27 +1,22 @@
 # Sketch World demo video
 
-The draft is a silent cut with English captions. The optional voice-over below follows the recorded footage. The [clip manifest](../experiments/demo_clips/artifacts/clips.json) gives the exact timing, source and job IDs. Keep the final cut under three minutes.
+[Watch the Full HD cut](../experiments/demo_clips/artifacts/submission_draft.mp4) · [Source manifest](../experiments/demo_clips/artifacts/clips.json)
 
-| Shot | Voice-over draft | Footage |
+| Time | What appears | Evidence |
 |---|---|---|
-| Opening · fall and crossing | “I drew a river and a bridge. The tester fell. One bridge revision changed the crossing.” | Two Unreal chase-camera clips of the same route, before and after the bridge fix |
-| Drawing 2 | “Every level starts as a sketch. Here is a test drawing with a route, river and bridge.” | Code-drawn map |
-| Build the world | “Bring it to life.” | Live Studio lightning when the world is built |
-| Drawing 2 in Unreal | “Computer vision measures the map, then Unreal builds a level in meters.” | Revision 1 render from the paper-to-world run |
-| Drawing 2-B and the placed tree | “I widen the river in the drawing. The tree added to the first world stays in the revised one.” | Revision 2 render from the same paired experiment |
-| The placed tree on the map | “Here is the placement on the revised map.” | Drawing 2-B overlay |
-| Day, moonlit and haunted | “A moon drawn on the map turns on the night lighting. The haunted look adds crooked pines and graveyard props.” | Three recorded Unreal renders |
-| Ghost runners before and after | “These are replays of two playtests. On this short bridge, the learned tester crossed six out of ten runs. With the longer bridge it crossed ten out of ten, using the same seed.” | Drawing 2-B PPO replays, jobs `db7f9b5d` and `bc13ea0a`, seed 0 |
-| Training checkpoint time-lapse | “On a separate gap-bridge fixture, we evaluate earlier walking checkpoints and later policies that learned to jump from demonstrations.” | Recorded checkpoint time-lapse |
-| Race | “A recorded run can also become a ghost for the player to race. The player slot in this smoke run is scripted.” | Engine race capture with finish times from `bc13ea0a` run 0 |
-| Studio fall, fix and re-test | “Studio uses computer vision for this drawing. After we widen the river, the testers fall. We review the bridge extension and playtest the fixed level with the same settings.” | Studio Fast CV loop and its recorded timeline |
-| Hold on the preview and retest | “The preview shows the proposed bridge length. After the change, both controllers cross ten out of ten runs on this route.” | Studio screenshots from the same live run |
-| Codex MCP before and after | “Codex previews a bridge extension through MCP, applies it after user approval, and asks Unreal to retest the same route. The placed tree stays.” | Recorded route plots for the approved Codex MCP patch |
-| Developer replay | “Export a Studio playtest, run it again in Unreal from the terminal, and compare it against the recorded baseline.” | Terminal results for the Studio downloads |
+| 0:00–0:11 | At the short bridge the tester falls. On the longer bridge it crosses. | Two new 1920 × 1080 Unreal captures of Drawing 2-B, revisions 2 and 3, with the same frozen PPO policy and seed 0. One episode per recording. |
+| 0:11–0:20 | See the test drawing alongside the generated level, followed by the Studio build animation. | Code-drawn test map, Unreal revision 1 render and a Studio recording from the Fast CV flow. |
+| 0:20–0:25 | Compare the drawing with hybrid geometry. | Drawing 3 with the recorded SAM 3.1 and Gemma 4 overlay. |
+| 0:25–0:31 | Widen the river while keeping the tree placed in the first build. | Paired recorded Unreal renders and placement verification. |
+| 0:31–0:36 | Switch from daylight to moonlight and add the haunted preset. | Recorded Unreal renders. The night render is brightened for the video. |
+| 0:36–0:43 | See the short bridge and the proposal to reach both banks. | Crops of the live Studio fix screen. |
+| 0:43–0:51 | Replay an exported playtest from the terminal. | Rebuilt text and figures drawn from the recorded CLI comparison. Both controllers went from 0 to 10 successes in 10 runs with matching sampled starts. |
+| 0:51–0:58 | Compare before and after the user-approved Codex MCP patch. | Route plots from a separate run. PPO went from 6 to 10 successes in 10 runs, and the reference controller from 5 to 10. |
+| 0:58–1:03 | Race the recorded ghost. | Scripted player probe against a recorded PPO run. |
+| 1:03–1:08 | Follow the tester beyond the bridge. | Continuation of the opening Unreal replay after the repair. |
 
-## Final recordings
+## Additional recording material
 
-- U1 replaces the test drawing and paired renders with a real paper photo and verified revision. If the replacement uses Fast CV, keep the Fast CV narration. Mention SAM 3.1 and Gemma only in a separate shot that actually runs the hybrid path.
-- U2 adds the Kiro IDE shot. Show Level Doctor inspecting and playtesting Drawing 2-B, then the patch preview, user approval and matching retest. Read the two job IDs and results from that session. [Kiro recording steps](LEVEL_DOCTOR_SESSION.md)
-- U3 replaces the scripted race footage with a human race capture.
-- U4 chooses the final voice-over and music and publishes the edited video. The draft contains neither track.
+- A real paper run would use two photos from the same drawing and a verified revision. The footage in this cut uses code-drawn fixtures.
+- A recording in Kiro IDE would show the Level Doctor preview, user approval and retest with the actual job IDs. [Kiro recording steps](LEVEL_DOCTOR_SESSION.md)
+- The original instrumental score accompanies on-screen English text. A narrated version would read the timings from the source manifest.

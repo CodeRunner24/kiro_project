@@ -19,6 +19,7 @@
 #include "UnrealClient.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/GameViewportClient.h"
 #include "Materials/MaterialInterface.h"
 #include "Serialization/JsonWriter.h"
 
@@ -33,10 +34,20 @@ void USketchRLComponent::BeginPlay()
     FParse::Value(FCommandLine::Get(),TEXT("SketchRLPort="),Port);
     SetComponentTickEnabled(Port>0 && Port<=65535);
     FParse::Value(FCommandLine::Get(),TEXT("SketchRecordDir="),RecordDir);
-    if (Port>0) UE_LOG(LogTemp,Display,TEXT("SketchRL enabled: loopback:%d, 4 physics frames per action"),Port);
+    const bool bHighFrameRateCapture=!RecordDir.IsEmpty() && FParse::Param(FCommandLine::Get(),TEXT("SketchRecord60"));
+    if (bHighFrameRateCapture)
+    {
+        // The recorder runs the engine at 60 Hz. Keep the original wall-clock duration of policy actions.
+        RecordEvery=1;
+        ActionTickScale=2;
+        Remaining*=ActionTickScale;
+        ScreenshotHandle=UGameViewportClient::OnScreenshotCaptured().AddUObject(this,&USketchRLComponent::SaveCaptureBitmap);
+    }
+    if (Port>0) UE_LOG(LogTemp,Display,TEXT("SketchRL enabled: loopback:%d, %d physics frames per action"),Port,4*ActionTickScale);
 }
 void USketchRLComponent::EndPlay(const EEndPlayReason::Type Reason)
 {
+    if (ScreenshotHandle.IsValid()) UGameViewportClient::OnScreenshotCaptured().Remove(ScreenshotHandle);
     if (Socket) { Socket->Close(); ISocketSubsystem::Get(PLATFORM_SOCKETSUBSYSTEM)->DestroySocket(Socket); Socket=nullptr; }
     Super::EndPlay(Reason);
 }
@@ -96,9 +107,17 @@ bool USketchRLComponent::Exchange()
     const bool bForwardHit=GetWorld()->LineTraceSingleByChannel(ForwardHit,C->GetActorLocation(),
         C->GetActorLocation()+FVector(300,0,0),ECC_Visibility,Query);
     const auto* Obstacle=bForwardHit?Cast<ASketchEntity>(ForwardHit.GetActor()):nullptr;
-    const FString State=FString::Printf(TEXT("{\"position\":[%.6f,%.6f,%.6f],\"velocity\":[%.6f,%.6f,%.6f],\"grounded\":%s,\"supports\":[%s],\"frame\":%lld,\"simulation_time_s\":%.8f,\"scene\":\"%s\",\"floor_source_id\":\"%s\",\"forward_obstacle_id\":\"%s\",\"forward_obstacle_distance_m\":%.6f,\"wall_distances_m\":[%s]}\n"),
+    const FVector MoveDirection=FVector(Action.X,Action.Y,0).GetSafeNormal();
+    FHitResult MovementHit;
+    const bool bMovementHit=!MoveDirection.IsNearlyZero() && GetWorld()->SweepSingleByChannel(MovementHit,
+        C->GetActorLocation(),C->GetActorLocation()+MoveDirection*125, FQuat::Identity, ECC_Visibility,
+        FCollisionShape::MakeSphere(20),Query);
+    const auto* MovementObstacle=bMovementHit?Cast<ASketchEntity>(MovementHit.GetActor()):nullptr;
+    const auto* Builder=SceneBuilder.Get();
+    const FString State=FString::Printf(TEXT("{\"position\":[%.6f,%.6f,%.6f],\"velocity\":[%.6f,%.6f,%.6f],\"grounded\":%s,\"supports\":[%s],\"frame\":%lld,\"simulation_time_s\":%.8f,\"scene\":\"%s\",\"floor_source_id\":\"%s\",\"forward_obstacle_id\":\"%s\",\"forward_obstacle_distance_m\":%.6f,\"wall_distances_m\":[%s],\"movement_obstacle_id\":\"%s\",\"authored_checkpoints\":%d,\"collected_items\":%d}\n"),
         P.X,P.Y,P.Z,V.X,V.Y,V.Z,C->GetCharacterMovement()->IsMovingOnGround()?TEXT("true"):TEXT("false"),*Supports,Frame,
-        SimulationTime,*Scene,Floor?*Floor->SourceId:TEXT(""),Obstacle?*Obstacle->SourceId:TEXT(""),bForwardHit?ForwardHit.Distance/100.:3.,*Walls);
+        SimulationTime,*Scene,Floor?*Floor->SourceId:TEXT(""),Obstacle?*Obstacle->SourceId:TEXT(""),bForwardHit?ForwardHit.Distance/100.:3.,*Walls,
+        MovementObstacle?*MovementObstacle->SourceId:TEXT(""),Builder?Builder->GetReachedCheckpoints():0,Builder?Builder->GetCollectedItems():0);
     FTCHARToUTF8 Encoded(*State); int32 Sent=0;
     while (Sent<Encoded.Length())
     {
@@ -205,7 +224,13 @@ bool USketchRLComponent::Exchange()
         C->GetCharacterMovement()->StopMovementImmediately();
         C->SetActorLocation(FVector(X*100,Y*100,100),false,nullptr,ETeleportType::TeleportPhysics);
         C->GetCharacterMovement()->SetMovementMode(MOVE_Falling);
-        Action=FVector2D::ZeroVector; Remaining=12;
+        for (TActorIterator<ASketchWorldBuilder> It(GetWorld());It;++It)
+        {
+            SceneBuilder=*It;
+            It->ResetPlayProgress();
+        }
+        bRecordStarted=true;
+        Action=FVector2D::ZeroVector; Remaining=12*ActionTickScale;
     }
     else if (Op==TEXT("action"))
     {
@@ -216,7 +241,7 @@ bool USketchRLComponent::Exchange()
         // Optional jump (older policies never send it). Same CharacterMovement jump as the player (JumpZ 420 cm/s).
         double Jump=0;
         if (Cmd->TryGetNumberField(TEXT("jump"),Jump) && FMath::IsFinite(Jump) && Jump>0.5) C->Jump(); else C->StopJumping();
-        Remaining=4;
+        Remaining=4*ActionTickScale;
     }
     else { Fail(TEXT("Unknown trainer command")); return false; }
     return true;
@@ -261,6 +286,13 @@ void USketchRLComponent::UpdateChase(ACharacter* C,float Dt)
     FVector Eye=Target-ChaseDir*650+FVector(0,0,330); Eye.Z=FMath::Max(Eye.Z,330.0);
     Cam->SetWorldLocation(FMath::Lerp(Cam->GetComponentLocation(),Eye,FMath::Clamp(Dt*4.f,0.f,1.f)));
     Cam->SetWorldRotation((Target-Cam->GetComponentLocation()).Rotation());
-    if (Frame%2==0)  // 15 frames per simulated second at -fps=30
+    if (Frame%RecordEvery==0 && (!ScreenshotHandle.IsValid() || bRecordStarted))
         FScreenshotRequest::RequestScreenshot(RecordDir/FString::Printf(TEXT("frame_%05d.png"),RecordIndex++),false,false);
+}
+
+void USketchRLComponent::SaveCaptureBitmap(int32 Width,int32 Height,const TArray<FColor>& Pixels)
+{
+    const FString Path=FPaths::ChangeExtension(FScreenshotRequest::GetFilename(),TEXT("bmp"));
+    if (!FFileHelper::CreateBitmap(*Path,Width,Height,Pixels.GetData()))
+        Fail(TEXT("Cannot write the capture frame"));
 }

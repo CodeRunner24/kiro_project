@@ -4,6 +4,8 @@ Pure Python (no Reflex) so it can be tested and reused. Every step calls the sam
 MCP tools and tests use; nothing here invents results.
 """
 import base64
+from concurrent.futures import ThreadPoolExecutor
+import copy
 import json
 import math
 import os
@@ -22,18 +24,24 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 for p in ("apps/sketch_to_world", "apps/world_mcp", "apps/route_lab", "scripts"):
     sys.path.insert(0, str(ROOT / p))
-from extract import build_scene, entities_from_masks, extract, merge_semantics, scene_schema, DrawingError  # noqa: E402
+from extract import build_scene, entities_from_masks, merge_semantics, route_from_mask, route_mask, scene_schema, DrawingError  # noqa: E402
+from route_contract import RouteError  # noqa: E402
 from revision import diff  # noqa: E402
 from legend import add_reason  # noqa: E402
-from world_store import WorldStore, ToolError, bridge_checks, river_bank_polygon  # noqa: E402
-from playtest import Playtests, start_problem  # noqa: E402
+from world_store import (WorldStore, ToolError, bridge_checks, river_bank_polygon, route_crossing_checks,
+                         scene_sha256, write_json)  # noqa: E402
+from crossing_repairs import crossing_repairs  # noqa: E402
+from playtest import Playtests, start_problem, validate_route  # noqa: E402
+from playtest_summary import water_at  # noqa: E402
+from gameplay_ink import scan_gameplay_ink  # noqa: E402
 from playtest_bundle import export_playtest  # noqa: E402
-from kiro_checks import validate_scene, VARIANTS, OUTLINE_TYPES  # noqa: E402
+from route_obstacles import rock_repairs  # noqa: E402
+from kiro_checks import validate_scene, VARIANTS, OUTLINE_TYPES, YAW_TYPES  # noqa: E402
 
 SCENES = ROOT / "unreal/SketchWorld/Content/Scenes"
 SESSIONS = ROOT / "runtime/studio_sessions"   # outside the app dir: Reflex dev reload watches apps/studio
 SAM_PY = Path(r"D:\sketchworld_models\sam3-env\Scripts\python.exe")
-UE = Path(r"D:\epic\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe")
+UE = Path(os.environ.get("SKETCHWORLD_ENGINE_ROOT") or r"D:\epic\UE_5.8") / "Engine/Binaries/Win64/UnrealEditor.exe"
 PROJECT = ROOT / "unreal/SketchWorld/SketchWorld.uproject"
 OLLAMA = "http://127.0.0.1:11434"
 GEMMA = "gemma4:12b"
@@ -54,6 +62,27 @@ EXAMPLE_EN = {"Kroki 1 (image generation)": "Drawing 1 (image-generated)",
               "Kroki v3-A (kıvrımlı nehir, kodla çizildi)": "Drawing v3-A (curved river, code-drawn)",
               "Kroki v3-B (kodla çizildi)": "Drawing v3-B (code-drawn)"}
 VARIANT_THUMBS = HERE / "assets/variants"   # make_thumbnails.py: Unreal captures of the variants_v1 fixture
+GAMEPLAY_SYMBOLS = {"checkpoint": (0.55, 0.55, 0.9), "collectible": (0.48, 0.48, 0.48)}
+ASSET_KITS = {
+    "market": dict(en="Village market", tr="Köy pazarı", preview="road_dirt.png",
+                   symbols_en="Striped stall · stone-ring well · ochre road",
+                   symbols_tr="Çizgili tezgâh · taş halka kuyu · toprak yol",
+                   collision_en="Stalls and wells block movement. Road style is visual.",
+                   collision_tr="Tezgâh ve kuyu hareketi engeller. Yol stili görseldir.",
+                   variants={"terrain": "dry_grass", "house": "timber_gable", "stall": "green_awning", "road": "dirt"}),
+    "camp": dict(en="Pine camp", tr="Çam kampı", preview="forest_pine.png",
+                 symbols_en="Triangular tent · flames · evergreen",
+                 symbols_tr="Üçgen çadır · alev · çam",
+                 collision_en="Tents and tree trunks block movement. Campfires are visual.",
+                 collision_tr="Çadır ve ağaç gövdesi hareketi engeller. Kamp ateşi görseldir.",
+                 variants={"forest": "pine", "tent": "open", "road": "dirt"}),
+    "river": dict(en="Riverside", tr="Nehir kıyısı", preview="bridge_wood.png",
+                  symbols_en="Blue water · cross-bank deck · grey rock",
+                  symbols_tr="Mavi su · iki kıyı arası tabliye · gri kaya",
+                  collision_en="The deck supports the character. Rocks block movement.",
+                  collision_tr="Tabliye karakteri taşır. Kayalar hareketi engeller.",
+                  variants={"bridge": "wood", "rock": "round", "road": "cobble"}),
+}
 # Types a flagged point/region entity may be changed to before the world is built (R-19c). Linear types and the
 # terrain keep their type: their geometry fields do not translate.
 CHANGEABLE_TYPES = ["forest", "meadow", "field", "sand", "lake", "house", "tower", "rock", "hill", "bridge",
@@ -155,53 +184,173 @@ def parse_scale(text):
     return [float(m.group(1).replace(",", ".")), float(m.group(2).replace(",", "."))] if m else None
 
 
+def _save_route(sess, mask, world_m):
+    start = time.perf_counter()
+    error = None
+    try:
+        points = route_from_mask(mask, world_m)
+    except RouteError as exc:
+        points, error = [], str(exc)
+    status = "extracted" if points else "invalid" if error else "missing"
+    record = dict(status=status, route_m=points, world_size_m=list(world_m),
+                  image_size_px=[mask.shape[1], mask.shape[0]], error=error,
+                  wall_s=round(time.perf_counter() - start, 4))
+    sess.path("route.json").write_text(json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8")
+    sess.log("route", f"Kırmızı rota: {status}, {len(points)} nokta", **record)
+    return points
+
+
+def _run_hybrid(img_path, output, mask_path):
+    (output / "progress.txt").unlink(missing_ok=True)
+    command = [str(SAM_PY), "-u", str(ROOT / "apps/sketch_to_world/hybrid.py"), str(img_path), str(output)]
+    if mask_path is not None:
+        command.extend(["--route-mask", str(mask_path)])
+    p = subprocess.run(command, capture_output=True, encoding="utf-8", errors="replace", timeout=600,
+                       env={**os.environ, "PYTHONUTF8": "1"})
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "terminal.log").write_text(p.stdout + p.stderr, encoding="utf-8")
+    if p.returncode:
+        raise DrawingError("Hibrit çıkarım başarısız: " + p.stderr[-400:])
+
+
+def hybrid_stage(sess):
+    path = sess.path("hybrid/progress.txt")
+    return path.read_text(encoding="utf-8") if path.exists() else ""
+
+
+def scene_from_hybrid_masks(out, mask, world_m, route, warnings, model_objects=(), *, drawing=None):
+    """Turn the saved model masks into a scene on the same rectified pixel grid as the route."""
+    masks = {}
+    sources = {}
+    source_file = out / "final_sources.json"
+    mask_metadata = json.loads(source_file.read_text(encoding="utf-8")) if source_file.is_file() else {}
+    log_file = out / "hybrid_log.json"
+    legend_bbox = json.loads(log_file.read_text(encoding="utf-8")).get("legend_bbox_px") if log_file.is_file() else None
+    red = mask > 127
+    for f in sorted(out.glob("final_*.png")):
+        typ = f.stem.split("_")[1]
+        pixels = cv2.imread(str(f), cv2.IMREAD_GRAYSCALE)
+        if pixels is None or pixels.shape != mask.shape:
+            raise DrawingError(f"Model mask does not match the rectified image: {f.name}")
+        candidate = pixels > 127
+        if not candidate.any():
+            continue
+        if typ in ("river", "road", "fence") and np.count_nonzero(candidate & red) > .5 * np.count_nonzero(candidate):
+            warnings.append(f"Ignored {f.name}: most of the mask is the red gameplay route")
+            continue
+        masks.setdefault(typ, []).append(candidate.astype(np.uint8) * 255)
+        sources.setdefault(typ, []).append(mask_metadata.get(f.name))
+    notes = {}
+    ents = entities_from_masks(masks, world_m, mask.shape, sources=sources, warnings=warnings, rectified_bgr=drawing,
+                               scene_notes=notes, legend_bbox=legend_bbox)
+    if any(.0004 <= np.count_nonzero(moon) / mask.size <= .06 for moon in masks.get("moon", [])):
+        notes.update(time_of_day="night", theme_provenance={"time_of_day": "hybrid: verified moon mask"})
+    types = {e["type"] for e in ents}
+    market = bool(types & {"stall", "field", "well", "windmill"}) and "river" not in types
+    camp = bool(types & {"tent", "campfire"})
+    typical = {
+        "house": ("timber_gable", "stone_gable"),
+        "stall": ("red_awning", "green_awning", "open_counter"),
+        "tent": ("open", "compact", "closed"),
+        "rock": ("round", "slab"),
+    }
+    for e in ents:
+        if e["type"] == "road" and market:
+            e["variant"] = "cobble"
+        elif e["type"] == "forest" and camp:
+            e["variant"] = "pine"
+        elif e["type"] in typical:
+            looks = typical[e["type"]]
+            number = int(e["id"].rsplit("_", 1)[1]) - 1
+            e.setdefault("variant", looks[number % len(looks)])
+        if "variant" in e:
+            e["provenance"].setdefault("variant", "Studio catalog default")
+    merge_semantics(ents, list(model_objects))
+    scene = dict(schema_version=scene_schema(ents), scene_revision=1, base_revision=0, units="meters",
+                 world_size_m=list(world_m), scale_source="studio", original_prompt="",
+                 description="Studio: hybrid SAM 3.1 + Gemma", entities=ents, route_m=route, **notes)
+    err = validate_scene(scene)
+    if err:
+        raise DrawingError(err)
+    return scene
+
+
+def save_crossing_checks(sess, scene, route_m=None):
+    route = scene.get("route_m", []) if route_m is None else route_m
+    checks = route_crossing_checks(scene["entities"], route)
+    record = dict(scene_revision=scene["scene_revision"], route_points=len(route), crossings=checks)
+    sess.path("crossing_checks.json").write_text(json.dumps(record, indent=2), encoding="utf-8")
+    return checks
+
+
+def _save_world_crossing_checks(sess, world):
+    return save_crossing_checks(sess, STORE.effective(world))
+
+
 def interpret(sess, img_path, world_m, mode, model_objects=()):
-    """mode: 'cv' (fast) or 'hybrid' (SAM 3.1 + Gemma verify, ~40 s). Writes scene.json + overlay.png."""
-    img = cv2.imread(str(img_path)); t = time.perf_counter()
-    if mode == "hybrid":
-        out = sess.path("hybrid"); shutil.rmtree(out, ignore_errors=True)
-        p = subprocess.run([str(SAM_PY), "-u", str(ROOT / "apps/sketch_to_world/hybrid.py"), str(img_path), str(out)],
-                           capture_output=True, text=True, timeout=600)
-        if p.returncode:
-            raise DrawingError("Hibrit çıkarım başarısız: " + p.stderr[-400:])
-        masks = {}
-        for f in sorted(out.glob("final_*.png")):
-            masks.setdefault(f.stem.split("_")[1], []).append((cv2.imread(str(f), 0) > 127).astype(np.uint8) * 255)
-        ents = entities_from_masks(masks, world_m, img.shape)
-        _, route, _ = extract(img, world_m)
-        merge_semantics(ents, list(model_objects))
-        scene = dict(schema_version=scene_schema(ents), scene_revision=1, base_revision=0, units="meters", world_size_m=list(world_m),
-                     scale_source="studio", original_prompt="", description="Studio: hybrid SAM 3.1 + Gemma", entities=ents, route_m=route)
-        err = validate_scene(scene)
-        if err:
-            raise DrawingError(err)
-    else:
-        scene, _ = build_scene(img, world_m, "studio", list(model_objects))
+    """Save the route separately even when scene extraction fails."""
+    img = cv2.imread(str(img_path))
+    if img is None:
+        raise DrawingError("Görsel okunamadı")
+    t = time.perf_counter()
+    mask = route_mask(cv2.cvtColor(img, cv2.COLOR_BGR2HSV))
+    mask_path = sess.path("route_mask.png")
+    if not cv2.imwrite(str(mask_path), mask):
+        raise DrawingError("Kırmızı rota maskesi kaydedilemedi")
+    sess.path("crossing_checks.json").unlink(missing_ok=True)
+    warnings = []
+    error = None
+    try:
+        if mode == "hybrid":
+            out = sess.path("hybrid")
+            with ThreadPoolExecutor(max_workers=1) as executor:
+                model = executor.submit(_run_hybrid, img_path, out, mask_path if mask.any() else None)
+                route = _save_route(sess, mask, world_m)
+                model.result()
+            scene = scene_from_hybrid_masks(out, mask, world_m, route, warnings, model_objects, drawing=img)
+        else:
+            route = _save_route(sess, mask, world_m)
+            scene, _ = build_scene(img, world_m, "studio", list(model_objects), route_m=route, warnings=warnings)
+    except (ValueError, OSError, subprocess.TimeoutExpired) as exc:
+        error = str(exc)
+        raise
+    finally:
+        sess.path("scene_diagnostics.json").write_text(
+            json.dumps(dict(mode=mode, warnings=warnings, error=error), indent=2, ensure_ascii=False), encoding="utf-8")
+        for warning in warnings:
+            sess.log("scene_warning", warning)
     wall = round(time.perf_counter() - t, 1)
     sess.path("scene.json").write_text(json.dumps(scene, indent=2, ensure_ascii=False), encoding="utf-8")
     overlay(img, scene, sess.path("overlay.png"))
+    save_crossing_checks(sess, scene)
     sess.log("interpret", f"{'Hibrit' if mode == 'hybrid' else 'CV'} çıkarım {wall} s: {len(scene['entities']) - 1} nesne, rota {len(scene['route_m'])} nokta",
              wall_s=wall, mode=mode)
     return scene
 
 
 COLORS = dict(river=(200, 90, 20), bridge=(20, 20, 210), house=(150, 30, 160), forest=(30, 120, 30), road=(20, 80, 150),
-              rock=(70, 70, 70), lake=(230, 140, 30), tower=(120, 40, 120), fence=(0, 170, 230), hill=(40, 90, 140))
+              rock=(70, 70, 70), lake=(230, 140, 30), tower=(120, 40, 120), fence=(0, 170, 230), hill=(40, 90, 140),
+              meadow=(55, 135, 70), field=(45, 120, 125), sand=(75, 145, 185), windmill=(65, 75, 165),
+              watermill=(120, 105, 75), well=(115, 110, 110), campfire=(15, 90, 195), tent=(100, 125, 10),
+              lamp=(15, 115, 185), stall=(155, 65, 180), checkpoint=(118, 70, 25), collectible=(15, 149, 211))
 
 
 def _shape(ov, e, px, W, H, col, th):
-    if e["type"] in ("road", "fence"):
+    if e["type"] in GAMEPLAY_SYMBOLS:
+        kind = cv2.MARKER_DIAMOND if e['type'] == 'collectible' else cv2.MARKER_SQUARE
+        cv2.drawMarker(ov, px(e['center_m']), col, kind, 18, th, cv2.LINE_AA)
+    elif e["type"] in ("road", "fence"):
         cv2.polylines(ov, [np.array([px(p) for p in e["path_m"]])], False, col, th + 2, cv2.LINE_AA)
     elif e["type"] == "river" and river_bank_polygon(e):  # curved river: channel band of width_m (R-12)
         cv2.polylines(ov, [np.array([px(p) for p in river_bank_polygon(e)])], True, col, th, cv2.LINE_AA)
     elif e.get("outline_m"):  # schema 3 forest/lake polygon (R-13)
         cv2.polylines(ov, [np.array([px(p) for p in e["outline_m"]])], True, col, th, cv2.LINE_AA)
     else:
-        c = px(e["center_m"]); s = (e["size_m"][0] / W * ov.shape[1], e["size_m"][1] / H * ov.shape[0])
-        cv2.polylines(ov, [cv2.boxPoints(((c[0], c[1]), s, e.get("yaw_deg", 0))).astype(int)], True, col, th, cv2.LINE_AA)
+        box = cv2.boxPoints((tuple(e["center_m"][:2]), tuple(e["size_m"][:2]), e.get("yaw_deg", 0)))
+        cv2.polylines(ov, [np.array([px(p) for p in box])], True, col, th, cv2.LINE_AA)
 
 
-def overlay(img, scene, out, selected=None):
+def overlay(img, scene, out, selected=None, stall=None):
     """Extracted entities over the drawing. selected: id drawn with a yellow halo (Studio inspector, R-18).
     Entities with needs_confirmation (R-19a) get an orange halo and a '?' next to their id."""
     ov = img.copy(); W, H = scene["world_size_m"]
@@ -220,11 +369,17 @@ def overlay(img, scene, out, selected=None):
         _shape(ov, e, px, W, H, col, 3)
         for t in e.get("tree_points_m", []):
             cv2.drawMarker(ov, px(t), (20, 90, 20), cv2.MARKER_CROSS, 18, 3)
+        if e["type"] == "road" and e["id"] != selected:
+            continue
         name = e["id"] + (" ?" if e.get("needs_confirmation") else "")
         lab = px(e["center_m"]); cv2.putText(ov, name, (lab[0] - 40, lab[1] - 8), cv2.FONT_HERSHEY_SIMPLEX, .6, (255, 255, 255), 4, cv2.LINE_AA)
         cv2.putText(ov, name, (lab[0] - 40, lab[1] - 8), cv2.FONT_HERSHEY_SIMPLEX, .6, col, 2, cv2.LINE_AA)
     if scene.get("route_m"):
         cv2.polylines(ov, [np.array([px(p) for p in scene["route_m"]])], False, (230, 0, 230), 3, cv2.LINE_AA)
+        cv2.circle(ov, px(scene['route_m'][0]), 6, (59, 148, 29), 2, cv2.LINE_AA)
+    if stall is not None:
+        cv2.drawMarker(ov, px(stall), (0, 255, 255), cv2.MARKER_TILTED_CROSS, 26, 7, cv2.LINE_AA)
+        cv2.drawMarker(ov, px(stall), (0, 65, 210), cv2.MARKER_TILTED_CROSS, 26, 3, cv2.LINE_AA)
     cv2.imwrite(str(out), ov)
 
 
@@ -237,11 +392,7 @@ def edit_entity(sess, entity_id, field, value):
         for e in scene["entities"]:
             if e["id"] == entity_id:
                 e[field] = value; e.setdefault("provenance", {})[field] = "user correction"
-    err = validate_scene(scene)
-    if err:
-        raise DrawingError(err)
-    sess.path("scene.json").write_text(json.dumps(scene, indent=2, ensure_ascii=False), encoding="utf-8")
-    overlay(cv2.imread(str(sess.path("drawing.png"))), scene, sess.path("overlay.png"))
+    _save_scene(sess, scene)
     sess.log("edit", f"Kullanıcı düzeltmesi: {entity_id} {field} → {value}")
     return scene
 
@@ -256,12 +407,120 @@ def _save_scene(sess, scene):
         raise DrawingError(err)
     sess.path("scene.json").write_text(json.dumps(scene, indent=2, ensure_ascii=False), encoding="utf-8")
     overlay(cv2.imread(str(sess.path("drawing.png"))), scene, sess.path("overlay.png"))
+    save_crossing_checks(sess, scene)
+
+
+def correct_route(sess, mode, points, revision):
+    world = world_name(sess)
+    scene = STORE.effective(world) if revision else _scene(sess)
+    if scene['scene_revision'] != revision and revision:
+        raise ToolError('The world changed. Open the route editor again.')
+    width, height = scene['world_size_m']
+    selected = [[round(u * width, 3), round(v * height, 3)] for u, v in points]
+    current = scene.get('route_m', [])
+    if mode == 'start' and len(selected) == 1 and len(current) >= 2:
+        route = selected + current[1:]
+    elif mode == 'redraw':
+        route = selected
+    else:
+        raise ToolError('Select a route start or trace at least two points.')
+    validate_route(route, scene)
+    if revision:
+        change = apply_ops(sess, [dict(op='world', set=dict(route_m=route))], expected_revision=revision)
+        if not change['applied']:
+            raise ToolError(change.get('reason') or 'The new route matches the current route.')
+    else:
+        _save_scene(sess, {**scene, 'route_m': route})
+        change = None
+    write_json(sess.path('manual_route.json'), route)
+    return change
+
+
+def edit_gameplay_symbol(sess, mode, selected, points, revision):
+    if mode not in (*GAMEPLAY_SYMBOLS, 'move-symbol', 'delete-symbol'):
+        raise ToolError('Choose a gameplay symbol tool.')
+    world = world_name(sess)
+    scene = STORE.effective(world) if revision else _scene(sess)
+    if revision and scene['scene_revision'] != revision:
+        raise ToolError('The world changed. Select the gameplay symbol again.')
+    by_id = {e['id']: e for e in scene['entities']}
+    entity = by_id.get(selected)
+    if mode in ('move-symbol', 'delete-symbol') and (not entity or entity['type'] not in GAMEPLAY_SYMBOLS):
+        raise ToolError('Select a checkpoint or collectible first.')
+    if mode == 'delete-symbol':
+        operation = dict(op='delete', id=selected)
+    else:
+        if len(points) != 1:
+            raise ToolError('Select one point on the drawing.')
+        width, height = scene['world_size_m']
+        u, v = points[0]
+        center = [round(u * width, 3), round(v * height, 3), 0.]
+        if start_problem(center[:2], scene) or water_at(center[:2], scene):
+            raise ToolError('Place the symbol on walkable land inside the map.')
+        if any((mode != 'move-symbol' or e['id'] != selected) and e['type'] in GAMEPLAY_SYMBOLS
+               and math.dist(center[:2], e['center_m'][:2]) < .6 for e in scene['entities']):
+            raise ToolError('Leave at least 0.6 m between gameplay symbols.')
+        if mode == 'move-symbol':
+            operation = dict(op='update', id=selected, set={'center_m': center})
+        else:
+            i = 1
+            while f'{mode}_{i}' in by_id:
+                i += 1
+            symbol = dict(id=f'{mode}_{i}', type=mode, center_m=center, size_m=list(GAMEPLAY_SYMBOLS[mode]),
+                          material_type='stone', drawing_color='', description='Gameplay symbol authored on the Studio drawing.',
+                          provenance={'geometry': 'Studio gameplay symbol'})
+            operation = dict(op='add', entity=symbol)
+    if revision:
+        result = apply_ops(sess, [operation], expected_revision=revision)
+        if not result['applied']:
+            raise ToolError(result.get('reason') or 'Game symbol edit could not be saved.')
+        return result
+    if operation['op'] == 'delete':
+        scene['entities'].remove(entity)
+    elif operation['op'] == 'update':
+        entity.update(operation['set'])
+    else:
+        scene['entities'].append(operation['entity'])
+    _save_scene(sess, scene)
+    return None
+
+
+def gameplay_ink_candidates(sess):
+    scene = _scene(sess)
+    image = cv2.imread(str(sess.path('drawing.png')))
+    if image is None:
+        raise DrawingError('Load a drawing before scanning gameplay marks.')
+    return scan_gameplay_ink(image, scene['world_size_m'])
+
+
+def confirm_water(sess, river_geometry=None):
+    scene = _scene(sess)
+    if not scene.get("water_needs_confirmation"):
+        raise DrawingError("There is no pending river check")
+    if river_geometry is not None:
+        top_x, bottom_x, width = river_geometry
+        world_width, height = scene["world_size_m"]
+        if (not all(math.isfinite(value) for value in river_geometry) or not .5 <= width <= 200
+                or min(top_x, bottom_x) <= width / 2 or max(top_x, bottom_x) >= world_width - width / 2):
+            raise DrawingError("Enter a river width and top/bottom positions that leave land on both sides")
+        river = dict(id="river_1", type="river", center_m=[(top_x + bottom_x) / 2, height / 2, 0.0],
+                     size_m=[abs(top_x - bottom_x) + width, height, .2], material_type="water",
+                     drawing_color="blue", provenance={"geometry": "user confirmed river"})
+        if top_x != bottom_x:
+            river.update(path_m=[[top_x, 0.0], [bottom_x, height]], width_m=width)
+            scene["schema_version"] = 3
+        scene["entities"].append(river)
+    scene.pop("water_needs_confirmation", None)
+    _save_scene(sess, scene)
+    sess.log("edit", "Nehir kullanıcının verdiği ölçülerle eklendi" if river_geometry else "Kullanıcı nehir olmadığını onayladı")
 
 
 def select_overlay(sess, entity_id):
     """Overlay with one entity highlighted (Studio linked selection, R-18). Returns the png path."""
     out = sess.path("overlay_selected.png")
-    overlay(cv2.imread(str(sess.path("drawing.png"))), _scene(sess), out, entity_id)
+    world = world_name(sess)
+    scene = STORE.effective(world) if world in STORE.list() else _scene(sess)
+    overlay(cv2.imread(str(world_drawing(sess, scene["scene_revision"]))), scene, out, entity_id)
     return out
 
 
@@ -306,6 +565,7 @@ def extend_bridge(sess, bridge_id, built=False):
         base_b = next(e for e in STORE.base(world)["entities"] if e["id"] == bridge_id)
         prov = _extension_provenance(base_b, c, w["revision"])
         STORE.record_manual_edit(world, bridge_id, "size_m", size, source="user_choice", provenance=prov)
+        _save_world_crossing_checks(sess, world)
         old = b["size_m"][0]
     else:
         scene = _scene(sess); b = next(e for e in scene["entities"] if e["id"] == bridge_id)
@@ -352,7 +612,15 @@ def change_type(sess, entity_id, new_type):
     if e["type"] not in CHANGEABLE_TYPES:
         raise DrawingError(f"{e['type']} keeps its type (its geometry fields do not translate)")
     old = e["type"]
-    taken = {x["id"] for x in scene["entities"]}; i = 1
+    change_entity_type(e, new_type, {x["id"] for x in scene["entities"]})
+    _save_scene(sess, scene)
+    sess.log("confirm", f"Kullanıcı türü değiştirdi: {entity_id} ({old}) → {e['id']} ({new_type})")
+    return e["id"]
+
+
+def change_entity_type(e, new_type, taken):
+    old, entity_id = e['type'], e['id']
+    i = 1
     while f"{new_type}_{i}" in taken:
         i += 1
     e.update(id=f"{new_type}_{i}", type=new_type, needs_confirmation=False)
@@ -367,9 +635,28 @@ def change_type(sess, entity_id, new_type):
     if new_type == "hill":
         e["size_m"][2] = min(e["size_m"][2], round(0.35 * min(e["size_m"][:2]), 2))
     e.setdefault("provenance", {})["type"] = f"user changed type {old} -> {new_type} (was {entity_id})"
-    _save_scene(sess, scene)
-    sess.log("confirm", f"Kullanıcı türü değiştirdi: {entity_id} ({old}) → {e['id']} ({new_type})")
-    return e["id"]
+    e["provenance"].setdefault("user_type_from", old)
+
+
+def retain_type_corrections(old, new):
+    """Carry an explicit type choice to a unique nearby detection on a redraw."""
+    candidates = copy.deepcopy(new['entities'])
+    used = set()
+    for entity in old['entities']:
+        source = entity.get('provenance', {}).get('user_type_from')
+        if not source or source == entity['type']:
+            continue
+        near = [e for e in candidates if e['id'] not in used and e['type'] in (source, entity['type'])
+                and math.dist(e['center_m'][:2], entity['center_m'][:2]) <= 2.0]
+        if len(near) != 1:
+            continue
+        match = near[0]
+        if match['type'] != entity['type']:
+            change_entity_type(match, entity['type'], {e['id'] for e in candidates})
+        match.setdefault('provenance', {})['user_type_from'] = source
+        used.add(match['id'])
+    candidate = {**new, 'entities': candidates}
+    return new if validate_scene(candidate) else candidate
 
 
 def variant_groups(scene):
@@ -400,6 +687,7 @@ def set_variant(sess, typ, variant, built=False):
     for e in scene["entities"]:
         if e["type"] == typ:
             prov = e.setdefault("provenance", {})
+            prov.pop("asset_kit", None)
             if variant:
                 e["variant"] = variant; prov["variant"] = "user_choice"
             else:
@@ -414,6 +702,24 @@ def set_variant(sess, typ, variant, built=False):
     sess.log("choice", f"Kullanıcı seçimi: {typ} görünümü = {variant or 'standart'} ({', '.join(ids)})"
              + (" — dünyaya kullanıcı seçimi olarak kaydedildi" if built else ""), type=typ, variant=variant, ids=ids)
     return ids
+
+
+def apply_asset_kit(sess, key):
+    kit = ASSET_KITS.get(key)
+    if not kit:
+        raise DrawingError("Choose a known asset kit.")
+    scene = _scene(sess)
+    chosen = []
+    for entity in scene["entities"]:
+        variant = kit["variants"].get(entity["type"])
+        provenance = entity.setdefault("provenance", {})
+        if variant and (provenance.get("variant") != "user_choice" or provenance.get("asset_kit")):
+            entity["variant"] = variant
+            provenance.update(variant="user_choice", asset_kit=key)
+            chosen.append(entity["id"])
+    _save_scene(sess, scene)
+    sess.log("choice", f"Asset kit {key}: {', '.join(chosen)}", kit=key, ids=chosen)
+    return chosen
 
 
 # ---------- 2c. written height notes (R-13 stretch, apps/sketch_to_world/notes.py) ----------
@@ -451,6 +757,8 @@ def world_name(sess):
 
 def create_world(sess):
     scene = json.loads(sess.path("scene.json").read_text(encoding="utf-8"))
+    if scene.get("water_needs_confirmation"):
+        raise DrawingError("Confirm the river before building the world")
     fixture = f"studio_{sess.id}"
     extended = [e for e in scene["entities"] if e.get("provenance", {}).get("size_m") == "user_choice"]
     base = json.loads(json.dumps(scene))
@@ -462,6 +770,7 @@ def create_world(sess):
     if name in STORE.list():
         shutil.rmtree(Path(STORE.folder) / name)
     info = STORE.create(name, fixture)
+    write_json(sess.path("drawing_reference_0001.json"), dict(scene=base, drawing="drawing.png"))
     chosen = [e for e in scene["entities"] if e.get("variant") and e.get("provenance", {}).get("variant") == "user_choice"]
     for e in chosen:  # R-19c: look choices become user overrides, kept across drawing revisions
         STORE.record_manual_edit(name, e["id"], "variant", e["variant"], source="user_choice")
@@ -474,10 +783,11 @@ def create_world(sess):
     unconfirmed = len(confirmations(scene))
     sess.log("world", f"Dünya oluşturuldu: {name} r{info['revision']}, {len(info['entities'])} nesne"
              + (f", {len(chosen)} kullanıcı seçimi" if chosen else "") + (f", {unconfirmed} onaylanmamış" if unconfirmed else ""))
+    _save_world_crossing_checks(sess, name)
     return STORE.inspect(name) if chosen else info
 
 
-def render(sess, label):
+def render(sess, label, *, offscreen=False, pose=None):
     """Real Unreal render of the current effective world (perspective). Opens an Unreal window for ~30 s."""
     scene = STORE.effective(world_name(sess))
     fix = f"studio_{sess.id}_render"
@@ -485,10 +795,25 @@ def render(sess, label):
     (SCENES / f"{fix}.json").write_text(json.dumps({**scene, "scene_revision": 1, "base_revision": 0}, ensure_ascii=False), encoding="utf-8")
     out = sess.path(f"render_{label}"); shutil.rmtree(out, ignore_errors=True); out.mkdir()
     t = time.perf_counter()
-    subprocess.run([str(UE), str(PROJECT), "/Game/SketchWorld/Maps/Demo", "-game", "-windowed", "-ResX=1280", "-ResY=960", "-WinX=60", "-WinY=60",
-                    "-ForceRes", "-unattended", "-nosound", f"-SketchBaseline={fix}.json", f"-SketchRevision={fix}.json",
-                    "-SketchCaptureView=perspective", f"-SketchCaptureDir={out}", f"-abslog={out / 'capture.log'}"], timeout=180)
+    shaders = ROOT / "runtime/shader_work"
+    window = ["-RenderOffscreen", "-ddc=NoZenLocalFallback", f"-shaderworkingdir={shaders}"] if offscreen else ["-windowed", "-WinX=60", "-WinY=60"]
+    if offscreen:
+        shaders.mkdir(parents=True, exist_ok=True)
+    command = [str(UE), str(PROJECT), "/Game/SketchWorld/Maps/Demo", "-game", *window, "-ResX=1280", "-ResY=960",
+               "-ForceRes", "-unattended", "-nosound", f"-SketchBaseline={fix}.json", f"-SketchRevision={fix}.json",
+               "-SketchCaptureView=perspective", f"-SketchCaptureDir={out}", f"-abslog={out / 'capture.log'}"]
+    if pose:
+        command.append(f"-SketchCapturePose={pose}")
+    env = os.environ.copy()
+    if not env.get("UE-LocalDataCachePath"):
+        cache = ROOT / "runtime/ue_ddc"
+        cache.mkdir(parents=True, exist_ok=True)
+        env["UE-LocalDataCachePath"] = str(cache)
+    print(subprocess.list2cmdline(command), flush=True)
+    process = subprocess.run(command, timeout=180, env=env)
     png = out / "baseline_unreal.png"
+    if process.returncode and not png.exists():
+        raise RuntimeError(f"Unreal capture exited with code {process.returncode}. See {out / 'capture.log'}")
     for _ in range(40):
         if png.exists():
             break
@@ -502,12 +827,12 @@ def render(sess, label):
 
 def editor_status(timeout=3):
     """(reachable, reason): is the SketchWorld Unreal Editor's own MCP server answering (R-15)?"""
-    from unreal_editor import UnrealEditor, EditorUnavailable
+    from unreal_editor import UnrealEditor, EditorUnavailable, URL
     try:
         UnrealEditor(timeout=timeout).call("editor_toolset.toolsets.scene.SceneTools", "get_current_level")
         return True, ""
     except EditorUnavailable:
-        return False, "Unreal Editor is closed (its MCP server on 127.0.0.1:8001 does not answer). Open unreal/SketchWorld/SketchWorld.uproject."
+        return False, f"Unreal Editor did not answer at {URL}. Open unreal/SketchWorld/SketchWorld.uproject."
     except Exception as e:  # editor answered but the tool failed
         return False, f"Unreal Editor MCP error: {str(e)[:160]}"
 
@@ -529,6 +854,22 @@ def editor_show(sess):
              f"eksik {len(r['missing'])}, fazla {len(r['extra'])}, {r['wall_s']} s; görüntü sha256 {cap['sha256'][:12]}",
              verified=r["verified"], summary=s, capture=cap)
     return out, r, cap
+
+
+def editor_transforms(sess, mode='preview', token=None, on_conflict='fail'):
+    from editor_sync import EditorSync, stage_editor_transforms
+    world = world_name(sess)
+    result = stage_editor_transforms(STORE, EditorSync(), world, mode, token, on_conflict)
+    patch = result.get('patch', {})
+    if patch.get('applied'):
+        patch['crossing_checks_after'] = _save_world_crossing_checks(sess, world)
+        sess.log('editor', f"Editor transforms saved as r{patch['new_revision']}", operations=result['operations'])
+    return result
+
+
+def export_scene(sess):
+    scene = STORE.effective(world_name(sess))
+    return f"{world_name(sess)}-r{scene['scene_revision']}.json", {**scene, 'scene_revision': 1, 'base_revision': 0}
 
 
 def play_command(fixture):
@@ -600,7 +941,9 @@ def export_current_playtest(sess):
 
 
 def _route(sess):
-    route = json.loads(sess.path("scene.json").read_text(encoding="utf-8")).get("route_m") or []
+    world = world_name(sess)
+    scene = STORE.effective(world) if world in STORE.list() else _scene(sess)
+    route = scene.get("route_m") or []
     if len(route) < 2:
         raise ToolError("Çizimde kırmızı rota bulunamadı")
     return route
@@ -616,6 +959,7 @@ def start_playtest(sess, level_job=None, controller=None):
     controller = controller or STUDIO_CONTROLLER
     if controller not in TESTERS:
         raise ToolError(f"tester must be one of {TESTERS}")
+    save_crossing_checks(sess, scene, route)
     # R-17: both_jump (learned BC+PPO jump policy + hand-written jump reference); the rule and its numbers are in
     # experiments/rl_product_jump/README.md. MCP run_playtest keeps 'both' as its default.
     job = JOBS.start(world_name(sess), scene["scene_revision"], scene, route, "both_level" if level_job else controller,
@@ -750,6 +1094,9 @@ def record_timeline(sess, revision, job, result):
     p = sess.path("timeline.json"); items = json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
     items = [x for x in items if x["revision"] != revision]
     items.append(dict(revision=revision, job=job, summary=result.get("summary", []), metadata=dict(seed=result["metadata"].get("seed", 0))))
+    items[-1]["obstacles"] = dict(metadata={"scene_sha256": result["metadata"].get("scene_sha256")},
+                                  route=result.get("route", {}),
+                                  results=[{"stalled_at": r["stalled_at"]} for r in result.get("results", []) if r.get("stalled_at")])
     p.write_text(json.dumps(sorted(items, key=lambda x: x["revision"]), indent=2), encoding="utf-8")
     return items
 
@@ -788,12 +1135,127 @@ def record_video(sess):
 
 
 # ---------- 5. revision ----------
+def _drawing_reference(sess, revision):
+    for path in sorted(sess.dir.glob("drawing_reference_*.json"), reverse=True):
+        if int(path.stem.rsplit("_", 1)[1]) <= revision:
+            return json.loads(path.read_text(encoding="utf-8"))
+    return dict(scene=STORE.base(world_name(sess), revision), drawing="drawing.png")
+
+
+def world_drawing(sess, revision):
+    if world_name(sess) in STORE.list():
+        return sess.path(_drawing_reference(sess, revision)["drawing"])
+    return sess.path("drawing.png")
+
+
+def transform_entity(sess, entity_id, geometry, expected_revision):
+    world = world_name(sess)
+    scene = STORE.effective(world)
+    entity = next((e for e in scene["entities"] if e["id"] == entity_id), None)
+    if not entity or entity["type"] not in YAW_TYPES:
+        raise DrawingError("Select a point object such as a house, tent or stall")
+    fields = {"center_m": [float(geometry["x"]), float(geometry["y"]), entity["center_m"][2]]}
+    if "yaw" in geometry:
+        fields["yaw_deg"] = float(geometry["yaw"])
+        fields["size_m"] = [float(geometry[key]) for key in ("length", "width", "height")]
+    return apply_ops(sess, [dict(op="update", id=entity_id, set=fields)], expected_revision=expected_revision,
+                     origin='studio_transform')
+
+
+def undo_revision(sess, expected_revision, target_revision):
+    world = world_name(sess)
+    reference = _drawing_reference(sess, target_revision)
+    result = STORE.revert(world, target_revision, expected_revision)
+    new_revision = result["revision"]
+    write_json(sess.path(f"drawing_reference_{new_revision:04d}.json"), reference)
+    result["crossing_checks_after"] = _save_world_crossing_checks(sess, world)
+    sess.log("revision", f"r{target_revision} geri yüklendi → r{new_revision}")
+    return dict(result, new_revision=new_revision)
+
+
 def plan_revision(sess, img_path, world_m, mode):
     sub = Session(f"{sess.id}_rev"); p, _ = load_drawing(sub, img_path)
     new = interpret(sub, p, world_m, mode)
-    old = STORE.base(world_name(sess))  # drawing vs drawing: an unchanged drawn bridge keeps a size_m user choice (R-20)
-    ops, matches = diff(old, new)
-    prev = STORE.patch(world_name(sess), old["scene_revision"], ops, "preview") if ops else dict(updated=[], created=[], deleted=[])
+    return plan_interpreted_revision(sess, sub, new)
+
+
+def protect_drawn_geometry(ops, history, reference, current):
+    """Make conflicts with a versioned hand edit explicit when the paper is redrawn."""
+    baseline = {e['id']: e for e in reference['entities']}
+    effective = {e['id']: e for e in current['entities']}
+    active = []
+    restored_revision = current['scene_revision']
+    for entry in reversed(history):
+        if entry['revision'] > restored_revision:
+            continue
+        if entry['source'].startswith('revert_world:'):
+            restored_revision = int(entry['source'].split(':', 1)[1])
+        elif entry['source'] in ('editor_transform', 'studio_transform'):
+            active.append(entry)
+    remembered = {}
+    for entry in reversed(active):
+        for edit in entry['operations']:
+            remembered.setdefault(edit['id'], {}).update(edit['set'])
+    protected = {eid: {key: value for key, value in fields.items()
+                       if effective[eid].get(key) == value and baseline[eid].get(key) != value}
+                 for eid, fields in remembered.items() if eid in baseline and eid in effective}
+    kept_ops, conflicts = [], []
+    for op in ops:
+        fields = protected.get(op.get('id'), {})
+        if fields and op['op'] == 'delete':
+            conflicts.append(dict(entity=op['id'], property='*', user_value=fields, patch_value='deleted'))
+            continue
+        if fields and op['op'] == 'update':
+            changes = dict(op['set'])
+            unset = list(op.get('unset', []))
+            for key, value in fields.items():
+                if key in changes and changes[key] != value:
+                    conflicts.append(dict(entity=op['id'], property=key, user_value=value, patch_value=changes.pop(key)))
+                elif key in unset:
+                    unset.remove(key)
+                    conflicts.append(dict(entity=op['id'], property=key, user_value=value, patch_value=None))
+            if changes or unset:
+                kept_ops.append(dict(op='update', id=op['id'], set=changes, **({'unset': unset} if unset else {})))
+            continue
+        kept_ops.append(op)
+    return kept_ops, conflicts, {eid: {key: 'manual transform' for key in fields} for eid, fields in protected.items() if fields}
+
+
+def plan_interpreted_revision(sess, sub, new):
+    world = world_name(sess)
+    current = STORE.effective(world)
+    revision = current["scene_revision"]
+    old = _drawing_reference(sess, revision)["scene"]
+    old = {**old, 'entities': [e for e in old['entities'] if e['type'] not in GAMEPLAY_SYMBOLS]}
+    new = retain_type_corrections(old, new)
+    saved_route = sess.path('manual_route.json')
+    if saved_route.is_file() and current.get('route_m') == json.loads(saved_route.read_text(encoding='utf-8')):
+        try:
+            validate_route(new.get('route_m', []), new)
+        except ToolError:
+            new = {**new, 'route_m': current['route_m']}
+    ids = {e["id"] for e in current["entities"]}
+    ops, matches = diff(old, new, reserved_ids=ids)
+    retained_ops, geometry_conflicts, transformed = protect_drawn_geometry(ops, STORE.history(world), old, current)
+    preserved = STORE.inspect(world)['user_override_sources']
+    for entity, fields in transformed.items():
+        preserved.setdefault(entity, {}).update(fields)
+    prev = STORE.patch(world, revision, ops, "preview") if ops else dict(updated=[], created=[], deleted=[])
+    prior = {e["id"]: dict(e) for e in old["entities"]}
+    next_reference = dict(old)
+    for op in ops:
+        if op["op"] == "world":
+            next_reference.update(op["set"])
+        elif op["op"] == "delete":
+            prior.pop(op["id"], None)
+        elif op["op"] == "add":
+            prior[op["entity"]["id"]] = op["entity"]
+        else:
+            entity = prior[op["id"]]
+            entity.update(op["set"])
+            for field in op.get("unset", []):
+                entity.pop(field, None)
+    next_reference["entities"] = list(prior.values())
     finite = lambda m: {**m, "margin": None if math.isinf(m["margin"]) else m["margin"]}  # strict JSON: no Infinity
     matches = [finite(m) for m in matches]
     ambiguous = [m for m in matches if m["ambiguous"]]  # R-14: the user confirms these identities
@@ -805,11 +1267,20 @@ def plan_revision(sess, img_path, world_m, mode):
         for m in reshaped:
             add_reason(by_id[m["new_extraction_id"]], f"shape changed since the previous revision: {m['shape_change']} (R-12/R-13)")
         sub.path("scene.json").write_text(json.dumps(new, indent=2, ensure_ascii=False), encoding="utf-8")
-    sess.path("revision_plan.json").write_text(json.dumps(dict(ops=ops, matches=matches, ambiguous=ambiguous, reshaped=reshaped, expected=old["scene_revision"],
-                                                               conflicts=prev.get("conflicts", []),
-                                                               preserved=STORE.inspect(world_name(sess))["user_override_sources"]), indent=2),
-                                               encoding="utf-8")
-    shutil.copy(sub.path("overlay.png"), sess.path("revision_overlay.png"))
+    drawing_name = f"revision_candidate_r{revision}.png"
+    shutil.copyfile(sub.path("drawing.png"), sess.path(drawing_name))
+    write_json(sess.path("revision_plan.json"), dict(ops=ops, matches=matches, ambiguous=ambiguous, reshaped=reshaped,
+               expected=revision, conflicts=prev.get("conflicts", []) + geometry_conflicts, preserved=preserved,
+               geometry_conflicts=geometry_conflicts, retained_ops=retained_ops,
+               water_pending=bool(new.get("water_needs_confirmation")),
+               reference=dict(scene=next_reference, drawing=drawing_name)))
+    updated_ids = {o["id"] for o in ops if o["op"] == "update"} | {o["entity"]["id"] for o in ops if o["op"] == "add"}
+    deleted_ids = {o["id"] for o in ops if o["op"] == "delete"}
+    route_changed = any(o["op"] == "world" and "route_m" in o["set"] for o in ops)
+    marked = {**new, "entities": [e for e in next_reference["entities"] if e["id"] in updated_ids]
+              + [e for e in old["entities"] if e["id"] in deleted_ids],
+              "route_m": new.get("route_m", []) if route_changed else []}
+    overlay(cv2.imread(str(sub.path("drawing.png"))), marked, sess.path("revision_overlay.png"))
     amb = f"; belirsiz eşleşme: {', '.join(m['new_extraction_id'] + '→' + m['old_id'] for m in ambiguous)}" if ambiguous else ""
     sess.log("revision", f"İkinci çizim karşılaştırıldı: {len(ops)} değişiklik{amb}", ops=ops, ambiguous=ambiguous)
     return ops, prev
@@ -820,13 +1291,28 @@ def revision_plan(sess):
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
+def confirm_revision_water(sess, river_geometry):
+    sub = Session(f"{sess.id}_rev")
+    confirm_water(sub, river_geometry)
+    return plan_interpreted_revision(sess, sub, _scene(sub))
+
+
 def apply_revision(sess, on_conflict="fail"):
     plan = json.loads(sess.path("revision_plan.json").read_text(encoding="utf-8"))
-    if not plan["ops"]:  # the same world drawn again (e.g. R-20: an extension kept as a user choice): nothing to patch
+    if plan.get("water_pending"):
+        raise DrawingError("Confirm the river before applying the drawing revision")
+    if plan.get('geometry_conflicts') and on_conflict == 'fail':
+        raise DrawingError('Choose whether to keep the manual transform or use the new drawing.')
+    ops = plan.get('retained_ops', plan['ops']) if on_conflict == 'keep_user' else plan['ops']
+    if not ops:  # the same world drawn again (e.g. R-20: an extension kept as a user choice): nothing to patch
         sess.log("revision", f"Yama gerekmedi: çizimde değişiklik yok, r{plan['expected']} ve seçimlerin aynen kaldı")
         return dict(applied=False, no_change=True, new_revision=plan["expected"], conflicts=[],
                     reason="No changes: both drawings describe the same world.")
-    r = STORE.patch(world_name(sess), plan["expected"], plan["ops"], "apply", on_conflict)
+    r = STORE.patch(world_name(sess), plan["expected"], ops, "apply", on_conflict)
+    if r["applied"]:
+        if "reference" in plan:
+            write_json(sess.path(f"drawing_reference_{r['new_revision']:04d}.json"), plan["reference"])
+        r["crossing_checks_after"] = _save_world_crossing_checks(sess, world_name(sess))
     sess.log("revision", f"Yama {'uygulandı' if r['applied'] else 'uygulanmadı'} → r{r.get('new_revision')}", result={k: r.get(k) for k in ("applied", "reason", "conflicts")})
     return r
 
@@ -842,14 +1328,64 @@ def suggest_bridge_fix(sess):
     return [], None
 
 
+def obstacle_repairs(sess, scene):
+    path = sess.path("timeline.json")
+    if not path.exists():
+        return []
+    entries = json.loads(path.read_text(encoding="utf-8"))
+    record = next((e.get("obstacles") for e in entries if e["revision"] == scene["scene_revision"]), None)
+    return rock_repairs(scene, record) if record and record["results"] else []
+
+
+def preview_crossing_repairs(sess):
+    world = world_name(sess)
+    scene = STORE.effective(world)
+    revision = scene["scene_revision"]
+    drawing = cv2.imread(str(world_drawing(sess, revision)))
+    options = []
+    for i, choice in enumerate([*crossing_repairs(scene), *obstacle_repairs(sess, scene)]):
+        candidate = choice.pop("scene")
+        preview = STORE.patch(world, revision, choice["operations"], "preview")
+        if preview.get("reason"):
+            continue
+        entity_id = choice.get("bridge") or choice["entity"]
+        path = sess.path(f"crossing_r{revision}_{i}.png")
+        before = sess.path(f"crossing_r{revision}_{i}_before.png")
+        overlay(drawing, scene, before, entity_id, stall=choice.get("marker"))
+        overlay(drawing, candidate, path, entity_id)
+        options.append(dict(**choice, preview=path.name, original=before.name,
+                            bridge_length_m=next((e["size_m"][0] for e in candidate["entities"] if e["id"] == choice.get("bridge")), None)))
+    write_json(sess.path("crossing_repair_plan.json"),
+               dict(revision=revision, scene_sha256=scene_sha256(scene), options=options))
+    return options
+
+
+def apply_crossing_repair(sess, kind):
+    path = sess.path("crossing_repair_plan.json")
+    if not path.is_file():
+        raise ToolError("Open a route repair preview first")
+    plan = json.loads(path.read_text(encoding="utf-8"))
+    choice = next((option for option in plan["options"] if option["kind"] == kind), None)
+    if choice is None:
+        raise ToolError("Select a proposed repair first")
+    world = world_name(sess)
+    if scene_sha256(STORE.effective(world)) != plan["scene_sha256"]:
+        raise ToolError("World changed. Open a fresh route repair preview.")
+    return apply_ops(sess, choice["operations"], expected_revision=plan["revision"])
+
+
 def mcp_fix_call(sess, ops):
     """The same fix as a sketch-world MCP call, for the Kiro agent to run (the Studio cannot drive the agent)."""
     return (f"apply_scene_patch(world=\"{world_name(sess)}\", expected_revision={STORE.revision(world_name(sess))}, "
             f"operations={json.dumps(ops)}, mode=\"preview\")")
 
 
-def apply_ops(sess, ops):
-    rev = STORE.revision(world_name(sess)); r = STORE.patch(world_name(sess), rev, ops, "apply")
+def apply_ops(sess, ops, *, expected_revision=None, origin='apply_scene_patch'):
+    world = world_name(sess)
+    rev = STORE.revision(world) if expected_revision is None else expected_revision
+    r = STORE.patch(world, rev, ops, "apply", origin=origin)
+    if r["applied"]:
+        r["crossing_checks_after"] = _save_world_crossing_checks(sess, world)
     sess.log("patch", f"Düzeltme {'uygulandı' if r['applied'] else 'uygulanmadı'} → r{r.get('new_revision')}", ops=ops)
     return r
 

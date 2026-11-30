@@ -47,6 +47,12 @@ experiments/training_timelapse/artifacts/**/engine*.log
 experiments/race_tester/artifacts/frames/
 experiments/race_tester/artifacts/engine*.log
 experiments/demo_clips/artifacts/raw/
+experiments/demo_clips/artifacts/featured/*/frames/
+experiments/demo_clips/artifacts/featured/*/engine*.log
+experiments/demo_clips/artifacts/cinematic/captures/*/frames/
+experiments/demo_clips/artifacts/cinematic/captures/*/engine*.log
+experiments/demo_clips/artifacts/lab-cut/captures/*/frames/
+experiments/demo_clips/artifacts/lab-cut/captures/*/engine*.log
 
 # studio sessions write their scenes here at runtime
 unreal/SketchWorld/Content/Scenes/studio_*.json

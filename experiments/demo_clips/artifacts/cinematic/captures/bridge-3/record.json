@@ -1,0 +1,13 @@
+{
+  "world": "drawing_rev_b",
+  "revision": 3,
+  "controller": "ppo",
+  "result": "success",
+  "simulation_s": 10.0,
+  "frames": 663,
+  "fps": 60,
+  "wall_s": 91.6,
+  "engine_crashes_before_success": [],
+  "video": "experiments\\demo_clips\\artifacts\\cinematic\\captures\\bridge-3\\bridge-3.mp4",
+  "note": "60 Hz rendered run with the same frozen controller and action duration as the benchmark"
+}

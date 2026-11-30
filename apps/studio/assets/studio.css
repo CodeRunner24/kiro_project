@@ -70,6 +70,24 @@ body { background-color: #EEF2E6; }
 /* screens 2-4: big media in the brass frame | one card */
 .b-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; align-items: start; }
 .mediacol { min-width: 0; }
+.map-test-grid { grid-template-columns: minmax(0, 1fr) minmax(240px, 310px); }
+.map-test-grid .scene-map img { max-height: none; }
+.map-test-sidebar { display: grid; gap: 14px; min-width: 0; }
+.map-tests { display: grid; gap: 10px; }
+.map-test-card { display: grid; gap: 6px; padding: 9px; border: 1px solid #a79e85; border-radius: 7px; }
+.map-test-card[data-test-status="pass"] { border-color: #527345; }
+.map-test-card[data-test-status="fail"] { border-color: #ba4940; }
+.map-tests label { display: grid; gap: 4px; font-size: .78rem; }
+@media (max-width: 1040px) { .map-test-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1280px) {
+  .demo-preset .m-root { grid-template-columns: minmax(0, 1fr); }
+  .demo-preset .m-left { display: none; }
+  .demo-preset .m-main { min-width: 0; }
+}
+@media (max-width: 620px) {
+  .demo-preset .m-main { padding: 12px; }
+  .demo-preset .b-grid, .demo-preset .b-start { grid-template-columns: minmax(0, 1fr); }
+}
 .media-frame img { max-height: 500px; object-fit: contain; background: #fff; cursor: zoom-in; }
 .media-frame video { max-height: 500px; }
 .sidecard { display: flex; flex-direction: column; gap: 8px; }
@@ -117,3 +135,23 @@ body { background-color: #EEF2E6; }
 .figure img { display: block; width: 100%; }
 /* Fallback if a Reflex version ignores show_built_with_reflex=False */
 a[href*="reflex.dev"][style*="position: fixed"], .built-with-reflex { display: none !important; }
+.scene-map { position: relative; width: 100%; }
+.scene-map[data-route-edit]:not([data-route-edit=""]) { cursor: crosshair; }
+.route-draft-point { position: absolute; width: 12px; height: 12px; border: 2px solid white; border-radius: 50%; background: #be1143; transform: translate(-50%, -50%); pointer-events: none; }
+.scene-map img { width: 100%; height: auto; display: block; }
+.scene-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #382d25;
+  box-shadow: 0 0 0 1px #382d25;
+  cursor: pointer;
+}
+.scene-marker[data-movable="1"] { cursor: grab; touch-action: none; }
+.scene-marker[data-movable="1"]:active { cursor: grabbing; }
+.scene-marker:hover, .scene-marker.selected, .scene-marker:focus-visible { background: #e1a43a; }
+.transform-field { display: grid; gap: 4px; font-size: 0.75rem; }

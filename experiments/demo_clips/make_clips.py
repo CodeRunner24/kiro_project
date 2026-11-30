@@ -1,4 +1,4 @@
-"""Assemble an English-captioned draft from measured Sketch World runs."""
+"""Rebuild the archived, longer silent cut from measured Sketch World runs."""
 
 from html import escape
 import base64
@@ -58,7 +58,7 @@ def shots():
     drawing = EXP / "report_drawing_2/artifacts/drawing.png"
     live = OUT / "studio_live.json"
     studio = doc(live) if live.is_file() else None
-    yield "drawing", drawing, 5, "Sketch World | Drawing 2, made by code", []
+    yield "drawing", drawing, 5, "Sketch World | From a drawing to a playable Unreal level (code-drawn example)", []
     if studio:
         yield "world_lightning", OUT / studio["file"], 1.6, "Build the world | Live Studio capture", [studio["job_ids"][0]], 1.4
     yield "paper_r1", paper / "render_r1.png", 5, "Fast CV to Unreal | Drawing 2, revision 1", [paper_run["steps"]["playtest_r1"]["job_id"]]
@@ -69,7 +69,7 @@ def shots():
         yield theme_id, theme / f"{theme_id}.png", 5, caption, [renders[theme_id]["scene_sha256"]]
     yield "ghosts_r2", ROOT / r2["video"], 12.2, f"Short bridge | PPO replay: {r2['label']}", [r2["job"]]
     yield "ghosts_r3", ROOT / r3["video"], 12.2, f"Extended bridge | PPO replay: {r3['label']}", [r3["job"]]
-    yield "training", ROOT / train["video"], train["video_duration_s"], "Checkpoint time-lapse | One gap-bridge fixture", [train["scene_sha256"]]
+    yield "training", ROOT / train["video"], 24, "Checkpoint time-lapse | One gap-bridge fixture (sped up)", [train["scene_sha256"]]
     yield "race", race / "race_smoke.mp4", 6, (
         f"Scripted walk probe {race_run['player_s']} s | Recorded PPO ghost {race_run['ghost_s']} s"), [race_run["job"]], 5.8
     if studio:
@@ -103,7 +103,7 @@ def render_shot(shot, scratch):
     key, source, seconds, caption, ids, *clip_start = shot
     is_still = source.suffix.lower() == ".png"
     lead = clip_start[0] if clip_start else (0.35 if key == "studio" else 0)
-    speed = min(1, seconds / (duration(source) - lead)) if key == "studio" else 1
+    speed = min(1, seconds / (duration(source) - lead)) if key in {"studio", "training"} else 1
     (scratch / "caption.txt").write_text(caption, encoding="utf-8")
     filters = (f"setpts={speed}*PTS,scale=1280:654:force_original_aspect_ratio=decrease:force_divisible_by=2,"
                "pad=1280:720:(ow-iw)/2:(654-ih)/2,setsar=1,fps=30,"
@@ -130,7 +130,7 @@ def main():
             clips.append(render_shot(shot, scratch))
         manifest = OUT / "concat.txt"
         manifest.write_text("".join(f"file '{clip['file']}'\n" for clip in clips), encoding="utf-8")
-        draft = OUT / "submission_draft.mp4"
+        draft = OUT / "legacy_draft.mp4"
         try:
             ffmpeg(["-f", "concat", "-safe", "0", "-i", str(manifest), "-c", "copy", "-movflags", "+faststart", str(draft)], scratch)
         finally:
@@ -138,7 +138,7 @@ def main():
         total = duration(draft)
         if total >= 180:
             raise RuntimeError(f"Draft is {total:.2f} s; required under 180 s")
-        (OUT / "clips.json").write_text(json.dumps({"draft": draft.name, "duration_s": total, "audio": "none", "clips": clips},
+        (OUT / "legacy_clips.json").write_text(json.dumps({"draft": draft.name, "duration_s": total, "audio": "none", "clips": clips},
                                                   indent=2) + "\n", encoding="utf-8")
         rows = []
         sheet = Image.new("RGB", (960, 180 * ((len(clips) + 2) // 3)), "white")
@@ -151,8 +151,8 @@ def main():
             rows.append(f'<figure><img src="data:image/jpeg;base64,{data}" alt=""><figcaption>'
                         f'{escape(clip["label"])} · {clip["duration_s"]:.2f} s<br>'
                         f'<small>{escape(", ".join(clip["run_ids"]))}</small></figcaption></figure>')
-        sheet.save(OUT / "contact_sheet.png")
-    (HERE / "RESULTS.html").write_text(
+        sheet.save(OUT / "legacy_contact_sheet.png")
+    (OUT / "legacy_results.html").write_text(
         '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
         '<title>Sketch World video draft</title><style>body{font:1rem system-ui;margin:2rem;color:#223322}'
         'main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem}'

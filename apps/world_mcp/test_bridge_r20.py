@@ -3,13 +3,39 @@ import math
 import tempfile
 import unittest
 
-from world_store import WorldStore, ToolError, bridge_checks, BANK_MARGIN_M, MIN_ACROSS_COS
+from world_store import WorldStore, ToolError, bridge_checks, route_crossing_checks, BANK_MARGIN_M, MIN_ACROSS_COS
 
 RIVER = dict(op="update", id="river_1", set=dict(size_m=[13.0, 75.0, 0.2]))
 
 
 def bridge(store, world="demo"):
     return next(e for e in store.effective(world)["entities"] if e["id"] == "bridge_1")
+
+
+class RouteCrossingTests(unittest.TestCase):
+    def test_bank_to_bank_deck_can_miss_route(self):
+        river = dict(id="river_1", type="river", center_m=[25, 15, 0], size_m=[10, 30, .2])
+        deck = dict(id="bridge_1", type="bridge", center_m=[25, 13, 0], size_m=[14, 3, .4])
+        route = [[2, 10], [48, 10]]
+        (miss,) = route_crossing_checks([river, deck], route)
+        self.assertTrue(miss["bridges"][0]["reaches_both_banks"])
+        self.assertTrue(miss["bridges"][0]["leaves_deck_side"])
+        self.assertEqual(miss["bridges"][0]["unsupported_route_m"], 10)
+        self.assertFalse(miss["supported"])
+        deck["center_m"][1] = 10
+        (covered,) = route_crossing_checks([river, deck], route)
+        self.assertTrue(covered["supported"])
+        self.assertEqual(covered["bridges"][0]["unsupported_route_m"], 0)
+
+    def test_two_crossings_can_use_separate_bridges(self):
+        river = dict(id="river_1", type="river", center_m=[25, 15, 0], size_m=[10, 30, .2],
+                     path_m=[[24, 0], [25, 10], [25, 20], [26, 30]], width_m=10)
+        decks = [dict(id=f"bridge_{y}", type="bridge", center_m=[25, y, 0], size_m=[14, 3, .4])
+                 for y in (10, 20)]
+        route = [[2, 10], [48, 10], [48, 20], [2, 20]]
+        crossings = route_crossing_checks([river, *decks], route)
+        self.assertEqual([c["water_route_m"] for c in crossings], [10, 10])
+        self.assertTrue(all(c["supported"] for c in crossings))
 
 
 class BridgeRuleTests(unittest.TestCase):

@@ -27,8 +27,9 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.patches import Rectangle, Ellipse, Polygon  # noqa: E402
 
 sys.path.insert(0, str(HERE))
-from world_store import write_json, river_x_at, river_bank_polygon  # noqa: E402
+from world_store import write_json, river_x_at, river_bank_polygon, scene_sha256  # noqa: E402
 from playtest_summary import aggregate, fall_point  # noqa: E402
+from route_obstacles import stalled_at_obstacle  # noqa: E402
 
 POLICY = ROOT / "experiments/rl_sensor/artifacts/policy.zip"
 POLICY_JUMP = ROOT / "experiments/rl_worlds/artifacts/jump_bc/policy_bc_ppo.zip"  # R-17: BC + PPO jump policy (frozen)
@@ -163,6 +164,13 @@ def plot(folder, scene, request, results):
     falls = [r["fall_point"]["last_support_m"] for r in results if r.get("fall_point") and r["fall_point"]["last_support_m"]]
     if falls:  # R-17 report v2: last support position before each fall
         ax.scatter(*np.array(falls).T, color="#d62020", s=110, marker="x", linewidths=3, label=f"fall point ({len(falls)})", zorder=7)
+    stalls = [r["stalled_at"]["position_m"] for r in results if r.get("stalled_at")]
+    if stalls:
+        ax.scatter(*np.array(stalls).T, color="#ce7014", s=130, marker="X", label=f"observed obstacle ({len(stalls)})", zorder=7)
+    missed = next((r["missed_checkpoint"] for r in results if r.get("missed_checkpoint")), None)
+    if missed:
+        ax.scatter(*missed["position_m"], color="#d62020", s=145, marker="x", linewidths=3,
+                   label=f"missed {missed['id']}", zorder=8)
     runs = f", {len(results) // max(len(names), 1)} runs per controller, seed {request.get('seed', 0)}" if many else ""
     ax.set(xlim=(0, W), ylim=(H, 0), xlabel="X (m)", ylabel="Y (m)",
            title=f"{request['world']} r{request['world_revision']} — recorded Unreal movement{runs}")
@@ -186,7 +194,16 @@ def main(folder):
     try:
         req = json.loads((folder / "request.json").read_text(encoding="utf-8"))
         scene = req["scene"]
-        scene_json = json.dumps(scene, separators=(",", ":"))
+        case = req.get("map_test")
+        runtime_scene, marker = scene, None
+        if case is not None:
+            checkpoint = case.get("checkpoint_id")
+            marker = next((e for e in scene["entities"] if e["id"] == checkpoint), None)
+            # Authored checkpoints are trigger-only actors. Scope them per test instead of changing
+            # the saved scene or requiring unrelated triggers in the Unreal checkpoint counter.
+            runtime_scene = {**scene, "entities": [e for e in scene["entities"]
+                                                   if e["type"] != "checkpoint" or e["id"] == checkpoint]}
+        scene_json = json.dumps(runtime_scene, separators=(",", ":"))
         policy_hash = hashlib.sha256(POLICY.read_bytes()).hexdigest()
         controllers = expand_controllers(req["controller"])
         jump_hash = hashlib.sha256(POLICY_JUMP.read_bytes()).hexdigest() if "ppo_jump" in controllers else None
@@ -203,6 +220,7 @@ def main(folder):
         transport = UnrealTransport(output_dir=folder); cancel()
         env = InlineSceneEnv(transport, np.array(req["points_m"]), np.array(req["waypoints_m"]), scene_json)
         flag = env.transport = JumpFlag(transport)
+        required_markers = sum(e['type'] == 'checkpoint' for e in runtime_scene['entities'])
         plan = req.get("run_plan") or [dict(run=0, seed=0, jitter_m=[0.0, 0.0], start_m=req["points_m"][0], draws=0)]
         trials = [(c, p) for c in controllers for p in plan]
         for k, (controller, run) in enumerate(trials):
@@ -225,16 +243,26 @@ def main(folder):
                 if done or truncated:
                     break
             last = env.trace[-1]["position"]
+            authored_reached = env.trace[-1].get('authored_checkpoints', 0)
+            if required_markers and 'authored_checkpoints' not in env.trace[-1]:
+                raise RuntimeError('The Unreal build does not report authored checkpoint triggers.')
+            outcome = 'missed_checkpoint' if info['success'] and authored_reached < required_markers else info['result']
             flag.jump = None
+            case_result = {}
+            if marker and outcome == "missed_checkpoint":
+                case_result["missed_checkpoint"] = dict(id=marker["id"], position_m=marker["center_m"][:2])
             results.append(dict(controller=controller, controller_kind=KINDS[controller],
                                 run=run["run"], seed=run["seed"], jitter_m=run["jitter_m"], start_m=run["start_m"],
                                 fall_point=fall_point(env.trace, scene) if info["fell"] else None,
-                                result=info["result"], jumps=jumps, success=info["success"], fell=info["fell"],
+                                stalled_at=stalled_at_obstacle(env.trace) if info["result"] == "timeout" else None,
+                                result=outcome, jumps=jumps, success=outcome == 'success', fell=info["fell"],
+                                authored_checkpoints=authored_reached, required_authored_checkpoints=required_markers,
+                                collected_items=env.trace[-1].get('collected_items', 0),
                                 checkpoints_reached=info["checkpoints"], total_checkpoints=len(env.waypoints) - 1,
                                 simulation_s=round(info["simulation_s"], 3), actions=info["steps"],
                                 mean_deviation_m=round(info["mean_deviation_m"], 3), final_position_m=[round(v, 3) for v in last],
                                 floor_sequence=floor_sequence(env.trace), bridge_crossings=bridge_crossings(env.trace, scene),
-                                trace=env.trace))
+                                trace=env.trace, **case_result))
         status("finishing", "Writing results", progress=1)
         transport.close(); transport = None
         if hashlib.sha256(POLICY.read_bytes()).hexdigest() != policy_hash or (
@@ -248,8 +276,10 @@ def main(folder):
                     note="A failed run is evidence about this controller in this scene, not proof the route is impossible.")
         meta.update(runs=len(plan), seed=req.get("seed", 0), jitter_radius_m=req.get("jitter_radius_m", 0.0),
                     yaw_jitter=req.get("yaw_jitter"), rate_wording="report rates as 'k/N runs, seed s' for this world and route only")
+        if case is not None:
+            meta.update(map_test=case, run_plan=plan, runtime_scene_sha256=scene_sha256(runtime_scene))
         summary = aggregate(results, meta["seed"])
-        write_json(folder / "result.json", dict(metadata=meta, route=dict(points_m=req["points_m"], length_m=req["length_m"]),
+        write_json(folder / "result.json", dict(metadata=meta, route=dict(points_m=req["points_m"], length_m=req["length_m"], input_m=req["route_input_m"]),
                                                 summary=summary, results=results))
         plot(folder, scene, req, results)
         status("completed", "Playtest completed", progress=1,

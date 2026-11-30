@@ -59,13 +59,20 @@ bool FSketchSceneParser::Parse(const FString& Json, FSketchSceneDefinition& Out,
     { Error=TEXT("Require entities array with at most 100 entities"); return false; }
     const TSet<FString> Types={TEXT("terrain"),TEXT("river"),TEXT("house"),TEXT("bridge"),TEXT("forest"),TEXT("road"),TEXT("rock"),TEXT("fence"),TEXT("lake"),TEXT("tower"),TEXT("hill"),
         // R-19b: ground regions (visual layer on the terrain) and point props
-        TEXT("meadow"),TEXT("field"),TEXT("sand"),TEXT("windmill"),TEXT("watermill"),TEXT("well"),TEXT("campfire"),TEXT("tent"),TEXT("lamp"),TEXT("stall")};
+        TEXT("meadow"),TEXT("field"),TEXT("sand"),TEXT("windmill"),TEXT("watermill"),TEXT("well"),TEXT("campfire"),TEXT("tent"),TEXT("lamp"),TEXT("stall"),
+        TEXT("checkpoint"),TEXT("collectible")};
     // R-19b: fixed per-type look variants. Absent = default look.
     // R-32: 'haunted' (Kiroween) on terrain/meadow and forest.
     const TArray<FString> Ground={TEXT("lawn"),TEXT("meadow_flowers"),TEXT("dry_grass"),TEXT("autumn"),TEXT("haunted")};
     const TMap<FString,TArray<FString>> Variants={{TEXT("terrain"),Ground},{TEXT("meadow"),Ground},
-        {TEXT("forest"),{TEXT("oak"),TEXT("pine"),TEXT("autumn"),TEXT("mixed"),TEXT("haunted")}},{TEXT("house"),{TEXT("wood"),TEXT("stone"),TEXT("brick")}},
-        {TEXT("bridge"),{TEXT("wood"),TEXT("stone")}},{TEXT("road"),{TEXT("dirt"),TEXT("cobble")}},{TEXT("tower"),{TEXT("stone_square"),TEXT("hexagon")}}};
+        {TEXT("forest"),{TEXT("oak"),TEXT("pine"),TEXT("autumn"),TEXT("mixed"),TEXT("haunted")}},
+        {TEXT("house"),{TEXT("wood"),TEXT("stone"),TEXT("brick"),TEXT("timber_gable"),TEXT("stone_gable")}},
+        {TEXT("bridge"),{TEXT("wood"),TEXT("stone")}},{TEXT("road"),{TEXT("dirt"),TEXT("cobble")}},
+        {TEXT("tower"),{TEXT("stone_square"),TEXT("hexagon")}},{TEXT("rock"),{TEXT("round"),TEXT("slab")}},
+        {TEXT("stall"),{TEXT("red_awning"),TEXT("green_awning"),TEXT("open_counter")}},
+        {TEXT("tent"),{TEXT("closed"),TEXT("open"),TEXT("compact")}}};
+    const TSet<FString> YawTypes={TEXT("house"),TEXT("bridge"),TEXT("tower"),TEXT("rock"),TEXT("stall"),TEXT("tent"),
+        TEXT("well"),TEXT("campfire"),TEXT("lamp"),TEXT("windmill"),TEXT("watermill")};
     const TSet<FString> Materials={TEXT("grass"),TEXT("water"),TEXT("brick"),TEXT("wood"),TEXT("mud"),TEXT("stone")};
     TSet<FString> Ids;
     int32 Terrains=0, Rivers=0;
@@ -83,8 +90,8 @@ bool FSketchSceneParser::Parse(const FString& Json, FSketchSceneDefinition& Out,
         double Yaw=0;
         if (Obj->TryGetNumberField(TEXT("yaw_deg"),Yaw))
         {
-            if (!FMath::IsFinite(Yaw) || FMath::Abs(Yaw)>180 || !(E.Type==TEXT("house") || E.Type==TEXT("bridge") || E.Type==TEXT("tower") || E.Type==TEXT("rock")))
-            { Error=TEXT("yaw_deg must be -180..180 and only on house/bridge/tower/rock"); return false; }
+            if (!FMath::IsFinite(Yaw) || FMath::Abs(Yaw)>180 || !YawTypes.Contains(E.Type))
+            { Error=TEXT("yaw_deg must be -180..180 and belong to a rotatable entity"); return false; }
             E.YawDeg=Yaw;
         }
         // Rotated footprint half extents for the world-bounds check.
@@ -208,14 +215,18 @@ bool FSketchSceneParser::Parse(const FString& Json, FSketchSceneDefinition& Out,
         { Error=TEXT("time_of_day must be day or night"); return false; }
         S.TimeOfDay=T->AsString();
     }
-    if (Terrains!=1 || Rivers!=1) { Error=TEXT("MVP requires one terrain and one straight river"); return false; }
+    if (Terrains!=1 || Rivers>1) { Error=TEXT("Require exactly one terrain and at most one river"); return false; }
     const auto& Terrain=*S.Entities.FindByPredicate([](const auto& E){return E.Type==TEXT("terrain");});
-    const auto& River=*S.Entities.FindByPredicate([](const auto& E){return E.Type==TEXT("river");});
     if (!FMath::IsNearlyEqual(Terrain.SizeM.X,World.X) || !FMath::IsNearlyEqual(Terrain.SizeM.Y,World.Y) ||
         !FMath::IsNearlyEqual(Terrain.CenterM.X,World.X/2) || !FMath::IsNearlyEqual(Terrain.CenterM.Y,World.Y/2) ||
-        !FMath::IsNearlyZero(Terrain.CenterM.Z) || !FMath::IsNearlyZero(River.CenterM.Z) ||
-        !FMath::IsNearlyEqual(River.SizeM.Y,World.Y) || !FMath::IsNearlyEqual(River.CenterM.Y,World.Y/2) ||
-        River.CenterM.X-River.SizeM.X/2<=0 || River.CenterM.X+River.SizeM.X/2>=World.X)
-    { Error=TEXT("MVP terrain must match bounds at z=0; river must cross full Y extent at z=0 with two land banks"); return false; }
+        !FMath::IsNearlyZero(Terrain.CenterM.Z))
+    { Error=TEXT("Terrain must match world bounds at z=0"); return false; }
+    if (const auto* River=S.Entities.FindByPredicate([](const auto& E){return E.Type==TEXT("river");}))
+    {
+        if (!FMath::IsNearlyZero(River->CenterM.Z) || !FMath::IsNearlyEqual(River->SizeM.Y,World.Y) ||
+            !FMath::IsNearlyEqual(River->CenterM.Y,World.Y/2) ||
+            River->CenterM.X-River->SizeM.X/2<=0 || River->CenterM.X+River->SizeM.X/2>=World.X)
+        { Error=TEXT("River must cross full Y extent at z=0 with two land banks"); return false; }
+    }
     Out=MoveTemp(S); Error.Reset(); return true;
 }

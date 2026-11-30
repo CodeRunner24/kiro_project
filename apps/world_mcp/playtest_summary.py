@@ -75,6 +75,7 @@ def aggregate(rows, seed):
         n, k = len(g), len(ok)
         out.append(dict(controller=c, controller_kind=g[0]["controller_kind"], runs=n, successes=k,
                         falls=sum(r["result"] == "fall" for r in g), timeouts=sum(r["result"] == "timeout" for r in g),
+                        missed_checkpoints=sum(r["result"] == "missed_checkpoint" for r in g),
                         success_rate=round(k / n, 4) if n else None, label=f"{k}/{n} runs, seed {seed}",
                         success_sim_s=dict(median=round(statistics.median(ok), 3), min=min(ok), max=max(ok)) if ok else None,
                         jumps=sum(r.get("jumps", 0) for r in g),

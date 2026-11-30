@@ -2,6 +2,10 @@
 
 The whole product in one app (R-18, R-29): drawing → interpretation (Gemma scale note, CV or hybrid SAM 3.1 + Gemma geometry) → your choices and confirmations (R-19c) → versioned world → real Unreal render, live Unreal Editor view, "Play it yourself" → real RL playtest (learned PPO + hand-written reference, walking or jumping tester) → second drawing → patch → fix → re-test. English by default, with an EN/TR toggle in the header. The lab notebook (in Lab notes) logs every real step (its entries are in Turkish).
 
+Worlds can have continuous dry terrain and branching brown roads. If interpretation leaves the river unresolved, confirm the river on the drawing or revision screen. After building a world, drag a point object on the drawing to move it. In Lab notes, use its inspector to enter a position, rotation and dimensions. Undo restores a previous world as a new revision. A redraw compares against the previous drawing so it preserves earlier edits to objects whose drawn geometry is stable.
+
+When the red route crosses unsupported water, open the repair preview before playtest. Options can align and extend the drawn bridge, connect the route to an existing bridge, or add a bridge at the crossing. Approving an option creates a revision that can be playtested or undone. A red line interrupted by a deck or another mark is flagged as a disconnected route.
+
 ```powershell
 ./apps/studio/start.ps1               # http://localhost:3017
 python apps/studio/validate_ui6.py    # R-29: full loop EN/TR + the fall -> fix -> re-test loop, monster-lab checks (STUDIO_VALIDATION_OUT, default validation/ui6/)

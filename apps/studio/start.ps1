@@ -1,11 +1,31 @@
-﻿# Sketch World Studio on http://localhost:3017 (does not touch other Reflex apps on 3000/8000).
+﻿param(
+    [ValidateRange(1,65535)][int]$Port = 3017,
+    [string]$PythonExe = ''
+)
 $root = Resolve-Path "$PSScriptRoot\..\.."
-$env:REFLEX_UPLOADED_FILES_DIR = Join-Path $root 'runtime\studio_uploads'
+if (-not $env:REFLEX_UPLOADED_FILES_DIR) { $env:REFLEX_UPLOADED_FILES_DIR = Join-Path $root 'runtime\studio_uploads' }
 New-Item -ItemType Directory -Force $env:REFLEX_UPLOADED_FILES_DIR | Out-Null
-if (-not (Test-Path "$PSScriptRoot\.venv")) {
-    python -m venv --system-site-packages "$PSScriptRoot\.venv"
-    & "$PSScriptRoot\.venv\Scripts\python.exe" -m pip install "reflex>=0.8"
+if (-not [Environment]::GetEnvironmentVariable('UE-LocalDataCachePath')) {
+    $cache = Join-Path $root 'runtime\ue_ddc'
+    New-Item -ItemType Directory -Force -Path $cache | Out-Null
+    [Environment]::SetEnvironmentVariable('UE-LocalDataCachePath', $cache)
+}
+if ($PythonExe) {
+    $PythonExe = (Resolve-Path -LiteralPath $PythonExe -ErrorAction Stop).Path
+} else {
+    $PythonExe = "$PSScriptRoot\.venv\Scripts\python.exe"
+    if (-not (Test-Path -LiteralPath $PythonExe)) {
+        python -m venv --system-site-packages "$PSScriptRoot\.venv"
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        & $PythonExe -m pip install -r "$PSScriptRoot\requirements.txt"
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    }
 }
 Push-Location $PSScriptRoot
-& "$PSScriptRoot\.venv\Scripts\python.exe" -m reflex run --env prod --frontend-port 3017 --backend-port 3017
-Pop-Location
+try {
+    & $PythonExe -m reflex run --env prod --frontend-port $Port --backend-port $Port
+    $code = $LASTEXITCODE
+} finally {
+    Pop-Location
+}
+exit $code

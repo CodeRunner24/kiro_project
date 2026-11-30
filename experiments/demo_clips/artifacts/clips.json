@@ -1,208 +1,152 @@
 {
   "draft": "submission_draft.mp4",
-  "duration_s": 177.233333,
-  "audio": "none",
+  "duration_s": 68.0,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "audio": "original instrumental score",
   "clips": [
     {
-      "file": "opening_fall.mp4",
-      "duration_s": 3.466667,
-      "source": "experiments/rl_video_character/artifacts/revb_r2_wide_river/revb_r2_wide_river.mp4",
-      "source_start_s": 2.5,
-      "run_ids": [
-        "drawing_rev_b r2 ppo video"
+      "shot": "unreal-r2",
+      "title": "The bridge comes up short.",
+      "start_s": 0.0,
+      "duration_s": 4.6,
+      "sources": [
+        "experiments/demo_clips/artifacts/featured/bridge-r2/bridge-r2.mp4"
       ],
-      "label": "Sketch World | The tester falls at the short bridge"
-    },
-    {
-      "file": "opening_cross.mp4",
-      "duration_s": 4.466667,
-      "source": "experiments/rl_video_character/artifacts/revb_r3_bridge_fixed/revb_r3_bridge_fixed.mp4",
-      "source_start_s": 3.5,
       "run_ids": [
-        "drawing_rev_b r3 ppo video"
+        "drawing_rev_b r2 ppo seed 0"
+      ]
+    },
+    {
+      "shot": "unreal-r3",
+      "title": "One edit. A clean crossing.",
+      "start_s": 4.6,
+      "duration_s": 6.4,
+      "sources": [
+        "experiments/demo_clips/artifacts/featured/bridge-r3/bridge-r3.mp4"
       ],
-      "label": "Same route. Longer bridge. The tester crosses."
+      "run_ids": [
+        "drawing_rev_b r3 ppo seed 0"
+      ]
     },
     {
-      "file": "drawing.mp4",
-      "duration_s": 5.0,
-      "source": "experiments/report_drawing_2/artifacts/drawing.png",
-      "source_start_s": 0,
-      "run_ids": [],
-      "label": "Sketch World | Drawing 2, made by code"
+      "shot": "drawing-to-world",
+      "title": "From a sketch to a playable level",
+      "start_s": 11.0,
+      "duration_s": 6.0,
+      "sources": [
+        "experiments/report_drawing_2/artifacts/drawing.png",
+        "experiments/paper_to_world/artifacts/drawing_2/render_r1.png"
+      ],
+      "run_ids": []
     },
     {
-      "file": "world_lightning.mp4",
-      "duration_s": 1.6,
-      "source": "experiments/demo_clips/artifacts/studio_playwright.webm",
-      "source_start_s": 1.4,
+      "shot": "bring-it-to-life",
+      "title": "Bring it to life.",
+      "start_s": 17.0,
+      "duration_s": 2.6,
+      "sources": [
+        "experiments/demo_clips/artifacts/studio_playwright.webm"
+      ],
       "run_ids": [
         "fd000cced6374e6a9113d466c539f285"
-      ],
-      "label": "Build the world | Live Studio capture"
+      ]
     },
     {
-      "file": "paper_r1.mp4",
-      "duration_s": 5.0,
-      "source": "experiments/paper_to_world/artifacts/drawing_2/render_r1.png",
-      "source_start_s": 0,
-      "run_ids": [
-        "d729879e40bb40f9b7e8279323a730b9"
+      "shot": "hybrid",
+      "title": "Give the drawing a second look",
+      "start_s": 19.6,
+      "duration_s": 5.7,
+      "sources": [
+        "experiments/drawing_3/artifacts/drawing.png",
+        "experiments/drawing_3/artifacts/hybrid_overlay.png"
       ],
-      "label": "Fast CV to Unreal | Drawing 2, revision 1"
+      "run_ids": []
     },
     {
-      "file": "paper_r2.mp4",
-      "duration_s": 5.0,
-      "source": "experiments/paper_to_world/artifacts/drawing_2/render_r2.png",
-      "source_start_s": 0,
-      "run_ids": [
-        "a912a8c7181141e897f45b1f5e18297d"
+      "shot": "revision",
+      "title": "Widen the river. Keep the placed tree.",
+      "start_s": 25.3,
+      "duration_s": 5.5,
+      "sources": [
+        "experiments/paper_to_world/artifacts/drawing_2/render_r1.png",
+        "experiments/paper_to_world/artifacts/drawing_2/render_r2.png"
       ],
-      "label": "Fast CV revision | The placed tree survives"
+      "run_ids": []
     },
     {
-      "file": "paper_tree.mp4",
-      "duration_s": 4.0,
-      "source": "experiments/paper_to_world/artifacts/drawing_2/v2_overlay_tree.png",
-      "source_start_s": 0,
-      "run_ids": [
-        "a912a8c7181141e897f45b1f5e18297d"
+      "shot": "world-variants",
+      "title": "Draw a moon. Change the mood.",
+      "start_s": 30.8,
+      "duration_s": 4.8,
+      "sources": [
+        "experiments/kiroween_theme/artifacts/renders/day.png",
+        "experiments/kiroween_theme/artifacts/renders/night_haunted.png"
       ],
-      "label": "The placed tree in the revised map"
+      "run_ids": []
     },
     {
-      "file": "day.mp4",
-      "duration_s": 5.0,
-      "source": "experiments/kiroween_theme/artifacts/renders/day.png",
-      "source_start_s": 0,
-      "run_ids": [
-        "2d96d8d02286dcd5890912cb41e7db76d5f51ea03fa4ab85dc94528f64876ca3"
+      "shot": "studio-fix",
+      "title": "Preview the bridge fix in Studio",
+      "start_s": 35.6,
+      "duration_s": 7.2,
+      "sources": [
+        "experiments/demo_clips/artifacts/studio_fix.png"
       ],
-      "label": "Day lighting"
-    },
-    {
-      "file": "night.mp4",
-      "duration_s": 5.0,
-      "source": "experiments/kiroween_theme/artifacts/renders/night.png",
-      "source_start_s": 0,
-      "run_ids": [
-        "40c4db92c46d7abb673312d4725263ee4c211ed4e447e156f9400e6f1b02533e"
-      ],
-      "label": "Drawn moon switches on night lighting"
-    },
-    {
-      "file": "night_haunted.mp4",
-      "duration_s": 5.0,
-      "source": "experiments/kiroween_theme/artifacts/renders/night_haunted.png",
-      "source_start_s": 0,
-      "run_ids": [
-        "cd41faf12cf400ac7c8894c5ef0bd023de9211a04f0dc74619df8e7da77739a6"
-      ],
-      "label": "Haunted variant | Crooked pines and graveyard props"
-    },
-    {
-      "file": "ghosts_r2.mp4",
-      "duration_s": 12.133333,
-      "source": "experiments/ghost_runners/artifacts/r2_ghosts/r2_ghosts.mp4",
-      "source_start_s": 0,
-      "run_ids": [
-        "db7f9b5deb644d6290c5066ee3e1e69c"
-      ],
-      "label": "Short bridge | PPO replay: 6/10 runs, seed 0"
-    },
-    {
-      "file": "ghosts_r3.mp4",
-      "duration_s": 12.133333,
-      "source": "experiments/ghost_runners/artifacts/r3_ghosts/r3_ghosts.mp4",
-      "source_start_s": 0,
-      "run_ids": [
-        "bc13ea0addc646198101b477b041df22"
-      ],
-      "label": "Extended bridge | PPO replay: 10/10 runs, seed 0"
-    },
-    {
-      "file": "training.mp4",
-      "duration_s": 42.466667,
-      "source": "experiments/training_timelapse/artifacts/timelapse.mp4",
-      "source_start_s": 0,
-      "run_ids": [
-        "b658d939ad46d65e76d2a4831f1485afc7ad183b4fcdf1e96dd9694101a0d72b"
-      ],
-      "label": "Checkpoint time-lapse | One gap-bridge fixture"
-    },
-    {
-      "file": "race.mp4",
-      "duration_s": 6.0,
-      "source": "experiments/race_tester/artifacts/race_smoke.mp4",
-      "source_start_s": 5.8,
-      "run_ids": [
-        "bc13ea0addc646198101b477b041df22"
-      ],
-      "label": "Scripted walk probe 9.83 s | Recorded PPO ghost 10.00 s"
-    },
-    {
-      "file": "studio.mp4",
-      "duration_s": 35.966667,
-      "source": "experiments/demo_clips/artifacts/studio_playwright.webm",
-      "source_start_s": 0.35,
-      "run_ids": [
-        "fd000cced6374e6a9113d466c539f285",
-        "bde086416e3246a89c37caac7c1d9778",
-        "d5596601fe044435bb1d3c160c294f56"
-      ],
-      "label": "Studio run | Fast CV, fall, bridge fix and retest (sped up)"
-    },
-    {
-      "file": "studio_fix_hold.mp4",
-      "duration_s": 5.0,
-      "source": "experiments/demo_clips/artifacts/studio_fix.png",
-      "source_start_s": 0,
       "run_ids": [
         "bde086416e3246a89c37caac7c1d9778"
-      ],
-      "label": "Review the bridge extension in Studio"
+      ]
     },
     {
-      "file": "studio_retest_hold.mp4",
-      "duration_s": 5.0,
-      "source": "experiments/demo_clips/artifacts/studio_retest.png",
-      "source_start_s": 0,
-      "run_ids": [
-        "d5596601fe044435bb1d3c160c294f56"
+      "shot": "terminal",
+      "title": "Reproduce the test from the terminal",
+      "start_s": 42.8,
+      "duration_s": 7.8,
+      "sources": [
+        "apps/studio/validation/playtest_export_20261122/replay_comparison.json"
       ],
-      "label": "Live Studio retest | Both controllers cross"
-    },
-    {
-      "file": "codex_before.mp4",
-      "duration_s": 5.0,
-      "source": "experiments/kiro_level_doctor/artifacts/codex_mcp/before_result.png",
-      "source_start_s": 0,
-      "run_ids": [
-        "5229a083442440d0a0938604d8b33768"
-      ],
-      "label": "Codex MCP before | PPO 6/10, reference 5/10 | seed 0"
-    },
-    {
-      "file": "codex_after.mp4",
-      "duration_s": 5.0,
-      "source": "experiments/kiro_level_doctor/artifacts/codex_mcp/after_result.png",
-      "source_start_s": 0,
-      "run_ids": [
-        "3a74559a093343059720e55e7daed38a"
-      ],
-      "label": "Codex MCP after | PPO 10/10, reference 10/10 | seed 0"
-    },
-    {
-      "file": "developer_replay.mp4",
-      "duration_s": 5.0,
-      "source": "apps/studio/validation/playtest_export_20261122/replay_terminal.png",
-      "source_start_s": 0,
       "run_ids": [
         "bfa36690d5ab447bb0c01e887443cb12",
         "75c99f340411402386ca7006e19bc561"
+      ]
+    },
+    {
+      "shot": "mcp",
+      "title": "Preview, approve, and retest via MCP",
+      "start_s": 50.6,
+      "duration_s": 7.0,
+      "sources": [
+        "experiments/kiro_level_doctor/artifacts/codex_mcp/before_result.png",
+        "experiments/kiro_level_doctor/artifacts/codex_mcp/after_result.png",
+        "experiments/kiro_level_doctor/artifacts/codex_mcp/summary.json"
       ],
-      "label": "Export, rerun and compare a level test from the terminal"
+      "run_ids": [
+        "5229a083442440d0a0938604d8b33768",
+        "3a74559a093343059720e55e7daed38a"
+      ]
+    },
+    {
+      "shot": "race",
+      "title": "Race the ghost.",
+      "start_s": 57.6,
+      "duration_s": 5.0,
+      "sources": [
+        "experiments/race_tester/artifacts/race_smoke.mp4"
+      ],
+      "run_ids": [
+        "bc13ea0addc646198101b477b041df22"
+      ]
+    },
+    {
+      "shot": "closing",
+      "title": "Sketch World",
+      "start_s": 62.6,
+      "duration_s": 5.4,
+      "sources": [
+        "experiments/demo_clips/artifacts/featured/bridge-r3/bridge-r3.mp4"
+      ],
+      "run_ids": []
     }
   ]
 }

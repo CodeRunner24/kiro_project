@@ -171,6 +171,91 @@ def bridge_checks(entities):
     return out
 
 
+def _clip_box(start, end, bounds):
+    """Clip the segment against two closed coordinate ranges."""
+    lo, hi = 0.0, 1.0
+    for a, b, (lower, upper) in zip(start, end, bounds):
+        delta = b - a
+        if delta == 0:
+            if not lower <= a <= upper:
+                return None
+            continue
+        first, last = sorted(((lower - a) / delta, (upper - a) / delta))
+        lo, hi = max(lo, first), min(hi, last)
+        if hi <= lo:
+            return None
+    return lo, hi
+
+
+def wet_route_segments(river, route_m):
+    """Group consecutive pieces of the route that lie between the same river's banks."""
+    rx, ry = river["center_m"][:2]
+    hw, hh = river_half_width(river), river["size_m"][1] / 2
+    path = river.get("path_m") or [(rx, ry - hh), (rx, ry + hh)]
+    pieces = []
+    walked = 0.0
+    for a, b in zip(route_m, route_m[1:]):
+        length = math.dist(a, b)
+        if not length:
+            continue
+        for (x0, y0), (x1, y1) in zip(path, path[1:]):
+            if max(a[1], b[1]) < y0 or min(a[1], b[1]) > y1:
+                continue
+            # A horizontal route on a shared edge belongs to one slice.
+            if a[1] == b[1] == y1 and y1 < path[-1][1]:
+                continue
+            slope = (x1 - x0) / (y1 - y0)
+            start = (a[0] - x0 - slope * (a[1] - y0), a[1])
+            end = (b[0] - x0 - slope * (b[1] - y0), b[1])
+            wet = _clip_box(start, end, ((-hw, hw), (y0, y1)))
+            if wet is not None:
+                enter, leave = wet
+                clipped_start = [x + (y - x) * enter for x, y in zip(a, b)]
+                clipped_end = [x + (y - x) * leave for x, y in zip(a, b)]
+                pieces.append((walked + enter * length, walked + leave * length, clipped_start, clipped_end))
+        walked += length
+    groups = []
+    for enter, leave, start, end in sorted(pieces):
+        if not groups or enter > groups[-1][-1][1] + 1e-6:
+            groups.append([])
+        groups[-1].append((enter, leave, start, end))
+    return groups
+
+
+def _deck_route_support(deck, pieces, reaches_banks, wet_m):
+    bx, by = deck["center_m"][:2]
+    half_l, half_w = (size / 2 for size in deck["size_m"][:2])
+    yaw = math.radians(deck.get("yaw_deg") or 0.0)
+    c, s = math.cos(yaw), math.sin(yaw)
+    covered, max_side = 0.0, 0.0
+    for enter, leave, a, b in pieces:
+        local = [(c * (x - bx) + s * (y - by), -s * (x - bx) + c * (y - by)) for x, y in (a, b)]
+        max_side = max(max_side, abs(local[0][1]), abs(local[1][1]))
+        support = _clip_box(*local, ((-half_l, half_l), (-half_w, half_w)))
+        if support is not None:
+            covered += (support[1] - support[0]) * (leave - enter)
+    return dict(bridge=deck["id"], reaches_both_banks=reaches_banks,
+                deck_half_width_m=round(half_w, 3), max_lateral_offset_m=round(max_side, 3),
+                leaves_deck_side=max_side > half_w + 1e-6,
+                unsupported_route_m=round(max(0.0, wet_m - covered), 3),
+                covers_water_route=wet_m - covered <= 1e-6)
+
+
+def route_crossing_checks(entities, route_m):
+    """Measure continuous path support in plan view. Playtests may still attempt jumps."""
+    bridges = {e["id"]: e for e in entities if e["type"] == "bridge"}
+    bank_checks = bridge_checks(entities)
+    results = []
+    for river in (e for e in entities if e["type"] == "river"):
+        decks = [c for c in bank_checks if c["river"] == river["id"]]
+        for pieces in wet_route_segments(river, route_m):
+            wet_m = sum(leave - enter for enter, leave, _, _ in pieces)
+            rows = [_deck_route_support(bridges[c["bridge"]], pieces, c["reaches_both_banks"], wet_m) for c in decks]
+            results.append(dict(river=river["id"], water_route_m=round(wet_m, 3), bridges=rows,
+                                supported=any(row["reaches_both_banks"] and row["covers_water_route"] for row in rows)))
+    return results
+
+
 class WorldStore:
     def __init__(self, folder=None):
         self.folder = folder or os.path.join(HERE, "worlds")
@@ -373,7 +458,7 @@ class WorldStore:
             write_json(os.path.join(self._dir(world), "override_provenance.json"), prov)
         return dict(world=world, entity_id=entity_id, property=prop, value=value, source=source, user_overrides=ov)
 
-    def patch(self, world, expected_revision, operations, mode="preview", on_conflict="fail"):
+    def patch(self, world, expected_revision, operations, mode="preview", on_conflict="fail", *, origin="apply_scene_patch"):
         if mode not in ("preview", "apply"):
             raise ToolError("mode must be 'preview' or 'apply'")
         if on_conflict not in ("fail", "keep_user", "take_patch"):
@@ -392,11 +477,11 @@ class WorldStore:
         for i, op in enumerate(operations):
             if not isinstance(op, dict) or op.get("op") not in ("add", "update", "delete", "world"):
                 raise ToolError(f"operations[{i}]: op must be add, update, delete or world")
-            if op["op"] == "world":  # R-32: scene-level settings; only time_of_day
+            if op["op"] == "world":
                 ws = op.get("set")
-                if not isinstance(ws, dict) or set(ws) != {"time_of_day"}:
-                    raise ToolError(f"operations[{i}]: world.set must be exactly {{'time_of_day': 'day' | 'night'}}")
-                new["time_of_day"] = ws["time_of_day"]
+                if not isinstance(ws, dict) or not ws or not set(ws) <= {"time_of_day", "route_m"}:
+                    raise ToolError(f"operations[{i}]: world.set accepts time_of_day and route_m")
+                new.update(copy.deepcopy(ws))
                 continue
             pid = (op.get("entity") or {}).get("id") if op["op"] == "add" and isinstance(op.get("entity"), dict) else op.get("id")
             if pid in placed_ids:
@@ -452,11 +537,16 @@ class WorldStore:
                                                        for k in ENTITY_FIELDS if old_ids[e["id"]].get(k) != e.get(k)})
                              for e in new["entities"] if e["id"] in old_ids and old_ids[e["id"]] != e])
         diff["unchanged"] = [e["id"] for e in new["entities"] if e["id"] in old_ids and old_ids[e["id"]] == e]
-        tod_before, tod_after = old.get("time_of_day", "day"), new.get("time_of_day", "day")
-        diff["world_changes"] = {"time_of_day": dict(before=tod_before, after=tod_after)} if tod_before != tod_after else {}
+        diff["world_changes"] = {}
+        for key, default in (("time_of_day", "day"), ("route_m", [])):
+            before, after = old.get(key, default), new.get(key, default)
+            if before != after:
+                diff["world_changes"][key] = dict(before=before, after=after)
         effective = copy.deepcopy(new)
         for e in effective["entities"]:
             e.update(ov.get(e["id"], {}))
+        effective["entities"].extend(p["entity"] for p in self.placed(world))
+        err = err or validate_scene(effective)
         no_change = not (diff["created"] or diff["deleted"] or diff["updated"] or diff["world_changes"])
         result = dict(world=world, mode=mode, base_revision=current, conflicts=conflicts, on_conflict=on_conflict,
                       contract_error=err, no_change=no_change, **diff,
@@ -474,7 +564,7 @@ class WorldStore:
             if no_change:
                 result["reason"] = "Patch produces the current scene; nothing to apply (idempotent)."
             return result
-        self._commit(world, new, dict(source="apply_scene_patch", operations=operations, on_conflict=on_conflict,
+        self._commit(world, new, dict(source=origin, operations=operations, on_conflict=on_conflict,
                                       conflicts=conflicts, counts={k: len(diff[k]) for k in diff}))
         write_json(os.path.join(self._dir(world), "overrides.json"), ov)
         result.update(applied=True, new_revision=current + 1, effective_scene_sha256=scene_sha256(self.effective(world)))

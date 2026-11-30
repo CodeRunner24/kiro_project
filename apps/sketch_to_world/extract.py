@@ -23,14 +23,16 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "apps", "route_lab"))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from photo_path import thin, ordered_line  # noqa: E402  (shared skeleton + ordering)
+from route_contract import RouteError  # noqa: E402
 from kiro_checks import validate_scene  # noqa: E402
 from legend import add_reason, confirmation_reasons, flag  # noqa: E402  (R-19a confirmation rules)
 sys.path.append(os.path.join(ROOT, "apps", "world_mcp"))  # appended: local modules win on name clashes
-from world_store import BANK_MARGIN_M, bridge_checks  # noqa: E402  (one bridge rule, R-20)
+from world_store import BANK_MARGIN_M, bridge_checks, river_half_width, river_x_at, wet_route_segments  # noqa: E402
 
 # HSV bands (OpenCV H 0..179). Measured on the combined drawing; see README for the sample points.
 BANDS = {
     "river": ((95, 70, 120), (118, 255, 255)),
+    "purple": ((128, 75, 80), (168, 255, 255)),
     "forest": ((33, 40, 120), (70, 255, 255)),
     "house": ((22, 100, 220), (31, 255, 255)),
     "tan": ((11, 60, 230), (22, 160, 255)),      # bridge deck and house roof (H widened after drawing 2: deck H=13)
@@ -63,6 +65,59 @@ def components(mask, min_area):
 
 def close(mask, k):
     return cv2.morphologyEx(mask, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
+
+
+def orange_tent_masks(hsv, legend_bbox=None):
+    """Find the orange triangle with a dark central doorway in the camp legend."""
+    orange = cv2.inRange(hsv, (7, 185, 235), (25, 255, 255))
+    h, w = orange.shape
+    tents = []
+    for mask in components(close(orange, 5), max(30, round(h * w * .00045))):
+        contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        hull = cv2.convexHull(max(contours, key=cv2.contourArea))
+        x, y, width, height = cv2.boundingRect(hull)
+        if legend_bbox and (legend_bbox[0] <= x + width / 2 <= legend_bbox[2]
+                            and legend_bbox[1] <= y + height / 2 <= legend_bbox[3]):
+            continue
+        triangle = cv2.approxPolyDP(hull, .045 * cv2.arcLength(hull, True), True).reshape(-1, 2)
+        if len(triangle) != 3 or not (0.7 * height <= width <= 1.55 * height and width <= .15 * w and height <= .18 * h):
+            continue
+        apex, base_a, base_b = sorted(triangle, key=lambda point: point[1])
+        if not (x + .28 * width <= apex[0] <= x + .72 * width and min(base_a[1], base_b[1]) >= y + .77 * height):
+            continue
+        doorway = hsv[y + round(.42 * height):y + height, x + round(.34 * width):x + round(.66 * width), 2]
+        if doorway.size and np.mean(doorway < 125) >= .16:
+            tents.append(cv2.fillConvexPoly(np.zeros_like(mask), hull, 255))
+    return tents
+
+
+def road_ink_masks(hsv, masks):
+    """Use measured brown strokes when verified model road masks cover broad non-ink areas."""
+    model_roads = masks.get("road", [])
+    if not model_roads:
+        return []
+    model = np.maximum.reduce(model_roads)
+    brown = close(band(hsv, "brown"), 7)
+    props = [mask for typ in ("house", "stall", "well", "tree", "tent", "bridge", "campfire", "windmill", "watermill")
+             for mask in masks.get(typ, [])]
+    if props:
+        brown &= ~cv2.dilate(np.maximum.reduce(props), np.ones((5, 5), np.uint8))
+    recognized = []
+    candidate_ink = supported_ink = 0
+    for mask in components(brown, max(200, round(brown.size * .0009))):
+        area = cv2.countNonZero(mask)
+        overlap = cv2.countNonZero(mask & model)
+        if overlap >= .27 * area:
+            supported_ink += area
+        else:
+            narrow, long = sorted(cv2.minAreaRect(cv2.findNonZero(mask))[1])
+            if long < 2.2 * max(narrow, 1):
+                continue
+        candidate_ink += area
+        recognized.append(mask)
+    if supported_ink >= .55 * candidate_ink and cv2.countNonZero(model) > 1.4 * candidate_ink:
+        return recognized
+    return []
 
 
 def bbox(mask):
@@ -107,6 +162,85 @@ def prune(skeleton, steps):
             break
         sk[ends] = 0
     return sk.astype(bool)
+
+
+def road_graph_paths(skeleton):
+    """Walk every edge of a road graph once, splitting paths at shared junctions."""
+    y, x = np.where(skeleton)
+    pixels = set(zip(x.tolist(), y.tolist()))
+    adjacent = {}
+    for px, py in sorted(pixels):
+        neighbors = []
+        for dx, dy in ((0, 1), (1, 0), (0, -1), (-1, 0), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+            q = (px + dx, py + dy)
+            if q in pixels and not (dx and dy and ((px + dx, py) in pixels or (px, py + dy) in pixels)):
+                neighbors.append(q)
+        adjacent[px, py] = neighbors
+    walked = set()
+    paths = []
+    junctions = [p for p, neighbors in adjacent.items() if len(neighbors) != 2]
+    for first in junctions + list(adjacent):   # the second pass also finds closed road loops
+        for second in adjacent[first]:
+            if (first, second) in walked:
+                continue
+            path = [first]
+            a, b = first, second
+            while (a, b) not in walked:
+                walked.update(((a, b), (b, a)))
+                path.append(b)
+                if len(adjacent[b]) != 2:
+                    break
+                a, b = b, next(p for p in adjacent[b] if p != a)
+            paths.append(path)
+    return paths
+
+
+def append_roads(entities, masks, sx, sy, source, warnings, report=None):
+    for mask in masks:
+        if warnings is not None:
+            # Smooth isolated boundary pixels before thinning hand-drawn road strokes.
+            filtered = cv2.medianBlur(mask, 3)
+            if filtered.any():
+                mask = filtered
+        skeleton = thin(mask > 0)
+        sample_width = np.count_nonzero(mask) / max(int(skeleton.sum()), 1)
+        skeleton = prune(skeleton, max(3, sample_width))
+        try:
+            _, points = ordered_line(skeleton)
+            paths = [points]
+            network = False
+        except RouteError as exc:
+            if warnings is None:
+                raise DrawingError(f"Road stroke is branched or ambiguous: {exc}") from exc
+            paths = road_graph_paths(skeleton)
+            network = True
+        for points in paths:
+            length = sum(math.dist(a, b) for a, b in zip(points, points[1:]))
+            if length < max(3, sample_width * .55):
+                continue
+            approx = cv2.approxPolyDP(np.float32(points).reshape(-1, 1, 2), 2.0, False).reshape(-1, 2)
+            if not 2 <= len(approx) <= 200:
+                continue
+            path = [[round(float(x) * sx, 3), round(float(y) * sy, 3)] for x, y in approx]
+            xs, ys = zip(*path)
+            span = [max(max(axis) - min(axis), .5) for axis in (xs, ys)]
+            width_px = sample_width if network else np.count_nonzero(mask) / max(length, 1)
+            width = min(20.0, max(.5, round(width_px * (sx + sy) / 2, 3)))
+            ident = f"road_{sum(e['type'] == 'road' for e in entities) + 1}"
+            if len(entities) >= 100:
+                if warnings is not None:
+                    warnings.append("Road paths exceeded the scene's entity limit")
+                return
+            bounds = (mask.shape[1] * sx, mask.shape[0] * sy)
+            center = [round(min(max((min(axis) + max(axis)) / 2, extent / 2), bound - extent / 2), 3)
+                      for axis, extent, bound in zip((xs, ys), span, bounds)]
+            entities.append(dict(id=ident, type="road", center_m=center + [0.0],
+                                 size_m=[round(v, 3) for v in span] + [.04], path_m=path, width_m=width,
+                                 material_type="mud", drawing_color="brown", description="",
+                                 provenance=dict(geometry=source)))
+            if report is not None:
+                report[ident] = dict(length_px=round(length, 1), width_px=round(width_px, 2),
+                                     path_points=len(path))
 
 
 CURVE_TOL_M = 1.0   # straight-box approximation error above this -> curved river path_m (schema 3, R-12)
@@ -171,6 +305,65 @@ def river_local_span_m(river, y_m):
     return cx - hw, cx + hw
 
 
+def crossing_blue_components(hsv):
+    """Separate blue edge components from inland lakes."""
+    h = hsv.shape[0]
+    edge, inland = [], []
+    for mask in components(close(band(hsv, "river"), 9), 2000):
+        _, top, _, bottom = bbox(mask)
+        (edge if top <= .03 * h or bottom >= .97 * h else inland).append(mask)
+    return edge, inland
+
+
+def river_spans(masks, h):
+    if not masks:
+        return []
+    combined = np.maximum.reduce(masks)
+    spans = [(y, xs[0], xs[-1] + 1) for y, row in enumerate(combined)
+             for xs in [np.flatnonzero(row)] if len(xs) > 10]
+    if not spans or spans[0][0] > .05 * h or spans[-1][0] < .95 * h or len(spans) < .35 * h:
+        return []
+    return spans
+
+
+def bridge_rectangle(mask, sx, sy):
+    """Measure the deck in meters before fitting the rotated rectangle."""
+    contour = max(cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)
+    points = contour.astype(np.float32) * np.float32([sx, sy])
+    (x, y), (a, b), yaw = cv2.minAreaRect(points)
+    if a < b:
+        a, b, yaw = b, a, yaw + 90
+    return (x, y), (a, b), (yaw + 90) % 180 - 90
+
+
+def ink_bridge_masks(hsv, river, world_size_m):
+    """Recover a purple deck's printed edges across route ink, without fitting to the route."""
+    if river is None:
+        return []
+    h, w = hsv.shape[:2]
+    sx, sy = world_size_m[0] / w, world_size_m[1] / h
+    purple = band(hsv, "purple")
+    purple[cv2.dilate(red_mask(hsv), np.ones((5, 5), np.uint8)) > 0] = 0
+    dark = (hsv[..., 2] < 105).astype(np.uint8) * 255
+    decks = []
+    for candidate in components(close(purple, 25), 800):
+        candidate |= cv2.dilate(candidate, np.ones((5, 5), np.uint8)) & dark
+        (x, y), (length, width), _ = bridge_rectangle(candidate, sx, sy)
+        left, right = river_local_span_m(river, y)
+        if width > 0 and length >= 1.6 * width and left <= x <= right:
+            decks.append(candidate)
+    return decks
+
+
+def measured_bridge(mask, index, sx, sy, source, color):
+    (x, y), (length, width), yaw = bridge_rectangle(mask, sx, sy)
+    return dict(id=f"bridge_{index}", type="bridge", center_m=[round(x, 3), round(y, 3), 0.0],
+                size_m=[round(length, 3), round(width, 3), BRIDGE_THICKNESS_M],
+                material_type="wood", drawing_color=color, description="",
+                **({"yaw_deg": round(yaw, 2)} if abs(yaw) > .5 else {}),
+                provenance=dict(geometry=source))
+
+
 ELLIPSE_IOU_TOL = 0.9   # a region this close to its bbox ellipse is built as that ellipse/disc already (no outline, schema 2)
 
 
@@ -218,7 +411,37 @@ def scene_schema(ents):
     return 3 if any(e.get("outline_m") or (e["type"] == "river" and e.get("path_m")) for e in ents) else 2
 
 
-def extract(rectified_bgr, world_size_m):
+def route_mask(hsv):
+    """Keep the main red stroke and any other substantial route-length fragments."""
+    reds = components(close(red_mask(hsv), 5), 300)
+    if not reds:
+        return np.zeros(hsv.shape[:2], np.uint8)
+    main = reds[0]
+    minimum_area = .25 * np.count_nonzero(main)
+    fragments = [main]
+    for stroke in reds[1:]:
+        x0, y0, x1, y1 = bbox(stroke)
+        if np.count_nonzero(stroke) >= minimum_area and max((x1 - x0) / main.shape[1], (y1 - y0) / main.shape[0]) >= .18:
+            fragments.append(stroke)
+    return np.maximum.reduce(fragments)
+
+
+def route_from_mask(mask, world_size_m):
+    """Order the red stroke independently of the other shapes on the drawing."""
+    if not mask.any():
+        return []
+    if cv2.connectedComponents(mask, connectivity=8)[0] > 2:
+        raise RouteError("The red route has separate strokes. Connect the red line between the start and the goal.")
+    h, w = mask.shape
+    sx, sy = world_size_m[0] / w, world_size_m[1] / h
+    _, points = ordered_line(thin(mask > 0))
+    if points[0][0] > points[-1][0]:
+        points = points[::-1]
+    simplified = cv2.approxPolyDP(np.float32(points).reshape(-1, 1, 2), 1.5, False).reshape(-1, 2)
+    return [[round(float(x) * sx, 3), round(float(y) * sy, 3)] for x, y in simplified]
+
+
+def extract(rectified_bgr, world_size_m, *, route_m=None, warnings=None):
     """Return (entities, route_m, report). Coordinates in meters, X right, Y down, per-axis scale."""
     h, w = rectified_bgr.shape[:2]
     sx, sy = world_size_m[0] / w, world_size_m[1] / h
@@ -229,25 +452,21 @@ def extract(rectified_bgr, world_size_m):
                  size_m=[world_size_m[0], world_size_m[1], 1.0], material_type="grass", drawing_color="paper",
                  description="Ground covering the declared world.", provenance=dict(geometry="declared world size"))]
 
-    # River: per-row extents, straight-box approximation (MVP contract: one straight river, full Y).
-    # Blue regions that reach the top or bottom map edge are the river; the others are lakes (R-13).
-    blue = components(close(band(hsv, "river"), 9), 2000)
-    at_edge = lambda c: bbox(c)[1] <= 0.03 * h or bbox(c)[3] >= 0.97 * h
-    river, lakes = [c for c in blue if at_edge(c)], [c for c in blue if not at_edge(c)]
-    if not river:
-        raise DrawingError("No blue river found; the MVP contract needs one river crossing the map")
-    rv = np.maximum.reduce(river)  # the bridge deck splits the river into an upper and a lower part
-    rows = [(y, np.nonzero(rv[y])[0]) for y in range(h)]
-    spans = [(y, xs.min(), xs.max() + 1) for y, xs in rows if len(xs) > 10]
-    covered = (spans[0][0] <= 0.03 * h, spans[-1][0] >= 0.97 * h)
-    if not all(covered):
-        raise DrawingError("Blue river does not reach both the top and bottom map edges")
-    river_e, report["objects"]["river_1"] = river_from_spans(spans, h, sx, sy, world_size_m, "cv: ",
-                                                             "cv: median of per-row blue extents (straight approximation)")
-    ents.append(river_e)
+    edge_masks, lakes = crossing_blue_components(hsv)
+    spans = river_spans(edge_masks, h)
+    river_e = None
+    if spans:
+        river_e, report["objects"]["river_1"] = river_from_spans(spans, h, sx, sy, world_size_m, "cv: ",
+                                                               "cv: median of per-row blue extents")
+        ents.append(river_e)
+    elif edge_masks:
+        report["water_needs_confirmation"] = True
+        report["unsupported"].append("Blue connected to the frame could not be resolved as a full river")
 
     def on_river(c):
         """Deck x-range overlaps the river's local span at the deck center row (curved rivers: R-12)."""
+        if river_e is None:
+            return False
         x0, y0, x1, y1 = bbox(c)
         left, right = (v / sx for v in river_local_span_m(river_e, (y0 + y1) / 2 * sy))
         return min(x1, right) - max(x0, left) > 0.5 * min(right - left, x1 - x0)
@@ -278,6 +497,9 @@ def extract(rectified_bgr, world_size_m):
                          provenance=dict(geometry="cv: min-area rectangle of tan deck crossing the river")))
         report["objects"][f"bridge_{i}"] = dict(bbox_px=bbox(c), center_px=[round(cx, 1), round(cy, 1)], length_px=round(length, 1),
                                                 width_px=round(width, 1), angle_deg=round(yaw, 2))
+    for i, deck in enumerate(ink_bridge_masks(hsv, river_e, world_size_m), len(bridges) + 1):
+        ents.append(measured_bridge(deck, i, sx, sy, "cv: measured purple deck", "purple"))
+        report["objects"][f"bridge_{i}"] = dict(bbox_px=bbox(deck))
 
     # R-32 moon: a round yellow blob (convex hull >= MOON_ROUNDNESS x its enclosing circle) is a moon, not a house.
     # A square scores pi/2 ~ 0.64, a disc ~1.0. The moon turns the world to night.
@@ -345,39 +567,14 @@ def extract(rectified_bgr, world_size_m):
             b = report["objects"][e["id"]]["bbox_px"]
             brown[max(0, b[1] - 3):b[3] + 3, max(0, b[0] - 3):b[2] + 3] = 0
     roads = components(close(brown, 7), 1500)
-    for i, c in enumerate(roads[:1], 1):
-        sk = thin(c > 0)
-        est_width = (c.sum() / 255) / max(int(sk.sum()), 1)
-        sk = prune(sk, max(3, est_width))
-        try:
-            _, pts = ordered_line(sk)
-        except Exception as ex:
-            raise DrawingError(f"Road stroke is branched or ambiguous: {ex}")
-        pts = [tuple(p) for p in pts]
-        approx = cv2.approxPolyDP(np.array(pts, np.float32).reshape(-1, 1, 2), 2.0, False).reshape(-1, 2)
-        length_px = sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
-        width_px = (c.sum() / 255) / max(length_px, 1)
-        path = [m(float(x), float(y)) for x, y in approx]
-        xs, ys = [p[0] for p in path], [p[1] for p in path]
-        width_m = round(width_px * (sx + sy) / 2, 3)
-        ents.append(dict(id=f"road_{i}", type="road", center_m=[round((min(xs) + max(xs)) / 2, 3), round((min(ys) + max(ys)) / 2, 3), 0.0],
-                         size_m=[round(max(max(xs) - min(xs), 0.5), 3), round(max(max(ys) - min(ys), 0.5), 3), 0.04],
-                         path_m=path, width_m=max(0.5, width_m), material_type="mud", drawing_color="brown", description="",
-                         provenance=dict(geometry="cv: skeleton centerline of brown stroke, width = area / length")))
-        report["objects"][f"road_{i}"] = dict(length_px=round(length_px, 1), width_px=round(width_px, 2), path_points=len(path))
-    if len(roads) > 1:
+    append_roads(ents, roads[:1] if warnings is None else roads, sx, sy,
+                 "cv: skeleton centerline of brown stroke, width = area / length", warnings, report["objects"])
+    if warnings is None and len(roads) > 1:
         report["unsupported"].append(f"{len(roads) - 1} extra brown region(s) ignored")
 
-    # Red route: shared skeleton/ordering, left end first (user can reverse).
-    reds = components(close(red_mask(hsv), 5), 300)
-    route_m = []
-    if reds:
-        _, pts = ordered_line(thin(reds[0] > 0))
-        pts = [tuple(p) for p in pts]
-        if pts[0][0] > pts[-1][0]:
-            pts = pts[::-1]
-        approx = cv2.approxPolyDP(np.array(pts, np.float32).reshape(-1, 1, 2), 1.5, False).reshape(-1, 2)
-        route_m = [m(float(x), float(y)) for x, y in approx]
+    if route_m is None:
+        route_m = route_from_mask(route_mask(hsv), world_size_m)
+    if route_m:
         report["route"] = dict(points=len(route_m), length_m=round(sum(math.dist(a, b) for a, b in zip(route_m, route_m[1:])), 2))
     return ents, route_m, report
 
@@ -450,8 +647,9 @@ def flag_bridge_ends(ents):
     return ents
 
 
-def build_scene(rectified_bgr, world_size_m, scale_source, model_objects=(), original_prompt="", source=None):
-    ents, route, report = extract(rectified_bgr, world_size_m)
+def build_scene(rectified_bgr, world_size_m, scale_source, model_objects=(), original_prompt="", source=None,
+                *, route_m=None, warnings=None):
+    ents, route, report = extract(rectified_bgr, world_size_m, route_m=route_m, warnings=warnings)
     merge_semantics(ents, list(model_objects))
     flag_cv(ents, report)
     flag_bridge_ends(ents)
@@ -462,13 +660,16 @@ def build_scene(rectified_bgr, world_size_m, scale_source, model_objects=(), ori
                  description="Generated from a drawing: CV geometry, model semantics.", entities=ents, route_m=route)
     if "theme" in report:  # R-32: a drawn moon
         scene.update(report["theme"])
+    if report.get("water_needs_confirmation"):
+        scene["water_needs_confirmation"] = True
     err = validate_scene(scene)
     if err:
         raise DrawingError(f"Generated scene violates the contract: {err}")
     return scene, report
 
-def entities_from_masks(masks, world_size_m, shape, sources=None):
-    """Hybrid path: verified masks per type (river/bridge/house/tree/forest/road) -> entities in meters.
+def entities_from_masks(masks, world_size_m, shape, sources=None, *, warnings=None, rectified_bgr=None, scene_notes=None,
+                        legend_bbox=None):
+    """Hybrid path: verified masks per type -> entities in meters.
     Same geometry rules as extract(); tree masks become forest tree_points_m (trees where they were drawn).
     Every entity gets needs_confirmation / confirmation_reason (flag_hybrid, R-19a)."""
     h, w = shape[:2]; sx, sy = world_size_m[0] / w, world_size_m[1] / h
@@ -477,20 +678,85 @@ def entities_from_masks(masks, world_size_m, shape, sources=None):
                  size_m=[world_size_m[0], world_size_m[1], 1.0], material_type="grass", drawing_color="paper",
                  description="Ground covering the declared world.", provenance=dict(geometry="declared world size"))]
     src = "hybrid: SAM 3.1 / CV candidate, verified by Gemma"
-    rv = np.maximum.reduce(masks["river"])
-    spans = [(y, xs.min(), xs.max() + 1) for y in range(h) for xs in [np.nonzero(rv[y])[0]] if len(xs) > 10]
-    if not spans or spans[0][0] > .05 * h or spans[-1][0] < .95 * h:
+    model_rivers = masks.get("river", [])
+    edge_candidates = [mk for mk in model_rivers if bbox(mk)[1] <= .05 * h or bbox(mk)[3] >= .95 * h]
+    model_spans = river_spans(edge_candidates, h)
+    river_source, spans = src, model_spans
+    hsv = cv2.cvtColor(rectified_bgr, cv2.COLOR_BGR2HSV) if rectified_bgr is not None else None
+    if hsv is not None:
+        color_edges, _ = crossing_blue_components(hsv)
+        fallback = river_spans(color_edges, h)
+        if not model_spans and fallback:
+            river_source, spans = "cv: blue edge components", fallback
+            if warnings is not None:
+                warnings.append("The blue river fill supplied the geometry after model-mask validation")
+        elif not model_spans and (color_edges or model_rivers):
+            if scene_notes is not None:
+                scene_notes["water_needs_confirmation"] = True
+            if warnings is not None:
+                warnings.append("Water candidates did not form a full river; confirm the dry scene")
+    elif model_rivers and not model_spans:
         raise DrawingError("Verified river does not cross the map top to bottom")
-    ents.append(river_from_spans(spans, h, sx, sy, world_size_m, src + "; ", src + "; median per-row extents (straight approximation)")[0])
+    source_by_type = sources or {}
+    tent_ink = []
+    if hsv is not None and warnings is not None:
+        masks = dict(masks)
+        reserved = [candidate for typ in ("house", "stall", "tent", "campfire") for candidate in masks.get(typ, [])]
+        tent_ink = [tent for tent in orange_tent_masks(hsv, legend_bbox)
+                    if all(cv2.countNonZero(tent & candidate) < .4 * cv2.countNonZero(tent) for candidate in reserved)]
+        if tent_ink:
+            source_by_type = dict(source_by_type)
+            verified = masks.get("tent", [])
+            masks["tent"] = verified + tent_ink
+            source_by_type["tent"] = source_by_type.get("tent", [None] * len(verified)) + [None] * len(tent_ink)
+            hills = masks.get("hill", [])
+            remaining = [(i, hill) for i, hill in enumerate(hills) if all(
+                cv2.countNonZero(hill & tent) < .60 * min(cv2.countNonZero(hill), cv2.countNonZero(tent)) for tent in tent_ink)]
+            masks["hill"] = [hill for _, hill in remaining]
+            hill_sources = source_by_type.get("hill", [None] * len(hills))
+            source_by_type["hill"] = [hill_sources[i] for i, _ in remaining]
+            warnings.append(f"Found {len(tent_ink)} orange tent symbol(s) with dark entrances; confirm their type")
+    river = None
+    if spans:
+        river = river_from_spans(spans, h, sx, sy, world_size_m, river_source + "; ",
+                                 river_source + "; median per-row extents")[0]
+        ents.append(river)
+    detected = []
+    blue_ink = band(hsv, "river") if hsv is not None and river else None
     for i, mk in enumerate(masks.get("bridge", []), 1):
-        cnt = max(cv2.findContours(mk, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)
-        (cx, cy), (a, b), ang = cv2.minAreaRect(cnt)
-        length, width = (a, b) if a >= b else (b, a)
-        if a < b: ang += 90
-        yaw = ((ang + 90) % 180) - 90
-        ents.append(dict(id=f"bridge_{i}", type="bridge", center_m=m(cx, cy) + [0.0], size_m=[round(length * sx, 3), round(width * sy, 3), BRIDGE_THICKNESS_M],
-                         material_type="wood", drawing_color="tan", description="", **({"yaw_deg": round(yaw, 2)} if abs(yaw) > .5 else {}),
-                         provenance=dict(geometry=src + "; min-area rectangle")))
+        deck = measured_bridge(mk, i, sx, sy, src + "; min-area rectangle", "tan")
+        along_channel = abs(math.cos(math.radians(deck.get("yaw_deg", 0)))) < .35
+        if blue_ink is not None and along_channel and np.count_nonzero(mk & blue_ink) > .85 * np.count_nonzero(mk):
+            if warnings is not None:
+                warnings.append("Ignored a bridge candidate that follows the blue river ink")
+            continue
+        detected.append((mk, deck))
+    if river is not None and hsv is not None:
+        ink_decks = []
+        for ink in ink_bridge_masks(hsv, river, world_size_m):
+            deck = measured_bridge(ink, 1, sx, sy, "cv: measured purple deck", "purple")
+            area = np.count_nonzero(ink)
+            detected = [(mask, model) for mask, model in detected
+                        if np.count_nonzero(ink & mask) < .12 * area
+                        and math.dist(model["center_m"], deck["center_m"]) > max(4, deck["size_m"][0])]
+            ink_decks.append((ink, deck))
+        if ink_decks:
+            def has_wet_axis(deck):
+                x, y = deck["center_m"][:2]
+                if abs(x - river_x_at(river, y)) <= river_half_width(river):
+                    return True
+                yaw = math.radians(deck.get("yaw_deg", 0))
+                dx, dy = (deck["size_m"][0] / 2 * direction for direction in (math.cos(yaw), math.sin(yaw)))
+                parts = wet_route_segments(river, [[x - dx, y - dy], [x + dx, y + dy]])
+                return sum(stop - start for group in parts for start, stop, _, _ in group) > .15 * deck["size_m"][0]
+
+            detected = [(mask, deck) for mask, deck in detected if has_wet_axis(deck)]
+        detected.extend(ink_decks)
+        detected.sort(key=lambda pair: (pair[1]["center_m"][1], pair[1]["center_m"][0]))
+    detected_decks = [deck for _, deck in detected]
+    for i, deck in enumerate(detected_decks, 1):
+        deck["id"] = f"bridge_{i}"
+    ents.extend(detected_decks)
     for i, mk in enumerate(sorted(masks.get("house", []), key=lambda q: bbox(q)[1]), 1):
         x0, y0, x1, y1 = bbox(mk)
         ents.append(dict(id=f"house_{i}", type="house", center_m=m((x0 + x1) / 2, (y0 + y1) / 2) + [0.0],
@@ -510,17 +776,42 @@ def entities_from_masks(masks, world_size_m, shape, sources=None):
         if outline:
             e["outline_m"] = outline; e["provenance"]["outline"] = src + "; contour polygon of the union mask"
         ents.append(e)
-    simple = dict(rock=("stone", 1.6), lake=("water", 0.2), tower=("stone", 7.0), hill=("grass", None))
+    simple = {
+        "rock": ("stone", 1.6), "lake": ("water", 0.2), "tower": ("stone", 7.0), "hill": ("grass", None),
+        "meadow": ("grass", 0.08), "field": ("mud", 0.08), "sand": ("mud", 0.08),
+        "windmill": ("wood", 6.0), "watermill": ("wood", 4.0), "well": ("stone", 1.7),
+        "campfire": ("wood", 0.65), "tent": ("wood", 2.2), "lamp": ("wood", 2.5), "stall": ("wood", 2.6),
+    }
     for typ, (mat, height) in simple.items():
-        for i, mk in enumerate(sorted(masks.get(typ, []), key=lambda q: bbox(q)[0]), 1):
+        candidates = masks.get(typ, [])
+        if typ in ("windmill", "watermill", "well", "campfire", "tent", "lamp", "stall"):
+            contained = []
+            for mk in sorted(candidates, key=np.count_nonzero, reverse=True):
+                if not any(np.count_nonzero(parent & mk) >= .85 * np.count_nonzero(mk) for parent in contained):
+                    contained.append(mk)
+            candidates = contained
+        for i, mk in enumerate(sorted(candidates, key=lambda q: bbox(q)[0]), 1):
             x0, y0, x1, y1 = bbox(mk); sxm, sym = round((x1 - x0) * sx, 3), round((y1 - y0) * sy, 3)
             hgt = height if height is not None else round(min(3.0, 0.3 * min(sxm, sym)), 2)
             se = dict(id=f"{typ}_{i}", type=typ, center_m=m((x0 + x1) / 2, (y0 + y1) / 2) + [0.0], size_m=[sxm, sym, hgt],
                       material_type=mat, drawing_color="", description="",
                       provenance=dict(geometry=src + "; mask bbox", **({"height": "app default"} if typ != "hill" else {"height": "0.3 x footprint (app rule)"})))
-            outline = region_outline(mk, sx, sy) if typ == "lake" else None
+            if typ == "tent" and any(mk is candidate for candidate in tent_ink):
+                se["drawing_color"] = "orange"
+                se["provenance"]["geometry"] = "cv: orange triangle with dark entrance"
+            outline = region_outline(mk, sx, sy) if typ in ("lake", "meadow", "field", "sand") else None
             if outline:
                 se["outline_m"] = outline; se["provenance"]["outline"] = src + "; contour polygon"
+            if typ == "stall" and hsv is not None and x1 > x0 and y1 > y0:
+                row = slice(y0, y0 + max(2, round(.46 * (y1 - y0))))
+                color = hsv[row, x0:x1]
+                visible = mk[row, x0:x1] > 0
+                shade, saturation, _ = cv2.split(color)
+                green = np.count_nonzero(visible & (shade >= 29) & (shade <= 98) & (saturation >= 24))
+                red = np.count_nonzero(visible & ((shade <= 9) | (shade >= 169)) & (saturation >= 33))
+                if max(green, red) >= .045 * max(1, np.count_nonzero(visible)) and max(green, red) >= 1.22 * min(green, red):
+                    se["variant"] = "green_awning" if green > red else "red_awning"
+                    se["provenance"]["awning_color"] = se["variant"]
             ents.append(se)
     fid = 0
     for mk in masks.get("fence", [])[:4]:
@@ -566,18 +857,19 @@ def entities_from_masks(masks, world_size_m, shape, sources=None):
             if merged: break
     for k, e in enumerate([e for e in ents if e["type"] == "fence"], 1):
         e["id"] = f"fence_{k}"
-    for i, mk in enumerate(masks.get("road", [])[:1], 1):
-        sk = thin(mk > 0); est = (mk.sum() / 255) / max(int(sk.sum()), 1); sk = prune(sk, max(3, est))
-        try:
-            _, pts = ordered_line(sk)
-        except Exception as ex:
-            raise DrawingError(f"Verified road is branched or ambiguous: {ex}")
-        ap = cv2.approxPolyDP(np.array(pts, np.float32).reshape(-1, 1, 2), 2.0, False).reshape(-1, 2)
-        L = sum(np.hypot(*(np.array(b_) - np.array(a_))) for a_, b_ in zip(pts, pts[1:]))
-        path = [m(x, y) for x, y in ap]; xs, ys = [p[0] for p in path], [p[1] for p in path]
-        ents.append(dict(id=f"road_{i}", type="road", center_m=[round((min(xs) + max(xs)) / 2, 3), round((min(ys) + max(ys)) / 2, 3), 0.0],
-                         size_m=[round(max(max(xs) - min(xs), .5), 3), round(max(max(ys) - min(ys), .5), 3), .04], path_m=path,
-                         width_m=max(.5, round(float(mk.sum() / 255 / max(L, 1)) * (sx + sy) / 2, 3)), material_type="mud", drawing_color="brown",
-                         description="", provenance=dict(geometry=src + "; skeleton centerline")))
-    ents = flag_hybrid(ents, masks, shape, world_size_m, sources)
+    roads = masks.get("road", [])
+    road_src = src
+    if warnings is not None and roads:
+        ink_roads = road_ink_masks(hsv, masks) if hsv is not None else []
+        if ink_roads:
+            roads = ink_roads
+            road_src = "cv: brown ink corroborated by the model road masks"
+        else:
+            roads = components(np.maximum.reduce(roads), 200)
+    append_roads(ents, roads[:1] if warnings is None else roads, sx, sy, road_src + "; skeleton centerline", warnings)
+    ents = flag_hybrid(ents, masks, shape, world_size_m, source_by_type)
+    if tent_ink:
+        for e in ents:
+            if e["type"] == "tent" and e["drawing_color"] == "orange":
+                add_reason(e, "orange tent symbol recovered from the drawing; confirm its type and position")
     return flag_bridge_ends(ents)

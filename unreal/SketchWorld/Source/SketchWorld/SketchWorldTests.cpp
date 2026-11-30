@@ -63,6 +63,42 @@ bool FSketchRevisionTest::RunTest(const FString&)
     return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSketchDryTerrainTest,"SketchWorld.MVP.DryTerrainRevision",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FSketchDryTerrainTest::RunTest(const FString&)
+{
+    UWorld* W=FAutomationEditorCommonUtils::CreateNewMap();
+    auto* Builder=W->SpawnActor<ASketchWorldBuilder>();
+    const auto Baseline=Builder->LoadScene(TEXT("baseline.json"));
+    if (!Baseline.bSuccess) { AddError(Baseline.Error); return false; }
+    auto* Terrain=Builder->FindEntity(TEXT("terrain_1"));
+    FString Input;
+    TSharedPtr<FJsonObject> Doc;
+    if (!FFileHelper::LoadFileToString(Input,*(FPaths::ProjectContentDir()/TEXT("Scenes/baseline.json"))) ||
+        !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Input),Doc))
+    { AddError(TEXT("Baseline fixture could not be decoded")); return false; }
+    TArray<TSharedPtr<FJsonValue>> Dry;
+    for (const auto& Value:Doc->GetArrayField(TEXT("entities")))
+    {
+        const FString Type=Value->AsObject()->GetStringField(TEXT("type"));
+        if (Type!=TEXT("river") && Type!=TEXT("bridge")) Dry.Add(Value);
+    }
+    Doc->SetArrayField(TEXT("entities"),Dry);
+    Doc->SetNumberField(TEXT("scene_revision"),2);
+    Doc->SetNumberField(TEXT("base_revision"),1);
+    FString Revision;
+    FJsonSerializer::Serialize(Doc.ToSharedRef(),TJsonWriterFactory<>::Create(&Revision));
+    const auto Applied=Builder->ApplyJson(Revision);
+    if (!Applied.bSuccess) { AddError(Applied.Error); return false; }
+    TestTrue(TEXT("Terrain actor preserved"),Builder->FindEntity(TEXT("terrain_1"))==Terrain);
+    TestEqual(TEXT("Terrain refreshed as one continuous slab"),Applied.Updated,1);
+    TestNull(TEXT("River actor removed"),Builder->FindEntity(TEXT("river_1")));
+    FHitResult Hit;
+    TestTrue(TEXT("Former river gap has ground collision"),W->LineTraceSingleByChannel(
+        Hit,FVector(5000,1000,1000),FVector(5000,1000,-2000),ECC_Visibility));
+    TestTrue(TEXT("Ground collision belongs to the terrain"),Hit.GetActor()==Terrain);
+    return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSketchScaleTest,"SketchWorld.MVP.BoundsScaleAndValidation",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
 bool FSketchScaleTest::RunTest(const FString&)
 {
@@ -237,6 +273,45 @@ bool FSketchGameLayerTest::RunTest(const FString&)
     return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSketchAuthoredGameplayTest,"SketchWorld.MVP.AuthoredGameplay",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
+bool FSketchAuthoredGameplayTest::RunTest(const FString&)
+{
+    FString Source;
+    if (!FFileHelper::LoadFileToString(Source,*(FPaths::ProjectContentDir()/TEXT("Scenes/drawing_combined.json")))) return false;
+    TSharedPtr<FJsonObject> Doc;
+    if (!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Source),Doc)) return false;
+    auto Entities=Doc->GetArrayField(TEXT("entities"));
+    auto Add=[&Entities](const FString& Id,const FString& Type,double X)
+    {
+        FString Snippet=FString::Printf(TEXT("{\"id\":\"%s\",\"type\":\"%s\",\"center_m\":[%f,7,0],\"size_m\":[0.5,0.5,0.5],\"material_type\":\"stone\"}"),*Id,*Type,X);
+        TSharedPtr<FJsonObject> Object;
+        if (FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Snippet),Object))
+            Entities.Add(MakeShared<FJsonValueObject>(Object));
+    };
+    Add(TEXT("cp_probe"),TEXT("checkpoint"),6);
+    Add(TEXT("loot_probe"),TEXT("collectible"),10);
+    Doc->SetArrayField(TEXT("entities"),Entities);
+    FString Json;
+    FJsonSerializer::Serialize(Doc.ToSharedRef(),TJsonWriterFactory<>::Create(&Json));
+    UWorld* W=FAutomationEditorCommonUtils::CreateNewMap();
+    auto* Builder=W->SpawnActor<ASketchWorldBuilder>();
+    auto Applied=Builder->ApplyJson(Json);
+    if (!TestTrue(TEXT("Authored marks load from the world document"),Applied.bSuccess)) { AddError(Applied.Error); return false; }
+    auto* Item=Builder->FindEntity(TEXT("loot_probe"));
+    if (!TestNotNull(TEXT("Collectible actor"),Item)) return false;
+    TestEqual(TEXT("Collectible visual has no collision"),Item->GetExtras()[0]->GetCollisionEnabled(),ECollisionEnabled::NoCollision);
+    const FVector2D Goal=Builder->GetRouteM().Last()*100;
+    TestFalse(TEXT("Explicit checkpoint gates the goal"),Builder->UpdateGoal(FVector(Goal.X,Goal.Y,90),1));
+    Builder->UpdateGoal(FVector(600,700,90),2);
+    TestEqual(TEXT("Checkpoint triggers"),Builder->GetReachedCheckpoints(),1);
+    Builder->UpdateGoal(FVector(1000,700,90),3);
+    Builder->UpdateGoal(FVector(1000,700,90),4);
+    TestEqual(TEXT("Collectible awards progress exactly once"),Builder->GetCollectedItems(),1);
+    TestTrue(TEXT("Collectible disappears when picked up"),Item->IsHidden());
+    TestTrue(TEXT("Goal works after checkpoint"),Builder->UpdateGoal(FVector(Goal.X,Goal.Y,90),5));
+    return true;
+}
+
 // R-19b: every variant value and every new type. Variants change the look only; props follow the per-type collision rule.
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSketchVariantsTest,"SketchWorld.MVP.Variants",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
 bool FSketchVariantsTest::RunTest(const FString&)
@@ -246,7 +321,8 @@ bool FSketchVariantsTest::RunTest(const FString&)
     TestTrue(TEXT("variants_v1 parses"),FSketchSceneParser::Parse(Json,S,Error));
     FString Bad=Json; Bad.ReplaceInline(TEXT("\"variant\": \"brick\""),TEXT("\"variant\": \"glass\""));
     TestFalse(TEXT("Unknown house variant rejected"),FSketchSceneParser::Parse(Bad,S,Error));
-    TestEqual(TEXT("Error lists the allowed values"),Error,FString(TEXT("variant for house must be one of: wood, stone, brick")));
+    TestEqual(TEXT("Error lists the allowed values"),Error,
+        FString(TEXT("variant for house must be one of: wood, stone, brick, timber_gable, stone_gable")));
     Bad=Json; Bad.ReplaceInline(TEXT("\"type\": \"well\""),TEXT("\"type\": \"well\", \"variant\": \"stone\""));
     TestFalse(TEXT("Variant on a type without variants rejected"),FSketchSceneParser::Parse(Bad,S,Error));
     FSketchSceneParser::Parse(Json,S,Error);

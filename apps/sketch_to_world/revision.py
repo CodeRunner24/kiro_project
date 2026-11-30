@@ -8,9 +8,11 @@ A v3 shape field on one side only (straight <-> curved river, outline added/remo
 and the match gets shape_change + needs_confirmation; WorldStore.patch raises schema_version to 3 when needed.
 """
 import math
+from collections import Counter
 
 import numpy as np
 from scipy.optimize import linear_sum_assignment
+from scipy.spatial import cKDTree
 
 GEOM = ("center_m", "size_m", "yaw_deg", "path_m", "width_m", "tree_points_m", "outline_m")
 TOL_M = 0.35          # extraction jitter below this is not a change
@@ -39,9 +41,49 @@ def _changed(a, b):
     return a != b
 
 
+def _sample_path(path, closed):
+    p = np.asarray(path)
+    if closed:
+        p = np.vstack((p, p[0]))
+    segments = [np.linspace(a, b, min(1001, math.ceil(math.dist(a, b) / .15) + 1))[1:]
+                for a, b in zip(p, p[1:])]
+    return np.vstack([p[0], *segments])
+
+
+def _path_changed(a, b, closed=False, preserve_ends=False):
+    if len(a) < 2 or len(b) < 2:
+        return _changed(a, b)
+    if preserve_ends and (_changed(a[0], b[0]) or _changed(a[-1], b[-1])):
+        return True
+    a, b = _sample_path(a, closed), _sample_path(b, closed)
+    return any(np.quantile(cKDTree(x).query(y)[0], .95) > TOL_M for x, y in ((a, b), (b, a)))
+
+
+def _road_endpoints(entities):
+    return Counter(tuple(e["path_m"][side]) for e in entities if e["type"] == "road" for side in (0, -1))
+
+
+def _snap_road_junctions(old, new):
+    prior = [p for p, n in _road_endpoints(old).items() if n > 1]
+    if not prior:
+        return new
+    anchors = {}
+    for p, count in _road_endpoints(new).items():
+        closest = min(prior, key=lambda q: math.dist(p, q))
+        if count > 1 and math.dist(p, closest) <= 1.0:
+            anchors[p] = list(closest)
+    return [{**e, "path_m": [anchors.get(tuple(p), p) if i in (0, len(e["path_m"]) - 1) else p
+                             for i, p in enumerate(e["path_m"])]} if e["type"] == "road" else e for e in new]
+
+
 def _cost(o, n):
     d = math.dist(o["center_m"][:2], n["center_m"][:2])
-    if d > MAX_MATCH_M:
+    original_color = o.get("provenance", {}).get("awning_color")
+    changed_color = n.get("provenance", {}).get("awning_color")
+    if o["type"] == "stall" and original_color and changed_color:
+        if original_color != changed_color or d > 24:
+            return _GATED
+    elif d > MAX_MATCH_M:
         return _GATED
     return d + 0.5 * (abs(o["size_m"][0] - n["size_m"][0]) + abs(o["size_m"][1] - n["size_m"][1]))
 
@@ -64,19 +106,24 @@ def _assign(old, new):
     return out
 
 
-def diff(old_scene, new_scene):
+def diff(old_scene, new_scene, *, reserved_ids=()):
     old = [e for e in old_scene["entities"]]
-    new = [e for e in new_scene["entities"]]
+    new = _snap_road_junctions(old, new_scene["entities"])
     ops, matches = [], []
     assigned = _assign(old, new)
     used = {best["id"] for best, *_ in assigned.values()}
     for i, n in enumerate(new):
         if i not in assigned:
             ent = {k: v for k, v in n.items() if k != "provenance"}
-            ent["id"] = _free_id(n["type"], old, ops)
+            ent["id"] = _free_id(n["type"], old, ops, reserved_ids)
             ops.append(dict(op="add", entity=ent)); continue
         best, cost, margin, n_cand = assigned[i]
         fields = {k: n[k] for k in GEOM if k in n and k in best and _changed(best[k], n[k])}
+        if "outline_m" in fields and not _path_changed(best["outline_m"], n["outline_m"], closed=True):
+            fields.pop("outline_m")
+        if n["type"] == "road" and not _path_changed(best["path_m"], n["path_m"]):
+            for key in ("path_m", "size_m", "center_m"):
+                fields.pop(key, None)
         if "yaw_deg" in n and "yaw_deg" not in best and abs(n["yaw_deg"]) > 0.5:
             fields["yaw_deg"] = n["yaw_deg"]
         # Contract v3 shape fields present on one side only (R-12/R-13): straight <-> curved river, outline added/removed.
@@ -95,14 +142,20 @@ def diff(old_scene, new_scene):
     for o in old:
         if o["id"] not in used and o["type"] != "terrain":
             ops.append(dict(op="delete", id=o["id"]))
-    tod = new_scene.get("time_of_day", "day")  # R-32: absent = day
-    if tod != old_scene.get("time_of_day", "day"):
-        ops.append(dict(op="world", set=dict(time_of_day=tod)))
+    world_changes = {}
+    for field, default in (("time_of_day", "day"), ("route_m", [])):
+        new_value = new_scene.get(field, default)
+        previous = old_scene.get(field, default)
+        changed = _path_changed(previous, new_value, preserve_ends=True) if field == "route_m" else previous != new_value
+        if changed:
+            world_changes[field] = new_value
+    if world_changes:
+        ops.append(dict(op="world", set=world_changes))
     return ops, matches
 
 
-def _free_id(typ, old, ops):
-    taken = {o["id"] for o in old} | {op["entity"]["id"] for op in ops if op["op"] == "add"}
+def _free_id(typ, old, ops, reserved_ids=()):
+    taken = {o["id"] for o in old} | {op["entity"]["id"] for op in ops if op["op"] == "add"} | set(reserved_ids)
     i = 1
     while f"{typ}_{i}" in taken:
         i += 1

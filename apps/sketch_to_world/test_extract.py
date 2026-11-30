@@ -133,9 +133,11 @@ class ExtractTests(unittest.TestCase):
         self.assertIn("bridge_end_short_of_bank", b["confirmation_reason"])
         self.assertTrue(b["needs_confirmation"])
 
-    def test_missing_river_rejected(self):
-        with self.assertRaises(DrawingError):
-            scene(painted(river=False))
+    def test_scene_without_river_keeps_terrain_and_route(self):
+        dry, _ = scene(painted(river=False))
+        self.assertEqual(sum(e["type"] == "terrain" for e in dry["entities"]), 1)
+        self.assertFalse(any(e["type"] in ("river", "bridge") for e in dry["entities"]))
+        self.assertGreaterEqual(len(dry["route_m"]), 2)
 
     def test_branched_road_rejected(self):
         with self.assertRaises(DrawingError):

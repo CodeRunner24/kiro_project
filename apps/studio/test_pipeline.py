@@ -34,6 +34,165 @@ class PlayCommandTest(unittest.TestCase):
                 pipeline.play_command(bad)
 
 
+class IndependentRouteTests(unittest.TestCase):
+    def test_disconnected_red_strokes_do_not_supply_half_a_route(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(pipeline, "SESSIONS", Path(folder)):
+            sess = pipeline.Session()
+            ink = np.full((600, 800, 3), 255, np.uint8)
+            cv2.line(ink, (40, 300), (290, 300), (0, 0, 255), 10)
+            cv2.line(ink, (465, 300), (755, 300), (0, 0, 255), 10)
+            drawing = sess.path("drawing.png")
+            cv2.imwrite(str(drawing), ink)
+            scene = pipeline.interpret(sess, drawing, [80.0, 60.0], "cv")
+            route = json.loads(sess.path("route.json").read_text(encoding="utf-8"))
+            self.assertEqual(route["status"], "invalid")
+            self.assertIn("separate strokes", route["error"])
+            self.assertEqual(scene["route_m"], [])
+
+    def test_hybrid_recovers_tent_and_ink_roads_without_moving_route(self):
+        image = np.full((720, 960, 3), 255, np.uint8)
+        orange, dark = (0, 132, 255), (40, 45, 60)
+        for x in (200, 400, 650):
+            cv2.fillConvexPoly(image, np.array([[x - 26, 429], [x + 26, 429], [x, 378]]), orange)
+        for x in (200, 400):
+            cv2.fillConvexPoly(image, np.array([[x - 8, 429], [x + 8, 429], [x, 405]]), dark)
+        cv2.line(image, (50, 150), (850, 150), BROWN, 13)
+        cv2.line(image, (50, 210), (470, 210), BROWN, 13)
+        cv2.line(image, (80, 580), (840, 580), RED, 9)
+        mask = pipeline.route_mask(cv2.cvtColor(image, cv2.COLOR_BGR2HSV))
+        route = pipeline.route_from_mask(mask, [60, 40])
+        road = np.zeros_like(mask)
+        cv2.rectangle(road, (40, 108), (880, 195), 255, -1)
+        hill = np.zeros_like(mask)
+        cv2.circle(hill, (200, 416), 10, 255, -1)
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder)
+            cv2.imwrite(str(out / 'final_road_1.png'), road)
+            cv2.imwrite(str(out / 'final_hill_1.png'), hill)
+            (out / 'hybrid_log.json').write_text(json.dumps({'legend_bbox_px': [356, 352, 448, 467]}), encoding='utf-8')
+            scene = pipeline.scene_from_hybrid_masks(out, mask, [60, 40], route, [], drawing=image)
+        self.assertEqual(scene['route_m'], route)
+        (tent,) = [e for e in scene['entities'] if e['type'] == 'tent']
+        self.assertAlmostEqual(tent['center_m'][0], 12.5, places=1)
+        self.assertIn('confirm its type', tent['confirmation_reason'])
+        self.assertFalse(any(e['type'] == 'hill' for e in scene['entities']))
+        roads = [e for e in scene['entities'] if e['type'] == 'road']
+        self.assertEqual(len(roads), 2)
+        self.assertTrue(all('brown ink' in e['provenance']['geometry'] for e in roads))
+        self.assertEqual({round(e['center_m'][1], 1) for e in roads}, {8.3, 11.7})
+
+    def test_redraw_replaces_disconnected_route_and_rejects_edge_start(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(pipeline, "SESSIONS", Path(folder)):
+            sess = pipeline.Session()
+            ink = np.full((600, 800, 3), 255, np.uint8)
+            drawing = sess.path("drawing.png")
+            cv2.imwrite(str(drawing), ink)
+            pipeline.interpret(sess, drawing, [80.0, 60.0], "cv")
+            with self.assertRaisesRegex(ValueError, "start must be at least"):
+                pipeline.correct_route(sess, "redraw", [[0, .3], [.5, .3]], revision=0)
+            self.assertEqual(pipeline._scene(sess)["route_m"], [])
+            pipeline.correct_route(sess, "redraw", [[.1, .3], [.5, .3], [.7, .45]], revision=0)
+            self.assertEqual(pipeline._scene(sess)["route_m"], [[8, 18], [40, 18], [56, 27]])
+            self.assertEqual(json.loads(sess.path("manual_route.json").read_text()), pipeline._scene(sess)["route_m"])
+
+    def test_explicit_type_choice_survives_unique_matching_redraw(self):
+        scene = json.loads((pipeline.ROOT / 'unreal/SketchWorld/Content/Scenes/baseline.json').read_text(encoding='utf-8'))
+        house = next(e for e in scene['entities'] if e['type'] == 'house')
+        previous = json.loads(json.dumps(scene))
+        prior_house = next(e for e in previous['entities'] if e['id'] == house['id'])
+        pipeline.change_entity_type(prior_house, 'well', {e['id'] for e in previous['entities']})
+        redrawn = pipeline.retain_type_corrections(previous, scene)
+        self.assertEqual(house['type'], 'house')
+        well = next(e for e in redrawn['entities'] if e['type'] == 'well')
+        self.assertEqual(well['center_m'], house['center_m'])
+        self.assertEqual(well['provenance']['user_type_from'], 'house')
+
+    def test_asset_kit_preserves_an_individual_choice(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(pipeline, 'SESSIONS', Path(folder)):
+            sess = pipeline.Session()
+            scene = json.loads((pipeline.ROOT / 'unreal/SketchWorld/Content/Scenes/baseline.json').read_text(encoding='utf-8'))
+            cv2.imwrite(str(sess.path('drawing.png')), np.full((400, 500, 3), 255, np.uint8))
+            pipeline._save_scene(sess, scene)
+            pipeline.set_variant(sess, 'house', 'stone')
+            self.assertIn('terrain_1', pipeline.apply_asset_kit(sess, 'market'))
+            entities = {e['id']: e for e in pipeline._scene(sess)['entities']}
+            self.assertEqual(entities['house_1']['variant'], 'stone')
+            self.assertEqual(entities['terrain_1']['variant'], 'dry_grass')
+
+    def test_documented_gameplay_marks_preserve_the_three_distinct_shapes(self):
+        from gameplay_ink import scan_gameplay_ink
+        image = np.full((600, 800, 3), 255, np.uint8)
+
+        def bgr(hue):
+            return tuple(int(v) for v in cv2.cvtColor(np.uint8([[[hue, 255, 255]]]), cv2.COLOR_HSV2BGR)[0, 0])
+
+        cv2.circle(image, (90, 110), 14, bgr(95), 4)
+        cv2.rectangle(image, (190, 180), (218, 208), bgr(146), 4)
+        cv2.polylines(image, [np.array([[400,385],[415,400],[400,415],[385,400]])], True, bgr(28), 4)
+        cv2.rectangle(image, (600, 400), (632, 419), bgr(28), 4)  # same gold, wrong outline
+        result = scan_gameplay_ink(image, [60, 40])
+        self.assertEqual({mark['kind'] for mark in result}, {'start', 'checkpoint', 'collectible'})
+        self.assertEqual(len(result), 3)
+
+    def test_drawing_revision_reports_a_manual_transform_conflict(self):
+        ref = {'entities': [{'id': 'house_1', 'center_m': [10, 5, 0], 'yaw_deg': 0}]}
+        current = {'scene_revision': 4, 'entities': [{'id': 'house_1', 'center_m': [12, 5, 0], 'yaw_deg': 25}]}
+        history = [
+            dict(revision=2, source='editor_transform', operations=[dict(op='update', id='house_1',
+                 set={'center_m': [12, 5, 0], 'yaw_deg': 25})]),
+            dict(revision=3, source='studio_transform', operations=[dict(op='update', id='house_1', set={'yaw_deg': 40})]),
+            dict(revision=4, source='revert_world:2', operations=[]),
+        ]
+        proposed = [dict(op='update', id='house_1', set={'center_m': [14, 5, 0], 'material_type': 'wood'}, unset=['yaw_deg'])]
+        kept, conflicts, preserved = pipeline.protect_drawn_geometry(proposed, history, ref, current)
+        self.assertEqual(kept, [dict(op='update', id='house_1', set={'material_type': 'wood'})])
+        self.assertEqual(conflicts[0]['user_value'], [12, 5, 0])
+        self.assertEqual(conflicts[0]['patch_value'], [14, 5, 0])
+        self.assertEqual(conflicts[1], dict(entity='house_1', property='yaw_deg', user_value=25, patch_value=None))
+        self.assertIn('yaw_deg', preserved['house_1'])
+        self.assertEqual(proposed[0]['set']['center_m'], [14, 5, 0])
+
+    def test_cv_keeps_route_when_brown_road_is_branched(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(pipeline, "SESSIONS", Path(folder)):
+            sess = pipeline.Session()
+            drawing = sess.path("drawing.png")
+            cv2.imwrite(str(drawing), painted(branched_road=True))
+            scene = pipeline.interpret(sess, drawing, [50.0, 30.0], "cv")
+            route = json.loads(sess.path("route.json").read_text(encoding="utf-8"))
+            diagnostics = json.loads(sess.path("scene_diagnostics.json").read_text(encoding="utf-8"))
+            self.assertEqual(route["status"], "extracted")
+            self.assertEqual(route["route_m"], scene["route_m"])
+            self.assertGreaterEqual(len(scene["route_m"]), 2)
+            roads = [e for e in scene["entities"] if e["type"] == "road"]
+            self.assertGreaterEqual(len(roads), 3)
+            counts = {tuple(p): sum(p in e["path_m"] for e in roads)
+                      for e in roads for p in (e["path_m"][0], e["path_m"][-1])}
+            self.assertGreaterEqual(max(counts.values()), 3)
+            self.assertIsNone(diagnostics["error"])
+
+    def test_hybrid_mask_is_separate_and_false_river_is_discarded(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(pipeline, "SESSIONS", Path(folder)):
+            sess = pipeline.Session()
+            drawing = sess.path("drawing.png")
+            cv2.imwrite(str(drawing), painted(river=False))
+            source = drawing.read_bytes()
+
+            def fake_model(image, out, mask):
+                self.assertEqual(image.read_bytes(), source)
+                self.assertEqual(mask.name, "route_mask.png")
+                out.mkdir()
+                cv2.imwrite(str(out / "final_river_1.png"), cv2.imread(str(mask), cv2.IMREAD_GRAYSCALE))
+
+            with mock.patch.object(pipeline, "_run_hybrid", side_effect=fake_model):
+                scene = pipeline.interpret(sess, drawing, [50.0, 30.0], "hybrid")
+            route = json.loads(sess.path("route.json").read_text(encoding="utf-8"))
+            diagnostics = json.loads(sess.path("scene_diagnostics.json").read_text(encoding="utf-8"))
+            self.assertEqual(route["status"], "extracted")
+            self.assertIn("red gameplay route", diagnostics["warnings"][0])
+            self.assertNotIn("river", [entity["type"] for entity in scene["entities"]])
+            self.assertEqual(scene["route_m"], route["route_m"])
+
+
 class HumanInTheLoopTest(unittest.TestCase):
     """R-19c: look choices are user overrides that survive a drawing revision; confirmations and type changes (R-19a flags);
     R-18 timeline badges. Synthetic painted map (apps/sketch_to_world/test_extract.painted), temp store and sessions."""
@@ -173,6 +332,19 @@ class ExtendBridgeTest(unittest.TestCase):
         pipeline.STORE, pipeline.SESSIONS = self.saved
         (pipeline.SCENES / f"studio_{self.sess.id}.json").unlink(missing_ok=True)
         self.tmp.cleanup()
+
+    def test_preview_repairs_crossing_only_after_approval(self):
+        world = pipeline.world_name(self.sess)
+        pipeline.create_world(self.sess)
+        original = pipeline.STORE.effective(world)
+        options = pipeline.preview_crossing_repairs(self.sess)
+        self.assertIn("align", {c["kind"] for c in options})
+        self.assertEqual(pipeline.STORE.effective(world), original)
+        applied = pipeline.apply_crossing_repair(self.sess, "align")
+        self.assertTrue(applied["applied"])
+        self.assertTrue(all(c["supported"] for c in applied["crossing_checks_after"]))
+        with self.assertRaisesRegex(ValueError, "fresh route repair preview"):
+            pipeline.apply_crossing_repair(self.sess, "align")
 
     def test_extend_is_a_user_choice_kept_across_revision(self):
         (c,) = [x for x in pipeline.confirmations(self.scene) if x["id"] == "bridge_1"]

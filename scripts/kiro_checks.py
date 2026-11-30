@@ -33,10 +33,17 @@ TEST_DIRS = [
 ]
 TYPES = {"terrain", "river", "house", "bridge", "forest", "road", "rock", "fence", "lake", "tower", "hill",
          # R-19b: ground regions (visual layer on the terrain) and point props
-         "meadow", "field", "sand", "windmill", "watermill", "well", "campfire", "tent", "lamp", "stall"}
+         "meadow", "field", "sand", "windmill", "watermill", "well", "campfire", "tent", "lamp", "stall",
+         "checkpoint", "collectible"}
 _GROUND = ["lawn", "meadow_flowers", "dry_grass", "autumn", "haunted"]  # R-32: haunted
-VARIANTS = {"terrain": _GROUND, "meadow": _GROUND, "forest": ["oak", "pine", "autumn", "mixed", "haunted"], "house": ["wood", "stone", "brick"],
-            "bridge": ["wood", "stone"], "road": ["dirt", "cobble"], "tower": ["stone_square", "hexagon"]}
+VARIANTS = {
+    "terrain": _GROUND, "meadow": _GROUND, "forest": ["oak", "pine", "autumn", "mixed", "haunted"],
+    "house": ["wood", "stone", "brick", "timber_gable", "stone_gable"], "bridge": ["wood", "stone"],
+    "road": ["dirt", "cobble"], "tower": ["stone_square", "hexagon"],
+    "stall": ["red_awning", "green_awning", "open_counter"], "tent": ["closed", "open", "compact"],
+    "rock": ["round", "slab"],
+}
+YAW_TYPES = {"house", "bridge", "tower", "rock", "stall", "tent", "well", "campfire", "lamp", "windmill", "watermill"}
 OUTLINE_TYPES = ("forest", "lake", "meadow", "field", "sand")
 MATERIALS = {"grass", "water", "brick", "wood", "mud", "stone"}
 EPS = 0.001
@@ -94,8 +101,9 @@ def validate_scene(s):
         if not isinstance(eid, str) or not eid or len(eid) > 64 or eid in ids or e.get("type") not in TYPES or e.get("material_type") not in MATERIALS or not c or not z:
             return f"Invalid/duplicate entity ID, type, material key, or numeric geometry ({eid!r})"
         yaw = e.get("yaw_deg", 0)
-        if "yaw_deg" in e and (isinstance(yaw, bool) or not isinstance(yaw, (int, float)) or not math.isfinite(yaw) or abs(yaw) > 180 or e["type"] not in ("house", "bridge", "tower", "rock")):
-            return f"yaw_deg must be -180..180 and only on house/bridge/tower/rock ({eid})"
+        if "yaw_deg" in e and (isinstance(yaw, bool) or not isinstance(yaw, (int, float)) or not math.isfinite(yaw)
+                               or abs(yaw) > 180 or e["type"] not in YAW_TYPES):
+            return f"yaw_deg must be -180..180 and belong to a rotatable entity ({eid})"
         co, si = abs(math.cos(math.radians(yaw))), abs(math.sin(math.radians(yaw)))
         hx, hy = (z[0] * co + z[1] * si) / 2, (z[0] * si + z[1] * co) / 2
         if min(z) <= 0 or max(z) > 1000 or abs(c[2]) > 100 or c[0] - hx < -EPS or c[1] - hy < -EPS or c[0] + hx > w[0] + EPS or c[1] + hy > w[1] + EPS:
@@ -141,13 +149,17 @@ def validate_scene(s):
             return "route_m must be 2..500 [x, y] points inside the world (or empty)"
     if "time_of_day" in s and s["time_of_day"] not in ("day", "night"):
         return "time_of_day must be day or night"
-    if len(terrain) != 1 or len(river) != 1:
-        return "MVP requires one terrain and one straight river"
-    (tc, tz), (rc, rz) = terrain[0], river[0]
+    if len(terrain) != 1 or len(river) > 1:
+        return "Require exactly one terrain and at most one river"
+    tc, tz = terrain[0]
     near = lambda a, b: abs(a - b) <= 1e-8
-    if not (near(tz[0], w[0]) and near(tz[1], w[1]) and near(tc[0], w[0] / 2) and near(tc[1], w[1] / 2) and near(tc[2], 0) and near(rc[2], 0)
-            and near(rz[1], w[1]) and near(rc[1], w[1] / 2) and rc[0] - rz[0] / 2 > 0 and rc[0] + rz[0] / 2 < w[0]):
-        return "MVP terrain must match bounds at z=0; river must cross full Y extent at z=0 with two land banks"
+    if not (near(tz[0], w[0]) and near(tz[1], w[1]) and near(tc[0], w[0] / 2) and near(tc[1], w[1] / 2) and near(tc[2], 0)):
+        return "Terrain must match world bounds at z=0"
+    if river:
+        rc, rz = river[0]
+        if not (near(rc[2], 0) and near(rz[1], w[1]) and near(rc[1], w[1] / 2)
+                and rc[0] - rz[0] / 2 > 0 and rc[0] + rz[0] / 2 < w[0]):
+            return "River must cross full Y extent at z=0 with two land banks"
     return None
 
 

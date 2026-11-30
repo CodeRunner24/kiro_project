@@ -1,0 +1,13 @@
+{
+  "world": "studio_80bc631629",
+  "revision": 1,
+  "controller": "ppo",
+  "result": "success",
+  "simulation_s": 15.07,
+  "frames": 967,
+  "fps": 60,
+  "wall_s": 154.4,
+  "engine_crashes_before_success": [],
+  "video": "experiments\\demo_clips\\artifacts\\lab-cut\\captures\\photo-world\\photo-world.mp4",
+  "note": "60 Hz rendered run with the same frozen controller and action duration as the benchmark"
+}

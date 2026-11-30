@@ -67,7 +67,29 @@ All CC0 1.0 (Kenney Graveyard Kit, mirror folder `graveyard`). The kit colormap 
 
 The haunted ground material `M_Haunted` (flat dark desaturated green, own work) is created by the same import run.
 
-Imported but not referenced by the catalog: `bridge_wood`, `log_large` (Nature Kit), `building-type-a` (City Kit - Suburban).
+### Market, camp and exploration
+
+New meshes are imported with `mvp.ps1 -Action ImportVariants -ImportSet world_dressing`. The importer records each GLB hash and
+Unreal mesh path. The CC0 kits are [Fantasy Town](https://kenney.nl/assets/fantasy-town-kit) and [Nature](https://kenney.nl/assets/nature-kit).
+Collision uses the scene geometry. The additional meshes and lights are visuals.
+
+| Catalog key | Model | Kit directory | SHA-256 (first 12) |
+|---|---|---|---|
+| `stall_green` | stall-green | fantasy-town | 2da2f7b31cde |
+| `stall_plain` | stall | fantasy-town | f0a636fccb7d |
+| `market_bench` | stall-bench | fantasy-town | 5a4b37948824 |
+| `market_cart` | cart | fantasy-town | 63503cd0a739 |
+| `well_stone` | fountain-round | fantasy-town | 8d19741e2cca |
+| `tent_open` | tent_detailedOpen | nature | d54d9665d07e |
+| `tent_small` | tent_smallClosed | nature | 326bb7909d67 |
+| `river_grass` | grass_leafsLarge | nature | a68b9b3d9639 |
+| `pine_wide` | tree_pineDefaultB | nature | a752ea5775c6 |
+| `oak_dark` | tree_oak_dark | nature | f2c455bb433f |
+| `rock_round` | rock_largeB | nature | caa8b025833d |
+| `rock_slab` | rock_largeD | nature | e4fefd8d8d7d |
+| `camp_log` | log_large | Nature Kit 2.1, already imported | e7a92369062d |
+
+Unreferenced imports include `bridge_wood` (Nature Kit) and `building-type-a` (City Kit - Suburban).
 
 ## Fonts (Studio and recorded demo, R-29)
 

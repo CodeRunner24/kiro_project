@@ -227,7 +227,8 @@ def refine_symbol_box(img, legend_px, gemma_box_px):
     sym[:4], sym[-4:], sym[:, :4], sym[:, -4:] = 0, 0, 0, 0
     sym = cv2.dilate(sym, np.ones((5, 5), np.uint8))
     n, lab, st, cen = cv2.connectedComponentsWithStats(sym, 8)
-    comps = [j for j in range(1, n) if st[j, cv2.CC_STAT_AREA] >= 30]
+    saturated = np.bincount(lab[hsv[..., 1] >= 80], minlength=n)
+    comps = [j for j in range(1, n) if st[j, cv2.CC_STAT_AREA] >= 30 and saturated[j] >= 10]
     if not comps:
         return list(gemma_box_px), "gemma box (no coloured component found)"
     gc = ((gemma_box_px[0] + gemma_box_px[2]) / 2 - x0, (gemma_box_px[1] + gemma_box_px[3]) / 2 - y0)

@@ -1,11 +1,12 @@
 param(
     [ValidateSet('Build','Setup','Visuals','ImportAssets','ImportCharacter','ImportVariants','GhostMaterial','Test','Play','Capture','Drawings','BridgeMeasure')][string]$Action = 'Play',
-    [string]$EngineRoot = 'D:\epic\UE_5.8',
+    [string]$EngineRoot = $env:SKETCHWORLD_ENGINE_ROOT,
     [string]$MeasureDir = '',
-    # ImportVariants (R-32): model set 'variants' (default) or 'graveyard', and the JSON report path (default Validation\import_variants.json)
-    [ValidateSet('variants','graveyard')][string]$ImportSet = 'variants',
+    # ImportVariants: choose the model set and the JSON report path (default Validation\import_variants.json)
+    [ValidateSet('variants','graveyard','world_dressing')][string]$ImportSet = 'variants',
     [string]$ImportOut = ''
 )
+if (-not $EngineRoot) { $EngineRoot = 'D:\epic\UE_5.8' }
 $projectDir = Split-Path -Parent $PSScriptRoot
 $projectFile = Join-Path $projectDir 'SketchWorld.uproject'
 $validationDir = Join-Path $projectDir 'Validation'

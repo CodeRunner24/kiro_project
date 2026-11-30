@@ -10,6 +10,7 @@ import csv
 import hashlib
 import html
 import json
+import os
 import platform
 import socket
 import subprocess
@@ -38,7 +39,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "artifacts"
 PROJECT = ROOT / "unreal/SketchWorld/SketchWorld.uproject"
-ENGINE = Path("D:/epic/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe")
+ENGINE = Path(os.environ.get("SKETCHWORLD_ENGINE_ROOT") or "D:/epic/UE_5.8") / "Engine/Binaries/Win64/UnrealEditor-Cmd.exe"
 WORLD = np.array([100., 75.])
 PRESETS = {
     "balanced": dict(progress=1., waypoint=2., success=25., fall=25., time=.02, deviation=.015),
@@ -149,8 +150,13 @@ class UnrealTransport:
             f"-SketchRLPort={port}", f"-abslog={log_dir / 'engine.log'}"]
         print("ENGINE COMMAND:", subprocess.list2cmdline(self.command), flush=True)
         t = timeit.default_timer()
+        env = os.environ.copy()
+        if not env.get("UE-LocalDataCachePath"):
+            cache = ROOT / "runtime" / "ue_ddc"
+            cache.mkdir(parents=True, exist_ok=True)
+            env["UE-LocalDataCachePath"] = str(cache)
         self.process = subprocess.Popen(self.command, stdout=self.log, stderr=subprocess.STDOUT,
-            creationflags=subprocess.CREATE_NO_WINDOW)
+            creationflags=subprocess.CREATE_NO_WINDOW, env=env)
         try:
             self.conn, _ = self.server.accept()
         except Exception:
@@ -199,6 +205,8 @@ class RouteEnv(gym.Env):
         self.weights = PRESETS[preset]; self.preset = preset
         self.training = False; self.scene = "baseline.json"; self.test_route = None
         self.total_engine_steps = 0
+        self.frames_per_action = getattr(transport, "frames_per_action", 4)
+        self.engine_hz = getattr(transport, "engine_hz", 30)
 
     def obs(self, state):
         p = np.array(state["position"][:2])
@@ -229,7 +237,7 @@ class RouteEnv(gym.Env):
         if a.shape != (2,) or not np.all(np.isfinite(a)): raise ValueError("Invalid action")
         old_frame = self.state["frame"]
         self.state = self.transport.request(dict(op="action", x=float(a[0]), y=float(a[1])))
-        if self.state["frame"]-old_frame != 4: raise RuntimeError("Physics frame/action contract broken")
+        if self.state["frame"]-old_frame != self.frames_per_action: raise RuntimeError("Physics frame/action contract broken")
         self.total_engine_steps += 1
         self.steps += 1
         self.trace.append({**self.state, "action":a.tolist()})
@@ -251,7 +259,7 @@ class RouteEnv(gym.Env):
         self.episode_return += reward
         info = dict(success=success, fell=fell, checkpoints=self.index, steps=self.steps,
             mean_deviation_m=float(np.mean(self.deviations)), max_deviation_m=float(np.max(self.deviations)),
-            simulation_s=(self.state["frame"]-self.initial_frame)/30,
+            simulation_s=(self.state["frame"]-self.initial_frame)/self.engine_hz,
             result="success" if success else "fall" if fell else "timeout" if truncated else "running")
         if terminated or truncated: info["episode"] = dict(r=self.episode_return, l=self.steps)
         return self.obs(self.state), float(reward), terminated, truncated, info
