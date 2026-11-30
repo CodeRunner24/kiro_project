@@ -2,7 +2,7 @@
 
 **Draw a level on paper. Sketch World builds it in Unreal Engine, sends a trained character to walk it, and shows you where the level breaks. Kiro's Level Doctor then previews a fix and retests it after you approve.**
 
-For indie level designers and game-jam teams who think in sketches. Try it: [sketch-world-frankenstein.pages.dev](https://sketch-world-frankenstein.pages.dev/) · Film: YouTube link · Code: [github.com/CodeRunner24/kiro_project](https://github.com/CodeRunner24/kiro_project)
+For indie level designers and game-jam teams who think in sketches. Try it: [sketch-world-frankenstein.pages.dev](https://sketch-world-frankenstein.pages.dev/) · Film: [youtu.be/dBamxS_0D0U](https://youtu.be/dBamxS_0D0U) · Code: [github.com/CodeRunner24/kiro_project](https://github.com/CodeRunner24/kiro_project)
 
 ## Inspiration
 

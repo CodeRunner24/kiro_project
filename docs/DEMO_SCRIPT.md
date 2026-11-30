@@ -1,6 +1,6 @@
 # Sketch World demo film
 
-**124 s**, 1920 × 1080, 60 fps, English voice-over, original gothic score. [Download from the v1.0-kiroween release](https://github.com/CodeRunner24/kiro_project/releases/tag/v1.0-kiroween). Rebuild with `python -u experiments/frankenstein_film/cut_film_v3.py`; the shot and narration manifest `film-v3.json` is written next to the film.
+**[Watch on YouTube](https://youtu.be/dBamxS_0D0U)** · **124 s**, 1920 × 1080, 60 fps, English voice-over, original gothic score. [Download from the v1.0-kiroween release](https://github.com/CodeRunner24/kiro_project/releases/tag/v1.0-kiroween). Rebuild with `python -u experiments/frankenstein_film/cut_film_v3.py`; the shot and narration manifest `film-v3.json` is written next to the film.
 
 | Section starts | Voice-over |
 |---|---|
