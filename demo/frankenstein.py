@@ -85,6 +85,17 @@ def prepare():
         W, H = scene["world_size_m"]
         m = ROUTE_EDGE_MARGIN_M
         scene["route_m"] = [[round(min(max(x, m), W - m), 3), round(min(max(y, m), H - m), 3)] for x, y in scene["route_m"]]
+        # A checkpoint drawn beside the red line (parkour) is a required stop: route the line through it, as a designer
+        # does when Studio reports "missed checkpoint". Collectibles stay optional detours.
+        marks = [e for e in scene["entities"] if e["type"] == "checkpoint"]
+        if key == "parkour" and marks:
+            route = [list(p) for p in scene["route_m"]]
+            for e in sorted(marks, key=lambda e: e["center_m"][0]):
+                x, y = e["center_m"][:2]
+                i = next((k for k, p in enumerate(route) if p[0] > x), len(route) - 1)
+                route.insert(i, [round(x, 3), round(y, 3)])
+            scene["route_m"] = route
+            scene["route_provenance"] = "drawn red line, routed through the drawn checkpoint"
         # Where the red line crosses water without reaching a drawn deck, accept Studio's own crossing preview, as a
         # designer would: stretch the drawn bridge onto the crossing ("align"), or add one where none is drawn ("add").
         options = {c["kind"]: c for c in crossing_repairs(scene)}
