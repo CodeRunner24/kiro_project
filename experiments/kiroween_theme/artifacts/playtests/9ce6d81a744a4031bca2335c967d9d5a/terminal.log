@@ -1,5 +1,5 @@
 STATUS starting Starting Unreal (NullRHI)
-ENGINE COMMAND: D:\epic\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe C:\Users\atak6\Downloads\kiro_project\unreal\SketchWorld\SketchWorld.uproject /Game/SketchWorld/Maps/Demo -game -NullRHI -unattended -nosound -nop4 -nosplash -NoVSync -benchmark -fps=30 -SketchRLPort=5512 -abslog=C:\Users\atak6\Downloads\kiro_project\experiments\kiroween_theme\artifacts\playtests\9ce6d81a744a4031bca2335c967d9d5a\engine.log
+ENGINE COMMAND: D:\epic\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe .\unreal\SketchWorld\SketchWorld.uproject /Game/SketchWorld/Maps/Demo -game -NullRHI -unattended -nosound -nop4 -nosplash -NoVSync -benchmark -fps=30 -SketchRLPort=5512 -abslog=.\experiments\kiroween_theme\artifacts\playtests\9ce6d81a744a4031bca2335c967d9d5a\engine.log
 Unreal connected in 7.957s; initial state={'position': [22.0, 37.5, 0.9015], 'velocity': [0.0, 0.0, 0.0], 'grounded': True, 'supports': [1, 1, 1, 1, 1, 1, 1, 1], 'frame': 15, 'simulation_time_s': 0.50000003, 'scene': 'baseline.json', 'floor_source_id': 'terrain_1', 'forward_obstacle_id': '', 'forward_obstacle_distance_m': 3.0, 'wall_distances_m': [6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0]}
 STATUS running ppo_jump walking (run 1/10)
 STATUS running ppo_jump walking (run 1/10)

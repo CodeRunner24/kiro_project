@@ -29,7 +29,7 @@ LogCsvProfiler: Display: Metadata set : ltoenabled="0"
 LogCsvProfiler: Display: Metadata set : asan="0"
 LogCsvProfiler: Display: Metadata set : mergedmodules="0"
 LogCsvProfiler: Display: Metadata set : compacttset="0"
-LogCsvProfiler: Display: Metadata set : commandline="" C:\Users\atak6\Downloads\kiro_project\unreal\SketchWorld\SketchWorld.uproject /Game/SketchWorld/Maps/Demo -game -windowed -ResX=1280 -ResY=960 -WinX=60 -WinY=60 -ForceRes -unattended -nosound -SketchBaseline=variants_v1.json -SketchRevision=variants_v1.json -SketchCaptureDir=C:\Users\atak6\Downloads\kiro_project\experiments\variants\artifacts\try_ortho -abslog=C:\Users\atak6\Downloads\kiro_project\experiments\variants\artifacts\try_ortho\capture.log""
+LogCsvProfiler: Display: Metadata set : commandline="" .\unreal\SketchWorld\SketchWorld.uproject /Game/SketchWorld/Maps/Demo -game -windowed -ResX=1280 -ResY=960 -WinX=60 -WinY=60 -ForceRes -unattended -nosound -SketchBaseline=variants_v1.json -SketchRevision=variants_v1.json -SketchCaptureDir=.\experiments\variants\artifacts\try_ortho -abslog=.\experiments\variants\artifacts\try_ortho\capture.log""
 LogCsvProfiler: Display: Metadata set : loginid="a4ac5aa74ca5de87ed45748620edfbb1"
 LogCsvProfiler: Display: Metadata set : llm="0"
 LogModuleManager: InternalLoadLibrary: 'StorageServerClient' ('D:/epic/UE_5.8/Engine/Binaries/Win64/UnrealEditor-StorageServerClient.dll')
@@ -69,12 +69,12 @@ LogICUInternationalization: ICU TimeZone Detection - Raw Offset: +3:00, Platform
 LogInit: Session CrashGUID >====================================================
          Session CrashGUID >   UECC-Windows-0199D6A54F56552521E65E8A0E7DC9DE
          Session CrashGUID >====================================================
-LogConfig: No local boot hotfix file found at: [C:/Users/atak6/Downloads/kiro_project/unreal/SketchWorld/Saved/PersistentDownloadDir/HotfixForNextBoot.txt]
+LogConfig: No local boot hotfix file found at: [./unreal/SketchWorld/Saved/PersistentDownloadDir/HotfixForNextBoot.txt]
 LogInit: Running DelayedAutoRegister Phase IniSystemReady
 LogAudio: Display: Audio Device Manager not initializing due to all audio being disabled. If this is not intentional, please check command line arguments for "-nosound".
 LogModuleManager: InternalLoadLibrary: 'TelemetryUtils' ('D:/epic/UE_5.8/Engine/Binaries/Win64/UnrealEditor-TelemetryUtils.dll')
 LogPluginManager: Looking for build plugins target receipt
-LogPluginManager: Found matching target receipt: C:/Users/atak6/Downloads/kiro_project/unreal/SketchWorld/Binaries/Win64/SketchWorldEditor.target
+LogPluginManager: Found matching target receipt: ./unreal/SketchWorld/Binaries/Win64/SketchWorldEditor.target
 LogPluginManager: Looking for enabled plugins target receipt
 LogConfig: Display: Loading Mac ini files took 0.03 seconds
 LogConfig: Display: Loading VulkanPC ini files took 0.03 seconds
@@ -85,7 +85,7 @@ LogConfig: Display: Loading VisionOS ini files took 0.04 seconds
 LogConfig: Display: Loading Windows ini files took 0.04 seconds
 LogConfig: Display: Loading Linux ini files took 0.04 seconds
 LogConfig: Display: Loading Unix ini files took 0.04 seconds
-LogPluginManager: Found matching target receipt: C:/Users/atak6/Downloads/kiro_project/unreal/SketchWorld/Binaries/Win64/SketchWorldEditor.target
+LogPluginManager: Found matching target receipt: ./unreal/SketchWorld/Binaries/Win64/SketchWorldEditor.target
 LogPluginManager: Mounting Engine plugin AudioInsights
 LogPluginManager: Mounting Engine plugin AudioInsightsRuntime
 LogPluginManager: Mounting Engine plugin AudioModulationInsights
@@ -473,7 +473,7 @@ LogInit: Architecture: x64
 LogInit: Compiled with Visual C++: 19.44.35229.00
 LogInit: Build Configuration: Development
 LogInit: Branch Name: ++UE5+Release-5.8
-LogInit: Command Line: /Game/SketchWorld/Maps/Demo -game -windowed -ResX=1280 -ResY=960 -WinX=60 -WinY=60 -ForceRes -unattended -nosound -SketchBaseline=variants_v1.json -SketchRevision=variants_v1.json -SketchCaptureDir=C:\Users\atak6\Downloads\kiro_project\experiments\variants\artifacts\try_ortho -abslog=C:\Users\atak6\Downloads\kiro_project\experiments\variants\artifacts\try_ortho\capture.log
+LogInit: Command Line: /Game/SketchWorld/Maps/Demo -game -windowed -ResX=1280 -ResY=960 -WinX=60 -WinY=60 -ForceRes -unattended -nosound -SketchBaseline=variants_v1.json -SketchRevision=variants_v1.json -SketchCaptureDir=.\experiments\variants\artifacts\try_ortho -abslog=.\experiments\variants\artifacts\try_ortho\capture.log
 LogInit: Base Directory: D:/epic/UE_5.8/Engine/Binaries/Win64/
 LogInit: Allocator: Mimalloc
 LogInit: Installed Engine Build: 1
@@ -847,10 +847,10 @@ LogConfig: Set CVar [[r.VRS.ContrastAdaptiveShading:1]]
 [2026.11.19-11.29.54:229][  0]LogConfig: Applying CVar settings from Section [ConsoleVariables] File [Engine]
 [2026.11.19-11.29.54:229][  0]LogConfig: Set CVar [[WindowsApplication.UseWorkerThreadForRawInput:0]]
 [2026.11.19-11.29.54:229][  0]LogConfig: Set CVar [[r.PSOPrecache.KeepInMemoryForActiveMaterials:1]]
-[2026.11.19-11.29.54:229][  0]LogConfig: Applying CVar settings from Section [ConsoleVariables] File [C:/Users/atak6/Downloads/kiro_project/unreal/SketchWorld/Saved/Config/WindowsEditor/Editor.ini]
+[2026.11.19-11.29.54:229][  0]LogConfig: Applying CVar settings from Section [ConsoleVariables] File [./unreal/SketchWorld/Saved/Config/WindowsEditor/Editor.ini]
 [2026.11.19-11.29.54:230][  0]LogConfig: Set CVar [[SplineComponent.OnlyUpdateActiveSpline:0]]
 [2026.11.19-11.29.54:230][  0]LogInit: Computer: ERDEM
-[2026.11.19-11.29.54:230][  0]LogInit: User: atak6
+[2026.11.19-11.29.54:230][  0]LogInit: User: <user>
 [2026.11.19-11.29.54:230][  0]LogInit: CPU Page size=4096, Cores=8
 [2026.11.19-11.29.54:230][  0]LogInit: High frequency timer resolution =10.000000 MHz
 [2026.11.19-11.29.54:230][  0]LogInit: Gaming Handheld Device: 0
@@ -982,7 +982,7 @@ LogConfig: Set CVar [[r.VRS.ContrastAdaptiveShading:1]]
 [2026.11.19-11.29.55:138][  0]LogInit: Initializing FReadOnlyCVARCache
 [2026.11.19-11.29.55:138][  0]LogModuleManager: InternalLoadLibrary: 'TargetPlatform' ('D:/epic/UE_5.8/Engine/Binaries/Win64/UnrealEditor-TargetPlatform.dll')
 [2026.11.19-11.29.55:139][  0]LogModuleManager: InternalLoadLibrary: 'DesktopPlatform' ('D:/epic/UE_5.8/Engine/Binaries/Win64/UnrealEditor-DesktopPlatform.dll')
-[2026.11.19-11.29.55:144][  0]Launching UnrealBuildTool... [D:/epic/UE_5.8/Engine/Build/BatchFiles/Build.bat -Mode=ValidatePlatforms -OutputSDKs  -AllPlatforms  -project="C:/Users/atak6/Downloads/kiro_project/unreal/SketchWorld/SketchWorld.uproject" -log="C:/Users/atak6/Downloads/kiro_project/unreal/SketchWorld/Saved/Logs/AutoSDKInfo.txt" -verbose -timestamps]
+[2026.11.19-11.29.55:144][  0]Launching UnrealBuildTool... [D:/epic/UE_5.8/Engine/Build/BatchFiles/Build.bat -Mode=ValidatePlatforms -OutputSDKs  -AllPlatforms  -project="./unreal/SketchWorld/SketchWorld.uproject" -log="./unreal/SketchWorld/Saved/Logs/AutoSDKInfo.txt" -verbose -timestamps]
 [2026.11.19-11.29.55:152][  0]LogModuleManager: InternalLoadLibrary: 'TurnkeySupport' ('D:/epic/UE_5.8/Engine/Binaries/Win64/UnrealEditor-TurnkeySupport.dll')
 [2026.11.19-11.29.55:566][  0]LogTargetPlatformManager: UBT AutoSDK ReturnCode: 0
 [2026.11.19-11.29.55:566][  0]LogModuleManager: InternalLoadLibrary: 'TextureFormat' ('D:/epic/UE_5.8/Engine/Binaries/Win64/UnrealEditor-TextureFormat.dll')
@@ -1021,37 +1021,37 @@ LogConfig: Set CVar [[r.VRS.ContrastAdaptiveShading:1]]
 [2026.11.19-11.29.55:631][  0]LogModuleManager: InternalLoadLibrary: 'ShaderFormatVectorVM' ('D:/epic/UE_5.8/Engine/Binaries/Win64/UnrealEditor-ShaderFormatVectorVM.dll')
 [2026.11.19-11.29.55:632][  0]LogRendererCore: Ray tracing is disabled. Reason: disabled through project setting (r.RayTracing=0).
 [2026.11.19-11.29.55:632][  0]LogModuleManager: InternalLoadLibrary: 'DerivedDataCache' ('D:/epic/UE_5.8/Engine/Binaries/Win64/UnrealEditor-DerivedDataCache.dll')
-[2026.11.19-11.29.55:634][  0]LogDerivedDataCache: ProjectPak: Pak cache file C:/Users/atak6/Downloads/kiro_project/unreal/SketchWorld/DerivedDataCache/DDC.ddp not found, will not use a pak cache.
-[2026.11.19-11.29.55:634][  0]LogDerivedDataCache: InstalledProjectPak: Pak cache file C:/Users/atak6/Downloads/kiro_project/unreal/SketchWorld/DerivedDataCache/Compressed.ddp not found, will not use a pak cache.
+[2026.11.19-11.29.55:634][  0]LogDerivedDataCache: ProjectPak: Pak cache file ./unreal/SketchWorld/DerivedDataCache/DDC.ddp not found, will not use a pak cache.
+[2026.11.19-11.29.55:634][  0]LogDerivedDataCache: InstalledProjectPak: Pak cache file ./unreal/SketchWorld/DerivedDataCache/Compressed.ddp not found, will not use a pak cache.
 [2026.11.19-11.29.55:860][  0]LogDerivedDataCache: Display: ../../../Engine/DerivedDataCache/Compressed.ddp: Opened pak cache for reading. (1666 MiB)
 [2026.11.19-11.29.55:860][  0]LogDerivedDataCache: EnterprisePak: Pak cache file ../../../Enterprise/DerivedDataCache/Compressed.ddp not found, will not use a pak cache.
-[2026.11.19-11.29.55:860][  0]LogZenServiceInstance: Found Zen config default=C:/Users/atak6/AppData/Local/UnrealEngine/Common/Zen/Data
+[2026.11.19-11.29.55:860][  0]LogZenServiceInstance: Found Zen config default=C:/Users/<user>/AppData/Local/UnrealEngine/Common/Zen/Data
 [2026.11.19-11.29.55:861][  0]LogZenServiceInstance: Display: Launching zen utility 'D:/epic/UE_5.8/Engine/Binaries/Win64/zen.exe service status'.
-[2026.11.19-11.29.56:167][  0]LogZenServiceInstance: Display: Writing plugin version info to 'C:/Users/atak6/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugin_versions.json'
-[2026.11.19-11.29.56:168][  0]LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/atak6/AppData/Local/UnrealEngine/5.8/Saved/Zen/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+[2026.11.19-11.29.56:167][  0]LogZenServiceInstance: Display: Writing plugin version info to 'C:/Users/<user>/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugin_versions.json'
+[2026.11.19-11.29.56:168][  0]LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/<user>/AppData/Local/UnrealEngine/5.8/Saved/Zen/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
 [2026.11.19-11.29.56:168][  0]LogZenServiceInstance: InTree version at 'D:/epic/UE_5.8/Engine/Binaries/Win64/zenserver.exe' is '5.8.13-202605190912-windows-x64-release-094f62c2'
-[2026.11.19-11.29.56:168][  0]LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/atak6/AppData/Local/UnrealEngine/Common/Zen/Install/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
-[2026.11.19-11.29.56:168][  0]LogZenServiceInstance: Installed version at 'C:/Users/atak6/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe' is '5.8.13-202605190912-windows-x64-release-094f62c2'
-[2026.11.19-11.29.56:168][  0]LogZenServiceInstance: Display: Installed service at 'C:/Users/atak6/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe' is up to date
+[2026.11.19-11.29.56:168][  0]LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/<user>/AppData/Local/UnrealEngine/Common/Zen/Install/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+[2026.11.19-11.29.56:168][  0]LogZenServiceInstance: Installed version at 'C:/Users/<user>/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe' is '5.8.13-202605190912-windows-x64-release-094f62c2'
+[2026.11.19-11.29.56:168][  0]LogZenServiceInstance: Display: Installed service at 'C:/Users/<user>/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe' is up to date
 [2026.11.19-11.29.56:168][  0]LogZenServiceInstance: No current process using the data dir found, launching a new instance
-[2026.11.19-11.29.56:169][  0]LogZenServiceInstance: Display: Launching executable 'C:/Users/atak6/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe', working dir 'C:/Users/atak6/AppData/Local/UnrealEngine/Common/Zen/Install', data dir 'C:/Users/atak6/AppData/Local/UnrealEngine/Common/Zen/Data', args '--port 8558 --data-dir C:\Users\atak6\AppData\Local\UnrealEngine\Common\Zen\Data --http asio --gc-cache-duration-seconds 1209600 --gc-interval-seconds 21600 --gc-low-diskspace-threshold 2147483648 --cache-bucket-limit-overwrites --quiet --restrict-content-types --allow-external-oidctoken-exe=false --plugins-config "C:/Users/atak6/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugins_v1.json" --security-config-path "C:/Users/atak6/AppData/Local/UnrealEngine/Common/Zen/Install/security-config.json" --owner-pid 62200  --child-id Zen_62200_Startup'
+[2026.11.19-11.29.56:169][  0]LogZenServiceInstance: Display: Launching executable 'C:/Users/<user>/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe', working dir 'C:/Users/<user>/AppData/Local/UnrealEngine/Common/Zen/Install', data dir 'C:/Users/<user>/AppData/Local/UnrealEngine/Common/Zen/Data', args '--port 8558 --data-dir C:\Users\<user>\AppData\Local\UnrealEngine\Common\Zen\Data --http asio --gc-cache-duration-seconds 1209600 --gc-interval-seconds 21600 --gc-low-diskspace-threshold 2147483648 --cache-bucket-limit-overwrites --quiet --restrict-content-types --allow-external-oidctoken-exe=false --plugins-config "C:/Users/<user>/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugins_v1.json" --security-config-path "C:/Users/<user>/AppData/Local/UnrealEngine/Common/Zen/Install/security-config.json" --owner-pid 62200  --child-id Zen_62200_Startup'
 [2026.11.19-11.29.58:977][  0]LogZenServiceInstance: Display: Unreal Zen Storage Server HTTP service at http://[::1]:8558 status: OK!.
 [2026.11.19-11.29.58:977][  0]LogZenServiceInstance: Local ZenServer AutoLaunch initialization completed in 2.812 seconds
 [2026.11.19-11.29.58:980][  0]LogDerivedDataCache: Display: ZenLocal: Using ZenServer HTTP service at [::1] with namespace ue.ddc. Status: OK!.
-[2026.11.19-11.29.58:986][  0]LogDerivedDataCache: C:/Users/atak6/AppData/Local/UnrealEngine/Common/DerivedDataCache: Speed tests took 0.01 seconds.
-[2026.11.19-11.29.58:986][  0]LogDerivedDataCache: Display: C:/Users/atak6/AppData/Local/UnrealEngine/Common/DerivedDataCache: Performance: Latency=0.02ms. RandomReadSpeed=1688.51MBs, RandomWriteSpeed=167.91MBs. Assigned SpeedClass 'Local'
-[2026.11.19-11.29.58:987][  0]LogDerivedDataCache: Local: Using data cache path C:/Users/atak6/AppData/Local/UnrealEngine/Common/DerivedDataCache: Writable
+[2026.11.19-11.29.58:986][  0]LogDerivedDataCache: C:/Users/<user>/AppData/Local/UnrealEngine/Common/DerivedDataCache: Speed tests took 0.01 seconds.
+[2026.11.19-11.29.58:986][  0]LogDerivedDataCache: Display: C:/Users/<user>/AppData/Local/UnrealEngine/Common/DerivedDataCache: Performance: Latency=0.02ms. RandomReadSpeed=1688.51MBs, RandomWriteSpeed=167.91MBs. Assigned SpeedClass 'Local'
+[2026.11.19-11.29.58:987][  0]LogDerivedDataCache: Local: Using data cache path C:/Users/<user>/AppData/Local/UnrealEngine/Common/DerivedDataCache: Writable
 [2026.11.19-11.29.58:987][  0]LogDerivedDataCache: ZenShared: Disabled because Host is set to 'None'
 [2026.11.19-11.29.58:987][  0]LogDerivedDataCache: Shared: Disabled because no path is configured.
 [2026.11.19-11.29.58:987][  0]LogDerivedDataCache: Cloud: Disabled because Host is set to 'None'
 [2026.11.19-11.29.58:988][  0]LogModuleManager: InternalLoadLibrary: 'ShaderPreprocessor' ('D:/epic/UE_5.8/Engine/Binaries/Win64/UnrealEditor-ShaderPreprocessor.dll')
-[2026.11.19-11.29.58:988][  0]LogShaderCompilers: Guid format shader working directory is -11 characters bigger than the processId version (C:/Users/atak6/Downloads/kiro_project/unreal/SketchWorld/Intermediate/Shaders/WorkingDirectory/62200/).
-[2026.11.19-11.29.58:988][  0]LogShaderCompilers: Cleaned the shader compiler working directory 'C:/Users/atak6/AppData/Local/Temp/UnrealShaderWorkingDir/6D55197241F0F0D5D414ECBAA121C074/'.
+[2026.11.19-11.29.58:988][  0]LogShaderCompilers: Guid format shader working directory is -11 characters bigger than the processId version (./unreal/SketchWorld/Intermediate/Shaders/WorkingDirectory/62200/).
+[2026.11.19-11.29.58:988][  0]LogShaderCompilers: Cleaned the shader compiler working directory 'C:/Users/<user>/AppData/Local/Temp/UnrealShaderWorkingDir/6D55197241F0F0D5D414ECBAA121C074/'.
 [2026.11.19-11.29.58:988][  0]LogXGEController: Cannot use XGE Controller as Incredibuild is not installed on this machine.
 [2026.11.19-11.29.58:988][  0]LogShaderCompilers: Display: No distributed shader compiler controller found
 [2026.11.19-11.29.58:988][  0]LogShaderCompilers: Display: Using 8 local workers for shader compilation
 [2026.11.19-11.29.58:989][  0]LogModuleManager: InternalLoadLibrary: 'MetalShaderFormat' ('D:/epic/UE_5.8/Engine/Binaries/Win64/UnrealEditor-MetalShaderFormat.dll')
-[2026.11.19-11.29.58:994][  0]LogShaderCompilers: Display: Compiling shader autogen file: C:/Users/atak6/Downloads/kiro_project/unreal/SketchWorld/Intermediate/ShaderAutogen/PCD3D_SM5/AutogenShaderHeaders.ush
+[2026.11.19-11.29.58:994][  0]LogShaderCompilers: Display: Compiling shader autogen file: ./unreal/SketchWorld/Intermediate/ShaderAutogen/PCD3D_SM5/AutogenShaderHeaders.ush
 [2026.11.19-11.29.58:994][  0]LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
 [2026.11.19-11.29.59:388][  0]LogInit: Running DelayedAutoRegister Phase ShaderTypesReady
 [2026.11.19-11.29.59:583][  0]LogSlate: Using FreeType 2.14.1
@@ -1200,9 +1200,9 @@ LogConfig: Set CVar [[r.VRS.ContrastAdaptiveShading:1]]
 [2026.11.19-11.30.00:650][  0]LogModuleManager: InternalLoadLibrary: 'ContentBrowserData' ('D:/epic/UE_5.8/Engine/Binaries/Win64/UnrealEditor-ContentBrowserData.dll')
 [2026.11.19-11.30.00:650][  0]LogModuleManager: InternalLoadLibrary: 'CollectionManager' ('D:/epic/UE_5.8/Engine/Binaries/Win64/UnrealEditor-CollectionManager.dll')
 [2026.11.19-11.30.00:652][  0]LogCollectionManager: Loaded 0 collections in 0.000693 seconds
-[2026.11.19-11.30.00:653][  0]LogFileCache: Scanning file cache for directory 'C:/Users/atak6/Downloads/kiro_project/unreal/SketchWorld/Saved/Collections/' took 0.00s
-[2026.11.19-11.30.00:654][  0]LogFileCache: Scanning file cache for directory 'C:/Users/atak6/Downloads/kiro_project/unreal/SketchWorld/Content/Developers/atak6/Collections/' took 0.00s
-[2026.11.19-11.30.00:655][  0]LogFileCache: Scanning file cache for directory 'C:/Users/atak6/Downloads/kiro_project/unreal/SketchWorld/Content/Collections/' took 0.00s
+[2026.11.19-11.30.00:653][  0]LogFileCache: Scanning file cache for directory './unreal/SketchWorld/Saved/Collections/' took 0.00s
+[2026.11.19-11.30.00:654][  0]LogFileCache: Scanning file cache for directory './unreal/SketchWorld/Content/Developers/<user>/Collections/' took 0.00s
+[2026.11.19-11.30.00:655][  0]LogFileCache: Scanning file cache for directory './unreal/SketchWorld/Content/Collections/' took 0.00s
 [2026.11.19-11.30.00:655][  0]LogCollectionManager: Fixed up redirectors for 0 collections in 0.000000 seconds (updated 0 objects)
 [2026.11.19-11.30.00:657][  0]LogModuleManager: InternalLoadLibrary: 'ToolMenus' ('D:/epic/UE_5.8/Engine/Binaries/Win64/UnrealEditor-ToolMenus.dll')
 [2026.11.19-11.30.00:661][  0]LogModuleManager: InternalLoadLibrary: 'LevelSequence' ('D:/epic/UE_5.8/Engine/Binaries/Win64/UnrealEditor-LevelSequence.dll')
@@ -1280,7 +1280,7 @@ LogConfig: Set CVar [[r.VRS.ContrastAdaptiveShading:1]]
 [2026.11.19-11.30.00:898][  0]LogModuleManager: InternalLoadLibrary: 'ConcertTransport' ('D:/epic/UE_5.8/Engine/Plugins/Developer/Concert/ConcertMain/Binaries/Win64/UnrealEditor-ConcertTransport.dll')
 [2026.11.19-11.30.00:898][  0]LogModuleManager: InternalLoadLibrary: 'ConcertServer' ('D:/epic/UE_5.8/Engine/Plugins/Developer/Concert/ConcertMain/Binaries/Win64/UnrealEditor-ConcertServer.dll')
 [2026.11.19-11.30.00:899][  0]LogModuleManager: InternalLoadLibrary: 'ConcertSyncCore' ('D:/epic/UE_5.8/Engine/Plugins/Developer/Concert/ConcertSync/ConcertSyncCore/Binaries/Win64/UnrealEditor-ConcertSyncCore.dll')
-[2026.11.19-11.30.00:902][  0]LogModuleManager: InternalLoadLibrary: 'SketchWorld' ('C:/Users/atak6/Downloads/kiro_project/unreal/SketchWorld/Binaries/Win64/UnrealEditor-SketchWorld.dll')
+[2026.11.19-11.30.00:902][  0]LogModuleManager: InternalLoadLibrary: 'SketchWorld' ('./unreal/SketchWorld/Binaries/Win64/UnrealEditor-SketchWorld.dll')
 [2026.11.19-11.30.00:904][  0]LogModuleManager: InternalLoadLibrary: 'AudioInsightsRuntime' ('D:/epic/UE_5.8/Engine/Plugins/AudioInsightsRuntime/Binaries/Win64/UnrealEditor-AudioInsightsRuntime.dll')
 [2026.11.19-11.30.00:905][  0]LogModuleManager: InternalLoadLibrary: 'ChaosVDBlueprint' ('D:/epic/UE_5.8/Engine/Plugins/ChaosVD/Binaries/Win64/UnrealEditor-ChaosVDBlueprint.dll')
 [2026.11.19-11.30.00:906][  0]LogModuleManager: InternalLoadLibrary: 'DataflowEnginePlugin' ('D:/epic/UE_5.8/Engine/Plugins/Dataflow/Binaries/Win64/UnrealEditor-DataflowEnginePlugin.dll')
@@ -1538,8 +1538,8 @@ LogConfig: Set CVar [[r.VRS.ContrastAdaptiveShading:1]]
 [2026.11.19-11.30.02:376][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
 [2026.11.19-11.30.02:377][  0]LogAssetRegistry: Display: FindShardedCacheFiles: 1 via .ref, 0 via migration fallback, 1 total
 [2026.11.19-11.30.02:377][  0]LogAssetRegistry: Display: LoadCacheFiles: loading 1 cache files, memory-mapping=enabled
-[2026.11.19-11.30.02:443][  0]LogAssetRegistry: Display: Asset registry cache read as 118.7 MiB from C:/Users/atak6/Downloads/kiro_project/unreal/SketchWorld/Intermediate/CachedAssetRegistry/CachedAssetRegistry_0_22773D5E4A4564C6BA2350A7FA656CBE.bin (memory-mapped=yes)
-[2026.11.19-11.30.02:444][  0]LogAssetRegistry: Display: AssetDataGatherer spent 0.068s loading caches from C:/Users/atak6/Downloads/kiro_project/unreal/SketchWorld/Intermediate/CachedAssetRegistry.
+[2026.11.19-11.30.02:443][  0]LogAssetRegistry: Display: Asset registry cache read as 118.7 MiB from ./unreal/SketchWorld/Intermediate/CachedAssetRegistry/CachedAssetRegistry_0_22773D5E4A4564C6BA2350A7FA656CBE.bin (memory-mapped=yes)
+[2026.11.19-11.30.02:444][  0]LogAssetRegistry: Display: AssetDataGatherer spent 0.068s loading caches from ./unreal/SketchWorld/Intermediate/CachedAssetRegistry.
 [2026.11.19-11.30.02:503][  0]LogAssetRegistry: AssetRegistryGather time 0.1058s: AssetDataDiscovery 0.0000s, AssetDataGather 0.0748s, StoreResults 0.0311s. Wall time 2.8560s.
 	NumCachedDirectories 1928. NumUncachedDirectories 28. NumCachedFiles 9062. NumUncachedFiles 0.
 	BackgroundTickInterruptions 0.
@@ -1702,7 +1702,7 @@ LogConfig: Set CVar [[r.VRS.ContrastAdaptiveShading:1]]
 [2026.11.19-11.30.18:588][855]RenderDocPlugin: plugin has been unloaded.
 [2026.11.19-11.30.18:627][855]LogEOSShared: FEOSSDKManager::Shutdown EOS_Shutdown Result=[EOS_Success]
 [2026.11.19-11.30.18:630][855]LogNFORDenoise: NFORDenoise function shutting down
-[2026.11.19-11.30.18:630][855]LogXGEController: Cleaning working directory: C:/Users/atak6/AppData/Local/Temp/UnrealXGEWorkingDir/
+[2026.11.19-11.30.18:630][855]LogXGEController: Cleaning working directory: C:/Users/<user>/AppData/Local/Temp/UnrealXGEWorkingDir/
 [2026.11.19-11.30.18:631][855]LogPakFile: Destroying PakPlatformFile
 [2026.11.19-11.30.18:695][855]LogD3D12RHI: ~FD3D12DynamicRHI
 [2026.11.19-11.30.18:711][855]LogExit: Exiting.

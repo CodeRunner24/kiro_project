@@ -26,7 +26,7 @@
   },
   "house_after_user_edit": "/Game/SketchWorld/Materials/M_Stone.M_Stone",
   "capture_user_edit": {
-    "path": "C:\\Users\\atak6\\Downloads\\kiro_project\\experiments\\editor_live\\artifacts\\pull\\user_edit_overview.png",
+    "path": ".\\experiments\\editor_live\\artifacts\\pull\\user_edit_overview.png",
     "sha256": "130ccbb2b61afb411cb7a59c3d5a3480e4a42631e3bf88cdb212680ca3422578",
     "view": "overview",
     "bytes": 1189470,
@@ -94,7 +94,7 @@
   "house_after_r2_sync": "/Game/SketchWorld/Materials/M_Stone.M_Stone",
   "edit_survived": true,
   "capture_r2": {
-    "path": "C:\\Users\\atak6\\Downloads\\kiro_project\\experiments\\editor_live\\artifacts\\pull\\r2_overview.png",
+    "path": ".\\experiments\\editor_live\\artifacts\\pull\\r2_overview.png",
     "sha256": "47437e6a3db1618d6a228736b7d02141907cb9e46cbc000ebf13465dcb5b02db",
     "view": "overview",
     "bytes": 1181476,

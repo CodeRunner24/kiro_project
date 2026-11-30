@@ -426,6 +426,9 @@ def route_mask(hsv):
     return np.maximum.reduce(fragments)
 
 
+ROUTE_EDGE_MARGIN_M = 1.5
+
+
 def route_from_mask(mask, world_size_m):
     """Order the red stroke independently of the other shapes on the drawing."""
     if not mask.any():
@@ -438,7 +441,11 @@ def route_from_mask(mask, world_size_m):
     if points[0][0] > points[-1][0]:
         points = points[::-1]
     simplified = cv2.approxPolyDP(np.float32(points).reshape(-1, 1, 2), 1.5, False).reshape(-1, 2)
-    return [[round(float(x) * sx, 3), round(float(y) * sy, 3)] for x, y in simplified]
+    # Sketches often start the red line on the paper border. The Unreal tester cannot be reset within 1 m of the
+    # edge (SketchRLComponent "Invalid reset position"), so keep every route point ROUTE_EDGE_MARGIN_M inside.
+    W, H = world_size_m
+    lo, hi = ROUTE_EDGE_MARGIN_M, np.array([W, H]) - ROUTE_EDGE_MARGIN_M
+    return [[round(float(np.clip(x * sx, lo, hi[0])), 3), round(float(np.clip(y * sy, lo, hi[1])), 3)] for x, y in simplified]
 
 
 def extract(rectified_bgr, world_size_m, *, route_m=None, warnings=None):

@@ -66,6 +66,6 @@ Not tested: the R-14/R-12 ambiguity and shape-change gate in Chromium (part A ha
 - `demo/manifest.json`: stages, bubbles, gauges, R-29 Studio screenshot on confirm; `build_demo.py`: stage, bubble and gauge resolution, lab asset copy, monster inlining; `src/*`: new layout; `test_build_demo.py`, `validate_demo.py`; `validation/*`.
 - `.kiro/specs/next-phase/requirements.md` and `tasks.md` (R-29), `.kiro/steering/product.md` and `next-phase.md`, `README.md`, `docs/ASSETS.md`, `todos/sketch_world_todo.md`.
 
-Full diff: `git -C C:\Users\atak6\Downloads\kiro_project diff ec3fa9a..HEAD -- . ":!docs/design/ui_concepts_r29/"`
+Full diff: `git -C . diff ec3fa9a..HEAD -- . ":!docs/design/ui_concepts_r29/"`
 
 </details>

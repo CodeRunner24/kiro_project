@@ -93,7 +93,7 @@
   "policy_sha256": "f7a71b45666bd1fee4fde8840543e449ed43734886aa0b2f3b006178732d3d16",
   "engine_command": [
     "D:\\epic\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor-Cmd.exe",
-    "C:\\Users\\atak6\\Downloads\\kiro_project\\unreal\\SketchWorld\\SketchWorld.uproject",
+    ".\\unreal\\SketchWorld\\SketchWorld.uproject",
     "/Game/SketchWorld/Maps/Demo",
     "-game",
     "-NullRHI",
@@ -105,7 +105,7 @@
     "-benchmark",
     "-fps=30",
     "-SketchRLPort=1586",
-    "-abslog=C:\\Users\\atak6\\Downloads\\kiro_project\\experiments\\rl_path\\artifacts\\engine.log"
+    "-abslog=.\\experiments\\rl_path\\artifacts\\engine.log"
   ],
   "controller": "trained PPO MLP; actual Unreal CharacterMovement"
 }

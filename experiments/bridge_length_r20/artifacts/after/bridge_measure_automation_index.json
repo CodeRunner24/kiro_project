@@ -484,7 +484,7 @@
 					"event":
 					{
 						"type": "Info",
-						"message": "SketchBridgeMeasure wrote 37 file(s) in C:\\Users\\atak6\\Downloads\\kiro_project\\experiments\\bridge_length_r20\\artifacts\\after\\scenes",
+						"message": "SketchBridgeMeasure wrote 37 file(s) in .\\experiments\\bridge_length_r20\\artifacts\\after\\scenes",
 						"context": "",
 						"artifact": "00000000000000000000000000000000"
 					},

@@ -5,7 +5,7 @@ import unittest
 import cv2
 import numpy as np
 
-from extract import build_scene, DrawingError
+from extract import build_scene, DrawingError, ROUTE_EDGE_MARGIN_M, route_from_mask
 from kiro_checks import validate_scene
 
 PAPER, BLUE, GREEN, YELLOW, TAN, BROWN, RED = (235, 244, 250), (240, 150, 40), (60, 200, 110), (60, 220, 250), (130, 190, 250), (60, 110, 175), (40, 20, 230)
@@ -222,6 +222,17 @@ def dashes(points, dash=14, gap=10, thick=5):
             cv2.line(mk, (int(x0 + ux * s), int(y0 + uy * s)), (int(x0 + ux * e), int(y0 + uy * e)), 255, thick)
             s = e + gap
     return mk
+
+
+class RouteEdgeTests(unittest.TestCase):
+    def test_route_drawn_from_the_paper_border_stays_inside_the_reset_area(self):
+        mask = np.zeros((750, 1000), np.uint8)
+        cv2.line(mask, (0, 740), (999, 5), 255, 9)
+        route = route_from_mask(mask, [60.0, 40.0])
+        self.assertGreaterEqual(len(route), 2)
+        for x, y in route:
+            self.assertTrue(ROUTE_EDGE_MARGIN_M <= x <= 60 - ROUTE_EDGE_MARGIN_M, route)
+            self.assertTrue(ROUTE_EDGE_MARGIN_M <= y <= 40 - ROUTE_EDGE_MARGIN_M, route)
 
 
 class FencePolylineTests(unittest.TestCase):

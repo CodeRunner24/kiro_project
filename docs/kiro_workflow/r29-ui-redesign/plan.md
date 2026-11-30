@@ -5,7 +5,7 @@ Detailed per-feature steps (the coders' working files): `runtime/r29_ui_redesign
 FEAT-003 and FEAT-004.
 
 Base: `main` at `f902db1` (Phase 1 mockups; origin/main = `ec3fa9a`). Work directly on main in
-`C:\Users\atak6\Downloads\kiro_project` (no worktree). Small local commits with `R-29` in the message; the existing
+`.` (no worktree). Small local commits with `R-29` in the message; the existing
 `push` step pushes at the end. Never stage `unreal/SketchWorld/Config/DefaultGame.ini`. Edit Turkish text only with the
 editor tools or Python (utf-8); never round-trip files through PowerShell `Get-Content`/`Set-Content`.
 

@@ -7,5 +7,5 @@
     "Pass-1 verdict name has no file behind it (likely, low): KIRO.md says pass 1 returned CHANGES_REQUESTED, but the pass-1 files were overwritten and pass 2's review.md only says 'Pass 1 raised nine issues'. State the source next to the word.",
     "Wrapped data cells in the transposed playtest table (confirmed, cosmetic): '10/10 runs, seed 0' splits onto two lines in the PPO column, and the table check counts only th. Add nowrap to the success cell or include td in the line check."
   ],
-  "reviewDoc": "c:\\Users\\atak6\\Downloads\\kiro_project\\docs\\kiro_workflow\\studio-lab-theme\\review.md"
+  "reviewDoc": ".\\docs\\kiro_workflow\\studio-lab-theme\\review.md"
 }

@@ -1,6 +1,6 @@
 # Implementation Plan: Sketch World overnight
 
-Branch `main` in the main checkout `C:\Users\atak6\Downloads\kiro_project`. Base is `87f53db`: the orchestrator's research commit on top of `e88c6db`, which added `docs/research/ui_assets_ideas.md`. The working tree has an uncommitted `unreal/SketchWorld/Config/DefaultGame.ini` change (AssetManagerSettings) that this workflow did not make. It must never be staged, reverted or committed: stage files by name only.
+Branch `main` in the main checkout `.`. Base is `87f53db`: the orchestrator's research commit on top of `e88c6db`, which added `docs/research/ui_assets_ideas.md`. The working tree has an uncommitted `unreal/SketchWorld/Config/DefaultGame.ini` change (AssetManagerSettings) that this workflow did not make. It must never be staged, reverted or committed: stage files by name only.
 
 ## 1. Decisions and reasoning
 
@@ -35,7 +35,7 @@ Other decisions recorded here (the coder follows them and does not re-decide):
 - Fast check: `python scripts/kiro_checks.py` → `KIRO CHECKS: PASS`. Plan-time baseline: 21 scenes; tests route_lab 14, world_mcp 18, sketch_to_world 14, imagegen_probe 8, rl_path 5, rl_sensor 4, sketch_revision 4.
 - C++ check: `./unreal/SketchWorld/Scripts/mvp.ps1 -Action Build`, then `-Action Test`. Both must exit 0, and `unreal/SketchWorld/Validation/Automation/index.json` must show 0 failed and the expected count (3 today).
 - **Editor at plan time: NOT running** (port 8001 is closed). Never run Build while any SketchWorld `UnrealEditor*.exe` runs. To close the SketchWorld editor: select it by a command line containing `SketchWorld.uproject`, call `CloseMainWindow()` and wait up to 120 s. If it does not exit, stop and report; never kill it. Never touch other editors or the Reflex apps on 3000/8000.
-- Reopen the editor with `Start-Process "D:\epic\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe" -ArgumentList '"C:\Users\atak6\Downloads\kiro_project\unreal\SketchWorld\SketchWorld.uproject"'`. Poll `UnrealEditor().call("editor_toolset.toolsets.scene.SceneTools","get_current_level")` for up to 300 s.
+- Reopen the editor with `Start-Process "D:\epic\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe" -ArgumentList '".\unreal\SketchWorld\SketchWorld.uproject"'`. Poll `UnrealEditor().call("editor_toolset.toolsets.scene.SceneTools","get_current_level")` for up to 300 s.
 - Edit Turkish text only with the editor tools or Python with UTF-8.
 - Evidence rules: results come from code or the engine only. Raw model output is kept separate. Synthetic and code-drawn inputs are labelled. Record seeds, run counts and timings. Run `ollama stop gemma4:12b` after Gemma use.
 

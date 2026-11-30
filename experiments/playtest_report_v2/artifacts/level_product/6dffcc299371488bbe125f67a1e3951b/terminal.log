@@ -1,5 +1,5 @@
 STATUS starting Starting Unreal (NullRHI)
-ENGINE COMMAND: D:\epic\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe C:\Users\atak6\Downloads\kiro_project\unreal\SketchWorld\SketchWorld.uproject /Game/SketchWorld/Maps/Demo -game -NullRHI -unattended -nosound -nop4 -nosplash -NoVSync -benchmark -fps=30 -SketchRLPort=9232 -abslog=C:\Users\atak6\Downloads\kiro_project\experiments\playtest_report_v2\artifacts\level_product\6dffcc299371488bbe125f67a1e3951b\engine.log
+ENGINE COMMAND: D:\epic\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe .\unreal\SketchWorld\SketchWorld.uproject /Game/SketchWorld/Maps/Demo -game -NullRHI -unattended -nosound -nop4 -nosplash -NoVSync -benchmark -fps=30 -SketchRLPort=9232 -abslog=.\experiments\playtest_report_v2\artifacts\level_product\6dffcc299371488bbe125f67a1e3951b\engine.log
 Unreal connected in 4.757s; initial state={'position': [22.0, 37.5, 0.9015], 'velocity': [0.0, 0.0, 0.0], 'grounded': True, 'supports': [1, 1, 1, 1, 1, 1, 1, 1], 'frame': 15, 'simulation_time_s': 0.50000003, 'scene': 'baseline.json', 'floor_source_id': 'terrain_1', 'forward_obstacle_id': '', 'forward_obstacle_distance_m': 3.0, 'wall_distances_m': [6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0]}
 STATUS running training 1024/65536 steps
 STATUS running training 2048/65536 steps

@@ -424,7 +424,7 @@
     }
   ],
   "level_job": "6dffcc299371488bbe125f67a1e3951b",
-  "level_policy": "C:\\Users\\atak6\\Downloads\\kiro_project\\experiments\\playtest_report_v2\\artifacts\\level_product\\6dffcc299371488bbe125f67a1e3951b\\policy_level.zip",
+  "level_policy": ".\\experiments\\playtest_report_v2\\artifacts\\level_product\\6dffcc299371488bbe125f67a1e3951b\\policy_level.zip",
   "level_policy_sha256": "59c5e7f3a3d5ac40a9aa32002a2e87135c30aff60abeaf96eb576b9e820d322d",
   "points_m": [
     [

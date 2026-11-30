@@ -1,7 +1,7 @@
-Action: BridgeMeasure | Project: C:\Users\atak6\Downloads\kiro_project\unreal\SketchWorld\SketchWorld.uproject
+Action: BridgeMeasure | Project: .\unreal\SketchWorld\SketchWorld.uproject
 Using bundled DotNet SDK version: 10.0 win-x64
-Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" -Mode=ValidatePlatforms -OutputSDKs  -AllPlatforms  -project="C:/Users/atak6/Downloads/kiro_project/unreal/SketchWorld/SketchWorld.uproject" -log="C:/Users/atak6/Downloads/kiro_project/unreal/SketchWorld/Saved/Logs/AutoSDKInfo.txt" -verbose -timestamps
-Log file: C:\Users\atak6\Downloads\kiro_project\unreal\SketchWorld\Saved\Logs\AutoSDKInfo.txt
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" -Mode=ValidatePlatforms -OutputSDKs  -AllPlatforms  -project="./unreal/SketchWorld/SketchWorld.uproject" -log="./unreal/SketchWorld/Saved/Logs/AutoSDKInfo.txt" -verbose -timestamps
+Log file: .\unreal\SketchWorld\Saved\Logs\AutoSDKInfo.txt
 ##PlatformValidate: Win64 VALID 10.0.22621.0
 ##PlatformValidate: Mac INVALID 26.1.1
 ##PlatformValidate: IOS INVALID 26.1.1
@@ -12,5 +12,5 @@ Log file: C:\Users\atak6\Downloads\kiro_project\unreal\SketchWorld\Saved\Logs\Au
 ##PlatformValidate: VisionOS INVALID <UNKNOWN>
 Unable to find required SDK version 'MainVersion' for platform LinuxArm64. Check your SDK.json files
 Unable to find required SDK version 'MainVersion' for platform VisionOS. Check your SDK.json files
-Trace written to file C:\Users\atak6\AppData\Local\UnrealBuildTool\Trace.uba with size 309b
+Trace written to file C:\Users\<user>\AppData\Local\UnrealBuildTool\Trace.uba with size 309b
 Completed: BridgeMeasure | elapsed 21.25 seconds | exit 0

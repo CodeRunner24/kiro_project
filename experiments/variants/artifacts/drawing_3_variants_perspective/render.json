@@ -3,7 +3,7 @@
   "view": "perspective",
   "command": [
     "D:\\epic\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
-    "C:\\Users\\atak6\\Downloads\\kiro_project\\unreal\\SketchWorld\\SketchWorld.uproject",
+    ".\\unreal\\SketchWorld\\SketchWorld.uproject",
     "/Game/SketchWorld/Maps/Demo",
     "-game",
     "-windowed",
@@ -16,8 +16,8 @@
     "-nosound",
     "-SketchBaseline=drawing_3_variants.json",
     "-SketchRevision=drawing_3_variants.json",
-    "-SketchCaptureDir=C:\\Users\\atak6\\Downloads\\kiro_project\\experiments\\variants\\artifacts\\drawing_3_variants_perspective",
-    "-abslog=C:\\Users\\atak6\\Downloads\\kiro_project\\experiments\\variants\\artifacts\\drawing_3_variants_perspective\\capture.log",
+    "-SketchCaptureDir=.\\experiments\\variants\\artifacts\\drawing_3_variants_perspective",
+    "-abslog=.\\experiments\\variants\\artifacts\\drawing_3_variants_perspective\\capture.log",
     "-SketchCaptureView=perspective"
   ],
   "wall_s": 25.7,

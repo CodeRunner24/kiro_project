@@ -25,6 +25,8 @@ sys.path.insert(0, str(ROOT / "apps/studio"))
 import demo_worlds as D
 import map_tests as M
 import pipeline as P
+from extract import ROUTE_EDGE_MARGIN_M
+from crossing_repairs import crossing_repairs
 from build_demo import sha256
 
 OUT = D.PRESETS.parent
@@ -79,6 +81,19 @@ def prepare():
         folder = D.PRESETS / key
         folder.mkdir(parents=True, exist_ok=True)
         scene = {**scene, "scene_revision": 1, "base_revision": 0}
+        # Older sessions kept a red line that starts on the paper border; the tester needs ROUTE_EDGE_MARGIN_M.
+        W, H = scene["world_size_m"]
+        m = ROUTE_EDGE_MARGIN_M
+        scene["route_m"] = [[round(min(max(x, m), W - m), 3), round(min(max(y, m), H - m), 3)] for x, y in scene["route_m"]]
+        # Where the red line crosses water without reaching a drawn deck, accept Studio's own crossing preview, as a
+        # designer would: stretch the drawn bridge onto the crossing ("align"), or add one where none is drawn ("add").
+        options = {c["kind"]: c for c in crossing_repairs(scene)}
+        fix = options.get("align") or options.get("add")
+        if fix is not None:
+            scene = fix["scene"]
+            deck = next(e for e in scene["entities"] if e["id"] == fix["bridge"])
+            deck["provenance"] = {**deck.get("provenance", {}), "decision": f"demo preset: Studio crossing preview '{fix['kind']}' accepted"}
+            tqdm.write(f"{key}: {fix['kind']} {fix['bridge']} on the drawn river crossing")
         error = P.validate_scene(scene)
         if error:
             raise RuntimeError(f"{key}: {error}")

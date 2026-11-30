@@ -255,7 +255,7 @@
   "first_heldout_execution": "after final policy checkpoint saved; no tuning after heldout evaluation",
   "engine_command": [
     "D:\\epic\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor-Cmd.exe",
-    "C:\\Users\\atak6\\Downloads\\kiro_project\\unreal\\SketchWorld\\SketchWorld.uproject",
+    ".\\unreal\\SketchWorld\\SketchWorld.uproject",
     "/Game/SketchWorld/Maps/Demo",
     "-game",
     "-NullRHI",
@@ -267,6 +267,6 @@
     "-benchmark",
     "-fps=30",
     "-SketchRLPort=11145",
-    "-abslog=C:\\Users\\atak6\\Downloads\\kiro_project\\experiments\\rl_sensor\\artifacts\\engine.log"
+    "-abslog=.\\experiments\\rl_sensor\\artifacts\\engine.log"
   ]
 }

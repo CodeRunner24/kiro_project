@@ -318,10 +318,10 @@
         ]
       },
       "files": {
-        "result": "C:\\Users\\atak6\\Downloads\\kiro_project\\apps\\world_mcp\\runs\\539580c6aacf4b219fa8ad5b5dadfc56\\result.json",
-        "plot": "C:\\Users\\atak6\\Downloads\\kiro_project\\apps\\world_mcp\\runs\\539580c6aacf4b219fa8ad5b5dadfc56\\result.png",
-        "terminal": "C:\\Users\\atak6\\Downloads\\kiro_project\\apps\\world_mcp\\runs\\539580c6aacf4b219fa8ad5b5dadfc56\\terminal.log",
-        "engine": "C:\\Users\\atak6\\Downloads\\kiro_project\\apps\\world_mcp\\runs\\539580c6aacf4b219fa8ad5b5dadfc56\\engine.log"
+        "result": ".\\apps\\world_mcp\\runs\\539580c6aacf4b219fa8ad5b5dadfc56\\result.json",
+        "plot": ".\\apps\\world_mcp\\runs\\539580c6aacf4b219fa8ad5b5dadfc56\\result.png",
+        "terminal": ".\\apps\\world_mcp\\runs\\539580c6aacf4b219fa8ad5b5dadfc56\\terminal.log",
+        "engine": ".\\apps\\world_mcp\\runs\\539580c6aacf4b219fa8ad5b5dadfc56\\engine.log"
       }
     },
     "label": "1_baseline"
@@ -763,10 +763,10 @@
         ]
       },
       "files": {
-        "result": "C:\\Users\\atak6\\Downloads\\kiro_project\\apps\\world_mcp\\runs\\6e9139e1e94d4a2e9bbb0f963b9ea766\\result.json",
-        "plot": "C:\\Users\\atak6\\Downloads\\kiro_project\\apps\\world_mcp\\runs\\6e9139e1e94d4a2e9bbb0f963b9ea766\\result.png",
-        "terminal": "C:\\Users\\atak6\\Downloads\\kiro_project\\apps\\world_mcp\\runs\\6e9139e1e94d4a2e9bbb0f963b9ea766\\terminal.log",
-        "engine": "C:\\Users\\atak6\\Downloads\\kiro_project\\apps\\world_mcp\\runs\\6e9139e1e94d4a2e9bbb0f963b9ea766\\engine.log"
+        "result": ".\\apps\\world_mcp\\runs\\6e9139e1e94d4a2e9bbb0f963b9ea766\\result.json",
+        "plot": ".\\apps\\world_mcp\\runs\\6e9139e1e94d4a2e9bbb0f963b9ea766\\result.png",
+        "terminal": ".\\apps\\world_mcp\\runs\\6e9139e1e94d4a2e9bbb0f963b9ea766\\terminal.log",
+        "engine": ".\\apps\\world_mcp\\runs\\6e9139e1e94d4a2e9bbb0f963b9ea766\\engine.log"
       }
     },
     "label": "2_wide_river"
@@ -1176,10 +1176,10 @@
         ]
       },
       "files": {
-        "result": "C:\\Users\\atak6\\Downloads\\kiro_project\\apps\\world_mcp\\runs\\4aff203f02bc405aa415ee48d68fa4e4\\result.json",
-        "plot": "C:\\Users\\atak6\\Downloads\\kiro_project\\apps\\world_mcp\\runs\\4aff203f02bc405aa415ee48d68fa4e4\\result.png",
-        "terminal": "C:\\Users\\atak6\\Downloads\\kiro_project\\apps\\world_mcp\\runs\\4aff203f02bc405aa415ee48d68fa4e4\\terminal.log",
-        "engine": "C:\\Users\\atak6\\Downloads\\kiro_project\\apps\\world_mcp\\runs\\4aff203f02bc405aa415ee48d68fa4e4\\engine.log"
+        "result": ".\\apps\\world_mcp\\runs\\4aff203f02bc405aa415ee48d68fa4e4\\result.json",
+        "plot": ".\\apps\\world_mcp\\runs\\4aff203f02bc405aa415ee48d68fa4e4\\result.png",
+        "terminal": ".\\apps\\world_mcp\\runs\\4aff203f02bc405aa415ee48d68fa4e4\\terminal.log",
+        "engine": ".\\apps\\world_mcp\\runs\\4aff203f02bc405aa415ee48d68fa4e4\\engine.log"
       }
     },
     "label": "3_longer_bridge"

@@ -2,7 +2,7 @@
   "fixture": "drawing_v3_a",
   "command": [
     "D:\\epic\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
-    "C:\\Users\\atak6\\Downloads\\kiro_project\\unreal\\SketchWorld\\SketchWorld.uproject",
+    ".\\unreal\\SketchWorld\\SketchWorld.uproject",
     "/Game/SketchWorld/Maps/Demo",
     "-game",
     "-windowed",
@@ -16,8 +16,8 @@
     "-SketchBaseline=drawing_v3_a.json",
     "-SketchRevision=drawing_v3_a.json",
     "-SketchCaptureView=perspective",
-    "-SketchCaptureDir=C:\\Users\\atak6\\Downloads\\kiro_project\\experiments\\playable_level\\artifacts\\after_drawing_v3_a",
-    "-abslog=C:\\Users\\atak6\\Downloads\\kiro_project\\experiments\\playable_level\\artifacts\\after_drawing_v3_a\\capture.log"
+    "-SketchCaptureDir=.\\experiments\\playable_level\\artifacts\\after_drawing_v3_a",
+    "-abslog=.\\experiments\\playable_level\\artifacts\\after_drawing_v3_a\\capture.log"
   ],
   "wall_s": 25.8,
   "png": true

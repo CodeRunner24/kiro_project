@@ -1,6 +1,6 @@
 # Implementation Plan: R-20 (bridges come out too short) and R-27 (recorded browser demo)
 
-Repo `C:/Users/atak6/Downloads/kiro_project`, branch `main`, base `1b7a7b0`. One checkout, no worktree: every step runs in sequence. Stage files by name; `unreal/SketchWorld/Config/DefaultGame.ini` stays unstaged. Commit messages carry R-20 / R-27. Push only in the final `push` step.
+Repo `.`, branch `main`, base `1b7a7b0`. One checkout, no worktree: every step runs in sequence. Stage files by name; `unreal/SketchWorld/Config/DefaultGame.ini` stays unstaged. Commit messages carry R-20 / R-27. Push only in the final `push` step.
 
 ## What exploration found (grounds the plan; not evidence)
 

@@ -27,7 +27,7 @@
     "wall_s": 3.449
   },
   "capture_r1_overview": {
-    "path": "C:\\Users\\atak6\\Downloads\\kiro_project\\experiments\\editor_live\\artifacts\\r1_overview.png",
+    "path": ".\\experiments\\editor_live\\artifacts\\r1_overview.png",
     "sha256": "410e52e497a0e57a9e653438aa5934896cf3f5608db9409b44decd2f942f9507",
     "view": "overview",
     "bytes": 1183841,
@@ -45,7 +45,7 @@
     "camera_fov": 90
   },
   "capture_r1_perspective": {
-    "path": "C:\\Users\\atak6\\Downloads\\kiro_project\\experiments\\editor_live\\artifacts\\r1_perspective.png",
+    "path": ".\\experiments\\editor_live\\artifacts\\r1_perspective.png",
     "sha256": "0368c576ca041dcb8a7f2585b99dd571ff57458b97986153a4a46dac33217652",
     "view": "perspective",
     "bytes": 1305648,
@@ -132,7 +132,7 @@
     }
   },
   "capture_r2_overview": {
-    "path": "C:\\Users\\atak6\\Downloads\\kiro_project\\experiments\\editor_live\\artifacts\\r2_overview.png",
+    "path": ".\\experiments\\editor_live\\artifacts\\r2_overview.png",
     "sha256": "3dda7bd9ff52c9e79dc0d9de033da9ac30b17233f747c6c6aa324ba95c0bd8ec",
     "view": "overview",
     "bytes": 1175919,
@@ -150,7 +150,7 @@
     "camera_fov": 90
   },
   "capture_r2_perspective": {
-    "path": "C:\\Users\\atak6\\Downloads\\kiro_project\\experiments\\editor_live\\artifacts\\r2_perspective.png",
+    "path": ".\\experiments\\editor_live\\artifacts\\r2_perspective.png",
     "sha256": "4c6c2fb63c117ae4aca464726b3e877a6148f0a05ebed1797c185ddcf3e9c7c5",
     "view": "perspective",
     "bytes": 1302578,
@@ -173,7 +173,7 @@
       "running": true
     },
     "capture_during_pie": {
-      "path": "C:\\Users\\atak6\\Downloads\\kiro_project\\experiments\\editor_live\\artifacts\\pie_perspective.png",
+      "path": ".\\experiments\\editor_live\\artifacts\\pie_perspective.png",
       "sha256": "8676711b865f7ee1a966b90e5b9d6a99eb2d602521649e9eb555be08bc41fb95",
       "view": "perspective",
       "bytes": 1303030,

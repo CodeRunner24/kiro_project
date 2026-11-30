@@ -1,6 +1,6 @@
 {
   "task_id": "task-r20-bridges-r27-demo",
-  "task_description": "R-20: measure where generated bridges get shortened (extraction, scene JSON, Unreal build) on every code-drawn drawing/fixture with a bridge, then fix it: bridge_end_short_of_bank flag, 'extend to reach both banks' stored as a user choice kept across revisions, deck ends resting on land with an Unreal automation test, after-measurement with real playtests, aligned Level Doctor/world-tools rule. R-27: a recorded browser demo (static site, GitHub Pages workflow) of the full loop built only from real recorded artifacts, validated in a fresh headless Chromium; README with both modes. Full plan: C:/Users/atak6/Downloads/kiro_project/.agents/tasks/r20-r27/plan.md",
+  "task_description": "R-20: measure where generated bridges get shortened (extraction, scene JSON, Unreal build) on every code-drawn drawing/fixture with a bridge, then fix it: bridge_end_short_of_bank flag, 'extend to reach both banks' stored as a user choice kept across revisions, deck ends resting on land with an Unreal automation test, after-measurement with real playtests, aligned Level Doctor/world-tools rule. R-27: a recorded browser demo (static site, GitHub Pages workflow) of the full loop built only from real recorded artifacts, validated in a fresh headless Chromium; README with both modes. Full plan: ./.agents/tasks/r20-r27/plan.md",
   "status": "pending",
   "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003"],
   "blocked_reason": null

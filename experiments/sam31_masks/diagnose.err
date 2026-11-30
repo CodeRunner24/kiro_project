@@ -1,7 +1,7 @@
 D:\sketchworld_models\sam3-env\Lib\site-packages\timm\models\layers\__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
   warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
 Traceback (most recent call last):
-  File "C:\Users\atak6\Downloads\kiro_project\experiments\sam31_masks\diagnose.py", line 32, in <module>
+  File ".\experiments\sam31_masks\diagnose.py", line 32, in <module>
     st = proc.set_image(image)
          ^^^^^^^^^^^^^^^^^^^^^
   File "D:\sketchworld_models\sam3-env\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
