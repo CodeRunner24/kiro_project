@@ -40,6 +40,7 @@ a{color:var(--green-d)}
 .hero h1{font-family:Creepster,cursive;font-weight:400;font-size:clamp(64px,9vw,128px);line-height:.95;margin:0 0 18px;letter-spacing:2px;
   color:var(--paper);text-shadow:0 4px 0 #071510,0 0 40px rgba(222,255,131,.25)}
 .hero h1 em{font-style:normal;color:var(--lime)}
+.boast{font-family:'Patrick Hand',cursive;font-size:clamp(24px,2.4vw,32px);line-height:1.25;color:var(--lime);margin:0 0 14px;max-width:26em}
 .pitch{font-size:clamp(18px,1.6vw,22px);line-height:1.5;max-width:34em;color:#e4ece0;margin:0 0 26px}
 .pitch b{color:#fff}
 .hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:28px}

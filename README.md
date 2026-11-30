@@ -1,5 +1,7 @@
 # Sketch World
 
+**We built a monster.** Seven technologies, OpenCV, SAM 3.1, Gemma 4, a versioned scene contract, Unreal Engine 5.8, a PPO playtester and Kiro's MCP agents, stitched into one creature. Feed it a paper sketch and it builds your level in Unreal, walks it, finds where it breaks and helps you fix it. Watch it come alive.
+
 **Draw a map on paper. Get a playable Unreal Engine world. Let a trained RL character tell you where your level is broken.**
 
 Kiroween 2026 · Frankenstein category · MIT license

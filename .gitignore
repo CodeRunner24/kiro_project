@@ -66,3 +66,7 @@ demo/_site/
 _site/
 _site_check/
 .wrangler/
+
+# local secrets (Devpost: never commit API keys)
+.env
+.env.*
