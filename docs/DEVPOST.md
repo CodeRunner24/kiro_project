@@ -1,5 +1,9 @@
 # Sketch World
 
+**Draw a level on paper. Sketch World builds it in Unreal Engine, sends a trained character to walk it, and shows you where the level breaks. Kiro's Level Doctor then previews a fix and retests it after you approve.**
+
+For indie level designers and game-jam teams who think in sketches. Try it: [sketch-world-frankenstein.pages.dev](https://sketch-world-frankenstein.pages.dev/) · Film: YouTube link · Code: [github.com/CodeRunner24/kiro_project](https://github.com/CodeRunner24/kiro_project)
+
 ## Inspiration
 
 I wanted to draw a level on paper, change my mind about a river or bridge, and see what that change did to a character trying to cross it. A picture of a level could show where the bridge was supposed to go. I wanted the engine to tell me whether the crossing worked.
@@ -16,7 +20,13 @@ The learned BC+PPO tester acts through sensors and CharacterMovement in Unreal. 
 
 ## How Kiro was used
 
-Kiro specs gave each feature a requirement ID. Steering files described the scene contract and evidence rules. Hooks checked the contract and reminded us when C++ needed a build. The Kiro workflow produced the paper-to-world, ghost replay, and Kiroween work. The Level Doctor toolset offers evidence-based patch previews, explicit conflict resolution, and paired physics tests. The latest rock repair was exercised through the direct MCP service. The Kiro IDE approval scene is still pending for the final video. [Kiro workflow evidence](KIRO.md) · [Local build and verification](AWARD_BUILD.md)
+- **Specs.** 12 spec folders in `.kiro/specs/` (requirements, design, tasks). Every feature carries a requirement ID (R-01…R-35) that commits, tests and the demo cite.
+- **Steering.** 8 files in `.kiro/steering/`. `scene-contract.md` keeps the Python and C++ scene rules identical, `evidence-rules.md` forbids reporting a result no run produced, and `unreal-editor.md` documents the engine bridge.
+- **Hooks.** 4 agent hooks in `.kiro/hooks/`: scene-contract check and Python tests on save, a C++ build reminder, and an evidence review when an agent stops.
+- **Custom agent + MCP.** `.kiro/agents/level-doctor.md` works only through the project's `sketch-world` MCP server (16 tools: inspect, playtest, preview patch, apply, retest). Read-only tools run freely; every change asks first. Unreal Editor's own MCP server is registered next to it in `.kiro/settings/mcp.json`.
+- **Autonomous workflows.** Kiro's planner, coder and reviewer agents built the overnight features, the bridge-length rule and the monster-lab UI. Plans, reviews and verdicts are kept in `docs/kiro_workflow/`.
+
+When the Kiro credits ran low in the last week, OpenAI Codex continued the packaging and drove the same MCP server. Those records are labeled as Codex runs. [Kiro workflow evidence](KIRO.md) · [Local build and verification](AWARD_BUILD.md)
 
 ## Challenges
 
@@ -35,3 +45,7 @@ Sketch2Scene by Xu et al. uses a diffusion-generated isometric reference to reco
 ## What's next
 
 The local award preview is timed for a two-and-a-half-minute English cut. Its ImageGen drawings, editor screenshots, and engine outputs are labeled. Physical phone-photo measurements, the separate Kiro IDE approval recording, and the external link checks remain part of the review. [Remaining recordings](USER_TODO.md)
+
+## Built with
+
+Kiro (specs, steering, hooks, custom agent, MCP) · Unreal Engine 5.8 (C++) · Python · OpenCV · SAM 3.1 · Gemma 4 via Ollama · Stable Baselines3 PPO · Gymnasium · Model Context Protocol · Reflex · FFmpeg · Cloudflare Pages · Kenney CC0 models

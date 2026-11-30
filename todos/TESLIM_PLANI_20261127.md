@@ -16,8 +16,8 @@
 
 ## Bulunan hatalar ve eksikler (önem sırasıyla)
 1. **Güvenlik:**
-   - Kiro oturum logunda HF token (`hf_bQnro…`) açık metin olarak duruyor.
-   - Codex loglarında Cloudflare token (`cfut_jHPa…`) açık metin olarak duruyor.
+   - Kiro oturum logunda HF token açık metin olarak duruyor.
+   - Codex loglarında Cloudflare token açık metin olarak duruyor.
    - İkisi de iptal edilmeli (rotate).
 2. **Teslim şartı karşılanmıyor:**
    - GitHub repo (CodeRunner24/kiro_project) **PRIVATE**.

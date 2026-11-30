@@ -210,8 +210,16 @@ def build_clips(kiro_recording):
     clips.append(still("proof-1", proof_board("proof-1", proof[0]), 2.6, cue="switch"))
     clips.append(still("proof-2", proof_board("proof-2", proof[1]), 3.0, cue="thunder"))
     if kiro_recording:
-        clips.append(C.Clip("kiro-session", kiro_recording, 9.0, 0, 2.0, "browser",
-                            C.plate("kiro", "", "Kiro Level Doctor · preview → your approval → retest", "", "corner"), cue="arc"))
+        path, marks = kiro_recording
+        labels = ["Ask Kiro's Level Doctor", "It previews the smallest fix", "You approve it", "Same seed, retested in Unreal"]
+        if marks:
+            for i, (at, label) in enumerate(zip(marks, labels)):
+                clips.append(C.Clip(f"kiro-{i}", path, 2.8, at, 1, "browser",
+                                    C.plate(f"kiro-{i}", "", f"Kiro · {label}", "", "corner"), cue="arc" if i == 0 else "switch"))
+        else:
+            length = float(subprocess.check_output([C.FFPROBE, "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)]))
+            clips.append(C.Clip("kiro-session", path, 10.0, 0, max(1.0, length / 10.0), "browser",
+                                C.plate("kiro", "", "Kiro Level Doctor · preview → your approval → retest", "", "corner"), cue="arc"))
     else:
         clips.append(still("doctor", file_board("doctor", ".kiro/agents/level-doctor.md", "Level Doctor",
                                                 "A Kiro custom agent: playtest, preview a patch, ask, apply, retest.",
@@ -276,5 +284,7 @@ def make(kiro_recording):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--kiro-recording", type=Path, help="Kiro IDE screen recording of the Level Doctor session")
+    parser.add_argument("--kiro-marks", default="", help="seconds in the recording: prompt,preview,approval,result")
     args = parser.parse_args()
-    make(args.kiro_recording)
+    marks = [float(v) for v in args.kiro_marks.split(",") if v.strip()]
+    make((args.kiro_recording, marks) if args.kiro_recording else None)

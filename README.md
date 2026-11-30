@@ -4,6 +4,10 @@
 
 Kiroween 2026 · Frankenstein category · MIT license
 
+**[Live site](https://sketch-world-frankenstein.pages.dev/)** · **Film** (YouTube link added at submission) · [Built with Kiro](docs/KIRO.md) · [Award build guide](docs/AWARD_BUILD.md)
+
+> **Built with Kiro:** 12 specs with requirement IDs (`.kiro/specs/`), 8 steering files (`.kiro/steering/`), 4 agent hooks (`.kiro/hooks/`), the Level Doctor custom agent (`.kiro/agents/level-doctor.md`) and two MCP servers (`.kiro/settings/mcp.json`): the project's `sketch-world` tools and Unreal Editor's own MCP server.
+
 The [award build guide](docs/AWARD_BUILD.md) covers the standalone Win64 player and the measured Studio route-repair workflow.
 
 ![Drawing 3 rendered in Unreal Engine 5.8](experiments/drawing_3/artifacts/unreal/baseline_unreal.png)
@@ -41,7 +45,7 @@ Level designers and hobby game makers think in sketches, but turning a sketch in
 
 ## Measured results
 
-Repository checks on 22 Nov 2026 passed with 104 scenes (25 tracked fixtures and 79 Studio runtime scenes), 0 scene problems and 180 Python tests across 9 folders.
+Repository checks on 30 Nov 2026 passed with 122 scenes (25 tracked fixtures and 97 Studio runtime scenes), 0 scene problems and 192 Python tests across 9 folders (`python scripts/kiro_checks.py`).
 
 Every number below is one recorded run unless a count is given. Inputs are code-drawn test maps and one synthetic phone-style photo; tests on real hand drawings and phone photos are in progress.
 
@@ -100,7 +104,7 @@ Full reports with embedded images (Turkish, open offline): overnight work [`expe
 - **Kiroween theme.** A drawn moon sets night lighting. The haunted variant adds crooked pines and graveyard props. [Day, night and haunted results](experiments/kiroween_theme/README.md)
 - **Race the tester.** Playtest the current revision in Studio and use **Race the tester**. In the Unreal smoke run, the scripted player finished in 9.83 s beside the 10.00 s recorded PPO ghost from job `bc13ea0addc646198101b477b041df22`, seed 0, run 0. [Race report](experiments/race_tester/README.md)
 - **Bridge repair through MCP.** Codex previewed and applied the user's approved patch to Drawing 2-B. PPO went from 6/10 to 10/10 and the hand-written reference from 5/10 to 10/10, both on seed 0. The Kiro custom-agent recording is ready to run separately. [Codex MCP evidence](experiments/kiro_level_doctor/README.md) · [Kiro recording steps](docs/LEVEL_DOCTOR_SESSION.md)
-- **Demo video.** The silent, captioned draft combines recorded Unreal footage with a live Studio capture. [Draft and shot sheet](experiments/demo_clips/README.md)
+- **Demo film.** Under three minutes: the bridge fall and repair, five sketches toured in Unreal with a moving camera, a redraw that keeps a hand-placed house, a broken delivery route fixed through Kiro's Level Doctor, and the real `.kiro` files. Original synthesized gothic score. [Shot list](docs/DEMO_SCRIPT.md) · [Edit script](experiments/frankenstein_film/cut_film_v2.py)
 - **Repeatable playtests.** Studio exports the tested scene, seed, route and policy fingerprints. The local CLI reruns that exact snapshot in Unreal and can compare it against an earlier export. [Studio export and replay commands](apps/studio/README.md)
 
 ## Prior work
@@ -117,7 +121,7 @@ There are two ways to see Sketch World.
 
 **1. Recorded demo in the browser (no Unreal, GPU, SAM or Ollama needed).** The [static demo](demo/) has 16 steps under Draw, Bring to life, Test and Fix. It includes the drawing gallery, Kiroween renders, ghost replays, the recorded race and side-by-side results from the user-approved Codex MCP retest. Lab notes link the run IDs, dates and source files behind the displayed measurements.
 
-- Public URL: **pending.** Enabling GitHub Pages on 2026-11-19 failed with `Your current plan does not support GitHub Pages for this repository. (HTTP 422)` because the repository is private. Remaining manual step for the owner: make the repository public (the submission needs a public repo anyway), then Settings → Pages → Source "GitHub Actions", then Actions → "Deploy recorded demo" → Run workflow (or `gh workflow run pages.yml`). Expected URL: https://coderunner24.github.io/kiro_project/
+- Public URL: **https://sketch-world-frankenstein.pages.dev/** (Cloudflare Pages). The same page also embeds this 16-step walkthrough under "Step through the lab". Build and check it locally with `python -u demo/build_site.py` and `python -u demo/validate_site.py`.
 - Local: build and open it with Python only:
 
   ```powershell

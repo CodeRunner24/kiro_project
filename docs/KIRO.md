@@ -43,7 +43,7 @@ Twelve specs in `.kiro/specs/`, each with `requirements.md` (EARS-style acceptan
 | `live-editor` | R-15 (builds on R-02, R-07) | 5 / 0 |
 | `playable-level` | R-16 (builds on R-02, R-05, R-06) | 4 / 1 |
 | `studio-experience` | R-18, R-19c (integrates R-14…R-17) | 5 / 0 |
-| `next-phase` | R-20…R-28 (after this work; notes kept as written) | 5 / 0 (R-28 Studio theme; R-20…R-27 have no tasks yet) |
+| `next-phase` | R-20…R-28 (after this work; notes kept as written) | see `tasks.md`: R-20…R-35 tracked there with results |
 
 Requirements trace to the product-level IDs R-01…R-19 in `todos/sketch_world_todo.md`; tests and commit messages use the same IDs. Finished tasks carry the measured result, open tasks stay open.
 
@@ -54,7 +54,7 @@ The `kiro-world-tools` spec asked for correctness properties of the world store 
 | Hook | Trigger | Action |
 |---|---|---|
 | Scene contract check | file save matching scene JSON, `SceneDefinition.cpp/.h`, `kiro_checks.py` | `python scripts/kiro_checks.py --scenes`: validates every scene and self-tests the validator |
-| Fast Python tests | file save matching `apps|experiments|scripts/**/*.py` | `python scripts/kiro_checks.py --tests`: 130 unit tests across 8 folders after R-28 (67 before the overnight work) |
+| Fast Python tests | file save matching `apps|experiments|scripts/**/*.py` | `python scripts/kiro_checks.py --tests`: 192 unit tests across 9 folders on 30 Nov 2026 (67 before the overnight work) |
 | Unreal C++ build reminder (`cpp-build-reminder.json`) | file save under `unreal/SketchWorld/Source/**` (`.cpp`, `.h`, `.cs`) | Agent prompt: build and run the Unreal automation tests before committing, close the editor gracefully first, keep the Python scene mirror in sync |
 | Evidence claim review | agent stop | Agent prompt: re-read this turn's claims against `evidence-rules.md` and correct them |
 
@@ -123,7 +123,7 @@ The built-in editor toolsets cannot call an actor function, so the project regis
 
 The local follow-up workflows store plans, task files and reviewer verdicts for [R-20–R-27](kiro_workflow/r20-r27/), the [R-28 Studio theme](kiro_workflow/studio-lab-theme/) and the [R-29 interface redesign](kiro_workflow/r29-ui-redesign/). The installed project contains 12 specs, 8 steering files, 4 hooks, 1 custom agent and 2 configured MCP servers.
 
-Repository checks on 22 Nov 2026 passed with 104 scenes (25 tracked fixtures and 79 Studio runtime scenes), 0 scene problems and 180 Python tests across 9 folders.
+Repository checks on 30 Nov 2026 passed with 122 scenes (25 tracked fixtures and 97 Studio runtime scenes), 0 scene problems and 192 Python tests across 9 folders (`python scripts/kiro_checks.py`).
 
 The `final-wow-features-demo-video` Kiro run started on 21 Nov 2026. Its local plan and feature records are in `.agents/tasks/kiro_project-main-final-push/`. Kiro completed paper-to-world, ghost runners and Kiroween, then paused the race step after writing its code and running Unreal and Studio validation. Codex resumed the file-level work, archived the run and committed R-33 as `6dd4daf`. Codex then completed the user-approved R-34 patch and Unreal retest through the same MCP server. The Kiro IDE run is still paused, and its custom-agent recording remains open. [Codex MCP evidence](../experiments/kiro_level_doctor/README.md) · [Kiro recording script](LEVEL_DOCTOR_SESSION.md)
 
