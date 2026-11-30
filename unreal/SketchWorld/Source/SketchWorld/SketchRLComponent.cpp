@@ -325,6 +325,30 @@ void USketchRLComponent::LoadFilmShots(const FString& Path)
         Shot.LookStart=ReadPoint(Row,TEXT("look_start")); Shot.LookEnd=ReadPoint(Row,TEXT("look_end"));
         Shot.Seconds=Row.GetNumberField(TEXT("seconds")); Shot.Fov=Row.GetNumberField(TEXT("fov"));
         Row.TryGetBoolField(TEXT("track_tester"),Shot.bTrackTester);
+        Row.TryGetBoolField(TEXT("follow_heading"),Shot.bFollowHeading);
+        Row.TryGetNumberField(TEXT("fov_end"),Shot.FovEnd);
+        FString Ease;
+        if (Row.TryGetStringField(TEXT("ease"),Ease)) Shot.Ease=Ease==TEXT("linear")?0:Ease==TEXT("cubic")?2:1;
+        auto ReadPath=[&Row](const TCHAR* Key,TArray<FVector>& Out)
+        {
+            const TArray<TSharedPtr<FJsonValue>>* Points=nullptr;
+            if (!Row.TryGetArrayField(Key,Points)) return;
+            for (const auto& P:*Points)
+            {
+                const auto& XYZ=P->AsArray();
+                if (XYZ.Num()==3) Out.Add(FVector(XYZ[0]->AsNumber(),XYZ[1]->AsNumber(),XYZ[2]->AsNumber())*100.0);
+            }
+        };
+        ReadPath(TEXT("eye_path"),Shot.EyePath); ReadPath(TEXT("look_path"),Shot.LookPath);
+        const TSharedPtr<FJsonObject>* Orbit=nullptr;
+        if (Row.TryGetObjectField(TEXT("orbit"),Orbit))
+        {
+            Shot.bOrbit=true;
+            Shot.OrbitCenter=ReadPoint(**Orbit,TEXT("center"));
+            Shot.RadiusStart=(*Orbit)->GetNumberField(TEXT("radius_start"))*100; Shot.RadiusEnd=(*Orbit)->GetNumberField(TEXT("radius_end"))*100;
+            Shot.HeightStart=(*Orbit)->GetNumberField(TEXT("height_start"))*100; Shot.HeightEnd=(*Orbit)->GetNumberField(TEXT("height_end"))*100;
+            Shot.AngleStart=(*Orbit)->GetNumberField(TEXT("angle_start")); Shot.AngleEnd=(*Orbit)->GetNumberField(TEXT("angle_end"));
+        }
         FilmShots.Add(MoveTemp(Shot));
     }
     UE_LOG(LogTemp,Display,TEXT("SketchFilm loaded %d camera shots"),FilmShots.Num());
@@ -340,10 +364,25 @@ bool USketchRLComponent::ApplyFilmShot(UCameraComponent& Cam,const FVector& Test
         if (Elapsed<Start+Shot.Seconds)
         {
             const double T=FMath::Clamp((Elapsed-Start)/Shot.Seconds,0.0,1.0);
-            const double Move=T*T*(3-2*T);
+            const double Move=Shot.Ease==0?T:Shot.Ease==2?(T<.5?4*T*T*T:1-FMath::Pow(-2*T+2,3)/2):T*T*(3-2*T);
             const FVector Origin=Shot.bTrackTester?TesterLocation:FVector::ZeroVector;
-            const FVector Eye=Origin+FMath::Lerp(Shot.EyeStart,Shot.EyeEnd,Move);
-            const FVector Aim=Origin+FMath::Lerp(Shot.LookStart,Shot.LookEnd,Move);
+            // follow_heading: offsets are authored behind the tester along +X; turn them with its walking direction.
+            const FRotator Heading=Shot.bFollowHeading?FRotator(0,ChaseDir.Rotation().Yaw,0):FRotator::ZeroRotator;
+            FVector Eye, Aim;
+            if (Shot.bOrbit)
+            {
+                const double A=FMath::DegreesToRadians(FMath::Lerp(Shot.AngleStart,Shot.AngleEnd,Move));
+                const double Rad=FMath::Lerp(Shot.RadiusStart,Shot.RadiusEnd,Move);
+                Eye=Origin+Shot.OrbitCenter+FVector(FMath::Cos(A)*Rad,FMath::Sin(A)*Rad,FMath::Lerp(Shot.HeightStart,Shot.HeightEnd,Move));
+                Aim=Origin+Shot.OrbitCenter;
+            }
+            else
+            {
+                const FVector E=Shot.EyePath.Num()>=2?CurvePoint(Shot.EyePath,Move):FMath::Lerp(Shot.EyeStart,Shot.EyeEnd,Move);
+                const FVector L=Shot.LookPath.Num()>=2?CurvePoint(Shot.LookPath,Move):FMath::Lerp(Shot.LookStart,Shot.LookEnd,Move);
+                Eye=Origin+Heading.RotateVector(E);
+                Aim=Origin+Heading.RotateVector(L);
+            }
             if (I!=LastFilmShot)
             {
                 UE_LOG(LogTemp,Display,TEXT("SketchFilm %s starts at capture frame %d"),*Shot.Name,RecordIndex);
@@ -352,13 +391,24 @@ bool USketchRLComponent::ApplyFilmShot(UCameraComponent& Cam,const FVector& Test
                     if (PC->PlayerCameraManager) PC->PlayerCameraManager->SetGameCameraCutThisFrame();
             }
             Cam.bConstrainAspectRatio=false;
-            Cam.SetFieldOfView(Shot.Fov);
+            Cam.SetFieldOfView(Shot.FovEnd>0?FMath::Lerp(Shot.Fov,Shot.FovEnd,Move):Shot.Fov);
             Cam.SetWorldLocationAndRotation(Eye,(Aim-Eye).Rotation());
             return true;
         }
         Start+=Shot.Seconds;
     }
     return false;
+}
+
+FVector USketchRLComponent::CurvePoint(const TArray<FVector>& P,double T)
+{
+    // Uniform Catmull-Rom through every control point; the ends are clamped so the curve starts and stops on them.
+    const int32 Segments=P.Num()-1;
+    const double X=FMath::Clamp(T,0.0,1.0)*Segments;
+    const int32 I=FMath::Min(FMath::FloorToInt(X),Segments-1);
+    const double U=X-I;
+    const FVector& P0=P[FMath::Max(I-1,0)]; const FVector& P1=P[I]; const FVector& P2=P[I+1]; const FVector& P3=P[FMath::Min(I+2,Segments)];
+    return 0.5*((2*P1)+(-P0+P2)*U+(2*P0-5*P1+4*P2-P3)*U*U+(-P0+3*P1-3*P2+P3)*U*U*U);
 }
 
 void USketchRLComponent::SaveCaptureBitmap(int32 Width,int32 Height,const TArray<FColor>& Pixels)

@@ -23,7 +23,7 @@ from stable_baselines3 import PPO
 from world_store import scene_sha256
 
 STEP = 8 / 60
-BASE = ROOT / 'runtime/cinematic-engine/SketchWorld/SketchWorld.uproject'
+BASE = ROOT / 'unreal/SketchWorld/SketchWorld.uproject'  # cinematic camera + backdrop live in the main project
 FFMPEG = shutil.which('ffmpeg')
 FFPROBE = shutil.which('ffprobe')
 POLICY = ROOT / 'experiments/rl_sensor/artifacts/policy.zip'
@@ -35,10 +35,12 @@ def shot(name, seconds, fov, eye_start, eye_end, look_start, look_end=None, trac
                 look_start=look_start, look_end=look_end or look_start, track_tester=track_tester)
 
 
-house = shot('house-match', 3.1, 59, [1.3, -3.6, 5.7], [2.9, -1.8, 5.5], [10.6, 11.4, 1.8])
+house = {**shot('house-match', 3.1, 54, [1.3, -3.6, 5.7], [2.9, -1.8, 5.5], [10.6, 11.4, 1.8]), 'fov_end': 48,
+         'orbit': dict(center=[10.6, 11.4, 1.6], radius_start=15, radius_end=12, height_start=7, height_end=4.5, angle_start=215, angle_end=250)}
 plan = {
     'original': [
-        shot('flight', 3.2, 68, [12, 19, 35], [29, 25, 28], [43, 32, 0], [48, 37, 0]),
+        {**shot('flight', 3.2, 68, [12, 19, 35], [29, 25, 28], [43, 32, 0], [48, 37, 0]), 'fov_end': 58, 'ease': 'cubic',
+         'eye_path': [[6, 70, 40], [18, 40, 30], [29, 25, 24]], 'look_path': [[40, 28, 0], [46, 34, 0]]},
         shot('street', 3.45, 66, [-5, -2.1, 2.65], [-3.3, -2.4, 1.75], [1.9, .1, .45], track_tester=True),
         house,
     ],
@@ -47,8 +49,9 @@ plan = {
     'house-edit': [house],
     'redraw': [
         house,
-        shot('side-track', 4.1, 62, [1.5, -5.3, 1.7], [-2, -4.25, 1.3], [.4, .0, .32], track_tester=True),
-        shot('final-run', 4.4, 68, [-6.3, 2.15, 3.3], [-4.1, 1.1, 2.5], [2.2, .1, .62], track_tester=True),
+        {**shot('side-track', 4.1, 60, [1.5, -5.3, 1.7], [-2, -4.25, 1.3], [.4, .0, .32], track_tester=True), 'follow_heading': True,
+         'eye_path': [[1.5, -6.0, 2.4], [-1.0, -5.0, 1.9], [-3.0, -3.6, 1.8]], 'look_path': [[.8, 0, .5], [.8, 0, .7]]},
+        {**shot('final-run', 4.4, 64, [-6.3, 2.15, 3.3], [-4.1, 1.1, 2.5], [2.2, .1, .62], track_tester=True), 'follow_heading': True, 'fov_end': 56},
         shot('past-stalls', 3.65, 57, [45, 31, 2.4], [52.0, 31.5, 1.95], [61, 42, 1.35], [63, 40, 1.35]),
         shot('courtyard-rise', 4.0, 61, [48, 24, 7], [45, 19, 26], [61, 40, 1], [53, 36, .2]),
     ],

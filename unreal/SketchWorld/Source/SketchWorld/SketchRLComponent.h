@@ -32,9 +32,16 @@ private:
         FString Name;
         FVector EyeStart, EyeEnd, LookStart, LookEnd;
         double Seconds=0;
-        double Fov=65;
+        double Fov=65, FovEnd=-1;          // fov_end: zoom over the shot (negative = keep fov)
         bool bTrackTester=false;
+        bool bFollowHeading=false;         // follow_heading: tracking offsets turn with the tester's direction
+        TArray<FVector> EyePath, LookPath; // eye_path / look_path: Catmull-Rom curves instead of start/end
+        bool bOrbit=false;                 // orbit: circle around a centre with changing radius and height
+        FVector OrbitCenter=FVector::ZeroVector;
+        double RadiusStart=0, RadiusEnd=0, HeightStart=0, HeightEnd=0, AngleStart=0, AngleEnd=0;
+        int32 Ease=1;                      // 0 linear, 1 smoothstep, 2 cubic in-out
     };
+    static FVector CurvePoint(const TArray<FVector>& P, double T);
     TArray<FFilmShot> FilmShots;
     double FilmStart=0;
     int32 LastFilmShot=INDEX_NONE;

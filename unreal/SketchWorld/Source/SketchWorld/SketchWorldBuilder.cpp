@@ -31,6 +31,7 @@
 #include "Components/LightComponent.h"
 #include "Components/SkyLightComponent.h"
 #include "Components/ExponentialHeightFogComponent.h"
+#include "Components/PostProcessComponent.h"
 
 ASketchWorldBuilder::ASketchWorldBuilder()
 {
@@ -194,17 +195,17 @@ void ASketchWorldBuilder::ApplyTimeOfDay(bool bNightMode)
         for (TActorIterator<ADirectionalLight> It(W);It;++It) if (ULightComponent* C=It->GetLightComponent())
         {
             DayLights.Add({C,C->Intensity,C->GetLightColor()});
-            C->SetIntensity(C->Intensity*0.12f); C->SetLightColor(FLinearColor(0.55f,0.68f,1.0f));  // cold, dim moonlight
+            C->SetIntensity(C->Intensity*0.3f); C->SetLightColor(FLinearColor(0.6f,0.72f,1.0f));  // cold moonlight, bright enough to read the scene
         }
         for (TActorIterator<ASkyLight> It(W);It;++It) if (USkyLightComponent* C=It->GetLightComponent())
         {
             DaySkies.Add({C,C->Intensity});
-            C->SetIntensity(C->Intensity*0.2f); C->RecaptureSky();
+            C->SetIntensity(C->Intensity*0.5f); C->RecaptureSky();
         }
         for (TActorIterator<AExponentialHeightFog> It(W);It;++It) if (UExponentialHeightFogComponent* C=It->GetComponent())
         {
             DayFogs.Add({C,C->FogDensity,C->FogInscatteringLuminance});
-            C->SetFogDensity(FMath::Max(C->FogDensity*4.0f,0.06f)); C->SetFogInscatteringColor(FLinearColor(0.02f,0.03f,0.06f));
+            C->SetFogDensity(FMath::Max(C->FogDensity*2.2f,0.03f)); C->SetFogInscatteringColor(FLinearColor(0.05f,0.08f,0.16f));
         }
     }
     else
@@ -329,6 +330,7 @@ FSketchApplyResult ASketchWorldBuilder::ApplyJson(const FString& Json)
     BuildGameLayer(S);
     BuildSurroundings(S);
     ApplyTimeOfDay(S.TimeOfDay==TEXT("night"));  // R-32
+    ApplyCinematicLook(S.TimeOfDay==TEXT("night"));
     ConfigureCamera(S.WorldSizeM);
     const FVector Centers[]={FVector(-50,Y/2,250),FVector(X+50,Y/2,250),FVector(X/2,-50,250),FVector(X/2,Y+50,250)};
     for (int32 I=0;I<4;++I)
@@ -397,7 +399,7 @@ void ASketchWorldBuilder::BuildSurroundings(const FSketchSceneDefinition& S)
 {
     for (auto& C:Dressing) if (IsValid(C)) C->DestroyComponent();
     Dressing.Reset();
-    const double W=S.WorldSizeM.X, H=S.WorldSizeM.Y, Ring=200, Top=-0.02, Depth=6.5;
+    const double W=S.WorldSizeM.X, H=S.WorldSizeM.Y, Ring=1500, Top=-0.02, Depth=6.5;
     auto* Grass=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/SketchWorld/Materials/M_Grass.M_Grass"));
     const auto* Terrain=S.Entities.FindByPredicate([](const auto& E){return E.Type==TEXT("terrain");});
     if (UMaterialInterface* G=ASketchEntity::GroundMaterial(Terrain->Variant)) Grass=G;  // R-19b: the ring matches the terrain variant
@@ -493,6 +495,80 @@ void ASketchWorldBuilder::BuildSurroundings(const FSketchSceneDefinition& S)
         C->SetRelativeLocation(FVector(Q.X*100,Q.Y*100,0)+Offset); C->SetRelativeRotation(Rot); C->SetRelativeScale3D(FVector(Sc));
         Dressing.Add(C);
     }
+    BuildBackdrop(S,Grass,HauntedTerrain);
+}
+
+void ASketchWorldBuilder::BuildBackdrop(const FSketchSceneDefinition& S, UMaterialInterface* Grass, bool bHaunted)
+{
+    const double W=S.WorldSizeM.X, H=S.WorldSizeM.Y;
+    const bool bPine=S.Entities.ContainsByPredicate([](const auto& E)
+        { return E.Type==TEXT("tent") || E.Type==TEXT("campfire") || (E.Type==TEXT("forest") && E.Variant==TEXT("pine")); });
+    FRandomStream R(static_cast<int32>(FMath::RoundToInt(W*7919+H*104729)));
+    auto Part=[this](UStaticMesh* Mesh)
+    {
+        auto* C=NewObject<UStaticMeshComponent>(this,NAME_None,PartFlags());
+        C->SetStaticMesh(Mesh); C->SetMobility(EComponentMobility::Movable); C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        C->SetupAttachment(GetRootComponent()); C->RegisterComponent();
+        Dressing.Add(C);
+        return C;
+    };
+    // Tree line in a 5-45 m band around the map, taller further out, so every edge reads as a clearing in a forest.
+    const int32 Count=FMath::Clamp(FMath::RoundToInt((W+H)*2*1.1),120,420);
+    for (int32 I=0;I<Count;++I)
+    {
+        const double D=FMath::Lerp(5.0,45.0,FMath::Pow(R.FRand(),0.7)), T=R.FRand()*2*(W+H);
+        FVector2D Q=T<W?FVector2D(T,-D):T<W+H?FVector2D(W+D,T-W):T<2*W+H?FVector2D(2*W+H-T,H+D):FVector2D(-D,2*(W+H)-T);
+        Q+=FVector2D(R.FRandRange(-2,2),R.FRandRange(-2,2));
+        const double Roll=R.FRand();
+        const TCHAR* Key=bHaunted?(Roll<.5?TEXT("tree_haunted"):TEXT("tree_haunted_alt")):
+            bPine?(Roll<.6?TEXT("tree_alt"):TEXT("pine_wide")):(Roll<.35?TEXT("tree"):Roll<.65?TEXT("oak_dark"):TEXT("tree_alt"));
+        UStaticMesh* Mesh=ASketchEntity::CatalogMesh(Key);
+        if (!Mesh) continue;
+        const FBox B=Mesh->GetBoundingBox();
+        const double HeightM=R.FRandRange(5.5,10.5)*(1+D/90), Sc=HeightM*100/FMath::Max(B.GetSize().Z,1.);
+        const FRotator Rot(0,R.FRandRange(0,360),0);
+        auto* C=Part(Mesh);
+        const FVector Offset=Rot.RotateVector(FVector(-(B.Min.X+B.Max.X)/2,-(B.Min.Y+B.Max.Y)/2,-B.Min.Z)*Sc);
+        C->SetRelativeLocation(FVector(Q.X*100,Q.Y*100,-2)+Offset); C->SetRelativeRotation(Rot); C->SetRelativeScale3D(FVector(Sc));
+    }
+    // Rolling hills on the horizon, softened by the height fog.
+    if (UStaticMesh* Sphere=LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Sphere.Sphere")))
+        for (int32 I=0;I<18;++I)
+        {
+            const double A=I*2*PI/18+R.FRandRange(-.12,.12), Dist=R.FRandRange(170,420);
+            const FVector2D Q(W/2+FMath::Cos(A)*(Dist+W/2),H/2+FMath::Sin(A)*(Dist+H/2));
+            const double Wd=R.FRandRange(150,330), Ht=R.FRandRange(24,64);
+            auto* C=Part(Sphere);
+            C->SetCastShadow(false);
+            C->SetRelativeLocation(FVector(Q.X*100,Q.Y*100,0)); C->SetRelativeScale3D(FVector(Wd,Wd*R.FRandRange(.6,1.),Ht));
+            C->SetRelativeRotation(FRotator(0,FMath::RadiansToDegrees(A),0));
+            if (Grass) C->SetMaterial(0,Grass);
+        }
+}
+
+void ASketchWorldBuilder::ApplyCinematicLook(bool bNightMode)
+{
+    UWorld* World=GetWorld();
+    if (!World) return;
+    if (!Look)
+    {
+        Look=NewObject<UPostProcessComponent>(this,NAME_None,PartFlags());
+        Look->SetupAttachment(GetRootComponent()); Look->RegisterComponent();
+        Look->bUnbound=true; Look->Priority=1.f;
+    }
+    FPostProcessSettings& P=Look->Settings;
+    P.bOverride_BloomIntensity=true; P.BloomIntensity=bNightMode?1.1f:0.5f;
+    P.bOverride_VignetteIntensity=true; P.VignetteIntensity=0.36f;
+    P.bOverride_ColorSaturation=true; P.ColorSaturation=FVector4(1.08,1.08,1.08,1.);
+    P.bOverride_ColorContrast=true; P.ColorContrast=FVector4(1.05,1.05,1.05,1.);
+    P.bOverride_AmbientOcclusionIntensity=true; P.AmbientOcclusionIntensity=0.65f;
+    P.bOverride_AutoExposureBias=bNightMode; P.AutoExposureBias=1.4f;
+    if (!bNightMode)  // day haze: the far hills and the end of the ground fade into the sky colour
+        for (TActorIterator<AExponentialHeightFog> It(World);It;++It) if (UExponentialHeightFogComponent* C=It->GetComponent())
+        {
+            C->SetFogDensity(0.02f); C->SetFogHeightFalloff(0.05f); C->SetStartDistance(4000.f);
+            C->SetFogInscatteringColor(FLinearColor(0.42f,0.56f,0.74f));
+        }
 }
 
 bool ASketchWorldBuilder::UpdateGoal(const FVector& PawnLocationCm,double NowS)

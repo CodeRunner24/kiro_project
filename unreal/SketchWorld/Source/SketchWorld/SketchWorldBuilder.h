@@ -80,6 +80,11 @@ private:
     UStaticMeshComponent* AddMarker(const TCHAR* Mesh, FVector CenterM, FVector ScaleM, UMaterialInterface* Material);
     void BuildGameLayer(const FSketchSceneDefinition& Scene);
     void BuildSurroundings(const FSketchSceneDefinition& Scene);
+    // Backdrop beyond the map (tree line, far hills, long ground) and a mild cinematic grade, so captures do not end
+    // at a blue void. Visual only: every part is NoCollision and lies outside the playable area.
+    void BuildBackdrop(const FSketchSceneDefinition& Scene, UMaterialInterface* Grass, bool bHaunted);
+    void ApplyCinematicLook(bool bNightMode);
+    UPROPERTY() TObjectPtr<class UPostProcessComponent> Look;
 public:
     const TArray<TObjectPtr<UStaticMeshComponent>>& GetDressing() const { return Dressing; }
     int32 SceneRevision=0;

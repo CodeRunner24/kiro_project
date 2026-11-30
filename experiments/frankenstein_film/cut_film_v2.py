@@ -53,6 +53,7 @@ def fredoka(size, weight=b"SemiBold"):
 C.font = fredoka  # replace the Windows system font in the shared plate() helper
 read = C.read
 LIME, PAPER, COPPER = C.LIME, C.PAPER, C.COPPER
+SHOWCASE_OVERRIDE = {}  # (world, entity id) -> newer Unreal frame of the same landmark
 NIGHT_LIFT = "eq=brightness=0.05:gamma=1.45:saturation=1.1"  # night renders are brightened for video, as in the first film
 WORLD_NAMES = {"market": "Village Market", "camp": "Night Camp", "river": "Winding River", "rocky": "Rocky Trail",
                "parkour": "Marked Course"}
@@ -69,9 +70,9 @@ def split_board(name, world, shot):
     folder = SHOWCASE / world
     paper, d = C.board()
     drawn = Image.open(folder / shot["drawing"])
-    built = Image.open(folder / shot["unreal"])
-    if world == "camp":  # night render, brightened for the video
-        built = ImageEnhance.Brightness(built.convert("RGB")).enhance(1.9)
+    built = Image.open(SHOWCASE_OVERRIDE.get((world, shot["id"]), folder / shot["unreal"]))
+    if world == "camp":  # night render, brightened for the video like the night tour shots
+        built = ImageEnhance.Brightness(built.convert("RGB")).enhance(1.9 if (world, shot["id"]) not in SHOWCASE_OVERRIDE else 1.45)
     left = ImageOps.expand(ImageOps.contain(drawn.convert("RGB"), (560, 560), Image.Resampling.LANCZOS), border=14, fill="#fbf6ea")
     left = left.rotate(-2.2, expand=True, resample=Image.Resampling.BICUBIC, fillcolor="#11251e")
     paper.paste(left, (120 + (600 - left.width) // 2, 250 + (600 - left.height) // 2))
