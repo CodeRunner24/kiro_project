@@ -1,0 +1,936 @@
+{
+  "metadata": {
+    "world": "studio_769a8db3de",
+    "world_revision": 1,
+    "scene_sha256": "37eac66aeab4ab8c0fb9981c7a44e58c4d8084d58c2cf34593f1ed2df32e5005",
+    "policy_sha256": "16ff9d95b07fd58327645e2c789d9257b87e468e994a968da0dd641edc2faa86",
+    "jump_policy_sha256": "ce44405139e626591ae38836ef0f7d4c3d43fd27ce8ad064c88459b5b242c507",
+    "level_job": null,
+    "level_policy_sha256": null,
+    "training": false,
+    "wall_s": 21.12,
+    "startup_s": null,
+    "physics": "Unreal CharacterMovement, 4 \u00d7 1/30 s frames per action, NullRHI",
+    "checkpoint_radius_m": 1.25,
+    "limit": "300 actions / 40 simulated s",
+    "note": "A failed run is evidence about this controller in this scene, not proof the route is impossible.",
+    "runs": 10,
+    "seed": 0,
+    "jitter_radius_m": 0.5,
+    "yaw_jitter": "start yaw is not jittered: the engine reset command has no yaw field and every controller input (goal vectors, velocity, ground and wall rays) is in world axes, so facing does not enter the controllers",
+    "rate_wording": "report rates as 'k/N runs, seed s' for this world and route only"
+  },
+  "route": {
+    "points_m": [
+      [
+        8.0,
+        22.88
+      ],
+      [
+        12.0,
+        22.64
+      ],
+      [
+        16.16,
+        23.28
+      ],
+      [
+        20.56,
+        24.8
+      ],
+      [
+        29.28,
+        28.96
+      ],
+      [
+        32.72,
+        29.92
+      ],
+      [
+        36.48,
+        30.4
+      ],
+      [
+        40.24,
+        30.16
+      ],
+      [
+        43.92,
+        29.28
+      ],
+      [
+        54.24,
+        24.72
+      ],
+      [
+        59.84,
+        23.2
+      ],
+      [
+        62.56,
+        22.88
+      ],
+      [
+        65.92,
+        22.96
+      ],
+      [
+        72.24,
+        24.4
+      ]
+    ],
+    "length_m": 67.13,
+    "input_m": [
+      [
+        8.0,
+        22.88
+      ],
+      [
+        12.0,
+        22.64
+      ],
+      [
+        16.16,
+        23.28
+      ],
+      [
+        20.56,
+        24.8
+      ],
+      [
+        26.08,
+        27.6
+      ],
+      [
+        29.28,
+        28.96
+      ],
+      [
+        32.72,
+        29.92
+      ],
+      [
+        36.48,
+        30.4
+      ],
+      [
+        40.24,
+        30.16
+      ],
+      [
+        43.92,
+        29.28
+      ],
+      [
+        46.88,
+        28.16
+      ],
+      [
+        54.24,
+        24.72
+      ],
+      [
+        59.84,
+        23.2
+      ],
+      [
+        62.56,
+        22.88
+      ],
+      [
+        65.92,
+        22.96
+      ],
+      [
+        69.2,
+        23.52
+      ],
+      [
+        72.24,
+        24.4
+      ]
+    ]
+  },
+  "summary": [
+    {
+      "controller": "ppo_jump",
+      "controller_kind": "learned BC+PPO policy with jump (frozen)",
+      "runs": 10,
+      "successes": 10,
+      "falls": 0,
+      "timeouts": 0,
+      "missed_checkpoints": 0,
+      "success_rate": 1.0,
+      "label": "10/10 runs, seed 0",
+      "success_sim_s": {
+        "median": 13.333,
+        "min": 13.2,
+        "max": 13.467
+      },
+      "jumps": 0,
+      "bridge_crossed_runs": 0,
+      "fall_points": []
+    },
+    {
+      "controller": "reactive_jump",
+      "controller_kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+      "runs": 10,
+      "successes": 10,
+      "falls": 0,
+      "timeouts": 0,
+      "missed_checkpoints": 0,
+      "success_rate": 1.0,
+      "label": "10/10 runs, seed 0",
+      "success_sim_s": {
+        "median": 13.333,
+        "min": 13.2,
+        "max": 13.467
+      },
+      "jumps": 0,
+      "bridge_crossed_runs": 0,
+      "fall_points": []
+    }
+  ],
+  "results": [
+    {
+      "controller": "ppo_jump",
+      "controller_kind": "learned BC+PPO policy with jump (frozen)",
+      "run": 0,
+      "seed": 0,
+      "jitter_m": [
+        0.0,
+        0.0
+      ],
+      "start_m": [
+        8.0,
+        22.88
+      ],
+      "fall_point": null,
+      "stalled_at": null,
+      "result": "success",
+      "jumps": 0,
+      "success": true,
+      "fell": false,
+      "authored_checkpoints": 0,
+      "required_authored_checkpoints": 0,
+      "collected_items": 0,
+      "checkpoints_reached": 22,
+      "total_checkpoints": 22,
+      "simulation_s": 13.333,
+      "actions": 100,
+      "mean_deviation_m": 0.136,
+      "final_position_m": [
+        71.392,
+        24.069,
+        0.901
+      ],
+      "floor_sequence": [
+        "terrain_1"
+      ],
+      "bridge_crossings": []
+    },
+    {
+      "controller": "ppo_jump",
+      "controller_kind": "learned BC+PPO policy with jump (frozen)",
+      "run": 1,
+      "seed": 0,
+      "jitter_m": [
+        -0.0495,
+        0.396
+      ],
+      "start_m": [
+        7.9505,
+        23.276
+      ],
+      "fall_point": null,
+      "stalled_at": null,
+      "result": "success",
+      "jumps": 0,
+      "success": true,
+      "fell": false,
+      "authored_checkpoints": 0,
+      "required_authored_checkpoints": 0,
+      "collected_items": 0,
+      "checkpoints_reached": 22,
+      "total_checkpoints": 22,
+      "simulation_s": 13.333,
+      "actions": 100,
+      "mean_deviation_m": 0.145,
+      "final_position_m": [
+        71.359,
+        24.067,
+        0.901
+      ],
+      "floor_sequence": [
+        "terrain_1"
+      ],
+      "bridge_crossings": []
+    },
+    {
+      "controller": "ppo_jump",
+      "controller_kind": "learned BC+PPO policy with jump (frozen)",
+      "run": 2,
+      "seed": 0,
+      "jitter_m": [
+        0.1007,
+        0.0105
+      ],
+      "start_m": [
+        8.1007,
+        22.8905
+      ],
+      "fall_point": null,
+      "stalled_at": null,
+      "result": "success",
+      "jumps": 0,
+      "success": true,
+      "fell": false,
+      "authored_checkpoints": 0,
+      "required_authored_checkpoints": 0,
+      "collected_items": 0,
+      "checkpoints_reached": 22,
+      "total_checkpoints": 22,
+      "simulation_s": 13.333,
+      "actions": 100,
+      "mean_deviation_m": 0.136,
+      "final_position_m": [
+        71.478,
+        24.076,
+        0.901
+      ],
+      "floor_sequence": [
+        "terrain_1"
+      ],
+      "bridge_crossings": []
+    },
+    {
+      "controller": "ppo_jump",
+      "controller_kind": "learned BC+PPO policy with jump (frozen)",
+      "run": 3,
+      "seed": 0,
+      "jitter_m": [
+        0.3848,
+        -0.235
+      ],
+      "start_m": [
+        8.3848,
+        22.645
+      ],
+      "fall_point": null,
+      "stalled_at": null,
+      "result": "success",
+      "jumps": 0,
+      "success": true,
+      "fell": false,
+      "authored_checkpoints": 0,
+      "required_authored_checkpoints": 0,
+      "collected_items": 0,
+      "checkpoints_reached": 22,
+      "total_checkpoints": 22,
+      "simulation_s": 13.333,
+      "actions": 100,
+      "mean_deviation_m": 0.143,
+      "final_position_m": [
+        71.635,
+        24.092,
+        0.901
+      ],
+      "floor_sequence": [
+        "terrain_1"
+      ],
+      "bridge_crossings": []
+    },
+    {
+      "controller": "ppo_jump",
+      "controller_kind": "learned BC+PPO policy with jump (frozen)",
+      "run": 4,
+      "seed": 0,
+      "jitter_m": [
+        -0.05,
+        -0.3862
+      ],
+      "start_m": [
+        7.95,
+        22.4938
+      ],
+      "fall_point": null,
+      "stalled_at": null,
+      "result": "success",
+      "jumps": 0,
+      "success": true,
+      "fell": false,
+      "authored_checkpoints": 0,
+      "required_authored_checkpoints": 0,
+      "collected_items": 0,
+      "checkpoints_reached": 22,
+      "total_checkpoints": 22,
+      "simulation_s": 13.333,
+      "actions": 100,
+      "mean_deviation_m": 0.155,
+      "final_position_m": [
+        71.341,
+        24.065,
+        0.901
+      ],
+      "floor_sequence": [
+        "terrain_1"
+      ],
+      "bridge_crossings": []
+    },
+    {
+      "controller": "ppo_jump",
+      "controller_kind": "learned BC+PPO policy with jump (frozen)",
+      "run": 5,
+      "seed": 0,
+      "jitter_m": [
+        0.3384,
+        -0.1463
+      ],
+      "start_m": [
+        8.3384,
+        22.7337
+      ],
+      "fall_point": null,
+      "stalled_at": null,
+      "result": "success",
+      "jumps": 0,
+      "success": true,
+      "fell": false,
+      "authored_checkpoints": 0,
+      "required_authored_checkpoints": 0,
+      "collected_items": 0,
+      "checkpoints_reached": 22,
+      "total_checkpoints": 22,
+      "simulation_s": 13.333,
+      "actions": 100,
+      "mean_deviation_m": 0.136,
+      "final_position_m": [
+        71.619,
+        24.09,
+        0.901
+      ],
+      "floor_sequence": [
+        "terrain_1"
+      ],
+      "bridge_crossings": []
+    },
+    {
+      "controller": "ppo_jump",
+      "controller_kind": "learned BC+PPO policy with jump (frozen)",
+      "run": 6,
+      "seed": 0,
+      "jitter_m": [
+        0.4516,
+        0.0078
+      ],
+      "start_m": [
+        8.4516,
+        22.8878
+      ],
+      "fall_point": null,
+      "stalled_at": null,
+      "result": "success",
+      "jumps": 0,
+      "success": true,
+      "fell": false,
+      "authored_checkpoints": 0,
+      "required_authored_checkpoints": 0,
+      "collected_items": 0,
+      "checkpoints_reached": 22,
+      "total_checkpoints": 22,
+      "simulation_s": 13.333,
+      "actions": 100,
+      "mean_deviation_m": 0.129,
+      "final_position_m": [
+        71.695,
+        24.097,
+        0.901
+      ],
+      "floor_sequence": [
+        "terrain_1"
+      ],
+      "bridge_crossings": []
+    },
+    {
+      "controller": "ppo_jump",
+      "controller_kind": "learned BC+PPO policy with jump (frozen)",
+      "run": 7,
+      "seed": 0,
+      "jitter_m": [
+        0.4527,
+        0.097
+      ],
+      "start_m": [
+        8.4527,
+        22.977
+      ],
+      "fall_point": null,
+      "stalled_at": null,
+      "result": "success",
+      "jumps": 0,
+      "success": true,
+      "fell": false,
+      "authored_checkpoints": 0,
+      "required_authored_checkpoints": 0,
+      "collected_items": 0,
+      "checkpoints_reached": 22,
+      "total_checkpoints": 22,
+      "simulation_s": 13.2,
+      "actions": 99,
+      "mean_deviation_m": 0.128,
+      "final_position_m": [
+        71.059,
+        24.004,
+        0.901
+      ],
+      "floor_sequence": [
+        "terrain_1"
+      ],
+      "bridge_crossings": []
+    },
+    {
+      "controller": "ppo_jump",
+      "controller_kind": "learned BC+PPO policy with jump (frozen)",
+      "run": 8,
+      "seed": 0,
+      "jitter_m": [
+        0.1923,
+        0.3813
+      ],
+      "start_m": [
+        8.1923,
+        23.2613
+      ],
+      "fall_point": null,
+      "stalled_at": null,
+      "result": "success",
+      "jumps": 0,
+      "success": true,
+      "fell": false,
+      "authored_checkpoints": 0,
+      "required_authored_checkpoints": 0,
+      "collected_items": 0,
+      "checkpoints_reached": 22,
+      "total_checkpoints": 22,
+      "simulation_s": 13.333,
+      "actions": 100,
+      "mean_deviation_m": 0.137,
+      "final_position_m": [
+        71.54,
+        24.082,
+        0.901
+      ],
+      "floor_sequence": [
+        "terrain_1"
+      ],
+      "bridge_crossings": []
+    },
+    {
+      "controller": "ppo_jump",
+      "controller_kind": "learned BC+PPO policy with jump (frozen)",
+      "run": 9,
+      "seed": 0,
+      "jitter_m": [
+        -0.4489,
+        -0.1197
+      ],
+      "start_m": [
+        7.5511,
+        22.7603
+      ],
+      "fall_point": null,
+      "stalled_at": null,
+      "result": "success",
+      "jumps": 0,
+      "success": true,
+      "fell": false,
+      "authored_checkpoints": 0,
+      "required_authored_checkpoints": 0,
+      "collected_items": 0,
+      "checkpoints_reached": 22,
+      "total_checkpoints": 22,
+      "simulation_s": 13.467,
+      "actions": 101,
+      "mean_deviation_m": 0.138,
+      "final_position_m": [
+        71.666,
+        24.095,
+        0.901
+      ],
+      "floor_sequence": [
+        "terrain_1"
+      ],
+      "bridge_crossings": []
+    },
+    {
+      "controller": "reactive_jump",
+      "controller_kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+      "run": 0,
+      "seed": 0,
+      "jitter_m": [
+        0.0,
+        0.0
+      ],
+      "start_m": [
+        8.0,
+        22.88
+      ],
+      "fall_point": null,
+      "stalled_at": null,
+      "result": "success",
+      "jumps": 0,
+      "success": true,
+      "fell": false,
+      "authored_checkpoints": 0,
+      "required_authored_checkpoints": 0,
+      "collected_items": 0,
+      "checkpoints_reached": 22,
+      "total_checkpoints": 22,
+      "simulation_s": 13.333,
+      "actions": 100,
+      "mean_deviation_m": 0.035,
+      "final_position_m": [
+        71.417,
+        24.217,
+        0.901
+      ],
+      "floor_sequence": [
+        "terrain_1"
+      ],
+      "bridge_crossings": []
+    },
+    {
+      "controller": "reactive_jump",
+      "controller_kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+      "run": 1,
+      "seed": 0,
+      "jitter_m": [
+        -0.0495,
+        0.396
+      ],
+      "start_m": [
+        7.9505,
+        23.276
+      ],
+      "fall_point": null,
+      "stalled_at": null,
+      "result": "success",
+      "jumps": 0,
+      "success": true,
+      "fell": false,
+      "authored_checkpoints": 0,
+      "required_authored_checkpoints": 0,
+      "collected_items": 0,
+      "checkpoints_reached": 22,
+      "total_checkpoints": 22,
+      "simulation_s": 13.333,
+      "actions": 100,
+      "mean_deviation_m": 0.04,
+      "final_position_m": [
+        71.31,
+        24.195,
+        0.901
+      ],
+      "floor_sequence": [
+        "terrain_1"
+      ],
+      "bridge_crossings": []
+    },
+    {
+      "controller": "reactive_jump",
+      "controller_kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+      "run": 2,
+      "seed": 0,
+      "jitter_m": [
+        0.1007,
+        0.0105
+      ],
+      "start_m": [
+        8.1007,
+        22.8905
+      ],
+      "fall_point": null,
+      "stalled_at": null,
+      "result": "success",
+      "jumps": 0,
+      "success": true,
+      "fell": false,
+      "authored_checkpoints": 0,
+      "required_authored_checkpoints": 0,
+      "collected_items": 0,
+      "checkpoints_reached": 22,
+      "total_checkpoints": 22,
+      "simulation_s": 13.333,
+      "actions": 100,
+      "mean_deviation_m": 0.033,
+      "final_position_m": [
+        71.51,
+        24.237,
+        0.901
+      ],
+      "floor_sequence": [
+        "terrain_1"
+      ],
+      "bridge_crossings": []
+    },
+    {
+      "controller": "reactive_jump",
+      "controller_kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+      "run": 3,
+      "seed": 0,
+      "jitter_m": [
+        0.3848,
+        -0.235
+      ],
+      "start_m": [
+        8.3848,
+        22.645
+      ],
+      "fall_point": null,
+      "stalled_at": null,
+      "result": "success",
+      "jumps": 0,
+      "success": true,
+      "fell": false,
+      "authored_checkpoints": 0,
+      "required_authored_checkpoints": 0,
+      "collected_items": 0,
+      "checkpoints_reached": 22,
+      "total_checkpoints": 22,
+      "simulation_s": 13.2,
+      "actions": 99,
+      "mean_deviation_m": 0.029,
+      "final_position_m": [
+        71.116,
+        24.148,
+        0.901
+      ],
+      "floor_sequence": [
+        "terrain_1"
+      ],
+      "bridge_crossings": []
+    },
+    {
+      "controller": "reactive_jump",
+      "controller_kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+      "run": 4,
+      "seed": 0,
+      "jitter_m": [
+        -0.05,
+        -0.3862
+      ],
+      "start_m": [
+        7.95,
+        22.4938
+      ],
+      "fall_point": null,
+      "stalled_at": null,
+      "result": "success",
+      "jumps": 0,
+      "success": true,
+      "fell": false,
+      "authored_checkpoints": 0,
+      "required_authored_checkpoints": 0,
+      "collected_items": 0,
+      "checkpoints_reached": 22,
+      "total_checkpoints": 22,
+      "simulation_s": 13.333,
+      "actions": 100,
+      "mean_deviation_m": 0.04,
+      "final_position_m": [
+        71.352,
+        24.204,
+        0.901
+      ],
+      "floor_sequence": [
+        "terrain_1"
+      ],
+      "bridge_crossings": []
+    },
+    {
+      "controller": "reactive_jump",
+      "controller_kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+      "run": 5,
+      "seed": 0,
+      "jitter_m": [
+        0.3384,
+        -0.1463
+      ],
+      "start_m": [
+        8.3384,
+        22.7337
+      ],
+      "fall_point": null,
+      "stalled_at": null,
+      "result": "success",
+      "jumps": 0,
+      "success": true,
+      "fell": false,
+      "authored_checkpoints": 0,
+      "required_authored_checkpoints": 0,
+      "collected_items": 0,
+      "checkpoints_reached": 22,
+      "total_checkpoints": 22,
+      "simulation_s": 13.2,
+      "actions": 99,
+      "mean_deviation_m": 0.03,
+      "final_position_m": [
+        71.08,
+        24.137,
+        0.901
+      ],
+      "floor_sequence": [
+        "terrain_1"
+      ],
+      "bridge_crossings": []
+    },
+    {
+      "controller": "reactive_jump",
+      "controller_kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+      "run": 6,
+      "seed": 0,
+      "jitter_m": [
+        0.4516,
+        0.0078
+      ],
+      "start_m": [
+        8.4516,
+        22.8878
+      ],
+      "fall_point": null,
+      "stalled_at": null,
+      "result": "success",
+      "jumps": 0,
+      "success": true,
+      "fell": false,
+      "authored_checkpoints": 0,
+      "required_authored_checkpoints": 0,
+      "collected_items": 0,
+      "checkpoints_reached": 22,
+      "total_checkpoints": 22,
+      "simulation_s": 13.2,
+      "actions": 99,
+      "mean_deviation_m": 0.025,
+      "final_position_m": [
+        71.175,
+        24.16,
+        0.901
+      ],
+      "floor_sequence": [
+        "terrain_1"
+      ],
+      "bridge_crossings": []
+    },
+    {
+      "controller": "reactive_jump",
+      "controller_kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+      "run": 7,
+      "seed": 0,
+      "jitter_m": [
+        0.4527,
+        0.097
+      ],
+      "start_m": [
+        8.4527,
+        22.977
+      ],
+      "fall_point": null,
+      "stalled_at": null,
+      "result": "success",
+      "jumps": 0,
+      "success": true,
+      "fell": false,
+      "authored_checkpoints": 0,
+      "required_authored_checkpoints": 0,
+      "collected_items": 0,
+      "checkpoints_reached": 22,
+      "total_checkpoints": 22,
+      "simulation_s": 13.2,
+      "actions": 99,
+      "mean_deviation_m": 0.027,
+      "final_position_m": [
+        71.169,
+        24.159,
+        0.901
+      ],
+      "floor_sequence": [
+        "terrain_1"
+      ],
+      "bridge_crossings": []
+    },
+    {
+      "controller": "reactive_jump",
+      "controller_kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+      "run": 8,
+      "seed": 0,
+      "jitter_m": [
+        0.1923,
+        0.3813
+      ],
+      "start_m": [
+        8.1923,
+        23.2613
+      ],
+      "fall_point": null,
+      "stalled_at": null,
+      "result": "success",
+      "jumps": 0,
+      "success": true,
+      "fell": false,
+      "authored_checkpoints": 0,
+      "required_authored_checkpoints": 0,
+      "collected_items": 0,
+      "checkpoints_reached": 22,
+      "total_checkpoints": 22,
+      "simulation_s": 13.333,
+      "actions": 100,
+      "mean_deviation_m": 0.044,
+      "final_position_m": [
+        71.561,
+        24.247,
+        0.901
+      ],
+      "floor_sequence": [
+        "terrain_1"
+      ],
+      "bridge_crossings": []
+    },
+    {
+      "controller": "reactive_jump",
+      "controller_kind": "hand-written reactive sensor controller with jump rule (reference, not RL)",
+      "run": 9,
+      "seed": 0,
+      "jitter_m": [
+        -0.4489,
+        -0.1197
+      ],
+      "start_m": [
+        7.5511,
+        22.7603
+      ],
+      "fall_point": null,
+      "stalled_at": null,
+      "result": "success",
+      "jumps": 0,
+      "success": true,
+      "fell": false,
+      "authored_checkpoints": 0,
+      "required_authored_checkpoints": 0,
+      "collected_items": 0,
+      "checkpoints_reached": 22,
+      "total_checkpoints": 22,
+      "simulation_s": 13.467,
+      "actions": 101,
+      "mean_deviation_m": 0.038,
+      "final_position_m": [
+        71.631,
+        24.262,
+        0.901
+      ],
+      "floor_sequence": [
+        "terrain_1"
+      ],
+      "bridge_crossings": []
+    }
+  ]
+}

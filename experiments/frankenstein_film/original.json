@@ -1,0 +1,507 @@
+{
+  "schema_version": 3,
+  "scene_revision": 1,
+  "base_revision": 0,
+  "units": "meters",
+  "world_size_m": [
+    80.0,
+    60.0
+  ],
+  "scale_source": "studio",
+  "original_prompt": "",
+  "description": "Studio: hybrid SAM 3.1 + Gemma",
+  "entities": [
+    {
+      "id": "terrain_1",
+      "type": "terrain",
+      "center_m": [
+        40.0,
+        30.0,
+        0.0
+      ],
+      "size_m": [
+        80.0,
+        60.0,
+        1.0
+      ],
+      "material_type": "grass",
+      "drawing_color": "paper",
+      "description": "Ground covering the declared world.",
+      "provenance": {
+        "geometry": "declared world size"
+      },
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+    },
+    {
+      "id": "house_1",
+      "type": "house",
+      "center_m": [
+        7.48,
+        9.16,
+        0.0
+      ],
+      "size_m": [
+        8.4,
+        7.44,
+        3.0
+      ],
+      "material_type": "brick",
+      "drawing_color": "yellow",
+      "description": "",
+      "provenance": {
+        "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox incl. roof",
+        "height": "app default 3 m",
+        "variant": "Studio catalog default"
+      },
+      "needs_confirmation": false,
+      "confirmation_reason": "",
+      "variant": "timber_gable"
+    },
+    {
+      "id": "house_2",
+      "type": "house",
+      "center_m": [
+        16.84,
+        14.24,
+        0.0
+      ],
+      "size_m": [
+        7.76,
+        7.52,
+        3.0
+      ],
+      "material_type": "brick",
+      "drawing_color": "yellow",
+      "description": "",
+      "provenance": {
+        "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox incl. roof",
+        "height": "app default 3 m",
+        "variant": "Studio catalog default"
+      },
+      "needs_confirmation": false,
+      "confirmation_reason": "",
+      "variant": "stone_gable"
+    },
+    {
+      "id": "forest_1",
+      "type": "forest",
+      "center_m": [
+        39.76,
+        30.2,
+        0.0
+      ],
+      "size_m": [
+        74.88,
+        53.52,
+        6.0
+      ],
+      "material_type": "grass",
+      "drawing_color": "green",
+      "description": "",
+      "provenance": {
+        "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; union of forest + tree masks",
+        "trees": "2 drawn trees placed at their mask centers"
+      },
+      "tree_points_m": [
+        [
+          73.747,
+          32.337
+        ],
+        [
+          49.976,
+          52.16
+        ]
+      ],
+      "needs_confirmation": false,
+      "confirmation_reason": ""
+    },
+    {
+      "id": "field_1",
+      "type": "field",
+      "center_m": [
+        38.24,
+        10.16,
+        0.0
+      ],
+      "size_m": [
+        17.6,
+        13.28,
+        0.08
+      ],
+      "material_type": "mud",
+      "drawing_color": "",
+      "description": "",
+      "provenance": {
+        "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox",
+        "height": "app default",
+        "outline": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; contour polygon"
+      },
+      "outline_m": [
+        [
+          46.72,
+          3.68
+        ],
+        [
+          30.64,
+          3.76
+        ],
+        [
+          29.52,
+          16.32
+        ],
+        [
+          46.24,
+          16.48
+        ]
+      ],
+      "needs_confirmation": true,
+      "confirmation_reason": "new legend type (R-19b): check type and position before building"
+    },
+    {
+      "id": "windmill_1",
+      "type": "windmill",
+      "center_m": [
+        7.6,
+        49.32,
+        0.0
+      ],
+      "size_m": [
+        9.92,
+        13.04,
+        6.0
+      ],
+      "material_type": "wood",
+      "drawing_color": "",
+      "description": "",
+      "provenance": {
+        "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox",
+        "height": "app default"
+      },
+      "needs_confirmation": true,
+      "confirmation_reason": "Gemma corrected the proposed type (house -> windmill); new legend type (R-19b): check type and position before building"
+    },
+    {
+      "id": "well_1",
+      "type": "well",
+      "center_m": [
+        58.0,
+        14.8,
+        0.0
+      ],
+      "size_m": [
+        6.56,
+        8.0,
+        1.7
+      ],
+      "material_type": "stone",
+      "drawing_color": "",
+      "description": "",
+      "provenance": {
+        "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox",
+        "height": "app default"
+      },
+      "needs_confirmation": true,
+      "confirmation_reason": "new legend type (R-19b): check type and position before building"
+    },
+    {
+      "id": "stall_1",
+      "type": "stall",
+      "center_m": [
+        66.0,
+        44.44,
+        0.0
+      ],
+      "size_m": [
+        8.0,
+        7.28,
+        2.6
+      ],
+      "material_type": "wood",
+      "drawing_color": "",
+      "description": "",
+      "provenance": {
+        "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox",
+        "height": "app default",
+        "awning_color": "red_awning",
+        "variant": "Studio catalog default"
+      },
+      "variant": "red_awning",
+      "needs_confirmation": true,
+      "confirmation_reason": "new legend type (R-19b): check type and position before building"
+    },
+    {
+      "id": "stall_2",
+      "type": "stall",
+      "center_m": [
+        74.44,
+        44.44,
+        0.0
+      ],
+      "size_m": [
+        7.6,
+        7.12,
+        2.6
+      ],
+      "material_type": "wood",
+      "drawing_color": "",
+      "description": "",
+      "provenance": {
+        "geometry": "hybrid: SAM 3.1 / CV candidate, verified by Gemma; mask bbox",
+        "height": "app default",
+        "awning_color": "green_awning",
+        "variant": "Studio catalog default"
+      },
+      "variant": "green_awning",
+      "needs_confirmation": true,
+      "confirmation_reason": "new legend type (R-19b): check type and position before building"
+    },
+    {
+      "id": "road_1",
+      "type": "road",
+      "center_m": [
+        23.88,
+        43.92,
+        0.0
+      ],
+      "size_m": [
+        27.28,
+        12.8,
+        0.04
+      ],
+      "path_m": [
+        [
+          10.24,
+          37.52
+        ],
+        [
+          13.52,
+          39.6
+        ],
+        [
+          14.24,
+          40.48
+        ],
+        [
+          15.68,
+          41.52
+        ],
+        [
+          18.08,
+          42.72
+        ],
+        [
+          21.68,
+          43.36
+        ],
+        [
+          23.68,
+          43.36
+        ],
+        [
+          28.08,
+          43.92
+        ],
+        [
+          31.2,
+          45.12
+        ],
+        [
+          34.24,
+          46.88
+        ],
+        [
+          36.08,
+          48.64
+        ],
+        [
+          36.8,
+          49.84
+        ],
+        [
+          37.52,
+          50.32
+        ]
+      ],
+      "width_m": 1.917,
+      "material_type": "mud",
+      "drawing_color": "brown",
+      "description": "",
+      "provenance": {
+        "geometry": "cv: brown ink corroborated by the model road masks; skeleton centerline",
+        "variant": "Studio catalog default"
+      },
+      "needs_confirmation": true,
+      "confirmation_reason": "Gemma corrected the proposed type (tree -> road)",
+      "variant": "cobble"
+    },
+    {
+      "id": "road_2",
+      "type": "road",
+      "center_m": [
+        37.12,
+        53.88,
+        0.0
+      ],
+      "size_m": [
+        0.8,
+        7.12,
+        0.04
+      ],
+      "path_m": [
+        [
+          36.72,
+          57.44
+        ],
+        [
+          37.12,
+          57.12
+        ],
+        [
+          37.52,
+          50.32
+        ]
+      ],
+      "width_m": 1.917,
+      "material_type": "mud",
+      "drawing_color": "brown",
+      "description": "",
+      "provenance": {
+        "geometry": "cv: brown ink corroborated by the model road masks; skeleton centerline",
+        "variant": "Studio catalog default"
+      },
+      "needs_confirmation": false,
+      "confirmation_reason": "",
+      "variant": "cobble"
+    },
+    {
+      "id": "road_3",
+      "type": "road",
+      "center_m": [
+        48.68,
+        46.52,
+        0.0
+      ],
+      "size_m": [
+        22.32,
+        7.6,
+        0.04
+      ],
+      "path_m": [
+        [
+          37.52,
+          50.32
+        ],
+        [
+          39.12,
+          49.52
+        ],
+        [
+          40.4,
+          48.32
+        ],
+        [
+          43.12,
+          47.04
+        ],
+        [
+          47.76,
+          46.0
+        ],
+        [
+          51.44,
+          44.08
+        ],
+        [
+          56.08,
+          42.96
+        ],
+        [
+          59.84,
+          42.72
+        ]
+      ],
+      "width_m": 1.917,
+      "material_type": "mud",
+      "drawing_color": "brown",
+      "description": "",
+      "provenance": {
+        "geometry": "cv: brown ink corroborated by the model road masks; skeleton centerline",
+        "variant": "Studio catalog default"
+      },
+      "needs_confirmation": false,
+      "confirmation_reason": "",
+      "variant": "cobble"
+    }
+  ],
+  "route_m": [
+    [
+      8.0,
+      22.88
+    ],
+    [
+      12.0,
+      22.64
+    ],
+    [
+      16.16,
+      23.28
+    ],
+    [
+      20.56,
+      24.8
+    ],
+    [
+      26.08,
+      27.6
+    ],
+    [
+      29.28,
+      28.96
+    ],
+    [
+      32.72,
+      29.92
+    ],
+    [
+      36.48,
+      30.4
+    ],
+    [
+      40.24,
+      30.16
+    ],
+    [
+      43.92,
+      29.28
+    ],
+    [
+      46.88,
+      28.16
+    ],
+    [
+      54.24,
+      24.72
+    ],
+    [
+      59.84,
+      23.2
+    ],
+    [
+      62.56,
+      22.88
+    ],
+    [
+      65.92,
+      22.96
+    ],
+    [
+      69.2,
+      23.52
+    ],
+    [
+      72.24,
+      24.4
+    ]
+  ]
+}

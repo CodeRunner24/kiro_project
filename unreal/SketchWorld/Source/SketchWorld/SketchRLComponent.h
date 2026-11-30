@@ -27,6 +27,19 @@ private:
     int32 RecordIndex=0;
     int32 RecordEvery=2, ActionTickScale=1;
     bool bRecordStarted=false;
+    struct FFilmShot
+    {
+        FString Name;
+        FVector EyeStart, EyeEnd, LookStart, LookEnd;
+        double Seconds=0;
+        double Fov=65;
+        bool bTrackTester=false;
+    };
+    TArray<FFilmShot> FilmShots;
+    double FilmStart=0;
+    int32 LastFilmShot=INDEX_NONE;
+    void LoadFilmShots(const FString& Path);
+    bool ApplyFilmShot(class UCameraComponent& Cam, const FVector& TesterLocation);
     FDelegateHandle ScreenshotHandle;
     TWeakObjectPtr<ASketchWorldBuilder> SceneBuilder;
     FVector ChaseDir=FVector(1,0,0);

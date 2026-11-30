@@ -1,0 +1,23 @@
+{
+  "revision": 2,
+  "source": "apps\\world_mcp\\worlds\\studio_769a8db3de\\rev_0002.json",
+  "source_sha256": "24c21f2c93cab8e7e0a883651e4a39d9d49da70f77311ec3a83129712244425f",
+  "capture_sha256": "00a3b2d09bc67b86d2d86613bb53c8706845b39b5ed610a4e8f8b7b765753f0a",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "clip": "C:\\Users\\atak6\\Downloads\\kiro_project\\runtime\\sw-award\\runtime\\award-evidence\\frankenstein-film\\unreal\\hand-edit\\take-1\\take.mp4",
+  "clip_hash": "e65456bab2781a483d12df5b247385a84e9484b823de76bec8ca74533881e5e7",
+  "frames": 185,
+  "starts": [
+    [
+      "house-match",
+      0
+    ]
+  ],
+  "controller": "frozen PPO",
+  "result": null,
+  "wall_s": 31.84,
+  "crashes": []
+}

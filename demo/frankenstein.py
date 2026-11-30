@@ -32,7 +32,7 @@ EVIDENCE = ROOT / "runtime/award-evidence"
 WORLDS = ROOT / "apps/world_mcp/worlds"
 INPUTS = EVIDENCE / "inputs"
 MARKET = ROOT / "runtime/studio_sessions/769a8db3de"
-RIVER = ROOT.parent / "route-crossing-20261123/live/02_kivrimli_nehir"
+RIVER = ROOT / "runtime/route-crossing-20261123/live/02_kivrimli_nehir"
 ROCKY = ROOT / "experiments/drawing_3/artifacts"
 INK = ROOT / "runtime/studio_sessions/422627cd96"
 MARKER_ID = "checkpoint_1"
@@ -392,7 +392,7 @@ def serve(port, studio_port, studio_python=None, enable_studio=True, open_browse
     studio = None
     with ThreadingHTTPServer(("127.0.0.1", port), partial(Handler, directory=str(PAGES))) as server:
         if enable_studio and not attach:
-            candidates = (P.HERE / ".venv/Scripts/python.exe", ROOT.parent.parent / "apps/studio/.venv/Scripts/python.exe")
+            candidates = (P.HERE / ".venv/Scripts/python.exe",)
             python = studio_python or next((path for path in candidates if path.is_file()), sys.executable)
             env = dict(os.environ, REFLEX_API_URL=endpoint, REFLEX_BACKEND_HOST="127.0.0.1", PYTHONUTF8="1",
                        REFLEX_UPLOADED_FILES_DIR=str(OUT / "studio-uploads"), REFLEX_STATE_DIRECTORY=str(OUT / "studio-states"),

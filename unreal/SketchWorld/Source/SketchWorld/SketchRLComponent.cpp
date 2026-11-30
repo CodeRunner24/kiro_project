@@ -15,6 +15,8 @@
 #include "Misc/Paths.h"
 #include "Misc/SecureHash.h"
 #include "Camera/CameraComponent.h"
+#include "Camera/PlayerCameraManager.h"
+#include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
 #include "UnrealClient.h"
 #include "Components/StaticMeshComponent.h"
@@ -34,6 +36,8 @@ void USketchRLComponent::BeginPlay()
     FParse::Value(FCommandLine::Get(),TEXT("SketchRLPort="),Port);
     SetComponentTickEnabled(Port>0 && Port<=65535);
     FParse::Value(FCommandLine::Get(),TEXT("SketchRecordDir="),RecordDir);
+    FString FilmPath;
+    if (FParse::Value(FCommandLine::Get(),TEXT("SketchFilmPlan="),FilmPath)) LoadFilmShots(FilmPath);
     const bool bHighFrameRateCapture=!RecordDir.IsEmpty() && FParse::Param(FCommandLine::Get(),TEXT("SketchRecord60"));
     if (bHighFrameRateCapture)
     {
@@ -230,6 +234,8 @@ bool USketchRLComponent::Exchange()
             It->ResetPlayProgress();
         }
         bRecordStarted=true;
+        FilmStart=SimulationTime;
+        LastFilmShot=INDEX_NONE;
         Action=FVector2D::ZeroVector; Remaining=12*ActionTickScale;
     }
     else if (Op==TEXT("action"))
@@ -284,10 +290,75 @@ void USketchRLComponent::UpdateChase(ACharacter* C,float Dt)
     // surface where it went in, instead of following it below the terrain.
     FVector Target=C->GetActorLocation()+FVector(0,0,60); Target.Z=FMath::Max(Target.Z,0.0);
     FVector Eye=Target-ChaseDir*650+FVector(0,0,330); Eye.Z=FMath::Max(Eye.Z,330.0);
-    Cam->SetWorldLocation(FMath::Lerp(Cam->GetComponentLocation(),Eye,FMath::Clamp(Dt*4.f,0.f,1.f)));
-    Cam->SetWorldRotation((Target-Cam->GetComponentLocation()).Rotation());
-    if (Frame%RecordEvery==0 && (!ScreenshotHandle.IsValid() || bRecordStarted))
+    bool bFilmCapturing=false;
+    if (FilmShots.IsEmpty())
+    {
+        Cam->SetWorldLocation(FMath::Lerp(Cam->GetComponentLocation(),Eye,FMath::Clamp(Dt*4.f,0.f,1.f)));
+        Cam->SetWorldRotation((Target-Cam->GetComponentLocation()).Rotation());
+    }
+    else if (bRecordStarted) bFilmCapturing=ApplyFilmShot(*Cam,C->GetActorLocation());
+    if (Frame%RecordEvery==0 && (FilmShots.IsEmpty()?(!ScreenshotHandle.IsValid() || bRecordStarted):bFilmCapturing))
         FScreenshotRequest::RequestScreenshot(RecordDir/FString::Printf(TEXT("frame_%05d.png"),RecordIndex++),false,false);
+}
+
+void USketchRLComponent::LoadFilmShots(const FString& Path)
+{
+    FString Text;
+    TArray<TSharedPtr<FJsonValue>> Rows;
+    if (!FFileHelper::LoadFileToString(Text,*Path) || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text),Rows))
+    {
+        Fail(TEXT("Could not read the film plan"));
+        return;
+    }
+    auto ReadPoint=[](const FJsonObject& Row,const TCHAR* Key)
+    {
+        const auto& XYZ=Row.GetArrayField(Key);
+        check(XYZ.Num()==3);
+        return FVector(XYZ[0]->AsNumber(),XYZ[1]->AsNumber(),XYZ[2]->AsNumber())*100.0;
+    };
+    for (const auto& Value : Rows)
+    {
+        const auto& Row=*Value->AsObject();
+        FFilmShot Shot;
+        Shot.Name=Row.GetStringField(TEXT("name"));
+        Shot.EyeStart=ReadPoint(Row,TEXT("eye_start")); Shot.EyeEnd=ReadPoint(Row,TEXT("eye_end"));
+        Shot.LookStart=ReadPoint(Row,TEXT("look_start")); Shot.LookEnd=ReadPoint(Row,TEXT("look_end"));
+        Shot.Seconds=Row.GetNumberField(TEXT("seconds")); Shot.Fov=Row.GetNumberField(TEXT("fov"));
+        Row.TryGetBoolField(TEXT("track_tester"),Shot.bTrackTester);
+        FilmShots.Add(MoveTemp(Shot));
+    }
+    UE_LOG(LogTemp,Display,TEXT("SketchFilm loaded %d camera shots"),FilmShots.Num());
+}
+
+bool USketchRLComponent::ApplyFilmShot(UCameraComponent& Cam,const FVector& TesterLocation)
+{
+    const double Elapsed=SimulationTime-FilmStart;
+    double Start=0;
+    for (int32 I=0;I<FilmShots.Num();++I)
+    {
+        const auto& Shot=FilmShots[I];
+        if (Elapsed<Start+Shot.Seconds)
+        {
+            const double T=FMath::Clamp((Elapsed-Start)/Shot.Seconds,0.0,1.0);
+            const double Move=T*T*(3-2*T);
+            const FVector Origin=Shot.bTrackTester?TesterLocation:FVector::ZeroVector;
+            const FVector Eye=Origin+FMath::Lerp(Shot.EyeStart,Shot.EyeEnd,Move);
+            const FVector Aim=Origin+FMath::Lerp(Shot.LookStart,Shot.LookEnd,Move);
+            if (I!=LastFilmShot)
+            {
+                UE_LOG(LogTemp,Display,TEXT("SketchFilm %s starts at capture frame %d"),*Shot.Name,RecordIndex);
+                LastFilmShot=I;
+                if (auto* PC=UGameplayStatics::GetPlayerController(this,0))
+                    if (PC->PlayerCameraManager) PC->PlayerCameraManager->SetGameCameraCutThisFrame();
+            }
+            Cam.bConstrainAspectRatio=false;
+            Cam.SetFieldOfView(Shot.Fov);
+            Cam.SetWorldLocationAndRotation(Eye,(Aim-Eye).Rotation());
+            return true;
+        }
+        Start+=Shot.Seconds;
+    }
+    return false;
 }
 
 void USketchRLComponent::SaveCaptureBitmap(int32 Width,int32 Height,const TArray<FColor>& Pixels)

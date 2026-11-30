@@ -1,0 +1,54 @@
+[
+  {
+    "name": "smoke-flight",
+    "seconds": 0.8,
+    "fov": 53,
+    "eye_start": [
+      20,
+      7,
+      26
+    ],
+    "eye_end": [
+      23,
+      8,
+      24
+    ],
+    "look_start": [
+      31,
+      19,
+      0
+    ],
+    "look_end": [
+      31,
+      19,
+      0
+    ],
+    "track_tester": false
+  },
+  {
+    "name": "smoke-tracking",
+    "seconds": 0.8,
+    "fov": 65,
+    "eye_start": [
+      -4,
+      -3,
+      2
+    ],
+    "eye_end": [
+      -3,
+      -2,
+      2
+    ],
+    "look_start": [
+      1,
+      0,
+      0.5
+    ],
+    "look_end": [
+      1,
+      0,
+      0.5
+    ],
+    "track_tester": true
+  }
+]

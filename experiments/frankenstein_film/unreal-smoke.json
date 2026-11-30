@@ -1,0 +1,27 @@
+{
+  "revision": 4,
+  "source": "..\\sw-next\\apps\\world_mcp\\worlds\\studio_97b39533f6\\rev_0004.json",
+  "source_sha256": "4b178232fad5386ed374e007d704201de365624d708351b44891b0857aa696b5",
+  "capture_sha256": "d9ae02376cf63c29a0ed055b691850c9606957f627bb6f5fd48bc8286b5df691",
+  "resolution": [
+    960,
+    540
+  ],
+  "clip": "C:\\Users\\atak6\\Downloads\\kiro_project\\runtime\\sw-award\\runtime\\award-evidence\\frankenstein-film\\unreal\\smoke\\take-1\\take.mp4",
+  "clip_hash": "3b73d41a059d78f256a0fa67c0a475d7940a71d4b858935d2c9e075f4a842504",
+  "frames": 95,
+  "starts": [
+    [
+      "smoke-flight",
+      0
+    ],
+    [
+      "smoke-tracking",
+      47
+    ]
+  ],
+  "controller": "frozen PPO",
+  "result": null,
+  "wall_s": 67.02,
+  "crashes": []
+}

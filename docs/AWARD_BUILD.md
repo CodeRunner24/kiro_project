@@ -10,7 +10,7 @@ The final ZIP was extracted to a clean folder on the development machine. All si
 
 ## Rebuild
 
-1. Build the Editor target and run Studio as described in the [project README](../README.md). In this checkout, the Unreal Editor MCP endpoint is port 8021.
+1. Build the Editor target and run Studio as described in the [project README](../README.md). In this checkout, the Unreal Editor MCP endpoint is port 8001 (the engine default).
 2. Build a Win64 Development player with Unreal Automation Tool `BuildCookRun`, supplying `-build -cook -stage -pak -archive -platform=Win64 -clientconfig=Development`. Run it on a clean staging copy of `unreal/SketchWorld` with explicitly selected JSON inputs in `Content/Scenes`. The packaging configuration includes the folder as loose scene data.
 3. Use `SketchWorld.exe -SketchBaseline=award_market.json` to open that specific scene. In unattended checks, use the executable under `SketchWorld/Binaries/Win64` with `-NullRHI -unattended` and inspect the log for the scene filename and applied revision.
 

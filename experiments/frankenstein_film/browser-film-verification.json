@@ -1,0 +1,16 @@
+{
+  "actual_playback": true,
+  "seconds": 49.3,
+  "dimensions": [
+    1920,
+    1080
+  ],
+  "seek_times": [
+    3.5,
+    16.5,
+    26.3,
+    31.2,
+    45,
+    48.5
+  ]
+}
