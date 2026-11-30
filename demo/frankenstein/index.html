@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore five sketches, inspect the Studio maps, and see the Unreal worlds built from them.">
+  <title>Sketch World · Frankenstein Lab</title>
+  <link rel="stylesheet" href="lab.css">
+  <script src="lab.js" type="module"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="mark" href="#home"><span aria-hidden="true">ϟ</span> Sketch World</a>
+    <nav aria-label="Main navigation"><a href="#worlds">Worlds</a><a href="#playtests">Playtests</a><a href="#studio">Studio Tour</a><a href="classic/">Classic Demo</a><button id="play-film" type="button">Watch Film <span aria-hidden="true">↗</span></button></nav>
+  </header>
+  <main id="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Frankenstein Lab</p>
+        <h1 id="hero-title">Draw. Bring to life. <em>Playtest.</em></h1>
+      </div>
+      <p>Turn a paper sketch into an Unreal world. See what still works after you redraw the map.</p>
+    </section>
+    <section id="worlds" aria-labelledby="worlds-title">
+      <div class="section-head"><h2 id="worlds-title">Choose a world</h2><span>5 sample sketches</span></div>
+      <div id="world-list" class="world-list" role="group" aria-label="Sample worlds"></div>
+      <section class="workspace" aria-labelledby="world-title">
+        <div class="workspace-bar">
+          <div><h2 id="world-title">Village Market</h2><p id="world-note"></p></div>
+          <div class="world-actions">
+            <button class="share" id="share-world" type="button" hidden>Copy world link</button>
+            <button class="action" id="open-studio" type="button" hidden>Open Live Studio <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+        <div class="stages" role="group" aria-label="Transformation stage">
+          <button data-stage="drawing" aria-pressed="true" type="button">Sketch</button>
+          <button data-stage="overlay" aria-pressed="false" type="button">Studio Map</button>
+          <button data-stage="unreal" aria-pressed="false" type="button">Unreal World</button>
+        </div>
+        <figure class="stage" id="recorded-stage">
+          <img id="world-image" alt="">
+          <figcaption id="world-caption" aria-live="polite"></figcaption>
+        </figure>
+        <div id="studio-area" hidden>
+          <div class="studio-bar"><span id="studio-state" role="status">Live Studio</span><button id="close-studio" type="button">Back to recording</button></div>
+          <iframe title="Live Sketch World Studio" id="studio-frame"></iframe>
+        </div>
+      </section>
+    </section>
+    <section id="playtests" aria-labelledby="test-title">
+      <div class="section-head"><h2 id="test-title">A rule breaks at the market</h2><span>Recorded Unreal runs</span></div>
+      <div class="proof">
+        <div class="proof-control">
+          <div class="stages" id="proof-stages" role="group" aria-label="Market revision"></div>
+          <p id="proof-note"></p>
+          <div id="proof-results" aria-live="polite"></div>
+        </div>
+        <figure class="evidence"><img id="proof-image" alt=""><figcaption><a id="proof-json" href="#playtests" download>Download run JSON</a></figcaption></figure>
+      </div>
+    </section>
+    <section id="studio" aria-labelledby="studio-title">
+      <div class="section-head"><h2 id="studio-title">Inside Sketch World Studio</h2><span>Recorded walkthrough</span></div>
+      <div class="proof studio-tour">
+        <div class="proof-control">
+          <p>See how Studio reads a sketch, turns it into a level, and uses recorded playtests to find what changed. The live Reflex app and new Unreal runs are available on the local workstation.</p>
+          <a href="classic/">Open the Classic Demo <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="evidence"><img src="studio-tour.jpg" alt="The Reflex Studio showing the interpreted Village Market sketch" loading="lazy"></figure>
+      </div>
+    </section>
+  </main>
+  <footer><span>Sketch World</span><span>Frankenstein Lab · Unreal Engine</span></footer>
+  <dialog id="film-dialog" aria-label="Sketch World · It's Alive">
+    <form method="dialog"><button aria-label="Close film" type="submit">×</button></form>
+    <video id="film" controls playsinline preload="none" src="film.mp4"></video>
+  </dialog>
+</body>
+</html>

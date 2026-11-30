@@ -787,7 +787,7 @@ def create_world(sess):
     return STORE.inspect(name) if chosen else info
 
 
-def render(sess, label):
+def render(sess, label, *, offscreen=False, pose=None):
     """Real Unreal render of the current effective world (perspective). Opens an Unreal window for ~30 s."""
     scene = STORE.effective(world_name(sess))
     fix = f"studio_{sess.id}_render"
@@ -795,10 +795,25 @@ def render(sess, label):
     (SCENES / f"{fix}.json").write_text(json.dumps({**scene, "scene_revision": 1, "base_revision": 0}, ensure_ascii=False), encoding="utf-8")
     out = sess.path(f"render_{label}"); shutil.rmtree(out, ignore_errors=True); out.mkdir()
     t = time.perf_counter()
-    subprocess.run([str(UE), str(PROJECT), "/Game/SketchWorld/Maps/Demo", "-game", "-windowed", "-ResX=1280", "-ResY=960", "-WinX=60", "-WinY=60",
-                    "-ForceRes", "-unattended", "-nosound", f"-SketchBaseline={fix}.json", f"-SketchRevision={fix}.json",
-                    "-SketchCaptureView=perspective", f"-SketchCaptureDir={out}", f"-abslog={out / 'capture.log'}"], timeout=180)
+    shaders = ROOT / "runtime/shader_work"
+    window = ["-RenderOffscreen", "-ddc=NoZenLocalFallback", f"-shaderworkingdir={shaders}"] if offscreen else ["-windowed", "-WinX=60", "-WinY=60"]
+    if offscreen:
+        shaders.mkdir(parents=True, exist_ok=True)
+    command = [str(UE), str(PROJECT), "/Game/SketchWorld/Maps/Demo", "-game", *window, "-ResX=1280", "-ResY=960",
+               "-ForceRes", "-unattended", "-nosound", f"-SketchBaseline={fix}.json", f"-SketchRevision={fix}.json",
+               "-SketchCaptureView=perspective", f"-SketchCaptureDir={out}", f"-abslog={out / 'capture.log'}"]
+    if pose:
+        command.append(f"-SketchCapturePose={pose}")
+    env = os.environ.copy()
+    if not env.get("UE-LocalDataCachePath"):
+        cache = ROOT / "runtime/ue_ddc"
+        cache.mkdir(parents=True, exist_ok=True)
+        env["UE-LocalDataCachePath"] = str(cache)
+    print(subprocess.list2cmdline(command), flush=True)
+    process = subprocess.run(command, timeout=180, env=env)
     png = out / "baseline_unreal.png"
+    if process.returncode and not png.exists():
+        raise RuntimeError(f"Unreal capture exited with code {process.returncode}. See {out / 'capture.log'}")
     for _ in range(40):
         if png.exists():
             break

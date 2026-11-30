@@ -17,6 +17,8 @@ import reflex as rx
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import pipeline as P  # noqa: E402
+import demo_worlds as Demo  # noqa: E402
+import map_tests as MapTests  # noqa: E402
 
 MATERIALS = ["grass", "water", "wood", "brick", "mud", "stone"]
 TYPE = {
@@ -340,6 +342,24 @@ class S(rx.State):
     editor_pull_pending: bool = False
     editor_pull_message: str = ""
     fix_m: str = ""
+    demo_key: str = ""
+    demo_ticket: str = ""
+    map_cases: list[dict[str, str]] = []
+    map_checkpoints: list[str] = ["—"]
+    map_stalls: list[str] = ["—"]
+    map_name: str = ""
+    map_checkpoint: str = "—"
+    map_goal: str = "—"
+    map_job_label: str = ""
+    map_trace: str = ""
+    map_case_id: str = ""
+    map_runs: list[dict[str, str]] = []
+    map_run_index: int = 0
+    map_repair: dict = {}
+
+    @rx.var
+    def has_map_repair(self) -> bool:
+        return bool(self.map_repair)
 
     def _base_screen(self):
         if self.drawing == "" or self.overlay == "":
@@ -457,11 +477,18 @@ class S(rx.State):
         en, tr = P.timeline(sess, "en"), P.timeline(sess, "tr")
         self.timeline_items = [dict(revision=a["revision"], en=a["badge"], tr=b["badge"], cls=a["cls"]) for a, b in zip(en, tr)]
         self.race_ready = bool(en) and en[-1]["cls"] != "none"  # R-33: the current (last) revision has a playtest result
+        self._refresh_map_cases(sess)
+
+    def _refresh_map_cases(self, sess):
+        self.map_cases = [{**row, "missed": "1" if row["missed"] else ""}
+                          for row in MapTests.cards(sess, self.world_rev)] if self.world_rev else []
 
     def _load_scene(self, sess):
         scene = P._scene(sess)
         world = P.STORE.effective(P.world_name(sess)) if self.world_rev > 0 and P.world_name(sess) in P.STORE.list() else scene
         width, height = world["world_size_m"]
+        self.map_checkpoints = ["—", *[e["id"] for e in world["entities"] if e["type"] == "checkpoint"]]
+        self.map_stalls = ["—", *[e["id"] for e in world["entities"] if e["type"] == "stall"]]
         self.map_entities = [
             dict(id=e["id"], x=f"{100 * e['center_m'][0] / width:.4f}%", y=f"{100 * e['center_m'][1] / height:.4f}%",
                  movable="1" if self.world_rev and e["type"] in P.YAW_TYPES and not e["id"].startswith("placed_") else "")
@@ -536,6 +563,10 @@ class S(rx.State):
 
     def _reset_after_drawing(self):
         self.route_edit, self.route_draft = "", []
+        self.demo_key = self.demo_ticket = self.map_name = self.map_job_label = ""
+        self.map_checkpoint = self.map_goal = "—"
+        self.map_cases = []
+        self._clear_map_trace()
         self.ink_marks, self.ink_scanned = [], False
         self.editor_pull_token, self.editor_pull_rows, self.editor_pull_pending = "", [], False
         self.editor_pull_message = ""
@@ -574,10 +605,34 @@ class S(rx.State):
         self.world_rev = r["new_revision"]; self._bridge(r); self.results_en = []; self.results_tr = []; self.plot = ""
         self.render = self.editor_img = self.video = ""
         self.view_tab = "drawing"
+        self.route_edit, self.route_draft = "", []
+        self._clear_map_trace()
         self.editor_pull_token, self.editor_pull_rows, self.editor_pull_pending = "", [], False
         self._load_scene(sess)
+        self._refresh_map_cases(sess)
 
     # ---------- page ----------
+    @rx.event
+    def load_demo_world(self):
+        query = self.router.url.query_parameters
+        key, ticket = query.get("preset", ""), query.get("session", "")
+        if key not in Demo.KEYS or (self.demo_key == key and self.demo_ticket == ticket):
+            return
+        sess = P.Session()
+        try:
+            info = Demo.open_world(sess, key)
+            self._reset_after_drawing()
+            self.sid, self.demo_key, self.demo_ticket = sess.id, key, ticket
+            self.world_rev, self.view_tab = info["revision"], "drawing"
+            self.width_m, self.height_m = (str(v) for v in P._scene(sess)["world_size_m"])
+            self.drawing = publish(sess.id, sess.path("drawing.png"))
+            self.drawing_kind = "image"
+            self._bridge(info)
+            self._load_scene(sess)
+            self._refresh(sess)
+        except ValueError as exc:
+            self.error = str(exc)
+
     @rx.event(background=True)
     async def check_editor(self):
         ok, reason = await asyncio.to_thread(P.editor_status)
@@ -841,14 +896,14 @@ class S(rx.State):
 
     @rx.event
     def route_point(self, data: dict):
-        if self.route_edit not in ("redraw", "start", "move-symbol", *P.GAMEPLAY_SYMBOLS) or len(self.route_draft) >= 500:
+        if self.route_edit not in ("map-test", "redraw", "start", "move-symbol", *P.GAMEPLAY_SYMBOLS) or len(self.route_draft) >= 500:
             return
         try:
             point = [float(data[k]) for k in ("u", "v")]
         except (TypeError, KeyError, ValueError):
             return
         if all(0 <= value <= 1 for value in point):
-            self.route_draft = [*self.route_draft, point] if self.route_edit == "redraw" else [point]
+            self.route_draft = [*self.route_draft, point] if self.route_edit in ("redraw", "map-test") else [point]
 
     @rx.event
     def save_route(self):
@@ -1083,6 +1138,141 @@ class S(rx.State):
         return rx.download(data=json.dumps(bundle, allow_nan=False, indent=2), mime_type="application/json",
                            filename=f"{bundle['world']}-r{bundle['revision']}-playtest.json")
 
+    def _clear_map_trace(self):
+        self.map_case_id = self.map_trace = ""
+        self.map_runs, self.map_repair, self.map_run_index = [], {}, 0
+
+    @rx.event
+    def edit_map_test(self, mode: str):
+        self.error = ""
+        self._clear_map_trace()
+        self.route_edit, self.route_draft, self.view_tab = mode, [], "drawing"
+
+    @rx.event
+    def name_map_test(self, value: str):
+        self.map_name = value
+
+    @rx.event
+    def choose_map_checkpoint(self, value: str):
+        self.map_checkpoint = value
+
+    @rx.event
+    def choose_map_goal(self, value: str):
+        self.map_goal = value
+
+    @rx.event
+    def save_map_test(self):
+        sess = self._sess()
+        try:
+            scene = P.STORE.effective(P.world_name(sess))
+            w, h = scene["world_size_m"]
+            route = [[round(u * w, 3), round(v * h, 3)] for u, v in self.route_draft]
+            MapTests.save(sess, self.world_rev, self.map_name, route,
+                          "" if self.map_checkpoint == "—" else self.map_checkpoint,
+                          "" if self.map_goal == "—" else self.map_goal)
+            self.route_edit, self.route_draft, self.map_name, self.error = "", [], "", ""
+            self.map_checkpoint = self.map_goal = "—"
+            self._refresh_map_cases(sess)
+        except ValueError as exc:
+            self.error = str(exc)
+
+    def _show_map_result(self, session, test_id, index=-1):
+        result = MapTests.result_for(session, test_id, self.world_rev)["result"]
+        rows = result["results"]
+        if index < 0:
+            index = next((i for i, r in enumerate(rows) if not r["success"]), 0)
+        self.map_case_id, self.map_run_index = test_id, index
+        self.map_runs = [dict(value=str(i), label=(f"{'PPO' if r['controller'] == 'ppo_jump' else 'Reactive'} "
+                         f"{r['run'] + 1} · {r['result'].replace('_', ' ')}")) for i, r in enumerate(rows)]
+        image = MapTests.trace_image(session, self.world_rev, result, index, self.map_repair or None)
+        self.map_trace = publish(session.id, image)
+
+    @rx.event
+    def open_map_result(self, test_id: str):
+        try:
+            self.error = ""
+            self.route_edit, self.route_draft, self.map_repair = "", [], {}
+            self._show_map_result(self._sess(), test_id)
+        except ValueError as exc:
+            self.error = str(exc)
+
+    @rx.event
+    def open_map_run(self, index: str):
+        if self.map_case_id and index.isdecimal() and int(index) < len(self.map_runs):
+            self._show_map_result(self._sess(), self.map_case_id, int(index))
+
+    @rx.event
+    def close_map_result(self):
+        self._clear_map_trace()
+
+    @rx.event(background=True)
+    async def run_map_suite(self, selected: str):
+        async with self:
+            if self.busy:
+                return
+            self.error, self.busy, self.phase, self.progress = "", "map-suite", "", 0
+            self._clear_map_trace()
+            sess, revision = self._sess(), self.world_rev
+            definitions = [r for r in MapTests.definitions(sess) if not selected or r["id"] == selected]
+        errors = []
+        try:
+            for test in definitions:
+                try:
+                    async with self:
+                        self.map_job_label = test["name"]
+                    job = await asyncio.to_thread(MapTests.start, sess, revision, test["id"])
+                    print(f"Map test r{revision} {test['name']} · {job}", flush=True)
+                    previous = None
+                    while True:
+                        status = await asyncio.to_thread(P.playtest_status, job)
+                        phase = status["phase"]
+                        total = status.get("trials", 2 * len(test["run_plan"]))
+                        trial = total if phase in ("finishing", "completed") else status.get("trial", 0)
+                        progress_note = f"{phase} · {trial}/{total} · {status.get('elapsed_s', 0):.0f}s"
+                        async with self:
+                            self.phase = progress_note
+                            self.progress = 100 if phase == "completed" else int(100 * max(0, trial - 1) / total)
+                        current = (phase, trial)
+                        if current != previous:
+                            print(f"r{revision} {test['name']} · {progress_note}", flush=True)
+                            previous = current
+                        if phase in MapTests.TERMINAL:
+                            break
+                        await asyncio.sleep(.8)
+                    if phase != "completed":
+                        errors.append(f"{test['name']} · {status.get('message', phase)}")
+                    async with self:
+                        self._refresh_map_cases(sess)
+                except ValueError as exc:
+                    errors.append(str(exc))
+        finally:
+            async with self:
+                self.error = "\n".join(errors)
+                self.busy = self.map_job_label = ""
+                self._refresh_map_cases(sess)
+
+    @rx.event
+    def preview_map_repair(self, test_id: str):
+        try:
+            self.error = ""
+            self.map_repair = MapTests.repair(self._sess(), test_id, self.world_rev)
+            self._show_map_result(self._sess(), test_id)
+        except ValueError as exc:
+            self.error = str(exc)
+
+    @rx.event
+    def approve_map_repair(self):
+        if self.busy or not self.map_repair:
+            return
+        sess = self._sess()
+        try:
+            test_id = self.map_repair["test_id"]
+            change = MapTests.apply_repair(sess, self.map_repair)
+            self._new_world_rev(sess, change)
+            return S.run_map_suite(test_id)
+        except ValueError as exc:
+            self.error = str(exc)
+
     @rx.event(background=True)
     async def playtest(self):
         async with self:
@@ -1151,6 +1341,17 @@ class S(rx.State):
     def plan_example(self, name: str):
         return S.plan(str(P.REV_EXAMPLES[name]))
 
+    @rx.event
+    def plan_demo_redraw(self):
+        sess = self._sess()
+        try:
+            self.error = ""
+            self.matches_checked = False
+            Demo.plan_redraw(sess, self.world_rev)
+            self._show_revision_plan(sess)
+        except ValueError as exc:
+            self.error = str(exc)
+
     @rx.event(background=True)
     async def plan(self, path: str):
         async with self:
@@ -1203,14 +1404,16 @@ class S(rx.State):
         else:
             self.error = r.get("reason") or "patch not applied"
         self._refresh(sess)
+        if r["applied"] and self.map_cases:
+            return S.run_map_suite("")
 
     @rx.event
-    def apply_rev(self): self._apply("fail")
+    def apply_rev(self): return self._apply("fail")
     @rx.event
-    def apply_rev_keep(self): self._apply("keep_user")
+    def apply_rev_keep(self): return self._apply("keep_user")
 
     @rx.event
-    def apply_rev_take(self): self._apply("take_patch")
+    def apply_rev_take(self): return self._apply("take_patch")
 
     @rx.event
     def suggest_fix(self):
@@ -1747,12 +1950,15 @@ def view_media():
     vid = rx.box(rx.box(rx.video(src=rx.get_upload_url(S.video), controls=True, muted=True, loop=True, playing=True, width="100%", height="auto"),
                         class_name="media-frame"),
                  rx.el.p(L("video_caption"), S.video_note, class_name="caption"), class_name="media")
-    return rx.cond(S.view_tab == "drawing", scene_map(L("drawing_caption")),
+    return rx.cond(S.map_trace != "",
+                   figure(S.map_trace, rx.cond(S.lang == "tr", "Mavi çizgi kaydedilen Unreal izi. Kırmızı çarpı kaçırılan nokta.",
+                       "Blue line shows the recorded Unreal trace. A red cross marks a missed checkpoint."), "700px"),
+                   rx.cond(S.view_tab == "drawing", scene_map(L("drawing_caption")),
                    rx.cond((S.view_tab == "video") & (S.video != ""), vid,
                    rx.cond((S.view_tab == "editor") & (S.editor_img != ""), media(S.editor_img, rx.fragment(L("editor_caption"), S.editor_note)),
                            rx.cond((S.view_tab == "plot") & (S.plot != ""), media(S.plot, L("plot_caption")),
                                    rx.cond(S.render != "", media(S.render, L("render_caption")),
-                                           scene_map(L("not_tested_caption")))))))
+                                           scene_map(L("not_tested_caption"))))))))
 
 
 def pills():
@@ -1824,7 +2030,7 @@ def route_warning():
 
 
 def route_edit_controls():
-    return rx.cond(S.route_edit != "", rx.vstack(
+    return rx.cond(S.route_edit == "map-test", rx.fragment(), rx.cond(S.route_edit != "", rx.vstack(
         rx.el.p(rx.cond(S.lang == "tr", "Haritada noktaları sırayla seç.", "Select points on the drawing in order.")),
         rx.hstack(rx.button(rx.cond((S.route_edit == "start") | (S.route_edit == "redraw"),
                                     rx.cond(S.lang == "tr", "Rotayı kaydet", "Save route"),
@@ -1838,7 +2044,68 @@ def route_edit_controls():
                   rx.button(rx.cond(S.lang == "tr", "Kontrol noktası ekle", "Add checkpoint"), id="add-checkpoint",
                             on_click=S.edit_route("checkpoint"), size="1", variant="outline"),
                   rx.button(rx.cond(S.lang == "tr", "Toplanabilir nesne ekle", "Add collectible"), id="add-collectible",
-                            on_click=S.edit_route("collectible"), size="1", variant="outline"), wrap="wrap"))
+                            on_click=S.edit_route("collectible"), size="1", variant="outline"), wrap="wrap")))
+
+
+def map_test_panel():
+    def tr(turkish, english):
+        return rx.cond(S.lang == "tr", turkish, english)
+
+    def card(row):
+        return rx.box(
+            rx.hstack(rx.text(row["name"], weight="bold"),
+                      rx.cond(row["status"] == "pass", rx.badge(tr("Geçti", "Pass"), color_scheme="green"),
+                              rx.cond(row["status"] == "fail", rx.badge(tr("Kaldı", "Fail"), color_scheme="red"),
+                                      rx.badge(row["status"], color_scheme="gray"))), justify="between"),
+            rx.cond(row["checkpoint"] != "", rx.text(row["checkpoint"], size="1", color="var(--muted)")),
+            rx.cond(row["summary"] != "", rx.text("r", S.world_rev, " · ", row["summary"], size="2", weight="medium")),
+            rx.cond(row["previous"] != "", rx.text(row["previous"], size="1", color="var(--muted)")),
+            rx.hstack(
+                rx.button(tr("Çalıştır", "Run"), size="1", variant="outline", disabled=S.busy != "",
+                          on_click=S.run_map_suite(row["id"])),
+                rx.cond(row["summary"] != "", rx.button(tr("İzi aç", "View trace"), size="1", variant="outline",
+                          disabled=S.busy != "", on_click=S.open_map_result(row["id"]))),
+                rx.cond(row["missed"] == "1", rx.button("Level Doctor", size="1", variant="soft",
+                          disabled=S.busy != "", on_click=S.preview_map_repair(row["id"]))), wrap="wrap"),
+            class_name="map-test-card", custom_attrs={"data-map-case": row["name"], "data-test-status": row["status"]})
+
+    authoring = rx.vstack(
+        rx.text(tr("Haritada başlangıç, rota ve bitiş noktalarını sırayla seç.", "Pick the start, route and finish on the map."), size="2"),
+        rx.input(placeholder=tr("Test adı", "Test name"), aria_label=tr("Test adı", "Test name"), id="map-test-name",
+                 value=S.map_name, on_change=S.name_map_test, max_length=64),
+        rx.el.label(tr("Zorunlu kontrol noktası (isteğe bağlı)", "Required checkpoint (optional)"),
+                    rx.select(S.map_checkpoints, value=S.map_checkpoint, on_change=S.choose_map_checkpoint, size="1")),
+        rx.el.label(tr("Bitişi tezgâha bağla (isteğe bağlı)", "Attach finish to a stall (optional)"),
+                    rx.select(S.map_stalls, value=S.map_goal, on_change=S.choose_map_goal, size="1")),
+        rx.hstack(rx.button(tr("Testi kaydet", "Save test"), id="save-map-test", on_click=S.save_map_test,
+                           disabled=(S.route_draft.length() < 2) | (S.map_name == ""), size="1"),
+                  rx.button(tr("Vazgeç", "Cancel"), on_click=S.edit_map_test(""), size="1", variant="outline")))
+
+    return rx.box(
+        rx.hstack(rx.heading(tr("Harita testleri", "Map playtests"), size="4"), rx.text("r", S.world_rev, size="1"),
+                  justify="between", align="center"),
+        rx.foreach(S.map_cases, card),
+        rx.cond(S.busy == "map-suite", rx.box(rx.text(S.map_job_label, " · ", S.phase, size="1"),
+                                            rx.progress(value=S.progress), id="map-suite-progress")),
+        rx.cond(S.route_edit == "map-test", authoring,
+                rx.hstack(rx.button(tr("Haritada test çiz", "Draw a test"), on_click=S.edit_map_test("map-test"),
+                                    variant="outline", size="1", id="draw-map-test", disabled=S.busy != ""),
+                          rx.cond(S.map_cases.length() > 0,
+                                  rx.button(tr("Tüm testleri çalıştır", "Run all tests"), on_click=S.run_map_suite(""),
+                                            size="1", id="run-map-suite", disabled=S.busy != "")), wrap="wrap")),
+        rx.cond(S.map_trace != "", rx.vstack(
+            rx.el.select(rx.foreach(S.map_runs, lambda item: rx.el.option(item["label"], value=item["value"])),
+                         value=S.map_run_index.to_string(), on_change=S.open_map_run, aria_label=tr("Koşu", "Recorded trial")),
+            rx.cond(S.has_map_repair,
+                    rx.box(rx.text(tr("Level Doctor · Yeşil halka, kontrol noktasının önerilen yeni yeri.",
+                                     "Level Doctor · The green ring is the proposed checkpoint position."), size="2"),
+                           rx.button(tr("Onayla ve tekrar test et", "Approve and retest"), id="approve-map-repair",
+                                     on_click=S.approve_map_repair, disabled=S.busy != "", size="1"))),
+            rx.button(tr("İzi kapat", "Close trace"), size="1", variant="outline", on_click=S.close_map_result))),
+        rx.cond((S.demo_key == "market") & (S.world_rev == 1),
+                rx.button(tr("İkinci pazar çizimini aç", "Open the second market drawing"), size="1",
+                          id="market-redraw", variant="outline", on_click=S.start_revise, disabled=S.busy != "")),
+        class_name="card map-tests", id="map-tests")
 
 
 def test_screen():
@@ -1853,7 +2120,8 @@ def test_screen():
                                                               class_name="progressbox"), hint("hint_test")),
                summary=L("ln_test")))
     return rx.fragment(
-        rx.box(rx.box(pills(), view_media(), tools(), editor_pull_panel(), class_name="mediacol"), verdict_card(), class_name="b-grid"),
+        rx.box(rx.box(pills(), view_media(), tools(), editor_pull_panel(), class_name="mediacol"),
+               rx.box(map_test_panel(), verdict_card(), class_name="map-test-sidebar"), class_name="b-grid map-test-grid"),
         act,
         notes(
             rx.cond(S.seed != "", rx.el.p(L("job"), " ", S.job, " · seed ", S.seed, " · ", L("jitter"), " ", S.jitter, " m", class_name="small",
@@ -1911,6 +2179,9 @@ def revise_screen():
         rx.upload(rx.box(L("rev_upload"), class_name="upload"), id="rev", accept=IMAGES, max_files=1, multiple=False,
                   on_drop=S.upload_rev(rx.upload_files(upload_id="rev")), class_name="uploadzone"),
         rx.el.p(L("or_example"), class_name="or"),
+        rx.cond((S.demo_key == "market") & (S.world_rev == 1),
+                rx.el.button(rx.cond(S.lang == "tr", "İkinci pazar çizimini incele", "Review the second market drawing"),
+                             on_click=S.plan_demo_redraw, class_name="choicebtn", id="market-redraw-review")),
         *[rx.el.button(rx.cond(S.lang == "tr", T["tr"]["example"] + n, T["en"]["example"] + P.EXAMPLE_EN[n]), on_click=S.plan_example(n),
                        class_name="choicebtn", disabled=S.busy != "") for n in P.REV_EXAMPLES],
         rx.cond(S.busy == "revision", rx.hstack(rx.spinner(), rx.text(L("working"), size="2"), align="center")),
@@ -1965,9 +2236,9 @@ def main():
 
 def index():
     return rx.box(rx.script(src="/scene-map.js"), header(), rx.box(left(), main(), class_name="m-root"), zoom_dialog(),
-                  class_name="lab-wall", id="lab")
+                  class_name=rx.cond(S.demo_key != "", "lab-wall demo-preset", "lab-wall"), id="lab")
 
 
 app = rx.App(theme=rx.theme(appearance="light", accent_color="grass", gray_color="sand", radius="large"),
              stylesheets=["/lab/lab.css", "/studio.css"])
-app.add_page(index, title="Sketch World Studio", on_load=[S.check_editor, S.load_examples])
+app.add_page(index, title="Sketch World Studio", on_load=[S.load_demo_world, S.check_editor, S.load_examples])
