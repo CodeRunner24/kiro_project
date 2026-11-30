@@ -23,7 +23,7 @@ from pathlib import Path
 from timeit import default_timer
 
 import matplotlib
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageEnhance, ImageFont, ImageOps
 from tqdm import tqdm
 
 import cut_film as C
@@ -53,6 +53,7 @@ def fredoka(size, weight=b"SemiBold"):
 C.font = fredoka  # replace the Windows system font in the shared plate() helper
 read = C.read
 LIME, PAPER, COPPER = C.LIME, C.PAPER, C.COPPER
+NIGHT_LIFT = "eq=brightness=0.05:gamma=1.45:saturation=1.1"  # night renders are brightened for video, as in the first film
 WORLD_NAMES = {"market": "Village Market", "camp": "Night Camp", "river": "Winding River", "rocky": "Rocky Trail",
                "parkour": "Marked Course"}
 
@@ -69,6 +70,8 @@ def split_board(name, world, shot):
     paper, d = C.board()
     drawn = Image.open(folder / shot["drawing"])
     built = Image.open(folder / shot["unreal"])
+    if world == "camp":  # night render, brightened for the video
+        built = ImageEnhance.Brightness(built.convert("RGB")).enhance(1.9)
     left = ImageOps.expand(ImageOps.contain(drawn.convert("RGB"), (560, 560), Image.Resampling.LANCZOS), border=14, fill="#fbf6ea")
     left = left.rotate(-2.2, expand=True, resample=Image.Resampling.BICUBIC, fillcolor="#11251e")
     paper.paste(left, (120 + (600 - left.width) // 2, 250 + (600 - left.height) // 2))
@@ -148,7 +151,8 @@ def file_board(name, rel, title, subtitle, start=0, lines=22, highlight=()):
 def tour_clip(world, shot_name, seconds, offset=0.1, overlay=None, cue=""):
     record = read(TOURS / f"tour-{world}.json")
     starts = dict(record["starts"])
-    return C.Clip(f"{world}-{shot_name}", Path(record["clip"]), seconds, starts[shot_name] / 60 + offset, 1, "ue", overlay, cue=cue)
+    lift = NIGHT_LIFT if read(ROOT / "runtime/frankenstein-demo/presets" / world / "scene.json").get("time_of_day") == "night" else ""
+    return C.Clip(f"{world}-{shot_name}", Path(record["clip"]), seconds, starts[shot_name] / 60 + offset, 1, "ue", overlay, crop=lift, cue=cue)
 
 
 def landmark_shots(world):
@@ -174,7 +178,7 @@ def still(name, source, seconds, overlay=None, cue=""):
 
 def world_segment(world, prefer, line):
     shots = landmark_shots(world)
-    tag = C.plate(f"w-{world}", "SKETCH → UNREAL", WORLD_NAMES[world], line)
+    tag = C.plate(f"w-{world}", "FROM SKETCH TO UNREAL", WORLD_NAMES[world], line)
     clips = [tour_clip(world, "establish", 2.6, offset=.5, overlay=tag, cue="whoosh")]
     clips.append(tour_clip(world, shots[0], 2.3, offset=.2))
     clips.append(still(f"split-{world}", split_board(f"split-{world}", world, showcase_shot(world, prefer)), 2.2, cue="pass"))
@@ -219,7 +223,7 @@ def build_clips(kiro_recording):
         else:
             length = float(subprocess.check_output([C.FFPROBE, "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)]))
             clips.append(C.Clip("kiro-session", path, 10.0, 0, max(1.0, length / 10.0), "browser",
-                                C.plate("kiro", "", "Kiro Level Doctor · preview → your approval → retest", "", "corner"), cue="arc"))
+                                C.plate("kiro", "", "Kiro Level Doctor · preview, approve, retest", "", "corner"), cue="arc"))
     else:
         clips.append(still("doctor", file_board("doctor", ".kiro/agents/level-doctor.md", "Level Doctor",
                                                 "A Kiro custom agent: playtest, preview a patch, ask, apply, retest.",
@@ -272,7 +276,8 @@ def make(kiro_recording):
     score(audio, timeline, cues)
     film = OUT / "Sketch-World-Its-Alive-v2.mp4"
     subprocess.run([C.FFMPEG, "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(tape), "-i", str(audio),
-                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-15:TP=-1.5:LRA=9",
+                    "-map", "0:v", "-map", "1:a", "-vf", "fps=60,setsar=1", "-c:v", "h264_nvenc", "-preset", "p6", "-rc", "vbr", "-cq", "17", "-b:v", "0",
+                    "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-15:TP=-1.5:LRA=9",
                     "-ar", "48000", "-movflags", "+faststart", str(film)], check=True)
     digest = hashlib.sha256(film.read_bytes()).hexdigest()
     (OUT / "film-v2.json").write_text(json.dumps(dict(duration_s=round(timeline, 2), film=str(film), film_sha256=digest,

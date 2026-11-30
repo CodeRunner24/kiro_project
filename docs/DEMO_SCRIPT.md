@@ -1,22 +1,22 @@
-# Sketch World demo video
+# Sketch World demo film
 
-[Watch the Full HD cut](../experiments/demo_clips/artifacts/submission_draft.mp4) · [Source manifest](../experiments/demo_clips/artifacts/clips.json)
+**120 s**, 1920 × 1080, 60 fps, original synthesized gothic score. File: `runtime/award-evidence/frankenstein-film/v2/Sketch-World-Its-Alive-v2.mp4` (upload to YouTube; too large for the repository). Rebuild with `python -u experiments/frankenstein_film/cut_film_v2.py`; the shot manifest `film-v2.json` is written next to the film.
 
-| Time | What appears | Evidence |
-|---|---|---|
-| 0:00–0:11 | At the short bridge the tester falls. On the longer bridge it crosses. | Two new 1920 × 1080 Unreal captures of Drawing 2-B, revisions 2 and 3, with the same frozen PPO policy and seed 0. One episode per recording. |
-| 0:11–0:20 | See the test drawing alongside the generated level, followed by the Studio build animation. | Code-drawn test map, Unreal revision 1 render and a Studio recording from the Fast CV flow. |
-| 0:20–0:25 | Compare the drawing with hybrid geometry. | Drawing 3 with the recorded SAM 3.1 and Gemma 4 overlay. |
-| 0:25–0:31 | Widen the river while keeping the tree placed in the first build. | Paired recorded Unreal renders and placement verification. |
-| 0:31–0:36 | Switch from daylight to moonlight and add the haunted preset. | Recorded Unreal renders. The night render is brightened for the video. |
-| 0:36–0:43 | See the short bridge and the proposal to reach both banks. | Crops of the live Studio fix screen. |
-| 0:43–0:51 | Replay an exported playtest from the terminal. | Rebuilt text and figures drawn from the recorded CLI comparison. Both controllers went from 0 to 10 successes in 10 runs with matching sampled starts. |
-| 0:51–0:58 | Compare before and after the user-approved Codex MCP patch. | Route plots from a separate run. PPO went from 6 to 10 successes in 10 runs, and the reference controller from 5 to 10. |
-| 0:58–1:03 | Race the recorded ghost. | Scripted player probe against a recorded PPO run. |
-| 1:03–1:08 | Follow the tester beyond the bridge. | Continuation of the opening Unreal replay after the repair. |
+| Time | What appears |
+|---|---|
+| 0:00.0–0:08.6 | Hook: the tester falls off the drawn bridge, then crosses the repaired one |
+| 0:08.6–0:20.6 | "IT'S ALIVE!" title, the paper sketch, Studio reads it, the tester walks the red route |
+| 0:20.6–1:06.6 | Five worlds (market, night camp, river, rocky trail, marked course): crane and dolly shots with drawn-vs-built boards |
+| 1:06.6–1:23.9 | Redraw: the hand-moved house stays when the second sketch moves a stall |
+| 1:23.8–1:45.4 | Break and fix: delivery route 5/5, then 0/5 after the redraw, Level Doctor, 5/5 again, Unreal retest |
+| 1:45.4–1:55.6 | Built with Kiro: the real spec, steering, hook and MCP files from .kiro/ |
+| 1:55.6–2:00.2 | Close: night camp, SKETCH WORLD, site address |
 
-## Additional recording material
+## Sources and honesty notes
 
-- A real paper run would use two photos from the same drawing and a verified revision. The footage in this cut uses code-drawn fixtures.
-- A recording in Kiro IDE would show the Level Doctor preview, user approval and retest with the actual job IDs. [Kiro recording steps](LEVEL_DOCTOR_SESSION.md)
-- The original instrumental score accompanies on-screen English text. A narrated version would read the timings from the source manifest.
+- The bridge fall and crossing are two recorded Unreal takes of code-drawn Drawing 2-B, revisions 2 and 3, with the same frozen PPO policy and seed 0. PPO crossed 6/10 starts before the repair and 10/10 after it.
+- The five world tours come from `experiments/frankenstein_film/record_world_tour.py`. The frozen PPO tester walks the drawn route in every tour; camera paths are generated from each scene's landmarks. Night camp shots are brightened for video.
+- The drawn-vs-built boards pair a crop of the sketch with an Unreal render of the same landmark (`experiments/world_showcase/showcase.py`).
+- All sketches are synthetic or image-generated and are labelled on the site. The redraw and Studio shots come from the first film (`cut_film.py`).
+- The Level Doctor shot shows the real agent file. Replace it with the Kiro IDE recording when available: `cut_film_v2.py --kiro-recording PATH --kiro-marks prompt,preview,approval,result` ([guide](KIRO_KAYIT_REHBERI.md)).
+- Music: `experiments/frankenstein_film/gothic_score.py`, synthesized with numpy. Fonts: Creepster, Fredoka, Patrick Hand (SIL OFL) and DejaVu Sans Mono.
