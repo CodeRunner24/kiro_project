@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sketch World · It's Alive!</title>
+<meta name="description" content="Draw a map on paper. Sketch World stitches computer vision, SAM 3.1, Gemma 4, Unreal Engine 5.8, a PPO playtester and Kiro MCP tools into one creature that builds, walks and repairs your level.">
+<meta property="og:title" content="Sketch World · It's Alive!">
+<meta property="og:description" content="A paper sketch becomes an Unreal level, a trained tester walks it, and Kiro fixes what breaks.">
+<meta property="og:image" content="media/og.jpg">
+<link rel="icon" href="lab/head.svg">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#worlds">Skip to the worlds</a>
+<header class="bar" id="bar">
+  <a class="brand" href="#top"><img src="lab/head.svg" alt=""><span>Sketch World</span></a>
+  <nav aria-label="Sections">
+    <a href="#creature">The creature</a>
+    <a href="#worlds">Worlds</a>
+    <a href="#fix">Break &amp; fix</a>
+    <a href="#lab">Lab tour</a>
+    <a href="#kiro">Built with Kiro</a>
+    <a class="cta" href="#get">Get it</a>
+  </nav>
+</header>
+
+<main>
+  <!-- 1. Hero: the storm and the film -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="storm" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="kicker">Kiroween 2026 · Frankenstein category</p>
+      <h1 id="hero-title">It's <em>alive!</em></h1>
+      <p class="pitch">Draw a level on paper. Sketch World builds it in <b>Unreal Engine</b>, sends a trained character to walk it, and shows you exactly where your level breaks. Then <b>Kiro</b> helps you fix it.</p>
+      <div class="hero-actions">
+        <button class="volt" id="play-film" type="button"><img src="lab/bolt.svg" alt="">Watch the film</button>
+        <a class="ghost" href="#worlds">See five worlds</a>
+      </div>
+      <ul class="facts" id="facts" aria-label="Measured facts"></ul>
+    </div>
+    <figure class="hero-film">
+      <div class="film-frame">
+        <video id="hero-video" muted playsinline loop preload="metadata" poster="media/film-poster.jpg"></video>
+        <button class="film-play" id="hero-play" type="button" aria-label="Play the film with sound"><span>▶</span></button>
+      </div>
+      <figcaption id="film-caption">The film: one sketch, one Unreal world, a redraw, and the same physics test again.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 2. The creature: each body part is a technology -->
+  <section class="wall" id="creature" aria-labelledby="creature-title">
+    <div class="head-row">
+      <h2 id="creature-title">Stitched from seven parts</h2>
+      <p>Click a part. Every piece is a real program in the repository, and the monster only wakes up when they all work together.</p>
+    </div>
+    <div class="creature">
+      <div class="monster-wrap mood-asleep" id="monster" aria-hidden="true"></div>
+      <div class="parts" id="parts" role="list"></div>
+      <article class="part-card card" id="part-card" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <!-- 3. Worlds: drawn vs built, with moving camera tours -->
+  <section class="wall" id="worlds" aria-labelledby="worlds-title">
+    <div class="head-row">
+      <h2 id="worlds-title">Five sketches, five worlds</h2>
+      <p>Pick a sketch. Compare what was drawn with what Unreal built, landmark by landmark, then ride the camera through it.</p>
+    </div>
+    <div class="world-tabs" id="world-tabs" role="tablist" aria-label="Sample worlds"></div>
+    <div class="world" id="world" role="tabpanel">
+      <div class="world-main">
+        <div class="views" role="group" aria-label="View">
+          <button type="button" data-view="drawing" aria-pressed="true">Sketch</button>
+          <button type="button" data-view="overlay" aria-pressed="false">What Studio read</button>
+          <button type="button" data-view="unreal" aria-pressed="false">Unreal world</button>
+          <button type="button" data-view="tour" aria-pressed="false" id="tour-button">Camera tour ▶</button>
+        </div>
+        <figure class="media-frame stage">
+          <img id="world-image" alt="">
+          <video id="world-video" muted playsinline loop preload="none" hidden></video>
+          <figcaption id="world-caption"></figcaption>
+        </figure>
+      </div>
+      <aside class="world-side">
+        <h3 id="world-title"></h3>
+        <p id="world-note" class="muted"></p>
+        <p class="source" id="world-source"></p>
+        <h4>Drawn → built</h4>
+        <ol class="landmarks" id="landmarks"></ol>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 4. Break and fix: recorded Unreal playtests -->
+  <section class="wall" id="fix" aria-labelledby="fix-title">
+    <div class="head-row">
+      <h2 id="fix-title">Redraw it. Break it. Fix it.</h2>
+      <p>The same five starts, the same frozen policies, three versions of the Village Market. Every number below comes from a recorded Unreal run you can download.</p>
+    </div>
+    <div class="fix">
+      <div class="fix-steps" id="fix-steps" role="group" aria-label="Market revision"></div>
+      <div class="fix-body">
+        <figure class="media-frame"><img id="fix-image" alt=""></figure>
+        <div class="fix-side card">
+          <p id="fix-note"></p>
+          <div id="fix-results" aria-live="polite"></div>
+          <a id="fix-json" class="textlink" href="#fix" download>Download the run JSON</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. The recorded lab walkthrough (former Classic Demo), inline -->
+  <section class="wall" id="lab" aria-labelledby="lab-title">
+    <div class="head-row">
+      <h2 id="lab-title">Step through the lab</h2>
+      <p>Sixteen recorded steps from the Studio: draw, bring to life, test, fix. Use the buttons inside the frame.</p>
+    </div>
+    <div class="lab-frame media-frame">
+      <iframe id="lab-iframe" title="Sketch World recorded Studio walkthrough" loading="lazy" data-src="tour/index.html"></iframe>
+      <button class="volt lab-start" id="lab-start" type="button"><img src="lab/bolt.svg" alt="">Open the lab</button>
+    </div>
+  </section>
+
+  <!-- 6. Built with Kiro -->
+  <section class="wall" id="kiro" aria-labelledby="kiro-title">
+    <div class="head-row">
+      <h2 id="kiro-title">Built with Kiro</h2>
+      <p>Specs gave every feature a requirement ID, steering kept the scene contract honest, hooks ran the checks, and a custom agent drives the engine through MCP.</p>
+    </div>
+    <div class="kiro-grid" id="kiro-grid"></div>
+    <figure class="media-frame kiro-file">
+      <figcaption><span id="kiro-file-name"></span><span class="muted" id="kiro-file-note"></span></figcaption>
+      <pre id="kiro-file"><code></code></pre>
+    </figure>
+  </section>
+
+  <!-- 7. Get it -->
+  <section class="wall" id="get" aria-labelledby="get-title">
+    <div class="head-row">
+      <h2 id="get-title">Take it home</h2>
+      <p>Everything is open source under the MIT licence.</p>
+    </div>
+    <div class="get-grid" id="get-grid"></div>
+  </section>
+</main>
+
+<footer>
+  <span>Sketch World · Kiroween 2026</span>
+  <span id="foot-note">Synthetic and image-generated sketches are labelled as such. Ghost and race videos replay recorded runs.</span>
+</footer>
+
+<!-- the guide: a monster head in the corner that comments on what you are looking at -->
+<aside class="guide" id="guide" aria-live="polite">
+  <p class="guide-bubble" id="guide-bubble"></p>
+  <button class="guide-head" id="guide-head" type="button" aria-label="Poke the monster"><img src="lab/head.svg" alt=""></button>
+</aside>
+
+<dialog id="film-dialog" aria-label="Sketch World film">
+  <form method="dialog"><button class="close" aria-label="Close film" type="submit">×</button></form>
+  <div class="dialog-film" id="dialog-film"></div>
+</dialog>
+<div class="zap" id="zap" hidden></div>
+<noscript><p class="noscript">This page needs JavaScript to load the recorded worlds. The raw files are in the repository.</p></noscript>
+</body>
+</html>
