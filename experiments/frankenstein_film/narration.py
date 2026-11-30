@@ -30,9 +30,9 @@ LINES = {
     "parkour": "Even a quick marker sketch: three houses, two stalls and a well.",
     "redraw": "Move a house by hand, then redraw the map. Sketch World keeps your edit.",
     "break": "But a redraw can break a rule. The delivery route now misses the checkpoint by the well.",
-    "doctor": "Kiro's Level Doctor runs the playtest in Unreal, previews the smallest fix, and asks you before it changes anything.",
+    "doctor": "Through MCP, a Kiro agent built this world in the Unreal Editor and ran the playtest itself. Our Level Doctor agent previews the smallest fix, and asks before it changes anything.",
     "retest": "Tested again in Unreal. Same starts, same seed, and the delivery route passes.",
-    "kiro": "Built with Kiro. Specs for every requirement, steering for the scene contract, hooks that test every save, and MCP tools that drive the engine.",
+    "kiro": "Built with Kiro. Fifty-five sessions, six autonomous workflows, nearly five thousand agent actions, and over nine hundred hook checks, all steered by our specs and scene contract.",
     "close": "Sketch World. Draw it. Break it. Fix it. It's alive.",
 }
 

@@ -124,6 +124,11 @@ def scroll(name, base_panel, seconds, cue=""):
 
 
 def render(clip, out):
+    if clip.kind == "frames":
+        subprocess.run([C.FFMPEG, "-hide_banner", "-loglevel", "error", "-y", "-framerate", "60", "-i", str(clip.source / "%04d.png"),
+                        "-frames:v", str(round(clip.seconds * 60)), "-c:v", "h264_nvenc", "-preset", "p5", "-rc", "vbr", "-cq", "16",
+                        "-b:v", "0", "-pix_fmt", "yuv420p", str(out)], check=True)
+        return
     if clip.kind != "scroll":
         C.transcode(clip, out)
         return
@@ -136,6 +141,124 @@ def render(clip, out):
            "-frames:v", str(frames), "-an", "-c:v", "h264_nvenc", "-preset", "p5", "-rc", "vbr", "-cq", "16", "-b:v", "0",
            str(out)]
     subprocess.run(cmd, check=True)
+
+
+
+# ---------- Kiro evidence boards (animated, from recorded data) ----------
+KIRO_USAGE = ROOT / "docs/kiro_usage.json"
+MCP_SESSION = ROOT / "experiments/kiro_mcp_session"
+
+
+def frames_clip(name, seconds, draw, cue=""):
+    """Render an animated board frame by frame: draw(t, seconds) -> PIL image."""
+    folder = OUT / f"{name}-frames"
+    folder.mkdir(exist_ok=True)
+    for f in range(round(seconds * 60)):
+        draw(f / 60, seconds).save(folder / f"{f:04d}.png", compress_level=1)
+    return C.Clip(name, folder, seconds, kind="frames", cue=cue)
+
+
+def ease(x):
+    x = min(max(x, 0), 1)
+    return 1 - (1 - x) ** 3
+
+
+def head(d, kicker, title, sub=""):
+    d.text((100, 92), kicker, font=V.fredoka(30), fill=LIME)
+    d.text((96, 132), title, font=C.monster(80), fill=PAPER)
+    if sub:
+        d.text((100, 232), sub, font=V.fredoka(30, b"Regular"), fill="#d7e3d3")
+
+
+def mcp_board():
+    shot = V.frame_image(Image.open(MCP_SESSION / "artifacts/editor_perspective_r1.png").convert("RGB"), (900, 560))
+    mono = ImageFont.truetype(str(V.MONO), 26)
+    calls = [("create_world", "kiro_agent_v3 from drawing_v3_a", "revision 1, 8 entities"),
+             ("sync_to_editor", "kiro_agent_v3", "actors in the open Unreal Editor, verified"),
+             ("capture_editor_view", "perspective", "engine viewport, right"),
+             ("run_playtest", "both_jump on the drawn route", "job 3587d111"),
+             ("get_playtest", "3587d111", "PPO 1/1, reference 1/1, bridge crossed")]
+
+    def draw(t, total):
+        paper, d = C.board()
+        head(d, "BUILT WITH KIRO / MCP", "A Kiro agent drives Unreal", "Real tool calls from a Kiro workflow session, 19 Nov 2026.")
+        paper.paste(shot, (930, 300))
+        d.text((936, 300 + shot.height + 14), "Unreal Editor viewport, captured by the Kiro agent", font=V.fredoka(24, b"Regular"), fill="#bed1bd")
+        for i, (tool, args, result) in enumerate(calls):
+            a = ease((t - .3 - i * .7) / .35)
+            if a <= 0:
+                continue
+            y = 320 + i * 128
+            x = 100 - round((1 - a) * 40)
+            d.rounded_rectangle((x, y, x + 780, y + 108), radius=14, fill="#16301f", outline=LIME if a >= 1 else "#2f4a3a", width=2)
+            d.ellipse((x + 20, y + 22, x + 46, y + 48), fill=LIME)
+            d.line((x + 26, y + 36, x + 32, y + 42, x + 41, y + 28), fill="#12261c", width=4)
+            d.text((x + 62, y + 18), tool, font=mono, fill=LIME)
+            d.text((x + 62 + mono.getlength(tool) + 14, y + 20), f"({args})", font=V.fredoka(22, b"Regular"), fill="#9fb5a4")
+            d.text((x + 62, y + 62), result, font=V.fredoka(26, b"Medium"), fill=PAPER)
+        return paper
+    return draw
+
+
+def stats_board():
+    u = read(KIRO_USAGE)
+    tools = u["tool_calls_by_kind"]
+    numbers = [(u["sessions"], "Kiro sessions"), (len(u["workflows"]), "autonomous workflows"),
+               (u["agent_tool_calls"], "agent actions"), (u["hook_runs"], "hook runs")]
+    detail = (f"{tools.get('Read File', 0):,} file reads, {tools.get('Replace in File', 0):,} edits, {tools.get('Run Command', 0):,} commands, "
+              f"{u['steering_inclusions']} steering loads")
+    hooks = ", ".join(f"{n} {k}" for k, n in u["hook_runs_by_hook"].items())
+
+    def draw(t, total):
+        paper, d = C.board()
+        head(d, "BUILT WITH KIRO", "Kiro by the numbers", f"From Kiro's own session logs, {u['first_day']} to {u['last_day']}.")
+        for i, (value, label) in enumerate(numbers):
+            x = 100 + i * 440
+            shown = round(value * ease((t - .2 - i * .15) / 1.6))
+            d.rounded_rectangle((x, 330, x + 400, 620), radius=22, fill="#16301f", outline=COPPER, width=3)
+            d.text((x + 30, 360), f"{shown:,}", font=C.monster(120), fill=LIME)
+            d.text((x + 34, 540), label, font=V.fredoka(32), fill=PAPER)
+        if t > 1.6:
+            d.text((100, 680), detail, font=V.fredoka(30, b"Regular"), fill="#d7e3d3")
+            d.text((100, 740), "Hooks: " + hooks, font=V.fredoka(26, b"Regular"), fill="#bed1bd")
+        return paper
+    return draw
+
+
+def workflow_board():
+    u = read(KIRO_USAGE)
+    rows = []
+    for folder in sorted((ROOT / "docs/kiro_workflow").glob("*/verdict.json")):
+        feats = folder.parent / "features"
+        features = len(list(feats.glob("FEAT-*.json"))) if feats.is_dir() else 0
+        rows.append((folder.parent.name, features, u["workflow_verdicts"].get(folder.parent.name, ""), (folder.parent / "plan.md").is_file()))
+    names = {"sketch-world-overnight": "Overnight product push", "r20-r27": "Bridge rule + recorded demo",
+             "r29-ui-redesign": "Monster-lab UI redesign", "studio-lab-theme": "Light Frankenstein theme"}
+
+    def draw(t, total):
+        paper, d = C.board()
+        head(d, "BUILT WITH KIRO / WORKFLOWS", "Plan. Code. Review. Approve.",
+             "Autonomous Kiro workflows built the features; a reviewer agent signed each off.")
+        for i, (key, features, verdict, planned) in enumerate(rows):
+            a = ease((t - .2 - i * .45) / .4)
+            if a <= 0:
+                continue
+            y = 320 + i * 160
+            d.text((100, y + 30), names.get(key, key), font=V.fredoka(36), fill=PAPER)
+            chips = (["Planner"] if planned else []) + [f"{features} coder agents" if features else "Coder agent", "Reviewer", verdict]
+            x = 760
+            for k, chip in enumerate(chips):
+                last = k == len(chips) - 1
+                w = round(V.fredoka(28).getlength(chip)) + 44
+                d.rounded_rectangle((x, y + 20, x + w, y + 84), radius=30, fill="#2b4a1f" if last else "#16301f",
+                                    outline=LIME if last else "#3c5a46", width=3)
+                d.text((x + 22, y + 34), chip, font=V.fredoka(28), fill=LIME if last else PAPER)
+                x += w
+                if not last:
+                    d.line((x + 8, y + 52, x + 34, y + 52), fill=COPPER, width=4)
+                    x += 42
+        return paper
+    return draw
 
 
 # ---------- the story ----------
@@ -210,19 +333,18 @@ def sections(kiro_recording):
     else:
         doctor = [scroll("doctor", scroll_board("doctor", ".kiro/agents/level-doctor.md", "Level Doctor",
                                                 "A Kiro custom agent: playtest, preview a patch, ask, apply, retest.",
-                                                highlight=(28, 30, 31, 32), start=20), 5.2, cue="arc")]
-    S.append(("doctor", doctor + [V.still("proof-3", V.proof_board("proof-3", proof[2]), 3.0, cue="pass")]))
+                                                highlight=(28, 30, 31, 32), start=20), 4.2, cue="switch")]
+    S.append(("doctor", [frames_clip("kiro-mcp", 6.0, mcp_board(), cue="arc")] + doctor +
+              [V.still("proof-3", V.proof_board("proof-3", proof[2]), 3.0, cue="pass")]))
     S.append(("retest", [live("pull-switch", marks["test-start"] - .72, 1.6, speed=1.06, overlay=corner("run", "Run the Unreal playtest again"),
                               cue="arc", resumed=True),
                          ue("redraw", "side-track", 2.6, .7), ue("redraw", "final-run", 3.0, .45, corner("tester", "Same five starts, same seed"))]))
     spec = ".kiro/specs/next-phase/requirements.md"
-    S.append(("kiro", [scroll("kiro-spec", scroll_board("kiro-spec", spec, "Specs", "Every feature has requirement IDs that commits and tests cite."), 3.0, "switch"),
-                       scroll("kiro-steering", scroll_board("kiro-steering", ".kiro/steering/scene-contract.md", "Steering",
-                                                            "One scene contract, enforced in Python and C++."), 2.8),
+    S.append(("kiro", [frames_clip("kiro-stats", 4.4, stats_board(), cue="switch"),
+                       frames_clip("kiro-workflows", 3.8, workflow_board(), cue="pass"),
+                       scroll("kiro-spec", scroll_board("kiro-spec", spec, "Specs", "Every feature has requirement IDs that commits and tests cite."), 2.6, "switch"),
                        scroll("kiro-hook", scroll_board("kiro-hook", ".kiro/hooks/scene-contract-check.json", "Hooks",
-                                                        "Save a scene: Kiro checks the contract and runs the tests."), 2.6, "switch"),
-                       scroll("kiro-mcp", scroll_board("kiro-mcp", ".kiro/settings/mcp.json", "MCP",
-                                                       "Kiro drives the sketch-world tools and Unreal Editor's own MCP server."), 2.6)]))
+                                                        "Save a scene: Kiro checks the contract and runs the tests."), 2.4)]))
     S.append(("close", [world_take("camp", "establish", 5.0, 0, C.plate("end", "FRANKENSTEIN CATEGORY", "SKETCH WORLD",
                                                                         f"Draw it. Break it. Fix it.  ·  {SITE}", "end"), "alive")]))
     return S

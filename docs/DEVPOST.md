@@ -24,7 +24,10 @@ The learned BC+PPO tester acts through sensors and CharacterMovement in Unreal. 
 - **Steering.** 8 files in `.kiro/steering/`. `scene-contract.md` keeps the Python and C++ scene rules identical, `evidence-rules.md` forbids reporting a result no run produced, and `unreal-editor.md` documents the engine bridge.
 - **Hooks.** 4 agent hooks in `.kiro/hooks/`: scene-contract check and Python tests on save, a C++ build reminder, and an evidence review when an agent stops.
 - **Custom agent + MCP.** `.kiro/agents/level-doctor.md` works only through the project's `sketch-world` MCP server (16 tools: inspect, playtest, preview patch, apply, retest). Read-only tools run freely; every change asks first. Unreal Editor's own MCP server is registered next to it in `.kiro/settings/mcp.json`.
+- **By the numbers.** From Kiro's session logs: 55 sessions, 4,806 agent tool calls, 935 hook runs and 80 steering inclusions ([counts](kiro_usage.json)).
 - **Autonomous workflows.** Kiro's planner, coder and reviewer agents built the overnight features, the bridge-length rule and the monster-lab UI. Plans, reviews and verdicts are kept in `docs/kiro_workflow/`.
+
+**Kiro usage, from Kiro's own session logs (2026-11-11 to 2026-11-21):** 55 sessions, 6 autonomous workflows (planner, coder and reviewer agents; every recorded verdict APPROVED), 4,806 agent actions, 935 hook runs and 80 steering loads. A Kiro workflow agent also drove Unreal through the `sketch-world` MCP server: create_world, sync_to_editor, capture_editor_view and run_playtest ([session](../experiments/kiro_mcp_session/README.md)). Counts: [`docs/kiro_usage.json`](kiro_usage.json), regenerate with `python experiments/kiro_usage/kiro_usage.py`.
 
 When the Kiro credits ran low in the last week, OpenAI Codex continued the packaging and drove the same MCP server. Those records are labeled as Codex runs. [Kiro workflow evidence](KIRO.md) · [Local build and verification](AWARD_BUILD.md)
 

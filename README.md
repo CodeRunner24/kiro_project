@@ -6,7 +6,7 @@ Kiroween 2026 · Frankenstein category · MIT license
 
 **[Live site](https://sketch-world-frankenstein.pages.dev/)** · **[Film and Windows build](https://github.com/CodeRunner24/kiro_project/releases/tag/v1.0-kiroween)** · [Built with Kiro](docs/KIRO.md) · [Award build guide](docs/AWARD_BUILD.md)
 
-> **Built with Kiro:** 12 specs with requirement IDs (`.kiro/specs/`), 8 steering files (`.kiro/steering/`), 4 agent hooks (`.kiro/hooks/`), the Level Doctor custom agent (`.kiro/agents/level-doctor.md`) and two MCP servers (`.kiro/settings/mcp.json`): the project's `sketch-world` tools and Unreal Editor's own MCP server.
+> **Built with Kiro:** 55 Kiro sessions, 6 autonomous workflows, 4,806 agent actions and 935 hook runs ([counts](docs/kiro_usage.json)). 12 specs with requirement IDs (`.kiro/specs/`), 8 steering files (`.kiro/steering/`), 4 agent hooks (`.kiro/hooks/`), the Level Doctor custom agent (`.kiro/agents/level-doctor.md`) and two MCP servers (`.kiro/settings/mcp.json`): the project's `sketch-world` tools and Unreal Editor's own MCP server. Kiro's session logs record 55 sessions, 4,806 agent tool calls and 935 hook runs ([docs/kiro_usage.json](docs/kiro_usage.json)).
 
 The [award build guide](docs/AWARD_BUILD.md) covers the standalone Win64 player and the measured Studio route-repair workflow.
 

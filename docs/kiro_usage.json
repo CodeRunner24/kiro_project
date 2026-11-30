@@ -1,0 +1,67 @@
+{
+  "source": "Kiro session logs (~/.kiro/sessions) for this workspace; aggregate counts only",
+  "sessions": 55,
+  "first_day": "2026-11-11",
+  "last_day": "2026-11-21",
+  "agent_modes": {
+    "wf-coder": 31,
+    "wf-workflow-creator": 9,
+    "semantic_reviewer": 6,
+    "wf-planner": 5,
+    "vibe": 4
+  },
+  "models": {
+    "claude-opus-5.5": 52,
+    "claude-sonnet-4.5": 3
+  },
+  "agent_tool_calls": 4806,
+  "tool_calls_by_kind": {
+    "Read File": 961,
+    "Replace in File": 947,
+    "Run Command": 928,
+    "Write File": 387,
+    "Grep Search": 204,
+    "Send Message": 53,
+    "Tool Load": 27,
+    "Fetch URL": 25,
+    "Memory": 16,
+    "web_search": 14
+  },
+  "workflows": [
+    "final-wow-features-demo-video",
+    "investigate-submission-readiness",
+    "next-phase-r20-bridges-r27-recorded-demo",
+    "sketch-world-overnight-product-push",
+    "studio-r28-light-frankenstein-theme",
+    "ui-redesign-frankenstein-simple-r29"
+  ],
+  "workflow_verdicts": {
+    "r20-r27": "APPROVED",
+    "r29-ui-redesign": "APPROVED",
+    "sketch-world-overnight": "APPROVED",
+    "studio-lab-theme": "APPROVED"
+  },
+  "hook_runs": 935,
+  "hook_runs_by_hook": {
+    "Fast Python tests": 609,
+    "Unreal C++ build reminder": 155,
+    "Evidence claim review": 131,
+    "Scene contract check": 40
+  },
+  "steering_inclusions": 80,
+  "steering_documents": {
+    "evidence-rules.md": 55,
+    "product.md": 55,
+    "structure.md": 55,
+    "tech.md": 55,
+    "scene-contract.md": 19,
+    "unreal-editor.md": 6
+  },
+  "repository": {
+    "specs": 12,
+    "steering_files": 8,
+    "hooks": 4,
+    "custom_agents": 1,
+    "mcp_servers": 2
+  }
+}

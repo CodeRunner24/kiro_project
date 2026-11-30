@@ -1,6 +1,11 @@
 # How Kiro was used
 
+Measured from Kiro's own session logs (2026-11-11 to 2026-11-21): **55 sessions, 6 autonomous workflows, 4,806 agent tool calls, 935 hook runs (609 Fast Python tests, 155 Unreal C++ build reminder, 131 Evidence claim review, 40 Scene contract check) and 80 steering inclusions.** All four recorded workflow reviews ended APPROVED. A Kiro workflow agent also drove Unreal through the sketch-world MCP server (create_world, sync_to_editor, capture_editor_view, run_playtest): [record](../experiments/kiro_mcp_session/README.md). Counts: [`docs/kiro_usage.json`](kiro_usage.json), regenerate with `python experiments/kiro_usage/kiro_usage.py`.
+
 Sketch World stitches together seven systems (OpenCV, SAM 3.1, Gemma 4, a scene contract, Unreal C++, PPO over TCP and a Reflex app). The hard part was keeping them consistent and keeping our claims honest while the pieces changed every hour. We used Kiro for both: as the development environment, and as a user of the product through MCP.
+
+
+**Kiro usage, from Kiro's own session logs (2026-11-11 to 2026-11-21):** 55 sessions, 6 autonomous workflows (planner, coder and reviewer agents; every recorded verdict APPROVED), 4,806 agent actions, 935 hook runs and 80 steering loads. A Kiro workflow agent also drove Unreal through the `sketch-world` MCP server: create_world, sync_to_editor, capture_editor_view and run_playtest ([session](../experiments/kiro_mcp_session/README.md)). Counts: [`docs/kiro_usage.json`](kiro_usage.json), regenerate with `python experiments/kiro_usage/kiro_usage.py`.
 
 ## Timeline
 
