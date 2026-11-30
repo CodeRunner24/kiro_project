@@ -4,7 +4,7 @@
 
 Kiroween 2026 · Frankenstein category · MIT license
 
-**[Live site](https://sketch-world-frankenstein.pages.dev/)** · **Film** (YouTube link added at submission) · [Built with Kiro](docs/KIRO.md) · [Award build guide](docs/AWARD_BUILD.md)
+**[Live site](https://sketch-world-frankenstein.pages.dev/)** · **[Film and Windows build](https://github.com/CodeRunner24/kiro_project/releases/tag/v1.0-kiroween)** · [Built with Kiro](docs/KIRO.md) · [Award build guide](docs/AWARD_BUILD.md)
 
 > **Built with Kiro:** 12 specs with requirement IDs (`.kiro/specs/`), 8 steering files (`.kiro/steering/`), 4 agent hooks (`.kiro/hooks/`), the Level Doctor custom agent (`.kiro/agents/level-doctor.md`) and two MCP servers (`.kiro/settings/mcp.json`): the project's `sketch-world` tools and Unreal Editor's own MCP server.
 

@@ -1,6 +1,6 @@
 # Sketch World demo film
 
-**120 s**, 1920 × 1080, 60 fps, original synthesized gothic score. File: `runtime/award-evidence/frankenstein-film/v2/Sketch-World-Its-Alive-v2.mp4` (upload to YouTube; too large for the repository). Rebuild with `python -u experiments/frankenstein_film/cut_film_v2.py`; the shot manifest `film-v2.json` is written next to the film.
+**120 s**, 1920 × 1080, 60 fps, original synthesized gothic score. File: `runtime/award-evidence/frankenstein-film/v2/Sketch-World-Its-Alive-v2.mp4` (download from the [v1.0-kiroween release](https://github.com/CodeRunner24/kiro_project/releases/tag/v1.0-kiroween)). Rebuild with `python -u experiments/frankenstein_film/cut_film_v2.py`; the shot manifest `film-v2.json` is written next to the film.
 
 | Time | What appears |
 |---|---|
