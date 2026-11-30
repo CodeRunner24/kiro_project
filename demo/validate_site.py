@@ -40,8 +40,9 @@ def run(url):
             page = browser.new_page(viewport=viewport)
             page.on("pageerror", lambda e: errors.append(f"{label}: {e}"))
             page.on("response", lambda r: bad.append(f"{label}: {r.status} {r.url}") if r.status >= 400 else None)
-            page.goto(url, wait_until="networkidle")
+            page.goto(url, wait_until="load", timeout=60000)  # the hero film keeps streaming, so the network never idles
             page.wait_for_selector(".world-tab")
+            page.wait_for_selector(".part-btn")  # parts render after lab/monster.svg arrives
             check(f"{label}: five world tabs", page.locator(".world-tab").count() == 5)
             check(f"{label}: seven creature parts", page.locator(".part-btn").count() == 7)
             for i in range(7):
